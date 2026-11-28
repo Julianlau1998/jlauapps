@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Zurück zur App …</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex;
+         align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  p { color: #888; line-height: 1.5; }
+  a { color: #6857e6; font-weight: 600; }
+</style>
+</head>
+<body>
+<div>
+  <p>Zurück zur App …<br>Returning to the app …</p>
+  <p><a id="open" href="sitebuilder://netlify">App öffnen / Open the app</a></p>
+</div>
+<script>
+  // Netlify's sign-in for the app (implicit grant) ends here with the token in the fragment
+  // (#access_token=…&state=…). It's passed on to the app unchanged; the fragment never
+  // reaches this server.
+  var target = 'sitebuilder://netlify' + window.location.hash;
+  document.getElementById('open').href = target;
+  window.location.replace(target);
+</script>
+</body>
+</html>
