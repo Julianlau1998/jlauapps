@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LaTeX Matrix, Gleichungssystem &amp; Fallunterscheidung</title>
-<meta name="description" content="Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases – mit Code zum Kopieren.">
+<title>Matrix in LaTeX: pmatrix, bmatrix &amp; Gleichungssystem</title>
+<meta name="description" content="Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.">
 <link rel="canonical" href="https://jlauapps.com/de/ratgeber/latex-matrix/">
 <link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/latex-matrix/">
 <link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/latex-matrix/">
@@ -16,8 +16,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LaTeX Matrix, Gleichungssystem &amp; Fallunterscheidung">
-<meta property="og:description" content="Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases – mit Code zum Kopieren.">
+<meta property="og:title" content="Matrix in LaTeX: pmatrix, bmatrix &amp; Gleichungssystem">
+<meta property="og:description" content="Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.">
 <meta property="og:url" content="https://jlauapps.com/de/ratgeber/latex-matrix/">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1621591035">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Matrix, Gleichungssystem und Fallunterscheidung in LaTeX", "description": "Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases – mit Code zum Kopieren.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-11-10", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Matrix, Gleichungssystem und Fallunterscheidung in LaTeX", "description": "Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Matrix, Gleichungssystem und Fallunterscheidung in LaTeX", "item": "https://jlauapps.com/de/ratgeber/latex-matrix/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist der Unterschied zwischen pmatrix und bmatrix?", "acceptedAnswer": {"@type": "Answer", "text": "Nur die Klammern: pmatrix setzt runde, bmatrix eckige Klammern. vmatrix setzt senkrechte Striche wie bei Determinanten. Alle drei gehören zu amsmath."}}, {"@type": "Question", "name": "Wie schreibe ich einen Spaltenvektor in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einer Matrix aus einer Spalte, bei der jeder Eintrag außer dem letzten mit \\\\ endet, zum Beispiel \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}."}}, {"@type": "Question", "name": "Wie schreibe ich eine transponierte Matrix?", "acceptedAnswer": {"@type": "Answer", "text": "Mit A^T oder typografisch sauberer mit A^\\top. Mit amssymb geht auch A^\\intercal."}}, {"@type": "Question", "name": "Warum gibt align innerhalb von \\[ … \\] einen Fehler?", "acceptedAnswer": {"@type": "Answer", "text": "align erzeugt bereits eine eigene abgesetzte Formel. Innerhalb von \\[ … \\] oder equation nimmst du stattdessen aligned, das einen ausgerichteten Block in einer bestehenden Formel setzt."}}, {"@type": "Question", "name": "Wie schreibe ich ein Gleichungssystem in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Mit \\left\\{ \\begin{aligned} … \\end{aligned} \\right. und einem & vor jedem Gleichheitszeichen. Für abschnittsweise definierte Funktionen nimmst du die Umgebung cases."}}, {"@type": "Question", "name": "Wie bekomme ich eine Matrix mit mehr als 10 Spalten?", "acceptedAnswer": {"@type": "Answer", "text": "amsmath-Matrizen erlauben standardmäßig 10 Spalten. Ergänze \\setcounter{MaxMatrixCols}{20} (oder eine höhere Zahl) in der Präambel oder nimm die Umgebung array."}}]}</script>
 </head>
@@ -45,7 +45,7 @@
   <article>
     <p class="kicker">Ratgeber zu Texlet</p>
     <h1>Matrix, Gleichungssystem und Fallunterscheidung in LaTeX</h1>
-    <div class="guide-intro"><p>Matrizen, mehrzeilige Umformungen und Gleichungssysteme folgen in LaTeX derselben Idee: Eine Umgebung ordnet den Inhalt in Zeilen und Spalten, &amp; trennt die Spalten, und \\ beendet eine Zeile. Wenn du das einmal verinnerlicht hast, sind pmatrix, align und cases ganz einfach.</p><p>Bis auf array, das zum LaTeX-Kern gehört, stammen alle Umgebungen in dieser Anleitung aus dem Paket amsmath. In einem vollständigen Dokument ergänzt du \usepackage{amsmath} in der Präambel; ohne das Paket bekommst du Fehler wie „Environment pmatrix undefined“.</p></div>
+    <div class="guide-intro"><p>Eine Matrix schreibst du in LaTeX mit dem Paket amsmath: pmatrix für runde Klammern, bmatrix für eckige, zum Beispiel \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}. &amp; trennt die Spalten, \\ beendet eine Zeile.</p><p>Matrizen, mehrzeilige Umformungen und Gleichungssysteme folgen in LaTeX derselben Idee: Eine Umgebung ordnet den Inhalt in Zeilen und Spalten, &amp; trennt die Spalten, und \\ beendet eine Zeile. Wenn du das einmal verinnerlicht hast, sind pmatrix, align und cases ganz einfach.</p><p>Bis auf array, das zum LaTeX-Kern gehört, stammen alle Umgebungen in dieser Anleitung aus dem Paket amsmath. In einem vollständigen Dokument ergänzt du \usepackage{amsmath} in der Präambel; ohne das Paket bekommst du Fehler wie „Environment pmatrix undefined“.</p></div>
     <div class="guide-app-inline">
       <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
       <div><p class="kicker">Die passende App</p><a class="name" href="/de/latex-editor/">Texlet: LaTeX &amp; Mathe Editor</a><p>Formeln, Gleichungen &amp; Physik</p></div>
@@ -125,7 +125,7 @@
 </a><a class="guide-card" href="/de/ratgeber/latex-auf-dem-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeX auf dem iPad schreiben</h3>
-  <p>LaTeX auf dem iPad und iPhone schreiben: Aufbau eines Dokuments, Formeln im Text und abgesetzt, Live-Vorschau, offline arbeiten und exportieren. So geht’s.</p>
+  <p>LaTeX auf dem iPad und iPhone schreiben, mit Live-Vorschau: ohne TeX-Installation und ohne Internet. Dazu Grundaufbau, Formeln, Export und Overleaf.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/werwolf-regeln/" style="--accent:#8b5cf6">
   <span class="genre"><img src="/assets/apps/howlnight/icon.png" alt="" width="22" height="22" loading="lazy">HowlNight</span>

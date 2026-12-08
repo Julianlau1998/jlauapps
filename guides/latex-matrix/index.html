@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LaTeX Matrix: pmatrix, bmatrix, align and cases</title>
-<meta name="description" content="LaTeX matrix guide: pmatrix, bmatrix and vmatrix, augmented matrices, align and aligned, systems of equations and cases – with copy-ready code and fixes.">
+<title>Matrix in LaTeX: pmatrix, bmatrix, vmatrix + Code to Copy</title>
+<meta name="description" content="How to write a matrix in LaTeX: pmatrix, bmatrix and vmatrix, inline and augmented matrices, align, cases and systems of equations, with code to copy.">
 <link rel="canonical" href="https://jlauapps.com/guides/latex-matrix/">
 <link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/latex-matrix/">
 <link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/latex-matrix/">
@@ -16,8 +16,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
-<meta property="og:title" content="LaTeX Matrix: pmatrix, bmatrix, align and cases">
-<meta property="og:description" content="LaTeX matrix guide: pmatrix, bmatrix and vmatrix, augmented matrices, align and aligned, systems of equations and cases – with copy-ready code and fixes.">
+<meta property="og:title" content="Matrix in LaTeX: pmatrix, bmatrix, vmatrix + Code to Copy">
+<meta property="og:description" content="How to write a matrix in LaTeX: pmatrix, bmatrix and vmatrix, inline and augmented matrices, align, cases and systems of equations, with code to copy.">
 <meta property="og:url" content="https://jlauapps.com/guides/latex-matrix/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1621591035">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to write matrices and aligned equations in LaTeX", "description": "LaTeX matrix guide: pmatrix, bmatrix and vmatrix, augmented matrices, align and aligned, systems of equations and cases – with copy-ready code and fixes.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-11-10", "mainEntityOfPage": "https://jlauapps.com/guides/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to write matrices and aligned equations in LaTeX", "description": "How to write a matrix in LaTeX: pmatrix, bmatrix and vmatrix, inline and augmented matrices, align, cases and systems of equations, with code to copy.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/latex-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to write matrices and aligned equations in LaTeX", "item": "https://jlauapps.com/guides/latex-matrix/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between pmatrix and bmatrix?", "acceptedAnswer": {"@type": "Answer", "text": "Only the brackets: pmatrix uses parentheses, bmatrix uses square brackets. vmatrix uses vertical bars, as used for determinants. All three are part of amsmath."}}, {"@type": "Question", "name": "How do I write a column vector in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Use a matrix with one column and end every entry except the last with \\\\, for example \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}."}}, {"@type": "Question", "name": "How do I write the transpose of a matrix?", "acceptedAnswer": {"@type": "Answer", "text": "Write A^T or, typographically cleaner, A^\\top. With amssymb you can also use A^\\intercal."}}, {"@type": "Question", "name": "Why do I get an error when I put align inside \\[ … \\]?", "acceptedAnswer": {"@type": "Answer", "text": "align already creates its own display. Inside \\[ … \\] or equation, use aligned instead, which produces an aligned block within an existing formula."}}, {"@type": "Question", "name": "How do I write a system of equations in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Use \\left\\{ \\begin{aligned} … \\end{aligned} \\right. and place & before each equals sign. For a function defined piecewise, use the cases environment."}}, {"@type": "Question", "name": "How do I make a matrix with more than 10 columns?", "acceptedAnswer": {"@type": "Answer", "text": "amsmath matrices allow 10 columns by default. Add \\setcounter{MaxMatrixCols}{20} (or any higher number) to the preamble, or use the array environment."}}]}</script>
 </head>
@@ -45,7 +45,7 @@
   <article>
     <p class="kicker">Guides for Texlet</p>
     <h1>How to write matrices and aligned equations in LaTeX</h1>
-    <div class="guide-intro"><p>Matrices, multi-line derivations and systems of equations all follow the same idea in LaTeX: an environment arranges content in rows and columns, &amp; separates columns, and \\ ends a row. Once that clicks, pmatrix, align and cases are easy.</p><p>Apart from array, which is built into LaTeX, all environments in this guide come from the amsmath package. In a full document, add \usepackage{amsmath} to the preamble; without it you get errors such as “Environment pmatrix undefined”.</p></div>
+    <div class="guide-intro"><p>To write a matrix in LaTeX, load the amsmath package and use pmatrix for round brackets or bmatrix for square brackets, for example \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}. &amp; separates the columns, and \\ ends a row.</p><p>Matrices, multi-line derivations and systems of equations all follow the same idea in LaTeX: an environment arranges content in rows and columns, &amp; separates columns, and \\ ends a row. Once that clicks, pmatrix, align and cases are easy.</p><p>Apart from array, which is built into LaTeX, all environments in this guide come from the amsmath package. In a full document, add \usepackage{amsmath} to the preamble; without it you get errors such as “Environment pmatrix undefined”.</p></div>
     <div class="guide-app-inline">
       <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
       <div><p class="kicker">The app for this</p><a class="name" href="/latex-editor/">Texlet: LaTeX &amp; Math Editor</a><p>Formulas, Equations &amp; Calculus</p></div>
@@ -125,7 +125,7 @@
 </a><a class="guide-card" href="/guides/latex-on-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>How to write LaTeX on iPad and iPhone</h3>
-  <p>Write LaTeX on iPad and iPhone: document structure, inline vs. display math, a touch-friendly live-preview workflow, offline use and export. Start here.</p>
+  <p>Write LaTeX on iPad and iPhone with a live preview: no TeX install and no internet needed. Plus document basics, math mode, export and Overleaf.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/werewolf-rules/" style="--accent:#8b5cf6">
   <span class="genre"><img src="/assets/apps/howlnight/icon.png" alt="" width="22" height="22" loading="lazy">HowlNight</span>
