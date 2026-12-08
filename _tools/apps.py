@@ -23,7 +23,7 @@ APPS = [
     dict(slug="code-editor", id=6448794019, accent="#fb6b3c", group="create",
          texts=f"{DOCS}/StoreScreenshots Code Editor/App Store Texte.md",
          shots=f"{DOCS}/StoreScreenshots Code Editor/iPhone 6.9",
-         feature_screens={1: "console", 2: "assistant", 5: "keyboard", 6: "project"},
+         feature_screens={1: "console", 2: "assistant", 3: "python", 5: "keyboard", 6: "github"},
          category="DeveloperApplication", genre={"en": "Developer tools", "de": "Entwicklung"}),
     dict(slug="python-editor", id=6450125642, accent="#4f8cff", group="create",
          texts=f"{DOCS}/StoreScreenshots Python Editor/App Store Texte.md",
