@@ -94,9 +94,9 @@ ETF_TEXTS = {
     "en": dict(
         name="ETF Calculator: Savings Plan",
         subtitle="Plan, grow and track your ETFs",
-        promo="See how your ETF savings plan grows, reach your goal, plan your payout and track your real portfolio – all calculated on your device.",
+        promo="See how your ETF savings plan grows, reach your goal, plan your payout and track your real portfolio, all calculated on your device.",
         keywords="etf,savings plan,compound interest,investment,portfolio,stocks,retirement,fire,withdrawal,dividends",
-        description="""Plan your ETF savings with clarity. ETF Calculator shows how your money grows with compound interest, how long it takes to reach your goal and how long your savings last when you start paying yourself out. Everything is calculated on your device – no account needed.
+        description="""Plan your ETF savings with clarity. ETF Calculator shows how your money grows with compound interest, how long it takes to reach your goal and how long your savings last when you start paying yourself out. Everything is calculated on your device, and you don't need an account.
 
 SEE YOUR MONEY GROW
 • Initial investment, monthly savings, yearly return and duration
@@ -105,7 +105,7 @@ SEE YOUR MONEY GROW
 • Purchasing power: see your result in today's money
 
 REACH YOUR GOAL
-Enter the amount you want to reach and see how much you need to save each month – or how many years it takes.
+Enter the amount you want to reach and see how much you need to save each month, or how many years it takes.
 
 PLAN YOUR PAYOUT
 Find out how long your savings last with monthly withdrawals, or how much you can withdraw so they last for life.
@@ -127,9 +127,9 @@ Widgets for the Home Screen, Siri and Shortcuts, and iCloud sync between your de
     "de": dict(
         name="ETF-Rechner: Sparplan & Depot",
         subtitle="ETFs planen, wachsen, verfolgen",
-        promo="Sieh, wie dein ETF-Sparplan wächst, erreiche dein Ziel, plane deine Entnahme und verfolge dein echtes Depot – alles auf deinem Gerät berechnet.",
+        promo="Sieh, wie dein ETF-Sparplan wächst, erreiche dein Ziel, plane deine Entnahme und verfolge dein echtes Depot. Alles wird auf deinem Gerät berechnet.",
         keywords="etf,sparplan,zinseszins,geldanlage,depot,aktien,rente,altersvorsorge,entnahme,vorabpauschale",
-        description="""Plane deinen ETF-Sparplan mit klarem Blick. Der ETF-Rechner zeigt, wie dein Geld mit Zinseszins wächst, wie lange du bis zu deinem Ziel brauchst und wie lange dein Vermögen reicht, wenn du dir später etwas auszahlst. Alles wird auf deinem Gerät berechnet – ganz ohne Konto.
+        description="""Plane deinen ETF-Sparplan mit klarem Blick. Der ETF-Rechner zeigt, wie dein Geld mit Zinseszins wächst, wie lange du bis zu deinem Ziel brauchst und wie lange dein Vermögen reicht, wenn du dir später etwas auszahlst. Alles wird auf deinem Gerät berechnet, ein Konto brauchst du nicht.
 
 SIEH DEIN GELD WACHSEN
 • Startkapital, monatliche Sparrate, jährliche Rendite und Laufzeit
@@ -138,10 +138,10 @@ SIEH DEIN GELD WACHSEN
 • Kaufkraft: dein Ergebnis in heutigem Geld
 
 ERREICHE DEIN ZIEL
-Gib den Betrag ein, den du erreichen willst, und sieh, wie viel du monatlich sparen musst – oder wie viele Jahre es dauert.
+Gib den Betrag ein, den du erreichen willst, und sieh, wie viel du monatlich sparen musst oder wie viele Jahre es dauert.
 
 PLANE DEINE ENTNAHME
-Finde heraus, wie lange dein Vermögen bei monatlichen Entnahmen reicht – oder wie viel du entnehmen kannst, damit es ein Leben lang hält.
+Finde heraus, wie lange dein Vermögen bei monatlichen Entnahmen reicht oder wie viel du entnehmen kannst, damit es ein Leben lang hält.
 
 STRATEGIEN VERGLEICHEN
 Speichere Szenarien und vergleiche sie nebeneinander: mehr pro Monat, höhere Rendite, ein paar Jahre länger.
