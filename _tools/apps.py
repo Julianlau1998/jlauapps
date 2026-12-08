@@ -28,7 +28,7 @@ APPS = [
     dict(slug="python-editor", id=6450125642, accent="#4f8cff", group="create",
          texts=f"{DOCS}/StoreScreenshots Python Editor/App Store Texte.md",
          shots=f"{DOCS}/StoreScreenshots Python Editor/iPhone 6.9",
-         feature_screens={0: "console", 1: "turtle", 2: "notebook", 3: "examples"},
+         feature_screens={0: "console", 1: "assistant", 2: "turtle", 3: "notebook", 4: "examples", 6: "github"},
          category="DeveloperApplication", genre={"en": "Developer tools", "de": "Entwicklung"}),
     dict(slug="latex-editor", id=1621591035, accent="#f43f6b", group="create",
          texts=f"{DOCS}/StoreScreenshots LaTeX Editor/App Store Texte.md",
