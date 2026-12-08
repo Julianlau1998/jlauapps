@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>React and Vue on iPad: Run a Vite App Without npm</title>
+<meta name="description" content="Build React and Vue apps on iPad and iPhone without npm or Node.js: Vite project layout, live preview, packages, what works and what doesn&#x27;t. Get started now.">
+<link rel="canonical" href="https://jlauapps.com/guides/react-vue-on-ipad/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/react-vue-on-ipad/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/react-und-vue-auf-dem-ipad/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/react-vue-on-ipad/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="React and Vue on iPad: Run a Vite App Without npm">
+<meta property="og:description" content="Build React and Vue apps on iPad and iPhone without npm or Node.js: Vite project layout, live preview, packages, what works and what doesn&#x27;t. Get started now.">
+<meta property="og:url" content="https://jlauapps.com/guides/react-vue-on-ipad/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-react-vue-on-ipad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6448794019">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to build React and Vue apps on iPad and iPhone", "description": "Build React and Vue apps on iPad and iPhone without npm or Node.js: Vite project layout, live preview, packages, what works and what doesn't. Get started now.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/react-vue-on-ipad/", "image": "https://jlauapps.com/assets/apps/code-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Code Editor", "url": "https://jlauapps.com/code-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to build React and Vue apps on iPad and iPhone", "item": "https://jlauapps.com/guides/react-vue-on-ipad/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I run a React app on an iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in an editor that transforms JSX and resolves packages itself. Code Editor runs React projects in Vite's layout in its live preview without npm or Node.js."}}, {"@type": "Question", "name": "Does Vite run on iPad?", "acceptedAnswer": {"@type": "Answer", "text": "No. Vite needs Node.js, which iPadOS doesn't run. Code Editor reads Vite's project layout and does the transforming in the app, so a Vite project previews without the dev server."}}, {"@type": "Question", "name": "Do I need internet for React on iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Only the first time a package is loaded. Code Editor downloads npm packages from esm.sh and keeps them on the device, so after that the preview works offline."}}, {"@type": "Question", "name": "Can I open an existing React or Vue project?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, as long as it uses React or Vue 3 in Vite's layout, or is a Create React App or Vue CLI project. Next.js, Nuxt, Angular and Vue 2 projects need a computer."}}, {"@type": "Question", "name": "Will my project still work with npm on a computer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The React and Vue templates follow what npm create vite produces, so npm install && npm run dev works on a computer with the same folder."}}, {"@type": "Question", "name": "Is the React and Vue preview free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the live preview is part of the free version. Publishing to GitHub Pages, Git and Code Editor AI are part of Code Editor Pro."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#fb6b3c">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a href="/#contact">Contact</a>
+    <a class="lang" href="/de/ratgeber/react-und-vue-auf-dem-ipad/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for Code Editor</p>
+    <h1>How to build React and Vue apps on iPad and iPhone</h1>
+    <div class="guide-intro"><p>React and Vue are usually tied to a computer: you run npm install, start Vite&#x27;s dev server and open the page in a browser. None of that runs on an iPad or iPhone. That doesn&#x27;t mean you can&#x27;t write a React or Vue app there – you just need a tool that does the dev server&#x27;s job inside the app.</p><p>This guide explains why the usual setup fails on iPadOS, shows a small React and Vue example in Vite&#x27;s project layout and lists what works without npm and what still needs a computer.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/code-editor/icon.png" alt="Code Editor app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/code-editor/">Code Editor: HTML, Python, JS</a><p>Websites &amp; Scripts on the Go</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <section><h2>Why React and Vue are hard on iPad</h2><p>A React or Vue project isn&#x27;t something a browser can open directly. JSX, TypeScript and .vue files have to be turned into plain JavaScript first, and bare imports like import React from &quot;react&quot; only work once something knows where the react package lives. On a computer, Node.js, npm and Vite take care of this: npm downloads the packages into node_modules, and Vite&#x27;s dev server transforms every file as the browser asks for it.</p><p>iPadOS and iOS don&#x27;t run Node.js, and apps can&#x27;t start a terminal with npm in it. Online playgrounds help for quick experiments, but they keep your code on someone else&#x27;s server and don&#x27;t work offline. What you want on an iPad is an editor that understands a normal Vite project and does the transforming itself.</p></section><section><h2>What Code Editor does instead of npm</h2><p><a class="app-mention" href="/code-editor/">Code Editor</a> runs projects in Vite&#x27;s layout in its live preview, without npm and without a server. It transforms the files on the device as the preview loads them, the same way Vite&#x27;s dev server would. The live preview is part of the free version.</p><ul><li>.jsx, .tsx and .ts files are transformed in the app (with Sucrase).</li><li>.vue single-file components are compiled with Vue 3&#x27;s compiler, including scoped styles, &lt;script setup&gt; and TypeScript.</li><li>Imports are resolved like Vite does it: ./App finds App.jsx, @/ points to src/, index files work, and aliases from vite.config are read.</li><li>npm packages load from the esm.sh CDN in the versions listed in package.json and are kept on the device, so after the first load they work offline.</li><li>CSS imports, CSS modules, import.meta.env with VITE_ variables from .env files, Tailwind CSS and Sass/Less work too.</li><li>Errors show in the console with file and line number.</li></ul></section><section><h2>The project layout</h2><p>Keep the structure Vite uses. index.html sits at the top and loads the entry module with a script tag like &lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;&lt;/script&gt;; everything else lives in src/. package.json lists the packages and their versions. In Code Editor you get this layout from New Project › More Templates › React or Vue. The templates match what npm create vite produces, so the same folder still works with npm install &amp;&amp; npm run dev on a computer.</p><ul><li>index.html – the page with &lt;div id=&quot;root&quot;&gt;&lt;/div&gt; (Vue: id=&quot;app&quot;) and the module script</li><li>package.json – dependencies such as react and react-dom, or vue</li><li>src/main.jsx (Vue: src/main.js) – mounts the app</li><li>src/App.jsx (Vue: src/App.vue) – your first component</li><li>vite.config.js – optional; aliases from it are picked up</li></ul></section><section><h2>A React example: main.jsx</h2><p>The entry file finds the root element in index.html and renders the App component into it. The CSS import works without a bundler because the preview turns it into a style for the page.</p><pre><code>import React from &quot;react&quot;;
+import { createRoot } from &quot;react-dom/client&quot;;
+import App from &quot;./App&quot;;
+import &quot;./index.css&quot;;
+
+createRoot(document.getElementById(&quot;root&quot;)).render(
+  &lt;React.StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/React.StrictMode&gt;
+);</code></pre></section><section><h2>The component: App.jsx</h2><p>A small counter with useState. Change the button text or the start value and the preview updates while you type. The console.log line shows each click in the console, which is the quickest way to see that your handler runs.</p><pre><code>import { useState } from &quot;react&quot;;
+
+export default function App() {
+  const [count, setCount] = useState(0);
+
+  function increment() {
+    setCount(count + 1);
+    console.log(&quot;Count:&quot;, count + 1);
+  }
+
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Counter&lt;/h1&gt;
+      &lt;button onClick={increment}&gt;Clicked {count} times&lt;/button&gt;
+    &lt;/main&gt;
+  );
+}</code></pre></section><a class="guide-strip" href="/code-editor/"><img src="/assets/apps/code-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Do it with Code Editor</span><b>Learn more →</b></a><section><h2>The same counter in Vue</h2><p>In Vue the component lives in a single .vue file with template, script and style. &lt;script setup&gt; keeps it short, and the scoped style only applies to this component. src/main.js mounts it with createApp(App).mount(&quot;#app&quot;).</p><pre><code>&lt;script setup&gt;
+import { ref } from &quot;vue&quot;;
+
+const count = ref(0);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Counter&lt;/h1&gt;
+    &lt;button @click=&quot;count++&quot;&gt;Clicked {{ count }} times&lt;/button&gt;
+  &lt;/main&gt;
+&lt;/template&gt;
+
+&lt;style scoped&gt;
+button {
+  font-size: 1.1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+}
+&lt;/style&gt;</code></pre></section><section><h2>Adding npm packages without npm</h2><p>To use a library, add it to the dependencies in package.json with a version, for example &quot;react-router-dom&quot;: &quot;^6.26.0&quot;, and import it as usual. The first time the preview needs it, Code Editor downloads it from esm.sh and keeps it on the device; after that it also works without internet. A package that has never been loaded can&#x27;t load offline – the console says so instead of leaving a blank page.</p><p>Stylesheets from packages, such as Bootstrap&#x27;s CSS, can be imported like any other CSS file. Libraries that only work in Node.js, such as fs, can&#x27;t run in a browser, and the console tells you that too.</p></section><section><h2>What doesn&#x27;t run without a computer</h2><p>The preview is not a full Node.js environment. Frameworks that bring their own build system or server need a computer, and some build features have no equivalent in the preview. Code Editor says so on the page or in the console instead of showing an empty page.</p><div class="table-wrap"><table><thead><tr><th>Works in the preview</th><th>Needs a computer</th></tr></thead><tbody><tr><td>React and Vue 3 with Vite&#x27;s layout</td><td>Next.js, Nuxt, Angular, SvelteKit and Svelte, Astro</td></tr><tr><td>Create React App and Vue CLI projects (public/index.html)</td><td>Vue 2</td></tr><tr><td>ES module imports</td><td>CommonJS require()</td></tr><tr><td>Tailwind CSS, Sass, Less, CSS modules</td><td>Other Vite plugins, PostCSS beyond Tailwind and Autoprefixer</td></tr><tr><td>Packages that run in the browser</td><td>Node-only modules such as fs</td></tr></tbody></table></div></section><section><h2>Debugging and testing</h2><p>When the page stays white, look at the console first. A syntax error in a component shows up with the file and line, and tapping it jumps there. The guide to the <a href="/guides/javascript-console-iphone/">JavaScript console on iPhone</a> explains the messages you&#x27;ll see most often. For layouts, check the app at phone, tablet and computer width – <a href="/guides/responsive-website-test-iphone/">testing a responsive website on iPhone</a> shows how.</p><ul><li>Import paths are case-sensitive on most servers: ./app and ./App are different files after publishing.</li><li>Name files with JSX .jsx (or .tsx) so they&#x27;re transformed as JSX.</li><li>Use import, not require(), in your own code.</li><li>Keep package.json up to date – the preview loads the versions it lists.</li></ul></section><section><h2>Publishing your React or Vue app</h2><p>A React or Vue app has to be built before a web host can serve it. With Code Editor Pro, Publish Website does this for you: it builds the app and publishes it on GitHub Pages, and Update Website builds and publishes it again after changes. The guide to <a href="/guides/publish-website-github-pages/">publishing a website with GitHub Pages</a> walks through it step by step. Because the templates match Vite&#x27;s, you can also take the folder to a computer and run npm run build there.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/code-editor/icon.png" alt="Code Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/code-editor/">Code Editor: HTML, Python, JS</a></h2>
+        <p>New: Code Editor AI writes and changes code with you, right in your projects. Plus a live preview, a console, offline Python and 20+ languages.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/code-editor/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>Can I run a React app on an iPad?</summary><p>Yes, in an editor that transforms JSX and resolves packages itself. Code Editor runs React projects in Vite&#x27;s layout in its live preview without npm or Node.js.</p></details><details><summary>Does Vite run on iPad?</summary><p>No. Vite needs Node.js, which iPadOS doesn&#x27;t run. Code Editor reads Vite&#x27;s project layout and does the transforming in the app, so a Vite project previews without the dev server.</p></details><details><summary>Do I need internet for React on iPad?</summary><p>Only the first time a package is loaded. Code Editor downloads npm packages from esm.sh and keeps them on the device, so after that the preview works offline.</p></details><details><summary>Can I open an existing React or Vue project?</summary><p>Yes, as long as it uses React or Vue 3 in Vite&#x27;s layout, or is a Create React App or Vue CLI project. Next.js, Nuxt, Angular and Vue 2 projects need a computer.</p></details><details><summary>Will my project still work with npm on a computer?</summary><p>Yes. The React and Vue templates follow what npm create vite produces, so npm install &amp;&amp; npm run dev works on a computer with the same folder.</p></details><details><summary>Is the React and Vue preview free?</summary><p>Yes, the live preview is part of the free version. Publishing to GitHub Pages, Git and Code Editor AI are part of Code Editor Pro.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Code Editor">
+    <img src="/assets/apps/code-editor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/code-editor/">Code Editor</a>
+    <p>Websites &amp; Scripts on the Go</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/publish-website-github-pages/" style="--accent:#fb6b3c">
+  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">Code Editor</span>
+  <h3>How to publish a website for free from iPhone or iPad with GitHub Pages</h3>
+  <p>Publish a website for free from iPhone or iPad with GitHub Pages: what it costs, your address, relative links and common pitfalls. Put your site online now.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/html-on-ipad/" style="--accent:#fb6b3c">
+  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">Code Editor</span>
+  <h3>How to code HTML, CSS and JavaScript on iPad and iPhone</h3>
+  <p>Code HTML, CSS and JavaScript on iPad or iPhone: a complete example page, live preview, project folders, mobile testing and publishing. Build your page now.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/javascript-console-iphone/" style="--accent:#fb6b3c">
+  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">Code Editor</span>
+  <h3>Debugging JavaScript on iPhone: using a console</h3>
+  <p>How to see console.log and JavaScript errors on iPhone and iPad: Safari&#x27;s Web Inspector, a built-in console, the most common error messages and how to fix them.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ai-coding-assistant/" style="--accent:#fb6b3c">
+  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">Code Editor</span>
+  <h3>AI coding assistant on iPad and iPhone: Claude, ChatGPT or Gemini</h3>
+  <p>Code with AI on iPad and iPhone: Code Editor AI built in or Claude, ChatGPT and Gemini with your own key. Better prompts, reviewing changes, privacy.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6448794019" rel="noopener">
+  <img src="/assets/apps/code-editor/icon.png" alt="" width="40" height="40"><span><b>Code Editor</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/#contact">Contact</a><a href="/imprint/">Imprint</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -4187,6 +4187,1622 @@
   "modified": "2026-11-10"
  },
  {
+  "app": "code-editor",
+  "slug": {
+   "en": "publish-website-github-pages",
+   "de": "website-veroeffentlichen-github-pages"
+  },
+  "related": [
+   "git-github-ipad",
+   "react-vue-on-ipad",
+   "html-on-ipad"
+  ],
+  "modified": "2026-12-08",
+  "en": {
+   "title": "Publish a Website from iPhone or iPad with GitHub Pages",
+   "description": "Publish a website for free from iPhone or iPad with GitHub Pages: what it costs, your address, relative links and common pitfalls. Put your site online now.",
+   "h1": "How to publish a website for free from iPhone or iPad with GitHub Pages",
+   "intro": "A finished web page on your iPhone is nice, but a website only counts once other people can open it. For a static site – HTML, CSS, JavaScript and images – you don't need to rent a server: GitHub Pages hosts it for free and gives you an address you can share.\n\nThis guide explains how GitHub Pages works, what to check before you publish, how to do it from an iPhone or iPad without a computer, and how to fix the problems people run into most often.",
+   "sections": [
+    {
+     "h2": "What GitHub Pages is – and what it costs",
+     "paragraphs": [
+      "GitHub is a service for storing code in repositories, folders with a version history. GitHub Pages takes the files of a repository and serves them as a website. For a public repository this is free with a free GitHub account; Pages for private repositories needs a paid GitHub plan.",
+      "GitHub Pages only serves static files. Everything your page does has to happen in the visitor's browser: HTML, CSS, JavaScript, images, fonts. Server code such as PHP, or a database, doesn't run there. For a portfolio, a club page, a small app or a landing page that's usually all you need."
+     ],
+     "table": {
+      "head": [
+       "Repository name",
+       "Address of the website"
+      ],
+      "rows": [
+       [
+        "my-site",
+        "https://<username>.github.io/my-site/"
+       ],
+       [
+        "<username>.github.io",
+        "https://<username>.github.io/"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Check your project before you publish",
+     "paragraphs": [
+      "Most broken GitHub Pages sites work fine in the preview and fail only online. These points avoid it."
+     ],
+     "list": [
+      "index.html sits at the top level of the project – it's the start page GitHub serves.",
+      "Links are relative: style.css, script.js, images/logo.png – not /style.css.",
+      "File names match exactly, including upper and lower case. The web server treats Logo.png and logo.png as two different files.",
+      "The page has a viewport meta tag, so it doesn't look tiny on phones.",
+      "Nothing private is in the project: everything in a public repository can be read by anyone, including passwords, API keys and notes."
+     ]
+    },
+    {
+     "h2": "Why links starting with / break",
+     "paragraphs": [
+      "Your site usually lives under a subfolder of github.io, for example https://anna.github.io/my-site/. A link that starts with a slash points to the top of the domain, https://anna.github.io/, where your files aren't. The styles are missing, images don't load, and the preview on your device showed none of it. Relative links are resolved from the current page and work in both places."
+     ],
+     "code": "<!-- Breaks under /my-site/ -->\n<link rel=\"stylesheet\" href=\"/style.css\">\n<img src=\"/images/logo.png\" alt=\"Logo\">\n\n<!-- Works everywhere -->\n<link rel=\"stylesheet\" href=\"style.css\">\n<img src=\"images/logo.png\" alt=\"Logo\">"
+    },
+    {
+     "h2": "Publish from iPhone or iPad with Code Editor",
+     "paragraphs": [
+      "Normally publishing means creating a repository, committing your files with Git, pushing them and switching on Pages in GitHub's settings. In Code Editor (Pro) the app does those steps for you. Open your website project and tap the More menu (⋯) – it starts with Publish Website."
+     ],
+     "list": [
+      "Sign in with GitHub. A free account is enough; you sign in on GitHub's own page, not in a form of the app.",
+      "Choose a name for the site. It becomes the repository's name and the last part of the address.",
+      "Tap Publish. The app creates the repository, commits all files, pushes them, turns on GitHub Pages and waits until GitHub has built the site.",
+      "When it's done, you see the address. Share Link sends it by message, mail or any other app."
+     ]
+    },
+    {
+     "h2": "How long it takes",
+     "paragraphs": [
+      "Uploading is quick, but GitHub then builds and deploys the site, which takes about one to a few minutes. Code Editor waits for that and only shows the address once the site is live. If you publish by hand, a 404 right after switching on Pages is normal – wait a moment and reload."
+     ]
+    },
+    {
+     "h2": "Update or remove the website",
+     "paragraphs": [
+      "After a change, tap Update Website in the same menu: the app uploads what changed, and GitHub builds the new version. If the address still shows the old page afterwards, your browser may be showing a cached copy – reload the page or wait a minute.",
+      "Remove Website turns GitHub Pages off again, so the address no longer shows the site. Your files stay in the repository on GitHub; if you don't want them there either, delete the repository on GitHub."
+     ]
+    },
+    {
+     "h2": "React and Vue projects",
+     "paragraphs": [
+      "A React or Vue app with a package.json can't be served as it is – JSX and .vue files need to be built into plain JavaScript first. On a computer you'd run a build command. Code Editor builds such projects by itself before publishing, so Publish Website and Update Website work the same way as for a plain HTML site. More on that in the guide to [React and Vue on iPad](/guides/react-vue-on-ipad/)."
+     ]
+    },
+    {
+     "h2": "Using your own domain",
+     "paragraphs": [
+      "A github.io address is fine to start with. If you own a domain, you can point it at your site: in the repository's settings on GitHub, under Pages, enter it as custom domain and set the DNS records at your domain provider as GitHub describes. Once a custom domain is set, the site lives at the top of that domain."
+     ]
+    },
+    {
+     "h2": "Already using Git?",
+     "paragraphs": [
+      "Publish Website is meant for people who just want their site online. If you work with commits and branches, Code Editor's Source Control shows changes, history, branches, pull and push, and has a Website section for GitHub repositories as well. The guide to [Git and GitHub on iPad](/guides/git-github-ipad/) walks through it."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Is GitHub Pages really free?",
+     "a": "Yes, for public repositories with a free GitHub account. Publishing from a private repository needs a paid GitHub plan."
+    },
+    {
+     "q": "Can I publish a website from my iPhone without a computer?",
+     "a": "Yes. With Code Editor Pro, Publish Website in a website project creates the repository, uploads the files and turns on GitHub Pages directly from the iPhone or iPad."
+    },
+    {
+     "q": "Why does my published site have no styles or images?",
+     "a": "Usually because of links that start with a slash, such as /style.css, or because a file name differs in upper and lower case. Use relative links and check the spelling of every file name."
+    },
+    {
+     "q": "Can people see my code on GitHub Pages?",
+     "a": "Yes. The repository is public, so everyone can read every file in it. Never put passwords, API keys or private data into the project."
+    },
+    {
+     "q": "Can I run PHP or a database on GitHub Pages?",
+     "a": "No. GitHub Pages only serves static files. Anything that needs a server, such as PHP, a database or a login system, needs a different kind of hosting."
+    }
+   ]
+  },
+  "de": {
+   "title": "Website kostenlos veröffentlichen: GitHub Pages vom iPhone",
+   "description": "Website kostenlos vom iPhone oder iPad veröffentlichen mit GitHub Pages: Kosten, Adresse, relative Links und typische Fehler. Stell deine Seite jetzt online.",
+   "h1": "Eigene Website kostenlos vom iPhone oder iPad veröffentlichen – mit GitHub Pages",
+   "intro": "Eine fertige Webseite auf dem iPhone ist schön – zur Website wird sie aber erst, wenn andere sie aufrufen können. Für eine statische Seite aus HTML, CSS, JavaScript und Bildern musst du keinen Server mieten: GitHub Pages stellt sie kostenlos online und gibt dir eine Adresse, die du teilen kannst.\n\nHier erfährst du, wie GitHub Pages funktioniert, was du vor dem Veröffentlichen prüfen solltest, wie es ganz ohne Computer vom iPhone oder iPad aus klappt und wie du die häufigsten Probleme löst.",
+   "sections": [
+    {
+     "h2": "Was GitHub Pages ist – und was es kostet",
+     "paragraphs": [
+      "GitHub ist ein Dienst, auf dem Code in Repositorys liegt – Ordnern mit Versionsgeschichte. GitHub Pages nimmt die Dateien eines Repositorys und liefert sie als Website aus. Für ein öffentliches Repository ist das mit einem kostenlosen GitHub-Konto gratis; für private Repositorys brauchst du einen kostenpflichtigen GitHub-Tarif.",
+      "GitHub Pages liefert nur statische Dateien aus. Alles, was deine Seite tut, muss im Browser der Besucher passieren: HTML, CSS, JavaScript, Bilder, Schriften. Servercode wie PHP oder eine Datenbank laufen dort nicht. Für ein Portfolio, eine Vereinsseite, eine kleine App oder eine Landingpage reicht das meistens völlig."
+     ],
+     "table": {
+      "head": [
+       "Name des Repositorys",
+       "Adresse der Website"
+      ],
+      "rows": [
+       [
+        "meine-seite",
+        "https://<benutzername>.github.io/meine-seite/"
+       ],
+       [
+        "<benutzername>.github.io",
+        "https://<benutzername>.github.io/"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Prüf dein Projekt vor dem Veröffentlichen",
+     "paragraphs": [
+      "Die meisten kaputten GitHub-Pages-Seiten funktionieren in der Vorschau einwandfrei und scheitern erst online. Mit diesen Punkten passiert dir das nicht."
+     ],
+     "list": [
+      "index.html liegt auf der obersten Ebene des Projekts – das ist die Startseite, die GitHub ausliefert.",
+      "Links sind relativ: style.css, script.js, images/logo.png – nicht /style.css.",
+      "Dateinamen stimmen genau, auch bei Groß- und Kleinschreibung. Für den Webserver sind Logo.png und logo.png zwei verschiedene Dateien.",
+      "Die Seite hat ein viewport-Meta-Tag, damit sie auf Handys nicht winzig aussieht.",
+      "Nichts Privates steckt im Projekt: Alles in einem öffentlichen Repository kann jeder lesen – auch Passwörter, API-Schlüssel und Notizen."
+     ]
+    },
+    {
+     "h2": "Warum Links mit / am Anfang nicht funktionieren",
+     "paragraphs": [
+      "Deine Seite liegt meist in einem Unterordner von github.io, zum Beispiel unter https://anna.github.io/meine-seite/. Ein Link, der mit einem Schrägstrich beginnt, zeigt auf den Anfang der Domain, also https://anna.github.io/ – und dort liegen deine Dateien nicht. Die Styles fehlen, Bilder laden nicht, und in der Vorschau auf deinem Gerät war davon nichts zu sehen. Relative Links werden von der aktuellen Seite aus aufgelöst und funktionieren an beiden Orten."
+     ],
+     "code": "<!-- Funktioniert unter /meine-seite/ nicht -->\n<link rel=\"stylesheet\" href=\"/style.css\">\n<img src=\"/images/logo.png\" alt=\"Logo\">\n\n<!-- Funktioniert überall -->\n<link rel=\"stylesheet\" href=\"style.css\">\n<img src=\"images/logo.png\" alt=\"Logo\">"
+    },
+    {
+     "h2": "Vom iPhone oder iPad aus veröffentlichen mit Code Editor",
+     "paragraphs": [
+      "Normalerweise heißt Veröffentlichen: ein Repository anlegen, die Dateien mit Git committen, pushen und in den GitHub-Einstellungen Pages einschalten. In Code Editor (Pro) übernimmt die App diese Schritte für dich. Öffne dein Website-Projekt und tippe auf das Mehr-Menü (⋯) – ganz oben steht „Website veröffentlichen“."
+     ],
+     "list": [
+      "Melde dich bei GitHub an. Ein kostenloses Konto reicht; die Anmeldung läuft auf GitHubs eigener Seite, nicht in einem Formular der App.",
+      "Wähle einen Namen für die Seite. Er wird zum Namen des Repositorys und zum letzten Teil der Adresse.",
+      "Tippe auf „Veröffentlichen“. Die App legt das Repository an, committet alle Dateien, pusht sie, schaltet GitHub Pages ein und wartet, bis GitHub die Seite gebaut hat.",
+      "Danach siehst du die Adresse. Mit „Link teilen“ schickst du sie per Nachricht, Mail oder über jede andere App."
+     ]
+    },
+    {
+     "h2": "Wie lange es dauert",
+     "paragraphs": [
+      "Das Hochladen geht schnell, danach baut GitHub die Seite und stellt sie bereit – das dauert etwa eine bis ein paar Minuten. Code Editor wartet darauf und zeigt die Adresse erst, wenn die Seite online ist. Veröffentlichst du von Hand, ist ein 404 direkt nach dem Einschalten von Pages normal: kurz warten und neu laden."
+     ]
+    },
+    {
+     "h2": "Website aktualisieren oder entfernen",
+     "paragraphs": [
+      "Nach einer Änderung tippst du im selben Menü auf „Website aktualisieren“: Die App lädt hoch, was sich geändert hat, und GitHub baut die neue Version. Zeigt die Adresse danach noch die alte Seite, hat dein Browser vermutlich eine zwischengespeicherte Kopie – lad die Seite neu oder warte eine Minute.",
+      "„Website entfernen“ schaltet GitHub Pages wieder aus, die Adresse zeigt deine Seite dann nicht mehr. Deine Dateien bleiben im Repository auf GitHub; willst du sie auch dort nicht mehr haben, lösch das Repository auf GitHub."
+     ]
+    },
+    {
+     "h2": "React- und Vue-Projekte",
+     "paragraphs": [
+      "Eine React- oder Vue-App mit package.json lässt sich nicht einfach so ausliefern – JSX- und .vue-Dateien müssen erst in normales JavaScript übersetzt werden. Am Computer startest du dafür einen Build-Befehl. Code Editor baut solche Projekte vor dem Veröffentlichen selbst, „Website veröffentlichen“ und „Website aktualisieren“ funktionieren also genauso wie bei einer reinen HTML-Seite. Mehr dazu in der Anleitung zu [React und Vue auf dem iPad](/de/ratgeber/react-und-vue-auf-dem-ipad/)."
+     ]
+    },
+    {
+     "h2": "Eine eigene Domain verwenden",
+     "paragraphs": [
+      "Für den Anfang reicht eine github.io-Adresse. Hast du eine eigene Domain, kannst du sie auf deine Seite zeigen lassen: In den Einstellungen des Repositorys auf GitHub trägst du sie unter Pages als Custom Domain ein und setzt bei deinem Domain-Anbieter die DNS-Einträge, die GitHub beschreibt. Mit eigener Domain liegt die Seite dann direkt am Anfang dieser Domain."
+     ]
+    },
+    {
+     "h2": "Du arbeitest schon mit Git?",
+     "paragraphs": [
+      "„Website veröffentlichen“ ist für alle gedacht, die ihre Seite einfach online haben wollen. Arbeitest du mit Commits und Branches, zeigt dir die „Quellcodeverwaltung“ in Code Editor Änderungen, Verlauf, Branches, Pull und Push – mit einem eigenen Website-Bereich für GitHub-Repositorys. Wie das geht, erklärt die Anleitung zu [Git und GitHub auf dem iPad](/de/ratgeber/git-und-github-auf-dem-ipad/)."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Ist GitHub Pages wirklich kostenlos?",
+     "a": "Ja, für öffentliche Repositorys mit einem kostenlosen GitHub-Konto. Willst du aus einem privaten Repository veröffentlichen, brauchst du einen kostenpflichtigen GitHub-Tarif."
+    },
+    {
+     "q": "Kann ich eine Website ohne Computer vom iPhone aus veröffentlichen?",
+     "a": "Ja. Mit Code Editor Pro legt „Website veröffentlichen“ in einem Website-Projekt das Repository an, lädt die Dateien hoch und schaltet GitHub Pages ein – direkt vom iPhone oder iPad."
+    },
+    {
+     "q": "Warum fehlen auf meiner veröffentlichten Seite Styles oder Bilder?",
+     "a": "Meist wegen Links, die mit einem Schrägstrich beginnen, etwa /style.css, oder weil ein Dateiname sich in Groß- und Kleinschreibung unterscheidet. Nutze relative Links und prüf die Schreibweise jeder Datei."
+    },
+    {
+     "q": "Können andere meinen Code auf GitHub Pages sehen?",
+     "a": "Ja. Das Repository ist öffentlich, also kann jeder jede Datei darin lesen. Pack nie Passwörter, API-Schlüssel oder private Daten ins Projekt."
+    },
+    {
+     "q": "Kann ich auf GitHub Pages PHP oder eine Datenbank nutzen?",
+     "a": "Nein. GitHub Pages liefert nur statische Dateien aus. Alles, was einen Server braucht – PHP, eine Datenbank oder ein Login-System –, braucht eine andere Art von Hosting."
+    }
+   ]
+  }
+ },
+ {
+  "app": "code-editor",
+  "slug": {
+   "en": "open-html-file-iphone",
+   "de": "html-datei-auf-dem-iphone-oeffnen"
+  },
+  "related": [
+   "html-on-ipad",
+   "javascript-console-iphone",
+   "publish-website-github-pages"
+  ],
+  "modified": "2026-12-08",
+  "en": {
+   "title": "Open an HTML File on iPhone: View, Preview & Edit It",
+   "description": "Open an HTML file on iPhone or iPad: where it lands, why styles and images go missing, how to view the page and its code and edit it. Open your file now.",
+   "h1": "How to open, view and edit an HTML file on iPhone and iPad",
+   "intro": "Someone sends you an HTML file, or you download one in Safari, and then you're stuck: tapping it shows a plain page or nothing useful, and there's no obvious way to see or change the code. iPhone and iPad handle HTML files, but not in the way a computer with a browser and a text editor does.\n\nThis guide shows where HTML files end up, what the Files app can and can't show, why a page often loses its styles and pictures, and how to view the rendered page and the code side by side and edit it.",
+   "sections": [
+    {
+     "h2": "Where HTML files end up on iPhone",
+     "paragraphs": [
+      "An HTML file is a plain text file with the extension .html or .htm. How you get to it depends on where it came from."
+     ],
+     "list": [
+      "Mail: the file is an attachment. Tap and hold it, or open it and use the share button to save it to the Files app or send it to another app.",
+      "Messages and AirDrop: AirDropped files usually go to the Files app's Downloads folder; in Messages you save the attachment the same way as in Mail.",
+      "Safari downloads: they land in the Files app, in the Downloads folder (on iPhone or in iCloud Drive, depending on your Safari settings).",
+      "A whole website often comes as a .zip file. Tap it in the Files app and it unpacks into a folder next to it."
+     ]
+    },
+    {
+     "h2": "A quick look with the Files app",
+     "paragraphs": [
+      "Tapping an HTML file in the Files app opens a preview (Quick Look). For simple files it often shows the page's text and layout, which is enough to read what's in it.",
+      "The preview has limits, though: you can't edit anything, you don't see the code, and styles, scripts and images from other files are often missing. Safari doesn't help much either, because it can't easily open a local file from the Files app the way a desktop browser opens a file from disk."
+     ]
+    },
+    {
+     "h2": "Why styles and images go missing",
+     "paragraphs": [
+      "Most pages aren't a single file. The HTML only points to its style sheet, its scripts and its pictures, usually with relative paths like these:",
+      "A browser looks for these files relative to the HTML file. If you only have index.html, or the files sit in different folders, the page shows up as unstyled text without pictures. So for a whole website, keep the folder together: unzip the .zip and open the folder, not just the single file. File names must match exactly, including upper and lower case."
+     ],
+     "code": "<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"script.js\"></script>\n<img src=\"images/logo.png\" alt=\"Logo\">"
+    },
+    {
+     "h2": "Open a single HTML file in Code Editor",
+     "paragraphs": [
+      "To see the code and the page together, open the file in an editor with a preview. In Code Editor you use the Open menu on the home screen and choose Open File… to pick the file in the Files app. From Mail or another app you can also send the file to Code Editor through the share sheet.",
+      "The code opens with syntax highlighting, and the eye button shows the rendered page – below the code on iPhone, beside it on iPad and Mac. No account is needed, and it works offline."
+     ]
+    },
+    {
+     "h2": "Open a whole website as a project",
+     "paragraphs": [
+      "If the page belongs to a folder with CSS, JavaScript and images, open the folder instead. Code Editor then loads the other files like a web server would, so styles and pictures appear in the preview."
+     ],
+     "table": {
+      "head": [
+       "What you have",
+       "How to open it"
+      ],
+      "rows": [
+       [
+        "A single .html file",
+        "Open File… (or the share sheet from Mail and other apps)"
+       ],
+       [
+        "A folder in Files or iCloud Drive",
+        "Open Folder… – edits the original where it is"
+       ],
+       [
+        "A folder you want to copy into the app",
+        "Import Folder… (Pro)"
+       ],
+       [
+        "A .zip file",
+        "Unzip it in the Files app and use Open Folder…, or ZIP import (Pro)"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Edit the file and see the result",
+     "paragraphs": [
+      "Once the file is open, edit it like any text. The live preview updates while you type, so you see right away whether a heading changed or a color is right. Changes are saved automatically.",
+      "If something on the page doesn't work, look at the console: it shows console.log output, warnings and errors with their line number, and tapping an error jumps to that line. The guide to the [JavaScript console on iPhone](/guides/javascript-console-iphone/) explains the most common messages. To build a page from scratch instead, see [HTML on iPad](/guides/html-on-ipad/)."
+     ],
+     "list": [
+      "Check the head first: a missing viewport meta tag makes the page tiny on phones.",
+      "Look at the paths of the link, script and img tags if something doesn't load.",
+      "Change one thing at a time and watch the preview."
+     ]
+    },
+    {
+     "h2": "Send the edited file back",
+     "paragraphs": [
+      "When you're done, use Share to send the file by Mail, Messages or AirDrop, or to save it to another app. If someone only needs the code, for example to paste it into a website builder or a forum post, Copy Code puts the whole text on the clipboard. To put a finished page online, the guide to [publishing a website on GitHub Pages](/guides/publish-website-github-pages/) walks you through it."
+     ]
+    },
+    {
+     "h2": "Viewing the source of a web page",
+     "paragraphs": [
+      "Opening an HTML file you have is different from looking at the code of a page on the web. Safari on iPhone and iPad has no view-source option. On a Mac, Safari shows a page's source once the Develop menu is turned on in its settings, and other desktop browsers have a View Page Source command.",
+      "Keep in mind that the source you see this way is only the HTML the server sends. Many modern sites build their content with JavaScript, so the source may look almost empty compared with the page you see."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "How do I open an HTML file on iPhone?",
+     "a": "Save it to the Files app and tap it for a quick preview. To see the code and edit it, open it in an editor app such as Code Editor, either with its Open menu or through the share sheet."
+    },
+    {
+     "q": "Why does my HTML file show up without styles or pictures?",
+     "a": "The CSS, scripts and images are separate files that the HTML refers to with relative paths. If they aren't in the same folder structure, they can't load. Unzip the whole website and open the folder, not just the HTML file."
+    },
+    {
+     "q": "Can I edit an HTML file on iPad?",
+     "a": "Yes. HTML is plain text, so any code editor can change it. In Code Editor the preview sits beside the code on iPad and updates while you type, and changes are saved automatically."
+    },
+    {
+     "q": "Can Safari on iPhone show a page's source code?",
+     "a": "No, Safari on iPhone and iPad has no view-source command. On a Mac you can show a page's source in Safari after turning on the Develop menu, or in other desktop browsers."
+    },
+    {
+     "q": "Can I open an HTML file from Mail without saving it first?",
+     "a": "Yes. Open the attachment, tap the share button and choose Code Editor. The file then opens with the code and the preview."
+    }
+   ]
+  },
+  "de": {
+   "title": "HTML-Datei auf dem iPhone öffnen, ansehen und bearbeiten",
+   "description": "HTML-Datei auf iPhone oder iPad öffnen: wo sie landet, warum Styles und Bilder fehlen und wie du Seite und Code ansiehst und bearbeitest. Öffne deine Datei!",
+   "h1": "HTML-Datei auf iPhone und iPad öffnen, ansehen und bearbeiten",
+   "intro": "Jemand schickt dir eine HTML-Datei oder du lädst eine in Safari herunter – und dann geht es nicht weiter: Ein Tipp darauf zeigt eine schlichte Seite oder gar nichts Brauchbares, und wie man den Code sieht oder ändert, ist nicht offensichtlich. iPhone und iPad können mit HTML-Dateien umgehen, nur anders als ein Computer mit Browser und Texteditor.\n\nHier erfährst du, wo HTML-Dateien landen, was die Dateien-App zeigen kann und was nicht, warum einer Seite oft Styles und Bilder fehlen und wie du Seite und Code nebeneinander ansiehst und bearbeitest.",
+   "sections": [
+    {
+     "h2": "Wo HTML-Dateien auf dem iPhone landen",
+     "paragraphs": [
+      "Eine HTML-Datei ist eine einfache Textdatei mit der Endung .html oder .htm. Wie du an sie herankommst, hängt davon ab, woher sie stammt."
+     ],
+     "list": [
+      "Mail: Die Datei ist ein Anhang. Halte ihn gedrückt oder öffne ihn und sichere ihn über den Teilen-Button in der Dateien-App oder schick ihn an eine andere App.",
+      "Nachrichten und AirDrop: Per AirDrop empfangene Dateien landen meist im Ordner „Downloads“ der Dateien-App; in Nachrichten sicherst du den Anhang genauso wie in Mail.",
+      "Downloads in Safari: Sie landen in der Dateien-App im Ordner „Downloads“ – je nach Safari-Einstellung auf dem iPhone oder in iCloud Drive.",
+      "Eine ganze Website kommt oft als .zip-Datei. Tipp sie in der Dateien-App an, dann wird sie in einen Ordner daneben entpackt."
+     ]
+    },
+    {
+     "h2": "Ein schneller Blick mit der Dateien-App",
+     "paragraphs": [
+      "Tippst du in der Dateien-App auf eine HTML-Datei, öffnet sich eine Vorschau (Quick Look). Bei einfachen Dateien zeigt sie oft Text und Aufbau der Seite – genug, um zu lesen, was drinsteht.",
+      "Die Vorschau hat aber Grenzen: Du kannst nichts bearbeiten, siehst den Code nicht, und Styles, Skripte und Bilder aus anderen Dateien fehlen häufig. Safari hilft hier auch kaum weiter, weil es eine lokale Datei aus der Dateien-App nicht so einfach öffnen kann wie ein Desktop-Browser eine Datei von der Festplatte."
+     ]
+    },
+    {
+     "h2": "Warum Styles und Bilder fehlen",
+     "paragraphs": [
+      "Die meisten Seiten bestehen nicht aus einer einzigen Datei. Das HTML verweist nur auf Stylesheet, Skripte und Bilder, meist mit relativen Pfaden wie diesen:",
+      "Der Browser sucht diese Dateien relativ zur HTML-Datei. Hast du nur die index.html oder liegen die Dateien in verschiedenen Ordnern, erscheint die Seite als ungestalteter Text ohne Bilder. Halte bei einer ganzen Website deshalb den Ordner zusammen: Entpack die .zip-Datei und öffne den Ordner, nicht nur die einzelne Datei. Die Dateinamen müssen genau stimmen, auch bei Groß- und Kleinschreibung."
+     ],
+     "code": "<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"script.js\"></script>\n<img src=\"images/logo.png\" alt=\"Logo\">"
+    },
+    {
+     "h2": "Eine einzelne HTML-Datei in Code Editor öffnen",
+     "paragraphs": [
+      "Um Code und Seite zusammen zu sehen, öffnest du die Datei in einem Editor mit Vorschau. In Code Editor wählst du im Öffnen-Menü auf dem Startbildschirm „Datei öffnen …“ und suchst die Datei in der Dateien-App aus. Aus Mail oder einer anderen App kannst du die Datei auch über das Teilen-Menü an Code Editor schicken.",
+      "Der Code erscheint mit Syntaxhervorhebung, und der Augen-Button zeigt die fertige Seite – auf dem iPhone unter dem Code, auf iPad und Mac daneben. Ein Konto brauchst du nicht, und es klappt auch offline."
+     ]
+    },
+    {
+     "h2": "Eine ganze Website als Projekt öffnen",
+     "paragraphs": [
+      "Gehört die Seite zu einem Ordner mit CSS, JavaScript und Bildern, öffnest du besser gleich den Ordner. Code Editor lädt die anderen Dateien dann wie ein Webserver, sodass Styles und Bilder in der Vorschau erscheinen."
+     ],
+     "table": {
+      "head": [
+       "Was du hast",
+       "So öffnest du es"
+      ],
+      "rows": [
+       [
+        "Eine einzelne .html-Datei",
+        "„Datei öffnen …“ (oder das Teilen-Menü aus Mail und anderen Apps)"
+       ],
+       [
+        "Einen Ordner in Dateien oder iCloud Drive",
+        "„Ordner öffnen …“ – bearbeitet das Original dort, wo es liegt"
+       ],
+       [
+        "Einen Ordner, den du in die App kopieren willst",
+        "„Ordner importieren …“ (Pro)"
+       ],
+       [
+        "Eine .zip-Datei",
+        "In der Dateien-App entpacken und „Ordner öffnen …“ nutzen oder ZIP-Import (Pro)"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Die Datei bearbeiten und das Ergebnis sehen",
+     "paragraphs": [
+      "Ist die Datei offen, bearbeitest du sie wie jeden Text. Die Live-Vorschau aktualisiert sich beim Tippen, du siehst also sofort, ob sich eine Überschrift geändert hat oder eine Farbe passt. Änderungen werden automatisch gespeichert.",
+      "Funktioniert etwas auf der Seite nicht, schau in die Konsole: Sie zeigt Ausgaben von console.log, Warnungen und Fehler mit Zeilennummer, und ein Tipp auf einen Fehler springt zur passenden Zeile. Die häufigsten Meldungen erklärt die Anleitung zur [JavaScript-Konsole auf dem iPhone](/de/ratgeber/javascript-konsole-iphone/). Willst du lieber selbst eine Seite von Grund auf bauen, lies [HTML auf dem iPad programmieren](/de/ratgeber/html-auf-dem-ipad-programmieren/)."
+     ],
+     "list": [
+      "Prüf zuerst den head: Fehlt das viewport-Meta-Tag, wirkt die Seite auf dem Handy winzig.",
+      "Lädt etwas nicht, schau dir die Pfade in den link-, script- und img-Tags an.",
+      "Ändere immer nur eine Sache und beobachte die Vorschau."
+     ]
+    },
+    {
+     "h2": "Die bearbeitete Datei zurückschicken",
+     "paragraphs": [
+      "Bist du fertig, schickst du die Datei über „Teilen“ per Mail, Nachrichten oder AirDrop oder sicherst sie in einer anderen App. Braucht jemand nur den Code, etwa zum Einfügen in einen Baukasten oder einen Forenbeitrag, legt „Code kopieren“ den ganzen Text in die Zwischenablage. Wie du eine fertige Seite online stellst, zeigt die Anleitung [Website auf GitHub Pages veröffentlichen](/de/ratgeber/website-veroeffentlichen-github-pages/)."
+     ]
+    },
+    {
+     "h2": "Den Quelltext einer Webseite ansehen",
+     "paragraphs": [
+      "Eine HTML-Datei zu öffnen, die du hast, ist etwas anderes, als den Code einer Seite im Netz anzusehen. Safari auf iPhone und iPad hat keine Funktion zum Anzeigen des Quelltexts. Auf dem Mac zeigt Safari ihn, sobald du in den Einstellungen das Menü „Entwickler“ eingeschaltet hast, und andere Desktop-Browser haben einen Befehl wie „Seitenquelltext anzeigen“.",
+      "Bedenke: Was du so siehst, ist nur das HTML, das der Server schickt. Viele moderne Seiten bauen ihren Inhalt erst mit JavaScript auf – der Quelltext wirkt dann fast leer im Vergleich zur Seite, die du siehst."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Wie öffne ich eine HTML-Datei auf dem iPhone?",
+     "a": "Sichere sie in der Dateien-App und tipp sie für eine schnelle Vorschau an. Um den Code zu sehen und zu bearbeiten, öffnest du sie in einer Editor-App wie Code Editor – über deren Öffnen-Menü oder das Teilen-Menü."
+    },
+    {
+     "q": "Warum fehlen meiner HTML-Datei Styles und Bilder?",
+     "a": "CSS, Skripte und Bilder sind eigene Dateien, auf die das HTML mit relativen Pfaden verweist. Liegen sie nicht in derselben Ordnerstruktur, können sie nicht laden. Entpack die ganze Website und öffne den Ordner, nicht nur die HTML-Datei."
+    },
+    {
+     "q": "Kann ich eine HTML-Datei auf dem iPad bearbeiten?",
+     "a": "Ja. HTML ist einfacher Text, jeder Code-Editor kann ihn ändern. In Code Editor steht die Vorschau auf dem iPad neben dem Code und aktualisiert sich beim Tippen; Änderungen werden automatisch gespeichert."
+    },
+    {
+     "q": "Kann Safari auf dem iPhone den Quelltext einer Seite zeigen?",
+     "a": "Nein, Safari auf iPhone und iPad hat dafür keinen Befehl. Auf dem Mac kannst du den Quelltext in Safari anzeigen, nachdem du das Menü „Entwickler“ eingeschaltet hast, oder einen anderen Desktop-Browser nutzen."
+    },
+    {
+     "q": "Kann ich eine HTML-Datei aus Mail öffnen, ohne sie vorher zu sichern?",
+     "a": "Ja. Öffne den Anhang, tipp auf den Teilen-Button und wähl Code Editor. Die Datei öffnet sich dann mit Code und Vorschau."
+    }
+   ]
+  }
+ },
+ {
+  "app": "code-editor",
+  "slug": {
+   "en": "git-github-ipad",
+   "de": "git-und-github-auf-dem-ipad"
+  },
+  "related": [
+   "publish-website-github-pages",
+   "html-on-ipad",
+   "ai-coding-assistant"
+  ],
+  "modified": "2026-12-08",
+  "en": {
+   "title": "Git on iPad & iPhone: Clone, Commit, Push to GitHub",
+   "description": "Use Git and GitHub on iPad and iPhone: clone, commit, push and pull, work with branches and resolve merge conflicts, explained for beginners. Get started now.",
+   "h1": "Git and GitHub on iPad and iPhone: clone, commit, push and merge",
+   "intro": "Git keeps the history of your code: every saved step, every experiment on a side branch, and a copy on GitHub that other devices and people can pick up. For a long time that meant a terminal on a computer. Today you can do the everyday Git work on an iPad or iPhone too.\n\nThis guide explains the Git basics in plain words – repository, commit, push and pull, branches, merging and conflicts – and walks through a typical workflow on a touch device, from cloning a repository to finishing a merge.",
+   "sections": [
+    {
+     "h2": "Git in five minutes: the words you need",
+     "paragraphs": [
+      "Git is a version control system. It doesn't store a copy of your folder every time you save; it stores snapshots you choose to make, each with a short message. GitHub is a website that hosts Git repositories, so your history lives in a second place and others can work on it with you.",
+      "These are the terms you'll meet everywhere:"
+     ],
+     "list": [
+      "Repository (repo) – a project folder that Git tracks, including its whole history.",
+      "Commit – a snapshot of your changes with a message such as \"Add contact form\".",
+      "Remote / origin – the copy of the repository on a server; origin is the usual name for the one you cloned from.",
+      "Push – send your new commits to the remote. Pull – fetch the remote's new commits and add them to your copy.",
+      "Branch – a separate line of work, for example a new feature, without touching main.",
+      "Merge – bring the commits of one branch into another.",
+      "Conflict – both sides changed the same lines differently, and Git can't decide which version is right.",
+      ".gitignore – a list of files Git should leave out, such as build output or system files."
+     ]
+    },
+    {
+     "h2": "Git on iPad and iPhone: what's possible",
+     "paragraphs": [
+      "iOS has no terminal, so you can't install the git command line tool. What you need instead is an app that has Git built in. Code Editor includes libgit2, the Git library many desktop tools use, so cloning, committing, branching, merging, pushing and pulling all happen on the device (Git and GitHub are part of Code Editor Pro).",
+      "One limit to know: Code Editor talks to GitHub over HTTPS only. SSH keys aren't supported, so you sign in with your GitHub account instead. Public repositories can be cloned without signing in at all."
+     ]
+    },
+    {
+     "h2": "Clone a repository from GitHub",
+     "paragraphs": [
+      "Cloning copies a repository with its whole history onto your device. In Code Editor open the Open menu and choose \"Clone from GitHub…\". Paste the address of a repository, for example https://github.com/user/project – or sign in with GitHub and pick one of your own repositories from the list.",
+      "Signing in happens on GitHub's own page, so the app never sees your password; the access token is stored in the Keychain. The clone becomes a project with a file list, tabs and search, like any other folder."
+     ],
+     "list": [
+      "Clones always go to the app's local Projects folder, not to iCloud Drive.",
+      "The reason: Git keeps many small files in its .git folder, and iCloud syncing them in the background can damage a repository. Git is already your sync – push on one device, pull on the other.",
+      "If a repository does sit in iCloud Drive, Code Editor shows a warning in Source Control."
+     ]
+    },
+    {
+     "h2": "The everyday loop: change, commit, push",
+     "paragraphs": [
+      "In a project, open the More menu and choose \"Source Control\" (on the Mac there's also a Source Control menu, ⌥⌘C). It lists every changed file; tap one to see its diff – removed lines in red, added lines in green. Type a commit message in the field at the bottom and commit. If you can't think of a message, the ✨ button suggests a one-line message from Code Editor AI based on your changes.",
+      "Push sends your commits to GitHub. Before it does, Code Editor shows a review of the outgoing commits and the files they change, so you see exactly what goes online. Arrows next to the branch name tell you how many commits you are ahead of or behind the remote; Pull brings the remote's new commits down.",
+      "A good habit, on any device:"
+     ],
+     "list": [
+      "Pull before you start working, especially if you also use a computer.",
+      "Commit small, related changes with a message that says what changed and why.",
+      "Push when a piece of work is done, so the other devices can pull it.",
+      "Check the history in Source Control to see what happened and when."
+     ]
+    },
+    {
+     "h2": "Working with branches",
+     "paragraphs": [
+      "A branch lets you try something without risking the working version on main. Create one for a feature, commit there, and merge it back into main when it's ready – or delete it if the idea didn't work out.",
+      "Code Editor's branch menu in Source Control switches branches, creates new ones, checks out branches that exist only on GitHub (remote branches) and merges another branch into the current one. If you switch with uncommitted changes, the app asks first: discard the changes, or take them along to the other branch. Plain Git takes them along silently, which often surprises people when the same edits suddenly show up on another branch."
+     ]
+    },
+    {
+     "h2": "Resolving merge conflicts",
+     "paragraphs": [
+      "A conflict happens when the same lines were changed differently on both sides – for example you edited a heading on the iPad while the computer changed it too, and then you pulled. Git marks the spot in the file like this:"
+     ],
+     "code": "<<<<<<< HEAD\n<h1>Welcome to my site</h1>\n=======\n<h1>Hello and welcome</h1>\n>>>>>>> origin/main"
+    },
+    {
+     "h2": "Conflicts in Code Editor",
+     "paragraphs": [
+      "Source Control lists the conflicted files; tap one to open it. In the editor each conflicting block is tinted – green is this device's version, blue is the other one – and a bar above the code jumps between the conflicts. For the conflict at the cursor choose \"Keep Yours\", \"Take the Other\" or \"Keep Both\", or apply the same choice to the whole file from the file's menu in Source Control.",
+      "When both versions contain something worth keeping, \"Merge with AI\" hands the file to Code Editor AI, which combines them into one version for you to check. Once no conflicts are left, Source Control says so: commit, and the merge is finished."
+     ],
+     "list": [
+      "Read both versions before choosing – the newer one isn't always the right one.",
+      "After resolving, look at the preview or run the code before you commit.",
+      "Pull often; small, frequent merges rarely conflict."
+     ]
+    },
+    {
+     "h2": "Put an existing project on GitHub",
+     "paragraphs": [
+      "A project that isn't a Git repository yet can go onto GitHub in one step. Source Control offers \"Publish on GitHub\": it creates the repository on your account, makes the first commit with a .gitignore and pushes it. If you'd rather keep everything on the device for now, turn the project into a local repository instead – you can still publish it later.",
+      "Your commits carry your GitHub name and GitHub's private noreply address, so your real email address doesn't end up in public history. You can change both in Settings › GitHub. Is your project a website? Then GitHub Pages can put it online for free – see [publishing a website with GitHub Pages](/guides/publish-website-github-pages/)."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can I use Git on an iPad without a computer?",
+     "a": "Yes, with an app that has Git built in. iOS has no terminal for the git command, but apps like Code Editor include a Git library and handle clone, commit, branches, merge, push and pull on the device itself."
+    },
+    {
+     "q": "Do I need a GitHub account to clone a repository?",
+     "a": "Not for public repositories – paste the URL and clone. For private repositories and for pushing your own commits you sign in with GitHub."
+    },
+    {
+     "q": "Does Code Editor support SSH keys?",
+     "a": "No. It connects to GitHub over HTTPS and uses your GitHub sign-in instead of SSH keys."
+    },
+    {
+     "q": "Should I keep a Git repository in iCloud Drive?",
+     "a": "Better not. iCloud syncs files in the background, and that can leave a repository's .git folder in a broken state. Keep repositories on the device and use push and pull to move work between devices."
+    },
+    {
+     "q": "What is the difference between commit and push?",
+     "a": "A commit saves a snapshot in your local repository. Push uploads your new commits to the remote, such as GitHub. Until you push, nobody else sees your commits."
+    },
+    {
+     "q": "Is Git free in Code Editor?",
+     "a": "Git and GitHub are part of Code Editor Pro. The free version lets you edit, preview and run code in projects without Git."
+    }
+   ]
+  },
+  "de": {
+   "title": "Git auf dem iPad & iPhone: Klonen, Committen, Pushen",
+   "description": "Git und GitHub auf iPad und iPhone: klonen, committen, pushen und pullen, Branches nutzen und Merge-Konflikte lösen, einfach erklärt. Jetzt loslegen!",
+   "h1": "Git und GitHub auf dem iPad und iPhone: klonen, committen, pushen, mergen",
+   "intro": "Git merkt sich die Geschichte deines Codes: jeden gespeicherten Schritt, jedes Experiment auf einem Nebenzweig und eine Kopie auf GitHub, die andere Geräte und Menschen abholen können. Lange hieß das: Terminal auf dem Computer. Heute erledigst du die tägliche Git-Arbeit auch auf dem iPad oder iPhone.\n\nDiese Anleitung erklärt die Git-Grundlagen verständlich – Repository, Commit, Push und Pull, Branches, Mergen und Konflikte – und zeigt einen typischen Ablauf auf dem Touch-Gerät, vom Klonen bis zum fertigen Merge.",
+   "sections": [
+    {
+     "h2": "Git in fünf Minuten: die wichtigsten Begriffe",
+     "paragraphs": [
+      "Git ist eine Versionsverwaltung. Es legt nicht bei jedem Speichern eine Kopie deines Ordners an, sondern speichert Momentaufnahmen, die du bewusst machst – jede mit einer kurzen Nachricht. GitHub ist eine Website, die Git-Repositorys bereitstellt: Deine Geschichte liegt so an einem zweiten Ort, und andere können mit dir daran arbeiten.",
+      "Diese Begriffe begegnen dir überall:"
+     ],
+     "list": [
+      "Repository (Repo) – ein Projektordner, den Git verfolgt, samt seiner ganzen Geschichte.",
+      "Commit – eine Momentaufnahme deiner Änderungen mit einer Nachricht wie „Kontaktformular hinzugefügt“.",
+      "Remote / origin – die Kopie des Repositorys auf einem Server; origin heißt meist die, von der du geklont hast.",
+      "Push – deine neuen Commits zum Remote schicken. Pull – die neuen Commits vom Remote holen und in deine Kopie übernehmen.",
+      "Branch – ein eigener Arbeitszweig, etwa für eine neue Funktion, ohne main anzufassen.",
+      "Merge – die Commits eines Branches in einen anderen übernehmen.",
+      "Konflikt – beide Seiten haben dieselben Zeilen unterschiedlich geändert, und Git kann nicht entscheiden, welche Fassung stimmt.",
+      ".gitignore – eine Liste von Dateien, die Git auslassen soll, etwa Build-Ergebnisse oder Systemdateien."
+     ]
+    },
+    {
+     "h2": "Git auf iPad und iPhone: Was geht?",
+     "paragraphs": [
+      "iOS hat kein Terminal, das Kommandozeilenprogramm git kannst du also nicht installieren. Du brauchst stattdessen eine App, in die Git eingebaut ist. Code Editor enthält libgit2, die Git-Bibliothek, die auch viele Desktop-Programme nutzen – Klonen, Committen, Branches, Mergen, Pushen und Pullen laufen direkt auf dem Gerät (Git und GitHub gehören zu Code Editor Pro).",
+      "Eine Einschränkung solltest du kennen: Code Editor verbindet sich nur über HTTPS mit GitHub. SSH-Schlüssel werden nicht unterstützt, du meldest dich stattdessen mit deinem GitHub-Konto an. Öffentliche Repositorys klonst du sogar ganz ohne Anmeldung."
+     ]
+    },
+    {
+     "h2": "Ein Repository von GitHub klonen",
+     "paragraphs": [
+      "Beim Klonen kopierst du ein Repository mit seiner ganzen Geschichte auf dein Gerät. Öffne in Code Editor das Öffnen-Menü und wähle „Von GitHub klonen …“. Füg die Adresse eines Repositorys ein, zum Beispiel https://github.com/user/projekt – oder melde dich bei GitHub an und wähl eines deiner eigenen Repositorys aus der Liste.",
+      "Die Anmeldung läuft auf GitHubs eigener Seite, die App sieht dein Passwort also nie; das Zugriffstoken landet im Schlüsselbund. Der Klon wird ein Projekt mit Dateiliste, Tabs und Suche wie jeder andere Ordner."
+     ],
+     "list": [
+      "Klone landen immer im lokalen Projects-Ordner der App, nicht in iCloud Drive.",
+      "Der Grund: Git legt im Ordner .git viele kleine Dateien ab, und wenn iCloud sie im Hintergrund synchronisiert, kann das Repository kaputtgehen. Git ist ja schon deine Synchronisation – auf dem einen Gerät pushen, auf dem anderen pullen.",
+      "Liegt ein Repository doch in iCloud Drive, zeigt Code Editor in der Quellcodeverwaltung eine Warnung."
+     ]
+    },
+    {
+     "h2": "Der Alltag: ändern, committen, pushen",
+     "paragraphs": [
+      "Öffne im Projekt das Mehr-Menü und wähle „Quellcodeverwaltung“ (auf dem Mac gibt es zusätzlich ein eigenes Menü dafür, ⌥⌘C). Dort siehst du alle geänderten Dateien; ein Tipp zeigt den Diff – entfernte Zeilen rot, neue grün. Unten gibst du eine Commit-Nachricht ein und committest. Fällt dir keine ein, schlägt der ✨-Button anhand deiner Änderungen eine einzeilige Nachricht von Code Editor AI vor.",
+      "Push schickt deine Commits zu GitHub. Vorher zeigt Code Editor eine Übersicht der ausgehenden Commits und der Dateien, die sie ändern – du siehst also genau, was online geht. Pfeile neben dem Branch-Namen zeigen, wie viele Commits du dem Remote voraus bist oder hinterherhängst; Pull holt die neuen Commits herunter.",
+      "Eine gute Gewohnheit, egal auf welchem Gerät:"
+     ],
+     "list": [
+      "Vor dem Arbeiten pullen, besonders wenn du auch am Computer arbeitest.",
+      "Kleine, zusammengehörige Änderungen committen, mit einer Nachricht, die sagt, was sich geändert hat und warum.",
+      "Pushen, wenn ein Stück Arbeit fertig ist, damit die anderen Geräte es holen können.",
+      "Im Verlauf der Quellcodeverwaltung nachsehen, was wann passiert ist."
+     ]
+    },
+    {
+     "h2": "Mit Branches arbeiten",
+     "paragraphs": [
+      "Ein Branch lässt dich etwas ausprobieren, ohne die funktionierende Fassung auf main zu gefährden. Leg einen für eine neue Funktion an, committe dort und merge ihn zurück in main, wenn er fertig ist – oder lösch ihn, wenn die Idee nicht aufgegangen ist.",
+      "Mit dem Branch-Menü in der Quellcodeverwaltung wechselst du Branches, legst neue an, holst Branches, die es nur auf GitHub gibt (Remote-Branches), und mergst einen anderen Branch in den aktuellen. Wechselst du mit nicht committeten Änderungen, fragt die App vorher: Änderungen verwerfen oder in den anderen Branch mitnehmen. Git selbst nimmt sie stillschweigend mit – und viele wundern sich dann, warum dieselben Änderungen plötzlich auch im anderen Branch auftauchen."
+     ]
+    },
+    {
+     "h2": "Merge-Konflikte verstehen",
+     "paragraphs": [
+      "Ein Konflikt entsteht, wenn dieselben Zeilen auf beiden Seiten unterschiedlich geändert wurden – du hast zum Beispiel auf dem iPad eine Überschrift angepasst, am Computer wurde sie auch geändert, und dann hast du gepullt. Git markiert die Stelle in der Datei so:"
+     ],
+     "code": "<<<<<<< HEAD\n<h1>Willkommen auf meiner Seite</h1>\n=======\n<h1>Hallo und willkommen</h1>\n>>>>>>> origin/main"
+    },
+    {
+     "h2": "Konflikte in Code Editor lösen",
+     "paragraphs": [
+      "Die Quellcodeverwaltung listet die betroffenen Dateien auf; ein Tipp öffnet sie. Im Editor ist jeder Konfliktblock eingefärbt – grün die Fassung von diesem Gerät, blau die andere – und eine Leiste über dem Code springt von Konflikt zu Konflikt. Für den Konflikt an der Einfügemarke wählst du „Deine Version behalten“, „Andere Version übernehmen“ oder „Beide behalten“; über das Menü der Datei in der Quellcodeverwaltung gilt die Wahl gleich für die ganze Datei.",
+      "Steckt in beiden Fassungen etwas, das du behalten willst, übergibt „Mit KI zusammenführen“ die Datei an Code Editor AI, die beide zu einer Fassung verbindet – du prüfst das Ergebnis. Sind alle Konflikte gelöst, sagt dir die Quellcodeverwaltung das: committen, und der Merge ist abgeschlossen."
+     ],
+     "list": [
+      "Lies beide Fassungen, bevor du wählst – die neuere ist nicht automatisch die richtige.",
+      "Schau dir nach dem Lösen die Vorschau an oder führ den Code aus, bevor du committest.",
+      "Pull oft: Kleine, häufige Merges führen selten zu Konflikten."
+     ]
+    },
+    {
+     "h2": "Ein bestehendes Projekt auf GitHub bringen",
+     "paragraphs": [
+      "Ein Projekt, das noch kein Git-Repository ist, kommt mit einem Schritt auf GitHub. Die Quellcodeverwaltung bietet „Auf GitHub veröffentlichen“ an: Das legt das Repository in deinem Konto an, macht den ersten Commit mit einer .gitignore und pusht ihn. Willst du erst einmal alles auf dem Gerät behalten, machst du das Projekt stattdessen zu einem lokalen Repository – veröffentlichen kannst du es später immer noch.",
+      "Deine Commits tragen deinen GitHub-Namen und GitHubs private noreply-Adresse, deine echte E-Mail-Adresse landet also nicht in einer öffentlichen Historie. Beides kannst du unter Einstellungen › GitHub ändern. Ist dein Projekt eine Website? Dann bringt GitHub Pages sie kostenlos online – mehr dazu im Ratgeber [Website mit GitHub Pages veröffentlichen](/de/ratgeber/website-veroeffentlichen-github-pages/)."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Kann ich Git auf dem iPad ohne Computer nutzen?",
+     "a": "Ja, mit einer App, in die Git eingebaut ist. iOS hat kein Terminal für den git-Befehl, aber Apps wie Code Editor bringen eine Git-Bibliothek mit und erledigen Klonen, Committen, Branches, Mergen, Pushen und Pullen direkt auf dem Gerät."
+    },
+    {
+     "q": "Brauche ich ein GitHub-Konto zum Klonen?",
+     "a": "Für öffentliche Repositorys nicht – URL einfügen und klonen. Für private Repositorys und zum Pushen eigener Commits meldest du dich bei GitHub an."
+    },
+    {
+     "q": "Unterstützt Code Editor SSH-Schlüssel?",
+     "a": "Nein. Die App verbindet sich über HTTPS mit GitHub und nutzt deine GitHub-Anmeldung statt SSH-Schlüsseln."
+    },
+    {
+     "q": "Sollte ich ein Git-Repository in iCloud Drive speichern?",
+     "a": "Lieber nicht. iCloud synchronisiert Dateien im Hintergrund, und dabei kann der .git-Ordner eines Repositorys durcheinandergeraten. Behalte Repositorys auf dem Gerät und bring Arbeit per Push und Pull auf andere Geräte."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen Commit und Push?",
+     "a": "Ein Commit speichert eine Momentaufnahme in deinem lokalen Repository. Push lädt deine neuen Commits zum Remote hoch, etwa zu GitHub. Bis du pushst, sieht niemand sonst deine Commits."
+    },
+    {
+     "q": "Ist Git in Code Editor kostenlos?",
+     "a": "Git und GitHub gehören zu Code Editor Pro. In der kostenlosen Version bearbeitest du Code in Projekten, siehst die Vorschau und führst Code aus – nur eben ohne Git."
+    }
+   ]
+  }
+ },
+ {
+  "app": "code-editor",
+  "slug": {
+   "en": "react-vue-on-ipad",
+   "de": "react-und-vue-auf-dem-ipad"
+  },
+  "related": [
+   "publish-website-github-pages",
+   "html-on-ipad",
+   "javascript-console-iphone"
+  ],
+  "modified": "2026-12-08",
+  "en": {
+   "title": "React and Vue on iPad: Run a Vite App Without npm",
+   "description": "Build React and Vue apps on iPad and iPhone without npm or Node.js: Vite project layout, live preview, packages, what works and what doesn't. Get started now.",
+   "h1": "How to build React and Vue apps on iPad and iPhone",
+   "intro": "React and Vue are usually tied to a computer: you run npm install, start Vite's dev server and open the page in a browser. None of that runs on an iPad or iPhone. That doesn't mean you can't write a React or Vue app there – you just need a tool that does the dev server's job inside the app.\n\nThis guide explains why the usual setup fails on iPadOS, shows a small React and Vue example in Vite's project layout and lists what works without npm and what still needs a computer.",
+   "sections": [
+    {
+     "h2": "Why React and Vue are hard on iPad",
+     "paragraphs": [
+      "A React or Vue project isn't something a browser can open directly. JSX, TypeScript and .vue files have to be turned into plain JavaScript first, and bare imports like import React from \"react\" only work once something knows where the react package lives. On a computer, Node.js, npm and Vite take care of this: npm downloads the packages into node_modules, and Vite's dev server transforms every file as the browser asks for it.",
+      "iPadOS and iOS don't run Node.js, and apps can't start a terminal with npm in it. Online playgrounds help for quick experiments, but they keep your code on someone else's server and don't work offline. What you want on an iPad is an editor that understands a normal Vite project and does the transforming itself."
+     ]
+    },
+    {
+     "h2": "What Code Editor does instead of npm",
+     "paragraphs": [
+      "Code Editor runs projects in Vite's layout in its live preview, without npm and without a server. It transforms the files on the device as the preview loads them, the same way Vite's dev server would. The live preview is part of the free version."
+     ],
+     "list": [
+      ".jsx, .tsx and .ts files are transformed in the app (with Sucrase).",
+      ".vue single-file components are compiled with Vue 3's compiler, including scoped styles, <script setup> and TypeScript.",
+      "Imports are resolved like Vite does it: ./App finds App.jsx, @/ points to src/, index files work, and aliases from vite.config are read.",
+      "npm packages load from the esm.sh CDN in the versions listed in package.json and are kept on the device, so after the first load they work offline.",
+      "CSS imports, CSS modules, import.meta.env with VITE_ variables from .env files, Tailwind CSS and Sass/Less work too.",
+      "Errors show in the console with file and line number."
+     ]
+    },
+    {
+     "h2": "The project layout",
+     "paragraphs": [
+      "Keep the structure Vite uses. index.html sits at the top and loads the entry module with a script tag like <script type=\"module\" src=\"/src/main.jsx\"></script>; everything else lives in src/. package.json lists the packages and their versions. In Code Editor you get this layout from New Project › More Templates › React or Vue. The templates match what npm create vite produces, so the same folder still works with npm install && npm run dev on a computer."
+     ],
+     "list": [
+      "index.html – the page with <div id=\"root\"></div> (Vue: id=\"app\") and the module script",
+      "package.json – dependencies such as react and react-dom, or vue",
+      "src/main.jsx (Vue: src/main.js) – mounts the app",
+      "src/App.jsx (Vue: src/App.vue) – your first component",
+      "vite.config.js – optional; aliases from it are picked up"
+     ]
+    },
+    {
+     "h2": "A React example: main.jsx",
+     "paragraphs": [
+      "The entry file finds the root element in index.html and renders the App component into it. The CSS import works without a bundler because the preview turns it into a style for the page."
+     ],
+     "code": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\n\ncreateRoot(document.getElementById(\"root\")).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+    },
+    {
+     "h2": "The component: App.jsx",
+     "paragraphs": [
+      "A small counter with useState. Change the button text or the start value and the preview updates while you type. The console.log line shows each click in the console, which is the quickest way to see that your handler runs."
+     ],
+     "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n\n  function increment() {\n    setCount(count + 1);\n    console.log(\"Count:\", count + 1);\n  }\n\n  return (\n    <main>\n      <h1>Counter</h1>\n      <button onClick={increment}>Clicked {count} times</button>\n    </main>\n  );\n}"
+    },
+    {
+     "h2": "The same counter in Vue",
+     "paragraphs": [
+      "In Vue the component lives in a single .vue file with template, script and style. <script setup> keeps it short, and the scoped style only applies to this component. src/main.js mounts it with createApp(App).mount(\"#app\")."
+     ],
+     "code": "<script setup>\nimport { ref } from \"vue\";\n\nconst count = ref(0);\n</script>\n\n<template>\n  <main>\n    <h1>Counter</h1>\n    <button @click=\"count++\">Clicked {{ count }} times</button>\n  </main>\n</template>\n\n<style scoped>\nbutton {\n  font-size: 1.1rem;\n  padding: 0.6rem 1.2rem;\n  border-radius: 10px;\n}\n</style>"
+    },
+    {
+     "h2": "Adding npm packages without npm",
+     "paragraphs": [
+      "To use a library, add it to the dependencies in package.json with a version, for example \"react-router-dom\": \"^6.26.0\", and import it as usual. The first time the preview needs it, Code Editor downloads it from esm.sh and keeps it on the device; after that it also works without internet. A package that has never been loaded can't load offline – the console says so instead of leaving a blank page.",
+      "Stylesheets from packages, such as Bootstrap's CSS, can be imported like any other CSS file. Libraries that only work in Node.js, such as fs, can't run in a browser, and the console tells you that too."
+     ]
+    },
+    {
+     "h2": "What doesn't run without a computer",
+     "paragraphs": [
+      "The preview is not a full Node.js environment. Frameworks that bring their own build system or server need a computer, and some build features have no equivalent in the preview. Code Editor says so on the page or in the console instead of showing an empty page."
+     ],
+     "table": {
+      "head": [
+       "Works in the preview",
+       "Needs a computer"
+      ],
+      "rows": [
+       [
+        "React and Vue 3 with Vite's layout",
+        "Next.js, Nuxt, Angular, SvelteKit and Svelte, Astro"
+       ],
+       [
+        "Create React App and Vue CLI projects (public/index.html)",
+        "Vue 2"
+       ],
+       [
+        "ES module imports",
+        "CommonJS require()"
+       ],
+       [
+        "Tailwind CSS, Sass, Less, CSS modules",
+        "Other Vite plugins, PostCSS beyond Tailwind and Autoprefixer"
+       ],
+       [
+        "Packages that run in the browser",
+        "Node-only modules such as fs"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Debugging and testing",
+     "paragraphs": [
+      "When the page stays white, look at the console first. A syntax error in a component shows up with the file and line, and tapping it jumps there. The guide to the [JavaScript console on iPhone](/guides/javascript-console-iphone/) explains the messages you'll see most often. For layouts, check the app at phone, tablet and computer width – [testing a responsive website on iPhone](/guides/responsive-website-test-iphone/) shows how."
+     ],
+     "list": [
+      "Import paths are case-sensitive on most servers: ./app and ./App are different files after publishing.",
+      "Name files with JSX .jsx (or .tsx) so they're transformed as JSX.",
+      "Use import, not require(), in your own code.",
+      "Keep package.json up to date – the preview loads the versions it lists."
+     ]
+    },
+    {
+     "h2": "Publishing your React or Vue app",
+     "paragraphs": [
+      "A React or Vue app has to be built before a web host can serve it. With Code Editor Pro, Publish Website does this for you: it builds the app and publishes it on GitHub Pages, and Update Website builds and publishes it again after changes. The guide to [publishing a website with GitHub Pages](/guides/publish-website-github-pages/) walks through it step by step. Because the templates match Vite's, you can also take the folder to a computer and run npm run build there."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can I run a React app on an iPad?",
+     "a": "Yes, in an editor that transforms JSX and resolves packages itself. Code Editor runs React projects in Vite's layout in its live preview without npm or Node.js."
+    },
+    {
+     "q": "Does Vite run on iPad?",
+     "a": "No. Vite needs Node.js, which iPadOS doesn't run. Code Editor reads Vite's project layout and does the transforming in the app, so a Vite project previews without the dev server."
+    },
+    {
+     "q": "Do I need internet for React on iPad?",
+     "a": "Only the first time a package is loaded. Code Editor downloads npm packages from esm.sh and keeps them on the device, so after that the preview works offline."
+    },
+    {
+     "q": "Can I open an existing React or Vue project?",
+     "a": "Yes, as long as it uses React or Vue 3 in Vite's layout, or is a Create React App or Vue CLI project. Next.js, Nuxt, Angular and Vue 2 projects need a computer."
+    },
+    {
+     "q": "Will my project still work with npm on a computer?",
+     "a": "Yes. The React and Vue templates follow what npm create vite produces, so npm install && npm run dev works on a computer with the same folder."
+    },
+    {
+     "q": "Is the React and Vue preview free?",
+     "a": "Yes, the live preview is part of the free version. Publishing to GitHub Pages, Git and Code Editor AI are part of Code Editor Pro."
+    }
+   ]
+  },
+  "de": {
+   "title": "React und Vue auf dem iPad: Vite-Apps ohne npm",
+   "description": "React- und Vue-Apps auf iPad und iPhone ohne npm und Node.js: Vite-Projektaufbau, Live-Vorschau, Pakete, was geht und was nicht. Starte deine App jetzt!",
+   "h1": "React und Vue auf dem iPad und iPhone programmieren",
+   "intro": "React und Vue hängen normalerweise am Computer: npm install ausführen, den Dev-Server von Vite starten, die Seite im Browser öffnen. Nichts davon läuft auf iPad oder iPhone. Trotzdem kannst du dort eine React- oder Vue-App schreiben – du brauchst nur ein Werkzeug, das die Arbeit des Dev-Servers in der App erledigt.\n\nIn dieser Anleitung erfährst du, warum der übliche Weg unter iPadOS scheitert, siehst ein kleines React- und Vue-Beispiel im Projektaufbau von Vite und bekommst einen Überblick, was ohne npm funktioniert und wofür du weiterhin einen Computer brauchst.",
+   "sections": [
+    {
+     "h2": "Warum React und Vue auf dem iPad schwierig sind",
+     "paragraphs": [
+      "Ein React- oder Vue-Projekt kann ein Browser nicht direkt öffnen. JSX, TypeScript und .vue-Dateien müssen erst in normales JavaScript übersetzt werden, und Importe wie import React from \"react\" funktionieren nur, wenn jemand weiß, wo das Paket react liegt. Am Computer erledigen das Node.js, npm und Vite: npm lädt die Pakete nach node_modules, und der Dev-Server von Vite übersetzt jede Datei, sobald der Browser sie anfordert.",
+      "iPadOS und iOS führen kein Node.js aus, und Apps können kein Terminal mit npm starten. Online-Playgrounds taugen für schnelle Experimente, aber dein Code liegt dann auf einem fremden Server, und offline geht nichts. Auf dem iPad willst du einen Editor, der ein normales Vite-Projekt versteht und das Übersetzen selbst übernimmt."
+     ]
+    },
+    {
+     "h2": "Was Code Editor statt npm macht",
+     "paragraphs": [
+      "Code Editor führt Projekte im Aufbau von Vite in seiner Live-Vorschau aus – ohne npm und ohne Server. Die App übersetzt die Dateien auf dem Gerät, während die Vorschau sie lädt, so wie es der Dev-Server von Vite tun würde. Die Live-Vorschau gehört zur kostenlosen Version."
+     ],
+     "list": [
+      ".jsx-, .tsx- und .ts-Dateien werden in der App übersetzt (mit Sucrase).",
+      ".vue-Komponenten werden mit dem Compiler von Vue 3 übersetzt, inklusive scoped Styles, <script setup> und TypeScript.",
+      "Importe werden aufgelöst wie bei Vite: ./App findet App.jsx, @/ zeigt auf src/, index-Dateien funktionieren, und Aliase aus der vite.config werden gelesen.",
+      "npm-Pakete kommen über das CDN esm.sh in den Versionen aus der package.json und bleiben auf dem Gerät – nach dem ersten Laden funktionieren sie offline.",
+      "CSS-Importe, CSS-Module, import.meta.env mit VITE_-Variablen aus .env-Dateien, Tailwind CSS sowie Sass und Less funktionieren ebenfalls.",
+      "Fehler erscheinen in der Konsole mit Datei und Zeilennummer."
+     ]
+    },
+    {
+     "h2": "Der Projektaufbau",
+     "paragraphs": [
+      "Halte dich an die Struktur von Vite. index.html liegt ganz oben und lädt das Einstiegsmodul mit einem Script-Tag wie <script type=\"module\" src=\"/src/main.jsx\"></script>; alles andere liegt in src/. Die package.json listet die Pakete und ihre Versionen. In Code Editor bekommst du diesen Aufbau über „Neues Projekt“ › „Weitere Vorlagen“ › React oder Vue. Die Vorlagen entsprechen dem, was npm create vite anlegt – derselbe Ordner funktioniert also am Computer auch mit npm install && npm run dev."
+     ],
+     "list": [
+      "index.html – die Seite mit <div id=\"root\"></div> (Vue: id=\"app\") und dem Modul-Skript",
+      "package.json – Abhängigkeiten wie react und react-dom oder vue",
+      "src/main.jsx (Vue: src/main.js) – startet die App",
+      "src/App.jsx (Vue: src/App.vue) – deine erste Komponente",
+      "vite.config.js – optional; Aliase daraus werden übernommen"
+     ]
+    },
+    {
+     "h2": "Ein React-Beispiel: main.jsx",
+     "paragraphs": [
+      "Die Einstiegsdatei sucht das root-Element in index.html und rendert die App-Komponente hinein. Der CSS-Import klappt ohne Bundler, weil die Vorschau ihn in einen Style für die Seite umwandelt."
+     ],
+     "code": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\n\ncreateRoot(document.getElementById(\"root\")).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+    },
+    {
+     "h2": "Die Komponente: App.jsx",
+     "paragraphs": [
+      "Ein kleiner Zähler mit useState. Änderst du den Button-Text oder den Startwert, aktualisiert sich die Vorschau schon beim Tippen. Die Zeile mit console.log zeigt jeden Klick in der Konsole – so siehst du am schnellsten, dass dein Handler läuft. Die englischen Texte kannst du natürlich auf Deutsch ändern."
+     ],
+     "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n\n  function increment() {\n    setCount(count + 1);\n    console.log(\"Count:\", count + 1);\n  }\n\n  return (\n    <main>\n      <h1>Counter</h1>\n      <button onClick={increment}>Clicked {count} times</button>\n    </main>\n  );\n}"
+    },
+    {
+     "h2": "Derselbe Zähler in Vue",
+     "paragraphs": [
+      "In Vue steckt die Komponente in einer einzigen .vue-Datei mit Template, Script und Style. <script setup> hält sie kurz, und der scoped Style gilt nur für diese Komponente. src/main.js bindet sie mit createApp(App).mount(\"#app\") ein."
+     ],
+     "code": "<script setup>\nimport { ref } from \"vue\";\n\nconst count = ref(0);\n</script>\n\n<template>\n  <main>\n    <h1>Counter</h1>\n    <button @click=\"count++\">Clicked {{ count }} times</button>\n  </main>\n</template>\n\n<style scoped>\nbutton {\n  font-size: 1.1rem;\n  padding: 0.6rem 1.2rem;\n  border-radius: 10px;\n}\n</style>"
+    },
+    {
+     "h2": "npm-Pakete ohne npm nutzen",
+     "paragraphs": [
+      "Willst du eine Bibliothek verwenden, trag sie mit Version unter dependencies in die package.json ein, zum Beispiel \"react-router-dom\": \"^6.26.0\", und importiere sie wie gewohnt. Braucht die Vorschau sie zum ersten Mal, lädt Code Editor sie von esm.sh und behält sie auf dem Gerät; danach klappt es auch ohne Internet. Ein Paket, das noch nie geladen wurde, kann offline nicht laden – das steht dann in der Konsole, statt dass die Seite einfach leer bleibt.",
+      "Stylesheets aus Paketen, etwa das CSS von Bootstrap, importierst du wie jede andere CSS-Datei. Bibliotheken, die nur in Node.js laufen, zum Beispiel fs, funktionieren im Browser grundsätzlich nicht – auch darauf weist die Konsole hin."
+     ]
+    },
+    {
+     "h2": "Was ohne Computer nicht läuft",
+     "paragraphs": [
+      "Die Vorschau ist keine vollständige Node.js-Umgebung. Frameworks mit eigenem Build-System oder Server brauchen einen Computer, und manche Build-Funktionen haben in der Vorschau keine Entsprechung. Code Editor sagt das auf der Seite oder in der Konsole, statt eine leere Seite zu zeigen."
+     ],
+     "table": {
+      "head": [
+       "Läuft in der Vorschau",
+       "Braucht einen Computer"
+      ],
+      "rows": [
+       [
+        "React und Vue 3 im Aufbau von Vite",
+        "Next.js, Nuxt, Angular, SvelteKit und Svelte, Astro"
+       ],
+       [
+        "Projekte aus Create React App und Vue CLI (public/index.html)",
+        "Vue 2"
+       ],
+       [
+        "ES-Modul-Importe",
+        "CommonJS mit require()"
+       ],
+       [
+        "Tailwind CSS, Sass, Less, CSS-Module",
+        "Andere Vite-Plugins, PostCSS über Tailwind und Autoprefixer hinaus"
+       ],
+       [
+        "Pakete, die im Browser laufen",
+        "Module nur für Node.js wie fs"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Fehler finden und testen",
+     "paragraphs": [
+      "Bleibt die Seite weiß, schau zuerst in die Konsole. Ein Syntaxfehler in einer Komponente erscheint mit Datei und Zeile, und ein Tipp darauf springt direkt dorthin. Welche Meldungen dir am häufigsten begegnen, erklärt die Anleitung zur [JavaScript-Konsole auf dem iPhone](/de/ratgeber/javascript-konsole-iphone/). Prüf das Layout außerdem in Smartphone-, Tablet- und Computerbreite – wie das geht, zeigt die Anleitung [responsive Websites auf dem iPhone testen](/de/ratgeber/responsive-website-testen-iphone/)."
+     ],
+     "list": [
+      "Importpfade unterscheiden auf den meisten Servern Groß- und Kleinschreibung: ./app und ./App sind nach dem Veröffentlichen verschiedene Dateien.",
+      "Gib Dateien mit JSX die Endung .jsx (oder .tsx), damit sie als JSX übersetzt werden.",
+      "Nutze in deinem Code import statt require().",
+      "Halte die package.json aktuell – die Vorschau lädt die Versionen, die dort stehen."
+     ]
+    },
+    {
+     "h2": "Deine React- oder Vue-App veröffentlichen",
+     "paragraphs": [
+      "Bevor ein Webhoster eine React- oder Vue-App ausliefern kann, muss sie gebaut werden. Mit Code Editor Pro übernimmt das „Website veröffentlichen“: Die App wird gebaut und auf GitHub Pages veröffentlicht, und „Website aktualisieren“ baut und veröffentlicht sie nach Änderungen erneut. Schritt für Schritt erklärt das die Anleitung [Website mit GitHub Pages veröffentlichen](/de/ratgeber/website-veroeffentlichen-github-pages/). Weil die Vorlagen denen von Vite entsprechen, kannst du den Ordner auch auf einen Computer mitnehmen und dort npm run build ausführen."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Kann ich eine React-App auf dem iPad ausführen?",
+     "a": "Ja, mit einem Editor, der JSX selbst übersetzt und Pakete auflöst. Code Editor führt React-Projekte im Aufbau von Vite in seiner Live-Vorschau aus – ohne npm und ohne Node.js."
+    },
+    {
+     "q": "Läuft Vite auf dem iPad?",
+     "a": "Nein. Vite braucht Node.js, und das läuft unter iPadOS nicht. Code Editor liest den Projektaufbau von Vite und übersetzt die Dateien in der App, sodass ein Vite-Projekt auch ohne Dev-Server in der Vorschau läuft."
+    },
+    {
+     "q": "Brauche ich für React auf dem iPad Internet?",
+     "a": "Nur beim ersten Laden eines Pakets. Code Editor lädt npm-Pakete von esm.sh und behält sie auf dem Gerät, danach funktioniert die Vorschau auch offline."
+    },
+    {
+     "q": "Kann ich ein bestehendes React- oder Vue-Projekt öffnen?",
+     "a": "Ja, wenn es React oder Vue 3 im Aufbau von Vite nutzt oder mit Create React App oder Vue CLI angelegt wurde. Projekte mit Next.js, Nuxt, Angular oder Vue 2 brauchen einen Computer."
+    },
+    {
+     "q": "Funktioniert mein Projekt am Computer weiter mit npm?",
+     "a": "Ja. Die Vorlagen für React und Vue entsprechen dem, was npm create vite anlegt – mit demselben Ordner funktioniert am Computer npm install && npm run dev."
+    },
+    {
+     "q": "Ist die Vorschau für React und Vue kostenlos?",
+     "a": "Ja, die Live-Vorschau gehört zur kostenlosen Version. Das Veröffentlichen auf GitHub Pages, Git und Code Editor AI sind Teil von Code Editor Pro."
+    }
+   ]
+  }
+ },
+ {
+  "app": "code-editor",
+  "slug": {
+   "en": "build-website-with-ai",
+   "de": "website-mit-ki-erstellen"
+  },
+  "related": [
+   "ai-coding-assistant",
+   "publish-website-github-pages",
+   "responsive-website-test-iphone"
+  ],
+  "modified": "2026-12-08",
+  "en": {
+   "title": "Build a Website with AI on iPhone and iPad",
+   "description": "Build a website with AI from a description on iPhone or iPad: write a good brief, review the result, fix weak spots, test on mobile and publish. Start now.",
+   "h1": "How to build a website with AI from a description",
+   "intro": "AI can turn a few sentences into a working website in a minute or two. That is a great start, but the quality of the result depends far more on what you ask for than on the tool. A vague request gets a generic page; a clear description with real content gets something you can actually use.\n\nThis guide explains how to describe a site so an AI builds it well, what to check afterwards, how to improve it step by step and how to get it online – with examples from Code Editor on iPhone and iPad.",
+   "sections": [
+    {
+     "h2": "What an AI website builder does",
+     "paragraphs": [
+      "An AI website builder reads your description and writes the files a browser needs: HTML for the structure and text, CSS for colors, fonts and layout, and JavaScript for anything interactive. Some services keep those files on their own servers and only let you edit through their interface. Others give you the code itself.",
+      "In Code Editor you get the code. Build with AI creates a project folder, and Code Editor AI writes index.html, style.css and script.js into it. The result is plain HTML, CSS and JavaScript that belongs to you: you can open it in any editor, change it by hand, move it to a computer or put it on any web host."
+     ]
+    },
+    {
+     "h2": "How to describe your website",
+     "paragraphs": [
+      "Think of the description as a brief for a designer. The AI can't guess what your café is called, when it opens or who it's for. The more of that you give it, the less it has to invent.",
+      "A short request sets the scope, not the quality: \"a small page for my café\" can still be a polished page – but only if the AI knows what belongs on it."
+     ],
+     "list": [
+      "Purpose: what should visitors do – call, book, read, buy, get in touch?",
+      "Audience: who visits the site, and on which device? Most people will be on a phone.",
+      "Sections: list them in order, for example header, about, menu, opening hours, contact.",
+      "Content: real names, addresses, prices, dates and texts. Paste what you have.",
+      "Tone: friendly, formal, playful, calm – and the language the page should be in.",
+      "Look: one or two colors you like, the overall style, pages or brands you find appealing."
+     ]
+    },
+    {
+     "h2": "An example description",
+     "paragraphs": [
+      "Here is a description that gives the AI enough to work with. It's long enough to be specific and short enough to type on a phone."
+     ],
+     "code": "A one-page website for \"Kleines Glück\", a small café in Leipzig.\nAudience: neighbors and students, mostly on their phones.\nSections: header with name and a short slogan, about us (family-run since 2019,\nhomemade cakes), menu with prices (filter coffee 2.80, cappuccino 3.40,\ncheesecake 3.90, vegan carrot cake 4.20), opening hours (Tue-Sun 9-18),\naddress with a map link, contact by phone and email.\nTone: warm and relaxed. Language: German.\nColors: cream background, dark brown text, one terracotta accent."
+    },
+    {
+     "h2": "Building a site with Code Editor AI",
+     "paragraphs": [
+      "In Code Editor, start from New Project and choose Build with AI, or pick Build with AI… directly from the home screen's New menu. The steps are the same on iPhone, iPad and Mac."
+     ],
+     "list": [
+      "Give the project a name.",
+      "Write your description in the field \"What should it be?\".",
+      "Optionally pick a Style: Modern, Elegant, Minimal, Playful, Bold or Retro.",
+      "Optionally tap Add Pictures and choose up to 6 photos from the photo library or Files.",
+      "Tap Build. The project opens with the assistant, and Code Editor AI starts writing the files.",
+      "Look through the proposed changes, tap Apply, then View Website to see the page."
+     ]
+    },
+    {
+     "h2": "Using your own pictures",
+     "paragraphs": [
+      "Photos make a page feel real far more than any stock image. Pictures you add with Add Pictures are saved in the project's images/ folder and used on the page with relative paths, so they still load after you publish it.",
+      "One thing to know: the AI doesn't see the pictures. It only gets their file names and sizes, and the pictures themselves stay on your device. So name your files well before adding them – team-anna.jpg or cake-counter.jpg tells the AI where a picture belongs, IMG_4021.jpg doesn't. You can also say in the description which picture goes where."
+     ]
+    },
+    {
+     "h2": "What AI does well – and where to look closely",
+     "paragraphs": [
+      "AI is good at the parts that take a beginner hours: a clean layout, consistent spacing, a color palette, a page that fits on a phone and simple interactions like a menu that opens or a form that checks its fields. It's weaker where it has to guess."
+     ],
+     "list": [
+      "Facts: check every address, price, opening time and phone number. If you didn't provide them, the AI may have made them up.",
+      "Placeholder text: replace sample texts and invented reviews with real ones before you publish.",
+      "Links: buttons may point nowhere yet. Fill in your real email address, phone number and map link.",
+      "Legal pages: in many countries a business site needs an imprint and a privacy notice. AI can draft them, but you are responsible for what they say.",
+      "Forms: a contact form needs a service behind it to actually send messages. A plain mailto: link or a phone number is often the simpler choice."
+     ]
+    },
+    {
+     "h2": "Improving the site step by step",
+     "paragraphs": [
+      "Don't try to fix everything in one request. Ask for one or two changes at a time and look at the result in between – \"make the menu a two-column list on wide screens\", \"replace the slogan with: Cake like at grandma's\", \"add a section with our three most popular cakes\".",
+      "In Code Editor, follow-up requests go into the same chat. Every change arrives as a proposal with the changed lines, so you see exactly what will happen before you tap Apply, and earlier versions stay in the version history. Because the files are ordinary code, you can also change a word or a color yourself and watch the live preview update. The [AI coding assistant guide](/guides/ai-coding-assistant/) has more tips for writing requests and reviewing changes."
+     ]
+    },
+    {
+     "h2": "Mobile first and accessible",
+     "paragraphs": [
+      "Most visitors will open your site on a phone, so judge it on a phone first. A few checks catch most problems, and you can ask the AI to fix whatever fails. The guide on [testing a responsive website on iPhone](/guides/responsive-website-test-iphone/) goes into more detail."
+     ],
+     "list": [
+      "Nothing should scroll sideways at phone width, and text should be readable without zooming.",
+      "Buttons and links need to be easy to tap – around 44 points is a good minimum.",
+      "Text needs enough contrast to its background, also on light colors like cream or pale gray.",
+      "Every picture needs a short alt text describing it, for screen readers and when an image doesn't load.",
+      "Headings should follow a clear order (one h1, then h2 for sections), so the page makes sense without its styling."
+     ]
+    },
+    {
+     "h2": "Getting the site online",
+     "paragraphs": [
+      "Because the result is a static site – HTML, CSS, JavaScript and images – it runs on almost any web host or static hosting service, with index.html as the start page.",
+      "In Code Editor, Publish Website (Pro) puts the project on GitHub Pages: you sign in to GitHub, choose a name and get a public address you can share. After further changes, Update Website brings the online version up to date. The guide on [publishing a website with GitHub Pages](/guides/publish-website-github-pages/) walks through it."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can I build a website with AI for free?",
+     "a": "In Code Editor, your first message to Code Editor AI is free without a subscription, so you can build a first site and see the result. After that, the assistant is part of Code Editor Pro with a monthly allowance, and the AI plans offer more. Editing the files by hand and the live preview are free."
+    },
+    {
+     "q": "Do I own the website the AI builds?",
+     "a": "Yes. Code Editor AI writes plain HTML, CSS and JavaScript into a normal project folder. You can edit, copy and host the files wherever you like, without being tied to the app."
+    },
+    {
+     "q": "Can the AI see the photos I add?",
+     "a": "No. Pictures added with Add Pictures are saved in the project's images/ folder, and Code Editor AI only gets their names and sizes to place them on the page. Descriptive file names help it put each picture in the right spot."
+    },
+    {
+     "q": "How long should my description be?",
+     "a": "A few sentences to a short paragraph is usually enough. Name the purpose, the sections in order, the real content you have, the tone and one or two colors. Details you leave out, the AI has to invent."
+    },
+    {
+     "q": "Can I change the website later without AI?",
+     "a": "Yes. The files are ordinary code, so you can open index.html or style.css and change texts, colors or layout yourself. The live preview shows every change as you type."
+    },
+    {
+     "q": "Can the AI build a website with several pages?",
+     "a": "Yes, ask for it in the description or in a follow-up, for example \"add a separate page for the full menu and link it from the header\". Each page becomes its own HTML file in the project."
+    }
+   ]
+  },
+  "de": {
+   "title": "Website mit KI erstellen – auf iPhone und iPad",
+   "description": "Website mit KI erstellen auf iPhone oder iPad: gute Beschreibung schreiben, Ergebnis prüfen, Schwächen beheben, am Handy testen, veröffentlichen. Leg los!",
+   "h1": "Eine Website mit KI aus einer Beschreibung erstellen",
+   "intro": "Eine KI macht aus ein paar Sätzen in ein, zwei Minuten eine funktionierende Website. Das ist ein guter Start – wie gut das Ergebnis wird, hängt aber viel stärker davon ab, was du dir wünschst, als vom Werkzeug. Eine vage Bitte ergibt eine austauschbare Seite, eine klare Beschreibung mit echten Inhalten eine, die du wirklich nutzen kannst.\n\nIn dieser Anleitung erfährst du, wie du eine Website so beschreibst, dass die KI sie gut baut, worauf du danach achten solltest, wie du sie Schritt für Schritt verbesserst und wie sie online kommt – mit Beispielen aus Code Editor auf iPhone und iPad.",
+   "sections": [
+    {
+     "h2": "Was ein KI-Website-Baukasten macht",
+     "paragraphs": [
+      "Ein KI-Baukasten liest deine Beschreibung und schreibt die Dateien, die ein Browser braucht: HTML für Aufbau und Texte, CSS für Farben, Schriften und Layout und JavaScript für alles Interaktive. Manche Dienste behalten diese Dateien auf ihren Servern und lassen dich nur über ihre Oberfläche ändern. Andere geben dir den Code selbst.",
+      "In Code Editor bekommst du den Code. „Mit KI bauen“ legt einen Projektordner an, und Code Editor AI schreibt index.html, style.css und script.js hinein. Das Ergebnis ist ganz normales HTML, CSS und JavaScript, das dir gehört: Du kannst es in jedem Editor öffnen, von Hand ändern, auf einen Computer bringen oder bei jedem Webhoster hochladen."
+     ]
+    },
+    {
+     "h2": "So beschreibst du deine Website",
+     "paragraphs": [
+      "Stell dir die Beschreibung wie ein Briefing für eine Designerin vor. Die KI kann nicht wissen, wie dein Café heißt, wann es öffnet oder wen du ansprechen willst. Je mehr du ihr davon sagst, desto weniger muss sie erfinden.",
+      "Eine kurze Bitte legt den Umfang fest, nicht die Qualität: „eine kleine Seite für mein Café“ kann trotzdem eine richtig schöne Seite werden – aber nur, wenn die KI weiß, was draufgehört."
+     ],
+     "list": [
+      "Zweck: Was sollen Besucher tun – anrufen, buchen, lesen, kaufen, Kontakt aufnehmen?",
+      "Zielgruppe: Wer besucht die Seite, und mit welchem Gerät? Die meisten sind am Handy.",
+      "Abschnitte: Zähl sie der Reihe nach auf, etwa Kopfbereich, Über uns, Speisekarte, Öffnungszeiten, Kontakt.",
+      "Inhalte: echte Namen, Adressen, Preise, Termine und Texte. Füg ein, was du schon hast.",
+      "Tonfall: locker, förmlich, verspielt, ruhig – und in welcher Sprache die Seite sein soll.",
+      "Aussehen: ein, zwei Farben, die du magst, der grobe Stil, Seiten oder Marken, die dir gefallen."
+     ]
+    },
+    {
+     "h2": "Eine Beispielbeschreibung",
+     "paragraphs": [
+      "Diese Beschreibung gibt der KI genug, um gut zu arbeiten. Sie ist konkret, aber kurz genug, um sie am Handy zu tippen."
+     ],
+     "code": "Eine einseitige Website für „Kleines Glück“, ein kleines Café in Leipzig.\nZielgruppe: Nachbarn und Studierende, meistens am Handy.\nAbschnitte: Kopfbereich mit Name und kurzem Slogan, Über uns (Familienbetrieb\nseit 2019, selbst gebackene Kuchen), Karte mit Preisen (Filterkaffee 2,80,\nCappuccino 3,40, Käsekuchen 3,90, veganer Karottenkuchen 4,20),\nÖffnungszeiten (Di–So 9–18 Uhr), Adresse mit Kartenlink, Kontakt per\nTelefon und E-Mail.\nTonfall: warm und entspannt, per du.\nFarben: cremefarbener Hintergrund, dunkelbraune Schrift, ein Terrakotta-Akzent."
+    },
+    {
+     "h2": "Eine Seite mit Code Editor AI bauen",
+     "paragraphs": [
+      "In Code Editor startest du über „Neues Projekt“ und wählst „Mit KI bauen“ – oder du nimmst „Mit KI bauen …“ direkt im Neu-Menü des Startbildschirms. Auf iPhone, iPad und Mac läuft es gleich ab."
+     ],
+     "list": [
+      "Gib dem Projekt einen Namen.",
+      "Schreib deine Beschreibung in das Beschreibungsfeld.",
+      "Wähl, wenn du magst, einen Stil: Modern, Elegant, Minimal, Verspielt, Kräftig oder Retro.",
+      "Tipp optional auf „Bilder hinzufügen“ und wähl bis zu 6 Fotos aus der Fotomediathek oder der Dateien-App.",
+      "Tipp auf „Bauen“. Das Projekt öffnet sich mit dem Assistenten, und Code Editor AI beginnt mit den Dateien.",
+      "Sieh dir die vorgeschlagenen Änderungen an, tipp auf „Übernehmen“ und dann auf „Website ansehen“."
+     ]
+    },
+    {
+     "h2": "Eigene Bilder verwenden",
+     "paragraphs": [
+      "Echte Fotos machen eine Seite viel glaubwürdiger als jedes Stockfoto. Bilder, die du mit „Bilder hinzufügen“ auswählst, landen im Ordner images/ des Projekts und werden mit relativen Pfaden eingebunden – so laden sie auch nach dem Veröffentlichen.",
+      "Wichtig zu wissen: Die KI sieht die Bilder nicht. Sie bekommt nur Dateinamen und Größen, die Bilder selbst bleiben auf deinem Gerät. Benenn deine Dateien deshalb vorher sinnvoll – team-anna.jpg oder kuchentheke.jpg verrät der KI, wohin ein Bild gehört, IMG_4021.jpg nicht. Du kannst in der Beschreibung auch sagen, welches Bild wohin soll."
+     ]
+    },
+    {
+     "h2": "Was KI gut kann – und wo du genau hinschauen solltest",
+     "paragraphs": [
+      "KI ist stark bei dem, wofür Anfänger Stunden brauchen: ein sauberes Layout, gleichmäßige Abstände, eine stimmige Farbpalette, eine Seite, die aufs Handy passt, und einfache Interaktionen wie ein aufklappbares Menü oder ein Formular, das seine Felder prüft. Schwächer ist sie überall, wo sie raten muss."
+     ],
+     "list": [
+      "Fakten: Prüf jede Adresse, jeden Preis, jede Öffnungszeit und Telefonnummer. Hast du sie nicht angegeben, hat die KI sie vielleicht erfunden.",
+      "Platzhaltertexte: Ersetz Beispieltexte und erfundene Bewertungen vor dem Veröffentlichen durch echte.",
+      "Links: Buttons führen manchmal noch ins Leere. Trag deine echte E-Mail-Adresse, Telefonnummer und den Kartenlink ein.",
+      "Rechtliches: Eine geschäftliche Website braucht in Deutschland ein Impressum und eine Datenschutzerklärung. Die KI kann Entwürfe schreiben, verantwortlich für den Inhalt bist aber du.",
+      "Formulare: Ein Kontaktformular braucht einen Dienst dahinter, der die Nachrichten wirklich verschickt. Ein einfacher mailto:-Link oder eine Telefonnummer ist oft die einfachere Lösung."
+     ]
+    },
+    {
+     "h2": "Die Seite Schritt für Schritt verbessern",
+     "paragraphs": [
+      "Versuch nicht, alles mit einer einzigen Bitte zu reparieren. Wünsch dir ein, zwei Änderungen auf einmal und schau dir dazwischen das Ergebnis an – „zeig die Karte auf breiten Bildschirmen zweispaltig“, „ersetz den Slogan durch: Kuchen wie bei Oma“, „füg einen Abschnitt mit unseren drei beliebtesten Kuchen hinzu“.",
+      "In Code Editor schreibst du weitere Wünsche einfach in denselben Chat. Jede Änderung kommt als Vorschlag mit den geänderten Zeilen, du siehst also genau, was passiert, bevor du auf „Übernehmen“ tippst, und frühere Stände bleiben im Versionsverlauf. Weil die Dateien normaler Code sind, kannst du ein Wort oder eine Farbe auch selbst ändern und in der Live-Vorschau zusehen. Mehr Tipps zum Formulieren und Prüfen von Änderungen findest du in der Anleitung zum [KI-Programmierassistenten](/de/ratgeber/ki-programmierassistent/)."
+     ]
+    },
+    {
+     "h2": "Zuerst fürs Handy – und barrierearm",
+     "paragraphs": [
+      "Die meisten Besucher öffnen deine Seite am Handy, also beurteile sie zuerst dort. Ein paar Prüfungen finden die meisten Probleme, und was nicht passt, kann die KI für dich beheben. Ausführlicher geht es in der Anleitung [Responsive Website auf dem iPhone testen](/de/ratgeber/responsive-website-testen-iphone/)."
+     ],
+     "list": [
+      "Bei Handybreite darf nichts seitlich scrollen, und der Text muss ohne Zoomen lesbar sein.",
+      "Buttons und Links müssen sich leicht antippen lassen – etwa 44 Punkte sind ein gutes Minimum.",
+      "Text braucht genug Kontrast zum Hintergrund, auch auf hellen Farben wie Creme oder Hellgrau.",
+      "Jedes Bild braucht einen kurzen Alternativtext, für Screenreader und falls ein Bild nicht lädt.",
+      "Überschriften sollten eine klare Reihenfolge haben (eine h1, dann h2 für die Abschnitte), damit die Seite auch ohne Gestaltung verständlich bleibt."
+     ]
+    },
+    {
+     "h2": "Die Seite online bringen",
+     "paragraphs": [
+      "Das Ergebnis ist eine statische Seite – HTML, CSS, JavaScript und Bilder – und läuft deshalb bei fast jedem Webhoster oder Hosting-Dienst für statische Seiten, mit index.html als Startseite.",
+      "In Code Editor bringt „Website veröffentlichen“ (Pro) das Projekt auf GitHub Pages: Du meldest dich bei GitHub an, wählst einen Namen und bekommst eine öffentliche Adresse, die du teilen kannst. Nach weiteren Änderungen bringt „Website aktualisieren“ die Online-Version auf den neuesten Stand. Wie das genau geht, zeigt die Anleitung [Website mit GitHub Pages veröffentlichen](/de/ratgeber/website-veroeffentlichen-github-pages/)."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Kann ich kostenlos eine Website mit KI erstellen?",
+     "a": "In Code Editor ist deine erste Nachricht an Code Editor AI ohne Abo kostenlos – du kannst also eine erste Seite bauen und dir das Ergebnis ansehen. Danach gehört der Assistent zu Code Editor Pro, mit einem monatlichen Kontingent; die KI-Tarife bieten mehr. Dateien von Hand bearbeiten und die Live-Vorschau sind kostenlos."
+    },
+    {
+     "q": "Gehört mir die Website, die die KI baut?",
+     "a": "Ja. Code Editor AI schreibt ganz normales HTML, CSS und JavaScript in einen gewöhnlichen Projektordner. Du kannst die Dateien bearbeiten, kopieren und hosten, wo du willst – ohne an die App gebunden zu sein."
+    },
+    {
+     "q": "Sieht die KI die Fotos, die ich hinzufüge?",
+     "a": "Nein. Bilder aus „Bilder hinzufügen“ werden im Ordner images/ des Projekts gespeichert, und Code Editor AI bekommt nur Namen und Größen, um sie auf der Seite zu platzieren. Aussagekräftige Dateinamen helfen ihr, jedes Bild an die richtige Stelle zu setzen."
+    },
+    {
+     "q": "Wie lang sollte meine Beschreibung sein?",
+     "a": "Ein paar Sätze bis ein kurzer Absatz reichen meistens. Nenn den Zweck, die Abschnitte der Reihe nach, die echten Inhalte, die du hast, den Tonfall und ein, zwei Farben. Was du weglässt, muss die KI erfinden."
+    },
+    {
+     "q": "Kann ich die Website später auch ohne KI ändern?",
+     "a": "Ja. Die Dateien sind normaler Code, du kannst also index.html oder style.css öffnen und Texte, Farben oder Layout selbst ändern. Die Live-Vorschau zeigt jede Änderung schon beim Tippen."
+    },
+    {
+     "q": "Kann die KI auch eine Website mit mehreren Seiten bauen?",
+     "a": "Ja, wünsch es dir in der Beschreibung oder in einer weiteren Nachricht, etwa „füg eine eigene Seite für die ganze Karte hinzu und verlinke sie im Kopfbereich“. Jede Seite wird eine eigene HTML-Datei im Projekt."
+    }
+   ]
+  }
+ },
+ {
+  "app": "code-editor",
+  "slug": {
+   "en": "responsive-website-test-iphone",
+   "de": "responsive-website-testen-iphone"
+  },
+  "related": [
+   "html-on-ipad",
+   "publish-website-github-pages",
+   "javascript-console-iphone"
+  ],
+  "modified": "2026-12-08",
+  "en": {
+   "title": "Test a Responsive Website on iPhone & iPad: Checklist",
+   "description": "Test a responsive website on iPhone and iPad: viewport tag, mobile-first media queries, phone, tablet and desktop widths, touch targets and a checklist. Try it.",
+   "h1": "How to test a responsive website on iPhone and iPad",
+   "intro": "Most people will see your website on a phone first. A page that looks great on a laptop can still break on a 390-pixel screen: text too small, buttons too close together, a picture that pushes everything sideways. Responsive design means one page that adapts to every width, and testing means checking those widths on purpose.\n\nThis guide explains the basics that make a page responsive, the widths worth checking, a small mobile-first CSS example and a checklist you can go through before you publish – all of it doable on an iPhone or iPad.",
+   "sections": [
+    {
+     "h2": "What responsive actually means",
+     "paragraphs": [
+      "A responsive page uses one HTML file and one set of styles for every screen. Instead of fixed widths, the layout uses flexible units, grids that change their number of columns and pictures that shrink with their container. Media queries in the CSS switch to a different layout once the screen is wide enough.",
+      "Testing is about the in-between, not just the three sizes you had in mind. A layout that works at 390 and 1280 pixels can still look odd at 600. So check the common widths, then also make the preview narrower and wider and watch where things start to break."
+     ]
+    },
+    {
+     "h2": "Start with the viewport meta tag",
+     "paragraphs": [
+      "Without this line in the head of your page, iPhone and iPad render the page at a desktop width of around 980 pixels and zoom out, so everything looks tiny and your media queries never kick in. It belongs on every page, not just index.html."
+     ],
+     "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    },
+    {
+     "h2": "Mobile first with min-width media queries",
+     "paragraphs": [
+      "Write the styles for the smallest screen first, without any media query. Then add rules for wider screens with min-width. That way phones get the simplest CSS, and each step only adds what a bigger screen needs. In this example, a grid of cards has one column on a phone, two on a tablet and three on a laptop, where it also stops growing and stays centered."
+     ],
+     "code": "/* Base styles: phones */\n.cards {\n  display: grid;\n  gap: 1rem;\n  padding: 1rem;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n/* Tablets and wider */\n@media (min-width: 768px) {\n  .cards {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n/* Laptops and wider */\n@media (min-width: 1024px) {\n  .cards {\n    grid-template-columns: repeat(3, 1fr);\n    max-width: 1100px;\n    margin: 0 auto;\n  }\n}"
+    },
+    {
+     "h2": "The widths worth testing",
+     "paragraphs": [
+      "Widths in CSS are CSS pixels, not the physical pixels of the screen. An iPhone with a 1179-pixel-wide display is about 390 CSS pixels wide. These three sizes cover most visitors; check landscape too, because a phone turned sideways is suddenly wider than many breakpoints."
+     ],
+     "table": {
+      "head": [
+       "Size",
+       "Width (CSS px)",
+       "What to look for"
+      ],
+      "rows": [
+       [
+        "Phone",
+        "390",
+        "One column, readable text, no sideways scrolling, buttons easy to tap"
+       ],
+       [
+        "Phone sideways",
+        "about 844",
+        "Low height: fixed headers and full-height sections can cover the content"
+       ],
+       [
+        "Tablet portrait",
+        "820",
+        "The tablet layout kicks in, no stretched one-column text across the whole width"
+       ],
+       [
+        "Laptop",
+        "1280",
+        "Content stays centered at a sensible width instead of sticking to one side"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Preview sizes in Code Editor",
+     "paragraphs": [
+      "In Code Editor, the page preview has a round size button at its bottom left. It gives the page the real CSS width of the chosen device and scales it down to fit the space you have, so your media queries behave as they would on that device. Taps and scrolling still work in the scaled page, and the full-screen button beside it gives you more room. The choice is kept for all pages, so you can switch to Tablet once and keep working.",
+      "If the console shows an error after a layout change, tap it to jump to the line. The guide to the [JavaScript console on iPhone](/guides/javascript-console-iphone/) explains the most common messages."
+     ],
+     "list": [
+      "Fit to Space – the default: the page fills the preview area. On iPhone this choice is called Phone, since the preview is already phone-sized.",
+      "Phone – 390 pixels wide, on iPad and Mac.",
+      "Tablet – 820 × 1180.",
+      "Computer – 1280 × 800.",
+      "Sideways – turns the phone or tablet to landscape.",
+      "Reload Page – loads the page again, for example to restart animations or scripts."
+     ]
+    },
+    {
+     "h2": "Touch targets, text and forms",
+     "paragraphs": [
+      "On a phone, a finger replaces the mouse pointer and there is no hover. Make buttons and links at least about 44 pixels high and wide and leave space between them. Keep body text at around 16 pixels or more. Form fields need special care: when an input has a font size below 16 pixels, Safari on iPhone zooms into the page as soon as someone taps it, and the visitor has to zoom back out by hand."
+     ],
+     "code": "input,\nselect,\ntextarea {\n  font-size: 16px;\n}\n\nbutton,\n.nav a {\n  min-height: 44px;\n  padding: 0.75rem 1rem;\n}"
+    },
+    {
+     "h2": "Find what causes sideways scrolling",
+     "paragraphs": [
+      "If the page can be dragged sideways on a phone, one element is wider than the screen. The usual suspects are pictures and videos without max-width: 100%, fixed widths like width: 600px, long words or URLs, tables and code blocks, and elements pushed out with negative margins.",
+      "A quick way to find the culprit is a temporary outline on every element. Add the rule below, look at the phone size in the preview and see which box sticks out on the right. Remove it again afterwards."
+     ],
+     "code": "/* Temporary: shows every box */\n* {\n  outline: 1px solid red;\n}"
+    },
+    {
+     "h2": "Checklist before you publish",
+     "paragraphs": [
+      "Go through this list at phone, tablet and computer size, and once in landscape. Use real content, not placeholder text: real names, long headings and real pictures break layouts that short sample text hides."
+     ],
+     "list": [
+      "The viewport meta tag is in the head of every page.",
+      "No sideways scrolling at 390 pixels.",
+      "Text is readable without zooming, lines aren't too long on wide screens.",
+      "Buttons and links are at least about 44 pixels and not crammed together.",
+      "Form fields use a font size of at least 16 pixels.",
+      "Pictures scale down and keep their proportions.",
+      "Navigation works without hover, for example a menu button on phones.",
+      "Landscape on a phone: nothing important hides behind a fixed header.",
+      "Dark mode: if your CSS supports it, switch the device to dark mode and check the colors.",
+      "The console shows no errors."
+     ]
+    },
+    {
+     "h2": "After publishing: test the live site",
+     "paragraphs": [
+      "Once the page is online, for example on [GitHub Pages](/guides/publish-website-github-pages/), open it in Safari on your iPhone and iPad and send the link to a few people with other devices. Real browsers add their own toolbars, which take height away from the page.",
+      "If you have a Mac, Safari's Responsive Design Mode (in the Develop menu) shows the page at many device sizes, and the Web Inspector lets you look at the CSS of any element. With an iPhone connected, Safari on the Mac can also inspect the page running on the phone. If you are still at the start, the guide to [coding HTML on iPad](/guides/html-on-ipad/) walks you through a complete first page."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "How do I test a responsive website on my iPhone?",
+     "a": "Make sure the page has the viewport meta tag, then look at it at phone width, turned sideways and at bigger sizes. In Code Editor, the size button in the page preview switches between phone, tablet and computer widths, scaled to fit your screen."
+    },
+    {
+     "q": "Which screen widths should I test?",
+     "a": "A good minimum is about 390 pixels for phones, 820 pixels for tablets in portrait and 1280 pixels for laptops, plus landscape on a phone. Also try the widths in between to see where the layout starts to break."
+    },
+    {
+     "q": "Why does my page look tiny on the iPhone?",
+     "a": "Most likely the viewport meta tag is missing. Without it, iPhone renders the page at desktop width and zooms out, and media queries for small screens never apply."
+    },
+    {
+     "q": "Why does Safari zoom in when I tap a form field?",
+     "a": "Safari on iPhone zooms in when an input, select or textarea has a font size below 16 pixels. Set the font size of form fields to at least 16px and the zoom no longer happens."
+    },
+    {
+     "q": "Should I write CSS mobile first or desktop first?",
+     "a": "Mobile first is usually easier: base styles for phones, then min-width media queries that add columns and spacing for bigger screens. Phones get the simplest CSS, and you rarely have to undo rules."
+    },
+    {
+     "q": "Is a scaled preview the same as a real device?",
+     "a": "It uses the device's CSS width, so media queries and the layout behave the same. A real browser still adds its own toolbars and font settings, so check the published site on real devices too."
+    }
+   ]
+  },
+  "de": {
+   "title": "Responsive Website auf iPhone & iPad testen: Checkliste",
+   "description": "Responsive Webdesign auf iPhone und iPad testen: viewport-Tag, Media Queries mobile first, Handy-, Tablet- und Desktop-Breiten und eine Checkliste. Leg los!",
+   "h1": "Responsive Website auf iPhone und iPad testen",
+   "intro": "Die meisten Leute sehen deine Website zuerst auf dem Handy. Eine Seite, die auf dem Laptop gut aussieht, kann auf einem 390 Pixel breiten Bildschirm trotzdem zerfallen: zu kleine Schrift, Buttons dicht an dicht, ein Bild, das alles zur Seite schiebt. Responsive Webdesign heißt: eine Seite, die sich jeder Breite anpasst. Testen heißt, diese Breiten gezielt zu prüfen.\n\nIn dieser Anleitung erfährst du, was eine Seite responsive macht, welche Breiten du prüfen solltest, wie ein kleines Mobile-first-Beispiel in CSS aussieht – und du bekommst eine Checkliste für vor dem Veröffentlichen. Alles davon geht direkt auf iPhone oder iPad.",
+   "sections": [
+    {
+     "h2": "Was responsive eigentlich bedeutet",
+     "paragraphs": [
+      "Eine responsive Seite nutzt für jeden Bildschirm dieselbe HTML-Datei und dieselben Styles. Statt fester Breiten gibt es flexible Einheiten, Grids, die ihre Spaltenzahl ändern, und Bilder, die mit ihrem Container schrumpfen. Media Queries im CSS schalten auf ein anderes Layout um, sobald der Bildschirm breit genug ist.",
+      "Beim Testen geht es auch um die Zwischengrößen, nicht nur um die drei, an die du gedacht hast. Ein Layout, das bei 390 und 1280 Pixeln passt, kann bei 600 trotzdem seltsam aussehen. Prüf also die üblichen Breiten, mach die Vorschau dann schmaler und breiter und achte darauf, wo etwas anfängt zu brechen."
+     ]
+    },
+    {
+     "h2": "Zuerst das viewport-Meta-Tag",
+     "paragraphs": [
+      "Fehlt diese Zeile im head deiner Seite, stellen iPhone und iPad die Seite in einer Desktop-Breite von etwa 980 Pixeln dar und zoomen heraus. Alles wirkt winzig, und deine Media Queries greifen nie. Das Tag gehört auf jede Seite, nicht nur in index.html."
+     ],
+     "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+    },
+    {
+     "h2": "Mobile first mit min-width-Media-Queries",
+     "paragraphs": [
+      "Schreib die Styles zuerst für den kleinsten Bildschirm, ganz ohne Media Query. Danach ergänzt du Regeln für breitere Bildschirme mit min-width. So bekommen Handys das einfachste CSS, und jede Stufe fügt nur hinzu, was ein größerer Bildschirm braucht. Im Beispiel hat ein Raster aus Karten auf dem Handy eine Spalte, auf dem Tablet zwei und auf dem Laptop drei – dort wächst es außerdem nicht weiter und bleibt mittig."
+     ],
+     "code": "/* Base styles: phones */\n.cards {\n  display: grid;\n  gap: 1rem;\n  padding: 1rem;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n/* Tablets and wider */\n@media (min-width: 768px) {\n  .cards {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n/* Laptops and wider */\n@media (min-width: 1024px) {\n  .cards {\n    grid-template-columns: repeat(3, 1fr);\n    max-width: 1100px;\n    margin: 0 auto;\n  }\n}"
+    },
+    {
+     "h2": "Diese Breiten solltest du testen",
+     "paragraphs": [
+      "Breiten in CSS sind CSS-Pixel, nicht die physischen Pixel des Displays. Ein iPhone mit 1179 Pixel breitem Display ist etwa 390 CSS-Pixel breit. Diese drei Größen decken die meisten Besucher ab. Prüf auch das Querformat: Ein gedrehtes Handy ist plötzlich breiter als viele Breakpoints."
+     ],
+     "table": {
+      "head": [
+       "Größe",
+       "Breite (CSS-px)",
+       "Worauf du achtest"
+      ],
+      "rows": [
+       [
+        "Handy",
+        "390",
+        "Eine Spalte, lesbare Schrift, kein seitliches Scrollen, Buttons gut antippbar"
+       ],
+       [
+        "Handy quer",
+        "etwa 844",
+        "Wenig Höhe: feste Header und bildschirmhohe Bereiche können den Inhalt verdecken"
+       ],
+       [
+        "Tablet hochkant",
+        "820",
+        "Das Tablet-Layout greift, kein einspaltiger Text über die ganze Breite"
+       ],
+       [
+        "Laptop",
+        "1280",
+        "Der Inhalt bleibt in sinnvoller Breite mittig, statt an einer Seite zu kleben"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Vorschaugrößen in Code Editor",
+     "paragraphs": [
+      "In Code Editor hat die Seitenvorschau unten links einen runden Größen-Button. Er gibt der Seite die echte CSS-Breite des gewählten Geräts und verkleinert sie auf den Platz, den du hast – deine Media Queries verhalten sich also wie auf dem Gerät. Tippen und Scrollen funktionieren in der verkleinerten Seite weiterhin, und der Vollbild-Button daneben gibt dir mehr Platz. Die Wahl gilt für alle Seiten: Einmal auf Tablet gestellt, kannst du einfach weiterarbeiten.",
+      "Zeigt die Konsole nach einer Layout-Änderung einen Fehler, tipp ihn an, um zur Zeile zu springen. Die häufigsten Meldungen erklärt die Anleitung zur [JavaScript-Konsole auf dem iPhone](/de/ratgeber/javascript-konsole-iphone/)."
+     ],
+     "list": [
+      "„Ganzer Platz“ – der Standard: Die Seite füllt den Vorschaubereich. Auf dem iPhone heißt diese Auswahl „Smartphone“, weil die Vorschau dort ohnehin Handygröße hat.",
+      "„Smartphone“ – 390 Pixel breit, auf iPad und Mac.",
+      "„Tablet“ – 820 × 1180.",
+      "„Computer“ – 1280 × 800.",
+      "„Querformat“ – dreht Smartphone oder Tablet ins Querformat.",
+      "„Seite neu laden“ – lädt die Seite noch einmal, etwa um Animationen oder Skripte neu zu starten."
+     ]
+    },
+    {
+     "h2": "Tippflächen, Schrift und Formulare",
+     "paragraphs": [
+      "Auf dem Handy ersetzt der Finger den Mauszeiger, und Hover gibt es nicht. Mach Buttons und Links mindestens etwa 44 Pixel hoch und breit und lass Platz dazwischen. Fließtext sollte rund 16 Pixel oder mehr haben. Formularfelder brauchen besondere Aufmerksamkeit: Hat ein Eingabefeld eine Schriftgröße unter 16 Pixeln, zoomt Safari auf dem iPhone beim Antippen in die Seite – und Besucher müssen von Hand wieder herauszoomen."
+     ],
+     "code": "input,\nselect,\ntextarea {\n  font-size: 16px;\n}\n\nbutton,\n.nav a {\n  min-height: 44px;\n  padding: 0.75rem 1rem;\n}"
+    },
+    {
+     "h2": "Finden, was seitliches Scrollen verursacht",
+     "paragraphs": [
+      "Lässt sich die Seite auf dem Handy seitlich verschieben, ist ein Element breiter als der Bildschirm. Typische Kandidaten sind Bilder und Videos ohne max-width: 100%, feste Breiten wie width: 600px, lange Wörter oder URLs, Tabellen und Codeblöcke sowie Elemente, die negative Abstände hinausschieben.",
+      "Schnell findest du den Übeltäter mit einem vorübergehenden Rahmen um jedes Element. Füg die Regel unten ein, schau dir die Smartphone-Größe in der Vorschau an und achte darauf, welche Box rechts übersteht. Danach nimmst du die Regel wieder heraus."
+     ],
+     "code": "/* Temporary: shows every box */\n* {\n  outline: 1px solid red;\n}"
+    },
+    {
+     "h2": "Checkliste vor dem Veröffentlichen",
+     "paragraphs": [
+      "Geh diese Liste in Smartphone-, Tablet- und Computer-Größe durch und einmal im Querformat. Nimm echte Inhalte statt Blindtext: Echte Namen, lange Überschriften und echte Bilder sprengen Layouts, die mit kurzem Beispieltext noch gut aussehen."
+     ],
+     "list": [
+      "Das viewport-Meta-Tag steht im head jeder Seite.",
+      "Bei 390 Pixeln gibt es kein seitliches Scrollen.",
+      "Text ist ohne Zoomen lesbar, Zeilen werden auf breiten Bildschirmen nicht zu lang.",
+      "Buttons und Links sind mindestens etwa 44 Pixel groß und nicht zusammengequetscht.",
+      "Formularfelder haben mindestens 16 Pixel Schriftgröße.",
+      "Bilder werden kleiner und behalten ihre Proportionen.",
+      "Die Navigation funktioniert ohne Hover, etwa mit einem Menü-Button auf dem Handy.",
+      "Handy im Querformat: Nichts Wichtiges verschwindet hinter einem festen Header.",
+      "Dunkelmodus: Wenn dein CSS ihn unterstützt, schalte das Gerät in den Dunkelmodus und prüf die Farben.",
+      "Die Konsole zeigt keine Fehler."
+     ]
+    },
+    {
+     "h2": "Nach dem Veröffentlichen: die echte Seite testen",
+     "paragraphs": [
+      "Ist die Seite online, zum Beispiel über [GitHub Pages](/de/ratgeber/website-veroeffentlichen-github-pages/), öffne sie in Safari auf iPhone und iPad und schick den Link an ein paar Leute mit anderen Geräten. Echte Browser haben eigene Leisten, die der Seite Höhe wegnehmen.",
+      "Hast du einen Mac, zeigt Safaris Modus für responsives Design (im Menü „Entwickler“) die Seite in vielen Gerätegrößen, und mit dem Webinformationen-Fenster siehst du das CSS jedes Elements. Mit angeschlossenem iPhone kann Safari auf dem Mac auch die Seite untersuchen, die gerade auf dem Handy läuft. Stehst du noch ganz am Anfang, führt dich die Anleitung [HTML auf dem iPad programmieren](/de/ratgeber/html-auf-dem-ipad-programmieren/) durch eine komplette erste Seite."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Wie teste ich eine responsive Website auf dem iPhone?",
+     "a": "Stell sicher, dass die Seite das viewport-Meta-Tag hat, und sieh sie dir in Handybreite, im Querformat und in größeren Größen an. In Code Editor wechselst du mit dem Größen-Button in der Seitenvorschau zwischen Smartphone-, Tablet- und Computer-Breite, passend verkleinert für deinen Bildschirm."
+    },
+    {
+     "q": "Welche Bildschirmbreiten sollte ich testen?",
+     "a": "Ein gutes Minimum sind etwa 390 Pixel fürs Handy, 820 Pixel fürs Tablet hochkant und 1280 Pixel für Laptops, dazu das Handy im Querformat. Probier auch die Breiten dazwischen, um zu sehen, wo das Layout anfängt zu brechen."
+    },
+    {
+     "q": "Warum sieht meine Seite auf dem iPhone winzig aus?",
+     "a": "Höchstwahrscheinlich fehlt das viewport-Meta-Tag. Ohne es stellt das iPhone die Seite in Desktop-Breite dar und zoomt heraus – Media Queries für kleine Bildschirme greifen dann nie."
+    },
+    {
+     "q": "Warum zoomt Safari beim Antippen eines Formularfelds hinein?",
+     "a": "Safari auf dem iPhone zoomt hinein, wenn input, select oder textarea eine Schriftgröße unter 16 Pixeln haben. Setz die Schriftgröße von Formularfeldern auf mindestens 16px, dann bleibt der Zoom aus."
+    },
+    {
+     "q": "Sollte ich CSS mobile first oder desktop first schreiben?",
+     "a": "Mobile first ist meist einfacher: Grundstyles fürs Handy, dann min-width-Media-Queries, die für größere Bildschirme Spalten und Abstände ergänzen. Handys bekommen das einfachste CSS, und du musst selten Regeln wieder aufheben."
+    },
+    {
+     "q": "Ist eine verkleinerte Vorschau dasselbe wie ein echtes Gerät?",
+     "a": "Sie nutzt die CSS-Breite des Geräts, Media Queries und Layout verhalten sich also gleich. Ein echter Browser hat aber eigene Leisten und Schrifteinstellungen – prüf die veröffentlichte Seite deshalb auch auf echten Geräten."
+    }
+   ]
+  }
+ },
+ {
   "app": "python-editor",
   "slug": {
    "en": "run-python-on-iphone",
