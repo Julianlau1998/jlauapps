@@ -70,6 +70,11 @@ APPS = [
          shots=f"{DOCS}/StoreScreenshots ETF Calculator/iPhone 6.9",
          feature_screens={1: "goal", 2: "payout", 3: "scenarios", 4: "portfolio"},
          category="FinanceApplication", genre={"en": "Finance", "de": "Finanzen"}),
+    dict(slug="levano", id=6837419665, accent="#f5782a", group="health",
+         texts=f"{DOCS}/StoreScreenshots Levano/App Store Texte.md",
+         shots=f"{DOCS}/StoreScreenshots Levano/iPhone 6.9",
+         feature_screens={0: "home", 1: "workout", 2: "stats", 3: "community", 5: "exercise"},
+         category="HealthApplication", genre={"en": "Fitness", "de": "Fitness"}),
 ]
 
 # Has its own website; the home page links there instead of a duplicate page.
@@ -87,6 +92,7 @@ GROUPS = {
     "play": {"en": "Play & learn", "de": "Spielen & lernen"},
     "create": {"en": "Write & code", "de": "Schreiben & programmieren"},
     "money": {"en": "Money & business", "de": "Geld & Business"},
+    "health": {"en": "Health & fitness", "de": "Gesundheit & Fitness"},
 }
 
 # Texts for the ETF Calculator, which has no store text file yet.
