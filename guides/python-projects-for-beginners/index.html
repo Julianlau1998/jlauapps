@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Projects for Beginners: 8 Small Programs</title>
+<meta name="description" content="8 Python projects for beginners with full code: number guessing, rock paper scissors, a calculator, a quiz, a password generator and more. Start coding now.">
+<link rel="canonical" href="https://jlauapps.com/guides/python-projects-for-beginners/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/python-projects-for-beginners/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/python-projekte-fuer-anfaenger/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/python-projects-for-beginners/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Python Projects for Beginners: 8 Small Programs">
+<meta property="og:description" content="8 Python projects for beginners with full code: number guessing, rock paper scissors, a calculator, a quiz, a password generator and more. Start coding now.">
+<meta property="og:url" content="https://jlauapps.com/guides/python-projects-for-beginners/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-python-projects-for-beginners.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6450125642">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python projects for beginners: 8 small programs with full code", "description": "8 Python projects for beginners with full code: number guessing, rock paper scissors, a calculator, a quiz, a password generator and more. Start coding now.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/python-projects-for-beginners/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Python projects for beginners: 8 small programs with full code", "item": "https://jlauapps.com/guides/python-projects-for-beginners/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good first Python project?", "acceptedAnswer": {"@type": "Answer", "text": "A number guessing game. It needs only a few lines but uses variables, input(), a loop, conditions and the random module – most of what you need for the other projects."}}, {"@type": "Question", "name": "Do these programs need any packages?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything here uses only Python's standard library, such as random, string, secrets and collections, so they run in any Python 3."}}, {"@type": "Question", "name": "Can I do these projects on an iPhone or iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Python Editor runs Python 3 on the device, also offline, and input() asks for your answer in a small dialog and shows it in the console. The bar above the keyboard has Tab, symbols and building blocks like if, for and def."}}, {"@type": "Question", "name": "Why does my program crash when I type a word instead of a number?", "acceptedAnswer": {"@type": "Answer", "text": "int() and float() raise a ValueError for text that isn't a number. Catch it with try and except, as the calculator does, or check the input first with isdigit(). Python Editor shows a short hint in plain words below such errors."}}, {"@type": "Question", "name": "Is Python Editor free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Running Python, the 20 examples, projects, notebooks and the error hints are free. Pro adds things like the Python Editor AI assistant, iCloud sync and no ads, as a monthly or yearly subscription."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f8cff">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a href="/#contact">Contact</a>
+    <a class="lang" href="/de/ratgeber/python-projekte-fuer-anfaenger/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for Python Editor</p>
+    <h1>Python projects for beginners: 8 small programs with full code</h1>
+    <div class="guide-intro"><p>Reading about loops and lists only gets you so far. You learn Python by writing small programs that do something, breaking them and fixing them again. Each project below fits on one screen, uses only the standard library and teaches one or two new ideas.</p><p>All of them run in standard Python 3 on a computer, and on an iPhone or iPad with an app like <a class="app-mention" href="/python-editor/">Python Editor</a>, where input() asks for your answer in a small dialog and shows it in the console. If you haven&#x27;t set that up yet, start with <a href="/guides/run-python-on-iphone/">how to run Python on iPhone and iPad</a>.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Run Code Offline, Jupyter &amp; AI</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <section><h2>1. Number guessing game</h2><p>The classic first project: the computer picks a secret number and tells you whether your guess was too high or too low. It&#x27;s short, but it already uses most of the basics.</p><pre><code>import random
+
+secret = random.randint(1, 100)
+tries = 0
+
+print(&quot;I&#x27;m thinking of a number between 1 and 100.&quot;)
+while True:
+    guess = int(input(&quot;Your guess: &quot;))
+    tries += 1
+    if guess &lt; secret:
+        print(&quot;Too low.&quot;)
+    elif guess &gt; secret:
+        print(&quot;Too high.&quot;)
+    else:
+        print(f&quot;Correct! You needed {tries} tries.&quot;)
+        break</code></pre><ul><li>random.randint(1, 100) picks a whole number including both ends.</li><li>int() turns the text from input() into a number.</li><li>while True with break repeats until the guess is right, and tries += 1 counts along.</li><li>Try next: limit the guesses to 7, or catch a ValueError when someone types a word.</li></ul></section><section><h2>2. Rock paper scissors</h2><p>This game introduces lists and dictionaries. The dictionary beats says which choice wins against which, so you don&#x27;t need a long chain of if statements.</p><pre><code>import random
+
+choices = [&quot;rock&quot;, &quot;paper&quot;, &quot;scissors&quot;]
+beats = {&quot;rock&quot;: &quot;scissors&quot;, &quot;paper&quot;: &quot;rock&quot;, &quot;scissors&quot;: &quot;paper&quot;}
+score = {&quot;you&quot;: 0, &quot;computer&quot;: 0}
+
+while True:
+    player = input(&quot;rock, paper or scissors (empty to stop): &quot;).strip().lower()
+    if player == &quot;&quot;:
+        break
+    if player not in choices:
+        print(&quot;Please type rock, paper or scissors.&quot;)
+        continue
+    computer = random.choice(choices)
+    print(&quot;Computer:&quot;, computer)
+    if player == computer:
+        print(&quot;Draw.&quot;)
+    elif beats[player] == computer:
+        print(&quot;You win this round.&quot;)
+        score[&quot;you&quot;] += 1
+    else:
+        print(&quot;The computer wins this round.&quot;)
+        score[&quot;computer&quot;] += 1
+
+print(f&quot;Final score: you {score[&#x27;you&#x27;]}, computer {score[&#x27;computer&#x27;]}&quot;)</code></pre><ul><li>random.choice() picks one item from a list.</li><li>.strip().lower() makes &quot;Rock &quot; and &quot;rock&quot; the same answer.</li><li>continue skips the rest of the loop and asks again.</li><li>Try next: add lizard and Spock, with a list of what each one beats.</li></ul></section><section><h2>3. A simple calculator</h2><p>Here you write your own function and handle errors. Type a calculation like 7.5 / 3 with spaces between the parts. Instead of crashing on bad input, the program catches the error and explains what it expects. More about what those errors mean in <a href="/guides/python-errors-explained/">Python error messages explained</a>.</p><pre><code>def calculate(a, op, b):
+    if op == &quot;+&quot;:
+        return a + b
+    if op == &quot;-&quot;:
+        return a - b
+    if op == &quot;*&quot;:
+        return a * b
+    if op == &quot;/&quot;:
+        return a / b
+    raise ValueError(f&quot;Unknown operator: {op}&quot;)
+
+while True:
+    line = input(&quot;Calculation like 12 * 4 (empty to stop): &quot;)
+    if line == &quot;&quot;:
+        break
+    try:
+        a, op, b = line.split()
+        result = calculate(float(a), op, float(b))
+        print(&quot;=&quot;, result)
+    except ValueError:
+        print(&quot;Please type a number, an operator and a number, separated by spaces.&quot;)
+    except ZeroDivisionError:
+        print(&quot;You can&#x27;t divide by zero.&quot;)</code></pre><ul><li>def defines a function that returns a result.</li><li>line.split() cuts the text at the spaces; unpacking it into three names raises a ValueError when there aren&#x27;t exactly three parts.</li><li>try and except catch ValueError and ZeroDivisionError, so the loop keeps running.</li></ul></section><section><h2>4. Times-table quiz</h2><p>Ten random multiplication questions and a score at the end. A for loop is the right tool when you know in advance how often something should happen.</p><pre><code>import random
+
+rounds = 10
+correct = 0
+
+for i in range(1, rounds + 1):
+    a = random.randint(2, 10)
+    b = random.randint(2, 10)
+    answer = input(f&quot;Question {i}: {a} x {b} = &quot;)
+    if answer.strip() == str(a * b):
+        print(&quot;Right!&quot;)
+        correct += 1
+    else:
+        print(f&quot;Not quite, it&#x27;s {a * b}.&quot;)
+
+print(f&quot;You got {correct} of {rounds} right.&quot;)</code></pre><ul><li>range(1, rounds + 1) counts from 1 to 10.</li><li>Comparing the answer with str(a * b) avoids a crash when someone types a word.</li><li>Try next: measure the time with the time module, or ask again for every wrong answer at the end.</li></ul></section><a class="guide-strip" href="/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Do it with Python Editor</span><b>Learn more →</b></a><section><h2>5. Password generator</h2><p>A useful tool in a few lines. The string module provides ready-made sets of characters, and the secrets module picks from them in a way that&#x27;s suitable for passwords – random is meant for games, not for security.</p><pre><code>import secrets
+import string
+
+def make_password(length=16, symbols=True):
+    alphabet = string.ascii_letters + string.digits
+    if symbols:
+        alphabet += &quot;!@#$%&amp;*?-_&quot;
+    return &quot;&quot;.join(secrets.choice(alphabet) for _ in range(length))
+
+length = int(input(&quot;Length (empty for 16): &quot;) or 16)
+for _ in range(5):
+    print(make_password(length))</code></pre><ul><li>&quot;&quot;.join(...) glues single characters into one string.</li><li>A default value like length=16 makes a parameter optional.</li><li>input(...) or 16 uses 16 when the input is left empty.</li></ul></section><section><h2>6. To-do list in the console</h2><p>A small program with a menu: add tasks, list them and tick them off. It&#x27;s a good exercise in keeping data in a list and checking input before using it.</p><p>The list lives in memory and is gone when the program ends. On a computer, the next step would be saving it to a file with json. In Python Editor your program can read files from its folder, but files it writes aren&#x27;t saved back into the folder – they only exist while it runs.</p><pre><code>todos = []
+
+def show():
+    if not todos:
+        print(&quot;Nothing to do.&quot;)
+    for number, task in enumerate(todos, start=1):
+        print(f&quot;{number}. {task}&quot;)
+
+while True:
+    command = input(&quot;add, done, list or quit: &quot;).strip().lower()
+    if command == &quot;add&quot;:
+        todos.append(input(&quot;Task: &quot;))
+    elif command == &quot;done&quot;:
+        show()
+        number = input(&quot;Number of the finished task: &quot;)
+        if number.isdigit() and 1 &lt;= int(number) &lt;= len(todos):
+            print(&quot;Done:&quot;, todos.pop(int(number) - 1))
+        else:
+            print(&quot;There&#x27;s no task with that number.&quot;)
+    elif command == &quot;list&quot;:
+        show()
+    elif command == &quot;quit&quot;:
+        break
+    else:
+        print(&quot;Unknown command.&quot;)</code></pre><ul><li>enumerate(todos, start=1) numbers the tasks from 1.</li><li>isdigit() checks that the input is a number before int() uses it.</li><li>pop() removes an item and returns it at the same time.</li></ul></section><section><h2>7. Dice simulator with statistics</h2><p>Roll a die 6000 times and count how often each side comes up. Each side should land around 1000 times, and the more you roll, the closer the shares get to 16.7 %.</p><pre><code>import random
+from collections import Counter
+
+rolls = 6000
+counts = Counter(random.randint(1, 6) for _ in range(rolls))
+
+for side in range(1, 7):
+    share = counts[side] / rolls * 100
+    bar = &quot;#&quot; * round(share)
+    print(f&quot;{side}: {counts[side]:5} ({share:4.1f} %) {bar}&quot;)</code></pre><ul><li>Counter from collections counts how often each value appears.</li><li>The format :5 pads a number to five places, :4.1f shows one decimal place.</li><li>&quot;#&quot; * 17 repeats a character, which makes a simple bar chart in text.</li><li>Try next: roll two dice and count the sums from 2 to 12 – 7 comes up most often. For a real chart, see <a href="/guides/matplotlib-on-iphone/">matplotlib on iPhone</a>.</li></ul></section><section><h2>8. Prime numbers</h2><p>A number is prime if nothing but 1 and itself divides it. You only need to test divisors up to its square root, which is why the loop stops at divisor * divisor &lt;= n.</p><pre><code>def is_prime(n):
+    if n &lt; 2:
+        return False
+    divisor = 2
+    while divisor * divisor &lt;= n:
+        if n % divisor == 0:
+            return False
+        divisor += 1
+    return True
+
+limit = int(input(&quot;Show primes up to: &quot;))
+primes = [n for n in range(2, limit + 1) if is_prime(n)]
+print(primes)
+print(f&quot;{len(primes)} primes up to {limit}&quot;)</code></pre><ul><li>A function that returns True or False reads well in conditions.</li><li>% gives the remainder; a remainder of 0 means it divides evenly.</li><li>The list comprehension [n for n in ... if ...] builds a list in one line.</li></ul></section><section><h2>Where to go next</h2><p>Once these work, change them: new rules, more questions, a better score. Then combine what you&#x27;ve learned with data from files – <a href="/guides/python-read-csv-json/">reading CSV and JSON in Python</a> is a good next step.</p><p>Python Editor has 20 examples built in, in six topics: basics, games, numbers, turtle, data and plots, files and classes. Among them are guess the number, rock paper scissors and prime numbers, but also a colorful turtle spiral, grades from a CSV file and a quiz from JSON. Open them with Examples… in the New menu or Browse Examples; each one becomes a file of your own to change.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
+        <p>New: Python Editor AI explains errors and fixes your code, plus Git and GitHub. Python 3 offline with numpy, matplotlib, turtle graphics and Jupyter notebooks.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/python-editor/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>What is a good first Python project?</summary><p>A number guessing game. It needs only a few lines but uses variables, input(), a loop, conditions and the random module – most of what you need for the other projects.</p></details><details><summary>Do these programs need any packages?</summary><p>No. Everything here uses only Python&#x27;s standard library, such as random, string, secrets and collections, so they run in any Python 3.</p></details><details><summary>Can I do these projects on an iPhone or iPad?</summary><p>Yes. Python Editor runs Python 3 on the device, also offline, and input() asks for your answer in a small dialog and shows it in the console. The bar above the keyboard has Tab, symbols and building blocks like if, for and def.</p></details><details><summary>Why does my program crash when I type a word instead of a number?</summary><p>int() and float() raise a ValueError for text that isn&#x27;t a number. Catch it with try and except, as the calculator does, or check the input first with isdigit(). Python Editor shows a short hint in plain words below such errors.</p></details><details><summary>Is Python Editor free?</summary><p>Yes. Running Python, the 20 examples, projects, notebooks and the error hints are free. Pro adds things like the Python Editor AI assistant, iCloud sync and no ads, as a monthly or yearly subscription.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Python Editor">
+    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/python-editor/">Python Editor</a>
+    <p>Run Code Offline, Jupyter &amp; AI</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/python-errors-explained/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Python error messages explained for beginners</h3>
+  <p>Python error messages explained: how to read a traceback and fix SyntaxError, NameError, TypeError, KeyError and other common errors. Look up yours now.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/python-read-csv-json/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>How to read CSV and JSON files in Python</h3>
+  <p>Read CSV and JSON files in Python: csv.reader, DictReader, json.load, German CSV with semicolons, averages and pandas – also on iPhone and iPad. Try it now.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/run-python-on-iphone/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>How to run Python on iPhone and iPad (offline)</h3>
+  <p>Run Python 3 on iPhone and iPad, even offline: a first script with input(), reading CSV files, numpy and matplotlib charts and which packages work. Try it now.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/python-turtle-examples/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Python turtle graphics: 5 examples to start with</h3>
+  <p>Five short, runnable Python turtle examples for beginners: a square, a filled star, a colorful spiral, a ring of circles and a recursive tree. Try them now.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6450125642" rel="noopener">
+  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/#contact">Contact</a><a href="/imprint/">Imprint</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

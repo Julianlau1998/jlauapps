@@ -6535,6 +6535,1838 @@
   "modified": "2026-11-10"
  },
  {
+  "app": "python-editor",
+  "slug": {
+   "en": "matplotlib-on-iphone",
+   "de": "matplotlib-auf-dem-iphone"
+  },
+  "en": {
+   "title": "matplotlib on iPhone and iPad: Python Charts Offline",
+   "description": "Make matplotlib charts on iPhone and iPad: line, bar, scatter, histogram, pie and subplots with labels, legends and colors, even offline. Try the examples.",
+   "h1": "matplotlib on iPhone and iPad: making charts with Python",
+   "intro": "matplotlib is the library most Python charts are made with – from a quick line of measurements to a grid of plots for a school report. You don't need a computer for it: with an app that runs Python on the device, the same code works on an iPhone or iPad, also without Wi-Fi.\n\nThis guide walks through the chart types you'll use most – line, bar, scatter, histogram and pie –, shows how to add titles, labels, legends and colors, puts several charts into one figure and explains why plt.show() is the way to see your result.",
+   "sections": [
+    {
+     "h2": "How matplotlib works on an iPhone",
+     "paragraphs": [
+      "matplotlib normally opens a window or writes an image file. On a phone there's no desktop window, so an app has to show the chart for you.",
+      "In Python Editor, numpy and matplotlib are built in and work offline. When your program calls plt.show(), the chart appears as a picture right in the console, between the lines your program prints. Charts you created but didn't show explicitly appear at the end of the run. If you're new to running Python on the phone, start with [how to run Python on iPhone and iPad](/guides/run-python-on-iphone/)."
+     ]
+    },
+    {
+     "h2": "A line chart with labels and a legend",
+     "paragraphs": [
+      "A line chart is the classic for values that change over time. This one compares the average temperature of two cities over six months."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nmonths = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"]\nberlin = [1, 2, 6, 11, 15, 18]\nrome = [8, 9, 12, 15, 19, 23]\n\nplt.plot(months, berlin, marker=\"o\", color=\"tab:blue\", label=\"Berlin\")\nplt.plot(months, rome, marker=\"o\", color=\"tab:orange\", linestyle=\"--\", label=\"Rome\")\nplt.title(\"Average temperature\")\nplt.xlabel(\"Month\")\nplt.ylabel(\"°C\")\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.show()",
+     "list": [
+      "label= names a line, plt.legend() shows those names in a box.",
+      "color= takes names like \"tab:blue\" or \"red\" and hex values like \"#C44E52\".",
+      "marker=\"o\" draws a dot at every value, linestyle=\"--\" a dashed line.",
+      "alpha=0.3 makes the grid lines light, so they don't compete with the data."
+     ]
+    },
+    {
+     "h2": "Bar charts for categories",
+     "paragraphs": [
+      "When you compare separate things instead of a development over time, bars are easier to read. plt.bar_label() writes each value on top of its bar. For long names, plt.barh() draws the bars horizontally."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nfruits = [\"Apples\", \"Bananas\", \"Cherries\", \"Dates\"]\nsold = [34, 27, 12, 8]\ncolors = [\"#4C72B0\", \"#DD8452\", \"#C44E52\", \"#8C613C\"]\n\nbars = plt.bar(fruits, sold, color=colors)\nplt.bar_label(bars)\nplt.title(\"Fruit sold this week\")\nplt.ylabel(\"Pieces\")\nplt.show()"
+    },
+    {
+     "h2": "Scatter plots and a trend line with numpy",
+     "paragraphs": [
+      "A scatter plot shows whether two values belong together. numpy creates sample data here: 50 students, the hours they studied and their test score with some random variation. np.polyfit() fits a straight line through the points."
+     ],
+     "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nhours = rng.uniform(0, 10, 50)\nscore = 40 + 5 * hours + rng.normal(0, 6, 50)\n\nplt.scatter(hours, score, c=score, cmap=\"viridis\", s=40)\nplt.colorbar(label=\"Score\")\n\nm, b = np.polyfit(hours, score, 1)\nx = np.linspace(0, 10, 100)\nplt.plot(x, m * x + b, color=\"black\", label=f\"Trend: {m:.1f} points per hour\")\n\nplt.xlabel(\"Hours studied\")\nplt.ylabel(\"Test score\")\nplt.legend()\nplt.show()",
+     "list": [
+      "c=score colors each point by its value, cmap picks the color scale.",
+      "s=40 sets the size of the points.",
+      "The fixed seed 42 gives you the same \"random\" data on every run."
+     ]
+    },
+    {
+     "h2": "Histograms: how values are distributed",
+     "paragraphs": [
+      "A histogram counts how many values fall into each range. bins sets how many ranges there are – try 10 and 40 to see the difference. The dashed line marks the mean."
+     ],
+     "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\nheights = rng.normal(172, 8, 500)\n\nplt.hist(heights, bins=20, color=\"tab:green\", edgecolor=\"white\")\nplt.axvline(heights.mean(), color=\"black\", linestyle=\"--\",\n            label=f\"Mean: {heights.mean():.1f} cm\")\nplt.xlabel(\"Height (cm)\")\nplt.ylabel(\"Number of people\")\nplt.legend()\nplt.show()"
+    },
+    {
+     "h2": "Pie charts",
+     "paragraphs": [
+      "Pie charts show parts of a whole. They work best with few slices; with more than five or six, a bar chart is usually clearer. autopct writes the percentage into each slice."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nlabels = [\"Rent\", \"Food\", \"Transport\", \"Fun\", \"Savings\"]\namounts = [650, 300, 120, 150, 200]\n\nplt.pie(amounts, labels=labels, autopct=\"%1.0f%%\", startangle=90)\nplt.title(\"Monthly budget\")\nplt.axis(\"equal\")\nplt.show()"
+    },
+    {
+     "h2": "Several charts in one figure with subplots",
+     "paragraphs": [
+      "plt.subplots() creates a grid of charts. Each one is an axes object you draw on with the same functions; titles and labels then use set_title(), set_xlabel() and set_ylabel(). fig.tight_layout() keeps the labels from overlapping."
+     ],
+     "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(7)\nx = np.linspace(0, 10, 200)\nfig, axes = plt.subplots(2, 2, figsize=(8, 6))\n\naxes[0, 0].plot(x, np.sin(x))\naxes[0, 0].set_title(\"Line\")\n\naxes[0, 1].bar([\"A\", \"B\", \"C\"], [3, 7, 5], color=\"tab:purple\")\naxes[0, 1].set_title(\"Bar\")\n\naxes[1, 0].scatter(x, np.cos(x) + rng.normal(0, 0.1, x.size), s=8)\naxes[1, 0].set_title(\"Scatter\")\n\naxes[1, 1].hist(rng.normal(size=1000), bins=30)\naxes[1, 1].set_title(\"Histogram\")\n\nfig.tight_layout()\nplt.show()"
+    },
+    {
+     "h2": "Showing instead of saving",
+     "paragraphs": [
+      "On a computer, many tutorials end with plt.savefig(\"chart.png\"). In Python Editor, files a program writes stay in memory during the run and are not saved back into your folder – so plt.savefig() doesn't leave a picture you can find afterwards. Use plt.show() instead: the chart appears in the console.",
+      "Reading data works the other way round: your program runs in its file's folder, so it can open a CSV or JSON file next to it and plot what's inside. How to read those files is in [reading CSV and JSON files in Python](/guides/python-read-csv-json/), and for bigger tables there's [pandas on iPad](/guides/pandas-on-ipad/). These are the functions you'll use most:"
+     ],
+     "table": {
+      "head": [
+       "Function",
+       "What it does"
+      ],
+      "rows": [
+       [
+        "plt.plot(x, y)",
+        "Line chart"
+       ],
+       [
+        "plt.bar(names, values) / plt.barh(...)",
+        "Vertical / horizontal bars"
+       ],
+       [
+        "plt.scatter(x, y)",
+        "Scatter plot"
+       ],
+       [
+        "plt.hist(values, bins=20)",
+        "Histogram"
+       ],
+       [
+        "plt.pie(values, labels=...)",
+        "Pie chart"
+       ],
+       [
+        "plt.title(), plt.xlabel(), plt.ylabel()",
+        "Title and axis labels"
+       ],
+       [
+        "plt.legend()",
+        "Box with the names given in label="
+       ],
+       [
+        "plt.subplots(rows, cols)",
+        "Several charts in one figure"
+       ],
+       [
+        "plt.show()",
+        "Shows the chart in the console"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Tips for plotting on a touch screen",
+     "paragraphs": [
+      "Python Editor suggests names while you type, also for numpy and matplotlib, and closes brackets and quotes for you – handy with all the keyword arguments of a plot call. If you want to explain your charts step by step, a [Jupyter notebook on iPad](/guides/jupyter-notebook-on-ipad/) lets you run one cell at a time and keep each chart next to its code. The built-in examples include one with data and plots to start from: New menu › Examples… or Browse Examples."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Does matplotlib work on iPhone?",
+     "a": "Yes. In Python Editor, matplotlib and numpy are built in. plt.show() puts the chart as a picture into the console."
+    },
+    {
+     "q": "Do I need an internet connection to make charts?",
+     "a": "No. numpy and matplotlib work offline in Python Editor. Only other packages, like pandas, download once the first time you import them."
+    },
+    {
+     "q": "Why doesn't plt.savefig() create a file?",
+     "a": "In Python Editor, files a program writes stay in memory during the run and aren't saved into your folder. Use plt.show() to see the chart in the console."
+    },
+    {
+     "q": "What if I forget plt.show()?",
+     "a": "Charts you created but didn't show appear at the end of the run anyway. Calling plt.show() yourself decides where in the output a chart appears."
+    },
+    {
+     "q": "Can I make several charts at once?",
+     "a": "Yes. Use plt.subplots() for a grid in one figure, or call plt.show() after each chart to get several pictures one after another."
+    },
+    {
+     "q": "Is it free?",
+     "a": "Yes. Running Python, numpy, matplotlib, other packages and notebooks are free in Python Editor. Pro adds comfort features such as an AI assistant, iCloud sync and no ads, as a monthly or yearly subscription."
+    }
+   ]
+  },
+  "de": {
+   "title": "matplotlib auf iPhone & iPad: Python-Diagramme erstellen",
+   "description": "Python-Diagramme auf iPhone und iPad erstellen: Linie, Balken, Streudiagramm, Histogramm, Torte und Subplots mit matplotlib, auch offline. Probier es aus!",
+   "h1": "matplotlib auf iPhone und iPad: Diagramme mit Python erstellen",
+   "intro": "Mit matplotlib entstehen die meisten Python-Diagramme – vom schnellen Verlauf einiger Messwerte bis zum Raster aus Plots für ein Referat. Einen Computer brauchst du dafür nicht: Mit einer App, die Python direkt auf dem Gerät ausführt, läuft derselbe Code auf iPhone oder iPad, auch ohne WLAN.\n\nDiese Anleitung zeigt die wichtigsten Diagrammarten – Linie, Balken, Streudiagramm, Histogramm und Torte –, wie du Titel, Achsenbeschriftungen, Legenden und Farben hinzufügst, mehrere Diagramme in eine Abbildung packst und warum plt.show() der Weg zu deinem Ergebnis ist.",
+   "sections": [
+    {
+     "h2": "Wie matplotlib auf dem iPhone funktioniert",
+     "paragraphs": [
+      "Normalerweise öffnet matplotlib ein Fenster oder schreibt eine Bilddatei. Auf dem Handy gibt es kein Desktop-Fenster, also muss eine App das Diagramm für dich anzeigen.",
+      "In Python Editor sind numpy und matplotlib eingebaut und funktionieren offline. Ruft dein Programm plt.show() auf, erscheint das Diagramm als Bild direkt in der Konsole, zwischen den Zeilen, die dein Programm ausgibt. Diagramme, die du erstellt, aber nicht ausdrücklich angezeigt hast, erscheinen am Ende des Laufs. Bist du neu bei Python auf dem Handy, fang mit [Python auf dem iPhone und iPad ausführen](/de/ratgeber/python-auf-dem-iphone/) an."
+     ]
+    },
+    {
+     "h2": "Ein Liniendiagramm mit Beschriftung und Legende",
+     "paragraphs": [
+      "Das Liniendiagramm ist der Klassiker für Werte, die sich mit der Zeit ändern. Dieses vergleicht die Durchschnittstemperatur zweier Städte über sechs Monate. Die Texte in den Anführungszeichen kannst du gern auf Deutsch ändern."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nmonths = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"]\nberlin = [1, 2, 6, 11, 15, 18]\nrome = [8, 9, 12, 15, 19, 23]\n\nplt.plot(months, berlin, marker=\"o\", color=\"tab:blue\", label=\"Berlin\")\nplt.plot(months, rome, marker=\"o\", color=\"tab:orange\", linestyle=\"--\", label=\"Rome\")\nplt.title(\"Average temperature\")\nplt.xlabel(\"Month\")\nplt.ylabel(\"°C\")\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.show()",
+     "list": [
+      "label= gibt einer Linie einen Namen, plt.legend() zeigt diese Namen in einem Kasten.",
+      "color= nimmt Namen wie „tab:blue“ oder „red“ und Hex-Werte wie „#C44E52“.",
+      "marker=\"o\" setzt einen Punkt auf jeden Wert, linestyle=\"--\" zeichnet die Linie gestrichelt.",
+      "alpha=0.3 macht die Gitterlinien blass, damit sie nicht mit den Daten konkurrieren."
+     ]
+    },
+    {
+     "h2": "Balkendiagramme für Kategorien",
+     "paragraphs": [
+      "Vergleichst du einzelne Dinge statt eines Verlaufs, sind Balken leichter zu lesen. plt.bar_label() schreibt jeden Wert über seinen Balken. Bei langen Namen zeichnet plt.barh() die Balken waagerecht."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nfruits = [\"Apples\", \"Bananas\", \"Cherries\", \"Dates\"]\nsold = [34, 27, 12, 8]\ncolors = [\"#4C72B0\", \"#DD8452\", \"#C44E52\", \"#8C613C\"]\n\nbars = plt.bar(fruits, sold, color=colors)\nplt.bar_label(bars)\nplt.title(\"Fruit sold this week\")\nplt.ylabel(\"Pieces\")\nplt.show()"
+    },
+    {
+     "h2": "Streudiagramme und eine Trendlinie mit numpy",
+     "paragraphs": [
+      "Ein Streudiagramm zeigt, ob zwei Werte zusammenhängen. numpy erzeugt hier Beispieldaten: 50 Schülerinnen und Schüler, ihre Lernstunden und ihre Punktzahl im Test mit etwas Zufall. np.polyfit() legt eine Gerade durch die Punkte."
+     ],
+     "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nhours = rng.uniform(0, 10, 50)\nscore = 40 + 5 * hours + rng.normal(0, 6, 50)\n\nplt.scatter(hours, score, c=score, cmap=\"viridis\", s=40)\nplt.colorbar(label=\"Score\")\n\nm, b = np.polyfit(hours, score, 1)\nx = np.linspace(0, 10, 100)\nplt.plot(x, m * x + b, color=\"black\", label=f\"Trend: {m:.1f} points per hour\")\n\nplt.xlabel(\"Hours studied\")\nplt.ylabel(\"Test score\")\nplt.legend()\nplt.show()",
+     "list": [
+      "c=score färbt jeden Punkt nach seinem Wert, cmap wählt die Farbskala.",
+      "s=40 legt die Größe der Punkte fest.",
+      "Der feste Startwert 42 liefert bei jedem Lauf dieselben „zufälligen“ Daten."
+     ]
+    },
+    {
+     "h2": "Histogramme: wie Werte verteilt sind",
+     "paragraphs": [
+      "Ein Histogramm zählt, wie viele Werte in jeden Bereich fallen. bins legt fest, wie viele Bereiche es gibt – probier 10 und 40, um den Unterschied zu sehen. Die gestrichelte Linie markiert den Mittelwert."
+     ],
+     "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\nheights = rng.normal(172, 8, 500)\n\nplt.hist(heights, bins=20, color=\"tab:green\", edgecolor=\"white\")\nplt.axvline(heights.mean(), color=\"black\", linestyle=\"--\",\n            label=f\"Mean: {heights.mean():.1f} cm\")\nplt.xlabel(\"Height (cm)\")\nplt.ylabel(\"Number of people\")\nplt.legend()\nplt.show()"
+    },
+    {
+     "h2": "Tortendiagramme",
+     "paragraphs": [
+      "Tortendiagramme zeigen Anteile an einem Ganzen. Sie funktionieren am besten mit wenigen Stücken; bei mehr als fünf oder sechs ist ein Balkendiagramm meist klarer. autopct schreibt den Prozentwert in jedes Stück."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nlabels = [\"Rent\", \"Food\", \"Transport\", \"Fun\", \"Savings\"]\namounts = [650, 300, 120, 150, 200]\n\nplt.pie(amounts, labels=labels, autopct=\"%1.0f%%\", startangle=90)\nplt.title(\"Monthly budget\")\nplt.axis(\"equal\")\nplt.show()"
+    },
+    {
+     "h2": "Mehrere Diagramme in einer Abbildung mit subplots",
+     "paragraphs": [
+      "plt.subplots() erzeugt ein Raster aus Diagrammen. Jedes ist ein Axes-Objekt, auf das du mit denselben Funktionen zeichnest; Titel und Beschriftungen setzt du dann mit set_title(), set_xlabel() und set_ylabel(). fig.tight_layout() sorgt dafür, dass sich die Beschriftungen nicht überlappen."
+     ],
+     "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(7)\nx = np.linspace(0, 10, 200)\nfig, axes = plt.subplots(2, 2, figsize=(8, 6))\n\naxes[0, 0].plot(x, np.sin(x))\naxes[0, 0].set_title(\"Line\")\n\naxes[0, 1].bar([\"A\", \"B\", \"C\"], [3, 7, 5], color=\"tab:purple\")\naxes[0, 1].set_title(\"Bar\")\n\naxes[1, 0].scatter(x, np.cos(x) + rng.normal(0, 0.1, x.size), s=8)\naxes[1, 0].set_title(\"Scatter\")\n\naxes[1, 1].hist(rng.normal(size=1000), bins=30)\naxes[1, 1].set_title(\"Histogram\")\n\nfig.tight_layout()\nplt.show()"
+    },
+    {
+     "h2": "Anzeigen statt speichern",
+     "paragraphs": [
+      "Am Computer enden viele Tutorials mit plt.savefig(\"chart.png\"). In Python Editor bleiben Dateien, die ein Programm schreibt, während des Laufs im Speicher und werden nicht in deinen Ordner zurückgeschrieben – plt.savefig() hinterlässt also kein Bild, das du danach findest. Nimm stattdessen plt.show(): Das Diagramm erscheint in der Konsole.",
+      "Daten lesen funktioniert dagegen: Dein Programm läuft im Ordner seiner Datei, kann also eine CSV- oder JSON-Datei daneben öffnen und ihren Inhalt plotten. Wie du solche Dateien liest, steht in [CSV- und JSON-Dateien mit Python lesen](/de/ratgeber/python-csv-json-dateien-lesen/), und für größere Tabellen gibt es [pandas auf dem iPad](/de/ratgeber/pandas-auf-dem-ipad/). Diese Funktionen brauchst du am häufigsten:"
+     ],
+     "table": {
+      "head": [
+       "Funktion",
+       "Was sie macht"
+      ],
+      "rows": [
+       [
+        "plt.plot(x, y)",
+        "Liniendiagramm"
+       ],
+       [
+        "plt.bar(names, values) / plt.barh(...)",
+        "Senkrechte / waagerechte Balken"
+       ],
+       [
+        "plt.scatter(x, y)",
+        "Streudiagramm"
+       ],
+       [
+        "plt.hist(values, bins=20)",
+        "Histogramm"
+       ],
+       [
+        "plt.pie(values, labels=...)",
+        "Tortendiagramm"
+       ],
+       [
+        "plt.title(), plt.xlabel(), plt.ylabel()",
+        "Titel und Achsenbeschriftungen"
+       ],
+       [
+        "plt.legend()",
+        "Kasten mit den Namen aus label="
+       ],
+       [
+        "plt.subplots(rows, cols)",
+        "Mehrere Diagramme in einer Abbildung"
+       ],
+       [
+        "plt.show()",
+        "Zeigt das Diagramm in der Konsole"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Tipps zum Plotten auf dem Touchscreen",
+     "paragraphs": [
+      "Python Editor schlägt beim Tippen Namen vor, auch für numpy und matplotlib, und schließt Klammern und Anführungszeichen selbst – praktisch bei den vielen Schlüsselwort-Argumenten eines Plot-Aufrufs. Willst du deine Diagramme Schritt für Schritt erklären, führst du in einem [Jupyter Notebook auf dem iPad](/de/ratgeber/jupyter-notebook-auf-dem-ipad/) eine Zelle nach der anderen aus, und jedes Diagramm steht neben seinem Code. Unter den eingebauten Beispielen gibt es auch Daten und Diagramme zum Start: im Neu-Menü unter „Beispiele …“ oder mit „Beispiele ansehen“."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Funktioniert matplotlib auf dem iPhone?",
+     "a": "Ja. In Python Editor sind matplotlib und numpy eingebaut. plt.show() legt das Diagramm als Bild in die Konsole."
+    },
+    {
+     "q": "Brauche ich Internet, um Diagramme zu erstellen?",
+     "a": "Nein. numpy und matplotlib funktionieren in Python Editor offline. Nur andere Pakete wie pandas werden einmal geladen, wenn du sie zum ersten Mal importierst."
+    },
+    {
+     "q": "Warum erzeugt plt.savefig() keine Datei?",
+     "a": "In Python Editor bleiben Dateien, die ein Programm schreibt, während des Laufs im Speicher und landen nicht in deinem Ordner. Mit plt.show() siehst du das Diagramm in der Konsole."
+    },
+    {
+     "q": "Was passiert, wenn ich plt.show() vergesse?",
+     "a": "Diagramme, die du erstellt, aber nicht angezeigt hast, erscheinen trotzdem am Ende des Laufs. Rufst du plt.show() selbst auf, bestimmst du, wo in der Ausgabe ein Diagramm steht."
+    },
+    {
+     "q": "Kann ich mehrere Diagramme auf einmal erstellen?",
+     "a": "Ja. Mit plt.subplots() bekommst du ein Raster in einer Abbildung, oder du rufst nach jedem Diagramm plt.show() auf und erhältst mehrere Bilder nacheinander."
+    },
+    {
+     "q": "Ist das kostenlos?",
+     "a": "Ja. Python ausführen, numpy, matplotlib, weitere Pakete und Notebooks sind in Python Editor kostenlos. Pro bringt mehr Komfort, etwa einen KI-Assistenten, iCloud-Sync und keine Werbung – als Monats- oder Jahresabo."
+    }
+   ]
+  },
+  "related": [
+   "pandas-on-ipad",
+   "run-python-on-iphone",
+   "jupyter-notebook-on-ipad"
+  ],
+  "modified": "2026-12-08"
+ },
+ {
+  "app": "python-editor",
+  "slug": {
+   "en": "pandas-on-ipad",
+   "de": "pandas-auf-dem-ipad"
+  },
+  "related": [
+   "matplotlib-on-iphone",
+   "python-read-csv-json",
+   "jupyter-notebook-on-ipad"
+  ],
+  "modified": "2026-12-08",
+  "en": {
+   "title": "pandas on iPad and iPhone: Data Analysis with Python",
+   "description": "Use pandas and numpy on iPad and iPhone: read a CSV, inspect it with head and describe, filter, group, sort and plot with matplotlib. Start your first analysis.",
+   "h1": "pandas on iPad and iPhone: data analysis with Python",
+   "intro": "pandas is the library most people use to analyze data in Python: tables, filters, sums per group and quick charts. You can't install it with pip on an iPad, but you can still use it – in an app that runs Python on the device and loads pandas for you.\n\nThis guide shows how pandas gets onto your iPad or iPhone, then walks through a small analysis of an expenses file: reading it, looking at it, filtering, grouping, sorting and drawing a chart.",
+   "sections": [
+    {
+     "h2": "Why there's no pip on iPad – and how pandas gets there anyway",
+     "paragraphs": [
+      "iOS and iPadOS don't let apps install programs the way pip does on a computer. Apps that run Python therefore bring their own interpreter and a fixed collection of packages built for it.",
+      "Python Editor runs Python 3 on the device with Pyodide. numpy and matplotlib are built in and work offline. pandas, scipy, sympy and the other packages of Pyodide's collection download automatically the first time a program imports them and are then kept on the device – so you need an internet connection once, after that pandas works offline too. Not every package from PyPI exists in that collection, and there's no pip to add others."
+     ]
+    },
+    {
+     "h2": "Put a CSV file next to your script",
+     "paragraphs": [
+      "In Python Editor every folder is a project, and a program runs in its file's folder. Create a project with two files: analysis.py for the code and expenses.csv with this content. You can also open a folder from the Files app or iCloud Drive where it already is."
+     ],
+     "code": "date,category,amount\n2026-11-02,Groceries,54.20\n2026-11-03,Transport,12.50\n2026-11-05,Eating out,28.90\n2026-11-08,Groceries,61.75\n2026-11-12,Books,19.99\n2026-11-15,Transport,12.50\n2026-11-18,Groceries,47.30\n2026-11-21,Eating out,35.40\n2026-11-25,Books,24.00\n2026-11-28,Groceries,58.10"
+    },
+    {
+     "h2": "Read and inspect the data",
+     "paragraphs": [
+      "read_csv turns the file into a DataFrame, pandas' table. parse_dates makes the date column real dates instead of text. Before you analyze anything, take a look: head() shows the first rows, info() the columns and their types, describe() quick statistics for the numbers."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\nprint(df.head())\nprint()\ndf.info()\nprint()\nprint(df.describe())",
+     "list": [
+      "The first run with pandas shows that the package is loading; later runs start right away.",
+      "info() prints by itself, so it doesn't need print().",
+      "describe() lists count, mean, standard deviation, minimum, quartiles and maximum of the amount column."
+     ]
+    },
+    {
+     "h2": "Filter and sort",
+     "paragraphs": [
+      "A condition in square brackets keeps only the rows where it's true. Combine conditions with & (and) or | (or), each in parentheses. sort_values sorts by a column."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ngroceries = df[df[\"category\"] == \"Groceries\"]\nprint(groceries)\n\nbig = df[(df[\"amount\"] > 30) & (df[\"date\"].dt.day > 15)]\nprint(big)\n\nprint(df.sort_values(\"amount\", ascending=False).head(3))"
+    },
+    {
+     "h2": "Group and summarize",
+     "paragraphs": [
+      "groupby is where pandas saves the most work: one line gives you the total, average or count per category. agg computes several values at once."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values(ascending=False)\nprint(totals)\n\nsummary = df.groupby(\"category\")[\"amount\"].agg([\"count\", \"mean\", \"max\"])\nprint(summary.round(2))\n\nprint(\"Total:\", round(df[\"amount\"].sum(), 2))\nprint(\"Share of groceries:\", f\"{totals['Groceries'] / totals.sum():.0%}\")"
+    },
+    {
+     "h2": "Draw a chart with matplotlib",
+     "paragraphs": [
+      "pandas draws with matplotlib, which is built into Python Editor. plt.show() puts the chart as a picture into the console, and charts you didn't show explicitly appear at the end of the run. More chart types are in the guide to [matplotlib on iPhone](/guides/matplotlib-on-iphone/)."
+     ],
+     "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Expenses in November\")\nplt.xlabel(\"Euro\")\nplt.tight_layout()\nplt.show()"
+    },
+    {
+     "h2": "Saving results",
+     "paragraphs": [
+      "On a computer you'd write the result with df.to_csv(\"result.csv\"). In Python Editor that works without an error, but the file only exists in memory while the program runs – it isn't saved into your project folder. To keep a result, print it as CSV and copy it from the console into a new file:"
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\")\ntotals = df.groupby(\"category\", as_index=False)[\"amount\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
+    },
+    {
+     "h2": "pandas in a Jupyter notebook",
+     "paragraphs": [
+      "Data analysis often happens step by step: load once, then try one question after another. In a notebook, cells run one at a time and share their variables, so the data stays loaded between them. Python Editor opens and writes .ipynb files; DataFrames show there as plain text tables, not as formatted HTML tables like in Jupyter on a computer. More in the guide to [Jupyter notebooks on iPad](/guides/jupyter-notebook-on-ipad/)."
+     ]
+    },
+    {
+     "h2": "The commands you'll use most",
+     "paragraphs": [
+      "A short overview to keep at hand. For reading other formats such as JSON, see [reading CSV and JSON files in Python](/guides/python-read-csv-json/)."
+     ],
+     "table": {
+      "head": [
+       "Command",
+       "What it does"
+      ],
+      "rows": [
+       [
+        "pd.read_csv(\"file.csv\")",
+        "Reads a CSV file into a DataFrame"
+       ],
+       [
+        "df.head(n)",
+        "Shows the first n rows (5 by default)"
+       ],
+       [
+        "df.info()",
+        "Lists columns, types and missing values"
+       ],
+       [
+        "df.describe()",
+        "Statistics for the number columns"
+       ],
+       [
+        "df[df[\"col\"] > 10]",
+        "Keeps only matching rows"
+       ],
+       [
+        "df.sort_values(\"col\")",
+        "Sorts by a column"
+       ],
+       [
+        "df.groupby(\"col\")[\"x\"].sum()",
+        "Total of x per value of col"
+       ],
+       [
+        "df[\"col\"].value_counts()",
+        "How often each value occurs"
+       ]
+      ]
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can I use pandas on iPad?",
+     "a": "Yes. In Python Editor, pandas downloads the first time your program imports it and is then kept on the device. After that you use it like on a computer, also offline."
+    },
+    {
+     "q": "Can I install packages with pip on iPad or iPhone?",
+     "a": "No. iPadOS apps can't run pip. Python Editor loads packages from Pyodide's collection instead – for example pandas, scipy and sympy – automatically on the first import. Packages outside that collection aren't available."
+    },
+    {
+     "q": "Do I need internet for pandas?",
+     "a": "Only once, when pandas downloads on its first import. numpy and matplotlib are built in and work offline from the start."
+    },
+    {
+     "q": "Why isn't my file from df.to_csv in the project?",
+     "a": "Files a program writes in Python Editor stay in memory during the run and aren't saved into the folder. Print the result with print(df.to_csv(index=False)) and copy it into a file instead."
+    },
+    {
+     "q": "Is pandas free in Python Editor?",
+     "a": "Yes. Running Python, packages like pandas, notebooks and projects are free. Pro is a subscription for extras such as the AI assistant, iCloud sync and no ads."
+    }
+   ]
+  },
+  "de": {
+   "title": "pandas auf dem iPad und iPhone: Datenanalyse mit Python",
+   "description": "pandas und numpy auf iPad und iPhone: CSV einlesen, mit head und describe ansehen, filtern, gruppieren, sortieren und mit matplotlib zeichnen. Leg gleich los!",
+   "h1": "pandas auf dem iPad und iPhone: Datenanalyse mit Python",
+   "intro": "pandas ist die Bibliothek, mit der die meisten in Python Daten auswerten: Tabellen, Filter, Summen pro Gruppe und schnelle Diagramme. Mit pip installieren kannst du sie auf dem iPad nicht – nutzen aber schon, in einer App, die Python auf dem Gerät ausführt und pandas für dich lädt.\n\nDiese Anleitung zeigt, wie pandas auf dein iPad oder iPhone kommt, und geht dann eine kleine Auswertung einer Ausgabendatei durch: einlesen, ansehen, filtern, gruppieren, sortieren und ein Diagramm zeichnen.",
+   "sections": [
+    {
+     "h2": "Warum es auf dem iPad kein pip gibt – und wie pandas trotzdem hinkommt",
+     "paragraphs": [
+      "iOS und iPadOS lassen Apps keine Programme installieren, wie pip es am Computer tut. Apps, die Python ausführen, bringen deshalb ihren eigenen Interpreter und eine feste Sammlung von Paketen mit, die dafür gebaut sind.",
+      "Python Editor führt Python 3 mit Pyodide direkt auf dem Gerät aus. numpy und matplotlib sind eingebaut und funktionieren offline. pandas, scipy, sympy und die anderen Pakete aus Pyodides Sammlung werden automatisch geladen, wenn ein Programm sie zum ersten Mal importiert, und bleiben danach auf dem Gerät – du brauchst also einmal Internet, danach läuft pandas auch offline. Nicht jedes Paket aus PyPI ist in dieser Sammlung, und ein pip, um andere hinzuzufügen, gibt es nicht."
+     ]
+    },
+    {
+     "h2": "Leg eine CSV-Datei neben dein Skript",
+     "paragraphs": [
+      "In Python Editor ist jeder Ordner ein Projekt, und ein Programm läuft im Ordner seiner Datei. Leg ein Projekt mit zwei Dateien an: analysis.py für den Code und expenses.csv mit diesem Inhalt. Du kannst auch einen Ordner aus der Dateien-App oder iCloud Drive direkt dort öffnen, wo er liegt."
+     ],
+     "code": "date,category,amount\n2026-11-02,Groceries,54.20\n2026-11-03,Transport,12.50\n2026-11-05,Eating out,28.90\n2026-11-08,Groceries,61.75\n2026-11-12,Books,19.99\n2026-11-15,Transport,12.50\n2026-11-18,Groceries,47.30\n2026-11-21,Eating out,35.40\n2026-11-25,Books,24.00\n2026-11-28,Groceries,58.10"
+    },
+    {
+     "h2": "Daten einlesen und ansehen",
+     "paragraphs": [
+      "read_csv macht aus der Datei einen DataFrame, die Tabelle von pandas. parse_dates sorgt dafür, dass die Spalte date echte Datumswerte statt Text enthält. Bevor du etwas auswertest, schau dir die Daten an: head() zeigt die ersten Zeilen, info() die Spalten und ihre Typen, describe() eine schnelle Statistik der Zahlen."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\nprint(df.head())\nprint()\ndf.info()\nprint()\nprint(df.describe())",
+     "list": [
+      "Beim ersten Ausführen mit pandas siehst du, dass das Paket geladen wird; danach startet es sofort.",
+      "info() gibt selbst aus und braucht kein print().",
+      "describe() listet Anzahl, Mittelwert, Standardabweichung, Minimum, Quartile und Maximum der Spalte amount."
+     ]
+    },
+    {
+     "h2": "Filtern und sortieren",
+     "paragraphs": [
+      "Eine Bedingung in eckigen Klammern behält nur die Zeilen, für die sie zutrifft. Bedingungen verknüpfst du mit & (und) oder | (oder), jede in eigenen Klammern. sort_values sortiert nach einer Spalte."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ngroceries = df[df[\"category\"] == \"Groceries\"]\nprint(groceries)\n\nbig = df[(df[\"amount\"] > 30) & (df[\"date\"].dt.day > 15)]\nprint(big)\n\nprint(df.sort_values(\"amount\", ascending=False).head(3))"
+    },
+    {
+     "h2": "Gruppieren und zusammenfassen",
+     "paragraphs": [
+      "Bei groupby spart pandas die meiste Arbeit: Eine Zeile liefert Summe, Durchschnitt oder Anzahl pro Kategorie. Mit agg berechnest du mehrere Werte auf einmal."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values(ascending=False)\nprint(totals)\n\nsummary = df.groupby(\"category\")[\"amount\"].agg([\"count\", \"mean\", \"max\"])\nprint(summary.round(2))\n\nprint(\"Total:\", round(df[\"amount\"].sum(), 2))\nprint(\"Share of groceries:\", f\"{totals['Groceries'] / totals.sum():.0%}\")"
+    },
+    {
+     "h2": "Ein Diagramm mit matplotlib zeichnen",
+     "paragraphs": [
+      "pandas zeichnet mit matplotlib, das in Python Editor eingebaut ist. plt.show() setzt das Diagramm als Bild in die Konsole, und Diagramme, die du nicht ausdrücklich zeigst, erscheinen am Ende des Laufs. Weitere Diagrammarten findest du in der Anleitung zu [matplotlib auf dem iPhone](/de/ratgeber/matplotlib-auf-dem-iphone/)."
+     ],
+     "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Expenses in November\")\nplt.xlabel(\"Euro\")\nplt.tight_layout()\nplt.show()"
+    },
+    {
+     "h2": "Ergebnisse sichern",
+     "paragraphs": [
+      "Am Computer schreibst du das Ergebnis mit df.to_csv(\"result.csv\"). In Python Editor klappt das ohne Fehler, die Datei existiert aber nur im Speicher, solange das Programm läuft – in deinem Projektordner landet sie nicht. Um ein Ergebnis zu behalten, gib es als CSV aus und kopiere es aus der Konsole in eine neue Datei:"
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\")\ntotals = df.groupby(\"category\", as_index=False)[\"amount\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
+    },
+    {
+     "h2": "pandas in einem Jupyter Notebook",
+     "paragraphs": [
+      "Datenanalyse passiert oft Schritt für Schritt: einmal laden, dann eine Frage nach der anderen ausprobieren. In einem Notebook laufen die Zellen einzeln und teilen ihre Variablen, die Daten bleiben also zwischen ihnen geladen. Python Editor öffnet und schreibt .ipynb-Dateien; DataFrames erscheinen dort als einfache Texttabellen, nicht als formatierte HTML-Tabellen wie in Jupyter am Computer. Mehr dazu in der Anleitung zu [Jupyter Notebooks auf dem iPad](/de/ratgeber/jupyter-notebook-auf-dem-ipad/)."
+     ]
+    },
+    {
+     "h2": "Die wichtigsten Befehle",
+     "paragraphs": [
+      "Ein kurzer Überblick zum Nachschlagen. Wie du andere Formate wie JSON einliest, steht in [CSV- und JSON-Dateien mit Python lesen](/de/ratgeber/python-csv-json-dateien-lesen/)."
+     ],
+     "table": {
+      "head": [
+       "Befehl",
+       "Was er macht"
+      ],
+      "rows": [
+       [
+        "pd.read_csv(\"file.csv\")",
+        "Liest eine CSV-Datei in einen DataFrame"
+       ],
+       [
+        "df.head(n)",
+        "Zeigt die ersten n Zeilen (standardmäßig 5)"
+       ],
+       [
+        "df.info()",
+        "Listet Spalten, Typen und fehlende Werte"
+       ],
+       [
+        "df.describe()",
+        "Statistik für die Zahlenspalten"
+       ],
+       [
+        "df[df[\"col\"] > 10]",
+        "Behält nur passende Zeilen"
+       ],
+       [
+        "df.sort_values(\"col\")",
+        "Sortiert nach einer Spalte"
+       ],
+       [
+        "df.groupby(\"col\")[\"x\"].sum()",
+        "Summe von x pro Wert von col"
+       ],
+       [
+        "df[\"col\"].value_counts()",
+        "Wie oft jeder Wert vorkommt"
+       ]
+      ]
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": "Kann ich pandas auf dem iPad nutzen?",
+     "a": "Ja. In Python Editor wird pandas geladen, wenn dein Programm es zum ersten Mal importiert, und bleibt danach auf dem Gerät. Ab dann nutzt du es wie am Computer, auch offline."
+    },
+    {
+     "q": "Kann ich auf iPad oder iPhone Pakete mit pip installieren?",
+     "a": "Nein. Apps unter iPadOS können kein pip ausführen. Python Editor lädt Pakete stattdessen aus Pyodides Sammlung – etwa pandas, scipy und sympy – automatisch beim ersten import. Pakete außerhalb dieser Sammlung sind nicht verfügbar."
+    },
+    {
+     "q": "Brauche ich für pandas Internet?",
+     "a": "Nur einmal, wenn pandas beim ersten import geladen wird. numpy und matplotlib sind eingebaut und funktionieren von Anfang an offline."
+    },
+    {
+     "q": "Warum liegt meine Datei aus df.to_csv nicht im Projekt?",
+     "a": "Dateien, die ein Programm in Python Editor schreibt, bleiben während des Laufs im Speicher und werden nicht im Ordner gesichert. Gib das Ergebnis stattdessen mit print(df.to_csv(index=False)) aus und kopiere es in eine Datei."
+    },
+    {
+     "q": "Ist pandas in Python Editor kostenlos?",
+     "a": "Ja. Python ausführen, Pakete wie pandas, Notebooks und Projekte sind kostenlos. Pro ist ein Abo für Extras wie den KI-Assistenten, iCloud-Sync und keine Werbung."
+    }
+   ]
+  }
+ },
+ {
+  "app": "python-editor",
+  "slug": {
+   "en": "python-errors-explained",
+   "de": "python-fehlermeldungen-verstehen"
+  },
+  "en": {
+   "title": "Python Error Messages Explained for Beginners",
+   "description": "Python error messages explained: how to read a traceback and fix SyntaxError, NameError, TypeError, KeyError and other common errors. Look up yours now.",
+   "h1": "Python error messages explained for beginners",
+   "intro": "Every Python programmer sees error messages every day – beginners just see more of them. The good news: Python tells you quite precisely what went wrong and where, once you know how to read it.\n\nThis guide shows you how to read a traceback, then goes through the errors you'll meet most often, each with its cause, a typical example and the fix. A table at the end sums them all up.",
+   "sections": [
+    {
+     "h2": "How to read a traceback",
+     "paragraphs": [
+      "When a program stops with an error, Python prints a traceback. Read it from the bottom up: the last line names the type of error and a short message. The lines above it show where it happened – the file, the line number and the line of code itself. If functions call each other, the traceback lists every step, and the bottom one is where the error finally occurred.",
+      "This small program crashes because the list is empty:"
+     ],
+     "code": "def average(values):\n    return sum(values) / len(values)\n\nscores = []\nprint(average(scores))",
+     "list": [
+      "The last line reads ZeroDivisionError: division by zero – that's what went wrong.",
+      "Just above it, line 2 in average points to return sum(values) / len(values) – that's where.",
+      "Further up, line 5 shows the call print(average(scores)) that led there. The real cause, an empty list, is often in an earlier line than the one that crashes."
+     ]
+    },
+    {
+     "h2": "SyntaxError and IndentationError",
+     "paragraphs": [
+      "These two appear before your program even starts: Python can't understand the code. A SyntaxError usually means a missing colon after if, for, while, def or class, a bracket that was never closed or a quote without its partner. Newer Python versions say it quite clearly, for example SyntaxError: expected ':' or '(' was never closed. Sometimes the line number points to the line after the mistake – then look one line up.",
+      "An IndentationError means the lines of a block aren't indented consistently: expected an indented block after the colon, or unexpected indent on a line that shouldn't be indented. Use four spaces per level and never mix tabs and spaces. Correct code looks like this:"
+     ],
+     "code": "age = 15\n\nif age >= 13:\n    print(\"Welcome!\")\n    print(\"You can join the club.\")\nelse:\n    print(\"Sorry, you're too young.\")"
+    },
+    {
+     "h2": "NameError: name is not defined",
+     "paragraphs": [
+      "NameError: name 'totl' is not defined means Python doesn't know that name. Almost always it's a typo, a different capitalization (Total and total are two different names), a variable used before it was set, or a module you forgot to import (math.sqrt without import math). Newer versions often add a suggestion like Did you mean: 'total'?",
+      "Another classic: a variable that is only set inside an if branch that didn't run. Give it a starting value before the if or the loop:"
+     ],
+     "code": "total = 0\nfor price in [2.5, 4.0, 1.25]:\n    total = total + price\n\nprint(total)"
+    },
+    {
+     "h2": "TypeError: the wrong type for an operation",
+     "paragraphs": [
+      "A TypeError means a value has the wrong type for what you do with it. The most common one for beginners is can only concatenate str (not \"int\") to str – you tried to join text and a number with +. Convert the number with str(), or use an f-string, which does it for you.",
+      "TypeError also appears when you call a function with the wrong number of arguments (greet() missing 1 required positional argument: 'name'), call something that isn't a function, or use len() on a number."
+     ],
+     "code": "name = \"Mia\"\nage = 12\n\n# print(\"Mia is \" + age) raises a TypeError\nprint(name + \" is \" + str(age))\nprint(f\"{name} is {age}\")"
+    },
+    {
+     "h2": "ValueError: the right type, the wrong value",
+     "paragraphs": [
+      "int(\"abc\") stops with ValueError: invalid literal for int() with base 10: 'abc'. The type is right – int() accepts text – but this text isn't a number. It happens most with input(), which always returns text. A try/except block catches the error and asks again instead of crashing:"
+     ],
+     "code": "while True:\n    text = input(\"How old are you? \")\n    try:\n        age = int(text)\n        break\n    except ValueError:\n        print(f\"'{text}' is not a whole number, try again.\")\n\nprint(f\"Next year you'll be {age + 1}.\")"
+    },
+    {
+     "h2": "IndexError, KeyError and AttributeError",
+     "paragraphs": [
+      "IndexError: list index out of range means you asked for a position the list doesn't have. A list with three items has the positions 0, 1 and 2 – colors[3] doesn't exist. Check the length with len(), or use colors[-1] for the last item.",
+      "KeyError: 'age' is the dictionary version: the key isn't there. Check the spelling, test with if \"age\" in person, or use person.get(\"age\") with a default value.",
+      "AttributeError: 'list' object has no attribute 'push' means the value has no method or attribute of that name. Often it's a method from another language, or the variable holds something different than you think – None, for example, when a function forgot its return."
+     ],
+     "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[len(colors) - 1])   # last item, same as colors[-1]\n\nperson = {\"name\": \"Ada\", \"points\": 42}\nprint(person.get(\"age\", \"unknown\"))   # no KeyError\n\ncolors.append(\"yellow\")   # lists have append, not push\nprint(colors)"
+    },
+    {
+     "h2": "ZeroDivisionError, RecursionError and other runtime errors",
+     "paragraphs": [
+      "ZeroDivisionError: division by zero happens with / and % when the divisor is 0 – often an empty list in an average. Check before dividing:",
+      "RecursionError: maximum recursion depth exceeded means a function keeps calling itself without ever stopping. Check that your recursive function has a base case that returns without calling itself again, and that every call gets closer to it."
+     ],
+     "code": "def average(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([]))\nprint(average([3, 4, 5]))"
+    },
+    {
+     "h2": "ModuleNotFoundError and FileNotFoundError",
+     "paragraphs": [
+      "ModuleNotFoundError: No module named 'x' means Python can't find the module. Check the spelling first. Your own modules have to be in the same folder as the program. In Python Editor, numpy and matplotlib are built in, and other packages from Pyodide's collection, such as pandas, scipy or sympy, download the first time you import them – that needs an internet connection once. Not every package from PyPI exists there, so some imports can't work on the device at all.",
+      "FileNotFoundError: [Errno 2] No such file or directory means the file isn't where the program looks. A relative name like data.csv is searched in the program's folder. Check the name, its extension and upper and lower case. In Python Editor, a program runs in its file's folder, so put the file next to your script – a project folder works best. Files a program writes there are kept only while it runs and aren't saved back into the folder, so a file written in one run isn't there in the next. More on this in [reading CSV and JSON files in Python](/guides/python-read-csv-json/)."
+     ]
+    },
+    {
+     "h2": "The most common errors at a glance",
+     "paragraphs": [
+      "Keep this table handy until the messages start to look familiar:"
+     ],
+     "table": {
+      "head": [
+       "Error",
+       "Typical cause",
+       "Fix"
+      ],
+      "rows": [
+       [
+        "SyntaxError",
+        "Missing colon, bracket or quote",
+        "Check the line and the one above it"
+       ],
+       [
+        "IndentationError",
+        "Inconsistent indentation",
+        "Four spaces per level, no tabs mixed in"
+       ],
+       [
+        "NameError",
+        "Typo or variable not set yet",
+        "Check spelling and capitalization, set a starting value"
+       ],
+       [
+        "TypeError",
+        "\"Age: \" + 12, wrong arguments",
+        "str(), f-strings, check the function call"
+       ],
+       [
+        "ValueError",
+        "int(\"abc\")",
+        "Check the input, use try/except"
+       ],
+       [
+        "IndexError",
+        "Position past the end of a list",
+        "Use len() or [-1]"
+       ],
+       [
+        "KeyError",
+        "Key not in the dictionary",
+        "Use in or .get()"
+       ],
+       [
+        "AttributeError",
+        "Method that doesn't exist, often on None",
+        "Check the type and the method name"
+       ],
+       [
+        "ZeroDivisionError",
+        "Dividing by 0",
+        "Check the divisor first"
+       ],
+       [
+        "ModuleNotFoundError",
+        "Typo or package not available",
+        "Check the name and the folder"
+       ],
+       [
+        "FileNotFoundError",
+        "File not in the program's folder",
+        "Check name, extension and location"
+       ],
+       [
+        "RecursionError",
+        "Recursion without a base case",
+        "Add a case that stops"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Getting help with an error",
+     "paragraphs": [
+      "Read the last line, go to the line number, and compare the code with what the message says – that solves most errors. Print the values of your variables just before the line that crashes; it often shows at once that a list is empty or a number is text.",
+      "In Python Editor, an error shows its line number, and below it a short hint in plain words explains what went wrong, for example for a NameError or an IndentationError. If you're still stuck, Python Editor AI (part of Pro, your first message is free) can explain the error and suggest a fix, and you see every change as a diff before you apply it – more in the guide to the [AI coding assistant](/guides/ai-coding-assistant/). To practice, try these [Python projects for beginners](/guides/python-projects-for-beginners/)."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "What does a traceback in Python mean?",
+     "a": "A traceback is Python's report of where a program stopped and why. Read it from the bottom: the last line names the error and its message, the lines above it show the file, the line number and the code that led there."
+    },
+    {
+     "q": "How do I fix a NameError in Python?",
+     "a": "Check the name for typos and capitalization, make sure the variable gets a value before you use it, and import the module you're using. A NameError almost always comes from one of these three."
+    },
+    {
+     "q": "Why does the line number in a SyntaxError look wrong?",
+     "a": "Python notices some mistakes only on the next line, for example a bracket that was never closed. If the reported line looks fine, check the line above it."
+    },
+    {
+     "q": "What's the difference between TypeError and ValueError?",
+     "a": "A TypeError means the type doesn't fit the operation, like adding text and a number. A ValueError means the type is right but the value isn't, like int(\"abc\")."
+    },
+    {
+     "q": "Can Python Editor explain my error?",
+     "a": "Yes. Python Editor shows a short hint in plain words below an error. With Pro, Python Editor AI can also explain the error in detail and suggest a fix; your first message is free."
+    }
+   ]
+  },
+  "de": {
+   "title": "Python-Fehlermeldungen verstehen – für Anfänger",
+   "description": "Python-Fehlermeldungen verstehen: Traceback lesen und SyntaxError, NameError, TypeError, KeyError und weitere häufige Fehler beheben. Schlag deinen Fehler nach!",
+   "h1": "Python-Fehlermeldungen verstehen – für Anfänger",
+   "intro": "Jeder, der Python programmiert, sieht täglich Fehlermeldungen – Anfänger nur ein paar mehr. Die gute Nachricht: Python sagt ziemlich genau, was schiefgelaufen ist und wo, sobald du weißt, wie man die Meldung liest.\n\nDiese Anleitung zeigt dir, wie du einen Traceback liest, und geht dann die Fehler durch, die dir am häufigsten begegnen – jeweils mit Ursache, typischem Beispiel und Lösung. Eine Tabelle am Ende fasst alles zusammen.",
+   "sections": [
+    {
+     "h2": "Einen Traceback lesen",
+     "paragraphs": [
+      "Bricht ein Programm mit einem Fehler ab, gibt Python einen Traceback aus. Lies ihn von unten nach oben: Die letzte Zeile nennt die Art des Fehlers und eine kurze Meldung. Die Zeilen darüber zeigen, wo es passiert ist – Datei, Zeilennummer und die Codezeile selbst. Rufen sich Funktionen gegenseitig auf, listet der Traceback jeden Schritt, und der unterste ist die Stelle, an der der Fehler schließlich aufgetreten ist.",
+      "Dieses kleine Programm stürzt ab, weil die Liste leer ist:"
+     ],
+     "code": "def average(values):\n    return sum(values) / len(values)\n\nscores = []\nprint(average(scores))",
+     "list": [
+      "Die letzte Zeile lautet ZeroDivisionError: division by zero – das ist schiefgelaufen.",
+      "Direkt darüber zeigt line 2, in average auf return sum(values) / len(values) – dort ist es passiert.",
+      "Weiter oben steht line 5 mit dem Aufruf print(average(scores)), der dorthin geführt hat. Die eigentliche Ursache, eine leere Liste, steckt oft in einer früheren Zeile als der, die abstürzt."
+     ]
+    },
+    {
+     "h2": "SyntaxError und IndentationError",
+     "paragraphs": [
+      "Diese beiden kommen, bevor dein Programm überhaupt startet: Python versteht den Code nicht. Ein SyntaxError bedeutet meist einen fehlenden Doppelpunkt nach if, for, while, def oder class, eine nie geschlossene Klammer oder ein Anführungszeichen ohne Gegenstück. Neuere Python-Versionen sagen das ziemlich deutlich, etwa SyntaxError: expected ':' oder '(' was never closed. Manchmal zeigt die Zeilennummer auf die Zeile nach dem Fehler – dann schau eine Zeile weiter oben.",
+      "Ein IndentationError heißt, dass die Zeilen eines Blocks nicht einheitlich eingerückt sind: expected an indented block nach dem Doppelpunkt oder unexpected indent bei einer Zeile, die nicht eingerückt sein sollte. Nimm vier Leerzeichen pro Ebene und misch nie Tabs und Leerzeichen. Richtig sieht es so aus:"
+     ],
+     "code": "age = 15\n\nif age >= 13:\n    print(\"Welcome!\")\n    print(\"You can join the club.\")\nelse:\n    print(\"Sorry, you're too young.\")"
+    },
+    {
+     "h2": "NameError: name is not defined",
+     "paragraphs": [
+      "NameError: name 'totl' is not defined bedeutet, dass Python diesen Namen nicht kennt. Fast immer ist es ein Tippfehler, eine andere Groß- und Kleinschreibung (Total und total sind zwei verschiedene Namen), eine Variable, die benutzt wird, bevor sie gesetzt ist, oder ein vergessener import (math.sqrt ohne import math). Neuere Versionen schlagen oft etwas vor, etwa Did you mean: 'total'?",
+      "Ein weiterer Klassiker: eine Variable, die nur in einem if-Zweig gesetzt wird, der gar nicht gelaufen ist. Gib ihr vor dem if oder der Schleife einen Startwert:"
+     ],
+     "code": "total = 0\nfor price in [2.5, 4.0, 1.25]:\n    total = total + price\n\nprint(total)"
+    },
+    {
+     "h2": "TypeError: der falsche Typ für eine Operation",
+     "paragraphs": [
+      "Ein TypeError heißt, dass ein Wert den falschen Typ für das hat, was du damit machst. Der häufigste bei Anfängern ist can only concatenate str (not \"int\") to str – du wolltest Text und eine Zahl mit + verbinden. Wandle die Zahl mit str() um oder nimm einen f-String, der das für dich erledigt.",
+      "TypeError kommt auch, wenn du eine Funktion mit der falschen Anzahl Argumente aufrufst (greet() missing 1 required positional argument: 'name'), etwas aufrufst, das keine Funktion ist, oder len() auf eine Zahl anwendest."
+     ],
+     "code": "name = \"Mia\"\nage = 12\n\n# print(\"Mia is \" + age) raises a TypeError\nprint(name + \" is \" + str(age))\nprint(f\"{name} is {age}\")"
+    },
+    {
+     "h2": "ValueError: richtiger Typ, falscher Wert",
+     "paragraphs": [
+      "int(\"abc\") bricht mit ValueError: invalid literal for int() with base 10: 'abc' ab. Der Typ stimmt – int() nimmt Text an –, aber dieser Text ist keine Zahl. Am häufigsten passiert das mit input(), das immer Text liefert. Ein try/except-Block fängt den Fehler ab und fragt noch einmal, statt abzustürzen. Die Texte in den Anführungszeichen kannst du gern auf Deutsch ändern:"
+     ],
+     "code": "while True:\n    text = input(\"How old are you? \")\n    try:\n        age = int(text)\n        break\n    except ValueError:\n        print(f\"'{text}' is not a whole number, try again.\")\n\nprint(f\"Next year you'll be {age + 1}.\")"
+    },
+    {
+     "h2": "IndexError, KeyError und AttributeError",
+     "paragraphs": [
+      "IndexError: list index out of range bedeutet, dass du nach einer Position gefragt hast, die die Liste nicht hat. Eine Liste mit drei Elementen hat die Positionen 0, 1 und 2 – colors[3] gibt es nicht. Prüf die Länge mit len() oder nimm colors[-1] für das letzte Element.",
+      "KeyError: 'age' ist dasselbe bei Dictionaries: Den Schlüssel gibt es nicht. Prüf die Schreibweise, teste mit if \"age\" in person oder nimm person.get(\"age\") mit einem Standardwert.",
+      "AttributeError: 'list' object has no attribute 'push' heißt, dass der Wert keine Methode und kein Attribut mit diesem Namen hat. Oft ist es eine Methode aus einer anderen Sprache, oder in der Variable steckt etwas anderes, als du denkst – zum Beispiel None, wenn eine Funktion ihr return vergessen hat."
+     ],
+     "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[len(colors) - 1])   # last item, same as colors[-1]\n\nperson = {\"name\": \"Ada\", \"points\": 42}\nprint(person.get(\"age\", \"unknown\"))   # no KeyError\n\ncolors.append(\"yellow\")   # lists have append, not push\nprint(colors)"
+    },
+    {
+     "h2": "ZeroDivisionError, RecursionError und andere Laufzeitfehler",
+     "paragraphs": [
+      "ZeroDivisionError: division by zero tritt bei / und % auf, wenn der Teiler 0 ist – oft eine leere Liste beim Durchschnitt. Prüf vor dem Teilen:",
+      "RecursionError: maximum recursion depth exceeded bedeutet, dass sich eine Funktion immer wieder selbst aufruft, ohne je aufzuhören. Prüf, ob deine rekursive Funktion einen Abbruchfall hat, der zurückkehrt, ohne sich erneut aufzurufen, und ob jeder Aufruf diesem Fall näher kommt."
+     ],
+     "code": "def average(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([]))\nprint(average([3, 4, 5]))"
+    },
+    {
+     "h2": "ModuleNotFoundError und FileNotFoundError",
+     "paragraphs": [
+      "ModuleNotFoundError: No module named 'x' heißt, dass Python das Modul nicht findet. Prüf zuerst die Schreibweise. Deine eigenen Module müssen im selben Ordner wie das Programm liegen. In Python Editor sind numpy und matplotlib eingebaut, und weitere Pakete aus der Sammlung von Pyodide, etwa pandas, scipy oder sympy, werden beim ersten import geladen – dafür brauchst du einmal Internet. Nicht jedes Paket aus PyPI gibt es dort, manche Importe können auf dem Gerät also gar nicht funktionieren.",
+      "FileNotFoundError: [Errno 2] No such file or directory bedeutet, dass die Datei nicht dort liegt, wo das Programm sucht. Ein relativer Name wie data.csv wird im Ordner des Programms gesucht. Prüf Name, Dateiendung sowie Groß- und Kleinschreibung. In Python Editor läuft ein Programm im Ordner seiner Datei – leg die Datei also neben dein Skript, am besten in einem Projektordner. Dateien, die ein Programm dort schreibt, gibt es nur während es läuft; sie werden nicht in den Ordner gespeichert, eine im einen Durchlauf geschriebene Datei fehlt im nächsten also. Mehr dazu in [CSV- und JSON-Dateien mit Python lesen](/de/ratgeber/python-csv-json-dateien-lesen/)."
+     ]
+    },
+    {
+     "h2": "Die häufigsten Fehler auf einen Blick",
+     "paragraphs": [
+      "Behalt diese Tabelle griffbereit, bis dir die Meldungen vertraut vorkommen:"
+     ],
+     "table": {
+      "head": [
+       "Fehler",
+       "Typische Ursache",
+       "Lösung"
+      ],
+      "rows": [
+       [
+        "SyntaxError",
+        "Fehlender Doppelpunkt, Klammer oder Anführungszeichen",
+        "Die Zeile und die darüber prüfen"
+       ],
+       [
+        "IndentationError",
+        "Uneinheitliche Einrückung",
+        "Vier Leerzeichen pro Ebene, keine Tabs dazwischen"
+       ],
+       [
+        "NameError",
+        "Tippfehler oder Variable noch nicht gesetzt",
+        "Schreibweise prüfen, Startwert setzen"
+       ],
+       [
+        "TypeError",
+        "\"Alter: \" + 12, falsche Argumente",
+        "str(), f-Strings, Funktionsaufruf prüfen"
+       ],
+       [
+        "ValueError",
+        "int(\"abc\")",
+        "Eingabe prüfen, try/except nutzen"
+       ],
+       [
+        "IndexError",
+        "Position hinter dem Ende einer Liste",
+        "len() oder [-1] nutzen"
+       ],
+       [
+        "KeyError",
+        "Schlüssel fehlt im Dictionary",
+        "in oder .get() nutzen"
+       ],
+       [
+        "AttributeError",
+        "Methode, die es nicht gibt, oft bei None",
+        "Typ und Methodennamen prüfen"
+       ],
+       [
+        "ZeroDivisionError",
+        "Teilen durch 0",
+        "Vorher den Teiler prüfen"
+       ],
+       [
+        "ModuleNotFoundError",
+        "Tippfehler oder Paket nicht verfügbar",
+        "Namen und Ordner prüfen"
+       ],
+       [
+        "FileNotFoundError",
+        "Datei nicht im Ordner des Programms",
+        "Name, Endung und Ort prüfen"
+       ],
+       [
+        "RecursionError",
+        "Rekursion ohne Abbruchfall",
+        "Einen Fall einbauen, der aufhört"
+       ]
+      ]
+     }
+    },
+    {
+     "h2": "Hilfe bei einem Fehler",
+     "paragraphs": [
+      "Lies die letzte Zeile, spring zur Zeilennummer und vergleich den Code mit dem, was die Meldung sagt – damit löst du die meisten Fehler. Gib die Werte deiner Variablen direkt vor der Zeile aus, die abstürzt; oft siehst du sofort, dass eine Liste leer ist oder eine Zahl in Wahrheit Text.",
+      "In Python Editor zeigt ein Fehler seine Zeilennummer, und darunter erklärt ein kurzer Hinweis in verständlichen Worten, was schiefgelaufen ist, etwa bei einem NameError oder IndentationError. Kommst du trotzdem nicht weiter, kann Python Editor AI (Teil von Pro, deine erste Nachricht ist kostenlos) den Fehler erklären und eine Lösung vorschlagen, und du siehst jede Änderung als Diff, bevor du sie übernimmst – mehr im Ratgeber zum [KI-Programmierassistenten](/de/ratgeber/ki-programmierassistent/). Zum Üben eignen sich diese [Python-Projekte für Anfänger](/de/ratgeber/python-projekte-fuer-anfaenger/)."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Was bedeutet ein Traceback in Python?",
+     "a": "Ein Traceback ist Pythons Bericht darüber, wo ein Programm abgebrochen ist und warum. Lies ihn von unten: Die letzte Zeile nennt den Fehler und seine Meldung, die Zeilen darüber zeigen Datei, Zeilennummer und den Code, der dorthin geführt hat."
+    },
+    {
+     "q": "Wie behebe ich einen NameError in Python?",
+     "a": "Prüf den Namen auf Tippfehler und Groß- und Kleinschreibung, sorg dafür, dass die Variable einen Wert hat, bevor du sie benutzt, und importier das Modul, das du verwendest. Ein NameError kommt fast immer von einem dieser drei Punkte."
+    },
+    {
+     "q": "Warum stimmt die Zeilennummer bei einem SyntaxError scheinbar nicht?",
+     "a": "Manche Fehler bemerkt Python erst in der nächsten Zeile, zum Beispiel eine nie geschlossene Klammer. Sieht die gemeldete Zeile in Ordnung aus, prüf die Zeile darüber."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen TypeError und ValueError?",
+     "a": "Ein TypeError heißt, dass der Typ nicht zur Operation passt, etwa Text plus Zahl. Ein ValueError heißt, dass der Typ stimmt, der Wert aber nicht, etwa bei int(\"abc\")."
+    },
+    {
+     "q": "Kann Python Editor meinen Fehler erklären?",
+     "a": "Ja. Python Editor zeigt unter einem Fehler einen kurzen Hinweis in verständlichen Worten. Mit Pro kann Python Editor AI den Fehler außerdem ausführlich erklären und eine Lösung vorschlagen; deine erste Nachricht ist kostenlos."
+    }
+   ]
+  },
+  "related": [
+   "run-python-on-iphone",
+   "python-projects-for-beginners",
+   "ai-coding-assistant"
+  ],
+  "modified": "2026-12-08"
+ },
+ {
+  "app": "python-editor",
+  "slug": {
+   "en": "python-projects-for-beginners",
+   "de": "python-projekte-fuer-anfaenger"
+  },
+  "en": {
+   "title": "Python Projects for Beginners: 8 Small Programs",
+   "description": "8 Python projects for beginners with full code: number guessing, rock paper scissors, a calculator, a quiz, a password generator and more. Start coding now.",
+   "h1": "Python projects for beginners: 8 small programs with full code",
+   "intro": "Reading about loops and lists only gets you so far. You learn Python by writing small programs that do something, breaking them and fixing them again. Each project below fits on one screen, uses only the standard library and teaches one or two new ideas.\n\nAll of them run in standard Python 3 on a computer, and on an iPhone or iPad with an app like Python Editor, where input() asks for your answer in a small dialog and shows it in the console. If you haven't set that up yet, start with [how to run Python on iPhone and iPad](/guides/run-python-on-iphone/).",
+   "sections": [
+    {
+     "h2": "1. Number guessing game",
+     "paragraphs": [
+      "The classic first project: the computer picks a secret number and tells you whether your guess was too high or too low. It's short, but it already uses most of the basics."
+     ],
+     "code": "import random\n\nsecret = random.randint(1, 100)\ntries = 0\n\nprint(\"I'm thinking of a number between 1 and 100.\")\nwhile True:\n    guess = int(input(\"Your guess: \"))\n    tries += 1\n    if guess < secret:\n        print(\"Too low.\")\n    elif guess > secret:\n        print(\"Too high.\")\n    else:\n        print(f\"Correct! You needed {tries} tries.\")\n        break",
+     "list": [
+      "random.randint(1, 100) picks a whole number including both ends.",
+      "int() turns the text from input() into a number.",
+      "while True with break repeats until the guess is right, and tries += 1 counts along.",
+      "Try next: limit the guesses to 7, or catch a ValueError when someone types a word."
+     ]
+    },
+    {
+     "h2": "2. Rock paper scissors",
+     "paragraphs": [
+      "This game introduces lists and dictionaries. The dictionary beats says which choice wins against which, so you don't need a long chain of if statements."
+     ],
+     "code": "import random\n\nchoices = [\"rock\", \"paper\", \"scissors\"]\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}\nscore = {\"you\": 0, \"computer\": 0}\n\nwhile True:\n    player = input(\"rock, paper or scissors (empty to stop): \").strip().lower()\n    if player == \"\":\n        break\n    if player not in choices:\n        print(\"Please type rock, paper or scissors.\")\n        continue\n    computer = random.choice(choices)\n    print(\"Computer:\", computer)\n    if player == computer:\n        print(\"Draw.\")\n    elif beats[player] == computer:\n        print(\"You win this round.\")\n        score[\"you\"] += 1\n    else:\n        print(\"The computer wins this round.\")\n        score[\"computer\"] += 1\n\nprint(f\"Final score: you {score['you']}, computer {score['computer']}\")",
+     "list": [
+      "random.choice() picks one item from a list.",
+      ".strip().lower() makes \"Rock \" and \"rock\" the same answer.",
+      "continue skips the rest of the loop and asks again.",
+      "Try next: add lizard and Spock, with a list of what each one beats."
+     ]
+    },
+    {
+     "h2": "3. A simple calculator",
+     "paragraphs": [
+      "Here you write your own function and handle errors. Type a calculation like 7.5 / 3 with spaces between the parts. Instead of crashing on bad input, the program catches the error and explains what it expects. More about what those errors mean in [Python error messages explained](/guides/python-errors-explained/)."
+     ],
+     "code": "def calculate(a, op, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    if op == \"/\":\n        return a / b\n    raise ValueError(f\"Unknown operator: {op}\")\n\nwhile True:\n    line = input(\"Calculation like 12 * 4 (empty to stop): \")\n    if line == \"\":\n        break\n    try:\n        a, op, b = line.split()\n        result = calculate(float(a), op, float(b))\n        print(\"=\", result)\n    except ValueError:\n        print(\"Please type a number, an operator and a number, separated by spaces.\")\n    except ZeroDivisionError:\n        print(\"You can't divide by zero.\")",
+     "list": [
+      "def defines a function that returns a result.",
+      "line.split() cuts the text at the spaces; unpacking it into three names raises a ValueError when there aren't exactly three parts.",
+      "try and except catch ValueError and ZeroDivisionError, so the loop keeps running."
+     ]
+    },
+    {
+     "h2": "4. Times-table quiz",
+     "paragraphs": [
+      "Ten random multiplication questions and a score at the end. A for loop is the right tool when you know in advance how often something should happen."
+     ],
+     "code": "import random\n\nrounds = 10\ncorrect = 0\n\nfor i in range(1, rounds + 1):\n    a = random.randint(2, 10)\n    b = random.randint(2, 10)\n    answer = input(f\"Question {i}: {a} x {b} = \")\n    if answer.strip() == str(a * b):\n        print(\"Right!\")\n        correct += 1\n    else:\n        print(f\"Not quite, it's {a * b}.\")\n\nprint(f\"You got {correct} of {rounds} right.\")",
+     "list": [
+      "range(1, rounds + 1) counts from 1 to 10.",
+      "Comparing the answer with str(a * b) avoids a crash when someone types a word.",
+      "Try next: measure the time with the time module, or ask again for every wrong answer at the end."
+     ]
+    },
+    {
+     "h2": "5. Password generator",
+     "paragraphs": [
+      "A useful tool in a few lines. The string module provides ready-made sets of characters, and the secrets module picks from them in a way that's suitable for passwords – random is meant for games, not for security."
+     ],
+     "code": "import secrets\nimport string\n\ndef make_password(length=16, symbols=True):\n    alphabet = string.ascii_letters + string.digits\n    if symbols:\n        alphabet += \"!@#$%&*?-_\"\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\n\nlength = int(input(\"Length (empty for 16): \") or 16)\nfor _ in range(5):\n    print(make_password(length))",
+     "list": [
+      "\"\".join(...) glues single characters into one string.",
+      "A default value like length=16 makes a parameter optional.",
+      "input(...) or 16 uses 16 when the input is left empty."
+     ]
+    },
+    {
+     "h2": "6. To-do list in the console",
+     "paragraphs": [
+      "A small program with a menu: add tasks, list them and tick them off. It's a good exercise in keeping data in a list and checking input before using it.",
+      "The list lives in memory and is gone when the program ends. On a computer, the next step would be saving it to a file with json. In Python Editor your program can read files from its folder, but files it writes aren't saved back into the folder – they only exist while it runs."
+     ],
+     "code": "todos = []\n\ndef show():\n    if not todos:\n        print(\"Nothing to do.\")\n    for number, task in enumerate(todos, start=1):\n        print(f\"{number}. {task}\")\n\nwhile True:\n    command = input(\"add, done, list or quit: \").strip().lower()\n    if command == \"add\":\n        todos.append(input(\"Task: \"))\n    elif command == \"done\":\n        show()\n        number = input(\"Number of the finished task: \")\n        if number.isdigit() and 1 <= int(number) <= len(todos):\n            print(\"Done:\", todos.pop(int(number) - 1))\n        else:\n            print(\"There's no task with that number.\")\n    elif command == \"list\":\n        show()\n    elif command == \"quit\":\n        break\n    else:\n        print(\"Unknown command.\")",
+     "list": [
+      "enumerate(todos, start=1) numbers the tasks from 1.",
+      "isdigit() checks that the input is a number before int() uses it.",
+      "pop() removes an item and returns it at the same time."
+     ]
+    },
+    {
+     "h2": "7. Dice simulator with statistics",
+     "paragraphs": [
+      "Roll a die 6000 times and count how often each side comes up. Each side should land around 1000 times, and the more you roll, the closer the shares get to 16.7 %."
+     ],
+     "code": "import random\nfrom collections import Counter\n\nrolls = 6000\ncounts = Counter(random.randint(1, 6) for _ in range(rolls))\n\nfor side in range(1, 7):\n    share = counts[side] / rolls * 100\n    bar = \"#\" * round(share)\n    print(f\"{side}: {counts[side]:5} ({share:4.1f} %) {bar}\")",
+     "list": [
+      "Counter from collections counts how often each value appears.",
+      "The format :5 pads a number to five places, :4.1f shows one decimal place.",
+      "\"#\" * 17 repeats a character, which makes a simple bar chart in text.",
+      "Try next: roll two dice and count the sums from 2 to 12 – 7 comes up most often. For a real chart, see [matplotlib on iPhone](/guides/matplotlib-on-iphone/)."
+     ]
+    },
+    {
+     "h2": "8. Prime numbers",
+     "paragraphs": [
+      "A number is prime if nothing but 1 and itself divides it. You only need to test divisors up to its square root, which is why the loop stops at divisor * divisor <= n."
+     ],
+     "code": "def is_prime(n):\n    if n < 2:\n        return False\n    divisor = 2\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return False\n        divisor += 1\n    return True\n\nlimit = int(input(\"Show primes up to: \"))\nprimes = [n for n in range(2, limit + 1) if is_prime(n)]\nprint(primes)\nprint(f\"{len(primes)} primes up to {limit}\")",
+     "list": [
+      "A function that returns True or False reads well in conditions.",
+      "% gives the remainder; a remainder of 0 means it divides evenly.",
+      "The list comprehension [n for n in ... if ...] builds a list in one line."
+     ]
+    },
+    {
+     "h2": "Where to go next",
+     "paragraphs": [
+      "Once these work, change them: new rules, more questions, a better score. Then combine what you've learned with data from files – [reading CSV and JSON in Python](/guides/python-read-csv-json/) is a good next step.",
+      "Python Editor has 20 examples built in, in six topics: basics, games, numbers, turtle, data and plots, files and classes. Among them are guess the number, rock paper scissors and prime numbers, but also a colorful turtle spiral, grades from a CSV file and a quiz from JSON. Open them with Examples… in the New menu or Browse Examples; each one becomes a file of your own to change."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "What is a good first Python project?",
+     "a": "A number guessing game. It needs only a few lines but uses variables, input(), a loop, conditions and the random module – most of what you need for the other projects."
+    },
+    {
+     "q": "Do these programs need any packages?",
+     "a": "No. Everything here uses only Python's standard library, such as random, string, secrets and collections, so they run in any Python 3."
+    },
+    {
+     "q": "Can I do these projects on an iPhone or iPad?",
+     "a": "Yes. Python Editor runs Python 3 on the device, also offline, and input() asks for your answer in a small dialog and shows it in the console. The bar above the keyboard has Tab, symbols and building blocks like if, for and def."
+    },
+    {
+     "q": "Why does my program crash when I type a word instead of a number?",
+     "a": "int() and float() raise a ValueError for text that isn't a number. Catch it with try and except, as the calculator does, or check the input first with isdigit(). Python Editor shows a short hint in plain words below such errors."
+    },
+    {
+     "q": "Is Python Editor free?",
+     "a": "Yes. Running Python, the 20 examples, projects, notebooks and the error hints are free. Pro adds things like the Python Editor AI assistant, iCloud sync and no ads, as a monthly or yearly subscription."
+    }
+   ]
+  },
+  "de": {
+   "title": "Python-Projekte für Anfänger: 8 einfache Programme",
+   "description": "8 Python-Projekte für Anfänger mit komplettem Code: Zahlenraten, Schere-Stein-Papier, Taschenrechner, Quiz, Passwortgenerator und mehr. Leg gleich los!",
+   "h1": "Python-Projekte für Anfänger: 8 einfache Programme mit Code",
+   "intro": "Über Schleifen und Listen zu lesen bringt dich nur ein Stück weit. Python lernst du, indem du kleine Programme schreibst, die etwas tun, sie kaputt machst und wieder reparierst. Jedes Projekt hier passt auf einen Bildschirm, nutzt nur die Standardbibliothek und bringt dir ein oder zwei neue Ideen bei.\n\nAlle laufen in normalem Python 3 am Computer und auf iPhone oder iPad mit einer App wie Python Editor, wo input() deine Antwort in einem kleinen Dialog abfragt und in der Konsole zeigt. Falls du das noch nicht eingerichtet hast, fang mit [Python auf dem iPhone und iPad ausführen](/de/ratgeber/python-auf-dem-iphone/) an. Die Texte in den Anführungszeichen kannst du gern auf Deutsch ändern.",
+   "sections": [
+    {
+     "h2": "1. Zahlenraten",
+     "paragraphs": [
+      "Der Klassiker für den Einstieg: Der Computer denkt sich eine Zahl aus und sagt dir, ob dein Tipp zu hoch oder zu niedrig war. Kurz, aber schon mit den meisten Grundlagen."
+     ],
+     "code": "import random\n\nsecret = random.randint(1, 100)\ntries = 0\n\nprint(\"I'm thinking of a number between 1 and 100.\")\nwhile True:\n    guess = int(input(\"Your guess: \"))\n    tries += 1\n    if guess < secret:\n        print(\"Too low.\")\n    elif guess > secret:\n        print(\"Too high.\")\n    else:\n        print(f\"Correct! You needed {tries} tries.\")\n        break",
+     "list": [
+      "random.randint(1, 100) wählt eine ganze Zahl, beide Enden eingeschlossen.",
+      "int() macht aus dem Text von input() eine Zahl.",
+      "while True mit break wiederholt, bis der Tipp stimmt, und tries += 1 zählt mit.",
+      "Als Nächstes: Begrenze die Versuche auf 7, oder fang einen ValueError ab, wenn jemand ein Wort eintippt."
+     ]
+    },
+    {
+     "h2": "2. Schere, Stein, Papier",
+     "paragraphs": [
+      "Dieses Spiel führt Listen und Dictionaries ein. Das Dictionary beats legt fest, was gegen was gewinnt – so brauchst du keine lange Kette von if-Abfragen."
+     ],
+     "code": "import random\n\nchoices = [\"rock\", \"paper\", \"scissors\"]\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}\nscore = {\"you\": 0, \"computer\": 0}\n\nwhile True:\n    player = input(\"rock, paper or scissors (empty to stop): \").strip().lower()\n    if player == \"\":\n        break\n    if player not in choices:\n        print(\"Please type rock, paper or scissors.\")\n        continue\n    computer = random.choice(choices)\n    print(\"Computer:\", computer)\n    if player == computer:\n        print(\"Draw.\")\n    elif beats[player] == computer:\n        print(\"You win this round.\")\n        score[\"you\"] += 1\n    else:\n        print(\"The computer wins this round.\")\n        score[\"computer\"] += 1\n\nprint(f\"Final score: you {score['you']}, computer {score['computer']}\")",
+     "list": [
+      "random.choice() wählt ein Element aus einer Liste.",
+      ".strip().lower() macht „Rock “ und „rock“ zur selben Antwort.",
+      "continue überspringt den Rest der Schleife und fragt erneut.",
+      "Als Nächstes: Ergänze Echse und Spock, mit einer Liste, was jedes schlägt."
+     ]
+    },
+    {
+     "h2": "3. Ein einfacher Taschenrechner",
+     "paragraphs": [
+      "Hier schreibst du eine eigene Funktion und behandelst Fehler. Tipp eine Rechnung wie 7.5 / 3 mit Leerzeichen zwischen den Teilen ein. Statt bei falscher Eingabe abzustürzen, fängt das Programm den Fehler ab und erklärt, was es erwartet. Was diese Fehler bedeuten, steht in [Python-Fehlermeldungen verstehen](/de/ratgeber/python-fehlermeldungen-verstehen/)."
+     ],
+     "code": "def calculate(a, op, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    if op == \"/\":\n        return a / b\n    raise ValueError(f\"Unknown operator: {op}\")\n\nwhile True:\n    line = input(\"Calculation like 12 * 4 (empty to stop): \")\n    if line == \"\":\n        break\n    try:\n        a, op, b = line.split()\n        result = calculate(float(a), op, float(b))\n        print(\"=\", result)\n    except ValueError:\n        print(\"Please type a number, an operator and a number, separated by spaces.\")\n    except ZeroDivisionError:\n        print(\"You can't divide by zero.\")",
+     "list": [
+      "def definiert eine Funktion, die ein Ergebnis zurückgibt.",
+      "line.split() trennt den Text an den Leerzeichen; das Aufteilen auf drei Namen löst einen ValueError aus, wenn es nicht genau drei Teile sind.",
+      "try und except fangen ValueError und ZeroDivisionError ab, damit die Schleife weiterläuft."
+     ]
+    },
+    {
+     "h2": "4. Einmaleins-Quiz",
+     "paragraphs": [
+      "Zehn zufällige Malaufgaben und am Ende dein Ergebnis. Eine for-Schleife ist das richtige Werkzeug, wenn du vorher weißt, wie oft etwas passieren soll."
+     ],
+     "code": "import random\n\nrounds = 10\ncorrect = 0\n\nfor i in range(1, rounds + 1):\n    a = random.randint(2, 10)\n    b = random.randint(2, 10)\n    answer = input(f\"Question {i}: {a} x {b} = \")\n    if answer.strip() == str(a * b):\n        print(\"Right!\")\n        correct += 1\n    else:\n        print(f\"Not quite, it's {a * b}.\")\n\nprint(f\"You got {correct} of {rounds} right.\")",
+     "list": [
+      "range(1, rounds + 1) zählt von 1 bis 10.",
+      "Der Vergleich mit str(a * b) verhindert einen Absturz, wenn jemand ein Wort eintippt.",
+      "Als Nächstes: Miss die Zeit mit dem Modul time, oder frag falsch beantwortete Aufgaben am Ende noch einmal ab."
+     ]
+    },
+    {
+     "h2": "5. Passwortgenerator",
+     "paragraphs": [
+      "Ein nützliches Werkzeug in wenigen Zeilen. Das Modul string liefert fertige Zeichensätze, und das Modul secrets wählt daraus so aus, dass es für Passwörter taugt – random ist für Spiele gedacht, nicht für Sicherheit."
+     ],
+     "code": "import secrets\nimport string\n\ndef make_password(length=16, symbols=True):\n    alphabet = string.ascii_letters + string.digits\n    if symbols:\n        alphabet += \"!@#$%&*?-_\"\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\n\nlength = int(input(\"Length (empty for 16): \") or 16)\nfor _ in range(5):\n    print(make_password(length))",
+     "list": [
+      "\"\".join(...) setzt einzelne Zeichen zu einem String zusammen.",
+      "Ein Standardwert wie length=16 macht einen Parameter optional.",
+      "input(...) or 16 nimmt 16, wenn die Eingabe leer bleibt."
+     ]
+    },
+    {
+     "h2": "6. To-do-Liste in der Konsole",
+     "paragraphs": [
+      "Ein kleines Programm mit Menü: Aufgaben hinzufügen, anzeigen und abhaken. Eine gute Übung darin, Daten in einer Liste zu halten und Eingaben zu prüfen, bevor du sie benutzt.",
+      "Die Liste liegt im Speicher und ist weg, wenn das Programm endet. Am Computer wäre der nächste Schritt, sie mit json in einer Datei zu speichern. In Python Editor kann dein Programm Dateien aus seinem Ordner lesen, aber Dateien, die es schreibt, landen nicht im Ordner – sie gibt es nur, solange es läuft."
+     ],
+     "code": "todos = []\n\ndef show():\n    if not todos:\n        print(\"Nothing to do.\")\n    for number, task in enumerate(todos, start=1):\n        print(f\"{number}. {task}\")\n\nwhile True:\n    command = input(\"add, done, list or quit: \").strip().lower()\n    if command == \"add\":\n        todos.append(input(\"Task: \"))\n    elif command == \"done\":\n        show()\n        number = input(\"Number of the finished task: \")\n        if number.isdigit() and 1 <= int(number) <= len(todos):\n            print(\"Done:\", todos.pop(int(number) - 1))\n        else:\n            print(\"There's no task with that number.\")\n    elif command == \"list\":\n        show()\n    elif command == \"quit\":\n        break\n    else:\n        print(\"Unknown command.\")",
+     "list": [
+      "enumerate(todos, start=1) nummeriert die Aufgaben ab 1.",
+      "isdigit() prüft, ob die Eingabe eine Zahl ist, bevor int() sie benutzt.",
+      "pop() entfernt ein Element und gibt es gleichzeitig zurück."
+     ]
+    },
+    {
+     "h2": "7. Würfelsimulator mit Statistik",
+     "paragraphs": [
+      "Würfle 6000-mal und zähl, wie oft jede Seite fällt. Jede Seite sollte etwa 1000-mal kommen, und je öfter du würfelst, desto näher liegen die Anteile bei 16,7 %."
+     ],
+     "code": "import random\nfrom collections import Counter\n\nrolls = 6000\ncounts = Counter(random.randint(1, 6) for _ in range(rolls))\n\nfor side in range(1, 7):\n    share = counts[side] / rolls * 100\n    bar = \"#\" * round(share)\n    print(f\"{side}: {counts[side]:5} ({share:4.1f} %) {bar}\")",
+     "list": [
+      "Counter aus collections zählt, wie oft jeder Wert vorkommt.",
+      "Das Format :5 füllt eine Zahl auf fünf Stellen auf, :4.1f zeigt eine Nachkommastelle.",
+      "\"#\" * 17 wiederholt ein Zeichen – so entsteht ein einfaches Balkendiagramm aus Text.",
+      "Als Nächstes: Würfle mit zwei Würfeln und zähl die Summen von 2 bis 12 – die 7 kommt am häufigsten. Für ein echtes Diagramm schau dir [matplotlib auf dem iPhone](/de/ratgeber/matplotlib-auf-dem-iphone/) an."
+     ]
+    },
+    {
+     "h2": "8. Primzahlen",
+     "paragraphs": [
+      "Eine Zahl ist eine Primzahl, wenn nur 1 und sie selbst sie teilen. Du musst Teiler nur bis zu ihrer Quadratwurzel prüfen – deshalb hört die Schleife bei divisor * divisor <= n auf."
+     ],
+     "code": "def is_prime(n):\n    if n < 2:\n        return False\n    divisor = 2\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return False\n        divisor += 1\n    return True\n\nlimit = int(input(\"Show primes up to: \"))\nprimes = [n for n in range(2, limit + 1) if is_prime(n)]\nprint(primes)\nprint(f\"{len(primes)} primes up to {limit}\")",
+     "list": [
+      "Eine Funktion, die True oder False zurückgibt, liest sich gut in Bedingungen.",
+      "% liefert den Rest; ein Rest von 0 heißt, die Zahl ist ohne Rest teilbar.",
+      "Die List Comprehension [n for n in ... if ...] baut eine Liste in einer Zeile."
+     ]
+    },
+    {
+     "h2": "Wie es weitergeht",
+     "paragraphs": [
+      "Wenn alles läuft, verändere die Programme: neue Regeln, mehr Fragen, eine bessere Punktewertung. Danach verbindest du das Gelernte mit Daten aus Dateien – [CSV- und JSON-Dateien in Python lesen](/de/ratgeber/python-csv-json-dateien-lesen/) ist ein guter nächster Schritt.",
+      "Python Editor bringt 20 Beispiele in sechs Themen mit: Grundlagen, Spiele, Zahlen, Turtle, Daten und Diagramme, Dateien und Klassen. Darunter sind Zahlenraten, Schere-Stein-Papier und Primzahlen, aber auch eine bunte Turtle-Spirale, Noten aus einer CSV-Datei und ein Quiz aus JSON. Du öffnest sie mit „Beispiele …“ im Menü „Neu“ oder mit „Beispiele ansehen“; jedes wird eine eigene Datei, die du verändern kannst."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Was ist ein gutes erstes Python-Projekt?",
+     "a": "Ein Zahlenratespiel. Es braucht nur wenige Zeilen, nutzt aber Variablen, input(), eine Schleife, Bedingungen und das Modul random – das meiste, was du für die anderen Projekte brauchst."
+    },
+    {
+     "q": "Brauchen diese Programme zusätzliche Pakete?",
+     "a": "Nein. Alles hier nutzt nur die Standardbibliothek von Python, etwa random, string, secrets und collections, und läuft deshalb in jedem Python 3."
+    },
+    {
+     "q": "Kann ich diese Projekte auf dem iPhone oder iPad machen?",
+     "a": "Ja. Python Editor führt Python 3 direkt auf dem Gerät aus, auch offline, und input() fragt deine Antwort in einem kleinen Dialog ab. Die Leiste über der Tastatur hat Tab, Sonderzeichen und Bausteine wie if, for und def."
+    },
+    {
+     "q": "Warum stürzt mein Programm ab, wenn ich ein Wort statt einer Zahl eintippe?",
+     "a": "int() und float() lösen bei Text, der keine Zahl ist, einen ValueError aus. Fang ihn wie im Taschenrechner mit try und except ab, oder prüf die Eingabe vorher mit isdigit(). Python Editor zeigt unter solchen Fehlern einen kurzen, verständlichen Hinweis."
+    },
+    {
+     "q": "Ist Python Editor kostenlos?",
+     "a": "Ja. Python ausführen, die 20 Beispiele, Projekte, Notebooks und die Fehlerhinweise sind kostenlos. Pro bringt etwa den KI-Assistenten Python Editor AI, iCloud-Sync und keine Werbung – als Monats- oder Jahresabo."
+    }
+   ]
+  },
+  "related": [
+   "python-errors-explained",
+   "python-read-csv-json",
+   "run-python-on-iphone"
+  ],
+  "modified": "2026-12-08"
+ },
+ {
+  "app": "python-editor",
+  "slug": {
+   "en": "python-for-school-ipad",
+   "de": "python-im-unterricht-ipad"
+  },
+  "en": {
+   "title": "Python for School on iPad: A Guide for Class",
+   "description": "Use Python in computer science class on iPad: setup without an account, what works offline, typical class topics with examples, and sharing work. Try it now.",
+   "h1": "Python for school on iPad: a guide for students and teachers",
+   "intro": "Many schools work with iPads, and computer science classes still teach Python. That fits well together: with an app that brings its own Python interpreter, students write and run real Python 3 code on the iPad – without installing anything, without an account and without depending on the school Wi-Fi.\n\nThis guide shows how to get started in class, which topics work and how they look in code, how students hand in their work and what teachers should think about before tests.",
+   "sections": [
+    {
+     "h2": "Setup in class: no installation, no account",
+     "paragraphs": [
+      "On an iPad you can't install Python the way you would on a computer. Instead, an app brings Python along. Python Editor runs Python 3 directly on the device, on iPhone, iPad and Mac, and needs no account – students open the app and can start right away.",
+      "Because the code runs on the iPad itself, the lesson doesn't stop when the Wi-Fi is slow. Running Python, numpy, matplotlib, turtle graphics and the examples all work offline. Only extra packages such as pandas download once, the first time a program imports them, and stay on the device after that. If you plan to use them, let the class import them once while the connection works. For the basics of running code, see [how to run Python on iPhone and iPad](/guides/run-python-on-iphone/)."
+     ],
+     "list": [
+      "Free: running Python, packages, notebooks, the 20 examples, projects, turtle and the error hints.",
+      "No pip and no terminal setup – there is nothing to configure before the first lesson.",
+      "Classroom management features such as handing out or collecting assignments are not part of the app; use your school's usual tools for that."
+     ]
+    },
+    {
+     "h2": "Variables, input and decisions",
+     "paragraphs": [
+      "The first lessons usually cover variables, input() and if. In Python Editor, input() asks for the answer in a dialog and print() writes to a console like a terminal, so interactive programs work just like on a computer."
+     ],
+     "code": "age = int(input(\"How old are you? \"))\n\nif age >= 18:\n    print(\"You are an adult.\")\nelif age >= 13:\n    print(\"You are a teenager.\")\nelse:\n    print(\"You are a child.\")\n\nprint(\"In ten years you will be\", age + 10)",
+     "list": [
+      "input() always returns text, so int() turns it into a number.",
+      "Indentation marks which lines belong to each branch.",
+      "Typing a word instead of a number causes a ValueError – a good moment to talk about errors."
+     ]
+    },
+    {
+     "h2": "Loops and functions",
+     "paragraphs": [
+      "Loops and functions are where most classes spend a lot of time. This small program defines a function and uses it in a loop to print a multiplication table."
+     ],
+     "code": "def times_table(n, up_to=10):\n    for i in range(1, up_to + 1):\n        print(f\"{i} x {n} = {i * n}\")\n\nnumber = int(input(\"Which table? \"))\ntimes_table(number)\n\ntotal = 0\ncount = 0\nwhile total < 100:\n    count += 1\n    total += count\nprint(f\"1 + 2 + ... + {count} = {total}\")",
+     "list": [
+      "range(1, up_to + 1) counts from 1 to up_to, including it.",
+      "The while loop runs as long as the condition is true.",
+      "Students can change up_to or the limit of 100 and run the program again to see the effect."
+     ]
+    },
+    {
+     "h2": "Turtle graphics for beginners",
+     "paragraphs": [
+      "Turtle graphics make loops visible, which is why they are popular in school. In Python Editor, the turtle module draws right in the console, animated step by step. Keyboard and click events such as onkey or onclick don't fire, so stick to drawings rather than games. More ideas are in these [Python turtle examples](/guides/python-turtle-examples/)."
+     ],
+     "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(60):\n    t.pencolor(colors[i % len(colors)])\n    t.forward(i * 4)\n    t.left(91)\n\nturtle.done()"
+    },
+    {
+     "h2": "Lists, files and data",
+     "paragraphs": [
+      "Later, classes move on to lists and working with data. In Python Editor every folder is a project with a file list and tabs, and a program runs in its file's folder. So if grades.csv lies next to the script, open(\"grades.csv\") reads it, and your own modules can be imported. Put a file grades.csv with the header line name,grade and rows such as Mia,2 next to this script:"
+     ],
+     "code": "import csv\n\nwith open(\"grades.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ngrades = [int(row[\"grade\"]) for row in rows]\nprint(\"Students:\", len(grades))\nprint(\"Average:\", round(sum(grades) / len(grades), 2))\nprint(\"Best grade:\", min(grades))",
+     "list": [
+      "Reading files from the project works, including CSV and JSON.",
+      "Files a program writes with open(\"out.txt\", \"w\") are not saved back into the folder; they only exist while the program runs.",
+      "More on this in [reading CSV and JSON files in Python](/guides/python-read-csv-json/)."
+     ]
+    },
+    {
+     "h2": "Charts with matplotlib",
+     "paragraphs": [
+      "numpy and matplotlib are built in and work offline. plt.show() puts the chart as a picture into the console, so students see the result of their data right away. For more, see [matplotlib on iPhone](/guides/matplotlib-on-iphone/)."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nsubjects = [\"Math\", \"English\", \"Biology\", \"History\"]\nhours = [5, 4, 2, 3]\n\nplt.bar(subjects, hours, color=\"steelblue\")\nplt.title(\"Lessons per week\")\nplt.ylabel(\"Hours\")\nplt.show()"
+    },
+    {
+     "h2": "Notebooks for worksheets",
+     "paragraphs": [
+      "Jupyter notebooks (.ipynb) are a good fit for worksheets: explanations and tasks in Markdown cells, code in code cells that students complete and run one at a time. The cells share their variables, so a task can build on the one before. Python Editor opens and writes notebooks, so a teacher can prepare one and students work in their own copy. pandas tables show as plain text there. More in the guide to [Jupyter notebooks on iPad](/guides/jupyter-notebook-on-ipad/)."
+     ]
+    },
+    {
+     "h2": "Sharing and handing in work",
+     "paragraphs": [
+      "Python Editor works with real files, and files and folders from the Files app and iCloud Drive open right where they are. That gives several ways to share work:"
+     ],
+     "list": [
+      "Through the Files app: share a .py or .ipynb file with AirDrop or upload it to the school's platform.",
+      "Open a shared folder from the Files app or iCloud Drive in place, without copying it.",
+      "With Pro: export a whole project as a ZIP file, or use Git and GitHub to clone, commit, push and pull – see [Git and GitHub on iPad](/guides/git-github-ipad/)."
+     ]
+    },
+    {
+     "h2": "Typing tips and keyboards",
+     "paragraphs": [
+      "Typing code on glass takes some getting used to. Python Editor indents automatically after a colon, closes brackets and quotes, suggests names while typing for Python, math, random, turtle, numpy and more, and has a bar above the keyboard with Tab, symbols and building blocks like if, for, def, class, try and with open. With an external keyboard, keyboard shortcuts work too, and the iPad becomes very close to a laptop for writing code."
+     ]
+    },
+    {
+     "h2": "Tests and quizzes: what teachers decide",
+     "paragraphs": [
+      "Whether students may use an editor in a test, and in which form, is up to the teacher and the school. Keep in mind that Python Editor shows a short hint in plain words below an error, which helps learning but can also give away part of an answer. With Pro, Python Editor AI can explain errors and write code. If a test should be done without such help, set the rules clearly and use the device settings or exam tools your school already has – the app itself has no exam mode."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Do students need an account to use Python on iPad?",
+     "a": "No. Python Editor needs no account. Students open the app and can write and run Python 3 right away."
+    },
+    {
+     "q": "Does Python work on iPad without internet in class?",
+     "a": "Yes. Python 3, numpy, matplotlib and turtle graphics run on the iPad itself, also offline. Only extra packages like pandas need a connection once, when they download on first import."
+    },
+    {
+     "q": "Does turtle work on iPad?",
+     "a": "Yes. In Python Editor, the turtle module draws in the console, animated. Keyboard and click events such as onkey and onclick don't fire, so it suits drawings better than games."
+    },
+    {
+     "q": "How do students hand in their Python files?",
+     "a": "The files are real files, so students can share them through the Files app, for example with AirDrop or by uploading them to the school's platform. With Pro, a whole project can be exported as a ZIP file or pushed to GitHub."
+    },
+    {
+     "q": "Can teachers manage the class in the app?",
+     "a": "No. Python Editor has no classroom management features such as handing out or collecting assignments. Use your school's existing tools for that."
+    },
+    {
+     "q": "Is Python Editor free for school?",
+     "a": "Yes. Running Python, packages, notebooks, the examples, projects and turtle are free. Pro adds features such as the AI assistant, Git and GitHub, iCloud sync and no ads, as a monthly or yearly subscription."
+    }
+   ]
+  },
+  "de": {
+   "title": "Python im Unterricht auf dem iPad: Ein Leitfaden",
+   "description": "Python im Informatikunterricht auf dem iPad: Start ohne Konto, was offline geht, typische Themen mit Beispielen und wie ihr Arbeiten teilt. Probier es aus!",
+   "h1": "Python im Unterricht auf dem iPad: ein Leitfaden für Schüler und Lehrkräfte",
+   "intro": "Viele Schulen arbeiten mit iPads, und im Informatikunterricht steht weiterhin Python auf dem Plan. Das passt gut zusammen: Mit einer App, die ihren eigenen Python-Interpreter mitbringt, schreiben Schülerinnen und Schüler echten Python-3-Code auf dem iPad und führen ihn aus – ohne Installation, ohne Konto und unabhängig vom Schul-WLAN.\n\nDieser Leitfaden zeigt, wie der Einstieg im Unterricht klappt, welche Themen funktionieren und wie sie im Code aussehen, wie Arbeiten abgegeben werden und woran Lehrkräfte vor Tests denken sollten.",
+   "sections": [
+    {
+     "h2": "Einstieg im Unterricht: keine Installation, kein Konto",
+     "paragraphs": [
+      "Auf dem iPad kannst du Python nicht wie auf einem Computer installieren. Stattdessen bringt eine App Python mit. Python Editor führt Python 3 direkt auf dem Gerät aus, auf iPhone, iPad und Mac, und braucht kein Konto – App öffnen und loslegen.",
+      "Weil der Code auf dem iPad selbst läuft, steht der Unterricht nicht still, wenn das WLAN langsam ist. Python, numpy, matplotlib, Turtle-Grafik und die Beispiele funktionieren offline. Nur zusätzliche Pakete wie pandas werden einmal geladen, wenn ein Programm sie zum ersten Mal importiert, und bleiben danach auf dem Gerät. Willst du sie nutzen, lass die Klasse sie einmal importieren, solange die Verbindung steht. Die Grundlagen findest du unter [Python auf dem iPhone und iPad ausführen](/de/ratgeber/python-auf-dem-iphone/)."
+     ],
+     "list": [
+      "Kostenlos: Python ausführen, Pakete, Notebooks, die 20 Beispiele, Projekte, Turtle und die Fehlerhinweise.",
+      "Kein pip und kein Terminal einrichten – vor der ersten Stunde gibt es nichts zu konfigurieren.",
+      "Funktionen zur Klassenverwaltung, etwa Aufgaben verteilen oder einsammeln, hat die App nicht; dafür nutzt ihr die üblichen Werkzeuge eurer Schule."
+     ]
+    },
+    {
+     "h2": "Variablen, Eingabe und Verzweigungen",
+     "paragraphs": [
+      "In den ersten Stunden geht es meist um Variablen, input() und if. In Python Editor fragt input() die Antwort in einem Dialog ab, und print() schreibt in eine Konsole wie im Terminal – interaktive Programme funktionieren also wie am Computer. Die Texte in den Anführungszeichen kannst du gern auf Deutsch ändern."
+     ],
+     "code": "age = int(input(\"How old are you? \"))\n\nif age >= 18:\n    print(\"You are an adult.\")\nelif age >= 13:\n    print(\"You are a teenager.\")\nelse:\n    print(\"You are a child.\")\n\nprint(\"In ten years you will be\", age + 10)",
+     "list": [
+      "input() liefert immer Text, deshalb macht int() daraus eine Zahl.",
+      "Die Einrückung legt fest, welche Zeilen zu welchem Zweig gehören.",
+      "Tippt jemand ein Wort statt einer Zahl, gibt es einen ValueError – ein guter Anlass, über Fehler zu sprechen."
+     ]
+    },
+    {
+     "h2": "Schleifen und Funktionen",
+     "paragraphs": [
+      "Mit Schleifen und Funktionen verbringen die meisten Kurse viel Zeit. Dieses kleine Programm definiert eine Funktion und nutzt sie in einer Schleife, um eine Einmaleins-Reihe auszugeben."
+     ],
+     "code": "def times_table(n, up_to=10):\n    for i in range(1, up_to + 1):\n        print(f\"{i} x {n} = {i * n}\")\n\nnumber = int(input(\"Which table? \"))\ntimes_table(number)\n\ntotal = 0\ncount = 0\nwhile total < 100:\n    count += 1\n    total += count\nprint(f\"1 + 2 + ... + {count} = {total}\")",
+     "list": [
+      "range(1, up_to + 1) zählt von 1 bis einschließlich up_to.",
+      "Die while-Schleife läuft, solange die Bedingung wahr ist.",
+      "Ändere up_to oder die Grenze 100 und führ das Programm erneut aus, um die Wirkung zu sehen."
+     ]
+    },
+    {
+     "h2": "Turtle-Grafik für den Einstieg",
+     "paragraphs": [
+      "Turtle-Grafik macht Schleifen sichtbar und ist deshalb in der Schule beliebt. In Python Editor zeichnet das Modul turtle direkt in der Konsole, Schritt für Schritt animiert. Tastatur- und Klick-Ereignisse wie onkey oder onclick lösen nicht aus, bleib also bei Zeichnungen statt Spielen. Mehr Ideen findest du in diesen [Python-Turtle-Beispielen](/de/ratgeber/python-turtle-beispiele/)."
+     ],
+     "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(60):\n    t.pencolor(colors[i % len(colors)])\n    t.forward(i * 4)\n    t.left(91)\n\nturtle.done()"
+    },
+    {
+     "h2": "Listen, Dateien und Daten",
+     "paragraphs": [
+      "Später geht es um Listen und den Umgang mit Daten. In Python Editor ist jeder Ordner ein Projekt mit Dateiliste und Tabs, und ein Programm läuft im Ordner seiner Datei. Liegt grades.csv neben dem Skript, liest open(\"grades.csv\") sie also ein, und eigene Module lassen sich importieren. Leg eine Datei grades.csv mit der Kopfzeile name,grade und Zeilen wie Mia,2 neben dieses Skript:"
+     ],
+     "code": "import csv\n\nwith open(\"grades.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ngrades = [int(row[\"grade\"]) for row in rows]\nprint(\"Students:\", len(grades))\nprint(\"Average:\", round(sum(grades) / len(grades), 2))\nprint(\"Best grade:\", min(grades))",
+     "list": [
+      "Dateien aus dem Projekt lesen funktioniert, auch CSV und JSON.",
+      "Dateien, die ein Programm mit open(\"out.txt\", \"w\") schreibt, werden nicht in den Ordner zurückgespeichert; sie gibt es nur, solange das Programm läuft.",
+      "Mehr dazu unter [CSV- und JSON-Dateien in Python lesen](/de/ratgeber/python-csv-json-dateien-lesen/)."
+     ]
+    },
+    {
+     "h2": "Diagramme mit matplotlib",
+     "paragraphs": [
+      "numpy und matplotlib sind eingebaut und funktionieren offline. plt.show() setzt das Diagramm als Bild in die Konsole, sodass die Klasse das Ergebnis ihrer Daten sofort sieht. Mehr dazu unter [matplotlib auf dem iPhone](/de/ratgeber/matplotlib-auf-dem-iphone/)."
+     ],
+     "code": "import matplotlib.pyplot as plt\n\nsubjects = [\"Math\", \"English\", \"Biology\", \"History\"]\nhours = [5, 4, 2, 3]\n\nplt.bar(subjects, hours, color=\"steelblue\")\nplt.title(\"Lessons per week\")\nplt.ylabel(\"Hours\")\nplt.show()"
+    },
+    {
+     "h2": "Notebooks als Arbeitsblätter",
+     "paragraphs": [
+      "Jupyter Notebooks (.ipynb) eignen sich gut als Arbeitsblätter: Erklärungen und Aufgaben in Markdown-Zellen, Code in Code-Zellen, die Schülerinnen und Schüler ergänzen und einzeln ausführen. Die Zellen teilen sich ihre Variablen, eine Aufgabe kann also auf der vorigen aufbauen. Python Editor öffnet und schreibt Notebooks, eine Lehrkraft kann also eines vorbereiten, und jeder arbeitet in seiner eigenen Kopie. pandas-Tabellen erscheinen dort als einfacher Text. Mehr im Ratgeber zu [Jupyter Notebooks auf dem iPad](/de/ratgeber/jupyter-notebook-auf-dem-ipad/)."
+     ]
+    },
+    {
+     "h2": "Arbeiten teilen und abgeben",
+     "paragraphs": [
+      "Python Editor arbeitet mit echten Dateien, und Dateien und Ordner aus der Dateien-App und iCloud Drive öffnest du direkt dort, wo sie liegen. Damit gibt es mehrere Wege, Arbeiten zu teilen:"
+     ],
+     "list": [
+      "Über die Dateien-App: eine .py- oder .ipynb-Datei per AirDrop teilen oder auf die Lernplattform der Schule hochladen.",
+      "Einen geteilten Ordner aus der Dateien-App oder iCloud Drive direkt öffnen, ohne ihn zu kopieren.",
+      "Mit Pro: ein ganzes Projekt als ZIP-Datei exportieren oder mit Git und GitHub klonen, committen, pushen und pullen – siehe [Git und GitHub auf dem iPad](/de/ratgeber/git-und-github-auf-dem-ipad/)."
+     ]
+    },
+    {
+     "h2": "Tipps zum Tippen und Tastaturen",
+     "paragraphs": [
+      "Code auf Glas zu tippen ist anfangs ungewohnt. Python Editor rückt nach einem Doppelpunkt automatisch ein, schließt Klammern und Anführungszeichen, schlägt beim Tippen Namen für Python, math, random, turtle, numpy und mehr vor und hat eine Leiste über der Tastatur mit Tab, Sonderzeichen und Bausteinen wie if, for, def, class, try und with open. Mit einer externen Tastatur funktionieren auch Tastaturkurzbefehle, und das iPad kommt einem Laptop zum Programmieren sehr nahe."
+     ]
+    },
+    {
+     "h2": "Tests und Quizze: Das entscheidet die Lehrkraft",
+     "paragraphs": [
+      "Ob und in welcher Form ein Editor in einer Prüfung erlaubt ist, entscheiden Lehrkraft und Schule. Bedenke: Python Editor zeigt unter einem Fehler einen kurzen Hinweis in verständlichen Worten – das hilft beim Lernen, kann aber auch einen Teil der Lösung verraten. Mit Pro kann Python Editor AI Fehler erklären und Code schreiben. Soll ein Test ohne solche Hilfen laufen, legt die Regeln klar fest und nutzt die Geräteeinstellungen oder Prüfungswerkzeuge, die eure Schule schon hat – die App selbst hat keinen Prüfungsmodus."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Brauchen Schülerinnen und Schüler ein Konto für Python auf dem iPad?",
+     "a": "Nein. Python Editor braucht kein Konto. App öffnen, und schon lässt sich Python 3 schreiben und ausführen."
+    },
+    {
+     "q": "Funktioniert Python auf dem iPad im Unterricht ohne Internet?",
+     "a": "Ja. Python 3, numpy, matplotlib und Turtle-Grafik laufen direkt auf dem iPad, auch offline. Nur zusätzliche Pakete wie pandas brauchen einmal eine Verbindung, wenn sie beim ersten import geladen werden."
+    },
+    {
+     "q": "Funktioniert turtle auf dem iPad?",
+     "a": "Ja. In Python Editor zeichnet das Modul turtle animiert in der Konsole. Tastatur- und Klick-Ereignisse wie onkey und onclick lösen nicht aus, deshalb eignet es sich eher für Zeichnungen als für Spiele."
+    },
+    {
+     "q": "Wie geben Schülerinnen und Schüler ihre Python-Dateien ab?",
+     "a": "Es sind echte Dateien, sie lassen sich also über die Dateien-App teilen, zum Beispiel per AirDrop oder als Upload auf die Lernplattform der Schule. Mit Pro lässt sich ein ganzes Projekt als ZIP-Datei exportieren oder zu GitHub pushen."
+    },
+    {
+     "q": "Kann ich als Lehrkraft die Klasse in der App verwalten?",
+     "a": "Nein. Python Editor hat keine Funktionen zur Klassenverwaltung wie Aufgaben verteilen oder einsammeln. Dafür nutzt ihr die vorhandenen Werkzeuge eurer Schule."
+    },
+    {
+     "q": "Ist Python Editor für die Schule kostenlos?",
+     "a": "Ja. Python ausführen, Pakete, Notebooks, die Beispiele, Projekte und Turtle sind kostenlos. Pro bringt Funktionen wie den KI-Assistenten, Git und GitHub, iCloud-Sync und keine Werbung – als Monats- oder Jahresabo."
+    }
+   ]
+  },
+  "related": [
+   "run-python-on-iphone",
+   "python-turtle-examples",
+   "jupyter-notebook-on-ipad"
+  ],
+  "modified": "2026-12-08"
+ },
+ {
+  "app": "python-editor",
+  "slug": {
+   "en": "python-read-csv-json",
+   "de": "python-csv-json-dateien-lesen"
+  },
+  "en": {
+   "title": "How to Read CSV and JSON Files in Python (iPhone & iPad)",
+   "description": "Read CSV and JSON files in Python: csv.reader, DictReader, json.load, German CSV with semicolons, averages and pandas – also on iPhone and iPad. Try it now.",
+   "h1": "How to read CSV and JSON files in Python",
+   "intro": "Most small programs get interesting once they work with real data: a list of grades, a budget, quiz questions. CSV and JSON are the two formats you'll meet most, and Python's standard library reads both without any extra packages.\n\nThis guide shows where to put your data files, how csv.reader, csv.DictReader and json.load work, how to handle CSV files from a German Excel with semicolons and decimal commas, when pandas is the better choice, and what to keep in mind when writing files.",
+   "sections": [
+    {
+     "h2": "Where your data file has to be",
+     "paragraphs": [
+      "open(\"data.csv\") uses a relative path: Python looks for the file in the folder the program runs in. If the file is somewhere else, you get a FileNotFoundError.",
+      "In Python Editor, every folder is a project, and a program runs in its own file's folder. So put data.csv next to main.py in the same project, and open(\"data.csv\") finds it. You can create and edit CSV and JSON files right in the app, with syntax highlighting, or open a folder from the Files app or iCloud Drive where it is. If you're new to running Python on a phone, start with [how to run Python on iPhone and iPad](/guides/run-python-on-iphone/)."
+     ],
+     "list": [
+      "Always open files with a with block – it closes the file for you, even after an error.",
+      "Pass encoding=\"utf-8\" so umlauts and accents read the same on every device.",
+      "For CSV files, also pass newline=\"\" – the csv module handles line endings itself."
+     ]
+    },
+    {
+     "h2": "Reading a CSV file with csv.reader",
+     "paragraphs": [
+      "Say data.csv starts with a header line name,points followed by one row per person, such as Ada,42. csv.reader gives you each row as a list of strings. next(reader) takes the header line off first."
+     ],
+     "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    for row in reader:\n        name = row[0]\n        points = int(row[1])\n        print(f\"{name}: {points} points\")",
+     "list": [
+      "Every value in a CSV file is text – convert numbers with int() or float().",
+      "csv.reader handles quoted values with commas inside, like \"Smith, Ada\", which a plain split(\",\") would break."
+     ]
+    },
+    {
+     "h2": "csv.DictReader and computing an average",
+     "paragraphs": [
+      "With csv.DictReader, each row becomes a dictionary keyed by the header line. That's easier to read than row[1], and your code keeps working if someone adds a column. This script reads all rows, computes the average and finds the best entry."
+     ],
+     "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    rows = list(csv.DictReader(f))\n\npoints = [float(row[\"points\"]) for row in rows]\naverage = sum(points) / len(points)\nbest = max(rows, key=lambda row: float(row[\"points\"]))\n\nprint(f\"{len(rows)} entries, average {average:.1f}\")\nprint(\"Best:\", best[\"name\"])",
+     "list": [
+      "list(...) reads everything while the file is open, so you can use rows after the with block.",
+      "The keys come from the header exactly as written – a space in \"points \" makes row[\"points\"] fail with a KeyError.",
+      "Python Editor's built-in examples include grades from a CSV file – open them with Examples… or Browse Examples and change them into your own."
+     ]
+    },
+    {
+     "h2": "CSV files from a German Excel: semicolons and decimal commas",
+     "paragraphs": [
+      "In German, the comma is the decimal separator, so a German Excel separates columns with semicolons and writes numbers like 1.234,56. Read with the default settings, every line becomes one single column. Pass delimiter=\";\" and convert the numbers yourself.",
+      "Excel's \"CSV UTF-8\" format also puts an invisible marker (a BOM) at the start of the file. With encoding=\"utf-8\" it ends up in the first column name, and row[\"Datum\"] fails with a KeyError. encoding=\"utf-8-sig\" removes it. Older Excel versions save in Windows encoding – if umlauts come out garbled, try encoding=\"cp1252\"."
+     ],
+     "code": "import csv\n\ndef to_number(text):\n    return float(text.replace(\".\", \"\").replace(\",\", \".\"))\n\nwith open(\"umsatz.csv\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\n\ntotal = sum(to_number(row[\"Betrag\"]) for row in rows)\nprint(f\"{len(rows)} bookings, total {total:.2f} EUR\")"
+    },
+    {
+     "h2": "Reading JSON with json.load and json.loads",
+     "paragraphs": [
+      "JSON maps directly onto Python: objects become dictionaries, arrays become lists, true/false/null become True/False/None. json.load reads from an open file. Here quiz.json holds a list of objects like {\"question\": \"Capital of France?\", \"answer\": \"Paris\"}, and the program turns it into a small quiz – the built-in examples have a quiz from JSON too."
+     ],
+     "code": "import json\n\nwith open(\"quiz.json\", encoding=\"utf-8\") as f:\n    questions = json.load(f)\n\nscore = 0\nfor item in questions:\n    reply = input(item[\"question\"] + \" \")\n    if reply.strip().lower() == item[\"answer\"].lower():\n        score += 1\n\nprint(f\"{score} of {len(questions)} correct\")"
+    },
+    {
+     "h2": "json.loads for text you already have",
+     "paragraphs": [
+      "json.loads (with an s, for string) parses JSON that's already in a variable, for example text you pasted into your program. Use .get() for keys that may be missing, so your program doesn't stop with a KeyError."
+     ],
+     "code": "import json\n\ntext = '{\"name\": \"Ada\", \"scores\": [42, 37, 50]}'\ndata = json.loads(text)\n\nprint(data[\"name\"], \"best score:\", max(data[\"scores\"]))\nprint(\"Class:\", data.get(\"class\", \"unknown\"))",
+     "list": [
+      "JSON needs double quotes. {'name': 'Ada'} is a Python dictionary, not valid JSON, and raises a JSONDecodeError.",
+      "A trailing comma after the last item is also invalid JSON – the error message names the line and column."
+     ]
+    },
+    {
+     "h2": "pandas.read_csv as an alternative",
+     "paragraphs": [
+      "For bigger tables, grouping or statistics, pandas saves a lot of code. read_csv handles the German format with three arguments. In Python Editor, pandas downloads automatically the first time you import it and stays on the device afterwards – that first time you need an internet connection. More in the guide on [pandas on iPad](/guides/pandas-on-ipad/)."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"umsatz.csv\", sep=\";\", decimal=\",\", thousands=\".\", encoding=\"utf-8-sig\")\n\nprint(df.head())\nprint(\"Average:\", round(df[\"Betrag\"].mean(), 2))",
+     "list": [
+      "pd.read_json reads JSON into a table the same way.",
+      "For a few dozen rows, the csv module is perfectly fine and needs no download."
+     ]
+    },
+    {
+     "h2": "Writing CSV and JSON files",
+     "paragraphs": [
+      "Writing works the other way round: json.dump writes data into an open file, csv.writer writes rows. In standard Python on a computer, this creates the file in the program's folder.",
+      "One honest limitation: in Python Editor, files your program writes are not saved back into your project folder – they only exist in memory while the program runs. To keep a result, print it and copy the text into a file of your project. json.dumps and io.StringIO produce the same text you would otherwise write to a file:"
+     ],
+     "code": "import csv\nimport io\nimport json\n\nresult = {\"entries\": 3, \"average\": 43.0}\n\n# On a computer: writes result.json into the folder\n# with open(\"result.json\", \"w\", encoding=\"utf-8\") as f:\n#     json.dump(result, f, indent=2, ensure_ascii=False)\n\nprint(json.dumps(result, indent=2, ensure_ascii=False))\n\nbuffer = io.StringIO()\nwriter = csv.writer(buffer)\nwriter.writerow([\"name\", \"points\"])\nwriter.writerow([\"Ada\", 42])\nprint(buffer.getvalue())",
+     "list": [
+      "ensure_ascii=False keeps umlauts readable instead of writing \\u00fc.",
+      "For German Excel, write with csv.writer(f, delimiter=\";\")."
+     ]
+    },
+    {
+     "h2": "Common errors when reading files",
+     "paragraphs": [
+      "Python Editor shows each error with its line number and a short hint in plain words below it. These are the ones you'll see most with data files – more in [Python error messages explained](/guides/python-errors-explained/). For ideas on what to build with your data, see these [Python projects for beginners](/guides/python-projects-for-beginners/)."
+     ],
+     "table": {
+      "head": [
+       "Error",
+       "Usually means"
+      ],
+      "rows": [
+       [
+        "FileNotFoundError",
+        "The file isn't in the program's folder, or the name differs (data.CSV, data.csv.txt)"
+       ],
+       [
+        "KeyError",
+        "A column name with a typo, an extra space or a BOM in front of it"
+       ],
+       [
+        "ValueError",
+        "float(\"1,5\") – a decimal comma that wasn't converted"
+       ],
+       [
+        "UnicodeDecodeError",
+        "The file isn't UTF-8 – try encoding=\"cp1252\""
+       ],
+       [
+        "json.JSONDecodeError",
+        "Single quotes, a trailing comma or a missing bracket in the JSON"
+       ]
+      ]
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": "How do I read a CSV file in Python?",
+     "a": "Use the csv module from the standard library: open the file with open(\"data.csv\", newline=\"\", encoding=\"utf-8\") in a with block and pass it to csv.reader for lists or csv.DictReader for dictionaries keyed by the header line."
+    },
+    {
+     "q": "How do I read a CSV file with semicolons?",
+     "a": "Pass delimiter=\";\" to csv.reader or csv.DictReader, or sep=\";\" to pandas.read_csv. German numbers like 1.234,56 need converting: remove the dots, replace the comma with a point, then use float(), or let pandas do it with decimal=\",\" and thousands=\".\"."
+    },
+    {
+     "q": "Can I read CSV files in Python on iPhone?",
+     "a": "Yes. In Python Editor, put the CSV file next to your script in the same project, and open(\"data.csv\") reads it – on the device, also offline. The csv and json modules are part of the standard library."
+    },
+    {
+     "q": "What's the difference between json.load and json.loads?",
+     "a": "json.load reads JSON from an open file, json.loads parses JSON from a string. The same goes for json.dump (into a file) and json.dumps (into a string)."
+    },
+    {
+     "q": "Can my program save files in Python Editor?",
+     "a": "Writing works while the program runs, but the files are not saved back into your project folder. To keep a result, print it and copy the text into a file of your project."
+    }
+   ]
+  },
+  "de": {
+   "title": "Python: CSV- und JSON-Dateien einlesen – auch am iPhone",
+   "description": "CSV- und JSON-Dateien in Python einlesen: csv.reader, DictReader, json.load, deutsche CSV mit Semikolon, Durchschnitt, pandas – auch am iPhone. Probier es aus!",
+   "h1": "CSV- und JSON-Dateien in Python einlesen",
+   "intro": "Die meisten kleinen Programme werden erst richtig spannend, wenn sie mit echten Daten arbeiten: eine Notenliste, ein Haushaltsbuch, Quizfragen. CSV und JSON sind die zwei Formate, die dir am häufigsten begegnen, und die Standardbibliothek von Python liest beide ohne zusätzliche Pakete.\n\nDiese Anleitung zeigt, wo deine Datendateien liegen müssen, wie csv.reader, csv.DictReader und json.load funktionieren, wie du CSV-Dateien aus einem deutschen Excel mit Semikolon und Dezimalkomma liest, wann pandas die bessere Wahl ist und worauf du beim Schreiben von Dateien achten solltest.",
+   "sections": [
+    {
+     "h2": "Wo deine Datendatei liegen muss",
+     "paragraphs": [
+      "open(\"data.csv\") benutzt einen relativen Pfad: Python sucht die Datei in dem Ordner, in dem das Programm läuft. Liegt sie woanders, bekommst du einen FileNotFoundError.",
+      "In Python Editor ist jeder Ordner ein Projekt, und ein Programm läuft im Ordner seiner eigenen Datei. Leg data.csv also neben main.py ins selbe Projekt, dann findet open(\"data.csv\") sie. CSV- und JSON-Dateien kannst du direkt in der App anlegen und mit Syntaxhervorhebung bearbeiten oder einen Ordner aus der Dateien-App und iCloud Drive dort öffnen, wo er liegt. Wenn Python auf dem Handy neu für dich ist, fang mit [Python auf dem iPhone und iPad ausführen](/de/ratgeber/python-auf-dem-iphone/) an."
+     ],
+     "list": [
+      "Öffne Dateien immer mit einem with-Block – er schließt die Datei für dich, auch nach einem Fehler.",
+      "Gib encoding=\"utf-8\" an, damit Umlaute auf jedem Gerät gleich gelesen werden.",
+      "Gib bei CSV-Dateien außerdem newline=\"\" an – das Modul csv kümmert sich selbst um die Zeilenenden."
+     ]
+    },
+    {
+     "h2": "Eine CSV-Datei mit csv.reader lesen",
+     "paragraphs": [
+      "Angenommen, data.csv beginnt mit der Kopfzeile name,points und danach einer Zeile pro Person, etwa Ada,42. csv.reader liefert dir jede Zeile als Liste von Strings. next(reader) nimmt vorher die Kopfzeile weg."
+     ],
+     "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    for row in reader:\n        name = row[0]\n        points = int(row[1])\n        print(f\"{name}: {points} points\")",
+     "list": [
+      "Jeder Wert in einer CSV-Datei ist Text – Zahlen wandelst du mit int() oder float() um.",
+      "csv.reader versteht Werte in Anführungszeichen mit Komma darin, etwa „Smith, Ada“, die ein einfaches split(\",\") zerreißen würde."
+     ]
+    },
+    {
+     "h2": "csv.DictReader und einen Durchschnitt berechnen",
+     "paragraphs": [
+      "Mit csv.DictReader wird jede Zeile ein Dictionary mit den Spaltennamen aus der Kopfzeile als Schlüssel. Das liest sich leichter als row[1], und dein Code funktioniert weiter, wenn jemand eine Spalte ergänzt. Dieses Skript liest alle Zeilen, berechnet den Durchschnitt und findet den besten Eintrag."
+     ],
+     "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    rows = list(csv.DictReader(f))\n\npoints = [float(row[\"points\"]) for row in rows]\naverage = sum(points) / len(points)\nbest = max(rows, key=lambda row: float(row[\"points\"]))\n\nprint(f\"{len(rows)} entries, average {average:.1f}\")\nprint(\"Best:\", best[\"name\"])",
+     "list": [
+      "list(...) liest alles ein, solange die Datei offen ist – so kannst du rows auch nach dem with-Block benutzen.",
+      "Die Schlüssel stehen genau so da wie in der Kopfzeile – ein Leerzeichen in „points “ lässt row[\"points\"] mit einem KeyError scheitern.",
+      "Unter den eingebauten Beispielen von Python Editor sind Noten aus einer CSV-Datei – öffne sie über „Beispiele …“ oder „Beispiele ansehen“ und mach sie zu deinen eigenen."
+     ]
+    },
+    {
+     "h2": "CSV aus dem deutschen Excel: Semikolon und Dezimalkomma",
+     "paragraphs": [
+      "Im Deutschen ist das Komma das Dezimaltrennzeichen, deshalb trennt ein deutsches Excel die Spalten mit Semikolons und schreibt Zahlen wie 1.234,56. Mit den Standardeinstellungen gelesen, wird jede Zeile zu einer einzigen Spalte. Gib delimiter=\";\" an und wandle die Zahlen selbst um.",
+      "Das Excel-Format „CSV UTF-8“ setzt außerdem eine unsichtbare Markierung (ein BOM) an den Anfang der Datei. Mit encoding=\"utf-8\" landet sie im ersten Spaltennamen, und row[\"Datum\"] scheitert mit einem KeyError. encoding=\"utf-8-sig\" entfernt sie. Ältere Excel-Versionen speichern in der Windows-Kodierung – sehen Umlaute kaputt aus, probier encoding=\"cp1252\"."
+     ],
+     "code": "import csv\n\ndef to_number(text):\n    return float(text.replace(\".\", \"\").replace(\",\", \".\"))\n\nwith open(\"umsatz.csv\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\n\ntotal = sum(to_number(row[\"Betrag\"]) for row in rows)\nprint(f\"{len(rows)} bookings, total {total:.2f} EUR\")"
+    },
+    {
+     "h2": "JSON einlesen mit json.load und json.loads",
+     "paragraphs": [
+      "JSON passt direkt zu Python: Objekte werden zu Dictionaries, Arrays zu Listen, true/false/null zu True/False/None. json.load liest aus einer geöffneten Datei. Hier enthält quiz.json eine Liste von Objekten wie {\"question\": \"Capital of France?\", \"answer\": \"Paris\"}, und das Programm macht daraus ein kleines Quiz – auch unter den eingebauten Beispielen gibt es ein Quiz aus JSON."
+     ],
+     "code": "import json\n\nwith open(\"quiz.json\", encoding=\"utf-8\") as f:\n    questions = json.load(f)\n\nscore = 0\nfor item in questions:\n    reply = input(item[\"question\"] + \" \")\n    if reply.strip().lower() == item[\"answer\"].lower():\n        score += 1\n\nprint(f\"{score} of {len(questions)} correct\")"
+    },
+    {
+     "h2": "json.loads für Text, den du schon hast",
+     "paragraphs": [
+      "json.loads (mit s für String) liest JSON, das schon in einer Variablen steht, zum Beispiel Text, den du in dein Programm eingefügt hast. Nimm .get() für Schlüssel, die fehlen könnten, damit dein Programm nicht mit einem KeyError stehen bleibt."
+     ],
+     "code": "import json\n\ntext = '{\"name\": \"Ada\", \"scores\": [42, 37, 50]}'\ndata = json.loads(text)\n\nprint(data[\"name\"], \"best score:\", max(data[\"scores\"]))\nprint(\"Class:\", data.get(\"class\", \"unknown\"))",
+     "list": [
+      "JSON braucht doppelte Anführungszeichen. {'name': 'Ada'} ist ein Python-Dictionary, aber kein gültiges JSON, und löst einen JSONDecodeError aus.",
+      "Auch ein Komma nach dem letzten Eintrag ist ungültiges JSON – die Fehlermeldung nennt Zeile und Spalte."
+     ]
+    },
+    {
+     "h2": "pandas.read_csv als Alternative",
+     "paragraphs": [
+      "Für größere Tabellen, Gruppierungen oder Statistik spart pandas viel Code. read_csv liest das deutsche Format mit drei Argumenten. In Python Editor wird pandas beim ersten import automatisch geladen und bleibt danach auf dem Gerät – dieses erste Mal brauchst du Internet. Mehr dazu in der Anleitung zu [pandas auf dem iPad](/de/ratgeber/pandas-auf-dem-ipad/)."
+     ],
+     "code": "import pandas as pd\n\ndf = pd.read_csv(\"umsatz.csv\", sep=\";\", decimal=\",\", thousands=\".\", encoding=\"utf-8-sig\")\n\nprint(df.head())\nprint(\"Average:\", round(df[\"Betrag\"].mean(), 2))",
+     "list": [
+      "pd.read_json liest JSON genauso in eine Tabelle.",
+      "Für ein paar Dutzend Zeilen reicht das Modul csv völlig und braucht keinen Download."
+     ]
+    },
+    {
+     "h2": "CSV- und JSON-Dateien schreiben",
+     "paragraphs": [
+      "Schreiben funktioniert andersherum: json.dump schreibt Daten in eine geöffnete Datei, csv.writer schreibt Zeilen. In normalem Python am Computer entsteht die Datei so im Ordner des Programms.",
+      "Eine ehrliche Einschränkung: In Python Editor werden Dateien, die dein Programm schreibt, nicht in deinen Projektordner zurückgespeichert – sie existieren nur im Speicher, solange das Programm läuft. Willst du ein Ergebnis behalten, gib es mit print() aus und kopier den Text in eine Datei deines Projekts. json.dumps und io.StringIO erzeugen denselben Text, den du sonst in eine Datei schreiben würdest:"
+     ],
+     "code": "import csv\nimport io\nimport json\n\nresult = {\"entries\": 3, \"average\": 43.0}\n\n# On a computer: writes result.json into the folder\n# with open(\"result.json\", \"w\", encoding=\"utf-8\") as f:\n#     json.dump(result, f, indent=2, ensure_ascii=False)\n\nprint(json.dumps(result, indent=2, ensure_ascii=False))\n\nbuffer = io.StringIO()\nwriter = csv.writer(buffer)\nwriter.writerow([\"name\", \"points\"])\nwriter.writerow([\"Ada\", 42])\nprint(buffer.getvalue())",
+     "list": [
+      "ensure_ascii=False lässt Umlaute lesbar, statt \\u00fc zu schreiben.",
+      "Für ein deutsches Excel schreibst du mit csv.writer(f, delimiter=\";\")."
+     ]
+    },
+    {
+     "h2": "Häufige Fehler beim Einlesen",
+     "paragraphs": [
+      "Python Editor zeigt jeden Fehler mit Zeilennummer und darunter einem kurzen, verständlichen Hinweis. Diese begegnen dir bei Datendateien am häufigsten – mehr dazu unter [Python-Fehlermeldungen verstehen](/de/ratgeber/python-fehlermeldungen-verstehen/). Ideen, was du mit deinen Daten bauen kannst, findest du bei den [Python-Projekten für Anfänger](/de/ratgeber/python-projekte-fuer-anfaenger/)."
+     ],
+     "table": {
+      "head": [
+       "Fehler",
+       "Bedeutet meist"
+      ],
+      "rows": [
+       [
+        "FileNotFoundError",
+        "Die Datei liegt nicht im Ordner des Programms, oder der Name weicht ab (data.CSV, data.csv.txt)"
+       ],
+       [
+        "KeyError",
+        "Ein Spaltenname mit Tippfehler, zusätzlichem Leerzeichen oder einem BOM davor"
+       ],
+       [
+        "ValueError",
+        "float(\"1,5\") – ein Dezimalkomma, das nicht umgewandelt wurde"
+       ],
+       [
+        "UnicodeDecodeError",
+        "Die Datei ist nicht UTF-8 – probier encoding=\"cp1252\""
+       ],
+       [
+        "json.JSONDecodeError",
+        "Einfache Anführungszeichen, ein Komma zu viel oder eine fehlende Klammer im JSON"
+       ]
+      ]
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": "Wie lese ich eine CSV-Datei in Python ein?",
+     "a": "Mit dem Modul csv aus der Standardbibliothek: Öffne die Datei mit open(\"data.csv\", newline=\"\", encoding=\"utf-8\") in einem with-Block und gib sie an csv.reader für Listen oder an csv.DictReader für Dictionaries mit den Spaltennamen als Schlüssel."
+    },
+    {
+     "q": "Wie lese ich eine CSV-Datei mit Semikolon ein?",
+     "a": "Gib delimiter=\";\" an csv.reader oder csv.DictReader, oder sep=\";\" an pandas.read_csv. Deutsche Zahlen wie 1.234,56 musst du umwandeln: Punkte entfernen, Komma durch Punkt ersetzen, dann float() – oder pandas erledigt das mit decimal=\",\" und thousands=\".\"."
+    },
+    {
+     "q": "Kann ich am iPhone CSV-Dateien mit Python lesen?",
+     "a": "Ja. Leg die CSV-Datei in Python Editor neben dein Skript ins selbe Projekt, dann liest open(\"data.csv\") sie ein – direkt auf dem Gerät, auch offline. Die Module csv und json gehören zur Standardbibliothek."
+    },
+    {
+     "q": "Was ist der Unterschied zwischen json.load und json.loads?",
+     "a": "json.load liest JSON aus einer geöffneten Datei, json.loads aus einem String. Genauso schreibt json.dump in eine Datei und json.dumps in einen String."
+    },
+    {
+     "q": "Kann mein Programm in Python Editor Dateien speichern?",
+     "a": "Schreiben funktioniert, solange das Programm läuft, aber die Dateien werden nicht in deinen Projektordner zurückgespeichert. Willst du ein Ergebnis behalten, gib es mit print() aus und kopier den Text in eine Datei deines Projekts."
+    }
+   ]
+  },
+  "related": [
+   "pandas-on-ipad",
+   "python-errors-explained",
+   "run-python-on-iphone"
+  ],
+  "modified": "2026-12-08"
+ },
+ {
   "app": "latex-editor",
   "slug": {
    "en": "latex-on-ipad",
