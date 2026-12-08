@@ -67,8 +67,8 @@ UI = {
         facts="iPhone, iPad, Mac & Apple Watch",
         free_short="Free", get_app="Get {name}",
         faq="Frequently asked questions", guides="Guides", guides_path="guides",
-        guides_title="Guides – game rules, SEO, LaTeX, Python, ETF taxes | JL Apps",
-        guides_description="Free guides: party game rules, vocabulary learning, coding on iPad, LaTeX and Markdown, ETF taxes, website SEO, AdMob and App Store metrics.",
+        guides_title="Guides – game rules, LaTeX, Python, ETF taxes | JL Apps",
+        guides_description="Free guides: party game rules, vocabulary learning, coding on iPad and iPhone, LaTeX and Markdown, ETF taxes, AdMob and App Store metrics.",
         guides_text="Rules, explanations and worked examples – free to read, with the app that does it for you.",
         guides_for="Guides for {name}", all_guides="All guides", read_guide="Read guide", more_guides="More guides",
         guide_app="The app for this", screenshot="screenshot",
@@ -96,8 +96,8 @@ UI = {
         facts="iPhone, iPad, Mac & Apple Watch",
         free_short="Gratis", get_app="{name} laden",
         faq="Häufige Fragen", guides="Ratgeber", guides_path="ratgeber",
-        guides_title="Ratgeber – Spielregeln, SEO, LaTeX, Python, ETF | JL Apps",
-        guides_description="Kostenlose Ratgeber: Partyspiel-Regeln, Vokabeln lernen, Programmieren auf dem iPad, LaTeX und Markdown, ETF-Steuern, Website-SEO, AdMob, App Store.",
+        guides_title="Ratgeber – Spielregeln, LaTeX, Python, ETF | JL Apps",
+        guides_description="Kostenlose Ratgeber: Partyspiel-Regeln, Vokabeln lernen, Programmieren auf iPad und iPhone, LaTeX und Markdown, ETF-Steuern, AdMob und App Store.",
         guides_text="Regeln, Erklärungen und Rechenbeispiele – kostenlos zum Nachlesen, mit der passenden App dazu.",
         guides_for="Ratgeber zu {name}", all_guides="Alle Ratgeber", read_guide="Zum Ratgeber", more_guides="Weitere Ratgeber",
         guide_app="Die passende App", screenshot="Screenshot",
@@ -326,7 +326,8 @@ def large_icon(app):
     return url if os.path.exists(os.path.join(ROOT, url.lstrip("/"))) else app.get("icon", url)
 
 
-GUIDE_LINK = re.compile(r"\[([^\]]+)\]\(((?:/guides/|/de/ratgeber/)[a-z0-9-]+/)\)")
+# Also the SEO guides, which moved to ranktutor.app.
+GUIDE_LINK = re.compile(r"\[([^\]]+)\]\(((?:/guides/|/de/ratgeber/|https://ranktutor\.app/(?:guides|de/ratgeber)/)[a-z0-9-]+/)\)")
 
 
 def guide_card(guide, lang, data):
