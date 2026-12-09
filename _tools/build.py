@@ -6,7 +6,7 @@
 Writes (English at the root, German under /de/):
   /index.html, /de/index.html            all apps and the contact form
   /<app>/index.html, /de/<app>/index.html  one page per app
-  /imprint/, /de/impressum/, /404.html, /sitemap.xml, /robots.txt
+  /imprint/, /de/impressum/, /404.html, /sitemap.xml, /robots.txt, /llms.txt
   /assets/apps/<app>/                     icon and screenshots, resized for the web
 The privacy pages (/<app>/privacy/) are left exactly as they are: App Store Connect and the
 apps link to them.
@@ -1068,7 +1068,42 @@ def sitemap():
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}</urlset>\n')
     with open(os.path.join(ROOT, "robots.txt"), "w") as f:
-        f.write(f"User-agent: *\nAllow: /\nDisallow: /_tools/\n\nSitemap: {SITE}/sitemap.xml\n")
+        bots = "".join(f"User-agent: {bot}\nAllow: /\nDisallow: /_tools/\n\n" for bot in AI_BOTS)
+        f.write(f"# AI assistants and search crawlers are welcome. Summary for them: {SITE}/llms.txt\n\n"
+                f"{bots}User-agent: *\nAllow: /\nDisallow: /_tools/\n\nSitemap: {SITE}/sitemap.xml\n")
+
+
+AI_BOTS = ("GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+           "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot")
+
+
+def llms_txt(data):
+    """/llms.txt: a plain map of the site for AI assistants (llmstxt.org format)."""
+    out = ["# JL Apps", "",
+           "> Independent iPhone, iPad and Mac apps by Julian Lau (Bonn, Germany), plus free how-to guides "
+           "in English and German. Every app is free to download; some features need an optional Pro upgrade.", "",
+           "Each app page lists features, platforms and a FAQ. German versions live under /de/.", ""]
+    for key, names in GROUPS.items():
+        apps = [a for a in APPS if a["group"] == key]
+        if not apps:
+            continue
+        out.append(f"## {names['en']}")
+        out.append("")
+        for app in apps:
+            t = data[app["slug"]]["texts"]["en"]
+            line = f"- [{short_name(t['name'])}]({SITE}{path_for('en', app['slug'])}): {t['subtitle']}."
+            line += f" App Store: https://apps.apple.com/app/id{app['id']}"
+            out.append(line)
+        out.append("")
+    out += ["## Guides", ""]
+    for guide in GUIDES:
+        g = guide["en"]
+        out.append(f"- [{g['title']}]({SITE}{guide_path('en', guide['slug']['en'])}): {g['description']}")
+    out += ["", "## Optional", "",
+            f"- [Guides in German]({SITE}{guide_path('de')})",
+            f"- [Sitemap]({SITE}/sitemap.xml)", ""]
+    with open(os.path.join(ROOT, "llms.txt"), "w") as f:
+        f.write("\n".join(out))
 
 
 def main():
@@ -1094,6 +1129,7 @@ def main():
             guide_page(guide, lang, data)
     not_found(data)
     sitemap()
+    llms_txt(data)
     print("built", len(APPS) * 2 + 6 + len(GUIDES) * 2, "pages")
 
 
