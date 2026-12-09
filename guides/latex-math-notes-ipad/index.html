@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LaTeX Math Notes on iPad: A Lecture Workflow That Works</title>
+<meta name="description" content="Take math lecture notes on iPad in LaTeX: a ready template, macros that save typing, keyboard shortcuts and a workflow for gaps you fill in after class.">
+<link rel="canonical" href="https://jlauapps.com/guides/latex-math-notes-ipad/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/latex-math-notes-ipad/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/mathe-mitschrift-ipad-latex/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/latex-math-notes-ipad/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LaTeX Math Notes on iPad: A Lecture Workflow That Works">
+<meta property="og:description" content="Take math lecture notes on iPad in LaTeX: a ready template, macros that save typing, keyboard shortcuts and a workflow for gaps you fill in after class.">
+<meta property="og:url" content="https://jlauapps.com/guides/latex-math-notes-ipad/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-latex-math-notes-ipad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=1621591035">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to take math lecture notes on iPad with LaTeX", "description": "Take math lecture notes on iPad in LaTeX: a ready template, macros that save typing, keyboard shortcuts and a workflow for gaps you fill in after class.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/latex-math-notes-ipad/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to take math lecture notes on iPad with LaTeX", "item": "https://jlauapps.com/guides/latex-math-notes-ipad/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I take math notes in LaTeX during a lecture?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, once you know the common commands by heart. Use macros, write key steps only and mark gaps with % TODO. Many students type up notes after class for a few weeks before they switch to live notes."}}, {"@type": "Question", "name": "Which app is good for LaTeX lecture notes on iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Texlet shows a live preview while you type, works offline and supports your own \\newcommand macros, sections, lists and numbered equations. For a full script with packages and bibliography, Overleaf or Texifier fit better."}}, {"@type": "Question", "name": "Do I need internet for LaTeX notes on iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Not with Texlet. The preview is typeset on the device, so the lecture hall Wi-Fi doesn’t matter."}}, {"@type": "Question", "name": "How do I draw graphs or diagrams in my notes?", "acceptedAnswer": {"@type": "Answer", "text": "Texlet doesn’t render TikZ. Sketch diagrams on paper or in a handwriting app and keep formulas and text in LaTeX."}}, {"@type": "Question", "name": "Can I use \\newcommand in Texlet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your own \\newcommand macros work in the preview, for example \\newcommand{\\R}{\\mathbb{R}}. Define them at the top of each file."}}, {"@type": "Question", "name": "How do I turn my notes into a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Print from Texlet and share the preview as a PDF from the iOS print dialog, or export a vector PDF directly with Texlet Pro."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#f43f6b">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a href="/#contact">Contact</a>
+    <a class="lang" href="/de/ratgeber/mathe-mitschrift-ipad-latex/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for Texlet</p>
+    <h1>How to take math lecture notes on iPad with LaTeX</h1>
+    <div class="guide-intro"><p>You can take math lecture notes on an iPad in LaTeX if you keep the notation short and let the editor do part of the typing. In <a class="app-mention" href="/latex-editor/">Texlet</a>, formulas appear typeset in a live preview as you type, offline and without an account, and a bar above the keyboard inserts fractions, roots, Greek letters and environments. Most students do best with a mix: short LaTeX notes in the lecture, gaps marked with a comment, and a clean version the same evening.</p><p>Typed notes have real advantages over handwriting: they are searchable, easy to correct and you can reuse formulas in homework. The downside is speed. A lecturer who fills three boards in ten minutes is hard to follow in any notation, so the setup below is built around typing less.</p><p>This guide gives you a template to copy, a set of macros, the shortcuts that matter on the iPad, and a routine for during and after the lecture.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/latex-editor/">Texlet: LaTeX &amp; Math Editor</a><p>Formulas, Equations &amp; Calculus</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <section><h2>Is LaTeX fast enough for a live lecture?</h2><p>Honestly, it depends on how fluent you are. In student forums the common advice is to start by typing up notes after class and switch to live notes once commands like \frac and \sum come without thinking. Two to three weeks of typing homework in LaTeX is usually enough to get there.</p><p>Even then, you don’t have to type everything. Write formulas and key statements live, and mark everything you missed with a % TODO comment. Diagrams and sketches are faster on paper or in a handwriting app; keep the formulas in LaTeX.</p></section><section><h2>Set up a template before the semester</h2><p>Create one folder per course in Texlet and one .tex file per lecture. Put your macros at the top of each file so the notation is the same everywhere. Copy this template and adjust the macros to your subject:</p><pre><code>% Macros: define once at the top of the file
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+
+\section{Lecture 5: Sequences}
+
+\textbf{Definition.} A sequence $(a_n)$ converges to $a$ if for every
+$\eps &gt; 0$ there is an $N \in \N$ with $\abs{a_n - a} &lt; \eps$
+for all $n \ge N$.
+
+\textbf{Example.}
+\begin{itemize}
+  \item $a_n = \frac{1}{n}$ converges to $0$.
+  \item $b_n = (-1)^n$ does not converge.
+\end{itemize}
+
+\textbf{Theorem.} If $a_n \to a$ and $b_n \to b$, then
+\begin{equation}
+  \lim_{n \to \infty} (a_n + b_n) = a + b.
+\end{equation}
+
+% TODO: proof from the board, compare with script p. 34</code></pre></section><section><h2>Macros that save the most typing</h2><p>Texlet supports your own \newcommand macros in the preview. Define the symbols that appear on every board; the savings add up over a 90-minute lecture.</p><div class="table-wrap"><table><thead><tr><th>Macro</th><th>You type</th><th>Instead of</th></tr></thead><tbody><tr><td>Real numbers</td><td><code>\R</code></td><td><code>\mathbb{R}</code></td></tr><tr><td>Natural numbers</td><td><code>\N</code></td><td><code>\mathbb{N}</code></td></tr><tr><td>Epsilon</td><td><code>\eps</code></td><td><code>\varepsilon</code></td></tr><tr><td>Absolute value</td><td><code>\abs{x}</code></td><td><code>\left| x \right|</code></td></tr><tr><td>Norm</td><td><code>\norm{v}</code></td><td><code>\left\lVert v \right\rVert</code></td></tr><tr><td>Partial derivative</td><td><code>\pd{f}{x}</code></td><td><code>\frac{\partial f}{\partial x}</code></td></tr></tbody></table></div></section><section><h2>Shortcuts that help on the iPad</h2><p>On the software keyboard every backslash takes extra taps. These features and habits cut that down:</p><ul><li>Use the bar above the keyboard for fractions, roots, superscripts and subscripts, Greek letters, sums, integrals, matrices and environments.</li><li>Let brackets close themselves: type the opening one and keep writing inside.</li><li>Press Return after \begin{itemize} or \begin{equation}: Texlet adds the matching \end{…} for you.</li><li>In a list, Return continues with the next \item.</li><li>Skip spaces in formulas; math mode ignores them, so x^2+y^2 typesets the same as x^2 + y^2.</li><li>Use an external keyboard if you can. With one, the iPad keeps up with a lecture far better.</li><li>Put the preview next to the editor on iPad so you see a missing brace right away.</li></ul></section><a class="guide-strip" href="/latex-editor/"><img src="/assets/apps/latex-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Do it with Texlet</span><b>Learn more →</b></a><section><h2>During the lecture, step by step</h2><p>A fixed routine keeps you from falling behind:</p><ul><li>Open the lecture file a few minutes early and add \section{Lecture n: topic}.</li><li>Write definitions and theorems in full, starting with \textbf{Definition.} or \textbf{Theorem.}</li><li>For proofs, write the key steps only, one line per step.</li><li>If the lecturer is too fast, type % TODO with a keyword and the slide or page number, then catch up with the next formula.</li><li>Put important formulas in an equation environment so they get a number you can refer to in your notes.</li><li>Glance at the preview between boards, not after every character.</li></ul></section><section><h2>After the lecture: clean up in 15 minutes</h2><p>Clean up the same day, while you still remember what was on the board. Use the search to jump to every % TODO, fill the gaps from the script or a classmate’s notes, and use find and replace if you used a different letter than the lecturer.</p><p>For revision you can print the notes from Texlet. In the iOS print dialog you can also share the preview as a PDF. With Texlet Pro you export a vector PDF directly and sync your notes between iPad and iPhone via iCloud, so you can read them on the bus.</p></section><section><h2>What doesn’t belong in your lecture notes file</h2><p>Texlet renders LaTeX in a preview; it is not a full TeX distribution. TikZ drawings, packages, bibliographies and custom document classes don’t work there. For lecture notes that rarely matters: sketch graphs and diagrams by hand, and keep formulas and text in LaTeX.</p><p>If you later turn your notes into a typeset script with a template, the .tex files carry over to Overleaf or another full TeX setup. The <a href="/guides/best-latex-apps-ipad/">comparison of LaTeX apps for iPad</a> shows which app fits that step.</p></section><section><h2>Getting faster over the semester</h2><p>Speed comes from knowing commands without looking them up. Keep the <a href="/guides/latex-math-cheat-sheet/">LaTeX math cheat sheet</a> open in Split View for the first weeks, and add a macro every time you catch yourself typing the same long command twice. For linear algebra, the guide on <a href="/guides/latex-matrix/">matrices in LaTeX</a> covers pmatrix, bmatrix and determinants.</p><p>If you are new to the editor itself, start with <a href="/guides/latex-on-ipad/">writing LaTeX on iPad</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/latex-editor/">Texlet: LaTeX &amp; Math Editor</a></h2>
+        <p>Type LaTeX and see it typeset instantly: live preview, building blocks above the keyboard, works offline. Copy formulas as images or export PDF and PNG with Texlet Pro.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/latex-editor/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>Can I take math notes in LaTeX during a lecture?</summary><p>Yes, once you know the common commands by heart. Use macros, write key steps only and mark gaps with % TODO. Many students type up notes after class for a few weeks before they switch to live notes.</p></details><details><summary>Which app is good for LaTeX lecture notes on iPad?</summary><p>Texlet shows a live preview while you type, works offline and supports your own \newcommand macros, sections, lists and numbered equations. For a full script with packages and bibliography, Overleaf or Texifier fit better.</p></details><details><summary>Do I need internet for LaTeX notes on iPad?</summary><p>Not with Texlet. The preview is typeset on the device, so the lecture hall Wi-Fi doesn’t matter.</p></details><details><summary>How do I draw graphs or diagrams in my notes?</summary><p>Texlet doesn’t render TikZ. Sketch diagrams on paper or in a handwriting app and keep formulas and text in LaTeX.</p></details><details><summary>Can I use \newcommand in Texlet?</summary><p>Yes. Your own \newcommand macros work in the preview, for example \newcommand{\R}{\mathbb{R}}. Define them at the top of each file.</p></details><details><summary>How do I turn my notes into a PDF?</summary><p>Print from Texlet and share the preview as a PDF from the iOS print dialog, or export a vector PDF directly with Texlet Pro.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Texlet">
+    <img src="/assets/apps/latex-editor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/latex-editor/">Texlet</a>
+    <p>Formulas, Equations &amp; Calculus</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/latex-math-cheat-sheet/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>LaTeX math cheat sheet: fractions, roots, integrals, Greek letters</h3>
+  <p>LaTeX math symbols cheat sheet: fractions, roots, sums, integrals, Greek letters, relations, arrows and brackets in tables, with amsmath notes. Copy and go.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/best-latex-apps-ipad/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Which LaTeX app is best for your iPad?</h3>
+  <p>The best LaTeX apps for iPad compared: Overleaf in Safari, Texifier, VerbTeX and Texlet. Offline use, packages, PDF output and who each app is best for.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/latex-on-ipad/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>How to write LaTeX on iPad and iPhone</h3>
+  <p>Write LaTeX on iPad and iPhone with a live preview: no TeX install and no internet needed. Plus document basics, math mode, export and Overleaf.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/latex-matrix/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>How to write matrices and aligned equations in LaTeX</h3>
+  <p>How to write a matrix in LaTeX: pmatrix, bmatrix and vmatrix, inline and augmented matrices, align, cases and systems of equations, with code to copy.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id1621591035" rel="noopener">
+  <img src="/assets/apps/latex-editor/icon.png" alt="" width="40" height="40"><span><b>Texlet</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/#contact">Contact</a><a href="/imprint/">Imprint</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
