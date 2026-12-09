@@ -200,7 +200,12 @@ def nice_title(title, lang):
 def app_texts(app):
     if app["texts"] is None:
         return ETF_TEXTS
-    return store_texts(app["texts"])
+    texts = store_texts(app["texts"])
+    # The store's promotional text sometimes announces an update ("Completely rebuilt…"); the site
+    # uses a timeless line instead where one is given.
+    for lang, promo in app.get("promo", {}).items():
+        texts[lang]["promo"] = promo
+    return texts
 
 
 def platforms(description, lang):
@@ -599,7 +604,7 @@ def app_page(app, lang, data):
         title = name if len(name) >= 30 else f"{name} – JL Apps"
     description = texts["promo"] or first_sentence(texts["description"])
     description = description if len(description) <= 160 else description[:157].rsplit(" ", 1)[0] + "…"
-    privacy = f"/{app['slug']}/privacy/"
+    privacy = app.get("privacy", f"/{app['slug']}/privacy/")
     other = "de" if lang == "en" else "en"
     alternates = [("en", path_for("en", app["slug"])), ("de", path_for("de", app["slug"])), ("x-default", path_for("en", app["slug"]))]
 

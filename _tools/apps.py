@@ -75,6 +75,36 @@ APPS = [
          shots=f"{DOCS}/StoreScreenshots Levano/iPhone 6.9",
          feature_screens={0: "home", 1: "workout", 2: "stats", 3: "community", 5: "exercise"},
          category="HealthApplication", genre={"en": "Fitness", "de": "Fitness"}),
+    # Small everyday calculators: last on the home page, in their own group.
+    dict(slug="finance-tracker",
+         promo={"en": "See what’s left after fixed and variable costs, every payment in a calendar, and a household book you share with your partner or flatmates.",
+                "de": "Sieh, was nach Fix- und variablen Kosten bleibt, alle Zahlungen im Kalender und ein Haushaltsbuch, das du mit Partner oder WG teilst."}, id=6444390143, accent="#10b981", group="everyday",
+         texts=f"{DOCS}/StoreScreenshots Finance Tracker/App Store Texte.md",
+         shots=f"{DOCS}/StoreScreenshots Finance Tracker/iPhone 6.9",
+         feature_screens={0: "overview", 1: "items", 2: "calendar", 3: "analysis", 4: "household"},
+         category="FinanceApplication", genre={"en": "Finance", "de": "Finanzen"}),
+    dict(slug="gas-cost-calculator",
+         promo={"en": "Trip and commute costs in seconds, routes from Apple Maps, cost splitting with friends and a fuel log that measures your real mpg.",
+                "de": "Fahrt- und Pendelkosten in Sekunden, Routen aus Apple Karten, Kosten teilen mit Freunden und ein Tankbuch, das deinen echten Verbrauch misst."}, id=6443969631, accent="#ef4444", group="everyday",
+         texts=f"{DOCS}/StoreScreenshots Gas Cost/App Store Texte.md",
+         shots=f"{DOCS}/StoreScreenshots Gas Cost/iPhone 6.9",
+         feature_screens={0: "calculator", 1: "route", 3: "fuellog", 4: "trips"},
+         category="TravelApplication", genre={"en": "Travel", "de": "Reisen"}),
+    dict(slug="mwst-rechner",
+         promo={"en": "Net, gross and VAT in seconds for 32 countries, with multi-rate invoices, receipt scanning and a VAT overview.",
+                "de": "Netto, Brutto und MwSt in Sekunden, für 32 Länder. Mit Rechnungen über mehrere Steuersätze, Bon-Scan und MwSt-Übersicht."}, id=6443979216, accent="#0ea5e9", group="everyday",
+         texts=f"{DOCS}/StoreScreenshots MwSt Rechner/App Store Texte.md",
+         shots=f"{DOCS}/StoreScreenshots MwSt Rechner/iPhone 6.9",
+         feature_screens={0: "calculator", 1: "invoice", 2: "discount", 3: "history"},
+         category="FinanceApplication", genre={"en": "Finance", "de": "Finanzen"}),
+    dict(slug="paypal-fee-calculator",
+         promo={"en": "See in seconds what arrives after PayPal fees and what to ask for, with current rates for 16 markets.",
+                "de": "Sieh in Sekunden, was nach PayPal-Gebühren ankommt und was du verlangen musst. Mit aktuellen Sätzen für 16 Märkte."}, id=1603306343, accent="#2563eb", group="everyday",
+         privacy="https://paypal-fee-calculator.netlify.app/privacy",
+         texts=f"{DOCS}/StoreScreenshots Fee Calculator/App Store Texte.md",
+         shots=f"{DOCS}/StoreScreenshots Fee Calculator/iPhone 6.9",
+         feature_screens={0: "calculator", 1: "markets", 2: "table"},
+         category="FinanceApplication", genre={"en": "Finance", "de": "Finanzen"}),
 ]
 
 # Has its own website; the home page links there instead of a duplicate page.
@@ -93,6 +123,7 @@ GROUPS = {
     "create": {"en": "Write & code", "de": "Schreiben & programmieren"},
     "money": {"en": "Money & business", "de": "Geld & Business"},
     "health": {"en": "Health & fitness", "de": "Gesundheit & Fitness"},
+    "everyday": {"en": "Everyday calculators", "de": "Rechner für den Alltag"},
 }
 
 # Texts for the ETF Calculator, which has no store text file yet.
