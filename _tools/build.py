@@ -628,8 +628,9 @@ def app_card(app, lang, data):
 def external_card(item, lang, icon):
     peek = ""
     if item.get("card_screen"):
-        src = item["card_screen"].format(lang=lang)
-        url = f"/assets/apps/{item['slug']}/card-{lang}-{os.path.basename(src)[3:-4]}.jpg"
+        code = lang if os.path.exists(item["card_screen"].format(lang=lang)) else "en"  # English as fallback
+        src = item["card_screen"].format(lang=code)
+        url = f"/assets/apps/{item['slug']}/card-{code}-{os.path.basename(src)[3:-4]}.jpg"
         if os.path.exists(src):
             resize(src, os.path.join(ROOT, url.lstrip("/")), 760)
         if os.path.exists(os.path.join(ROOT, url.lstrip("/"))):
@@ -741,8 +742,10 @@ def home(lang, data, external_icons, external_shots):
     stats = "".join(f"<li><strong>{n}</strong><span>{label}</span></li>" for n, label in zip(numbers, t["stats"]))
     showcase = ""
     for folder, slug, name in screens:
-        src = os.path.join(folder, f"{lang}-iphone-{name}.png")
-        url = f"/assets/apps/{slug}/home-{lang}-{name}.jpg"
+        # The English capture where this language has none (the apps aren't all localized).
+        code = lang if os.path.exists(os.path.join(folder, f"{lang}-iphone-{name}.png")) else "en"
+        src = os.path.join(folder, f"{code}-iphone-{name}.png")
+        url = f"/assets/apps/{slug}/home-{code}-{name}.jpg"
         if os.path.exists(src):
             resize(src, os.path.join(ROOT, url.lstrip("/")), 1400)
         if os.path.exists(os.path.join(ROOT, url.lstrip("/"))):
