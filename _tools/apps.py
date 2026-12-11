@@ -115,6 +115,7 @@ APPS = [
 # Has its own website; the home page links there instead of a duplicate page.
 EXTERNAL = [
     dict(slug="yarnspace", url="https://yarnspace.app/", accent="#c06bff", group="play",
+         card_screen=f"{DOCS}/StoreScreenshots/raw/{{lang}}-iphone-project.png",
          # The big screenshot in the middle of the home page (the counter, no Ravelry photos).
          shot=f"{DOCS}/StoreScreenshots/iPhone 6.9/{{lang}}-01-project.png",
          name={"en": "YarnSpace", "de": "YarnSpace"},

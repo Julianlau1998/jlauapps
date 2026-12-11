@@ -65,6 +65,9 @@ UI = {
         not_found_title="Page not found", not_found_text="This page doesn't exist (anymore). Here are my apps instead.",
         back_home="Back to all apps",
         facts="iPhone, iPad, Mac & Apple Watch",
+        stats=("apps", "free guides", "platforms", "accounts needed"),
+        also_on="Also on {devices}", also_on_text="The same app on the bigger screen, with your data in sync through iCloud.",
+        and_="and", all_apps_filter="All",
         free_short="Free", get_app="Get {name}",
         faq="Frequently asked questions", guides="Guides", guides_path="guides",
         guides_title="Guides: workout plans, game rules, Python, ETF | JL Apps",
@@ -94,6 +97,9 @@ UI = {
         not_found_title="Seite nicht gefunden", not_found_text="Diese Seite gibt es nicht (mehr). Hier sind stattdessen meine Apps.",
         back_home="Zu allen Apps",
         facts="iPhone, iPad, Mac & Apple Watch",
+        stats=("Apps", "Ratgeber gratis", "Plattformen", "Konten nötig"),
+        also_on="Auch für {devices}", also_on_text="Dieselbe App auf dem großen Bildschirm.",
+        and_="und", all_apps_filter="Alle",
         free_short="Gratis", get_app="{name} laden",
         faq="Häufige Fragen", guides="Ratgeber", guides_path="ratgeber",
         guides_title="Ratgeber: Trainingspläne, Spielregeln, Python | JL Apps",
@@ -299,9 +305,56 @@ def e(text):
 def picture(url, attrs):
     """An <img> with its WebP twin as <source>, when there is one (CSS treats <picture> as transparent)."""
     img = f'<img src="{url}" {attrs}>'
-    if url.endswith(".jpg") and os.path.exists(os.path.join(ROOT, url.lstrip("/")[:-4] + ".webp")):
+    if url.endswith((".jpg", ".png")) and os.path.exists(os.path.join(ROOT, url.lstrip("/")[:-4] + ".webp")):
         return f'<picture><source srcset="{url[:-4]}.webp" type="image/webp">{img}</picture>'
     return img
+
+
+CAPTIONS = json.load(open(os.path.join(CONTENT, "captions.json")))  # store screenshot headlines (OCR'd once)
+
+
+def store_screens(app, lang):
+    """The screen names of the app's store screenshots in store order (en-02-editor.png → editor)."""
+    if not os.path.isdir(app["shots"]):
+        return []
+    names = sorted(os.listdir(app["shots"]))
+    own = [n for n in names if n.startswith(f"{lang}-") and n.endswith(".png")] or \
+          [n for n in names if n.startswith("en-") and n.endswith(".png")]
+    return [n[6:-4] for n in own[:SHOTS_PER_APP]]
+
+
+def raw_screen(app, lang, kind, screen, width, prefix):
+    """`width` is the longer side, as in resize(). A plain capture (no store caption) from the app's raw folder, web-sized: raw/<lang>-<kind>-<screen>.png,
+    English when this language has none. Mac windows keep their transparent corners (PNG + WebP)."""
+    raw = os.path.join(os.path.dirname(app["shots"]), "raw")
+    for code in (lang, "en"):
+        src = os.path.join(raw, f"{code}-{kind}-{screen}.png")
+        if not os.path.exists(src):
+            continue
+        if kind == "mac":
+            url = f"/assets/apps/{app['slug']}/{prefix}-{code}-{screen}.png"
+            dst = os.path.join(ROOT, url.lstrip("/"))
+            resize(src, dst, width, fmt="png")
+            webp = dst[:-4] + ".webp"
+            if not os.path.exists(webp) or os.path.getmtime(webp) < os.path.getmtime(dst):
+                subprocess.run(["cwebp", "-quiet", "-q", "82", "-alpha_q", "90", dst, "-o", webp], check=True, capture_output=True)
+            return url
+        url = f"/assets/apps/{app['slug']}/{prefix}-{code}-{screen}.jpg"
+        resize(src, os.path.join(ROOT, url.lstrip("/")), width)
+        return url
+    return None
+
+
+def raw_names(app, kind):
+    raw = os.path.join(os.path.dirname(app["shots"]), "raw")
+    if not os.path.isdir(raw):
+        return []
+    return sorted(n[len(f"en-{kind}-"):-4] for n in os.listdir(raw) if n.startswith(f"en-{kind}-") and n.endswith(".png"))
+
+
+def iphone(url, attrs, cls=""):
+    """A plain app screen in a drawn iPhone (Dynamic Island and buttons in CSS)."""
+    return f'<div class="iphone{" " + cls if cls else ""}">{picture(url, attrs)}<span class="side"></span></div>'
 
 
 def faq_ld(items):
@@ -414,10 +467,21 @@ def store_url(app, lang):
     return f"https://apps.apple.com/{'de' if lang == 'de' else 'us'}/app/id{app['id']}"
 
 
+def card_peek(url):
+    """The top of the app's first screen in an iPhone, rising out of a band in the app's color."""
+    if not url:
+        return ""
+    frame = iphone(url, 'alt="" loading="lazy" width="600" height="1304"')
+    return f'<div class="peek" aria-hidden="true">{frame}</div>'
+
+
 def app_card(app, lang, data):
     texts = data["texts"][lang]
     blurb = texts["promo"] or first_sentence(texts["description"])
-    return f"""<a class="app-card" href="{path_for(lang, app["slug"])}" style="--accent:{app["accent"]}">
+    first = (store_screens(app, lang) or [None])[0]
+    peek = card_peek(raw_screen(app, lang, "iphone", first, 760, "card") if first else None)
+    return f"""<a class="app-card{" has-peek" if peek else ""}" href="{path_for(lang, app["slug"])}" style="--accent:{app["accent"]}">
+  {peek}
   <img class="app-icon" src="{data["icon"]}" alt="{e(short_name(texts["name"]))} app icon" width="88" height="88" loading="lazy">
   <div>
     <span class="genre">{e(app["genre"][lang])}</span>
@@ -430,7 +494,16 @@ def app_card(app, lang, data):
 
 
 def external_card(item, lang, icon):
-    return f"""<a class="app-card" href="{item["url"]}" style="--accent:{item["accent"]}">
+    peek = ""
+    if item.get("card_screen"):
+        src = item["card_screen"].format(lang=lang)
+        url = f"/assets/apps/{item['slug']}/card-{lang}-{os.path.basename(src)[3:-4]}.jpg"
+        if os.path.exists(src):
+            resize(src, os.path.join(ROOT, url.lstrip("/")), 760)
+        if os.path.exists(os.path.join(ROOT, url.lstrip("/"))):
+            peek = card_peek(url)
+    return f"""<a class="app-card{" has-peek" if peek else ""}" href="{item["url"]}" style="--accent:{item["accent"]}">
+  {peek}
   <img class="app-icon" src="{icon}" alt="{e(item["name"][lang])} app icon" width="88" height="88" loading="lazy">
   <div>
     <span class="genre">{"Craft" if lang == "en" else "Handarbeit"} · yarnspace.app ↗</span>
@@ -532,6 +605,8 @@ def home(lang, data, external_icons, external_shots):
     screens = [(f"{DOCS}/StoreScreenshots/raw", "yarnspace", "project"),
                (f"{DOCS}/StoreScreenshots Cardfox/raw", "cardfox", "home"),
                (f"{DOCS}/StoreScreenshots ETF Calculator/raw", "etf-calculator", "calculator")]
+    numbers = (len(APPS) + len(EXTERNAL), len(GUIDES), 4, 0)
+    stats = "".join(f"<li><strong>{n}</strong><span>{label}</span></li>" for n, label in zip(numbers, t["stats"]))
     showcase = ""
     for folder, slug, name in screens:
         src = os.path.join(folder, f"{lang}-iphone-{name}.png")
@@ -541,6 +616,7 @@ def home(lang, data, external_icons, external_shots):
         if os.path.exists(os.path.join(ROOT, url.lstrip("/"))):
             pic = picture(url, 'alt="" width="644" height="1400"')
             showcase += f'<div class="iphone">{pic}<span class="side"></span></div>'
+    share = home_og(lang, t, [os.path.join(ROOT, u.lstrip("/")) for u in re.findall(r'<img src="([^"]+)"', showcase)])
 
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}{path_for(lang, app['slug'])}",
               "name": short_name(data[app["slug"]]["texts"][lang]["name"])} for i, app in enumerate(APPS)]
@@ -559,7 +635,7 @@ def home(lang, data, external_icons, external_shots):
       <h1>{t["hero_title"]}</h1>
       <p class="lead">{t["hero_text"]}</p>
       <div class="actions"><a class="button" href="#apps">{t["see_apps"]}</a><a class="button ghost" href="#contact">{t["contact"]}</a></div>
-      <p class="facts">{t["facts"]}</p>
+      <ul class="stats">{stats}</ul>
     </div>
     <div class="showcase" aria-hidden="true">{showcase}</div>
   </section>
@@ -570,7 +646,7 @@ def home(lang, data, external_icons, external_shots):
 </main>
 {footer(lang)}"""
     write(path_for(lang), page(lang, head(lang, t["site_title"], t["site_description"], path_for(lang), alternates,
-                                          extra=extra, image=data["cardfox"]["shots"][lang][2]), body, body_class="home"))
+                                          extra=extra, image=share), body, body_class="home"))
 
 
 def feature_screen(app, lang, index):
@@ -601,6 +677,27 @@ def pack_features(features, columns=3):
         if free:
             max(row, key=lambda f: f["weight"] / f["span"])["span"] += free
     return [f for row in rows for f in row]
+
+
+def hero_screens(app, lang):
+    """The plain app screens (no store caption) behind the first three store screenshots, from the
+    app's raw captures (en-01-home.png → raw/en-iphone-home.png); [] when any is missing."""
+    if not os.path.isdir(app["shots"]):
+        return []
+    names = sorted(n for n in os.listdir(app["shots"]) if n.startswith("en-") and n.endswith(".png"))[:3]
+    raw = os.path.join(os.path.dirname(app["shots"]), "raw")
+    urls = []
+    for n in names:
+        screen = n[6:-4]
+        src = os.path.join(raw, f"{lang}-iphone-{screen}.png")
+        if not os.path.exists(src):
+            src = os.path.join(raw, f"en-iphone-{screen}.png")
+        if not os.path.exists(src):
+            return []
+        url = f"/assets/apps/{app['slug']}/hero-{os.path.basename(src)[:2]}-{screen}.jpg"
+        resize(src, os.path.join(ROOT, url.lstrip("/")), 1400)
+        urls.append(url)
+    return urls if len(urls) == 3 else []
 
 
 def app_page(app, lang, data):
@@ -679,13 +776,14 @@ def app_page(app, lang, data):
                                  screen=feature_screen(app, lang, index)))
     # Features with an app screen first, two cards per row, the screen rising out of the card's
     # bottom edge (an even number of them, so no row is half empty); the rest as tiles below.
+    # Features with an app screen as rows, the screen in an iPhone beside the text, alternating
+    # sides (like the highlights on yarnspace.app); the rest as tiles below.
     showcase = [f for f in features if f["screen"]]
-    showcase = showcase[:len(showcase) // 2 * 2]
     showcase_cards = ""
     for f in showcase:
-        screen = picture(f["screen"], f'alt="{e(short)} – {e(f["title"].title())}" loading="lazy" width="700" height="1521"')
-        showcase_cards += (f'<article class="feature shot"><h3>{e(f["title"])}</h3><div class="feature-body">{f["body"]}</div>'
-                           f'<div class="rise"><div class="device">{screen}</div></div></article>')
+        frame = iphone(f["screen"], f'alt="{e(short)} – {e(f["title"].title())}" loading="lazy" width="700" height="1521"')
+        showcase_cards += (f'<article class="feature feature-row"><div class="feature-text"><h3>{e(f["title"])}</h3>'
+                           f'<div class="feature-body">{f["body"]}</div></div><div class="feature-device">{frame}</div></article>')
     feature_rows = "".join(
         f'<article class="feature span-{f["span"]}"><h3>{e(f["title"])}</h3><div class="feature-body">{f["body"]}</div></article>'
         for f in pack_features([f for f in features if f not in showcase]))
@@ -693,14 +791,42 @@ def app_page(app, lang, data):
     intro_bullets = [p for p in intro if p not in intro_html]
 
     shots = d["shots"][lang]
-    # Not the first one again: it's the big one beside the title.
-    gallery = "".join(
-        picture(u, f'alt="{e(name)} – {t["screenshot"]} {i}" loading="lazy" width="320" height="695"')
-        for i, u in enumerate(shots[1:], start=2))
-    # The first screenshot big in the hero, the next two fanned out behind it.
-    hero_shots = "".join(picture(shots[i], f'class="{c}" alt="{e(name)} – {t["screenshot"]} {i + 1}" width="320" height="695"')
-                         for c, i in (("left", 1), ("middle", 0), ("right", 2))) if len(shots) >= 3 else (
-        picture(shots[0], f'alt="{e(name)}" width="320" height="695"') if shots else "")
+    # Not the first one again: it's the big one beside the title. Plain screens in iPhones with
+    # the store screenshot's headline below; the store picture itself where there's no capture.
+    gallery = ""
+    captions = CAPTIONS.get(app["slug"], {}).get(lang) or CAPTIONS.get(app["slug"], {}).get("en", {})
+    # Only where the features don't already show the app (two or more rows with a screen), and
+    # only screens that aren't on the page yet (hero iPhones, feature rows).
+    shown = set(app.get("feature_screens", {}).values()) | set(store_screens(app, lang)[:3] if len(hero_screens(app, lang)) == 3 else [])
+    extra = [(i, u, s) for i, (u, s) in enumerate(zip(shots, store_screens(app, lang)), start=1) if i > 1 and s not in shown]
+    if len([f for f in features if f["screen"]]) >= 2 or len(extra) < 2:
+        extra = []
+    for i, u, screen in extra:
+        caption = captions.get(screen, {}).get("title", "")
+        alt = f'alt="{e(name)} – {e(caption or t["screenshot"] + " " + str(i))}" loading="lazy" width="700" height="1521"'
+        url = raw_screen(app, lang, "iphone", screen, 1100, "shot")
+        if url:
+            gallery += f'<figure class="shot">{iphone(url, alt)}{f"<figcaption>{e(caption)}</figcaption>" if caption else ""}</figure>'
+        else:
+            gallery += f'<figure class="shot">{picture(u, alt.replace("700", "320").replace("1521", "695"))}</figure>'
+    gallery_html = (f'<section class="gallery-section at-start" aria-label="{t["screenshots"]}">'
+                    '<div class="gallery-arrows"><button type="button" class="prev" aria-label="‹">‹</button>'
+                    '<button type="button" class="next" aria-label="›">›</button></div>'
+                    f'<div class="gallery">{gallery}</div></section>') if gallery else ""
+    devices = device_stage(app, lang, plats, short, t)
+    # The first three store screens as plain app screens in drawn iPhones (like the home page):
+    # the first big in the middle, the next two fanned out behind it.
+    screens = hero_screens(app, lang)
+    if len(screens) == 3:
+        frames = []
+        for c, i in (("left", 1), ("middle", 0), ("right", 2)):
+            alt = f'alt="{e(name)} – {t["screenshot"]} {i + 1}" width="644" height="1400"'
+            frames.append(f'<div class="iphone {c}">{picture(screens[i], alt)}<span class="side"></span></div>')
+        hero_shots = "".join(frames)
+    else:
+        hero_shots = "".join(picture(shots[i], f'class="{c}" alt="{e(name)} – {t["screenshot"]} {i + 1}" width="320" height="695"')
+                             for c, i in (("left", 1), ("middle", 0), ("right", 2))) if len(shots) >= 3 else (
+            picture(shots[0], f'alt="{e(name)}" width="320" height="695"') if shots else "")
     chips = "".join(f'<span class="chip">{e(p)}</span>' for p in plats) + f'<span class="chip">{t["free_short"]}</span>'
     others = "".join(app_card(a, lang, data[a["slug"]]) for a in APPS if a["slug"] != app["slug"])
 
@@ -719,17 +845,16 @@ def app_page(app, lang, data):
       </div>
       <div class="chips" aria-label="{t["on"]}">{chips}</div>
     </div>
-    <div class="phone{" fan" if len(shots) >= 3 else ""}">{hero_shots}</div>
+    <div class="phone{" fan" if len(shots) >= 3 else ""}{" devices" if len(screens) == 3 else ""}">{hero_shots}</div>
   </section>
 
-  <section class="gallery-section at-start" aria-label="{t["screenshots"]}">
-    <div class="gallery-arrows"><button type="button" class="prev" aria-label="‹">‹</button><button type="button" class="next" aria-label="›">›</button></div>
-    <div class="gallery">{gallery}</div>
-  </section>
+  {gallery_html}
+
+  {devices}
 
   <section class="features">
     <h2>{t["features"]}</h2>
-    {f'<div class="feature-showcase">{showcase_cards}</div>' if showcase_cards else ""}
+    {f'<div class="feature-rows">{showcase_cards}</div>' if showcase_cards else ""}
     <div class="feature-grid">{feature_rows}</div>
     {pro_card}
   </section>
@@ -750,8 +875,111 @@ def app_page(app, lang, data):
 {footer(lang, privacy)}"""
     write(path_for(lang, app["slug"]),
           page(lang, head(lang, title, description, path_for(lang, app["slug"]), alternates, extra=extra,
-                          image=shots[0] if shots else None, keywords=texts["keywords"]),
+                          image=app_og(app, lang, d, screens) or (shots[0] if shots else None), keywords=texts["keywords"]),
                body, accent=app["accent"], body_class="app"))
+
+
+def device_stage(app, lang, plats, short, t):
+    """iPad (and Mac) beside the iPhone, for apps that run there, like the stage on yarnspace.app."""
+    first = (store_screens(app, lang) or [None])[0]
+    def pick(kind):
+        if "iPad" not in plats and kind == "ipad" or "Mac" not in plats and kind == "mac":
+            return None
+        names = [n for n in raw_names(app, kind) if "paywall" not in n]
+        name = "home" if "home" in names else (first if first in names else (names[0] if names else None))
+        return raw_screen(app, lang, kind, name, 1000 if kind == "ipad" else 1400, kind) if name else None
+    ipad, mac = pick("ipad"), pick("mac")
+    phone = raw_screen(app, lang, "iphone", first, 760, "card") if first else None
+    if not ipad and not mac:
+        return ""
+    names = [n for n, u in (("iPad", ipad), ("Mac", mac)) if u]
+    devices = f" {t['and_']} ".join(names)
+    parts = ""
+    if mac:
+        mac_w, mac_h = 1600, 1000
+        pic = picture(mac, f'alt="{e(short)} on a Mac" loading="lazy" width="{mac_w}" height="{mac_h}"')
+        parts += f'<div class="mac"><div class="screen"><div class="wallpaper">{pic}</div></div><div class="base"></div></div>'
+    if ipad:
+        pic = picture(ipad, f'alt="{e(short)} on iPad" loading="lazy" width="1400" height="1050"')
+        parts += f'<div class="ipad">{pic}</div>'
+    if phone:
+        parts += iphone(phone, f'alt="{e(short)} on iPhone" loading="lazy" width="600" height="1304"')
+    return (f'<section class="devices-section"><h2>{e(t["also_on"].format(devices=devices))}</h2>'
+            f'<div class="device-stage{"" if mac else " no-mac"}">{parts}</div></section>')
+
+
+def snap(doc, target):
+    """Renders a 600 × 315 HTML document as the 1200 × 630 share image `target`, again only when it changed."""
+    stamp = target + ".src"
+    if os.path.exists(target) and os.path.exists(stamp) and open(stamp).read() == doc:
+        return True
+    if not os.path.exists(SNAP):
+        return os.path.exists(target)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    base = os.path.basename(target)[:-4]
+    tmp_html, tmp_png = f"/tmp/jl-og-{base}.html", f"/tmp/jl-og-{base}.png"
+    with open(tmp_html, "w") as f:
+        f.write(doc)
+    subprocess.run([SNAP, tmp_html, "600", "315", tmp_png], check=True, capture_output=True)
+    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "85", tmp_png, "--out", target], check=True, capture_output=True)
+    os.remove(tmp_html)
+    os.remove(tmp_png)
+    with open(stamp, "w") as f:
+        f.write(doc)
+    return True
+
+
+OG_STYLE = """body { margin: 0; width: 600px; height: 315px; overflow: hidden; color: #f4f2ff; font-family: -apple-system, "SF Pro Display", sans-serif;
+  background: radial-gradient(420px 260px at 85% -10%, color-mix(in srgb, ACCENT 60%, transparent), transparent 70%),
+              radial-gradient(300px 200px at 0% 100%, rgba(91,70,220,.25), transparent 70%), #0b0a16; }
+.f { position: absolute; left: 40px; bottom: 26px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #b7b2d6; font-weight: 600; }
+.f img { width: 22px; height: 22px; }
+.iphone { position: absolute; width: 168px; padding: 5px; border-radius: 29px; background: #050506;
+  box-shadow: 0 0 0 1px #1c1c20, 0 0 0 2px #a3a3ab, 0 0 0 3px #5a5a61, 0 24px 60px rgba(0,0,0,.6); }
+.iphone img { display: block; width: 100%; border-radius: 25px; }
+.iphone::after { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 40px; height: 11px; background: #000; border-radius: 99px; }"""
+
+
+def app_og(app, lang, d, screens):
+    """Share image for an app page: icon, name and subtitle on the left, the app in an iPhone on the right."""
+    if not screens:
+        return None
+    local = lambda u: "file://" + os.path.join(ROOT, u.lstrip("/"))
+    texts = d["texts"][lang]
+    url = f"/assets/og/app-{lang}-{app['slug']}.jpg"
+    doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>{OG_STYLE.replace("ACCENT", app["accent"])}
+.text {{ position: absolute; left: 40px; top: 40px; width: 330px; }}
+.text > img {{ width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,.4); }}
+h1 {{ margin: 16px 0 6px; font-size: 34px; line-height: 1.05; letter-spacing: -.02em; font-weight: 800; }}
+p {{ margin: 0; font-size: 17px; line-height: 1.3; color: color-mix(in srgb, {app["accent"]} 35%, white); font-weight: 650; }}
+.iphone {{ right: 46px; top: 30px; }}
+</style></head><body>
+<div class="text"><img src="{local(d["icon"])}"><h1>{e(short_name(texts["name"]))}</h1><p>{e(texts["subtitle"])}</p></div>
+<div class="iphone"><img src="{local(screens[0])}"></div>
+<div class="f"><img src="{local("/assets/logo.svg")}">jlauapps.com</div>
+</body></html>"""
+    return url if snap(doc, os.path.join(ROOT, url.lstrip("/"))) else None
+
+
+def home_og(lang, t, files):
+    """Share image for the home page: the headline and the three iPhones of the hero."""
+    url = f"/assets/og/home-{lang}.jpg"
+    phones = "".join(f'<div class="iphone p{i}"><img src="file://{f}"></div>' for i, f in enumerate(files))
+    doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>{OG_STYLE.replace("ACCENT", "#8b5cf6")}
+.text {{ position: absolute; left: 40px; top: 44px; width: 250px; }}
+.k {{ font-size: 13px; font-weight: 700; color: #c4b5fd; letter-spacing: .02em; }}
+h1 {{ margin: 10px 0 0; font-size: 38px; line-height: 1.04; letter-spacing: -.025em; font-weight: 800; }}
+.iphone {{ width: 128px; padding: 4px; border-radius: 22px; }}
+.iphone img {{ border-radius: 19px; }}
+.iphone::after {{ top: 8px; width: 30px; height: 9px; }}
+.p0 {{ left: 316px; top: 70px; transform: rotate(-8deg); }}
+.p1 {{ left: 404px; top: 34px; z-index: 2; width: 146px; }}
+.p2 {{ left: 480px; top: 78px; transform: rotate(8deg); }}
+</style></head><body>
+<div class="text"><div class="k">{t["hero_kicker"]}</div><h1>{t["hero_title"]}</h1></div>{phones}
+<div class="f"><img src="file://{os.path.join(ROOT, "assets/logo.svg")}">jlauapps.com</div>
+</body></html>"""
+    return url if snap(doc, os.path.join(ROOT, url.lstrip("/"))) else "/icon.png"
 
 
 def store_badge(lang, label):
@@ -966,16 +1194,19 @@ def guides_index(lang, data):
     other = "de" if lang == "en" else "en"
     path = guide_path(lang)
     alternates = [("en", guide_path("en")), ("de", guide_path("de")), ("x-default", guide_path("en"))]
-    groups = ""
+    groups, chips = "", ""
     for app in APPS + UPCOMING:
         own = [g for g in GUIDES if g["app"] == app["slug"]]
         if own:
             name = short_name(data[app["slug"]]["texts"][lang]["name"])
-            groups += (f'<section class="guides-block" style="--accent:{app["accent"]}"><h2>{e(t["guides_for"].format(name=name))}</h2>'
+            chips += (f'<a class="guide-chip" href="#{app["slug"]}" style="--accent:{app["accent"]}">'
+                      f'<img src="{data[app["slug"]]["icon"]}" alt="" width="22" height="22">{e(name)}<span>{len(own)}</span></a>')
+            groups += (f'<section class="guides-block" id="{app["slug"]}" style="--accent:{app["accent"]}"><h2>{e(t["guides_for"].format(name=name))}</h2>'
                        f'<div class="guide-grid">{"".join(guide_card(g, lang, data) for g in own)}</div></section>')
     body = f"""{header(lang, guide_path(other))}
 <main>
   <section class="legal guides-head"><h1>{t["guides"]}</h1><p class="lead">{t["guides_text"]}</p></section>
+  <nav class="guide-chips" aria-label="{t["apps"]}">{chips}</nav>
   {groups}
 </main>
 {footer(lang)}"""

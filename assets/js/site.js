@@ -17,13 +17,27 @@
     section.classList.toggle("at-end", strip.scrollLeft > max - 4);
   };
   const step = dir => {
-    const img = strip.querySelector("img");
-    strip.scrollBy({ left: dir * (img ? img.offsetWidth + 22 : 300), behavior: "smooth" });
+    const item = strip.firstElementChild;
+    const gap = parseFloat(getComputedStyle(strip).columnGap) || 22;
+    strip.scrollBy({ left: dir * (item ? item.offsetWidth + gap : 300), behavior: "smooth" });
   };
   section.querySelector(".prev").onclick = () => step(-1);
   section.querySelector(".next").onclick = () => step(1);
   strip.addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
   addEventListener("load", update);
+  update();
+})();
+
+// The hero iPhones drift apart a little while the page scrolls (CSS reads --shift, 0 to 1).
+(() => {
+  const stage = document.querySelector(".showcase, .phone.devices");
+  if (!stage || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    stage.style.setProperty("--shift", Math.min(1, Math.max(0, scrollY / 700)).toFixed(3));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();

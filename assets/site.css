@@ -178,11 +178,21 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .phone.fan .left, .phone.fan .right { width: 215px; top: 70px; opacity: .9; }
 .phone.fan .left { margin-left: -235px; transform: rotate(-7deg); }
 .phone.fan .right { margin-left: 20px; transform: rotate(7deg); }
+/* The same fan with plain app screens in drawn iPhones. */
+.phone.devices { height: 680px; }
+.phone.devices .iphone { position: absolute; top: 0; left: 50%; }
+.phone.devices .middle { width: 300px; margin-left: -150px; z-index: 2;
+  box-shadow: inset 0 0 0 var(--r) rgba(255, 255, 255, .05), 0 0 0 var(--r) #1c1c20, 0 0 0 calc(var(--r) * 2.5) #a3a3ab, 0 0 0 calc(var(--r) * 3.5) #5a5a61, 0 40px 90px rgba(0, 0, 0, .55), 0 0 90px rgba(139, 92, 246, .3); }
+.phone.devices .left, .phone.devices .right { width: 222px; top: 74px; }
+.phone.devices .left { margin-left: -248px; transform: rotate(-7deg); }
+.phone.devices .right { margin-left: 26px; transform: rotate(7deg); }
+.phone.devices .iphone img { position: static; width: 95.2%; height: auto; margin: 2.4%; border-radius: 15.9% / 7.3%; box-shadow: none; opacity: 1; transform: none; }
+.phone.devices .left img, .phone.devices .right img { filter: brightness(.88); }
 
 .showcase { position: relative; height: 560px; }
 .showcase .iphone { position: absolute; width: 238px; }
 .showcase .iphone:nth-child(1) { left: 2%; top: 70px; transform: rotate(-8deg); }
-.showcase .iphone:nth-child(2) { left: 50%; top: 0; z-index: 2; width: 270px; transform: translateX(-50%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), 0 0 0 1px #1c1c20, 0 0 0 2.5px #a3a3ab, 0 0 0 3.5px #5a5a61, 0 40px 100px rgba(0,0,0,.6), 0 0 90px rgba(139,92,246,.35); }
+.showcase .iphone:nth-child(2) { left: 50%; top: 0; z-index: 2; width: 270px; transform: translateX(-50%); box-shadow: inset 0 0 0 var(--r) rgba(255, 255, 255, .05), 0 0 0 var(--r) #1c1c20, 0 0 0 calc(var(--r) * 2.5) #a3a3ab, 0 0 0 calc(var(--r) * 3.5) #5a5a61, 0 40px 90px rgba(0, 0, 0, .55), 0 0 90px rgba(139, 92, 246, .3); }
 .showcase .iphone:nth-child(3) { right: 2%; top: 80px; transform: rotate(8deg); }
 .showcase .iphone:not(:nth-child(2)) img { filter: brightness(.9); }
 
@@ -191,12 +201,10 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .iphone {
   position: relative; display: flow-root; background: #050506;
   border-radius: 17.5% / 8.26%;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .05),
-    0 0 0 1px #1c1c20,
-    0 0 0 2.5px #a3a3ab,
-    0 0 0 3.5px #5a5a61,
-    0 30px 70px rgba(0, 0, 0, .55);
+  /* Edge rings and buttons scale with the frame (--r is 1px at about 300 px wide), so a small
+     iPhone doesn't get a thick border. */
+  --r: clamp(.45px, calc(var(--w, 300) / 300 * 1px), 1px);
+  box-shadow: inset 0 0 0 var(--r) rgba(255, 255, 255, .05), 0 0 0 var(--r) #1c1c20, 0 0 0 calc(var(--r) * 2.5) #a3a3ab, 0 0 0 calc(var(--r) * 3.5) #5a5a61, 0 30px 70px rgba(0, 0, 0, .55);
 }
 .iphone picture, .iphone img { display: block; }
 .showcase .iphone img, .iphone img {
@@ -210,7 +218,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 }
 /* Action button and volume on the left, the side button on the right */
 .iphone::before {
-  content: ""; position: absolute; left: -5.5px; top: 17%; width: 2.5px; height: 26%;
+  content: ""; position: absolute; left: calc(var(--r) * -5.5); top: 17%; width: calc(var(--r) * 2.5); height: 26%;
   border-radius: 2px 0 0 2px;
   background: linear-gradient(to bottom,
     #a3a3ab 0 13%, transparent 13% 27%,
@@ -218,7 +226,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
     #a3a3ab 66% 97%, transparent 97%);
 }
 .iphone .side {
-  position: absolute; right: -5.5px; top: 26%; width: 2.5px; height: 13%;
+  position: absolute; right: calc(var(--r) * -5.5); top: 26%; width: calc(var(--r) * 2.5); height: 13%;
   border-radius: 0 2px 2px 0; background: #a3a3ab;
 }
 
@@ -665,9 +673,276 @@ picture { display: contents; }
   .phone.fan .left, .phone.fan .right { width: 138px; top: 46px; border-radius: 20px; }
   .phone.fan .left { margin-left: -152px; }
   .phone.fan .right { margin-left: 14px; }
+  .phone.devices { height: 450px; }
+  .phone.devices .middle { width: 196px; margin-left: -98px; }
+  .phone.devices .left, .phone.devices .right { width: 142px; top: 48px; }
+  .phone.devices .left { margin-left: -158px; }
+  .phone.devices .right { margin-left: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button, .app-card { transition: none; }
+}
+
+/* ---------- December 2026: devices everywhere ---------- */
+
+/* App cards: the app's first screen rising out of a band in its color at the top. */
+.app-card.has-peek { flex-wrap: wrap; overflow: hidden; }
+.app-card .peek {
+  flex: 1 0 100%; flex-direction: row; justify-content: center; position: relative;
+  height: 156px; margin: -22px -22px 4px; overflow: hidden; min-height: 0;
+  background:
+    radial-gradient(260px 150px at 50% 115%, color-mix(in srgb, var(--accent) 60%, transparent), transparent 75%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
+  border-bottom: 1px solid var(--line);
+}
+.app-card .peek .iphone { width: 44%; max-width: 168px; height: max-content; margin-top: 26px; transition: transform .25s ease; }
+.app-card:hover .peek .iphone { transform: translateY(-6px); }
+.app-card.has-peek > div:not(.peek) { flex: 1; min-width: 0; }
+
+/* Home: facts as a row of small stat pills. */
+.stats { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.stats li {
+  display: flex; align-items: baseline; gap: 7px; padding: 8px 15px; border-radius: 14px;
+  background: var(--glass); border: 1px solid var(--line);
+}
+.stats strong { font-size: 1.2rem; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--muted); font-size: .88rem; font-weight: 600; }
+
+/* The hero iPhones rise in on load and drift apart a little while scrolling (--shift from site.js). */
+@keyframes rise-in { from { opacity: 0; translate: 0 46px; } to { opacity: 1; translate: 0 0; } }
+.showcase .iphone, .phone.devices .iphone {
+  animation: rise-in .9s cubic-bezier(.2, .8, .2, 1) backwards;
+  translate: 0 calc(var(--shift, 0) * -38px);
+}
+.showcase .iphone:nth-child(2), .phone.devices .middle { animation-delay: .05s; translate: 0 calc(var(--shift, 0) * -12px); }
+.showcase .iphone:nth-child(1), .phone.devices .left { animation-delay: .2s; }
+.showcase .iphone:nth-child(3), .phone.devices .right { animation-delay: .32s; }
+
+/* Gallery: plain screens in iPhones with the store headline below. */
+.gallery figure.shot { flex: none; width: 236px; margin: 0; scroll-snap-align: start; }
+.gallery .shot .iphone { width: 100%; }
+.gallery .shot .iphone img { width: 95.2%; margin: 2.4%; border-radius: 15.9% / 7.3%; box-shadow: none; }
+.gallery .shot > img, .gallery .shot > picture img { width: 100%; }
+.gallery figcaption {
+  margin-top: 18px; padding: 0 6px; text-align: center; text-wrap: balance;
+  font-size: .95rem; font-weight: 650; line-height: 1.35; color: var(--text);
+}
+
+/* iPad and Mac next to the iPhone (the stage from yarnspace.app). */
+.devices-section { padding: 72px 0 8px; text-align: center; }
+.device-stage { position: relative; width: min(1040px, 100%); margin: 36px auto 0; padding-bottom: 4%; container-type: inline-size; text-align: left; }
+.device-stage .mac { width: 80%; margin: 0 auto; }
+.device-stage .ipad { position: absolute; left: 0; bottom: 0; width: 40%; z-index: 1; }
+.device-stage .iphone {
+  position: absolute; right: 2%; bottom: 0; width: 15.5%; z-index: 2;
+  box-shadow:
+    inset 0 0 0 max(0.5px, 0.096cqw) rgba(255, 255, 255, .05),
+    0 0 0 max(0.5px, 0.096cqw) #1c1c20,
+    0 0 0 0.24cqw #a3a3ab,
+    0 0 0 0.337cqw #5a5a61,
+    0 2.5cqw 5cqw rgba(0, 0, 0, .5);
+}
+.device-stage .iphone::before { width: 0.19cqw; left: -0.48cqw; }
+.device-stage .iphone .side { width: 0.19cqw; right: -0.48cqw; }
+.device-stage.no-mac { padding-bottom: 0; }
+.device-stage.no-mac .ipad { position: relative; left: auto; width: 74%; margin: 0 auto 0 6%; }
+.device-stage.no-mac .iphone { right: 4%; width: 21%; }
+.ipad {
+  display: flow-root; background: #0b0b0e; border-radius: 3.6% / 4.75%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), inset 0 0 0 1.5px #3b3b43, 0 24px 60px rgba(0, 0, 0, .5);
+}
+.ipad img { display: block; width: 95.7%; height: auto; margin: 2.15%; border-radius: 1.5% / 2%; }
+.mac { position: relative; container-type: inline-size; }
+.mac .screen {
+  position: relative; background: #0a0a0c; padding: 1.4cqw 1.4cqw 1.75cqw;
+  border-radius: 2.6cqw 2.6cqw 1cqw 1cqw;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, .05),
+    0 0 0 1px #1d1d22,
+    0 0 0 2.5px #80808a,
+    0 0 0 3.5px #3b3b41,
+    0 30px 70px rgba(0, 0, 0, .5);
+}
+.mac .wallpaper {
+  position: relative; aspect-ratio: 16 / 10.3; border-radius: 1.2cqw 1.2cqw .15cqw .15cqw;
+  display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 15% 20%, color-mix(in srgb, var(--accent) 70%, white), transparent 60%),
+    radial-gradient(60% 80% at 90% 80%, #c08cff, transparent 60%),
+    linear-gradient(135deg, var(--accent), #5b46dc);
+}
+.mac .wallpaper img { width: 84%; height: auto; margin-top: 2.6cqw; filter: drop-shadow(0 14px 28px rgba(10, 5, 40, .4)); }
+.mac .screen::after {
+  content: ""; position: absolute; z-index: 2; top: 1.1cqw; left: 50%; transform: translateX(-50%);
+  width: 13cqw; height: 2.4cqw;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 24'%3E%3Cpath fill='%230a0a0c' d='M0 0H130V3A6 6 0 0 0 124 9V15A9 9 0 0 1 115 24H15A9 9 0 0 1 6 15V9A6 6 0 0 0 0 3Z'/%3E%3Cg transform='translate(0 3)'%3E%3Ccircle cx='65' cy='9.5' r='2.6' fill='%23161b26'/%3E%3Ccircle cx='65' cy='9.5' r='1.2' fill='%23223047'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.mac .base {
+  display: block; position: relative; width: 112%; margin-left: -6%; height: 2.5cqw;
+  border-radius: .3cqw .3cqw 2.4cqw 2.4cqw / .3cqw .3cqw 2.5cqw 2.5cqw;
+  background: linear-gradient(to bottom, #4a4a50 0%, #8d8d95 14%, #e7e7eb 26%, #d4d4da 62%, #a6a6ae 88%, #7c7c84 100%);
+}
+.mac .base::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 13cqw; height: 1.1cqw;
+  border-radius: 0 0 1.4cqw 1.4cqw / 0 0 1.1cqw 1.1cqw; background: linear-gradient(to bottom, #9c9ca4, #c6c6cc);
+}
+
+/* Features with a screen: rows, the iPhone rising from the bottom edge, sides alternating. */
+.feature-rows { display: grid; gap: 18px; margin-bottom: 18px; }
+.feature.feature-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: clamp(28px, 6vw, 80px); align-items: center;
+  padding: 0 clamp(26px, 5vw, 64px); overflow: hidden;
+  background:
+    radial-gradient(420px 300px at 80% 110%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(420px 160px at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    var(--glass);
+}
+.feature-row:nth-child(even) { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); background:
+    radial-gradient(420px 300px at 20% 110%, color-mix(in srgb, var(--accent) 34%, transparent), transparent 70%),
+    radial-gradient(420px 160px at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+    var(--glass); }
+.feature-row:nth-child(even) .feature-text { order: 2; }
+.feature-row .feature-text { padding: 44px 0; }
+.feature-row h3 { font-size: 1.02rem; }
+.feature-row .feature-device { align-self: end; height: 400px; padding-top: 40px; overflow: hidden; display: flex; justify-content: center; }
+.feature-row .feature-device .iphone { width: 76%; height: max-content; }
+
+/* Guides index: one chip per app to jump to its guides. */
+.guide-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.guide-chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px 6px 7px; border-radius: 999px;
+  background: var(--glass); border: 1px solid var(--line); text-decoration: none; color: var(--text);
+  font-weight: 600; font-size: .9rem; transition: background .18s ease, border-color .18s ease;
+}
+.guide-chip img { border-radius: 6px; }
+.guide-chip span { color: var(--faint); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.guide-chip:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.guides-block[id] { scroll-margin-top: 96px; }
+
+@media (max-width: 900px) {
+  .feature.feature-row, .feature-row:nth-child(even) { grid-template-columns: 1fr; gap: 0; }
+  .feature-row:nth-child(even) .feature-text { order: 0; }
+  .feature-row .feature-text { padding: 30px 0 8px; }
+  .feature-row .feature-device { height: 320px; padding-top: 20px; }
+  .feature-row .feature-device .iphone { width: min(62%, 250px); }
+  .device-stage .iphone { width: 19%; }
+}
+@media (max-width: 640px) {
+  .gallery figure.shot { width: 190px; }
+  .app-card .peek { height: 138px; }
+  .stats li { padding: 7px 12px; }
+  .stats strong { font-size: 1.05rem; }
+  .devices-section { padding-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase .iphone, .phone.devices .iphone { animation: none; translate: none; }
+  .app-card .peek .iphone { transition: none; }
+}
+
+/* The frame's width in px for its edge rings (see .iphone). */
+.showcase .iphone { --w: 238; }
+.showcase .iphone:nth-child(2) { --w: 270; }
+.phone.devices .left, .phone.devices .right { --w: 222; }
+.phone.devices .middle { --w: 300; }
+.app-card .peek .iphone { --w: 168; }
+.gallery .shot .iphone { --w: 236; }
+.feature-row .feature-device .iphone { --w: 260; }
+@media (max-width: 900px) {
+  .showcase .iphone { --w: 178; }
+  .showcase .iphone:nth-child(2) { --w: 205; }
+  .feature-row .feature-device .iphone { --w: 230; }
+}
+@media (max-width: 640px) {
+  .gallery .shot .iphone { --w: 190; }
+  .app-card .peek .iphone { --w: 150; }
+}
+@media (max-width: 560px) {
+  .showcase .iphone { --w: 140; }
+  .showcase .iphone:nth-child(2) { --w: 172; }
+  .phone.devices .left, .phone.devices .right { --w: 142; }
+  .phone.devices .middle { --w: 196; }
+}
+
+/* The old fan's phone-size corner radii (24 / 20 px for store screenshots) must not reach the
+   drawn iPhones: the frame keeps the iPhone's proportional corners at every size. */
+.phone.devices .iphone.left, .phone.devices .iphone.middle, .phone.devices .iphone.right { border-radius: 17.5% / 8.26%; }
+
+/* Feature rows, second pass: the iPhone on its own lit stage (a panel in the app's color with a
+   faint dot grid and a glow behind the phone), the text centered beside it with check bullets. */
+.feature.feature-row, .feature-row:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 0; padding: 0; align-items: stretch;
+  min-height: 430px;
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+  background:
+    radial-gradient(520px 260px at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    var(--glass);
+}
+.feature-row:nth-child(even) { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); }
+.feature-row:nth-child(even) .feature-device { order: -1; border-left: 0; border-right: 1px solid var(--line); }
+.feature-row:nth-child(even) .feature-text { order: 0; }
+.feature-row .feature-text { align-self: center; padding: 48px clamp(28px, 5vw, 64px); }
+.feature-row h3 { font-size: 1.04rem; letter-spacing: .08em; margin-bottom: 18px; }
+.feature-row h3::before { width: 34px; height: 34px; border-radius: 11px; font-size: .95rem; }
+.feature-row .feature-body p, .feature-row .feature-body li { font-size: 1.04rem; }
+.feature-row .feature-body ul { gap: 11px; }
+.feature-row .feature-device {
+  position: relative; isolation: isolate; height: auto; align-self: stretch;
+  display: flex; justify-content: center; align-items: flex-start; padding-top: 52px; overflow: hidden;
+  border-left: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .09) 1px, transparent 1.5px) 0 0 / 18px 18px,
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 6%, transparent) 70%);
+}
+.feature-row .feature-device::before {
+  /* The glow behind the phone. */
+  content: ""; position: absolute; z-index: -1; left: 50%; top: 58%; width: 120%; aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 70%, transparent), transparent);
+  opacity: .55; filter: blur(10px);
+}
+.feature-row .feature-device .iphone { width: 60%; max-width: 262px; transition: translate .35s cubic-bezier(.2, .8, .2, 1); }
+.feature-row:hover .feature-device .iphone { translate: 0 -10px; }
+.feature-row:hover { transform: none; }
+
+/* Check marks instead of dots, in every feature. */
+.feature-body li { padding-left: 30px; }
+.feature-body li::before {
+  content: "✓"; top: .2em; width: 19px; height: 19px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 11px; font-weight: 800; line-height: 1;
+  color: color-mix(in srgb, var(--accent) 45%, white);
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+@media (max-width: 900px) {
+  .feature.feature-row, .feature-row:nth-child(even) { grid-template-columns: 1fr; min-height: 0; }
+  .feature-row:nth-child(even) .feature-device { order: 0; border-right: 0; }
+  .feature-row .feature-text { padding: 30px 24px 26px; }
+  .feature-row .feature-device { border-left: 0; border-top: 1px solid var(--line); height: 330px; padding-top: 32px; }
+  .feature-row .feature-device .iphone { width: min(62%, 240px); }
+}
+@media (prefers-reduced-motion: reduce) { .feature-row .feature-device .iphone { transition: none; } }
+
+/* Tighter rows: the row is as tall as its text (at least the phone's stage), a narrower stage. */
+.feature.feature-row, .feature-row:nth-child(even) { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+.feature-row:nth-child(even) { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+.feature-row .feature-text { padding: 32px clamp(24px, 4vw, 48px); }
+.feature-row h3 { margin-bottom: 14px; }
+.feature-row .feature-body ul { gap: 8px; }
+.feature-row .feature-device { min-height: 320px; padding-top: 34px; }
+.feature-row .feature-device .iphone { width: 58%; max-width: 210px; }
+@media (max-width: 900px) {
+  .feature.feature-row, .feature-row:nth-child(even) { grid-template-columns: 1fr; }
+  .feature-row .feature-text { padding: 24px 22px 20px; }
+  .feature-row .feature-device { min-height: 0; height: 290px; padding-top: 26px; }
+  .feature-row .feature-device .iphone { width: min(56%, 210px); }
+}
+/* The phone is laid out out of flow, so the row takes its height from the text (at least the
+   stage's minimum) instead of from the tall phone. */
+.feature-row .feature-device { min-height: 300px; padding: 0; }
+.feature-row .feature-device .iphone { position: absolute; top: 32px; left: 50%; transform: translateX(-50%); width: 56%; max-width: 200px; }
+@media (max-width: 900px) {
+  .feature-row .feature-device { height: 280px; min-height: 0; }
+  .feature-row .feature-device .iphone { top: 26px; width: min(54%, 200px); }
 }
