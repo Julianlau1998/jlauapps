@@ -1,0 +1,173 @@
+{
+ "source": "fix-text-file-encoding",
+ "app": "txt-editor",
+ "slug": "corriger-encodage-fichier-texte",
+ "title": "Corriger l’encodage d’un fichier texte : accents et BOM",
+ "description": "Votre fichier texte affiche Ã© ou � au lieu de é ? Comprendre UTF-8, ANSI et BOM, et corriger l’encodage sur iPhone, sur Mac (TextEdit) et sur PC Windows.",
+ "h1": "Comment réparer les accents et caractères spéciaux illisibles dans un fichier texte",
+ "intro": "Si un fichier texte affiche Ã© au lieu de é, c’est qu’un fichier UTF-8 a été lu en Windows-1252 (l’encodage que le Bloc-notes de Windows appelle ANSI). Un � ou un carré vide signifie l’inverse : un ancien fichier Windows a été lu en UTF-8. La solution consiste à ouvrir le fichier avec le bon encodage et à l’enregistrer en UTF-8 ; txt Editor sur iPhone et iPad reconnaît tout seul les encodages courants, et sur ordinateur, TextEdit, le Bloc-notes et VS Code vous laissent choisir l’encodage à la main.\n\nCe guide montre comment lire les symptômes, ce que sont vraiment UTF-8, ANSI et un BOM, comment corriger pas à pas sur iPhone, Mac et Windows, que faire des fichiers CSV dans Excel, et comment réparer un texte déjà enregistré sous sa forme abîmée.",
+ "sections": [
+  {
+   "h2": "Ce que disent les caractères illisibles",
+   "paragraphs": [
+    "Les caractères cassés suivent un schéma, et ce schéma indique quelle confusion a eu lieu. Retrouvez votre symptôme dans le tableau :"
+   ],
+   "table": {
+    "head": [
+     "Vous voyez",
+     "Ce devrait être",
+     "Ce qui s’est passé"
+    ],
+    "rows": [
+     [
+      "Ã©, Ã¨, Ãª",
+      "é, è, ê",
+      "Un fichier UTF-8 a été ouvert en Windows-1252 (ANSI)"
+     ],
+     [
+      "Ã§, Ã´, Ã‰",
+      "ç, ô, É",
+      "Idem : UTF-8 lu en Windows-1252"
+     ],
+     [
+      "â‚¬",
+      "€",
+      "Idem : UTF-8 lu en Windows-1252"
+     ],
+     [
+      "â€™, Å“",
+      "’ (apostrophe typographique), œ",
+      "Idem : UTF-8 lu en Windows-1252"
+     ],
+     [
+      "� ou un carré",
+      "n’importe quel caractère spécial",
+      "Un fichier Windows-1252 a été ouvert en UTF-8"
+     ],
+     [
+      "ï »¿ tout au début",
+      "rien",
+      "Un BOM UTF-8 a été lu en Windows-1252"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "UTF-8, ANSI et Windows-1252 en termes simples",
+   "paragraphs": [
+    "Un fichier texte stocke des octets, pas des lettres. L’encodage est la table qui dit quel octet correspond à quel caractère. Pour les 128 caractères de base (A à Z, chiffres, ponctuation courante), presque tous les encodages sont d’accord : c’est pourquoi un texte en anglais se casse rarement. Les ennuis commencent avec les accents, la cédille, le signe euro et les apostrophes typographiques.",
+    "UTF-8 est la norme actuelle. Il couvre toutes les langues et les emoji, et stocke un é sur deux octets. Windows-1252 est un ancien encodage d’Europe de l’Ouest qui stocke é sur un seul octet. Le Bloc-notes de Windows l’affiche comme « ANSI », et sur un Windows français, cela signifie en général Windows-1252. L’ISO Latin-1 (ISO-8859-1) en est un proche parent, et les vieux fichiers Mac utilisent parfois Mac Roman.",
+    "Quand une app lit les deux octets UTF-8 de é en Windows-1252, vous obtenez deux caractères : Ã et ©. Quand elle lit l’unique octet Windows-1252 en UTF-8, cet octet seul n’est pas valide, et vous obtenez le caractère de remplacement �. Dans les deux cas, rien n’est perdu tant que personne n’enregistre la mauvaise version : rouvrir le fichier avec le bon encodage fait revenir le texte."
+   ]
+  },
+  {
+   "h2": "Ce qu’est un BOM et quand il compte",
+   "paragraphs": [
+    "Un BOM (byte order mark, indicateur d’ordre des octets) est un marqueur invisible au début d’un fichier. Pour l’UTF-16, il est obligatoire afin d’indiquer l’ordre des octets. Pour l’UTF-8, il est facultatif et dit seulement « ce fichier est en UTF-8 ». La plupart des apps sur Mac, sur iPhone et sur le web attendent de l’UTF-8 sans BOM, et certains scripts et lecteurs de fichiers de configuration butent dessus.",
+    "La grande exception est Microsoft Excel : d’après Microsoft, un CSV en UTF-8 s’ouvre normalement s’il a été enregistré avec un BOM ; sans BOM, il faut passer par l’importation. La règle pratique : UTF-8 sans BOM pour presque tout, et UTF-8 avec BOM pour les fichiers CSV que l’on ouvrira d’un double-clic dans Excel."
+   ]
+  },
+  {
+   "h2": "Corriger sur iPhone et iPad",
+   "paragraphs": [
+    "L’aperçu de l’app Fichiers ne permet pas de changer la façon dont un fichier est décodé. Ouvrez plutôt le fichier dans un éditeur de texte. txt Editor vérifie chaque fichier qu’il ouvre : un BOM est pris en compte en priorité, puis le fichier est lu en UTF-8, et si cela échoue, il essaie les anciens encodages que l’on rencontre vraiment, à savoir Windows-1252, ISO Latin-1 et Mac Roman. Un fichier du Bloc-notes en ANSI affiche donc en général ses accents correctement sans que vous ayez rien à faire.",
+    "Quand vous modifiez un tel fichier, txt Editor le réenregistre dans son encodage d’origine, pour que le PC d’où il vient puisse toujours le lire. Si vous tapez un caractère que l’ancien encodage ne peut pas stocker, par exemple un emoji, le fichier est enregistré en UTF-8. Un fichier UTF-8 qui avait un BOM est enregistré en UTF-8 sans BOM. Il n’y a pas de menu pour choisir un encodage à la main ; si vous en avez besoin sur iPhone, la fiche App Store de Textastic mentionne la prise en charge d’encodages comme UTF-8, UTF-16 et ISO-8859-1.",
+    "Pour convertir un ancien fichier en UTF-8 avec txt Editor :"
+   ],
+   "list": [
+    "Étape 1 : dans txt Editor, touchez Ouvrir et choisissez le fichier dans iCloud Drive ou Sur mon iPhone. Vérifiez que les accents s’affichent bien.",
+    "Étape 2 : sélectionnez tout le texte et copiez-le.",
+    "Étape 3 : touchez Nouveau document et collez. Les nouveaux documents sont toujours enregistrés en UTF-8.",
+    "Étape 4 : renommez le nouveau fichier si vous voulez, puis partagez-le ou déplacez-le là où il doit aller. Les bases des fichiers et des dossiers sont dans [créer un fichier .txt sur iPhone](guide:create-txt-file-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Corriger sur Mac avec TextEdit",
+   "paragraphs": [
+    "TextEdit devine l’encodage automatiquement. Quand il se trompe, le guide de TextEdit d’Apple explique comment le choisir vous-même :"
+   ],
+   "list": [
+    "Étape 1 : choisissez Fichier > Ouvrir et sélectionnez le fichier, sans l’ouvrir encore.",
+    "Étape 2 : cliquez sur Afficher les options en bas à gauche.",
+    "Étape 3 : dans le menu Codage du texte brut, choisissez l’encodage, par exemple Unicode (UTF-8) ou Occidental (Windows Latin 1). S’il manque, choisissez Personnaliser la liste et ajoutez-le.",
+    "Étape 4 : cliquez sur Ouvrir, vérifiez le texte, puis enregistrez. Pour définir un réglage par défaut pour tous les fichiers, allez dans TextEdit > Réglages > Ouvrir et enregistrer et choisissez-le dans le menu d’ouverture, sous Codage des fichiers en texte brut."
+   ]
+  },
+  {
+   "h2": "Corriger sous Windows avec le Bloc-notes",
+   "paragraphs": [
+    "Les versions actuelles du Bloc-notes sous Windows 10 et 11 lisent les fichiers UTF-8 et ANSI et vous laissent choisir l’encodage à l’enregistrement. Si vous voulez la même app simple sur votre téléphone, voyez [Bloc-notes pour iPhone](guide:notepad-for-iphone). Pour convertir un fichier en UTF-8 :"
+   ],
+   "list": [
+    "Étape 1 : ouvrez le fichier dans le Bloc-notes et vérifiez que les caractères spéciaux s’affichent bien.",
+    "Étape 2 : choisissez Fichier > Enregistrer sous.",
+    "Étape 3 : à côté du bouton Enregistrer, ouvrez le menu Encodage et choisissez UTF-8. Ne choisissez UTF-8 avec BOM que pour les fichiers CSV destinés à Excel.",
+    "Étape 4 : enregistrez, et remplacez l’ancien fichier si on vous le demande."
+   ]
+  },
+  {
+   "h2": "Corriger dans VS Code",
+   "paragraphs": [
+    "Dans Visual Studio Code, l’encodage actuel s’affiche dans la barre d’état en bas, par exemple « UTF-8 ». Cliquez dessus et vous obtenez deux commandes. Reopen with Encoding change seulement la façon dont VS Code décode le fichier à l’écran : servez-vous-en pour trouver l’encodage qui rend le texte lisible. Save with Encoding écrit ensuite le fichier dans l’encodage choisi, en général UTF-8.",
+    "Si vous travaillez avec beaucoup d’anciens fichiers, le réglage files.autoGuessEncoding permet à VS Code de deviner l’encodage à l’ouverture d’un fichier. Il est désactivé par défaut."
+   ]
+  },
+  {
+   "h2": "Fichiers CSV aux accents cassés dans Excel",
+   "paragraphs": [
+    "Un CSV peut s’afficher correctement dans un éditeur de texte et montrer quand même Ã© dans Excel. C’est parce qu’Excel peut ouvrir un CSV double-cliqué dans l’ancien encodage du système quand le fichier ne commence pas par un BOM UTF-8. Vous avez deux options :"
+   ],
+   "list": [
+    "Enregistrez le CSV en UTF-8 avec BOM (le menu Enregistrer sous du Bloc-notes ou Save with Encoding de VS Code le permettent), puis double-cliquez dessus.",
+    "Ou laissez le fichier tel quel et importez-le dans Excel depuis l’onglet Données avec À partir d’un fichier texte/CSV, en réglant Origine du fichier sur 65001 : Unicode (UTF-8) si l’aperçu est faux."
+   ]
+  },
+  {
+   "h2": "Réparer un texte déjà enregistré abîmé",
+   "paragraphs": [
+    "Parfois, c’est la mauvaise version qui a été enregistrée : le fichier contient alors vraiment Ã© sous forme de deux caractères. Le rouvrir avec un autre encodage ne sert plus à rien, car le fichier est redevenu de l’UTF-8 valide, simplement avec le mauvais texte dedans.",
+    "Pour quelques endroits, Rechercher et remplacer suffit. Dans txt Editor, ouvrez Rechercher et remplacer et remplacez Ã© par é, Ã¨ par è, Ãª par ê et Ã§ par ç, puis les autres cas, par exemple Ã´ par ô et Ã‰ par É. Pour des fichiers entiers sur ordinateur, un court script Python annule l’erreur en retransformant le texte en octets d’origine puis en les décodant correctement. Il s’arrête avec une erreur si le fichier mélange texte abîmé et texte correct, ou contient des caractères que Windows-1252 ne connaît pas ; dans ce cas, la bibliothèque open source ftfy est une bonne étape suivante."
+   ],
+   "code": "# Python 3 : répare un texte décodé en Windows-1252 puis réenregistré\nwith open(\"broken.txt\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nfixed = text.encode(\"cp1252\").decode(\"utf-8\")\n\nwith open(\"fixed.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(fixed)"
+  },
+  {
+   "h2": "Comment éviter les problèmes d’encodage",
+   "paragraphs": [
+    "La plupart des problèmes d’encodage viennent d’anciens fichiers ou d’outils aux réglages par défaut d’un autre temps. Quelques habitudes suffisent à les éviter :"
+   ],
+   "list": [
+    "Enregistrez les nouveaux fichiers texte en UTF-8 sans BOM. C’est le réglage par défaut de txt Editor, TextEdit, VS Code et du Bloc-notes actuel.",
+    "Quand vous envoyez un CSV à des utilisateurs d’Excel, enregistrez-le en UTF-8 avec BOM ou dites-leur de passer par la fenêtre d’importation.",
+    "N’enregistrez pas un fichier tant que ses caractères s’affichent mal. Tant que vous n’enregistrez pas, rouvrir avec le bon encodage fait tout revenir.",
+    "Gardez les notes que vous voulez conserver longtemps en simples fichiers UTF-8. Pourquoi ce format vieillit si bien, c’est expliqué dans [les notes en texte brut](guide:plain-text-notes).",
+    "Pour les fichiers de données et les journaux venant d’autres systèmes, voyez [ouvrir des fichiers CSV, JSON et log sur iPhone](guide:open-csv-json-log-files-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pourquoi é s’affiche-t-il en Ã© ?",
+   "a": "Le fichier est en UTF-8, qui stocke é sur deux octets, mais l’app l’a lu en Windows-1252, où chacun de ces octets est un caractère distinct : Ã et ©. Ouvrez le fichier en choisissant UTF-8 comme encodage, et les accents reviennent."
+  },
+  {
+   "q": "Que signifie le symbole � ?",
+   "a": "C’est le caractère de remplacement Unicode. Une app l’affiche quand des octets ne sont pas valides dans l’encodage attendu, typiquement quand un fichier Windows-1252 (ANSI) est lu en UTF-8. Rouvrez le fichier en Windows-1252 ou Occidental (Windows Latin 1) et enregistrez-le en UTF-8."
+  },
+  {
+   "q": "Que veut dire ANSI dans le Bloc-notes ?",
+   "a": "ANSI est le nom que Windows donne à l’ancienne page de codes du système. Sur les systèmes d’Europe de l’Ouest et des États-Unis, c’est Windows-1252. Il peut stocker les accents, mais pas la plupart des autres écritures ni les emoji : c’est pourquoi UTF-8 est aujourd’hui le meilleur choix."
+  },
+  {
+   "q": "Faut-il enregistrer en UTF-8 avec ou sans BOM ?",
+   "a": "Sans BOM pour presque tout : notes, code, fichiers de configuration et contenu web. Avec BOM surtout pour les fichiers CSV qui seront ouverts d’un double-clic dans Excel, car Excel se sert du BOM pour reconnaître l’UTF-8."
+  },
+  {
+   "q": "Puis-je changer l’encodage d’un fichier texte sur iPhone ?",
+   "a": "txt Editor reconnaît à l’ouverture UTF-8, UTF-16 avec BOM, Windows-1252, ISO Latin-1 et Mac Roman, et conserve l’encodage du fichier à l’enregistrement. Pour convertir un fichier en UTF-8, copiez son texte dans un nouveau document txt Editor. Des apps comme Textastic permettent aussi de travailler avec des encodages précis."
+  },
+  {
+   "q": "Pourquoi les accents s’affichent-ils bien sur mon Mac mais pas sous Windows ?",
+   "a": "Les apps Mac et iPhone enregistrent en UTF-8 par défaut, alors que certains programmes Windows, surtout Excel et les anciens outils, supposent de l’ANSI. Enregistrez le fichier en UTF-8 avec BOM pour Excel, ou ouvrez-le sous Windows avec un éditeur qui permet de choisir UTF-8."
+  }
+ ]
+}

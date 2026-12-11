@@ -1,0 +1,140 @@
+{
+ "source": "open-markdown-files-icloud-dropbox",
+ "app": "markdown-editor",
+ "slug": "ouvrir-fichiers-markdown-icloud-dropbox",
+ "title": "Ouvrir des fichiers Markdown d’iCloud Drive et Dropbox",
+ "description": "Ouvrez et modifiez des fichiers .md d’iCloud Drive, Dropbox, Google Drive ou OneDrive sur iPhone : ajoutez le service à Fichiers, puis éditez sur place.",
+ "h1": "Ouvrir des fichiers .md depuis iCloud Drive, Dropbox et d’autres clouds sur iPhone",
+ "intro": "Pour ouvrir un fichier Markdown depuis iCloud Drive, Dropbox, Google Drive ou OneDrive sur iPhone, ajoutez le service comme emplacement dans l’app Fichiers et ouvrez le fichier depuis là dans une app Markdown. Markdown Editor ouvre les fichiers Markdown et texte depuis iCloud Drive ou d’autres apps et les modifie sur place : vos changements retournent dans le fichier d’origine. Pour les services autres qu’iCloud Drive, cela fonctionne dans la mesure où l’app du fournisseur prend en charge l’app Fichiers.\n\niCloud Drive est intégré à Fichiers. Dropbox, Google Drive et OneDrive s’y branchent via leurs propres apps, qui doivent être installées et connectées. Dès qu’un service apparaît dans Fichiers, toutes les apps qui ouvrent des documents depuis Fichiers peuvent l’utiliser.\n\nVous trouverez ci-dessous la configuration, les étapes pour modifier un fichier .md sans en faire de copie, ce qu’on peut attendre de chaque fournisseur et les solutions aux problèmes habituels.",
+ "sections": [
+  {
+   "h2": "Comment les fichiers du cloud arrivent dans l’app Fichiers",
+   "paragraphs": [
+    "L’app Fichiers est le point central des documents sur iPhone et iPad. Les services cloud s’y connectent comme emplacements : iCloud Drive est là dès le départ, les autres fournisseurs ajoutent leur emplacement quand leur app est installée. Des apps comme Markdown Editor ne parlent jamais directement à Dropbox ou OneDrive. Elles ouvrent le fichier via Fichiers, et l’app du fournisseur se charge du téléchargement et de l’envoi.",
+    "C’est pourquoi les mêmes étapes fonctionnent pour tous les services, et pourquoi les détails (accès hors ligne, enregistrement des modifications) dépendent de la qualité de la prise en charge de Fichiers par l’app du fournisseur."
+   ]
+  },
+  {
+   "h2": "Étape 1 : activer l’emplacement dans Fichiers",
+   "list": [
+    "Installez l’app de votre service cloud (Dropbox, Google Drive ou OneDrive) et connectez-vous une fois.",
+    "Ouvrez l’app Fichiers et allez dans Parcourir.",
+    "Touchez le bouton Plus (•••) en haut et choisissez Modifier.",
+    "Activez le service sous Emplacements, puis validez avec OK (une coche dans iOS 26).",
+    "Le service apparaît désormais sous Emplacements. Touchez-le pour voir vos dossiers."
+   ],
+   "paragraphs": [
+    "Pour iCloud Drive, il suffit d’être connecté avec votre compte Apple et d’avoir activé iCloud Drive dans Réglages."
+   ]
+  },
+  {
+   "h2": "Étape 2 : ouvrir et modifier le fichier .md sur place",
+   "list": [
+    "Ouvrez Markdown Editor et ouvrez le fichier depuis l’emplacement que vous venez d’activer.",
+    "Modifiez le texte. La barre de mise en forme, la coloration syntaxique et la continuation des listes fonctionnent comme avec vos propres documents.",
+    "Touchez l’œil pour vérifier l’aperçu mis en forme, avec tableaux, cases à cocher et blocs de code.",
+    "Vos modifications sont enregistrées dans le fichier d’origine. L’app du fournisseur les envoie, et la nouvelle version apparaît sur vos autres appareils."
+   ],
+   "paragraphs": [
+    "Comme le fichier reste à sa place, il n’y a pas de seconde copie à synchroniser. Un dossier de notes dans Dropbox ou iCloud Drive continue de fonctionner avec les apps que vous utilisez sur ordinateur."
+   ]
+  },
+  {
+   "h2": "Ce qu’on peut attendre de chaque service",
+   "paragraphs": [
+    "Le tableau reprend la documentation des fournisseurs eux-mêmes. Leurs apps évoluent : si un service compte pour votre travail, testez d’abord la modification avec une copie d’un fichier."
+   ],
+   "table": {
+    "head": [
+     "Service",
+     "Dans l’app Fichiers",
+     "Modification depuis d’autres apps",
+     "Bon à savoir"
+    ],
+    "rows": [
+     [
+      "iCloud Drive",
+      "Intégré",
+      "Oui",
+      "Choisissez de garder un dossier téléchargé (iOS 18 et ultérieur) pour l’avoir hors ligne."
+     ],
+     [
+      "Dropbox",
+      "Avec l’app Dropbox",
+      "Oui, selon Dropbox",
+      "Pour l’accès hors ligne, rendez les fichiers disponibles hors ligne dans l’app Dropbox (dossiers entiers uniquement avec les offres payantes)."
+     ],
+     [
+      "Google Drive",
+      "Avec l’app Google Drive",
+      "Non documenté par Google",
+      "Testez avec une copie ; si l’enregistrement échoue, exportez le fichier et importez-le dans l’app Drive."
+     ],
+     [
+      "OneDrive",
+      "Avec l’app OneDrive",
+      "Oui, selon Microsoft",
+      "Des utilisateurs signalent que les dossiers partagés en lecture seule peuvent ne pas apparaître dans Fichiers ; ouvrez-les dans l’app OneDrive."
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Hors ligne et synchronisation : ce qui se passe en arrière-plan",
+   "paragraphs": [
+    "Les emplacements cloud ne gardent souvent que des fichiers fantômes sur l’iPhone. Une icône de nuage à côté d’un fichier signifie qu’il n’est pas encore téléchargé ; il se télécharge à l’ouverture, ce qui demande une connexion. Si vous voulez écrire dans le train ou en avion, ouvrez les fichiers une fois en ligne ou rendez le dossier disponible hors ligne comme indiqué dans le tableau.",
+    "Si vous modifiez le même fichier sur deux appareils avant que l’un d’eux ait synchronisé, les fournisseurs gardent les deux versions. Dropbox, par exemple, crée une « copie conflictuelle ». Comparez les deux fichiers et supprimez celui dont vous n’avez pas besoin."
+   ]
+  },
+  {
+   "h2": "Quand un emplacement ou un fichier n’apparaît pas",
+   "list": [
+    "Service absent de Fichiers : ouvrez une fois l’app du fournisseur, vérifiez que vous êtes connecté, et revérifiez l’interrupteur dans Parcourir › ••• › Modifier.",
+    "Emplacement absent dans une autre app : mettez à jour l’app du fournisseur et redémarrez l’iPhone ; cela règle la plupart des cas signalés sur les forums d’assistance.",
+    "Fichier grisé ou vide : attendez la fin du téléchargement, ou ouvrez-le une fois dans l’app du fournisseur.",
+    "Les modifications n’arrivent pas sur l’ordinateur : ouvrez l’app du fournisseur sur l’iPhone pour qu’elle termine l’envoi.",
+    "Le fichier se termine par .txt au lieu de .md : Markdown Editor ouvre aussi les fichiers texte, mais renommez-le en .md si d’autres apps doivent le traiter comme du Markdown."
+   ]
+  },
+  {
+   "h2": "Modifier sur place ou garder votre propre copie ?",
+   "paragraphs": [
+    "Modifiez sur place quand le fichier est partagé avec d’autres ou utilisé sur un ordinateur, comme le README d’un projet ou un dossier de notes dans Dropbox. Tout le monde continue de travailler sur le même fichier.",
+    "Pour vos propres notes sur iPhone, le dossier Markdown Editor dans l’app Fichiers (« Sur mon iPhone › Markdown Editor ») est plus simple : pas d’app de fournisseur entre les deux, pas d’attente de téléchargement. Avec Markdown Editor Pro, ces documents se synchronisent entre iPhone et iPad via iCloud."
+   ]
+  },
+  {
+   "h2": "Notes venant d’Obsidian, d’un ordinateur ou d’une équipe",
+   "paragraphs": [
+    "Beaucoup de gens gardent leur Markdown dans un dossier synchronisé, par exemple un coffre Obsidian dans iCloud Drive ou un dossier d’équipe dans Dropbox. Les fichiers sont de simples .md : vous pouvez ouvrir une note isolée de ce dossier sur iPhone avec les étapes ci-dessus, sans l’app d’origine. Plus de détails dans [afficher du Markdown sans Obsidian](guide:markdown-preview-without-obsidian).",
+    "Pour les README de dépôts de code, un guide dédié explique comment [ouvrir un README.md sur iPhone](guide:open-readme-md-iphone). Si vous voulez envoyer une note comme document, voyez [Markdown en PDF sur iPhone](guide:markdown-to-pdf-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment ajouter Dropbox à l’app Fichiers sur iPhone ?",
+   "a": "Installez l’app Dropbox et connectez-vous. Ouvrez ensuite Fichiers, allez dans Parcourir, touchez ••• › Modifier, activez Dropbox et validez avec OK (une coche dans iOS 26). Dropbox apparaît alors sous Emplacements."
+  },
+  {
+   "q": "Peut-on modifier un fichier .md dans iCloud Drive sans en faire de copie ?",
+   "a": "Oui. Markdown Editor ouvre les fichiers Markdown et texte depuis iCloud Drive et les modifie sur place : les changements sont enregistrés dans le fichier d’origine."
+  },
+  {
+   "q": "Pourquoi Google Drive n’apparaît-il pas dans l’app Fichiers ?",
+   "a": "Google Drive n’apparaît qu’une fois l’app Google Drive installée et connectée. Activez-le ensuite dans Parcourir › ••• › Modifier dans l’app Fichiers."
+  },
+  {
+   "q": "Peut-on ouvrir des fichiers Markdown du cloud hors ligne ?",
+   "a": "Seulement s’ils sont téléchargés. Ouvrez-les une fois en ligne, gardez les dossiers iCloud Drive téléchargés, ou rendez les fichiers disponibles hors ligne dans l’app Dropbox (les dossiers demandent une offre Dropbox payante)."
+  },
+  {
+   "q": "Markdown Editor se connecte-t-il directement à Dropbox ?",
+   "a": "Non. Il passe par l’app Fichiers. Dès que Dropbox, Google Drive ou OneDrive apparaissent comme emplacement dans Fichiers, vous pouvez ouvrir leurs fichiers .md dans Markdown Editor."
+  },
+  {
+   "q": "Faut-il la synchronisation iCloud de Pro pour ouvrir des fichiers d’iCloud Drive ?",
+   "a": "Non. Ouvrir et modifier des fichiers dans iCloud Drive fonctionne dans la version gratuite. La synchronisation iCloud de Pro synchronise les documents de l’app elle-même entre iPhone et iPad."
+  }
+ ]
+}

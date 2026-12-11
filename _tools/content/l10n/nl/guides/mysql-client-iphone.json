@@ -1,0 +1,168 @@
+{
+ "source": "mysql-client-iphone",
+ "app": "dbeditor",
+ "slug": "mysql-client-iphone",
+ "title": "MySQL-client voor iPhone: PlanetScale, RDS, DigitalOcean",
+ "description": "MySQL of MariaDB op je iPhone of iPad: verbinden met PlanetScale, AWS RDS en DigitalOcean, TLS aanzetten met ssl-mode en de bekende fouten oplossen.",
+ "h1": "MySQL en MariaDB op je iPhone: verbinden, versleutelen, fouten oplossen",
+ "intro": "Om MySQL of MariaDB op een iPhone te gebruiken, heb je een MySQL-client nodig en de host, poort (meestal 3306), gebruiker, wachtwoord en database, of één URL zoals mysql://user:password@host:3306/database. Je telefoon moet door de firewall van de server mogen, de gebruiker moet vanaf jouw adres mogen inloggen, en de verbinding hoort TLS te gebruiken (ssl-mode=REQUIRED of strenger).\n\nDB Editor: SQL-databaseclient maakt verbinding met MySQL en MariaDB, heeft sjablonen voor PlanetScale, AWS RDS, DigitalOcean en Railway, neemt mysql://-, mariadb://- en JDBC-URL's in één keer over en bewaart wachtwoorden in de sleutelhanger. Deze gids behandelt de instellingen per provider, TLS en de foutmeldingen die je het vaakst tegenkomt, per december 2026.",
+ "sections": [
+  {
+   "h2": "De verbindings-URL van MySQL",
+   "paragraphs": [
+    "MySQL Shell en veel drivers accepteren de vorm mysql://user:password@host:port/database?option=value. Speciale tekens in het wachtwoord moeten percent-encoded worden; een @ wordt bijvoorbeeld %40. De details staan in onze gids over de [connection string van een database](guide:database-connection-string). Voorbeelden:"
+   ],
+   "code": "mysql://user:password@host:3306/database?ssl-mode=REQUIRED\n\n# PlanetScale (host van de Connect-pagina)\nmysql://abc123xyz:pscale_pw_…@aws.connect.psdb.cloud:3306/shop?ssl-mode=VERIFY_IDENTITY\n\n# DigitalOcean Managed MySQL\nmysql://doadmin:secret@db-mysql-fra1-12345-do-user-123-0.b.db.ondigitalocean.com:25060/defaultdb?ssl-mode=REQUIRED\n\n# MariaDB op je eigen server\nmariadb://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED"
+  },
+  {
+   "h2": "TLS met ssl-mode",
+   "paragraphs": [
+    "MySQL noemt zijn TLS-optie ssl-mode. Volgens de MySQL-handleiding zelf zijn VERIFY_CA en VERIFY_IDENTITY betere keuzes dan de standaard PREFERRED, omdat ze beschermen tegen iemand die meeluistert op de verbinding."
+   ],
+   "table": {
+    "head": [
+     "ssl-mode",
+     "Versleuteld",
+     "Certificaat gecontroleerd"
+    ],
+    "rows": [
+     [
+      "`DISABLED`",
+      "Nee",
+      "Nee"
+     ],
+     [
+      "`PREFERRED`",
+      "Als de server het aanbiedt",
+      "Nee"
+     ],
+     [
+      "`REQUIRED`",
+      "Ja",
+      "Nee"
+     ],
+     [
+      "`VERIFY_CA`",
+      "Ja",
+      "Alleen de uitgever"
+     ],
+     [
+      "`VERIFY_IDENTITY`",
+      "Ja",
+      "Uitgever en hostnaam"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "PlanetScale",
+   "paragraphs": [
+    "Klik in je PlanetScale-database op Connect en maak een wachtwoord aan voor de branch. Gebruikersnaam en wachtwoord worden maar één keer getoond, dus kopieer ze meteen; PlanetScale bewaart ze niet als platte tekst. De host, bijvoorbeeld aws.connect.psdb.cloud, staat op dezelfde pagina, de poort is 3306, en PlanetScale vraagt clients TLS te gebruiken met VERIFY_IDENTITY. De certificaten zijn ondertekend door een CA die gangbare systemen al vertrouwen. Maak een apart wachtwoord voor alleen je telefoon: dat kun je later verwijderen zonder je app te raken, en je kunt het beperken tot IP-bereiken. PlanetScale biedt ook Postgres-databases aan; DB Editor heeft voor beide een sjabloon."
+   ]
+  },
+  {
+   "h2": "AWS RDS voor MySQL en MariaDB",
+   "paragraphs": [
+    "Endpoint en poort staan op het tabblad Connectivity & security, de mastergebruiker (standaard admin) onder Configuration. De instance moet op Publicly accessible staan, en de security group heeft een inbound rule nodig voor poort 3306 vanaf jouw IP. Omdat het IP van je telefoon wisselt tussen wifi en mobiel netwerk, is een SSH-tunnel via een server in de VPC vaak de stabielere route. Voor certificaatcontrole download je de RDS-CA-bundel van AWS en plak je die als rootcertificaat."
+   ]
+  },
+  {
+   "h2": "DigitalOcean Managed MySQL",
+   "paragraphs": [
+    "Open je databasecluster en bekijk Connection Details met Public network geselecteerd. DigitalOcean gebruikt poort 25060, de gebruiker doadmin en de database defaultdb. Voeg vóór het verbinden je IP toe onder Trusted Sources, anders wordt de verbinding geweigerd. Voor VERIFY_IDENTITY download je het CA-certificaat uit de Connection Details en plak je het in je client."
+   ]
+  },
+  {
+   "h2": "Je eigen MySQL- of MariaDB-server",
+   "paragraphs": [
+    "Veel Linux-pakketten binden MySQL en MariaDB aan 127.0.0.1, waardoor ze verbindingen van buitenaf negeren. Stel bind-address in de serverconfiguratie in, zet poort 3306 in de firewall alleen voor jouw adres open en herstart de server. MySQL-gebruikers hebben een hostdeel: een gebruiker app@localhost kan niet vanaf je telefoon inloggen. Een aparte gebruiker die alleen mag lezen, is handig om snel even te kijken:"
+   ],
+   "code": "-- Een gebruiker die alleen de database shop mag lezen, alleen via TLS\nCREATE USER 'phone'@'%' IDENTIFIED BY 'choose-a-long-password' REQUIRE SSL;\nGRANT SELECT ON shop.* TO 'phone'@'%';",
+   "list": [
+    "Vervang % door je IP als je een vast adres hebt; % staat elk adres toe.",
+    "Om TLS voor iedereen af te dwingen, zet je require_secure_transport=ON in de serverconfiguratie.",
+    "Helemaal geen publieke poort? Bereik de server dan via een [SSH-tunnel](guide:ssh-tunnel-database) en laat MySQL op 127.0.0.1 staan."
+   ]
+  },
+  {
+   "h2": "Bekende fouten en oplossingen",
+   "table": {
+    "head": [
+     "Melding",
+     "Gebruikelijke oorzaak",
+     "Oplossing"
+    ],
+    "rows": [
+     [
+      "`ERROR 2003: Can't connect to MySQL server on 'host:3306'`",
+      "Firewall, bind-address of server draait niet",
+      "Zet poort 3306 open voor je IP, controleer bind-address"
+     ],
+     [
+      "`ERROR 2005: Unknown MySQL server host`",
+      "Typfout in de host of geen DNS",
+      "Kopieer de host opnieuw"
+     ],
+     [
+      "`ERROR 1130: Host '…' is not allowed to connect`",
+      "De gebruiker bestaat alleen voor localhost",
+      "Maak de gebruiker aan voor je IP of %"
+     ],
+     [
+      "`ERROR 1045: Access denied for user (using password: YES)`",
+      "Verkeerd wachtwoord, of gebruiker niet toegestaan vanaf jouw adres",
+      "Controleer het wachtwoord en het hostdeel van de gebruiker"
+     ],
+     [
+      "`ERROR 3159: Connections using insecure transport are prohibited`",
+      "Server vereist TLS, client stuurde dat niet",
+      "Zet TLS aan (ssl-mode=REQUIRED)"
+     ],
+     [
+      "`ERROR 1049: Unknown database`",
+      "Verkeerde databasenaam",
+      "Gebruik de naam van je provider, bijv. defaultdb"
+     ],
+     [
+      "`ERROR 1040: Too many connections`",
+      "Verbindingslimiet bereikt",
+      "Sluit inactieve verbindingen of verhoog max_connections"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "MySQL in DB Editor",
+   "paragraphs": [
+    "Maak een nieuwe verbinding en kies een sjabloon (PlanetScale, AWS RDS, DigitalOcean of Railway), of kies ‘Verbinding via URL’ en plak je string. DB Editor leest ssl-mode uit: REQUIRED wordt ‘Alleen versleutelen’, VERIFY_CA en VERIFY_IDENTITY worden ‘Verifieer certificaat’. Label je live database als productie, dan opent DB Editor hem alleen-lezen met een rode rand. Bewerk je elders iets, dan zie je eerst elke wijziging en de gegenereerde SQL, en alles draait in één transactie.",
+    "Tabellen openen als een spreadsheet, met sorteren, filters en een JSON-weergave. De SQL-editor stelt tabellen en kolommen voor en heeft meer dan 40 snippets, querygeschiedenis en queryplannen. SSH-tunnels, onbeperkt verbindingen, grafieken en dashboards, resultaten exporteren, iCloud-synchronisatie en geen advertenties horen bij DB Editor Pro. Werk je ook met Postgres? Zie [verbinden met PostgreSQL](guide:connect-postgresql-iphone), of vergelijk apps in de [vergelijking van SQL-clients](guide:best-sql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Bestaat er een MySQL-client voor de iPhone?",
+   "a": "Ja. DB Editor maakt verbinding met MySQL en MariaDB op iPhone, iPad en Mac, met sjablonen voor PlanetScale, AWS RDS, DigitalOcean en Railway. De app is gratis met advertenties voor maximaal 2 verbindingen."
+  },
+  {
+   "q": "Welke poort gebruikt MySQL?",
+   "a": "Standaard 3306. De managed MySQL van DigitalOcean gebruikt 25060 en Railway een eigen proxypoort, dus kopieer de poort van je provider."
+  },
+  {
+   "q": "Werkt MariaDB met een MySQL-client?",
+   "a": "Ja, MariaDB spreekt het MySQL-protocol. In DB Editor kun je een mariadb://- of mysql://-URL plakken."
+  },
+  {
+   "q": "Hoe los ik “Host is not allowed to connect to this MySQL server” op?",
+   "a": "De gebruiker bestaat alleen voor een andere host, meestal localhost. Maak de gebruiker aan voor je IP of voor het jokerteken % en geef hem de rechten die hij nodig heeft."
+  },
+  {
+   "q": "Welke ssl-mode moet ik gebruiken?",
+   "a": "Minstens REQUIRED, dat de verbinding versleutelt. VERIFY_IDENTITY controleert ook het certificaat en de hostnaam en is de veiligste optie."
+  },
+  {
+   "q": "Kan ik vanaf mijn telefoon verbinden met PlanetScale?",
+   "a": "Ja. Maak een wachtwoord aan op de Connect-pagina, kopieer host, gebruiker en wachtwoord meteen en plak ze in DB Editor. Gebruik TLS, het liefst ‘Verifieer certificaat’."
+  }
+ ]
+}

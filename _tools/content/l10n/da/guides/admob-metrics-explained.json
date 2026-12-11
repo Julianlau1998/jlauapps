@@ -1,0 +1,136 @@
+{
+ "source": "admob-metrics-explained",
+ "app": "adnumbers",
+ "slug": "admob-metrikker-forklaret",
+ "title": "AdMob-metrikker forklaret: eCPM, RPM, match og fill rate",
+ "description": "Hvad eCPM, RPM, match rate, show rate og fill rate betyder i AdMob og AdSense: formler, et regneeksempel og hvad der flytter tallene. Læs dine rapporter rigtigt.",
+ "h1": "AdMob-metrikker forklaret: eCPM, RPM, fill rate og match rate",
+ "intro": "Rapporterne i AdMob og AdSense er fulde af nøgletal: eCPM, RPM for visninger, match rate, show rate, fill rate, CTR. Kort sagt er eCPM det, 1.000 viste annoncer har tjent, match rate er andelen af annonceanmodninger, der fik en annonce, og show rate er andelen af de annoncer, der faktisk blev vist. Blander du dem sammen, drager du forkerte konklusioner, f.eks. at priserne er for lave, når det egentlige problem er, at halvdelen af dine annonceanmodninger aldrig får en annonce.\n\nDenne guide definerer hver metrik med formel, gennemgår et regneeksempel og forklarer, hvad der typisk flytter tallene. Den nævner bevidst ingen »normale« værdier, for de afhænger så meget af dit publikum, format og land, at et benchmark fra en andens app siger meget lidt.",
+ "sections": [
+  {
+   "h2": "Tragten bag hver annonce",
+   "paragraphs": [
+    "Hver annonce gennemgår de samme trin. Din app eller hjemmeside sender en annonceanmodning. Hvis der findes en annonce fra en annoncør til anmodningen, bliver den matchet. Hvis den matchede annonce faktisk vises, tæller den som en visning. Nogle visninger fører til klik, og indtjeningen kommer fra det hele tilsammen.",
+    "Næsten alle nøgletal i AdMob og AdSense sammenligner to trin i denne tragt, så når du kender trinnene, giver formlerne sig selv."
+   ],
+   "list": [
+    "Annonceanmodninger: hvor tit din app eller side bad om en annonce",
+    "Matchede anmodninger: anmodninger, der fik en annonce som svar",
+    "Visninger: annoncer, der faktisk blev vist",
+    "Klik: visninger, der blev trykket eller klikket på",
+    "Anslået indtjening: hvad netværket forventer at betale dig, før endelige justeringer"
+   ]
+  },
+  {
+   "h2": "eCPM og RPM: indtjening pr. 1.000 visninger",
+   "paragraphs": [
+    "eCPM (effective cost per mille) er din indtjening divideret med visninger, ganget med 1.000. Den fortæller, hvad 1.000 viste annoncer i gennemsnit har tjent dig. Formel: eCPM = indtjening ÷ visninger × 1.000.",
+    "RPM (revenue per mille) er samme idé set fra udgiverens side og det begreb, Google bruger i AdSense. RPM for visninger beregnes præcis som eCPM. Side-RPM dividerer indtjeningen med sidevisninger i stedet for annoncevisninger og medregner derfor, hvor mange annoncer hver side viser. Formel: side-RPM = indtjening ÷ sidevisninger × 1.000.",
+    "Når du sammenligner tal på tværs af rapporter eller værktøjer, så tjek, hvilken nævner der bruges. Side-RPM er tit højere end RPM for visninger på samme side, simpelthen fordi én sidevisning kan rumme flere annoncevisninger."
+   ]
+  },
+  {
+   "h2": "Match rate, show rate og fill rate",
+   "paragraphs": [
+    "Match rate er matchede anmodninger divideret med annonceanmodninger. Den viser, hvor tit der overhovedet var en annonce til rådighed. I AdSense hedder det tilsvarende tal dækning (coverage).",
+    "Show rate er visninger divideret med matchede anmodninger. Den viser, hvor mange af de modtagne annoncer der faktisk blev vist. En lav show rate skyldes tit implementeringen: interstitials eller rewarded ads, der indlæses men aldrig vises, bannere, der anmodes om og derefter fjernes, eller brugere, der forlader skærmen, før annoncen dukker op.",
+    "Fill rate er det ældre, generelle branchebegreb for andelen af anmodninger, der fik en annonce. AdMob bruger nu match rate til det, og forskellige mediation-værktøjer og netværk definerer fill rate lidt forskelligt, så læs definitionen, før du sammenligner tal fra to kilder. Et nyttigt krydstjek er visninger pr. anmodning (match rate × show rate), for det er i sidste ende det, der gør anmodninger til penge."
+   ]
+  },
+  {
+   "h2": "Et regneeksempel",
+   "paragraphs": [
+    "Tallene nedenfor er opdigtede for at vise formlerne; de er ikke benchmarks. Forestil dig en app med 200.000 annonceanmodninger på en måned, 176.000 matchede anmodninger, 149.600 visninger, 1.870 klik og 523,60 USD i anslået indtjening."
+   ],
+   "table": {
+    "head": [
+     "Metrik",
+     "Formel",
+     "Resultat"
+    ],
+    "rows": [
+     [
+      "Match rate",
+      "176.000 ÷ 200.000",
+      "88 %"
+     ],
+     [
+      "Show rate",
+      "149.600 ÷ 176.000",
+      "85 %"
+     ],
+     [
+      "Visninger pr. anmodning",
+      "149.600 ÷ 200.000",
+      "74,8 %"
+     ],
+     [
+      "eCPM / RPM for visninger",
+      "523,60 ÷ 149.600 × 1.000",
+      "3,50 USD"
+     ],
+     [
+      "CTR",
+      "1.870 ÷ 149.600",
+      "1,25 %"
+     ],
+     [
+      "Indtjening pr. 1.000 anmodninger",
+      "523,60 ÷ 200.000 × 1.000",
+      "2,62 USD"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Sådan læser du eksemplet",
+   "paragraphs": [
+    "Indtjeningen kan deles op i fire faktorer: anmodninger × match rate × show rate × eCPM ÷ 1.000. I eksemplet giver 200.000 × 0,88 × 0,85 × 3,50 ÷ 1.000 de samme 523,60 USD. Denne opdeling er den mest nyttige måde at forklare en ændring på. Falder indtjeningen med en tredjedel, så spørg, hvilken faktor der har flyttet sig: færre anmodninger betyder mindre trafik eller færre annonceplaceringer, en lavere match rate betyder mindre efterspørgsel, en lavere show rate peger på din app, og en lavere eCPM betyder, at annoncørerne betalte mindre.",
+    "CTR er værd at holde øje med, men ikke at optimere direkte. At fremprovokere utilsigtede klik er i strid med Googles politikker og kan føre til fradrag for ugyldig trafik eller værre."
+   ]
+  },
+  {
+   "h2": "Hvad der flytter tallene",
+   "paragraphs": [
+    "Flere faktorer ændrer disse metrikker, uden at du rører en eneste kodelinje."
+   ],
+   "list": [
+    "Land: Annoncører byder meget forskelligt fra marked til marked, så hvis dine brugere kommer fra andre steder, ændrer eCPM sig, selv om intet andet ændrer sig.",
+    "Format: Rewarded og interstitial ads tjener normalt mere pr. visning end bannere, men du viser langt færre af dem. Sammenlign formater på eCPM og på indtjening pr. bruger, ikke kun på eCPM.",
+    "Sæson: Annoncebudgetter følger kalenderen. Mange udgivere ser priserne stige mod slutningen af året og falde lidt i starten af det nye.",
+    "Mediation og mindstepriser: Højere price floors kan hæve eCPM og samtidig sænke match rate, så den samlede indtjening kan gå begge veje.",
+    "Privatliv og samtykke: Brugere, der afviser personlige annoncer eller sporing, får typisk mindre værdifulde annoncer, og det påvirker eCPM.",
+    "Skøn og endelige tal: Den aktuelle dag og måned er skøn; Google gør indtjeningen endelig senere og kan trække ugyldig trafik fra (mere om [skøn, endelige tal og udbetalinger](guide:check-adsense-earnings-iphone))."
+   ]
+  },
+  {
+   "h2": "Hele tragten ét sted",
+   "paragraphs": [
+    "AdNumbers viser indtjening, visninger, eCPM, klik, CTR, anmodninger, match rate og show rate for AdMob og AdSense, fordelt på apps, hjemmesider, annonceenheder, lande, formater og platforme. Appen beregner eCPM som indtjening pr. 1.000 visninger, match rate som matchede anmodninger pr. anmodning og show rate som visninger pr. matchet anmodning, præcis som beskrevet ovenfor, så du kan sammenligne dens tal med denne guide.",
+    "Diagrammet med eCPM-udviklingen er en del af statistikken, som ligesom fordelingen på alle apps og annonceenheder er med i AdNumbers Pro. Overblikket, lande, formater og platforme er gratis."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvordan beregnes eCPM?",
+   "a": "eCPM = anslået indtjening ÷ visninger × 1.000. For eksempel giver 523,60 USD fra 149.600 visninger en eCPM på 3,50 USD."
+  },
+  {
+   "q": "Er eCPM det samme som RPM?",
+   "a": "RPM for visninger og eCPM bruger samme formel: indtjening divideret med visninger, gange 1.000. Side-RPM er anderledes, fordi den dividerer med sidevisninger i stedet for annoncevisninger."
+  },
+  {
+   "q": "Hvad er forskellen på match rate og fill rate?",
+   "a": "I AdMob er match rate matchede anmodninger divideret med annonceanmodninger. Fill rate er det ældre branchebegreb for en lignende idé, men netværkene definerer det lidt forskelligt, så tjek definitionen, før du sammenligner."
+  },
+  {
+   "q": "Hvad er en god eCPM i AdMob?",
+   "a": "Der findes ingen universel værdi. eCPM afhænger meget af land, annonceformat, publikum og sæson, så den mest nyttige sammenligning er din egen eCPM over tid og pr. land og format."
+  },
+  {
+   "q": "Hvorfor faldt min eCPM, da min trafik steg?",
+   "a": "Ofte fordi den nye trafik kommer fra lande eller formater med lavere priser. Tjek fordelingen på lande og formater, før du ændrer din annonceopsætning."
+  }
+ ]
+}

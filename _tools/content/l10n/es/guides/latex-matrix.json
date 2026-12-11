@@ -1,0 +1,139 @@
+{
+ "source": "latex-matrix",
+ "app": "latex-editor",
+ "slug": "matrices-latex",
+ "title": "Matrices en LaTeX: pmatrix, bmatrix, vmatrix y código",
+ "description": "Cómo escribir una matriz en LaTeX: pmatrix, bmatrix y vmatrix, matrices en línea y ampliadas, align, cases y sistemas de ecuaciones, con código para copiar.",
+ "h1": "Cómo escribir matrices y ecuaciones alineadas en LaTeX",
+ "intro": "Para escribir una matriz en LaTeX, carga el paquete amsmath y usa pmatrix para paréntesis o bmatrix para corchetes, por ejemplo \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}. & separa las columnas y \\\\ termina una fila.\n\nEn LaTeX, las matrices, las deducciones de varias líneas y los sistemas de ecuaciones siguen la misma idea: un entorno ordena el contenido en filas y columnas, & separa columnas y \\\\ termina una fila. Cuando lo pillas, pmatrix, align y cases son fáciles.\n\nSalvo array, que viene integrado en LaTeX, todos los entornos de esta guía proceden del paquete amsmath. En un documento completo, añade \\usepackage{amsmath} al preámbulo; sin él obtienes errores como «Environment pmatrix undefined».",
+ "sections": [
+  {
+   "h2": "Los entornos de matrices",
+   "paragraphs": [
+    "amsmath tiene un entorno de matriz por cada tipo de delimitador. El contenido se escribe siempre igual; solo cambian los delimitadores. Todos se usan dentro del modo matemático, por ejemplo dentro de \\[ … \\]."
+   ],
+   "table": {
+    "head": [
+     "Delimitadores",
+     "Entorno"
+    ],
+    "rows": [
+     [
+      "Sin delimitadores",
+      "`matrix`"
+     ],
+     [
+      "Paréntesis ( )",
+      "`pmatrix`"
+     ],
+     [
+      "Corchetes [ ]",
+      "`bmatrix`"
+     ],
+     [
+      "Llaves { }",
+      "`Bmatrix`"
+     ],
+     [
+      "Barras simples | | (determinante)",
+      "`vmatrix`"
+     ],
+     [
+      "Barras dobles ‖ ‖ (norma)",
+      "`Vmatrix`"
+     ],
+     [
+      "Pequeña, para matemáticas en línea",
+      "`smallmatrix`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "pmatrix, bmatrix y vmatrix en la práctica",
+   "paragraphs": [
+    "Escribe los elementos fila a fila. Separa las columnas con & y termina cada fila, salvo la última, con \\\\. vmatrix es la forma habitual de escribir un determinante."
+   ],
+   "code": "\\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}\n\n\\begin{bmatrix}\n  1 & 0 & 0 \\\\\n  0 & 1 & 0 \\\\\n  0 & 0 & 1\n\\end{bmatrix}\n\n\\det(A) = \\begin{vmatrix}\n  a & b \\\\\n  c & d\n\\end{vmatrix} = ad - bc"
+  },
+  {
+   "h2": "Matrices grandes con puntos suspensivos",
+   "paragraphs": [
+    "Para matrices generales de m × n, \\cdots dibuja puntos horizontales centrados, \\vdots puntos verticales y \\ddots puntos en diagonal. Por defecto, las matrices de amsmath admiten hasta 10 columnas; para más, pon \\setcounter{MaxMatrixCols}{20} en el preámbulo. Los comandos para los propios elementos, como letras griegas, fracciones y subíndices, están en la [chuleta de matemáticas en LaTeX](guide:latex-math-cheat-sheet)."
+   ],
+   "code": "A = \\begin{pmatrix}\n  a_{11} & a_{12} & \\cdots & a_{1n} \\\\\n  a_{21} & a_{22} & \\cdots & a_{2n} \\\\\n  \\vdots & \\vdots & \\ddots & \\vdots \\\\\n  a_{m1} & a_{m2} & \\cdots & a_{mn}\n\\end{pmatrix}"
+  },
+  {
+   "h2": "Matrices ampliadas y matrices pequeñas en línea",
+   "paragraphs": [
+    "Los entornos de matrices no pueden dibujar una línea vertical. Para una matriz ampliada de coeficientes, usa el entorno array con una especificación de columnas como {cc|c} y rodéalo con \\left( … \\right). Cada letra representa una columna centrada y | dibuja la línea.",
+    "Dentro del texto, una pmatrix normal es demasiado alta. Usa smallmatrix y añade tú los paréntesis, por ejemplo $\\bigl(\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\bigr)$."
+   ],
+   "code": "\\left(\\begin{array}{cc|c}\n  1 & 2 & 5 \\\\\n  3 & 4 & 6\n\\end{array}\\right)"
+  },
+  {
+   "h2": "Alinear ecuaciones con align",
+   "paragraphs": [
+    "align coloca varias ecuaciones una debajo de otra y las alinea en el &, que normalmente va justo antes del signo igual. Cada línea lleva número; align* quita los números, y \\notag quita el número de una sola línea.",
+    "align es un entorno destacado propio. No lo pongas dentro de \\[ … \\] ni de equation; eso da error. Si necesitas un bloque alineado dentro de una fórmula destacada existente, usa aligned. Más detalles en [cómo alinear ecuaciones en LaTeX](guide:latex-align-equations)."
+   ],
+   "code": "\\begin{align}\n  f(x) &= (x + 1)^2 \\\\\n       &= x^2 + 2x + 1\n\\end{align}\n\n\\begin{align*}\n  a &= b + c \\\\\n  d &= e - f\n\\end{align*}\n\n\\[\n  \\begin{aligned}\n    (a + b)^2 &= (a + b)(a + b) \\\\\n              &= a^2 + 2ab + b^2\n  \\end{aligned}\n\\]"
+  },
+  {
+   "h2": "Definiciones por casos con cases",
+   "paragraphs": [
+    "cases pone una llave a la izquierda con dos columnas: el valor y la condición, separados por &. \\text{…} mantiene las palabras en redonda y con espaciado normal."
+   ],
+   "code": "|x| = \\begin{cases}\n  x  & \\text{si } x \\geq 0 \\\\\n  -x & \\text{si } x < 0\n\\end{cases}"
+  },
+  {
+   "h2": "Sistemas de ecuaciones",
+   "paragraphs": [
+    "Para un sistema de ecuaciones lineales, combina aligned con una llave a la izquierda. \\right. es la pareja invisible que necesita \\left\\{. Gracias al &, los signos igual quedan bien alineados. Si prefieres la forma matricial, escribe el sistema como matriz ampliada, como se ve más arriba."
+   ],
+   "code": "\\left\\{\n\\begin{aligned}\n  2x + 3y &= 7 \\\\\n   x -  y &= 1\n\\end{aligned}\n\\right."
+  },
+  {
+   "h2": "Errores frecuentes",
+   "list": [
+    "«Misplaced alignment tab character &»: un & fuera de un entorno matrix, align, cases o array (por ejemplo en una equation normal), o un & en el texto que debería escribirse como \\&.",
+    "«Environment pmatrix undefined»: amsmath no está cargado.",
+    "Cada \\begin{…} necesita un \\end{…} con exactamente el mismo nombre.",
+    "Nada de \\\\ después de la última fila, porque puede añadir una fila vacía o espacio de más.",
+    "Si falta \\right. después de \\left\\{, la fórmula no se compone."
+   ]
+  },
+  {
+   "h2": "Escribir matrices en el iPhone y el iPad",
+   "paragraphs": [
+    "Teclear & y \\\\ en el teclado de pantalla es pesado. Texlet tiene bloques para matrices y entornos sobre el teclado, y pulsar Intro tras \\begin{…} añade el \\end{…} correspondiente, lo que evita el error más común de esta lista. La vista previa en directo compone matrices y casos mientras escribes, también sin conexión, así que ves al instante si a una fila le falta un elemento. Con Texlet Pro puedes exportar el resultado como PDF o PNG o copiarlo como imagen. Más consejos para la pantalla táctil: [cómo escribir LaTeX en el iPad y el iPhone](guide:latex-on-ipad)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué diferencia hay entre pmatrix y bmatrix?",
+   "a": "Solo los delimitadores: pmatrix usa paréntesis y bmatrix usa corchetes. vmatrix usa barras verticales, como en los determinantes. Las tres forman parte de amsmath."
+  },
+  {
+   "q": "¿Cómo escribo un vector columna en LaTeX?",
+   "a": "Usa una matriz de una columna y termina cada elemento, salvo el último, con \\\\, por ejemplo \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}."
+  },
+  {
+   "q": "¿Cómo escribo la traspuesta de una matriz?",
+   "a": "Escribe A^T o, con una tipografía más limpia, A^\\top. Con amssymb también puedes usar A^\\intercal."
+  },
+  {
+   "q": "¿Por qué me da error poner align dentro de \\[ … \\]?",
+   "a": "align ya crea su propia fórmula destacada. Dentro de \\[ … \\] o equation, usa aligned, que produce un bloque alineado dentro de una fórmula existente."
+  },
+  {
+   "q": "¿Cómo escribo un sistema de ecuaciones en LaTeX?",
+   "a": "Usa \\left\\{ \\begin{aligned} … \\end{aligned} \\right. y pon & antes de cada signo igual. Para una función definida a trozos, usa el entorno cases."
+  },
+  {
+   "q": "¿Cómo hago una matriz de más de 10 columnas?",
+   "a": "Las matrices de amsmath admiten 10 columnas por defecto. Añade \\setcounter{MaxMatrixCols}{20} (o un número mayor) al preámbulo, o usa el entorno array."
+  }
+ ]
+}

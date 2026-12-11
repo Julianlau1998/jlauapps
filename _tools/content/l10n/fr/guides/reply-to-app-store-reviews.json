@@ -1,0 +1,110 @@
+{
+ "source": "reply-to-app-store-reviews",
+ "app": "connect-insights",
+ "slug": "repondre-avis-app-store",
+ "title": "Répondre aux avis App Store (avec exemples)",
+ "description": "Comment répondre aux avis App Store dans App Store Connect : le bon ton, les erreurs à éviter et des modèles pour bugs, suggestions et avis en colère.",
+ "h1": "Comment répondre aux avis App Store (avec exemples)",
+ "intro": "Vous répondez aux avis App Store dans App Store Connect, sous Notes et avis, ou via l’API. Chaque avis peut recevoir une réponse publique du développeur, que vous pouvez modifier plus tard. Une bonne réponse peut transformer une plainte à une étoile en avis mis à jour et plus juste, et elle montre à tous ceux qui hésitent à télécharger votre app que quelqu’un écoute.\n\nCe guide explique comment fonctionnent les réponses, quel ton marche, et vous donne des modèles pour les situations les plus courantes.",
+ "sections": [
+  {
+   "h2": "Comment fonctionnent les réponses",
+   "paragraphs": [
+    "Vous répondez aux avis dans App Store Connect, dans les notes et avis de votre app, ou via l’API App Store Connect. Les utilisateurs ayant le bon rôle, comme Admin, App Manager ou Customer Support, peuvent répondre.",
+    "Gardez ces points en tête :"
+   ],
+   "list": [
+    "Votre réponse est publique. Elle apparaît sur l’App Store sous l’avis, lisible par tous.",
+    "Chaque avis a une seule réponse du développeur. Vous pouvez la modifier plus tard, et la version modifiée remplace l’ancienne.",
+    "L’auteur de l’avis peut être notifié de votre réponse et peut ensuite mettre à jour son avis. Les avis mis à jour affichent le nouveau texte et la nouvelle note.",
+    "Votre réponse peut mettre un certain temps à apparaître sur l’App Store.",
+    "Vous ne pouvez répondre qu’aux avis rédigés, pas aux notes en étoiles sans texte."
+   ]
+  },
+  {
+   "h2": "Pourquoi ça vaut la peine de répondre",
+   "paragraphs": [],
+   "list": [
+    "Les utilisateurs qui reçoivent une réponse rapide et utile sont plus enclins à relever une mauvaise note une fois le problème corrigé.",
+    "Les utilisateurs potentiels lisent aussi les réponses. Une réponse calme à un avis sévère les rassure souvent plus qu’une dizaine d’avis cinq étoiles, et vos notes font partie de ce qui influence votre [taux de conversion](guide:app-store-connect-metrics).",
+    "Les avis sont des rapports de bugs et des demandes de fonctions gratuits. Répondre vous permet de demander des détails ou de signaler une correction, et les mots qu’emploient les gens sont de bonnes [idées de mots clés](guide:aso-keywords) pour votre fiche.",
+    "Cela vous garde proche de vos utilisateurs, surtout si vous êtes une petite équipe sans grand service client."
+   ]
+  },
+  {
+   "h2": "Le bon ton",
+   "paragraphs": [
+    "Écrivez comme une personne, pas comme un communiqué de presse. Remerciez, répondez au point précis, dites ce que vous allez faire ou avez fait, et restez bref. Ne vous disputez jamais en public, ne révélez jamais d’informations privées sur l’utilisateur, et ne collez pas le même texte tout fait sous chaque avis : ça se remarque.",
+    "Évitez les promesses que vous ne pouvez pas tenir, comme des dates de sortie précises. « C’est sur notre liste » est honnête ; « la semaine prochaine » devient un problème si la semaine passe. Pour continuer en privé, renvoyez vers votre adresse e-mail de support ou l’assistance dans l’app plutôt que de demander des données personnelles en public."
+   ]
+  },
+  {
+   "h2": "Modèle : signalement de bug",
+   "paragraphs": [
+    "« Merci de nous l’avoir signalé, et désolés pour le désagrément. Nous avons corrigé un plantage à l’ouverture de la photothèque dans la version 2.3, disponible dès maintenant. Si le problème persiste après la mise à jour, écrivez-nous à support@example.com en précisant votre appareil et votre version d’iOS, et nous regarderons tout de suite. »",
+    "Adaptez les détails, et n’annoncez une correction que si elle est vraiment en ligne. Si ce n’est pas encore corrigé, dites que vous reproduisez le problème et que vous y travaillez."
+   ]
+  },
+  {
+   "h2": "Modèle : demande de fonctionnalité",
+   "paragraphs": [
+    "« Merci pour l’idée. L’export en PDF a été demandé par plusieurs personnes, et c’est sur notre liste. Nous ne pouvons pas encore promettre de date, mais nous lisons chaque demande comme celle-ci. En attendant, vous pouvez partager vos données en CSV depuis le menu d’export. »",
+    "Si la fonction existe déjà, indiquez gentiment comment y accéder, sans laisser entendre que l’utilisateur aurait dû la trouver. C’est le signe que votre interface pourrait être plus claire."
+   ]
+  },
+  {
+   "h2": "Modèle : avis en colère",
+   "paragraphs": [
+    "« Nous sommes désolés que cela ait été si frustrant. Vous avez raison, le paywall apparaissait trop tôt dans la dernière version, et nous l’avons changé dans la mise à jour d’aujourd’hui. Si autre chose ne fonctionne pas pour vous, écrivez à support@example.com et nous vous aiderons personnellement. »",
+    "Prenez au sérieux la partie utile de la critique et ignorez les insultes. Si un avis enfreint les règles d’Apple, par exemple par un contenu offensant ou du spam, vous pouvez signaler un problème dans App Store Connect au lieu de répondre."
+   ]
+  },
+  {
+   "h2": "Mettre en place une routine",
+   "paragraphs": [
+    "Répondez sous quelques jours, commencez par les mauvaises notes et les avis sur des bugs, et revenez sur vos réponses quand vous publiez une correction. Modifier votre réponse pour dire « c’est corrigé dans la version 2.4 » donne à l’auteur une raison de mettre à jour sa note.",
+    "N’oubliez pas que les avis sont par pays. Si votre app est disponible en plusieurs langues, répondez dans la langue de l’avis."
+   ]
+  },
+  {
+   "h2": "Obtenir plus de notes et d’avis",
+   "paragraphs": [
+    "La meilleure réponse à quelques avis sévères, ce sont davantage d’avis d’utilisateurs satisfaits. Dans votre app, demandez une note avec l’invite intégrée d’Apple (SKStoreReviewController, ou RequestReviewAction en SwiftUI) au bon moment, par exemple après que quelqu’un a réussi quelque chose, pas juste après le lancement ni au milieu d’une tâche.",
+    "Le système décide si l’invite s’affiche vraiment et l’affiche au maximum trois fois sur 365 jours. Les règles d’Apple n’autorisent ni invites de notation personnalisées dans l’app, ni récompenses en échange d’avis.",
+    "Quand vous publiez une nouvelle version, vous pouvez aussi choisir de réinitialiser votre note globale. Les avis écrits restent visibles, mais la moyenne des étoiles repart de zéro, ce qui peut aider après la correction d’un problème qui avait causé beaucoup de mauvaises notes."
+   ]
+  },
+  {
+   "h2": "Répondre avec Connect Insights",
+   "paragraphs": [
+    "Connect Insights rassemble les avis de tous les pays dans une seule liste et affiche les notes par pays avec leur historique. Avec Connect Insights Pro, vous répondez aux avis directement dans l’app sur iPhone, iPad et Mac, et recevez des notifications pour les nouveaux avis et les notes, pour voir un avis critique le jour même. L’app ne modifie quelque chose dans App Store Connect que si vous le déclenchez vous-même, par exemple en publiant une réponse."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Les réponses aux avis App Store sont-elles publiques ?",
+   "a": "Oui. Votre réponse apparaît sur l’App Store sous l’avis et peut être lue par toute personne qui le consulte."
+  },
+  {
+   "q": "Puis-je modifier ma réponse à un avis ?",
+   "a": "Oui. Chaque avis a une seule réponse du développeur, que vous pouvez modifier plus tard. La version modifiée remplace la précédente."
+  },
+  {
+   "q": "Les utilisateurs peuvent-ils changer leur avis après ma réponse ?",
+   "a": "Oui. Les utilisateurs peuvent mettre à jour leur avis et leur note à tout moment, et beaucoup le font après une réponse utile ou une correction."
+  },
+  {
+   "q": "Peut-on supprimer les avis négatifs sur l’App Store ?",
+   "a": "Non. Les développeurs ne peuvent ni supprimer ni masquer des avis. Si un avis enfreint les règles d’Apple, par exemple par un contenu offensant ou du spam, vous pouvez signaler un problème dans App Store Connect. Sinon, la meilleure réponse reste une réponse utile et une correction."
+  },
+  {
+   "q": "Qui peut répondre aux avis dans App Store Connect ?",
+   "a": "Les membres de l’équipe ayant le rôle Account Holder, Admin, App Manager ou Customer Support peuvent répondre aux avis."
+  },
+  {
+   "q": "Faut-il aussi répondre aux avis positifs ?",
+   "a": "Ça peut faire plaisir, surtout avec un court merci ou une astuce sur une fonction, mais les mauvaises notes et les signalements de bugs passent d’abord, car c’est là qu’une réponse fait la plus grande différence."
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "source": "invoice-multiple-vat-rates",
+ "app": "mwst-rechner",
+ "slug": "factura-varios-tipos-iva",
+ "title": "Factura con varios tipos de IVA: cómo desglosarla",
+ "description": "Cómo mostrar base, IVA y total por tipo en facturas y tiques con tipos mezclados (21 %, 10 % y 4 %), con ejemplos y los requisitos de la factura simplificada.",
+ "h1": "Una factura, varios tipos de IVA: cómo mostrar base, cuota y total por tipo",
+ "intro": "Cuando una factura tiene artículos con tipos de IVA distintos, agrupas los artículos por tipo, sumas las bases de cada grupo, calculas el IVA sobre el total de cada grupo y muestras base, cuota y total por tipo. Ejemplo: 200 € de base al 4 % y 500 € al 21 % dan 8 € y 105 € de IVA. Nunca apliques un solo tipo al total ni hagas la media de los tipos.\n\nLa Calculadora IVA para iPhone y iPad lo hace por ti: añades artículos con su tipo, mezclas precios netos y brutos, y la app te da neto, IVA y bruto por tipo. Abajo tienes el método, ejemplos con los tipos españoles y las reglas de la factura simplificada.",
+ "sections": [
+  {
+   "h2": "El método en cuatro pasos",
+   "paragraphs": [
+    "Sirve igual para el tique del súper que para una factura entre empresas:"
+   ],
+   "list": [
+    "Asigna a cada artículo su tipo: en España, el 21 %, el 10 % o el 4 %.",
+    "Pasa los precios con IVA a neto: neto = bruto ÷ (1 + tipo).",
+    "Suma las bases de cada tipo y calcula el IVA sobre cada subtotal.",
+    "Muestra una línea por tipo con base, cuota y total, y después los totales generales."
+   ]
+  },
+  {
+   "h2": "Ejemplo: un tique del súper con 4 %, 10 % y 21 %",
+   "paragraphs": [
+    "En el súper compras pan y leche (4 %), carne y agua (10 %) y detergente (21 %). Los precios de la tienda llevan el IVA incluido, así que partimos del bruto:"
+   ],
+   "table": {
+    "head": [
+     "Tipo",
+     "Artículos",
+     "Con IVA",
+     "Base",
+     "IVA"
+    ],
+    "rows": [
+     [
+      "4 %",
+      "Pan y leche",
+      "6,24 €",
+      "6,00 €",
+      "0,24 €"
+     ],
+     [
+      "10 %",
+      "Carne y agua",
+      "13,20 €",
+      "12,00 €",
+      "1,20 €"
+     ],
+     [
+      "21 %",
+      "Detergente",
+      "7,26 €",
+      "6,00 €",
+      "1,26 €"
+     ],
+     [
+      "Total",
+      "",
+      "26,70 €",
+      "24,00 €",
+      "2,70 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ejemplo: una factura entre empresas con precios netos",
+   "paragraphs": [
+    "Las facturas entre empresas suelen partir del neto. Una pequeña editorial factura a un cliente libros impresos (4 %) y un trabajo de diseño (21 %): 200 € + 500 € = 700 € de base, 8 € + 105 € = 113 € de IVA y 813 € en total.",
+    "En un bar o restaurante, en cambio, la comida y la bebida que se sirven en el local van ambas al 10 %, así que normalmente no hay nada que separar. Varios tipos aparecen sobre todo en comercios, supermercados y facturas que combinan productos y servicios."
+   ]
+  },
+  {
+   "h2": "El error más caro: un solo tipo para todo",
+   "paragraphs": [
+    "Si tomas el tique del súper de 26,70 € y lo divides entre 1,21, te salen 4,63 € de IVA en lugar de 2,70 €. Una empresa que se dedujera ese IVA soportado reclamaría 1,93 € de más, y un vendedor que aplicara el 4 % a todo ingresaría de menos. Hacer la media de los tipos tampoco funciona, porque el resultado depende de cuánto del importe va a cada tipo.",
+    "Un problema menor es el redondeo. Si calculas el IVA de cada artículo por separado y lo sumas, el total puede diferir en un céntimo del IVA calculado sobre el subtotal. Elige un método y mantenlo; calcular por tipo sobre el subtotal es lo habitual en los tiques."
+   ]
+  },
+  {
+   "h2": "Qué debe incluir una factura completa en España",
+   "paragraphs": [
+    "Según el Reglamento de facturación (Real Decreto 1619/2012), una factura completa lleva número y, en su caso, serie; fecha de expedición; nombre o razón social, NIF y domicilio de quien la emite y del destinatario; la descripción de las operaciones con el precio unitario sin impuesto y los descuentos; el tipo o tipos de IVA aplicados; la cuota de IVA consignada por separado y la fecha de la operación si es distinta de la de expedición.",
+    "Cuando la factura incluye operaciones sujetas a tipos de IVA diferentes, hay que indicar por separado la base imponible de cada una. En la práctica, eso significa una línea por tipo con su base y su cuota."
+   ]
+  },
+  {
+   "h2": "La factura simplificada: hasta 400 € o 3.000 €",
+   "paragraphs": [
+    "La factura simplificada, el antiguo tique, se puede emitir cuando el importe no supera los 400 € con IVA incluido. El límite sube a 3.000 € en ventas al por menor, hostelería y restauración, transporte de personas, peluquería, aparcamientos, tintorería y otras actividades que enumera el Reglamento. Basta con número y serie, fecha de expedición, NIF y nombre de quien la emite, la identificación de los bienes o servicios, el tipo aplicado (opcionalmente con la mención «IVA incluido») y la contraprestación total.",
+    "Si en una misma factura simplificada hay operaciones a tipos distintos, también hay que especificar por separado la parte que corresponde a cada tipo. Por eso los tiques del súper suelen terminar con un cuadro por tipo de IVA. Más sobre los tipos en [tipos de IVA en Europa](guide:vat-rates-europe)."
+   ]
+  },
+  {
+   "h2": "Desglosa facturas con la Calculadora IVA",
+   "paragraphs": [
+    "En la Calculadora IVA añades artículos con tipos distintos, mezclas precios netos y brutos e indicas cantidades. La app muestra neto, IVA y bruto por tipo, justo el desglose que necesita una factura, y puedes compartir el resultado como texto. Si solo necesitas un importe, nuestra guía sobre [cómo calcular el IVA](guide:calculate-vat) explica las fórmulas.",
+    "El escaneo de tiques, que reconoce los precios en tu dispositivo y los convierte en artículos, el resumen de IVA por mes, trimestre y año, la factura en PDF, la exportación CSV, los artículos ilimitados, los colores a tu gusto y la ausencia de anuncios forman parte de Calculadora IVA Pro. Si además cobras con PayPal, la [guía de comisiones de PayPal](guide:paypal-fees-calculator) te ayuda a fijar precios.",
+    "Esta guía es información general, no asesoramiento fiscal."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo se calcula el IVA de una factura con distintos tipos?",
+   "a": "Agrupa los artículos por tipo, suma las bases de cada tipo, calcula el IVA sobre cada subtotal y muestra base, cuota y total por tipo. Después suma los totales."
+  },
+  {
+   "q": "¿Puedo usar un solo tipo de IVA para toda la factura?",
+   "a": "No. Cada artículo tributa a su propio tipo. Aplicar un único tipo al total da un IVA incorrecto, a menudo con varios euros de diferencia."
+  },
+  {
+   "q": "¿Hay que desglosar el IVA por tipo en la factura?",
+   "a": "Sí. En una factura completa, si hay operaciones a tipos distintos, se indica por separado la base imponible de cada una. En la factura simplificada también hay que separar la parte que corresponde a cada tipo."
+  },
+  {
+   "q": "¿Qué es una factura simplificada?",
+   "a": "Es la que sustituye al antiguo tique. Se puede emitir hasta 400 € con IVA incluido, o hasta 3.000 € en actividades como comercio minorista u hostelería, e incluye número y serie, fecha, NIF y nombre del emisor, los bienes o servicios, el tipo aplicado y el importe total."
+  },
+  {
+   "q": "¿Redondeo el IVA por artículo o por tipo?",
+   "a": "Se usan los dos. Calcular el IVA sobre el subtotal de cada tipo evita las pequeñas diferencias de redondear artículo por artículo. Usa siempre el mismo método."
+  },
+  {
+   "q": "¿Qué app desglosa facturas por tipo de IVA?",
+   "a": "La Calculadora IVA para iPhone y iPad suma artículos con tipos distintos, mezcla precios netos y brutos y muestra neto, IVA y bruto por tipo."
+  }
+ ]
+}

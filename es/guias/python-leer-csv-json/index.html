@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leer archivos CSV y JSON en Python (iPhone y iPad)</title>
+<meta name="description" content="Lee archivos CSV y JSON en Python: csv.reader, DictReader, json.load, CSV de Excel en español con punto y coma, medias y pandas. También en iPhone y iPad.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/python-leer-csv-json/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/python-read-csv-json/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/python-csv-json-dateien-lesen/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/python-leer-csv-json/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/lire-fichier-csv-json-python/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/python-read-csv-json/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/python-read-csv-json/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leer archivos CSV y JSON en Python (iPhone y iPad)">
+<meta property="og:description" content="Lee archivos CSV y JSON en Python: csv.reader, DictReader, json.load, CSV de Excel en español con punto y coma, medias y pandas. También en iPhone y iPad.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/python-leer-csv-json/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-python-read-csv-json.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6450125642">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo leer archivos CSV y JSON en Python", "description": "Lee archivos CSV y JSON en Python: csv.reader, DictReader, json.load, CSV de Excel en español con punto y coma, medias y pandas. También en iPhone y iPad.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/es/guias/python-leer-csv-json/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/es/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Cómo leer archivos CSV y JSON en Python", "item": "https://jlauapps.com/es/guias/python-leer-csv-json/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo leo un archivo CSV en Python?", "acceptedAnswer": {"@type": "Answer", "text": "Usa el módulo csv de la biblioteca estándar: abre el archivo con open(\"data.csv\", newline=\"\", encoding=\"utf-8\") en un bloque with y pásalo a csv.reader para obtener listas o a csv.DictReader para obtener diccionarios con las claves de la cabecera."}}, {"@type": "Question", "name": "¿Cómo leo un archivo CSV separado por punto y coma?", "acceptedAnswer": {"@type": "Answer", "text": "Indica delimiter=\";\" en csv.reader o csv.DictReader, o sep=\";\" en pandas.read_csv. Los números en formato español como 1.234,56 hay que convertirlos: quita los puntos, cambia la coma por un punto y usa float(), o deja que lo haga pandas con decimal=\",\" y thousands=\".\"."}}, {"@type": "Question", "name": "¿Puedo leer archivos CSV con Python en el iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En Python Editor, pon el archivo CSV junto a tu script en el mismo proyecto y open(\"data.csv\") lo lee, directamente en el dispositivo y también sin conexión. Los módulos csv y json forman parte de la biblioteca estándar."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre json.load y json.loads?", "acceptedAnswer": {"@type": "Answer", "text": "json.load lee JSON de un archivo abierto, y json.loads analiza JSON a partir de una cadena. Lo mismo vale para json.dump (a un archivo) y json.dumps (a una cadena)."}}, {"@type": "Question", "name": "¿Mi programa puede guardar archivos en Python Editor?", "acceptedAnswer": {"@type": "Answer", "text": "Escribir funciona mientras se ejecuta el programa, pero los archivos no se guardan en la carpeta del proyecto. Para conservar un resultado, imprímelo y copia el texto en un archivo de tu proyecto."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f8cff">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/python-read-csv-json/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-csv-json-dateien-lesen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/python-leer-csv-json/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/lire-fichier-csv-json-python/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-read-csv-json/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Python Editor</p>
+    <h1>Cómo leer archivos CSV y JSON en Python</h1>
+    <div class="guide-intro"><p>La mayoría de los programas pequeños se vuelven interesantes cuando trabajan con datos reales: una lista de notas, un presupuesto, preguntas para un quiz. CSV y JSON son los dos formatos que más te vas a encontrar, y la biblioteca estándar de Python lee ambos sin paquetes adicionales.</p><p>Esta guía explica dónde poner tus archivos de datos, cómo funcionan csv.reader, csv.DictReader y json.load, cómo tratar los CSV de un Excel en español con punto y coma y coma decimal, cuándo pandas es mejor opción y qué tener en cuenta al escribir archivos.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Código offline, Jupyter e IA</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <section><h2>Dónde tiene que estar tu archivo de datos</h2><p>open(&quot;data.csv&quot;) usa una ruta relativa: Python busca el archivo en la carpeta en la que se ejecuta el programa. Si el archivo está en otro sitio, obtienes un FileNotFoundError.</p><p>En <a class="app-mention" href="/es/python-editor/">Python Editor</a> cada carpeta es un proyecto, y un programa se ejecuta en la carpeta de su propio archivo. Así que pon data.csv junto a main.py en el mismo proyecto y open(&quot;data.csv&quot;) lo encontrará. Puedes crear y editar archivos CSV y JSON directamente en la app, con resaltado de sintaxis, o abrir una carpeta de la app Archivos o de iCloud Drive justo donde está. Si es la primera vez que ejecutas Python en el móvil, empieza por <a href="/es/guias/ejecutar-python-iphone/">cómo ejecutar Python en iPhone y iPad</a>.</p><ul><li>Abre siempre los archivos con un bloque with. Cierra el archivo por ti, incluso después de un error.</li><li>Indica encoding=&quot;utf-8&quot; para que las tildes y la ñ se lean igual en cualquier dispositivo.</li><li>En los archivos CSV, indica también newline=&quot;&quot;, porque el módulo csv gestiona él mismo los saltos de línea.</li></ul></section><section><h2>Leer un archivo CSV con csv.reader</h2><p>Supongamos que data.csv empieza con la línea de cabecera name,points seguida de una fila por persona, como Ada,42. csv.reader te da cada fila como una lista de cadenas. next(reader) quita primero la línea de cabecera.</p><pre><code>import csv
+
+with open(&quot;data.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    reader = csv.reader(f)
+    header = next(reader)
+    for row in reader:
+        name = row[0]
+        points = int(row[1])
+        print(f&quot;{name}: {points} puntos&quot;)</code></pre><ul><li>Todos los valores de un archivo CSV son texto, así que convierte los números con int() o float().</li><li>csv.reader gestiona valores entre comillas que llevan comas dentro, como &quot;García, Ana&quot;, que un simple split(&quot;,&quot;) rompería.</li></ul></section><section><h2>csv.DictReader y cómo calcular una media</h2><p>Con csv.DictReader, cada fila se convierte en un diccionario cuyas claves salen de la línea de cabecera. Se lee mejor que row[1], y tu código sigue funcionando si alguien añade una columna. Este script lee todas las filas, calcula la media y encuentra la mejor entrada.</p><pre><code>import csv
+
+with open(&quot;data.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    rows = list(csv.DictReader(f))
+
+points = [float(row[&quot;points&quot;]) for row in rows]
+average = sum(points) / len(points)
+best = max(rows, key=lambda row: float(row[&quot;points&quot;]))
+
+print(f&quot;{len(rows)} entradas, media {average:.1f}&quot;)
+print(&quot;Mejor:&quot;, best[&quot;name&quot;])</code></pre><ul><li>list(...) lo lee todo mientras el archivo está abierto, así que puedes usar rows después del bloque with.</li><li>Las claves salen de la cabecera tal cual están escritas: un espacio en &quot;points &quot; hace que row[&quot;points&quot;] falle con un KeyError.</li><li>Entre los ejemplos incluidos en Python Editor hay uno de notas desde un archivo CSV. Ábrelo con Ejemplos… o «Ver ejemplos» y adáptalo a lo tuyo.</li></ul></section><section><h2>Archivos CSV de un Excel en español: punto y coma y coma decimal</h2><p>En España la coma es el separador decimal, así que un Excel configurado en español separa las columnas con punto y coma y escribe los números como 1.234,56. Si lo lees con la configuración por defecto, cada línea se convierte en una sola columna. Indica delimiter=&quot;;&quot; y convierte tú los números.</p><p>El formato «CSV UTF-8» de Excel también pone una marca invisible (un BOM) al principio del archivo. Con encoding=&quot;utf-8&quot; acaba metida en el nombre de la primera columna, y row[&quot;Fecha&quot;] falla con un KeyError. encoding=&quot;utf-8-sig&quot; la elimina. Las versiones antiguas de Excel guardan con la codificación de Windows. Si las tildes o la ñ salen mal, prueba con encoding=&quot;cp1252&quot;.</p><pre><code>import csv
+
+def to_number(text):
+    return float(text.replace(&quot;.&quot;, &quot;&quot;).replace(&quot;,&quot;, &quot;.&quot;))
+
+with open(&quot;ventas.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+    rows = list(csv.DictReader(f, delimiter=&quot;;&quot;))
+
+total = sum(to_number(row[&quot;Importe&quot;]) for row in rows)
+print(f&quot;{len(rows)} movimientos, total {total:.2f} EUR&quot;)</code></pre></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section><h2>Leer JSON con json.load y json.loads</h2><p>JSON encaja directamente con Python: los objetos se convierten en diccionarios, los arrays en listas, y true/false/null en True/False/None. json.load lee de un archivo abierto. Aquí quiz.json contiene una lista de objetos como {&quot;question&quot;: &quot;¿Capital de Francia?&quot;, &quot;answer&quot;: &quot;París&quot;}, y el programa lo convierte en un pequeño quiz. Los ejemplos incluidos también tienen un quiz desde JSON.</p><pre><code>import json
+
+with open(&quot;quiz.json&quot;, encoding=&quot;utf-8&quot;) as f:
+    questions = json.load(f)
+
+score = 0
+for item in questions:
+    reply = input(item[&quot;question&quot;] + &quot; &quot;)
+    if reply.strip().lower() == item[&quot;answer&quot;].lower():
+        score += 1
+
+print(f&quot;{score} de {len(questions)} correctas&quot;)</code></pre></section><section><h2>json.loads para texto que ya tienes</h2><p>json.loads (con s, de string) analiza un JSON que ya está en una variable, por ejemplo un texto que has pegado en tu programa. Usa .get() para las claves que pueden faltar, así tu programa no se detiene con un KeyError.</p><pre><code>import json
+
+text = &#x27;{&quot;name&quot;: &quot;Ada&quot;, &quot;scores&quot;: [42, 37, 50]}&#x27;
+data = json.loads(text)
+
+print(data[&quot;name&quot;], &quot;mejor puntuación:&quot;, max(data[&quot;scores&quot;]))
+print(&quot;Clase:&quot;, data.get(&quot;class&quot;, &quot;desconocida&quot;))</code></pre><ul><li>JSON necesita comillas dobles. {&#x27;name&#x27;: &#x27;Ada&#x27;} es un diccionario de Python, no un JSON válido, y lanza un JSONDecodeError.</li><li>Una coma después del último elemento tampoco es JSON válido. El mensaje de error indica la línea y la columna.</li></ul></section><section><h2>pandas.read_csv como alternativa</h2><p>Para tablas más grandes, agrupaciones o estadísticas, pandas te ahorra mucho código. read_csv lee el formato español con tres argumentos. En Python Editor, pandas se descarga automáticamente la primera vez que lo importas y después se queda en el dispositivo. Esa primera vez necesitas conexión a internet. Más en la guía de <a href="/es/guias/pandas-ipad/">pandas en el iPad</a>.</p><pre><code>import pandas as pd
+
+df = pd.read_csv(&quot;ventas.csv&quot;, sep=&quot;;&quot;, decimal=&quot;,&quot;, thousands=&quot;.&quot;, encoding=&quot;utf-8-sig&quot;)
+
+print(df.head())
+print(&quot;Media:&quot;, round(df[&quot;Importe&quot;].mean(), 2))</code></pre><ul><li>pd.read_json lee un JSON en una tabla de la misma forma.</li><li>Para unas pocas decenas de filas, el módulo csv va perfectamente y no necesita ninguna descarga.</li></ul></section><section><h2>Escribir archivos CSV y JSON</h2><p>Escribir funciona al revés: json.dump escribe datos en un archivo abierto y csv.writer escribe filas. En Python estándar en un ordenador, esto crea el archivo en la carpeta del programa.</p><p>Una limitación que conviene saber: en Python Editor, los archivos que escribe tu programa no se guardan en la carpeta del proyecto. Solo existen en memoria mientras se ejecuta el programa. Para conservar un resultado, imprímelo y copia el texto en un archivo de tu proyecto. json.dumps e io.StringIO producen el mismo texto que escribirías en un archivo:</p><pre><code>import csv
+import io
+import json
+
+result = {&quot;entries&quot;: 3, &quot;average&quot;: 43.0}
+
+# En un ordenador: escribe result.json en la carpeta
+# with open(&quot;result.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+#     json.dump(result, f, indent=2, ensure_ascii=False)
+
+print(json.dumps(result, indent=2, ensure_ascii=False))
+
+buffer = io.StringIO()
+writer = csv.writer(buffer)
+writer.writerow([&quot;name&quot;, &quot;points&quot;])
+writer.writerow([&quot;Ada&quot;, 42])
+print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=False mantiene legibles las tildes y la ñ en lugar de escribir \u00f1.</li><li>Para un Excel en español, escribe con csv.writer(f, delimiter=&quot;;&quot;).</li></ul></section><section><h2>Errores habituales al leer archivos</h2><p>Python Editor muestra cada error con su número de línea y, debajo, una pista breve en palabras sencillas. Estos son los que más vas a ver con archivos de datos. Tienes más en <a href="/es/guias/errores-python-explicados/">errores de Python explicados</a>. Para ideas sobre qué construir con tus datos, mira estos <a href="/es/guias/proyectos-python-principiantes/">proyectos de Python para principiantes</a>.</p><div class="table-wrap"><table><thead><tr><th>Error</th><th>Suele significar</th></tr></thead><tbody><tr><td>FileNotFoundError</td><td>El archivo no está en la carpeta del programa, o el nombre no coincide (data.CSV, data.csv.txt)</td></tr><tr><td>KeyError</td><td>Un nombre de columna con una errata, un espacio de más o un BOM delante</td></tr><tr><td>ValueError</td><td>float(&quot;1,5&quot;): una coma decimal que no se ha convertido</td></tr><tr><td>UnicodeDecodeError</td><td>El archivo no está en UTF-8; prueba con encoding=&quot;cp1252&quot;</td></tr><tr><td>json.JSONDecodeError</td><td>Comillas simples, una coma final o un corchete que falta en el JSON</td></tr></tbody></table></div></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
+        <p>Nuevo: Python Editor AI explica errores y corrige tu código, además de Git y GitHub. Python 3 sin conexión con numpy, matplotlib, turtle y Jupyter.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/python-editor/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cómo leo un archivo CSV en Python?</summary><p>Usa el módulo csv de la biblioteca estándar: abre el archivo con open(&quot;data.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) en un bloque with y pásalo a csv.reader para obtener listas o a csv.DictReader para obtener diccionarios con las claves de la cabecera.</p></details><details><summary>¿Cómo leo un archivo CSV separado por punto y coma?</summary><p>Indica delimiter=&quot;;&quot; en csv.reader o csv.DictReader, o sep=&quot;;&quot; en pandas.read_csv. Los números en formato español como 1.234,56 hay que convertirlos: quita los puntos, cambia la coma por un punto y usa float(), o deja que lo haga pandas con decimal=&quot;,&quot; y thousands=&quot;.&quot;.</p></details><details><summary>¿Puedo leer archivos CSV con Python en el iPhone?</summary><p>Sí. En Python Editor, pon el archivo CSV junto a tu script en el mismo proyecto y open(&quot;data.csv&quot;) lo lee, directamente en el dispositivo y también sin conexión. Los módulos csv y json forman parte de la biblioteca estándar.</p></details><details><summary>¿Qué diferencia hay entre json.load y json.loads?</summary><p>json.load lee JSON de un archivo abierto, y json.loads analiza JSON a partir de una cadena. Lo mismo vale para json.dump (a un archivo) y json.dumps (a una cadena).</p></details><details><summary>¿Mi programa puede guardar archivos en Python Editor?</summary><p>Escribir funciona mientras se ejecuta el programa, pero los archivos no se guardan en la carpeta del proyecto. Para conservar un resultado, imprímelo y copia el texto en un archivo de tu proyecto.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Python Editor">
+    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/es/python-editor/">Python Editor</a>
+    <p>Código offline, Jupyter e IA</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/pandas-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>pandas en iPad y iPhone: análisis de datos con Python</h3>
+  <p>Usa pandas y numpy en iPad y iPhone: lee un CSV, revísalo con head y describe, filtra, agrupa, ordena y dibuja con matplotlib. Haz tu primer análisis.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/errores-python-explicados/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Mensajes de error de Python explicados para principiantes</h3>
+  <p>Los mensajes de error de Python explicados: cómo leer un traceback y arreglar SyntaxError, NameError, TypeError, KeyError y otros errores. Busca el tuyo.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ejecutar-python-iphone/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Cómo ejecutar Python en iPhone y iPad (sin conexión)</h3>
+  <p>Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ejemplos-python-turtle/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Gráficos con Python turtle: 5 ejemplos para empezar</h3>
+  <p>Cinco ejemplos cortos de Python turtle para principiantes, listos para ejecutar: un cuadrado, una estrella rellena, una espiral de colores, círculos y un árbol.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6450125642" rel="noopener">
+  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/es/#contact">Contacto</a><a href="/imprint/">Aviso legal</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

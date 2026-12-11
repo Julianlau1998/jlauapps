@@ -1,0 +1,119 @@
+{
+ "source": "publish-website-github-pages",
+ "app": "code-editor",
+ "slug": "publier-site-web-github-pages",
+ "title": "Publier un site web depuis iPhone ou iPad avec GitHub Pages",
+ "description": "Publiez un site web gratuitement depuis iPhone ou iPad avec GitHub Pages : coût, adresse, liens relatifs et pièges fréquents. Mettez votre site en ligne.",
+ "h1": "Comment publier un site web gratuitement depuis iPhone ou iPad avec GitHub Pages",
+ "intro": "Une page web terminée sur votre iPhone, c’est bien, mais un site ne compte vraiment que lorsque d’autres peuvent l’ouvrir. Pour un site statique (HTML, CSS, JavaScript et images), inutile de louer un serveur : GitHub Pages l’héberge gratuitement et vous donne une adresse à partager.\n\nCe guide explique comment fonctionne GitHub Pages, quoi vérifier avant de publier, comment le faire depuis un iPhone ou un iPad sans ordinateur, et comment régler les problèmes les plus fréquents.",
+ "sections": [
+  {
+   "h2": "Ce qu’est GitHub Pages et ce que ça coûte",
+   "paragraphs": [
+    "GitHub est un service qui stocke du code dans des dépôts, des dossiers avec un historique des versions. GitHub Pages prend les fichiers d’un dépôt et les sert comme site web. Pour un dépôt public, c’est gratuit avec un compte GitHub gratuit ; Pages pour des dépôts privés demande une formule GitHub payante.",
+    "GitHub Pages ne sert que des fichiers statiques. Tout ce que fait votre page doit se passer dans le navigateur du visiteur : HTML, CSS, JavaScript, images, polices. Du code serveur comme PHP, ou une base de données, n’y tourne pas. Pour un portfolio, la page d’une association, une petite app ou une page d’accueil, c’est en général tout ce qu’il faut."
+   ],
+   "table": {
+    "head": [
+     "Nom du dépôt",
+     "Adresse du site web"
+    ],
+    "rows": [
+     [
+      "mon-site",
+      "https://<nom-utilisateur>.github.io/mon-site/"
+     ],
+     [
+      "<nom-utilisateur>.github.io",
+      "https://<nom-utilisateur>.github.io/"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Vérifier votre projet avant de publier",
+   "paragraphs": [
+    "La plupart des sites GitHub Pages cassés fonctionnent bien dans l’aperçu et n’échouent qu’en ligne. Ces points l’évitent."
+   ],
+   "list": [
+    "index.html se trouve au premier niveau du projet. C’est la page d’accueil que GitHub sert.",
+    "Les liens sont relatifs : style.css, script.js, images/logo.png, et non /style.css.",
+    "Les noms de fichier correspondent exactement, majuscules et minuscules comprises. Le serveur web considère Logo.png et logo.png comme deux fichiers différents.",
+    "La page a une balise meta viewport, pour ne pas paraître minuscule sur téléphone.",
+    "Rien de privé dans le projet : tout ce qui est dans un dépôt public peut être lu par n’importe qui, mots de passe, clés API et notes compris."
+   ]
+  },
+  {
+   "h2": "Pourquoi les liens commençant par / cassent",
+   "paragraphs": [
+    "Votre site se trouve en général dans un sous-dossier de github.io, par exemple https://anna.github.io/mon-site/. Un lien qui commence par une barre oblique pointe vers la racine du domaine, https://anna.github.io/, où vos fichiers ne sont pas. Les styles manquent, les images ne se chargent pas, et l’aperçu sur votre appareil n’en montrait rien. Les liens relatifs sont résolus à partir de la page actuelle et fonctionnent aux deux endroits."
+   ],
+   "code": "<!-- Casse sous /mon-site/ -->\n<link rel=\"stylesheet\" href=\"/style.css\">\n<img src=\"/images/logo.png\" alt=\"Logo\">\n\n<!-- Fonctionne partout -->\n<link rel=\"stylesheet\" href=\"style.css\">\n<img src=\"images/logo.png\" alt=\"Logo\">"
+  },
+  {
+   "h2": "Publier depuis iPhone ou iPad avec Code Editor",
+   "paragraphs": [
+    "Normalement, publier veut dire créer un dépôt, faire un commit de vos fichiers avec Git, les pousser et activer Pages dans les réglages de GitHub. Dans Code Editor (Pro), l’app fait ces étapes pour vous. Ouvrez votre projet de site web et touchez le menu « Plus » (⋯). Il commence par « Publier le site web »."
+   ],
+   "list": [
+    "Connectez-vous avec GitHub. Un compte gratuit suffit ; vous vous connectez sur la page de GitHub elle-même, pas dans un formulaire de l’app.",
+    "Choisissez un nom pour le site. Il devient le nom du dépôt et la dernière partie de l’adresse.",
+    "Touchez « Publier ». L’app crée le dépôt, fait un commit de tous les fichiers, les pousse, active GitHub Pages et attend que GitHub ait construit le site.",
+    "Une fois terminé, vous voyez l’adresse. « Partager le lien » l’envoie par message, e-mail ou n’importe quelle autre app."
+   ]
+  },
+  {
+   "h2": "Combien de temps ça prend",
+   "paragraphs": [
+    "L’envoi est rapide, mais GitHub construit et déploie ensuite le site, ce qui prend d’une à quelques minutes. Code Editor attend cette étape et n’affiche l’adresse qu’une fois le site en ligne. Si vous publiez à la main, une erreur 404 juste après l’activation de Pages est normale. Patientez un peu et rechargez."
+   ]
+  },
+  {
+   "h2": "Mettre à jour ou retirer le site",
+   "paragraphs": [
+    "Après une modification, touchez « Mettre à jour le site » dans le même menu : l’app envoie ce qui a changé, et GitHub construit la nouvelle version. Si l’adresse affiche encore l’ancienne page ensuite, votre navigateur montre peut-être une copie en cache. Rechargez la page ou attendez une minute.",
+    "« Supprimer le site web » désactive GitHub Pages : l’adresse n’affiche plus le site. Vos fichiers restent dans le dépôt sur GitHub ; si vous ne les voulez plus là non plus, supprimez le dépôt sur GitHub."
+   ]
+  },
+  {
+   "h2": "Projets React et Vue",
+   "paragraphs": [
+    "Une app React ou Vue avec un package.json ne peut pas être servie telle quelle, car le JSX et les fichiers .vue doivent d’abord être compilés en JavaScript standard. Sur un ordinateur, vous lanceriez une commande de build. Code Editor construit ces projets tout seul avant de publier : « Publier le site web » et « Mettre à jour le site » fonctionnent donc comme pour un site HTML simple. Plus de détails dans le guide [React et Vue sur iPad](guide:react-vue-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Utiliser votre propre nom de domaine",
+   "paragraphs": [
+    "Une adresse github.io convient très bien pour commencer. Si vous possédez un nom de domaine, vous pouvez le faire pointer vers votre site : dans les réglages du dépôt sur GitHub, sous Pages, saisissez-le comme domaine personnalisé et configurez les enregistrements DNS chez votre registraire (OVHcloud, Gandi, IONOS…) comme GitHub l’indique. Une fois le domaine personnalisé configuré, le site se trouve à la racine de ce domaine."
+   ]
+  },
+  {
+   "h2": "Vous utilisez déjà Git ?",
+   "paragraphs": [
+    "« Publier le site web » s’adresse à ceux qui veulent simplement mettre leur site en ligne. Si vous travaillez avec des commits et des branches, le « Contrôle de version » de Code Editor affiche modifications, historique, branches, pull et push, et a aussi une section Site web pour les dépôts GitHub. Le guide [Git et GitHub sur iPad](guide:git-github-ipad) vous accompagne."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "GitHub Pages est-il vraiment gratuit ?",
+   "a": "Oui, pour les dépôts publics avec un compte GitHub gratuit. Publier depuis un dépôt privé demande une formule GitHub payante."
+  },
+  {
+   "q": "Peut-on publier un site web depuis son iPhone sans ordinateur ?",
+   "a": "Oui. Avec Code Editor Pro, « Publier le site web » dans un projet de site crée le dépôt, envoie les fichiers et active GitHub Pages directement depuis l’iPhone ou l’iPad."
+  },
+  {
+   "q": "Pourquoi mon site publié n’a-t-il ni styles ni images ?",
+   "a": "En général à cause de liens qui commencent par une barre oblique, comme /style.css, ou d’un nom de fichier dont les majuscules et minuscules diffèrent. Utilisez des liens relatifs et vérifiez l’orthographe de chaque nom de fichier."
+  },
+  {
+   "q": "Les gens peuvent-ils voir mon code sur GitHub Pages ?",
+   "a": "Oui. Le dépôt est public, tout le monde peut donc lire chacun de ses fichiers. Ne mettez jamais de mots de passe, de clés API ou de données privées dans le projet."
+  },
+  {
+   "q": "Peut-on faire tourner du PHP ou une base de données sur GitHub Pages ?",
+   "a": "Non. GitHub Pages ne sert que des fichiers statiques. Tout ce qui demande un serveur, comme PHP, une base de données ou un système de connexion, nécessite un autre type d’hébergement."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "source": "calculate-gas-cost-trip",
+ "app": "gas-cost-calculator",
+ "slug": "calcular-coste-gasolina-viaje",
+ "title": "Calcular el gasto de gasolina de un viaje: fórmula",
+ "description": "Cómo calcular lo que cuesta en gasolina un viaje: km ÷ 100 × consumo × precio por litro. Con ida y vuelta, ejemplos, coches eléctricos y errores comunes.",
+ "h1": "Cómo calcular el gasto de gasolina de un viaje",
+ "intro": "Para calcular el gasto de gasolina de un viaje, divide los kilómetros entre 100, multiplica por el consumo de tu coche en L/100 km y luego por el precio del litro: km ÷ 100 × L/100 km × €/L. Un viaje de 400 km con un coche que gasta 6,5 L/100 km y la gasolina a 1,55 €/L cuesta 400 ÷ 100 × 6,5 × 1,55 = 40,30 €, o 80,60 € ida y vuelta. Funciona igual con diésel.\n\nPuedes hacerlo en papel en un minuto, o escribir los tres datos en Coste Gasolina en tu iPhone y ver además el coste por kilómetro y lo que paga cada pasajero. A continuación tienes la fórmula, ejemplos resueltos, la versión para coches eléctricos y los errores que hacen que la mayoría de las estimaciones se queden cortas.",
+ "sections": [
+  {
+   "h2": "La fórmula en kilómetros y L/100 km",
+   "paragraphs": [
+    "En España el consumo se da en litros a los 100 km: cuanto más bajo, más eficiente es el coche. Divide la distancia entre 100, multiplica por el consumo y obtendrás los litros que gasta el viaje. Multiplica los litros por el precio del litro y tendrás el coste.",
+    "Si quieres el coste por kilómetro, multiplica el precio del litro por el consumo y divide entre 100: 1,55 € × 6,5 ÷ 100 = unos 10 céntimos por kilómetro. Esa cifra es útil para comparar coches o para calcular de cabeza cualquier distancia."
+   ],
+   "code": "litros = km ÷ 100 × L/100 km\ncoste  = litros × precio por litro\ncoste por km = precio por litro × L/100 km ÷ 100"
+  },
+  {
+   "h2": "Si el consumo está en millas por galón",
+   "paragraphs": [
+    "En Estados Unidos y el Reino Unido el consumo se expresa en millas por galón (mpg), donde más es mejor. Si conduces allí, o tu dato viene de una prueba en inglés, primero convierte: L/100 km = 235,21 ÷ mpg estadounidenses, o 282,48 ÷ mpg británicos.",
+    "En el Reino Unido se mezclan unidades: millas en las señales, mpg en galones imperiales y combustible a precio por litro. Un galón imperial son 4,546 litros, así que para 150 millas a 45 mpg y 1,45 £ el litro sale 150 ÷ 45 × 4,546 × 1,45 = 21,97 £. No uses aquí un dato en mpg estadounidenses: un galón de EE. UU. solo tiene 3,785 litros."
+   ],
+   "code": "galones = millas ÷ mpg\ncoste   = galones × litros por galón × precio por litro"
+  },
+  {
+   "h2": "Ejemplos resueltos",
+   "paragraphs": [
+    "Los precios de abajo son valores de ejemplo redondos, no precios actuales. Pon lo que pagas en tu gasolinera; el Geoportal de Gasolineras del Ministerio para la Transición Ecológica muestra los precios de cada estación."
+   ],
+   "table": {
+    "head": [
+     "Viaje",
+     "Consumo",
+     "Precio",
+     "Litros",
+     "Coste"
+    ],
+    "rows": [
+     [
+      "Trayecto al trabajo de 20 km (ida)",
+      "6,0 L/100 km",
+      "1,50 €/L",
+      "1,20",
+      "1,80 €"
+     ],
+     [
+      "Excursión de 150 km",
+      "5,5 L/100 km",
+      "1,50 €/L",
+      "8,25",
+      "12,38 €"
+     ],
+     [
+      "Fin de semana de 450 km",
+      "6,5 L/100 km",
+      "1,60 €/L",
+      "29,25",
+      "46,80 €"
+     ],
+     [
+      "Vacaciones de 1.500 km",
+      "7,5 L/100 km",
+      "1,60 €/L",
+      "112,50",
+      "180,00 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ida y vuelta, pasajeros y gastos extra",
+   "paragraphs": [
+    "Para un viaje de ida y vuelta, duplica la distancia antes de calcular, o duplica el resultado. Parece obvio, pero muchos presupuestos de viaje solo cuentan la ida.",
+    "La gasolina rara vez es el único gasto de un viaje. Suma peajes, parking y ferri al total. Si van amigos contigo, divide el total entre el número de personas o lee nuestra guía para [repartir la gasolina de forma justa](guide:split-gas-money) si buscas otras formas de compartirlo."
+   ]
+  },
+  {
+   "h2": "Coches eléctricos",
+   "paragraphs": [
+    "La misma lógica sirve para un eléctrico. En lugar de L/100 km usas el consumo en kWh/100 km, y en lugar del precio de la gasolina, el precio del kWh. Un viaje de 400 km a 16 kWh/100 km con la luz a 0,15 € el kWh gasta 64 kWh y cuesta 9,60 €. Los cargadores rápidos públicos suelen costar más por kWh que cargar en casa, así que usa el precio que pagues de verdad en el viaje."
+   ],
+   "code": "coste = km ÷ 100 × kWh/100 km × precio por kWh"
+  },
+  {
+   "h2": "Errores comunes que hacen que la estimación se quede corta",
+   "paragraphs": [
+    "La mayoría de las estimaciones del coste de un viaje salen más bajas que la cuenta real. Estos son los motivos habituales:"
+   ],
+   "list": [
+    "Usar el consumo homologado WLTP en lugar de tu consumo real. Tu propia cifra de unos cuantos repostajes es más exacta; mira [cómo calcular el consumo de tu coche](guide:calculate-fuel-consumption).",
+    "Mezclar galones estadounidenses e imperiales, o mpg y L/100 km, en el mismo cálculo.",
+    "Olvidar la vuelta, los desvíos o lo que conduces en el destino.",
+    "Ignorar las condiciones: velocidad alta en autovía, un cofre de techo, el coche lleno, el frío y el aire acondicionado suben el consumo.",
+    "Dejar fuera peajes y parking, que en trayectos cortos por ciudad pueden costar más que la gasolina."
+   ]
+  },
+  {
+   "h2": "Calcúlalo con Coste Gasolina",
+   "paragraphs": [
+    "Coste Gasolina hace las cuentas mientras escribes: distancia, consumo en L/100 km (o mpg) y precio del combustible te dan el total, el coste por kilómetro y el coste por persona. Activa ida y vuelta, añade peajes y parking e introduce el número de pasajeros. Si no sabes la distancia, introduce origen y destino y Apple Mapas encuentra las rutas en coche, para que las compares por distancia, tiempo, peajes y coste.",
+    "La app también funciona con diésel, GLP y coches eléctricos (kWh/100 km), y el modo Presupuesto muestra hasta dónde llegas con un importe, por ejemplo 50 €. Si registras tus repostajes, la app mide tu consumo real de depósito lleno a depósito lleno, y puedes usar esa cifra en la calculadora con un toque. Para el día a día, la vista de trayecto al trabajo muestra lo que te cuesta ir en coche al día, a la semana, al mes y al año.",
+    "Quitar los anuncios, los viajes por etapas, el coste total por kilómetro con neumáticos, seguro y depreciación, y la exportación CSV forman parte de Coste Gasolina Pro."
+   ]
+  },
+  {
+   "h2": "Resumen",
+   "paragraphs": [
+    "Coste del viaje = km ÷ 100 × L/100 km × precio por litro. Usa tu consumo real, cuenta la vuelta y suma peajes y parking, y tu estimación se acercará mucho a lo que acabes pagando. Si vas al trabajo en coche cada día, el gasto se acumula rápido: multiplica el trayecto diario por tus días de trabajo y verás la cifra anual."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo calculo lo que gasto en gasolina en un viaje?",
+   "a": "Divide los kilómetros entre 100, multiplica por el consumo de tu coche en L/100 km y luego por el precio del litro. 400 km ÷ 100 × 6,5 L × 1,55 € = 40,30 €. Coste Gasolina lo calcula mientras escribes y añade peajes, parking y el coste por persona."
+  },
+  {
+   "q": "¿Cómo calculo el coste por kilómetro?",
+   "a": "Multiplica el precio del litro por el consumo y divide entre 100. A 1,55 €/L y 6,5 L/100 km, la gasolina cuesta unos 10 céntimos por kilómetro. Esto solo incluye el combustible, no el seguro, los neumáticos ni la depreciación."
+  },
+  {
+   "q": "¿Cómo calculo el gasto si el consumo está en mpg?",
+   "a": "Convierte primero a L/100 km: divide 235,21 entre los mpg estadounidenses o 282,48 entre los británicos. 30 mpg estadounidenses son 7,8 L/100 km. Luego aplica la fórmula normal."
+  },
+  {
+   "q": "¿Uso el consumo homologado o el mío?",
+   "a": "El tuyo, si lo tienes. El consumo WLTP se mide en condiciones de laboratorio y suele ser más bajo que lo que gastas en un viaje rápido por autovía o en invierno. Mídelo con unos cuantos repostajes a depósito lleno."
+  },
+  {
+   "q": "¿Cómo calculo lo que cuesta cargar un eléctrico para un viaje?",
+   "a": "Multiplica la distancia por el consumo en kWh por kilómetro y por el precio del kWh. 400 km a 16 kWh/100 km son 64 kWh; a 0,15 € el kWh, salen 9,60 €."
+  },
+  {
+   "q": "¿Tengo que duplicar la distancia si es ida y vuelta?",
+   "a": "Sí. La fórmula da el coste de la distancia que introduces, así que para ida y vuelta duplicas los kilómetros o el resultado. En Coste Gasolina simplemente activas ida y vuelta."
+  }
+ ]
+}

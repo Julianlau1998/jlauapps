@@ -1,0 +1,168 @@
+{
+ "source": "mysql-client-iphone",
+ "app": "dbeditor",
+ "slug": "mysql-client-iphone",
+ "title": "iPhone用MySQLクライアント：接続と設定",
+ "description": "iPhone・iPadでMySQLやMariaDBを使う方法。PlanetScale、AWS RDS、DigitalOceanへの接続、ssl-modeでのTLS設定、よくあるエラーの対処法を解説します。",
+ "h1": "iPhoneでMySQLとMariaDBを使う：接続、暗号化、エラー対処",
+ "intro": "iPhoneでMySQLやMariaDBを使うには、MySQLクライアントアプリと、ホスト、ポート（通常は3306）、ユーザー、パスワード、データベース名が必要です。mysql://user:password@host:3306/database のような1つのURLでも構いません。サーバーのファイアウォールでスマートフォンからの接続を許可し、ユーザーにも自分のアドレスからの接続を許可して、TLS（ssl-mode=REQUIRED以上）を使いましょう。\n\nDB Editor: SQLデータベースは、PlanetScale、AWS RDS、DigitalOcean、Railway用のテンプレートでMySQLとMariaDBに接続でき、mysql://、mariadb://、JDBCのURLを貼り付けるだけで設定でき、パスワードはキーチェーンに保存します。このガイドでは、サービスごとの設定、TLS、よく見かけるエラーメッセージを説明します（2026年12月時点）。",
+ "sections": [
+  {
+   "h2": "MySQLの接続URL",
+   "paragraphs": [
+    "MySQL Shellや多くのドライバーは、mysql://user:password@host:port/database?option=value という形式を受け付けます。パスワードに含まれる特殊文字はパーセントエンコードが必要で、たとえば@は%40になります。詳しくは[データベースの接続文字列](guide:database-connection-string)のガイドをご覧ください。例："
+   ],
+   "code": "mysql://user:password@host:3306/database?ssl-mode=REQUIRED\n\n# PlanetScale（ホストは「Connect」ページから）\nmysql://abc123xyz:pscale_pw_…@aws.connect.psdb.cloud:3306/shop?ssl-mode=VERIFY_IDENTITY\n\n# DigitalOcean Managed MySQL\nmysql://doadmin:secret@db-mysql-fra1-12345-do-user-123-0.b.db.ondigitalocean.com:25060/defaultdb?ssl-mode=REQUIRED\n\n# 自前サーバーのMariaDB\nmariadb://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED"
+  },
+  {
+   "h2": "ssl-modeによるTLS",
+   "paragraphs": [
+    "MySQLではTLSのオプションをssl-modeと呼びます。MySQLのマニュアル自体が、中間者攻撃を防げるため、既定のPREFERREDよりVERIFY_CAやVERIFY_IDENTITYのほうがよいとしています。"
+   ],
+   "table": {
+    "head": [
+     "ssl-mode",
+     "暗号化",
+     "証明書の検証"
+    ],
+    "rows": [
+     [
+      "`DISABLED`",
+      "なし",
+      "なし"
+     ],
+     [
+      "`PREFERRED`",
+      "サーバーが対応していれば",
+      "なし"
+     ],
+     [
+      "`REQUIRED`",
+      "あり",
+      "なし"
+     ],
+     [
+      "`VERIFY_CA`",
+      "あり",
+      "発行元のみ"
+     ],
+     [
+      "`VERIFY_IDENTITY`",
+      "あり",
+      "発行元とホスト名"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "PlanetScale",
+   "paragraphs": [
+    "PlanetScaleのデータベースで「Connect」をクリックし、ブランチ用のパスワードを作成します。ユーザー名とパスワードは1回しか表示されないので、すぐにコピーしましょう。PlanetScaleはこれらを平文で保存していません。ホスト（例：aws.connect.psdb.cloud）も同じページにあり、ポートは3306です。PlanetScaleはクライアントにVERIFY_IDENTITYでのTLSを求めており、証明書は一般的なシステムがすでに信頼しているCAによって署名されています。スマートフォン専用のパスワードを別に作っておくと、アプリに影響を与えずにあとで削除でき、IPの範囲で制限することもできます。PlanetScaleはPostgresデータベースも提供しており、DB Editorには両方のテンプレートがあります。"
+   ]
+  },
+  {
+   "h2": "AWS RDS for MySQL / MariaDB",
+   "paragraphs": [
+    "エンドポイントとポートは「接続とセキュリティ」タブに、マスターユーザー（既定ではadmin）は「設定」にあります。インスタンスが「パブリックアクセス可能」になっていること、そしてセキュリティグループにあなたのIPからポート3306へのインバウンドルールがあることが必要です。スマートフォンのIPはWi-Fiとモバイル回線で変わるため、VPC内のサーバーを経由するSSHトンネルのほうが安定することが多いです。証明書を検証するには、AWSからRDSのCAバンドルをダウンロードし、ルート証明書として貼り付けます。"
+   ]
+  },
+  {
+   "h2": "DigitalOcean Managed MySQL",
+   "paragraphs": [
+    "データベースクラスタを開き、「Public network」を選んだ状態で「Connection Details」を確認します。DigitalOceanではポート25060、ユーザーdoadmin、データベースdefaultdbが使われます。接続する前に「Trusted Sources」に自分のIPを追加しておかないと、接続は拒否されます。VERIFY_IDENTITYを使うには、「Connection Details」からCA証明書をダウンロードしてクライアントに貼り付けます。"
+   ]
+  },
+  {
+   "h2": "自前のMySQL / MariaDBサーバー",
+   "paragraphs": [
+    "多くのLinuxパッケージでは、MySQLやMariaDBが127.0.0.1にバインドされているため、外部からの接続は無視されます。サーバー設定でbind-addressを設定し、ファイアウォールでポート3306を自分のアドレスにだけ開き、サーバーを再起動します。MySQLのユーザーにはホストの部分があり、app@localhostというユーザーはスマートフォンからはログインできません。ちょっと確認するだけなら、読み取り専用の専用ユーザーを作るのがおすすめです。"
+   ],
+   "code": "-- shopデータベースの読み取りだけを、TLS経由でのみ許可するユーザー\nCREATE USER 'phone'@'%' IDENTIFIED BY 'choose-a-long-password' REQUIRE SSL;\nGRANT SELECT ON shop.* TO 'phone'@'%';",
+   "list": [
+    "固定IPがあるなら、%を自分のIPに置き換えましょう。%はすべてのアドレスを許可します。",
+    "全員にTLSを強制するには、サーバー設定でrequire_secure_transport=ONにします。",
+    "公開ポートを一切開けたくないなら、MySQLは127.0.0.1のままにして[SSHトンネル](guide:ssh-tunnel-database)経由で接続します。"
+   ]
+  },
+  {
+   "h2": "よくあるエラーと対処法",
+   "table": {
+    "head": [
+     "メッセージ",
+     "よくある原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "`ERROR 2003: Can't connect to MySQL server on 'host:3306'`",
+      "ファイアウォール、bind-address、またはサーバーが起動していない",
+      "ポート3306を自分のIPに開き、bind-addressを確認する"
+     ],
+     [
+      "`ERROR 2005: Unknown MySQL server host`",
+      "ホスト名の入力ミス、またはDNSが使えない",
+      "ホスト名をもう一度コピーする"
+     ],
+     [
+      "`ERROR 1130: Host '…' is not allowed to connect`",
+      "ユーザーがlocalhost用にしか存在しない",
+      "自分のIPまたは%用にユーザーを作成する"
+     ],
+     [
+      "`ERROR 1045: Access denied for user (using password: YES)`",
+      "パスワードが違う、またはユーザーが自分のアドレスから許可されていない",
+      "パスワードとユーザーのホスト部分を確認する"
+     ],
+     [
+      "`ERROR 3159: Connections using insecure transport are prohibited`",
+      "サーバーはTLSを必須にしているが、クライアントがTLSを使っていない",
+      "TLSを有効にする（ssl-mode=REQUIRED）"
+     ],
+     [
+      "`ERROR 1049: Unknown database`",
+      "データベース名が違う",
+      "サービスが示す名前を使う（例：defaultdb）"
+     ],
+     [
+      "`ERROR 1040: Too many connections`",
+      "接続数の上限に達している",
+      "使っていない接続を閉じるか、max_connectionsを上げる"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "DB EditorでMySQLを使う",
+   "paragraphs": [
+    "新しい接続を作成し、テンプレート（PlanetScale、AWS RDS、DigitalOcean、Railway）を選ぶか、「URLから接続」を選んで接続文字列を貼り付けます。DB Editorはssl-modeを読み取り、REQUIREDなら「暗号化のみ」、VERIFY_CAとVERIFY_IDENTITYなら「証明書を検証」に設定します。本番のデータベースに本番のラベルを付けると、DB Editorは赤い枠付きの読み取り専用で開きます。ほかの環境で編集するときは、保存前にすべての変更と生成されるSQLを確認でき、処理はすべて1つのトランザクションで実行されます。",
+    "テーブルはスプレッドシートのように開き、並べ替え、絞り込み、JSONビューを使えます。SQLエディタはテーブルと列を入力候補として表示し、40以上のスニペット、クエリ履歴、実行計画を備えています。SSHトンネル、接続数の無制限、グラフとダッシュボード、結果の書き出し、iCloud同期、広告の非表示はDB Editor Proに含まれます。Postgresも使っているなら[PostgreSQLへの接続](guide:connect-postgresql-iphone)を、アプリを比べたいなら[SQLクライアントの比較](guide:best-sql-client-iphone)をご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneで使えるMySQLクライアントはありますか？",
+   "a": "あります。DB Editorは、iPhone、iPad、MacからMySQLとMariaDBに接続でき、PlanetScale、AWS RDS、DigitalOcean、Railway用のテンプレートがあります。接続2件までなら広告付きで無料で使えます。"
+  },
+  {
+   "q": "MySQLのポート番号は？",
+   "a": "既定は3306です。DigitalOceanのマネージドMySQLは25060、Railwayは独自のプロキシポートを使うので、ポートはサービスの画面からコピーしてください。"
+  },
+  {
+   "q": "MariaDBはMySQLクライアントで使えますか？",
+   "a": "使えます。MariaDBはMySQLのプロトコルに対応しています。DB Editorでは、mariadb:// でも mysql:// でもURLを貼り付けられます。"
+  },
+  {
+   "q": "「Host is not allowed to connect to this MySQL server」を解決するには？",
+   "a": "そのユーザーが別のホスト（通常はlocalhost）用にしか存在しません。自分のIPまたはワイルドカードの%用にユーザーを作成し、必要な権限を付与してください。"
+  },
+  {
+   "q": "ssl-modeはどれを使えばいいですか？",
+   "a": "最低でもREQUIREDを使い、接続を暗号化しましょう。VERIFY_IDENTITYは証明書とホスト名も検証する、最も安全な設定です。"
+  },
+  {
+   "q": "スマートフォンからPlanetScaleに接続できますか？",
+   "a": "できます。「Connect」ページでパスワードを作成し、ホスト、ユーザー、パスワードをすぐにコピーしてDB Editorに貼り付けます。TLSを使い、できれば「証明書を検証」を選びましょう。"
+  }
+ ]
+}

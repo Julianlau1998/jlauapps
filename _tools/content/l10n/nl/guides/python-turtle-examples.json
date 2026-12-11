@@ -1,0 +1,113 @@
+{
+ "source": "python-turtle-examples",
+ "app": "python-editor",
+ "slug": "python-turtle-voorbeelden",
+ "title": "Python turtle voorbeelden: 5 makkelijke programma’s",
+ "description": "Vijf korte Python turtle-voorbeelden voor beginners die direct werken: een vierkant, een gevulde ster, een kleurrijke spiraal, een ring van cirkels en een boom.",
+ "h1": "Python turtle graphics: 5 voorbeelden om mee te beginnen",
+ "intro": "De module turtle is een van de vriendelijkste manieren om te leren programmeren. Je geeft een schildpadje opdrachten (vooruit, linksaf, andere kleur) en het tekent een lijn waar het ook gaat. Lussen, functies en zelfs recursie worden ineens zichtbaar.\n\nHier zijn vijf korte programma’s, van een eenvoudig vierkant tot een recursieve boom. Elk programma werkt zoals het er staat, en elk leert je één nieuw idee.",
+ "sections": [
+  {
+   "h2": "De basiscommando’s",
+   "paragraphs": [
+    "Alle voorbeelden gebruiken dezelfde handvol commando’s. De schildpad begint midden op het scherm en kijkt naar rechts. Afstanden zijn in pixels, hoeken in graden."
+   ],
+   "list": [
+    "forward(afstand) en backward(afstand): bewegen en tekenen",
+    "left(hoek) en right(hoek): ter plekke draaien",
+    "penup() en pendown(): stoppen en weer beginnen met tekenen",
+    "color(), pencolor() en pensize(): het uiterlijk van lijnen aanpassen",
+    "speed(0): zo snel mogelijk tekenen",
+    "turtle.done(): de tekening afronden"
+   ]
+  },
+  {
+   "h2": "Voorbeeld 1: een vierkant",
+   "paragraphs": [
+    "Een vierkant bestaat uit vier gelijke zijden met na elke zijde een draai van 90 graden. In plaats van vier keer forward en left te schrijven, herhaalt een for-lus ze. Het liggende streepje is een gangbare naam voor een lusvariabele die je niet nodig hebt."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.pensize(3)\nt.color(\"royalblue\")\n\nfor _ in range(4):\n    t.forward(150)\n    t.left(90)\n\nturtle.done()"
+  },
+  {
+   "h2": "Voorbeeld 2: een gevulde ster",
+   "paragraphs": [
+    "Voor een vijfpuntige ster draait de schildpad bij elke punt 144 graden. Na vijf draaien is hij in totaal 720 graden gedraaid (twee keer rond) en staat hij weer bij het begin. color() met twee waarden bepaalt de lijnkleur en de vulkleur; alles wat je tussen begin_fill() en end_fill() tekent, wordt gevuld."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.color(\"orange\", \"gold\")\nt.begin_fill()\nfor _ in range(5):\n    t.forward(200)\n    t.right(144)\nt.end_fill()\n\nturtle.done()"
+  },
+  {
+   "h2": "Voorbeeld 3: een kleurrijke spiraal",
+   "paragraphs": [
+    "Hier wordt de lijn bij elke stap langer, omdat de afstand afhangt van de lusteller i. Door 59 graden te draaien in plaats van 60 verschuift de zeshoek elke ronde een beetje, en zo ontstaat de spiraal. i % 6 kiest om de beurt de volgende van de zes kleuren."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(120):\n    t.pencolor(colors[i % 6])\n    t.forward(i * 2)\n    t.left(59)\n\nturtle.done()"
+  },
+  {
+   "h2": "Voorbeeld 4: een ring van cirkels",
+   "paragraphs": [
+    "circle(80) tekent een cirkel met een straal van 80 pixels, vanaf de positie van de schildpad. Door na elke cirkel 360 gedeeld door het aantal kleuren te draaien, verdeel je ze gelijkmatig rond het midden. Voeg meer kleuren toe aan de lijst en het patroon past zich vanzelf aan."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(2)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor color in colors:\n    t.color(color)\n    t.circle(80)\n    t.left(360 / len(colors))\n\nturtle.done()"
+  },
+  {
+   "h2": "Voorbeeld 5: een boom met recursie",
+   "paragraphs": [
+    "Een boom is een tak met twee kleinere bomen erop. Die zin is het hele idee van recursie: de functie tree() roept zichzelf aan voor elke kleinere tak, tot depth 0 is. Het belangrijkste deel is het einde van de functie: nadat beide zijtakken getekend zijn, draait de schildpad terug en gaat hij achteruit, zodat hij precies eindigt waar hij begon. Zonder dat komen de takken op de verkeerde plek terecht.",
+    "Verander eens de hoek van 25 graden, de factor 0.7 of de diepte. Kleine wijzigingen geven heel andere bomen. Houd de diepte bescheiden: elk extra niveau verdubbelt het aantal takken."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.left(90)\nt.penup()\nt.goto(0, -200)\nt.pendown()\nt.color(\"saddlebrown\")\n\ndef tree(length, depth):\n    if depth == 0:\n        return\n    t.pensize(depth)\n    t.forward(length)\n    t.left(25)\n    tree(length * 0.7, depth - 1)\n    t.right(50)\n    tree(length * 0.7, depth - 1)\n    t.left(25)\n    t.backward(length)\n\ntree(120, 7)\nturtle.done()"
+  },
+  {
+   "h2": "Ideeën om verder te gaan",
+   "paragraphs": [
+    "Werken deze voorbeelden, verander dan steeds één ding en voorspel wat er gebeurt voordat je de code uitvoert. Door die gewoonte wordt overtypen begrijpen."
+   ],
+   "list": [
+    "Maak van het vierkant een functie square(size) en teken verschillende maten.",
+    "Vraag met input() naar het aantal punten van de ster. Een oneven getal n werkt met een hoek van 180 - 180 / n.",
+    "Teken een huis uit een vierkant en een driehoek.",
+    "Gebruik penup() en goto(x, y) om meerdere tekeningen naast elkaar te zetten."
+   ]
+  },
+  {
+   "h2": "Veelgemaakte fouten",
+   "paragraphs": [
+    "De meeste problemen met turtle komen neer op een paar klassiekers. Ziet een tekening er vreemd uit, controleer dan eerst deze punten."
+   ],
+   "list": [
+    "Je eigen bestand turtle.py noemen: Python importeert dan jouw bestand in plaats van de module, en turtle.Turtle bestaat niet meer. Kies een andere naam.",
+    "pendown() vergeten na penup(): de schildpad beweegt maar tekent niets.",
+    "Links en rechts door elkaar halen: de vorm wordt gespiegeld of sluit nooit.",
+    "Hoeken die niet kloppen: een gesloten vorm heeft draaien nodig die samen een veelvoud van 360 graden zijn."
+   ]
+  },
+  {
+   "h2": "Turtle op iPhone en iPad",
+   "paragraphs": [
+    "Op een computer opent turtle een eigen venster. Op een iPhone of iPad heb je een app nodig die de module ondersteunt. Python Editor doet dat: je kijkt hoe de schildpad sterren, spiralen en huizen tekent, net als bij informatica op school, en het werkt ook offline. Een van de 20 meegeleverde voorbeelden is een kleurrijke spiraal die je kunt openen en aanpassen. Nieuw met Python op een telefoon? Zo kun je [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Waarom sluit het turtle-venster meteen op mijn computer?",
+   "a": "Als het programma eindigt, kan het venster mee sluiten. turtle.done() aan het eind houdt het open tot je het zelf sluit."
+  },
+  {
+   "q": "Hoe laat ik de schildpad sneller tekenen?",
+   "a": "Roep speed(0) aan op je schildpad voordat je tekent. Waarden van 1 tot 10 gaan van langzaam naar snel; 0 betekent zo snel mogelijk."
+  },
+  {
+   "q": "Hoe teken ik een cirkel met Python turtle?",
+   "a": "Gebruik circle(straal), bijvoorbeeld t.circle(80). De cirkel begint bij de positie van de schildpad en buigt naar links; een negatieve straal buigt naar rechts."
+  },
+  {
+   "q": "Hoe verberg ik de schildpad?",
+   "a": "Roep t.hideturtle() aan. De tekening blijft staan, alleen de schildpad zelf verdwijnt. t.showturtle() haalt hem terug."
+  },
+  {
+   "q": "Kan ik Python turtle gebruiken op de iPad?",
+   "a": "Ja, met een app die de module turtle ondersteunt. In Python Editor tekent de schildpad direct op het apparaat, ook offline."
+  }
+ ]
+}

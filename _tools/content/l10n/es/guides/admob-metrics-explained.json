@@ -1,0 +1,136 @@
+{
+ "source": "admob-metrics-explained",
+ "app": "adnumbers",
+ "slug": "metricas-admob-explicadas",
+ "title": "Métricas de AdMob: eCPM, RPM, coincidencias y fill rate",
+ "description": "Qué significan eCPM, RPM, porcentaje de coincidencias, de visualización y fill rate en AdMob y AdSense: fórmulas, un ejemplo y qué mueve cada cifra.",
+ "h1": "Métricas de AdMob explicadas: eCPM, RPM, fill rate y porcentaje de coincidencias",
+ "intro": "Los informes de AdMob y AdSense están llenos de ratios: eCPM, RPM por impresión, porcentaje de coincidencias, porcentaje de visualización, fill rate, CTR. En resumen: el eCPM es lo que han generado 1.000 anuncios mostrados, el porcentaje de coincidencias es la parte de las solicitudes que recibió un anuncio y el porcentaje de visualización es la parte de esos anuncios que realmente se mostró. Confundirlos lleva a conclusiones erróneas, como culpar a los precios bajos cuando el problema real es que la mitad de tus solicitudes nunca recibe un anuncio.\n\nEsta guía define cada métrica con su fórmula, recorre un ejemplo completo y explica qué suele mover las cifras. A propósito no da valores «normales», porque dependen tanto de tu público, del formato y del país que una referencia sacada de la app de otra persona te dice muy poco.",
+ "sections": [
+  {
+   "h2": "El embudo que hay detrás de cada anuncio",
+   "paragraphs": [
+    "Todo anuncio pasa por los mismos pasos. Tu app o tu web envía una solicitud de anuncio. Si hay un anuncio de algún anunciante disponible para esa solicitud, la solicitud tiene coincidencia. Si el anuncio se muestra de verdad, cuenta como impresión. Algunas impresiones generan clics, y las ganancias salen de todo esto en conjunto.",
+    "Casi todos los ratios de AdMob y AdSense comparan dos pasos de este embudo, así que, en cuanto conoces los pasos, las fórmulas salen solas."
+   ],
+   "list": [
+    "Solicitudes de anuncios: cuántas veces tu app o tu web pidió un anuncio",
+    "Solicitudes con coincidencia: solicitudes que recibieron un anuncio como respuesta",
+    "Impresiones: anuncios que se mostraron de verdad",
+    "Clics: impresiones que se tocaron o en las que se hizo clic",
+    "Ganancias estimadas: lo que la red prevé pagarte, antes de los ajustes finales"
+   ]
+  },
+  {
+   "h2": "eCPM y RPM: ganancias por cada 1.000 impresiones",
+   "paragraphs": [
+    "El eCPM (coste efectivo por mil) son tus ganancias divididas entre las impresiones y multiplicadas por 1.000. Te dice cuánto te han generado de media 1.000 anuncios mostrados. Fórmula: eCPM = ganancias ÷ impresiones × 1.000.",
+    "El RPM (ingresos por mil) es la misma idea vista desde el editor, y es el término que usa Google en AdSense. El RPM por impresión se calcula exactamente igual que el eCPM. El RPM de página divide las ganancias entre las páginas vistas en lugar de entre las impresiones, así que incluye el efecto de cuántos anuncios muestra cada página. Fórmula: RPM de página = ganancias ÷ páginas vistas × 1.000.",
+    "Cuando compares cifras entre informes o herramientas, fíjate en el denominador. El RPM de página suele ser más alto que el RPM por impresión de la misma web simplemente porque una página vista puede llevar varias impresiones de anuncios."
+   ]
+  },
+  {
+   "h2": "Porcentaje de coincidencias, de visualización y fill rate",
+   "paragraphs": [
+    "El porcentaje de coincidencias son las solicitudes con coincidencia divididas entre las solicitudes de anuncios. Indica con qué frecuencia había un anuncio disponible. En AdSense, la cifra equivalente se llama cobertura.",
+    "El porcentaje de visualización son las impresiones divididas entre las solicitudes con coincidencia. Indica cuántos de los anuncios recibidos se mostraron realmente. Un porcentaje de visualización bajo suele ser un problema de implementación: intersticiales o anuncios bonificados que se cargan pero nunca se muestran, banners que se solicitan y luego se quitan, o usuarios que se van antes de que aparezca el anuncio.",
+    "Fill rate (tasa de relleno) es el término más antiguo y general del sector para la parte de solicitudes que recibió un anuncio. AdMob usa ahora el porcentaje de coincidencias para esto, y cada herramienta de mediación y cada red define el fill rate de forma algo distinta, así que lee la definición antes de comparar cifras de dos fuentes. Una comprobación útil son las impresiones por solicitud (porcentaje de coincidencias × porcentaje de visualización), porque es lo que al final convierte las solicitudes en dinero."
+   ]
+  },
+  {
+   "h2": "Un ejemplo completo",
+   "paragraphs": [
+    "Las cifras siguientes son inventadas para ilustrar las fórmulas; no son valores de referencia. Imagina una app con 200.000 solicitudes de anuncios en un mes, 176.000 solicitudes con coincidencia, 149.600 impresiones, 1.870 clics y 523,60 € de ganancias estimadas."
+   ],
+   "table": {
+    "head": [
+     "Métrica",
+     "Fórmula",
+     "Resultado"
+    ],
+    "rows": [
+     [
+      "Porcentaje de coincidencias",
+      "176.000 ÷ 200.000",
+      "88 %"
+     ],
+     [
+      "Porcentaje de visualización",
+      "149.600 ÷ 176.000",
+      "85 %"
+     ],
+     [
+      "Impresiones por solicitud",
+      "149.600 ÷ 200.000",
+      "74,8 %"
+     ],
+     [
+      "eCPM / RPM por impresión",
+      "523,60 ÷ 149.600 × 1.000",
+      "3,50 €"
+     ],
+     [
+      "CTR",
+      "1.870 ÷ 149.600",
+      "1,25 %"
+     ],
+     [
+      "Ganancias por cada 1.000 solicitudes",
+      "523,60 ÷ 200.000 × 1.000",
+      "2,62 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo leer el ejemplo",
+   "paragraphs": [
+    "Las ganancias se pueden descomponer en cuatro factores: solicitudes × porcentaje de coincidencias × porcentaje de visualización × eCPM ÷ 1.000. En el ejemplo, 200.000 × 0,88 × 0,85 × 3,50 ÷ 1.000 da los mismos 523,60 €. Esta descomposición es la forma más útil de explicar un cambio. Si las ganancias caen un tercio, pregúntate qué factor se ha movido: menos solicitudes significa menos tráfico o menos espacios publicitarios, un porcentaje de coincidencias más bajo significa menos demanda, un porcentaje de visualización más bajo apunta a tu app y un eCPM más bajo significa que los anunciantes pagaron menos.",
+    "Conviene vigilar el CTR, pero no optimizarlo directamente. Fomentar clics accidentales infringe las políticas de Google y puede acabar en deducciones por tráfico no válido o en algo peor."
+   ]
+  },
+  {
+   "h2": "Qué mueve las cifras",
+   "paragraphs": [
+    "Hay varios factores que cambian estas métricas sin que toques una sola línea de código."
+   ],
+   "list": [
+    "País: los anunciantes pujan de forma muy distinta según el mercado, así que si cambia la procedencia de tus usuarios, cambia el eCPM aunque todo lo demás siga igual.",
+    "Formato: los anuncios bonificados e intersticiales suelen ganar más por impresión que los banners, pero muestras muchos menos. Compara los formatos por eCPM y por ganancias por usuario, no solo por eCPM.",
+    "Temporada: los presupuestos publicitarios siguen el calendario. Muchos editores ven cómo suben los precios hacia final de año y bajan al empezar el siguiente.",
+    "Mediación y precios mínimos: unos precios mínimos más altos pueden subir el eCPM y bajar a la vez el porcentaje de coincidencias, así que las ganancias totales pueden ir en cualquier dirección.",
+    "Privacidad y consentimiento: los usuarios que rechazan los anuncios personalizados o el seguimiento suelen recibir anuncios menos valiosos, y eso afecta al eCPM.",
+    "Estimaciones frente a cifras finales: el día y el mes en curso son estimaciones; Google cierra las ganancias más tarde y puede descontar el tráfico no válido (más sobre [estimaciones, cierre y pagos](guide:check-adsense-earnings-iphone))."
+   ]
+  },
+  {
+   "h2": "Todo el embudo en un solo sitio",
+   "paragraphs": [
+    "AdNumbers muestra ganancias, impresiones, eCPM, clics, CTR, solicitudes, porcentaje de coincidencias y porcentaje de visualización de AdMob y AdSense, desglosados por apps, sitios web, bloques de anuncios, países, formatos y plataformas. Calcula el eCPM como ganancias por cada 1.000 impresiones, el porcentaje de coincidencias como solicitudes con coincidencia por solicitud y el porcentaje de visualización como impresiones por solicitud con coincidencia, exactamente como se describe arriba, así que puedes comparar sus cifras con esta guía.",
+    "El gráfico de tendencia del eCPM forma parte de las estadísticas, que, igual que los desgloses de todas las apps y bloques de anuncios, están incluidas en AdNumbers Pro. El resumen, los países, los formatos y las plataformas son gratis."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo se calcula el eCPM?",
+   "a": "eCPM = ganancias estimadas ÷ impresiones × 1.000. Por ejemplo, 523,60 € con 149.600 impresiones dan un eCPM de 3,50 €."
+  },
+  {
+   "q": "¿El eCPM es lo mismo que el RPM?",
+   "a": "El RPM por impresión y el eCPM usan la misma fórmula: ganancias divididas entre impresiones, por 1.000. El RPM de página es distinto porque divide entre las páginas vistas en lugar de entre las impresiones."
+  },
+  {
+   "q": "¿Qué diferencia hay entre el porcentaje de coincidencias y el fill rate?",
+   "a": "En AdMob, el porcentaje de coincidencias son las solicitudes con coincidencia divididas entre las solicitudes de anuncios. Fill rate es el término más antiguo del sector para una idea parecida, pero cada red lo define de forma algo distinta, así que revisa la definición antes de comparar."
+  },
+  {
+   "q": "¿Cuál es un buen eCPM en AdMob?",
+   "a": "No hay un valor universal. El eCPM depende mucho del país, el formato, el público y la temporada, así que la comparación más útil es tu propio eCPM a lo largo del tiempo y por país y formato."
+  },
+  {
+   "q": "¿Por qué ha bajado mi eCPM si mi tráfico ha subido?",
+   "a": "A menudo porque el tráfico nuevo llega de países o formatos con precios más bajos. Revisa los desgloses por país y por formato antes de cambiar tu configuración de anuncios."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "source": "er-diagram-from-database",
+ "app": "dbeditor",
+ "slug": "er-diagram-fra-database",
+ "title": "ER-diagram fra en database: lav og læs et",
+ "description": "Hvad et ER-diagram viser (tabeller, nøgler, relationer, kardinalitet), hvordan du laver et ud fra PostgreSQL, MySQL eller SQLite, og hvordan du læser det.",
+ "h1": "ER-diagrammer: lav et ud fra din eksisterende database, og læs det rigtigt",
+ "intro": "Et ER-diagram (entity relationship-diagram) viser en databases tabeller som bokse, deres kolonner med primær- og fremmednøgler og streger for relationerne mellem dem. Stregernes ender fortæller kardinaliteten, fx at én kunde har nul eller mange ordrer. Til en eksisterende database behøver du ikke tegne det selv: et værktøj læser fremmednøglerne fra skemaet og sætter diagrammet op for dig.\n\nDB Editor: SQL Database Client gør det på iPhone, iPad og Mac til PostgreSQL, MySQL, MariaDB og SQLite. Denne guide forklarer notationen, viser, hvordan du får relationerne ud af hver database med SQL, og hvordan du læser resultatet uden at gætte.",
+ "sections": [
+  {
+   "h2": "Hvad et ER-diagram viser",
+   "paragraphs": [
+    "ER-diagrammer stammer fra datamodellering, hvor de beskriver entiteter (ting som kunder eller produkter), deres attributter og relationerne mellem dem. I en relationel database er oversættelsen direkte: hver entitet er en tabel, hver attribut en kolonne."
+   ],
+   "list": [
+    "Tabeller: én boks pr. tabel med tabelnavnet som overskrift.",
+    "Kolonner: står i boksen, ofte med datatype.",
+    "Primærnøgle (PK): den eller de kolonner, der identificerer en række, som regel id. DB Editor markerer dem med et nøglesymbol.",
+    "Fremmednøgle (FK): en kolonne, der peger på en anden tabels primærnøgle, fx orders.customer_id.",
+    "Relationer: streger mellem tabellerne, tegnet ud fra hver fremmednøgle.",
+    "Kardinalitet: symboler ved stregernes ender, der fortæller, hvor mange rækker på hver side der kan være forbundet."
+   ]
+  },
+  {
+   "h2": "Kardinalitet og crow’s foot-notation",
+   "paragraphs": [
+    "Den mest udbredte notation til databasediagrammer er crow’s foot (kragefod). Hver stregende har to mærker: det inderste angiver minimum, det yderste maksimum. En streg betyder én, en cirkel betyder nul, og den tregrenede kragefod betyder mange. En cirkel plus en kragefod læses altså som nul eller mange.",
+    "Om en side er valgfri, afhænger af fremmednøglekolonnen: tillader den NULL, kan en række findes uden en partner, og relationen er valgfri."
+   ],
+   "table": {
+    "head": [
+     "Relation",
+     "Eksempel",
+     "Sådan er den bygget"
+    ],
+    "rows": [
+     [
+      "En til en (1:1)",
+      "user og user_profile",
+      "Fremmednøgle med en UNIQUE-begrænsning, eller primærnøglen er også fremmednøgle"
+     ],
+     [
+      "En til mange (1:n)",
+      "kunde og ordrer",
+      "Fremmednøgle på mange-siden: orders.customer_id"
+     ],
+     [
+      "Mange til mange (n:m)",
+      "ordrer og produkter",
+      "Koblingstabel order_items med to fremmednøgler"
+     ],
+     [
+      "Valgfri",
+      "ordre uden sælger",
+      "Fremmednøglekolonnen tillader NULL"
+     ],
+     [
+      "Obligatorisk",
+      "en ordrelinje uden ordre er umulig",
+      "Fremmednøglekolonnen er NOT NULL"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Et lille eksempel i Mermaid",
+   "paragraphs": [
+    "Vil du skitsere et diagram i hånden, til en README eller en designdiskussion, er Mermaid et praktisk tekstformat, som GitHub og mange Markdown-editorer viser som diagram. Her afgiver en kunde nul eller mange ordrer, hver ordre har mindst én linje, og et produkt kan optræde i nul eller mange ordrelinjer. Koblingstabellen order_items opløser mange til mange-relationen mellem ordrer og produkter."
+   ],
+   "code": "erDiagram\n    CUSTOMERS ||--o{ ORDERS : places\n    ORDERS ||--|{ ORDER_ITEMS : contains\n    PRODUCTS ||--o{ ORDER_ITEMS : \"appears in\"\n    CUSTOMERS {\n        int id PK\n        text email\n    }\n    ORDERS {\n        int id PK\n        int customer_id FK\n        numeric total\n    }"
+  },
+  {
+   "h2": "Sådan læser du et ER-diagram",
+   "paragraphs": [
+    "Et diagram med 40 tabeller virker uoverskueligt i starten. Det hjælper at læse det i en fast rækkefølge:"
+   ],
+   "list": [
+    "Start med den centrale tabel, som regel den med flest streger, fx users, customers eller orders.",
+    "Følg én streg ad gangen, og læs den i begge retninger: én kunde har mange ordrer, hver ordre hører til præcis én kunde.",
+    "Tjek det inderste mærke: en cirkel betyder valgfri, så forvent NULL-værdier, og brug LEFT JOIN, når du forespørger på tværs af den.",
+    "Find koblingstabellerne: små tabeller med to fremmednøgler og ikke meget andet står for en mange til mange-relation.",
+    "Kig efter tabeller uden streger. Det er enten opslagstabeller, logs eller tabeller, hvis relationer aldrig blev erklæret som fremmednøgler."
+   ]
+  },
+  {
+   "h2": "Lav diagrammet ud fra en eksisterende database",
+   "paragraphs": [
+    "Alle diagramværktøjer, også DB Editor, bygger stregerne ud fra skemaets fremmednøglebegrænsninger. Du kan selv liste dem med disse forespørgsler, hvilket også er nyttigt til at tjekke, hvad et værktøj vil tegne. Forespørgslen til PostgreSQL bruger systemkataloget, fordi information_schema kun viser begrænsninger på tabeller, som din rolle ejer eller har en anden rettighed end SELECT på."
+   ],
+   "code": "-- PostgreSQL: alle fremmednøgler med deres definition\nSELECT conrelid::regclass  AS table_name,\n       confrelid::regclass AS referenced_table,\n       pg_get_constraintdef(oid) AS definition\nFROM pg_constraint\nWHERE contype = 'f'\nORDER BY 1;\n\n-- MySQL og MariaDB: fremmednøgler i den aktuelle database\nSELECT table_name, column_name,\n       referenced_table_name, referenced_column_name\nFROM information_schema.key_column_usage\nWHERE table_schema = DATABASE()\n  AND referenced_table_name IS NOT NULL\nORDER BY table_name;\n\n-- SQLite 3.16+: fremmednøgler i alle tabeller\nSELECT m.name AS table_name,\n       f.\"from\" AS column_name,\n       f.\"table\" AS referenced_table,\n       f.\"to\" AS referenced_column\nFROM sqlite_master AS m\nJOIN pragma_foreign_key_list(m.name) AS f\nWHERE m.type = 'table';"
+  },
+  {
+   "h2": "Når relationerne mangler",
+   "paragraphs": [
+    "Viser diagrammet bokse uden streger, har databasen sandsynligvis ingen fremmednøglebegrænsninger. Nogle ORM’er og frameworks holder kun relationerne i applikationskoden, MySQL-tabeller med den gamle MyISAM-motor kan ikke gemme fremmednøgler, og nogle teams udelader dem med vilje. I SQLite bliver begrænsningerne gemt og tegnet, men de håndhæves kun, når en forbindelse kører PRAGMA foreign_keys = ON, så dataene kan stadig indeholde brudte referencer.",
+    "For at få stregerne tilføjer du de manglende begrænsninger. Kig efter forældreløse rækker først, ellers fejler ALTER TABLE. SQLite kan ikke tilføje en fremmednøgle til en eksisterende tabel med ALTER TABLE; der opretter du en ny tabel med begrænsningen, kopierer dataene og bytter tabellerne. Lav den slags skemaændringer i en transaktion, og test dem først på en kopi, som forklaret i [sikker redigering af en produktionsdatabase](guide:edit-production-database-safely)."
+   ],
+   "code": "-- 1. Find forældreløse rækker: ordrer, hvis kunde ikke findes\nSELECT o.id, o.customer_id\nFROM orders AS o\nLEFT JOIN customers AS c ON c.id = o.customer_id\nWHERE o.customer_id IS NOT NULL\n  AND c.id IS NULL;\n\n-- 2. Tilføj begrænsningen (PostgreSQL, MySQL, MariaDB)\nALTER TABLE orders\n  ADD CONSTRAINT orders_customer_fk\n  FOREIGN KEY (customer_id) REFERENCES customers (id);"
+  },
+  {
+   "h2": "ER-diagrammet i DB Editor",
+   "paragraphs": [
+    "I DB Editor åbner du en forbindelse og skifter til ER-diagrammet. Appen læser skemaet, placerer alle tabeller automatisk og tegner hver fremmednøgle med kragefødder; fremmednøgler, der tillader NULL, tegnes som valgfri. Du zoomer med to fingre, trækker tabeller til et bedre sted (layoutet huskes), trykker på en tabel for at fremhæve dens relationer og bruger fokustilstand til kun at vise én tabel og dens naboer. Et skemafilter holder store databaser overskuelige.",
+    "Det er gratis at se diagrammet. Eksport som PNG eller PDF, til dokumentation eller en pull request, er en del af DB Editor Pro. Når du ved, hvordan tabellerne hænger sammen, bliver JOINs i vores [SQL-snydeark](guide:sql-cheat-sheet) meget nemmere at skrive. Vil du prøve det på en lokal fil først, så se, [hvordan du åbner en SQLite-fil på iPhone](guide:open-sqlite-file-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvad er et ER-diagram?",
+   "a": "Et entity relationship-diagram er et billede af en datamodel. I en database viser det tabeller som bokse med deres kolonner og nøgler og relationerne mellem tabellerne som streger, med symboler, der fortæller, hvor mange rækker på hver side der kan være forbundet."
+  },
+  {
+   "q": "Hvordan laver jeg et ER-diagram ud fra en eksisterende database?",
+   "a": "Forbind et værktøj, der læser skemaet, fx DB Editor på iPhone, iPad eller Mac, og åbn ER-diagramvisningen. Den bygger stregerne ud fra fremmednøglebegrænsningerne. Du kan også liste fremmednøglerne med SQL og skrive dem ned i et tekstformat som Mermaid."
+  },
+  {
+   "q": "Hvad betyder kragefodssymbolet?",
+   "a": "Den tregrenede kragefod betyder mange. En streg betyder én og en cirkel nul. Mærket tættest på tabellen er maksimum, det inderste minimum, så en cirkel med en kragefod læses som nul eller mange."
+  },
+  {
+   "q": "Hvorfor viser mit ER-diagram ingen relationer?",
+   "a": "Fordi databasen ingen fremmednøglebegrænsninger har. Diagramværktøjer kan kun tegne relationer, der er erklæret i skemaet. Tilføj begrænsningerne, efter du har ryddet op i forældreløse rækker, ellers forbliver relationerne usynlige."
+  },
+  {
+   "q": "Hvordan viser jeg en mange til mange-relation?",
+   "a": "Med en koblingstabel, der har to fremmednøgler, fx order_items med order_id og product_id. I diagrammet ses den som to en til mange-relationer, der mødes i koblingstabellen."
+  },
+  {
+   "q": "Hvad er forskellen på et ER-diagram og et databaseskema?",
+   "a": "Skemaet er selve definitionen i databasen: tabeller, kolonner, typer, nøgler og begrænsninger. ER-diagrammet er en visuel fremstilling af det med fokus på tabeller og deres relationer, så strukturen er nemmere at forstå med ét blik."
+  }
+ ]
+}

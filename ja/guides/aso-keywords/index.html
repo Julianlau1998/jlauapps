@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App Storeのキーワード（ASO）の選び方と検証</title>
+<meta name="description" content="App Storeの100文字のキーワード欄の仕組み、アプリ名とサブタイトルに入れるASOキーワードの選び方、変更の検証と順位の追跡方法を解説します。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/aso-keywords/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/aso-keywords/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/aso-keywords-app-store/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/palabras-clave-app-store-aso/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/mots-cles-app-store-aso/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/aso-keywords/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/aso-keywords/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="App Storeのキーワード（ASO）の選び方と検証">
+<meta property="og:description" content="App Storeの100文字のキーワード欄の仕組み、アプリ名とサブタイトルに入れるASOキーワードの選び方、変更の検証と順位の追跡方法を解説します。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/aso-keywords/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-aso-keywords.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6830901660">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "App Storeのキーワード（ASO）：アプリ名、サブタイトル、キーワード欄", "description": "App Storeの100文字のキーワード欄の仕組み、アプリ名とサブタイトルに入れるASOキーワードの選び方、変更の検証と順位の追跡方法を解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-11-10", "mainEntityOfPage": "https://jlauapps.com/ja/guides/aso-keywords/", "image": "https://jlauapps.com/assets/apps/connect-insights/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Connect Insights", "url": "https://jlauapps.com/ja/connect-insights/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "App Storeのキーワード（ASO）：アプリ名、サブタイトル、キーワード欄", "item": "https://jlauapps.com/ja/guides/aso-keywords/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "App Storeのキーワードは何文字まで？", "acceptedAnswer": {"@type": "Answer", "text": "キーワード欄はローカリゼーションごとに最大100文字です。アプリ名とサブタイトルはそれぞれ最大30文字です。"}}, {"@type": "Question", "name": "キーワード欄でカンマの後にスペースを入れるべき？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。カンマの後のスペースは何も足さずに文字数を消費します。キーワードはカンマだけで区切りましょう。"}}, {"@type": "Question", "name": "新しいバージョンなしでキーワードを変更できますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。キーワード欄、名前、サブタイトルはバージョンの一部なので、変更は次に提出して承認されたバージョンとともに反映されます。いつでも変更できるのはプロモーションテキストだけです。"}}, {"@type": "Question", "name": "App Storeの説明文は検索順位に影響しますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般にはしません。App Storeの検索は、アプリ名、サブタイトル、キーワード欄に加え、ダウンロード数や評価などのシグナルに基づきます。説明文とプロモーションテキストは、プロダクトページで人を納得させるためのもので、順位のためのものではありません。Google Playでは説明文も影響します。"}}, {"@type": "Question", "name": "アプリ名の単語をキーワード欄でも繰り返すべき？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。名前とサブタイトルの単語はすでにインデックスされていて、App Storeはそれをキーワードと組み合わせて検索フレーズを作ります。繰り返しても文字数の無駄になるだけです。"}}, {"@type": "Question", "name": "App Storeのキーワードはどのくらいの頻度で更新すべき？", "acceptedAnswer": {"@type": "Answer", "text": "どうせバージョンを出すときに合わせて更新しましょう。ただし、判断する前に各変更を少なくとも1、2週間は見てください。小さなリリースのたびにすべてを変えると、何が効いたのかわからなくなります。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f7cff">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/aso-keywords/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/aso-keywords-app-store/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/palabras-clave-app-store-aso/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/mots-cles-app-store-aso/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/aso-keywords/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Connect Insightsのガイド</p>
+    <h1>App Storeのキーワード（ASO）：アプリ名、サブタイトル、キーワード欄</h1>
+    <div class="guide-intro"><p>App Storeの検索は、主にローカリゼーションごとに自分で設定できる3つの欄で決まります。アプリ名（30文字）、サブタイトル（30文字）、そして非表示のキーワード欄（100文字）です。このわずかな文字数をうまく使うことがApp Store最適化（ASO）の核心です。どの検索にアプリが表示される可能性があるかは、そもそもここで決まるからです。</p><p>このガイドでは、各欄の仕組み、現実的に上位を狙えるキーワードの選び方、当て推量に頼らない変更の検証方法を説明します。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/connect-insights/icon.png" alt="Connect Insights app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/connect-insights/">Connect Insights: Analytics</a><p>アプリ開発者のためのASOと売上</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <section><h2>検索に使われる欄</h2><p>App Storeの掲載情報のローカリゼーションごとに、次の3つの欄が検索に使われます。</p><ul><li>アプリ名：最大30文字。誰にでも表示され、最も強いシグナル</li><li>サブタイトル：最大30文字。名前の下に表示</li><li>キーワード：最大100文字。ストアには表示されず、カンマで区切る</li></ul></section><section><h2>検索に効かないもの：説明文とプロモーションテキスト</h2><p>説明文と、その上に表示されるプロモーションテキスト（最大170文字）は、一般にApp Storeの検索順位には使われないので、キーワードを詰め込んでも効果はありません。それでも重要です。プロダクトページを開いた人は、ダウンロードするか決める前にそれを読むからです。Google Playは違い、説明文も検索に影響します。</p><p>プロモーションテキストは、新しいバージョンを提出しなくてもいつでも変更できる唯一のテキスト欄なので、セール、イベント、お知らせに便利です。またAppleでは、カスタムプロダクトページにキーワードを割り当てることもでき、特定の検索向けに作ったページをその検索で表示させられます。</p></section><section><h2>キーワード欄のルール</h2><p>キーワードはカンマで区切り、カンマの後にスペースを入れないでください。スペース1つで100文字のうち1文字を消費します。キーワード内のスペースは問題ありませんが、フレーズはたいてい単語に分けられます。App Storeは名前、サブタイトル、キーワードの単語を組み合わせて検索フレーズを作るからです。日本語は単語の間にスペースを入れないので、区切りたい語句はカンマで分けておきましょう。</p><p>名前やサブタイトルにすでにある単語は繰り返さないでください。すでにインデックスされているので、繰り返しても場所の無駄になるだけです。多くの場合、会社名やカテゴリー名も同様です。</p><p>権利を持たない商標、競合アプリの名前、有名人の名前は使わないでください。App Reviewでリジェクトされますし、定着するユーザーを連れてくることもめったにありません。</p><p>日本語のように特殊な文字を使う言語では、App Store Connectのカウンターを確認しましょう。見た目の文字数より早く上限に達することがあります。</p><p>キーワード、名前、サブタイトルはアプリのバージョンに属するので、変更できるのは新しいバージョンを提出するときだけです。</p></section><a class="guide-strip" href="/ja/connect-insights/"><img src="/assets/apps/connect-insights/icon.png" alt="" width="32" height="32" loading="lazy"><span>Connect Insightsならもっと簡単</span><b>詳しく見る →</b></a><section><h2>ローカリゼーションごとに独自の欄がある</h2><p>App Store Connectで追加した言語ごとに、名前、サブタイトル、キーワード欄がそれぞれあります。アプリの画面を一部しか翻訳していなくても、しっかり書いた日本語の掲載情報は、日本語の検索に対して英語のキーワードよりもはるかに大きな効果があります。</p><p>ストアによっては、追加のローカリゼーションも考慮されます。たとえば米国のストアは、英語（米国）に加えてスペイン語（メキシコ）のローカリゼーションもインデックスすると広く言われています。多くの開発者はこれを使って、2つ目のローカリゼーションで英語のキーワードを追加しています。Appleはどのストアでどの言語が使えるかを公開していますが、それぞれがどう重み付けされるかは正確には公表していません。おまけ程度に考えて保証とは思わず、どのローカリゼーションの内容も、実際に読む人にとって意味のあるものにしておきましょう。</p></section><section><h2>キーワードの選び方</h2><p>よいキーワードは3つの条件を満たします。人が検索していること、あなたのアプリがその答えとして本当にふさわしいこと、そして競合に勝てる見込みがあることです。</p><ul><li>自分がアプリをどう説明するかではなく、ユーザーが問題をどう表現するかから始める。<a href="/ja/guides/reply-to-app-store-reviews/">レビュー</a>やサポートメールは格好の情報源です。</li><li>自分でApp Storeを検索し、上位の結果を見る。どれも有名な大手アプリなら、小さなアプリはそこで苦戦します。</li><li>広い単語1つより、具体的なフレーズを選ぶ。検索数は少なくても上位に入れるロングテールの検索のほうが、ずっと下に埋もれる広い語句よりたいていダウンロードにつながります。</li><li>App Storeの検索候補を、人が入力する言葉のおおまかな目安として使う。Apple Adsを使っているなら、そこのキーワード候補でも検索語句ごとのおおよその人気度がわかります。</li><li>いちばん重要な語句を名前かサブタイトルに入れ、残りでキーワード欄を埋める。Webサイトの<a href="https://ranktutor.app/guides/title-tag-meta-description/">titleタグ</a>と同じ考え方で、最も大事な言葉は最も強い表示欄に入れます。</li></ul></section><section><h2>検証と追跡の方法</h2><p>一度に変えるのは1か所だけにし、時間をかけて見ましょう。新しいバージョンが公開されてから順位が落ち着くまで数日かかることがあるので、翌朝ではなく前後1週間で比べます。</p><p>重要な国ごとに自分のキーワードの順位を追い、App Analyticsの<a href="/ja/guides/app-store-connect-metrics/">インプレッションとコンバージョン率</a>もあわせて見ます。キーワードを残す価値があるのは、ダウンロードにつながるインプレッションをもたらす場合だけです。順位が高くても何ももたらさない語句は入れ替えましょう。</p><p>App Store Connectのプロダクトページの最適化では、アイコン、スクリーンショット、App プレビューを比較テストできます。名前、サブタイトル、キーワードはテストできないので、それらは変更前後の比較が現実的な方法です。</p></section><section><h2>Connect Insightsでキーワードを追跡する</h2><p><a class="app-mention" href="/ja/connect-insights/">Connect Insights</a>は、自動で見つけたキーワードについて、多くの国でのアプリの順位を表示します。アプリごとの可視性スコアとその推移、トップチャートでの順位もあわせて確認できます。最も重要なアプリのASOは無料です。</p><p>Connect Insights Proでは、すべてのアプリのASOに加え、すべてのローカリゼーションのタイトル、サブタイトル、キーワード欄への具体的な提案が得られます。どこで文字数を無駄にしているか、次にどの語句を試す価値があるかがわかります。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/connect-insights/icon.png" alt="Connect Insights app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/connect-insights/">Connect Insights: Analytics</a></h2>
+        <p>アプリの検索順位、次にやるべきこととその効果、ダウンロード数、収益、リアルタイムのサブスクリプションを確認。ASOはAPIキーなしで使えます。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/connect-insights/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>App Storeのキーワードは何文字まで？</summary><p>キーワード欄はローカリゼーションごとに最大100文字です。アプリ名とサブタイトルはそれぞれ最大30文字です。</p></details><details><summary>キーワード欄でカンマの後にスペースを入れるべき？</summary><p>いいえ。カンマの後のスペースは何も足さずに文字数を消費します。キーワードはカンマだけで区切りましょう。</p></details><details><summary>新しいバージョンなしでキーワードを変更できますか？</summary><p>いいえ。キーワード欄、名前、サブタイトルはバージョンの一部なので、変更は次に提出して承認されたバージョンとともに反映されます。いつでも変更できるのはプロモーションテキストだけです。</p></details><details><summary>App Storeの説明文は検索順位に影響しますか？</summary><p>一般にはしません。App Storeの検索は、アプリ名、サブタイトル、キーワード欄に加え、ダウンロード数や評価などのシグナルに基づきます。説明文とプロモーションテキストは、プロダクトページで人を納得させるためのもので、順位のためのものではありません。Google Playでは説明文も影響します。</p></details><details><summary>アプリ名の単語をキーワード欄でも繰り返すべき？</summary><p>いいえ。名前とサブタイトルの単語はすでにインデックスされていて、App Storeはそれをキーワードと組み合わせて検索フレーズを作ります。繰り返しても文字数の無駄になるだけです。</p></details><details><summary>App Storeのキーワードはどのくらいの頻度で更新すべき？</summary><p>どうせバージョンを出すときに合わせて更新しましょう。ただし、判断する前に各変更を少なくとも1、2週間は見てください。小さなリリースのたびにすべてを変えると、何が効いたのかわからなくなります。</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Connect Insights">
+    <img src="/assets/apps/connect-insights/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/ja/connect-insights/">Connect Insights</a>
+    <p>アプリ開発者のためのASOと売上</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/app-store-connect-metrics/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.png" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>App Store Connectの指標を解説：ユニット数、収益、コンバージョン率</h3>
+  <p>App Store Connectのインプレッション、プロダクトページの閲覧数、コンバージョン率、ユニット数、再ダウンロード、売上、収益の意味と、数字が食い違う理由を解説。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/reply-to-app-store-reviews/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.png" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>App Storeのレビューに返信する方法（例文付き）</h3>
+  <p>App Store Connectでレビューに返信する方法。適切なトーン、避けたいこと、バグ報告、機能の要望、怒ったレビューへの返信例文を紹介します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/app-store-connect-analytics-apps/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.png" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>App Storeの数字をいちばんよく見られるアプリは？</h3>
+  <p>Connect Insightsは売上、リアルタイムのサブスクリプション、ASOを1つのネイティブアプリで表示。Apple公式アプリ、Appfiguresなどと比較します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/aso-tools-for-indie-developers/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.png" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>小さなアプリビジネスに合うASOツールはどれ？</h3>
+  <p>Connect InsightsはApp Storeのキーワードを売上と並べてiPhone、iPad、Mac、Watchで追跡。Astro、AppTweak、Appfigures、App Radar、AppFollowと比較します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener">
+  <img src="/assets/apps/connect-insights/icon.png" alt="" width="40" height="40"><span><b>Connect Insights</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/ja/#contact">お問い合わせ</a><a href="/imprint/">運営者情報</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

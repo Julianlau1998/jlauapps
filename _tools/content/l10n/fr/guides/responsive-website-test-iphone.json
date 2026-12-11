@@ -1,0 +1,148 @@
+{
+ "source": "responsive-website-test-iphone",
+ "app": "code-editor",
+ "slug": "tester-site-responsive-iphone",
+ "title": "Tester un site responsive sur iPhone et iPad : checklist",
+ "description": "Testez un site responsive sur iPhone et iPad : balise viewport, media queries mobile first, largeurs téléphone, tablette et ordinateur, zones tactiles.",
+ "h1": "Comment tester un site responsive sur iPhone et iPad",
+ "intro": "La plupart des gens verront votre site d’abord sur un téléphone. Une page superbe sur un ordinateur portable peut quand même casser sur un écran de 390 pixels : texte trop petit, boutons trop serrés, une image qui pousse tout sur le côté. Le responsive design, c’est une seule page qui s’adapte à toutes les largeurs, et tester, c’est vérifier ces largeurs exprès.\n\nCe guide explique les bases qui rendent une page responsive, les largeurs à vérifier, un petit exemple de CSS mobile first et une checklist à parcourir avant de publier. Vous pouvez tout faire sur un iPhone ou un iPad.",
+ "sections": [
+  {
+   "h2": "Ce que veut vraiment dire responsive",
+   "paragraphs": [
+    "Une page responsive utilise un seul fichier HTML et un seul jeu de styles pour tous les écrans. Au lieu de largeurs fixes, la mise en page utilise des unités flexibles, des grilles qui changent de nombre de colonnes et des images qui rétrécissent avec leur conteneur. Les media queries du CSS passent à une autre mise en page dès que l’écran est assez large.",
+    "Tester, c’est s’intéresser à l’entre-deux, pas seulement aux trois tailles que vous aviez en tête. Une mise en page qui fonctionne à 390 et à 1280 pixels peut encore avoir l’air bizarre à 600. Vérifiez donc les largeurs courantes, puis rendez aussi l’aperçu plus étroit et plus large et regardez où les choses commencent à casser."
+   ]
+  },
+  {
+   "h2": "Commencez par la balise meta viewport",
+   "paragraphs": [
+    "Sans cette ligne dans le head de votre page, l’iPhone et l’iPad affichent la page en largeur d’ordinateur, environ 980 pixels, puis dézooment : tout paraît minuscule et vos media queries ne s’appliquent jamais. Elle a sa place sur chaque page, pas seulement dans index.html."
+   ],
+   "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+  },
+  {
+   "h2": "Mobile first avec des media queries min-width",
+   "paragraphs": [
+    "Écrivez d’abord les styles pour le plus petit écran, sans media query. Ajoutez ensuite des règles pour les écrans plus larges avec min-width. Ainsi, les téléphones reçoivent le CSS le plus simple, et chaque étape n’ajoute que ce dont un écran plus grand a besoin. Dans cet exemple, une grille de cartes a une colonne sur téléphone, deux sur tablette et trois sur ordinateur portable, où elle arrête aussi de s’élargir et reste centrée."
+   ],
+   "code": "/* Styles de base : téléphones */\n.cards {\n  display: grid;\n  gap: 1rem;\n  padding: 1rem;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n/* Tablettes et plus large */\n@media (min-width: 768px) {\n  .cards {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n/* Ordinateurs portables et plus large */\n@media (min-width: 1024px) {\n  .cards {\n    grid-template-columns: repeat(3, 1fr);\n    max-width: 1100px;\n    margin: 0 auto;\n  }\n}"
+  },
+  {
+   "h2": "Les largeurs à tester",
+   "paragraphs": [
+    "Les largeurs en CSS sont des pixels CSS, pas les pixels physiques de l’écran. Un iPhone dont l’écran fait 1179 pixels de large mesure environ 390 pixels CSS. Ces trois tailles couvrent la plupart des visiteurs ; vérifiez aussi le mode paysage, car un téléphone tourné devient soudain plus large que bien des points de rupture."
+   ],
+   "table": {
+    "head": [
+     "Taille",
+     "Largeur (px CSS)",
+     "À vérifier"
+    ],
+    "rows": [
+     [
+      "Téléphone",
+      "390",
+      "Une colonne, texte lisible, pas de défilement latéral, boutons faciles à toucher"
+     ],
+     [
+      "Téléphone en paysage",
+      "environ 844",
+      "Faible hauteur : en-têtes fixes et sections pleine hauteur peuvent masquer le contenu"
+     ],
+     [
+      "Tablette en portrait",
+      "820",
+      "La mise en page tablette s’active, pas de texte sur une colonne étiré sur toute la largeur"
+     ],
+     [
+      "Ordinateur portable",
+      "1280",
+      "Le contenu reste centré à une largeur raisonnable au lieu de coller à un bord"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les tailles d’aperçu dans Code Editor",
+   "paragraphs": [
+    "Dans Code Editor, l’aperçu de la page a un bouton rond de taille en bas à gauche. Il donne à la page la vraie largeur CSS de l’appareil choisi et la réduit pour qu’elle tienne dans l’espace disponible : vos media queries se comportent comme sur cet appareil. Toucher et faire défiler fonctionnent toujours dans la page réduite, et le bouton plein écran à côté vous donne plus de place. Le choix est conservé pour toutes les pages : passez une fois sur Tablette et continuez à travailler.",
+    "Si la console affiche une erreur après un changement de mise en page, touchez-la pour aller à la ligne. Le guide de la [console JavaScript sur iPhone](guide:javascript-console-iphone) explique les messages les plus courants."
+   ],
+   "list": [
+    "Adapter à l’espace (par défaut) : la page remplit la zone d’aperçu. Sur iPhone, ce choix s’appelle Téléphone, puisque l’aperçu a déjà la taille d’un téléphone.",
+    "Téléphone : 390 pixels de large, sur iPad et Mac.",
+    "Tablette : 820 × 1180.",
+    "Ordinateur : 1280 × 800.",
+    "Paysage : tourne le téléphone ou la tablette en mode paysage.",
+    "Recharger la page : charge de nouveau la page, par exemple pour relancer des animations ou des scripts."
+   ]
+  },
+  {
+   "h2": "Zones tactiles, texte et formulaires",
+   "paragraphs": [
+    "Sur un téléphone, le doigt remplace le pointeur de la souris, et le survol n’existe pas. Donnez aux boutons et aux liens au moins environ 44 pixels de haut et de large, et laissez de l’espace entre eux. Gardez le texte courant à environ 16 pixels ou plus. Les champs de formulaire demandent un soin particulier : quand un champ a une taille de police inférieure à 16 pixels, Safari sur iPhone zoome dans la page dès qu’on le touche, et le visiteur doit dézoomer à la main."
+   ],
+   "code": "input,\nselect,\ntextarea {\n  font-size: 16px;\n}\n\nbutton,\n.nav a {\n  min-height: 44px;\n  padding: 0.75rem 1rem;\n}"
+  },
+  {
+   "h2": "Trouver la cause du défilement latéral",
+   "paragraphs": [
+    "Si la page peut être déplacée sur le côté sur un téléphone, un élément est plus large que l’écran. Les suspects habituels : images et vidéos sans max-width: 100%, largeurs fixes comme width: 600px, mots ou URL très longs, tableaux et blocs de code, et éléments poussés dehors par des marges négatives.",
+    "Pour trouver le coupable rapidement, ajoutez un contour temporaire à chaque élément. Ajoutez la règle ci-dessous, regardez la taille téléphone dans l’aperçu et voyez quelle boîte dépasse à droite. Retirez-la ensuite."
+   ],
+   "code": "/* Temporaire : affiche chaque boîte */\n* {\n  outline: 1px solid red;\n}"
+  },
+  {
+   "h2": "Checklist avant de publier",
+   "paragraphs": [
+    "Parcourez cette liste en taille téléphone, tablette et ordinateur, et une fois en paysage. Utilisez du vrai contenu, pas du texte de remplissage : de vrais noms, de longs titres et de vraies images cassent des mises en page que de courts textes d’exemple cachent."
+   ],
+   "list": [
+    "La balise meta viewport est dans le head de chaque page.",
+    "Pas de défilement latéral à 390 pixels.",
+    "Le texte est lisible sans zoomer, et les lignes ne sont pas trop longues sur grand écran.",
+    "Boutons et liens font au moins environ 44 pixels et ne sont pas entassés.",
+    "Les champs de formulaire ont une taille de police d’au moins 16 pixels.",
+    "Les images rétrécissent et gardent leurs proportions.",
+    "La navigation fonctionne sans survol, par exemple avec un bouton de menu sur téléphone.",
+    "En paysage sur téléphone : rien d’important ne se cache derrière un en-tête fixe.",
+    "Mode sombre : si votre CSS le gère, passez l’appareil en mode sombre et vérifiez les couleurs.",
+    "La console n’affiche aucune erreur."
+   ]
+  },
+  {
+   "h2": "Après la publication : testez le site en ligne",
+   "paragraphs": [
+    "Une fois la page en ligne, par exemple sur [GitHub Pages](guide:publish-website-github-pages), ouvrez-la dans Safari sur votre iPhone et votre iPad et envoyez le lien à quelques personnes qui ont d’autres appareils. Les vrais navigateurs ajoutent leurs propres barres d’outils, qui prennent de la hauteur à la page.",
+    "Si vous avez un Mac, le mode de conception adaptative de Safari (dans le menu Développement) affiche la page dans de nombreuses tailles d’appareils, et l’inspecteur web permet d’examiner le CSS de n’importe quel élément. Avec un iPhone branché, Safari sur le Mac peut aussi inspecter la page ouverte sur le téléphone. Si vous débutez, le guide pour [coder en HTML sur iPad](guide:html-on-ipad) vous accompagne sur une première page complète."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment tester un site responsive sur mon iPhone ?",
+   "a": "Vérifiez que la page a la balise meta viewport, puis regardez-la en largeur téléphone, en paysage et dans des tailles plus grandes. Dans Code Editor, le bouton de taille de l’aperçu passe entre les largeurs téléphone, tablette et ordinateur, réduites pour tenir sur votre écran."
+  },
+  {
+   "q": "Quelles largeurs d’écran tester ?",
+   "a": "Un bon minimum : environ 390 pixels pour les téléphones, 820 pixels pour les tablettes en portrait et 1280 pixels pour les ordinateurs portables, plus le paysage sur téléphone. Essayez aussi les largeurs intermédiaires pour voir où la mise en page commence à casser."
+  },
+  {
+   "q": "Pourquoi ma page paraît-elle minuscule sur iPhone ?",
+   "a": "Très probablement, la balise meta viewport manque. Sans elle, l’iPhone affiche la page en largeur d’ordinateur puis dézoome, et les media queries pour petits écrans ne s’appliquent jamais."
+  },
+  {
+   "q": "Pourquoi Safari zoome-t-il quand je touche un champ de formulaire ?",
+   "a": "Safari sur iPhone zoome quand un input, un select ou un textarea a une taille de police inférieure à 16 pixels. Donnez aux champs de formulaire une taille de police d’au moins 16px, et le zoom disparaît."
+  },
+  {
+   "q": "Faut-il écrire le CSS en mobile first ou desktop first ?",
+   "a": "Le mobile first est en général plus simple : des styles de base pour les téléphones, puis des media queries min-width qui ajoutent colonnes et espacements pour les écrans plus grands. Les téléphones reçoivent le CSS le plus simple, et vous avez rarement à annuler des règles."
+  },
+  {
+   "q": "Un aperçu réduit vaut-il un vrai appareil ?",
+   "a": "Il utilise la largeur CSS de l’appareil : media queries et mise en page se comportent donc de la même façon. Un vrai navigateur ajoute tout de même ses barres d’outils et ses réglages de police, alors vérifiez aussi le site publié sur de vrais appareils."
+  }
+ ]
+}

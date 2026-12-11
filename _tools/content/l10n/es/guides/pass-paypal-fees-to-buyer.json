@@ -1,0 +1,182 @@
+{
+ "source": "pass-paypal-fees-to-buyer",
+ "app": "paypal-fee-calculator",
+ "slug": "repercutir-comision-paypal-comprador",
+ "title": "Repercutir la comisión de PayPal al comprador: fórmula",
+ "description": "Cuánto pedir para que te llegue el importe completo tras la comisión de PayPal: la fórmula inversa, ejemplos en euros y por qué sumar un 2,90 % no basta.",
+ "h1": "Cuánto cobrar para que te llegue el importe completo tras la comisión de PayPal",
+ "intro": "Para recibir un importe exacto después de la comisión de PayPal, divide en lugar de sumar: precio = (importe que quieres + tarifa fija) ÷ (1 − porcentaje). En España (2,90 % + 0,35 €) pides 103,35 € para quedarte con 100 €. Sumar el porcentaje al precio siempre se queda un poco corto, porque PayPal también cobra comisión sobre la comisión.\n\nFee Calculator For Paypal Fees lo hace en su modo Recibir: introduces lo que quieres que te quede y te dice cuánto pedir. Abajo tienes la fórmula, una tabla con valores listos y los errores que cuestan dinero a los vendedores.",
+ "sections": [
+  {
+   "h2": "La fórmula inversa",
+   "paragraphs": [
+    "PayPal cobra su porcentaje sobre el pago entero, incluida la parte que añadiste para cubrir la comisión. Por eso hay que calcular hacia atrás desde lo que quieres quedarte:"
+   ],
+   "code": "precio = (objetivo + tarifa fija) / (1 − porcentaje)\n\nEspaña: precio = (objetivo + 0,35) / 0,971",
+   "list": [
+    "Escribe el porcentaje en decimal: el 2,90 % es 0,029.",
+    "1 − 0,029 = 0,971.",
+    "Redondea el resultado hacia arriba al céntimo, para que nunca te falte un céntimo."
+   ]
+  },
+  {
+   "h2": "Por qué «importe + porcentaje» no funciona",
+   "paragraphs": [
+    "Imagina que quieres 100 € y sumas un 2,90 % y los 0,35 €: pides 103,25 €. PayPal cobra 2,90 % + 0,35 € sobre 103,25 €, es decir, 3,34 €, y te llegan 99,91 €. Los 9 céntimos que faltan son la comisión sobre la comisión.",
+    "En importes pequeños la diferencia es de unos céntimos; en importes grandes crece:"
+   ],
+   "table": {
+    "head": [
+     "Quieres",
+     "Sumando encima",
+     "Entonces recibes",
+     "Con la fórmula inversa",
+     "Entonces recibes"
+    ],
+    "rows": [
+     [
+      "50 €",
+      "51,80 €",
+      "49,95 €",
+      "51,86 €",
+      "50,01 €"
+     ],
+     [
+      "100 €",
+      "103,25 €",
+      "99,91 €",
+      "103,35 €",
+      "100,00 €"
+     ],
+     [
+      "250 €",
+      "257,60 €",
+      "249,78 €",
+      "257,83 €",
+      "250,00 €"
+     ],
+     [
+      "500 €",
+      "514,85 €",
+      "499,57 €",
+      "515,30 €",
+      "500,01 €"
+     ],
+     [
+      "1.000 €",
+      "1.029,35 €",
+      "999,15 €",
+      "1.030,23 €",
+      "1.000,00 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Valores listos para importes habituales",
+   "paragraphs": [
+    "Pagos nacionales por bienes y servicios, tarifas a diciembre de 2026, redondeados al céntimo hacia arriba. Puede haber un céntimo de diferencia por cómo redondea PayPal."
+   ],
+   "table": {
+    "head": [
+     "Quieres recibir (€)",
+     "Pide",
+     "Comisión de PayPal",
+     "Te llega"
+    ],
+    "rows": [
+     [
+      "20",
+      "20,96 €",
+      "0,96 €",
+      "20,00 €"
+     ],
+     [
+      "50",
+      "51,86 €",
+      "1,85 €",
+      "50,01 €"
+     ],
+     [
+      "100",
+      "103,35 €",
+      "3,35 €",
+      "100,00 €"
+     ],
+     [
+      "250",
+      "257,83 €",
+      "7,83 €",
+      "250,00 €"
+     ],
+     [
+      "500",
+      "515,30 €",
+      "15,29 €",
+      "500,01 €"
+     ],
+     [
+      "1.000",
+      "1.030,23 €",
+      "30,23 €",
+      "1.000,00 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Los compradores de fuera del EEE necesitan otra cifra",
+   "paragraphs": [
+    "Si el comprador vive fuera del Espacio Económico Europeo, la tarifa es más alta y la fórmula inversa tiene que usarla. Desde el Reino Unido la tarifa es del 4,19 % + 0,35 €: para quedarte con 100 € pides 104,74 €. Desde EE. UU., Canadá u otros mercados es del 4,89 % + 0,35 €: pides 105,51 €.",
+    "Si además el pago se tiene que convertir a euros, el tipo de cambio de PayPal incluye un margen (un 3,0 % sobre el tipo base en los casos que detalla su página de tarifas) que la fórmula de arriba no cubre. Fijar el precio en la divisa del comprador o mantener el saldo en esa divisa evita la sorpresa. Tienes la lista completa de recargos en nuestra [guía de comisiones de PayPal](guide:paypal-fees-calculator)."
+   ]
+  },
+  {
+   "h2": "¿Se puede repercutir la comisión?",
+   "paragraphs": [
+    "Entre particulares, simplemente forma parte del precio que acordáis. Dilo claramente, por ejemplo «51,86 € por PayPal con bienes y servicios, o 50 € por transferencia o Bizum», para que el comprador elija.",
+    "Para empresas depende de dónde vendas. En la UE están prohibidos los recargos por pagar con transferencia, domiciliación y las tarjetas de consumo más comunes. Para otros medios de pago, la ley española de consumidores (artículo 60 ter del texto refundido de la Ley General para la Defensa de los Consumidores y Usuarios) prohíbe cobrar cargos que superen el coste que el propio medio de pago le supone al empresario. Las condiciones de PayPal también fijan reglas. La mayoría de tiendas evitan la cuestión e incluyen el coste de cobro en sus precios."
+   ]
+  },
+  {
+   "h2": "No te pases a Amigos y familiares para ahorrar la comisión",
+   "paragraphs": [
+    "Algunos compradores proponen enviar el dinero como Amigos y familiares porque es gratis. En una compra eso elimina la Protección del Comprador de PayPal, y las normas de PayPal dicen que los pagos personales no son para comprar cosas. Si eres el comprador, el riesgo es tuyo; si eres el vendedor, el comprador podría pedir después un reembolso a través de su tarjeta. Nuestra guía sobre [Amigos y familiares frente a Bienes y servicios](guide:paypal-friends-and-family-vs-goods-and-services) explica la diferencia."
+   ]
+  },
+  {
+   "h2": "Encuentra el precio correcto con Fee Calculator",
+   "paragraphs": [
+    "En Fee Calculator cambias a Recibir, escribes el importe que quieres y la app te dice cuánto pedir, con la comisión desglosada en porcentaje, tarifa fija y conversión de divisas. Elige tu mercado y de dónde es el comprador, y el recargo internacional queda incluido. Con un toque compartes el resultado, por ejemplo como solicitud de pago para el comprador.",
+    "Para quien quiere fijar bien sus precios, la calculadora de beneficios muestra beneficio, margen y el precio mínimo para tu objetivo, después del coste del artículo, el envío y las comisiones. Si vendes como autónomo o empresa, [incluye también el IVA en tus precios](guide:calculate-vat). La calculadora de beneficios, la exportación CSV, la ausencia de anuncios y el color del tema a tu gusto forman parte de Fee Calculator Pro.",
+    "Ni esta guía ni la app están afiliadas a PayPal. Tarifas de las páginas de tarifas publicadas por PayPal España, a diciembre de 2026."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuánto tengo que pedir para recibir 100 € por PayPal?",
+   "a": "Pide 103,35 €. PayPal se queda 3,35 € (2,90 % + 0,35 €) y te llegan 100 €. La fórmula es (100 € + 0,35 €) ÷ 0,971, redondeada al céntimo hacia arriba."
+  },
+  {
+   "q": "¿Cuánto pido para recibir 50 €?",
+   "a": "Pide 51,86 €. La comisión es de 1,85 € y te llegan 50,01 €."
+  },
+  {
+   "q": "¿Por qué no puedo sumar simplemente un 2,90 % al precio?",
+   "a": "Porque PayPal cobra su porcentaje sobre el pago entero, incluida la parte que has añadido. Si a 100 € les sumas el 2,90 % y los 0,35 €, pides 103,25 € y solo te llegan 99,91 €."
+  },
+  {
+   "q": "¿Cuál es la fórmula para cubrir la comisión de PayPal?",
+   "a": "Precio = (importe objetivo + tarifa fija) ÷ (1 − porcentaje en decimal). En España, eso es (objetivo + 0,35) ÷ 0,971."
+  },
+  {
+   "q": "¿Puede una tienda cobrar un recargo por pagar con PayPal?",
+   "a": "En la UE están prohibidos los recargos por transferencia, domiciliación y tarjetas de consumo comunes. Para otros medios, en España el recargo no puede superar el coste real que soporta el empresario, y las condiciones de PayPal también ponen límites. Por eso la mayoría de tiendas incluyen el coste de cobro en sus precios."
+  },
+  {
+   "q": "¿Hay una app que calcule cuánto pedir?",
+   "a": "Sí. En Fee Calculator For Paypal Fees para iPhone y iPad introduces el importe que quieres recibir y la app te dice cuánto pedir, con los recargos internacionales incluidos."
+  }
+ ]
+}

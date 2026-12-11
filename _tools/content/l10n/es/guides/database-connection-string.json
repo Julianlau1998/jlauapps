@@ -1,0 +1,229 @@
+{
+ "source": "database-connection-string",
+ "app": "dbeditor",
+ "slug": "cadena-de-conexion-base-de-datos",
+ "title": "Cadena de conexión a base de datos: el formato URL explicado",
+ "description": "Cadenas de conexión explicadas: formato URL para PostgreSQL, MySQL y SQLite, contraseñas con caracteres especiales codificadas, parámetros y ejemplos.",
+ "h1": "Cadenas de conexión a bases de datos: cómo se construye la URL",
+ "intro": "Una cadena de conexión a una base de datos es una URL con la forma esquema://usuario:contraseña@host:puerto/basededatos?parámetro=valor, por ejemplo postgresql://app:secret@db.example.com:5432/shop?sslmode=require. El esquema indica el tipo de base de datos (postgresql, mysql, sqlite), y los caracteres especiales del usuario o la contraseña, como @, : o #, se tienen que codificar con porcentaje: p@ss pasa a ser p%40ss.\n\nProveedores como Supabase, Neon o PlanetScale te dan esta URL lista para copiar, y DB Editor: Base de datos SQL convierte una URL pegada en una conexión guardada en iPhone, iPad y Mac. Esta guía desmonta la URL pieza a pieza, muestra los formatos para PostgreSQL, MySQL y SQLite, cómo codificar contraseñas y qué parámetros importan.",
+ "sections": [
+  {
+   "h2": "Las partes de una URL de conexión",
+   "table": {
+    "head": [
+     "Parte",
+     "Ejemplo",
+     "Notas"
+    ],
+    "rows": [
+     [
+      "Esquema",
+      "`postgresql://`",
+      "postgres:// también vale; mysql://, mariadb://, sqlite://"
+     ],
+     [
+      "Usuario",
+      "`app`",
+      "El rol o usuario de la base de datos"
+     ],
+     [
+      "Contraseña",
+      "`secret`",
+      "Tras dos puntos; codifica con porcentaje los caracteres especiales"
+     ],
+     [
+      "Host",
+      "`db.example.com`",
+      "Nombre o IP; IPv6 entre corchetes, como [2001:db8::1]"
+     ],
+     [
+      "Puerto",
+      "`5432`",
+      "Opcional; por defecto 5432 (PostgreSQL) y 3306 (MySQL)"
+     ],
+     [
+      "Base de datos",
+      "`shop`",
+      "Tras la barra; en SQLite, la ruta del archivo"
+     ],
+     [
+      "Parámetros",
+      "`?sslmode=require`",
+      "Tras un signo de interrogación, unidos con &"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ejemplos para PostgreSQL, MySQL y SQLite",
+   "paragraphs": [
+    "La biblioteca cliente de PostgreSQL acepta además varios hosts separados por comas y ajustes como connect_timeout o application_name como parámetros. MySQL sigue el mismo patrón; su opción de TLS se llama ssl-mode. SQLite no tiene servidor, así que la URL solo indica un archivo; cómo abrir ese archivo directamente lo explicamos en la guía para [abrir un archivo SQLite en el iPhone](guide:open-sqlite-file-iphone)."
+   ],
+   "code": "# PostgreSQL\npostgresql://app:secret@db.example.com:5432/shop?sslmode=require\n\n# MySQL / MariaDB\nmysql://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED\n\n# SQLite (estilo SQLAlchemy: tres barras ruta relativa, cuatro absoluta)\nsqlite:///data/shop.db\nsqlite:////var/lib/app/shop.db"
+  },
+  {
+   "h2": "Caracteres especiales en las contraseñas",
+   "paragraphs": [
+    "La URL usa @, :, /, ?, # y & como separadores. Si alguno aparece en tu contraseña, el parser corta la URL por el sitio equivocado: una @ en la contraseña hace que el resto parezca el host, y una # inicia un fragmento y descarta todo lo que viene detrás. Sustituye esos caracteres por su código de porcentaje. Las letras, los dígitos, el guion, el punto, el guion bajo y la virgulilla pueden quedarse como están."
+   ],
+   "table": {
+    "head": [
+     "Carácter",
+     "Codificado"
+    ],
+    "rows": [
+     [
+      "@",
+      "`%40`"
+     ],
+     [
+      ":",
+      "`%3A`"
+     ],
+     [
+      "/",
+      "`%2F`"
+     ],
+     [
+      "?",
+      "`%3F`"
+     ],
+     [
+      "#",
+      "`%23`"
+     ],
+     [
+      "&",
+      "`%26`"
+     ],
+     [
+      "=",
+      "`%3D`"
+     ],
+     [
+      "%",
+      "`%25`"
+     ],
+     [
+      "+",
+      "`%2B`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Codificar una contraseña con código",
+   "paragraphs": [
+    "Si puedes evitarlo, no codifiques a mano. Las dos líneas de abajo convierten p@ss:w/rd#1 en p%40ss%3Aw%2Frd%231. En Python, pon safe como cadena vacía para que también se codifique la barra; encodeURIComponent de JavaScript ya lo hace. Puedes ejecutar las líneas de Python en tu móvil siguiendo nuestra guía para [ejecutar Python en el iPhone](guide:run-python-on-iphone)."
+   ],
+   "code": "# Python\nfrom urllib.parse import quote\npassword = quote(\"p@ss:w/rd#1\", safe=\"\")   # p%40ss%3Aw%2Frd%231\nurl = f\"postgresql://app:{password}@db.example.com:5432/shop?sslmode=require\"\n\n// JavaScript\nconst password = encodeURIComponent(\"p@ss:w/rd#1\"); // p%40ss%3Aw%2Frd%231\nconst url = `postgresql://app:${password}@db.example.com:5432/shop?sslmode=require`;"
+  },
+  {
+   "h2": "Parámetros que conviene conocer",
+   "table": {
+    "head": [
+     "Parámetro",
+     "Base de datos",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`sslmode=require`",
+      "PostgreSQL",
+      "Cifra; verify-full comprueba también el certificado"
+     ],
+     [
+      "`sslrootcert=…`",
+      "PostgreSQL",
+      "Ruta al certificado de la CA para la verificación"
+     ],
+     [
+      "`connect_timeout=10`",
+      "PostgreSQL",
+      "Segundos de espera para la conexión"
+     ],
+     [
+      "`application_name=…`",
+      "PostgreSQL",
+      "Nombre que aparece en pg_stat_activity"
+     ],
+     [
+      "`ssl-mode=REQUIRED`",
+      "MySQL",
+      "Cifra; VERIFY_IDENTITY comprueba también el certificado"
+     ],
+     [
+      "`channel_binding=require`",
+      "PostgreSQL",
+      "Vincula el inicio de sesión a la conexión TLS (lo usa Neon)"
+     ],
+     [
+      "`mode=ro`",
+      "SQLite (URI file:)",
+      "Abre el archivo en solo lectura"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Variantes de frameworks y drivers",
+   "paragraphs": [
+    "Muchas herramientas leen la URL de una variable de entorno llamada DATABASE_URL, pero algunas esperan su propia variante. JDBC antepone jdbc: y suele recibir el usuario y la contraseña como parámetros. SQLAlchemy añade el driver tras un signo más. La URL de SQLite en Prisma empieza por file:. El transaction pooler de Supabase necesita desactivar los prepared statements, algo que Prisma hace con pgbouncer=true en la URL."
+   ],
+   "code": "# JDBC (Java, Kotlin): credenciales como parámetros\njdbc:postgresql://db.example.com:5432/shop?user=app&password=secret&sslmode=require\njdbc:mysql://db.example.com:3306/shop?user=app&password=secret&sslMode=REQUIRED\n\n# SQLAlchemy (Python): driver tras un signo más\npostgresql+psycopg://app:secret@db.example.com:5432/shop\nmysql+pymysql://app:secret@db.example.com:3306/shop\n\n# Prisma: archivo SQLite relativo al esquema\nfile:./dev.db"
+  },
+  {
+   "h2": "Dónde encontrar tu cadena de conexión",
+   "list": [
+    "Supabase: haz clic en Connect en tu proyecto; para una app cliente, copia la cadena del session pooler.",
+    "Neon: haz clic en Connect en la consola y elige rama, base de datos y rol.",
+    "PlanetScale: crea una contraseña en la página Connect; solo se muestra una vez.",
+    "Railway: la pestaña Variables de tu servicio de base de datos, como DATABASE_PUBLIC_URL o MYSQL_PUBLIC_URL para acceder desde fuera, una vez activada la red pública.",
+    "AWS RDS y DigitalOcean: no siempre hay una URL lista; constrúyela con el endpoint, el puerto, el usuario y la base de datos que muestra la consola."
+   ]
+  },
+  {
+   "h2": "Errores frecuentes",
+   "list": [
+    "Una @ o una # sin codificar en la contraseña. Codifícala o cambia la contraseña por una sin caracteres especiales.",
+    "Marcadores sin sustituir, como [YOUR-PASSWORD] de Supabase. Quita también los corchetes.",
+    "El puerto equivocado para un pooler: Supabase usa el 5432 para el modo sesión y el 6543 para el modo transacción.",
+    "sslmode escrito para MySQL o ssl-mode para PostgreSQL. Cada base de datos tiene su propio nombre para la opción.",
+    "Una cadena de conexión subida a Git. Guárdala en una variable de entorno o en un gestor de secretos."
+   ]
+  },
+  {
+   "h2": "Pegar una URL en DB Editor",
+   "paragraphs": [
+    "En DB Editor, crea una conexión nueva y elige «Conexión desde URL». La app lee URL postgres://, postgresql://, mysql://, mariadb://, JDBC y de estilo SQLAlchemy, rellena host, puerto, usuario y base de datos y convierte sslmode o ssl-mode en el ajuste de cifrado correspondiente. Una URL sqlite:/// cambia el formulario a SQLite; después eliges el propio archivo en el diálogo de Archivos. La contraseña se guarda en el Llavero al guardar. DB Editor se apaña incluso con muchas contraseñas sin codificar, pero otras herramientas no, así que codificarlas sigue siendo un buen hábito.",
+    "Una vez conectado, recorres las tablas, ejecutas SQL y editas filas viendo antes el SQL generado, y las conexiones de producción se abren en solo lectura. Las conexiones ilimitadas, los túneles SSH, los gráficos y paneles, la exportación de resultados y la sincronización con iCloud forman parte de DB Editor Pro. Tienes los detalles de cada proveedor en nuestras guías de [Supabase](guide:supabase-on-iphone), [PostgreSQL](guide:connect-postgresql-iphone) y [MySQL](guide:mysql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué es una cadena de conexión a una base de datos?",
+   "a": "Una sola línea con todo lo necesario para conectarse: tipo, usuario, contraseña, host, puerto, base de datos y opciones, normalmente como una URL del estilo postgresql://usuario:contraseña@host:5432/basededatos?sslmode=require."
+  },
+  {
+   "q": "¿Cómo pongo una contraseña con @ en una cadena de conexión?",
+   "a": "Codifícala con porcentaje: @ pasa a ser %40, así que p@ss queda como p%40ss. Codifica también :, /, ?, #, & y %."
+  },
+  {
+   "q": "¿Qué formato tiene una cadena de conexión de PostgreSQL?",
+   "a": "postgresql://usuario:contraseña@host:puerto/basededatos?parámetro=valor. postgres:// también vale, y el puerto por defecto es el 5432."
+  },
+  {
+   "q": "¿Qué formato tiene una cadena de conexión de MySQL?",
+   "a": "mysql://usuario:contraseña@host:puerto/basededatos, con ssl-mode=REQUIRED o algo más estricto como parámetro para TLS. El puerto por defecto es el 3306."
+  },
+  {
+   "q": "¿Cómo se escribe una cadena de conexión de SQLite?",
+   "a": "Depende de la herramienta: SQLAlchemy usa sqlite:///relativa.db y sqlite:////ruta/absoluta.db, Prisma usa file:./dev.db, y los nombres de archivo URI del propio SQLite son del tipo file:data.db?mode=ro."
+  },
+  {
+   "q": "¿Puedo pegar una cadena de conexión en una app de iPhone?",
+   "a": "Sí. DB Editor convierte una URL postgres://, mysql://, mariadb:// o JDBC pegada en una conexión guardada en iPhone, iPad y Mac, y guarda la contraseña en el Llavero."
+  }
+ ]
+}

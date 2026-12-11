@@ -1,0 +1,146 @@
+{
+ "source": "run-python-on-iphone",
+ "app": "python-editor",
+ "slug": "run-python-on-iphone",
+ "title": "iPhone・iPadでPythonを実行する方法（無料）",
+ "description": "iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。",
+ "h1": "iPhoneとiPadでPythonを実行する方法（オフライン）",
+ "intro": "iPhoneやiPadでPythonを実行するには、Python Editorのように独自のPythonインタプリタを持つアプリを使います。スクリプトを書いてワンタップで実行すれば、出力がコンソールに表示されます。オフラインでも動き、費用もかかりません。パソコンのように、iOSにPythonをシステム全体にインストールすることはできません。\n\nこうしたアプリがあれば、電車の中でも、授業中でも、Wi-Fiのない場所でも、iPhoneやiPadで本物のPython 3のコードを書いて実行できます。\n\nこのガイドでは、その仕組みを説明し、input()を使った最初のスクリプトを書き、ファイルからデータを読み込み、numpyとmatplotlibでグラフを描くところまで進みます。",
+ "sections": [
+  {
+   "h2": "3ステップで最初のPythonスクリプトを実行",
+   "list": [
+    "ステップ1：Python Editorをインストールします。Pythonの実行は無料で、アカウントも不要です。",
+    "ステップ2：新しいファイルを作るか、20の内蔵サンプルの1つを開き、print(\"Hello\")と入力します。",
+    "ステップ3：ワンタップで実行します。出力はコンソールに表示され、エラーがあれば行番号とヒントが表示されます。"
+   ]
+  },
+  {
+   "h2": "iPhoneでPythonが動く仕組み",
+   "paragraphs": [
+    "アプリは独自のPythonインタプリタを持つことができます。端末上で動くなら、コードがサーバーを必要とすることはなく、実行に通信も要りません。",
+    "Python Editorはこの仕組みで動いています。Python 3がアプリの中で直接、オフラインでも、アカウントなしで動きます。print()とinput()はターミナルのようなコンソールで使え、エラーには行番号と、何が起きたのかをやさしく説明するヒントが付きます。"
+   ]
+  },
+  {
+   "h2": "input()を使った最初のスクリプト",
+   "paragraphs": [
+    "始めるなら、対話型のプログラムがいちばんです。このプログラムは名前といくつかの点数を尋ね、平均を表示します。何も入力せずに確定すると終了します。"
+   ],
+   "code": "name = input(\"Your name: \")\nscores = []\n\nwhile True:\n    entry = input(\"Score (leave empty to finish): \")\n    if entry == \"\":\n        break\n    scores.append(float(entry))\n\nif scores:\n    average = sum(scores) / len(scores)\n    print(f\"{name}, your average is {average:.1f}\")\nelse:\n    print(\"No scores entered.\")",
+   "list": [
+    "input()は常にテキストを返すので、float(entry)で数値に変換します。",
+    "while Trueのループは、breakに到達するまで繰り返します。",
+    "f文字列の:.1fで、小数点以下1桁を表示します。"
+   ]
+  },
+  {
+   "h2": "プロジェクトのファイルを読み込む",
+   "paragraphs": [
+    "実際のプログラムはデータを扱うことがよくあります。スクリプトの隣にdata.csvというファイルを置き、1行目に見出し行name,points、その後にAda,42のように1人1行ずつ書きます。標準ライブラリのcsvモジュールが、それを辞書として読み込みます。"
+   ],
+   "code": "import csv\n\nwith open(\"data.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\nfor row in rows:\n    print(row[\"name\"], row[\"points\"])\n\nbest = max(rows, key=lambda row: int(row[\"points\"]))\nprint(\"Top score:\", best[\"name\"])",
+   "list": [
+    "Python Editorでは、フォルダがそれぞれファイル一覧とタブを持つ1つのプロジェクトになります。",
+    "プログラムは自分のフォルダにあるdata.csvなどのファイルを読み込み、自作のモジュールをimportできます。",
+    "「ファイル」AppやiCloud Driveのフォルダを、その場所のまま開けます。"
+   ]
+  },
+  {
+   "h2": "使えるライブラリ",
+   "paragraphs": [
+    "標準ライブラリはすべて使えます。math、random、csv、json、datetime、collections、reなどです。さらにPython Editorにはnumpyとmatplotlibが入っているので、配列の計算やグラフの描画もオフラインでできます。pandas、scipy、sympyなどほかのパッケージは、最初にimportしたときにダウンロードされます。そのときだけインターネット接続が必要です。",
+    "PyPIのすべてのパッケージがスマホで動くわけではありません。デスクトップのウインドウ、ハードウェアへのアクセス、動作中のサーバーを必要とするライブラリは、たいてい使えません。"
+   ]
+  },
+  {
+   "h2": "iPadでnumpyとmatplotlib",
+   "paragraphs": [
+    "このスクリプトは200個の点でサインとコサインを計算し、2本の曲線を描きます。Python Editorでは、グラフがコンソールにそのまま表示されます。各手順をグラフの隣で説明したいなら、[iPadのJupyterノートブック](guide:jupyter-notebook-on-ipad)を試してみましょう。"
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2 * np.pi, 200)\nplt.plot(x, np.sin(x), label=\"sin(x)\")\nplt.plot(x, np.cos(x), label=\"cos(x)\")\nplt.legend()\nplt.title(\"Sine and cosine\")\nplt.show()"
+  },
+  {
+   "h2": "エラーメッセージを理解する",
+   "paragraphs": [
+    "何か問題が起きると、Pythonはトレースバックを表示します。下から読みましょう。最後の行にエラーの種類と何が起きたかが書かれ、その上の行がどこで起きたかを示します。初心者がいちばんよく見るのは次のエラーです。"
+   ],
+   "table": {
+    "head": [
+     "エラー",
+     "よくある意味"
+    ],
+    "rows": [
+     [
+      "SyntaxError",
+      "コロン、括弧、引用符の書き忘れ"
+     ],
+     [
+      "IndentationError",
+      "ブロック内の行のインデントがそろっていない"
+     ],
+     [
+      "NameError",
+      "名前のタイプミス、または値を入れる前に使った変数"
+     ],
+     [
+      "ValueError",
+      "たとえばfloat(\"abc\")のように、数値でないテキスト"
+     ],
+     [
+      "FileNotFoundError",
+      "ファイルが思っているフォルダにない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "タッチ画面でPythonを入力するコツ",
+   "paragraphs": [
+    "Pythonではインデントが文法の一部なので、スマホでは良いエディタが重要です。Python Editorはコロンの後に自動でインデントし、括弧や引用符を閉じ、キーボードの上にはTab、記号、if、for、def、classなどのビルディングブロックが並ぶバーがあります。iPadで外付けキーボードを使えば、キーボードショートカットも使えます。"
+   ]
+  },
+  {
+   "h2": "練習にぴったりの小さなプロジェクト",
+   "paragraphs": [
+    "いちばん早く上達する方法は、自分が本当に使いたい小さなプログラムを作ることです。スマホでの短い時間はそれに向いています。数行書いて、実行して、次のエラーを直す。Python Editorには出発点になる20のサンプルがあり、数当てゲーム、じゃんけん、素数、JSONのクイズなどが含まれています。どれも自分のファイルとして書き換えられます。絵を描くのが好きなら、[Pythonのturtleのサンプル](guide:python-turtle-examples)から始めましょう。ほかにもこんなアイデアがあります。"
+   ],
+   "list": [
+    "金額と人数を尋ねる割り勘計算",
+    "randomモジュールで単語をランダムに出す単語帳",
+    "datetimeモジュールを使った次の休みまでのカウントダウン",
+    "自分のCSVデータ用の小さな統計スクリプト"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneでPythonスクリプトを実行するには？",
+   "a": "Python Editorのように独自のPythonインタプリタを持つアプリをインストールし、.pyファイルを開くか書いて、ワンタップで実行します。出力はコンソールに表示され、オフラインでも動きます。"
+  },
+  {
+   "q": "インターネットなしでiPhoneでPythonを実行できますか？",
+   "a": "はい。Python Editorは、標準ライブラリ、numpy、matplotlibを含むPython 3を端末上で実行します。pandasなどの追加パッケージだけは、最初のimportでダウンロードするときに一度だけ接続が必要です。"
+  },
+  {
+   "q": "iPhoneにPythonをインストールできますか？",
+   "a": "iOSでは許可されていないため、パソコンのようにシステム全体のプログラムとしてはインストールできません。その代わりにアプリが独自のインタプリタを持っています。Python Editorには、標準ライブラリ、numpy、matplotlib付きのPython 3が入っています。"
+  },
+  {
+   "q": "iPadでpandasは使えますか？",
+   "a": "Python Editorでは、プログラムが最初にimportしたときにpandasがダウンロードされます。その後はパソコンと同じように使えます。"
+  },
+  {
+   "q": "パッケージのインストールにpipは必要ですか？",
+   "a": "いいえ。Python Editorでは、pandas、scipy、sympyなどのパッケージは、プログラムが最初にimportしたときに自動でダウンロードされます。PyPIのすべてのパッケージが使えるわけではなく、特にデスクトップのウインドウやハードウェアへのアクセスが必要なものは使えません。"
+  },
+  {
+   "q": "iPhoneでinput()は使えますか？",
+   "a": "はい。Python Editorでは、input()はパソコンのターミナルと同じように、コンソールで答えを求めます。"
+  },
+  {
+   "q": "Python Editorは無料ですか？",
+   "a": "はい。Pythonの実行、パッケージ、ノートブック、サンプル、学習に必要なものはすべて無料です。Proでは、AIアシスタント、iCloud同期、広告なしなどの便利な機能が、月額または年額のサブスクリプションで加わります。"
+  }
+ ]
+}

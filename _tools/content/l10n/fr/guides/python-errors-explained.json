@@ -1,0 +1,183 @@
+{
+ "source": "python-errors-explained",
+ "app": "python-editor",
+ "slug": "erreurs-python-expliquees",
+ "title": "Messages d’erreur Python expliqués aux débutants",
+ "description": "Les messages d’erreur Python expliqués : lire un traceback et corriger SyntaxError, NameError, TypeError, KeyError et les autres erreurs fréquentes.",
+ "h1": "Les messages d’erreur Python expliqués aux débutants",
+ "intro": "Tous les programmeurs Python voient des messages d’erreur chaque jour. Les débutants en voient simplement plus. Python vous dit assez précisément ce qui ne va pas et où, à condition de savoir le lire.\n\nCe guide vous montre comment lire un traceback, puis passe en revue les erreurs que vous rencontrerez le plus souvent, chacune avec sa cause, un exemple typique et la correction. Un tableau récapitulatif les reprend toutes à la fin.",
+ "sections": [
+  {
+   "h2": "Comment lire un traceback",
+   "paragraphs": [
+    "Quand un programme s’arrête sur une erreur, Python affiche un traceback. Lisez-le de bas en haut : la dernière ligne indique le type d’erreur et un court message. Les lignes au-dessus montrent où elle s’est produite : le fichier, le numéro de ligne et la ligne de code elle-même. Si des fonctions s’appellent entre elles, le traceback liste chaque étape, et celle du bas est l’endroit où l’erreur a fini par se produire.",
+    "Ce petit programme plante parce que la liste est vide :"
+   ],
+   "list": [
+    "La dernière ligne dit ZeroDivisionError: division by zero. C’est ce qui ne va pas.",
+    "Juste au-dessus, line 2 in average pointe vers return sum(values) / len(values). C’est l’endroit.",
+    "Plus haut, line 5 montre l’appel print(average(scores)) qui y a mené. La vraie cause, une liste vide, se trouve souvent sur une ligne antérieure à celle qui plante."
+   ],
+   "code": "def average(values):\n    return sum(values) / len(values)\n\nscores = []\nprint(average(scores))"
+  },
+  {
+   "h2": "SyntaxError et IndentationError",
+   "paragraphs": [
+    "Ces deux-là apparaissent avant même que votre programme démarre : Python ne comprend pas le code. Une SyntaxError signifie généralement qu’il manque les deux-points après if, for, while, def ou class, qu’une parenthèse n’a jamais été fermée ou qu’un guillemet n’a pas son partenaire. Les versions récentes de Python le disent assez clairement, par exemple SyntaxError: expected ':' ou '(' was never closed. Parfois, le numéro de ligne pointe vers la ligne qui suit l’erreur. Dans ce cas, regardez une ligne plus haut.",
+    "Une IndentationError signifie que les lignes d’un bloc ne sont pas indentées de façon cohérente : expected an indented block après les deux-points, ou unexpected indent sur une ligne qui ne devrait pas être indentée. Utilisez quatre espaces par niveau et ne mélangez jamais tabulations et espaces. Du code correct ressemble à ceci :"
+   ],
+   "code": "age = 15\n\nif age >= 13:\n    print(\"Welcome!\")\n    print(\"You can join the club.\")\nelse:\n    print(\"Sorry, you're too young.\")"
+  },
+  {
+   "h2": "NameError : name is not defined",
+   "paragraphs": [
+    "NameError: name 'totl' is not defined signifie que Python ne connaît pas ce nom. C’est presque toujours une faute de frappe, une différence de majuscules (Total et total sont deux noms différents), une variable utilisée avant d’avoir reçu une valeur, ou un module oublié à l’import (math.sqrt sans import math). Les versions récentes ajoutent souvent une suggestion comme Did you mean: 'total'?",
+    "Autre classique : une variable définie seulement dans une branche if qui ne s’est pas exécutée. Donnez-lui une valeur de départ avant le if ou la boucle :"
+   ],
+   "code": "total = 0\nfor price in [2.5, 4.0, 1.25]:\n    total = total + price\n\nprint(total)"
+  },
+  {
+   "h2": "TypeError : le mauvais type pour une opération",
+   "paragraphs": [
+    "Une TypeError signifie qu’une valeur n’a pas le bon type pour ce que vous en faites. La plus courante chez les débutants est can only concatenate str (not \"int\") to str : vous avez essayé de coller du texte et un nombre avec +. Convertissez le nombre avec str(), ou utilisez une f-string, qui le fait pour vous.",
+    "Une TypeError apparaît aussi quand vous appelez une fonction avec le mauvais nombre d’arguments (greet() missing 1 required positional argument: 'name'), appelez quelque chose qui n’est pas une fonction, ou utilisez len() sur un nombre."
+   ],
+   "code": "name = \"Mia\"\nage = 12\n\n# print(\"Mia is \" + age) raises a TypeError\nprint(name + \" is \" + str(age))\nprint(f\"{name} is {age}\")"
+  },
+  {
+   "h2": "ValueError : le bon type, la mauvaise valeur",
+   "paragraphs": [
+    "int(\"abc\") s’arrête avec ValueError: invalid literal for int() with base 10: 'abc'. Le type est bon (int() accepte du texte), mais ce texte n’est pas un nombre. Cela arrive surtout avec input(), qui renvoie toujours du texte. Un bloc try/except intercepte l’erreur et repose la question au lieu de planter :"
+   ],
+   "code": "while True:\n    text = input(\"How old are you? \")\n    try:\n        age = int(text)\n        break\n    except ValueError:\n        print(f\"'{text}' is not a whole number, try again.\")\n\nprint(f\"Next year you'll be {age + 1}.\")"
+  },
+  {
+   "h2": "IndexError, KeyError et AttributeError",
+   "paragraphs": [
+    "IndexError: list index out of range signifie que vous avez demandé une position que la liste n’a pas. Une liste de trois éléments a les positions 0, 1 et 2, donc colors[3] n’existe pas. Vérifiez la longueur avec len(), ou utilisez colors[-1] pour le dernier élément.",
+    "KeyError: 'age' en est la version dictionnaire : la clé n’existe pas. Vérifiez l’orthographe, testez avec if \"age\" in person, ou utilisez person.get(\"age\") avec une valeur par défaut.",
+    "AttributeError: 'list' object has no attribute 'push' signifie que la valeur n’a ni méthode ni attribut de ce nom. Souvent, c’est une méthode d’un autre langage, ou la variable contient autre chose que ce que vous pensez, par exemple None quand une fonction a oublié son return."
+   ],
+   "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[len(colors) - 1])   # dernier élément, comme colors[-1]\n\nperson = {\"name\": \"Ada\", \"points\": 42}\nprint(person.get(\"age\", \"unknown\"))   # pas de KeyError\n\ncolors.append(\"yellow\")   # les listes ont append, pas push\nprint(colors)"
+  },
+  {
+   "h2": "ZeroDivisionError, RecursionError et autres erreurs d’exécution",
+   "paragraphs": [
+    "ZeroDivisionError: division by zero se produit avec / et % quand le diviseur vaut 0, souvent à cause d’une liste vide dans un calcul de moyenne. Vérifiez avant de diviser :",
+    "RecursionError: maximum recursion depth exceeded signifie qu’une fonction s’appelle elle-même sans jamais s’arrêter. Vérifiez que votre fonction récursive a un cas de base qui renvoie un résultat sans se rappeler, et que chaque appel s’en rapproche."
+   ],
+   "code": "def average(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([]))\nprint(average([3, 4, 5]))"
+  },
+  {
+   "h2": "ModuleNotFoundError et FileNotFoundError",
+   "paragraphs": [
+    "ModuleNotFoundError: No module named 'x' signifie que Python ne trouve pas le module. Vérifiez d’abord l’orthographe. Vos propres modules doivent se trouver dans le même dossier que le programme. Dans Python Editor, numpy et matplotlib sont inclus, et les autres paquets de la collection Pyodide, comme pandas, scipy ou sympy, se téléchargent au premier import. Il faut pour cela une connexion Internet une fois. Tous les paquets de PyPI n’y figurent pas, certains imports ne peuvent donc pas fonctionner sur l’appareil.",
+    "FileNotFoundError: [Errno 2] No such file or directory signifie que le fichier n’est pas là où le programme le cherche. Un nom relatif comme data.csv est cherché dans le dossier du programme. Vérifiez le nom, l’extension et les majuscules et minuscules. Dans Python Editor, un programme s’exécute dans le dossier de son fichier : placez donc le fichier à côté de votre script, idéalement dans un dossier de projet. Les fichiers qu’un programme y écrit ne sont conservés que pendant l’exécution et ne sont pas enregistrés dans le dossier, un fichier écrit lors d’une exécution n’est donc plus là à la suivante. Plus de détails dans [lire des fichiers CSV et JSON en Python](guide:python-read-csv-json)."
+   ]
+  },
+  {
+   "h2": "Les erreurs les plus courantes en un coup d’œil",
+   "paragraphs": [
+    "Gardez ce tableau sous la main jusqu’à ce que les messages vous deviennent familiers :"
+   ],
+   "table": {
+    "head": [
+     "Erreur",
+     "Cause typique",
+     "Correction"
+    ],
+    "rows": [
+     [
+      "SyntaxError",
+      "Deux-points, parenthèse ou guillemet manquant",
+      "Vérifiez la ligne et celle du dessus"
+     ],
+     [
+      "IndentationError",
+      "Indentation incohérente",
+      "Quatre espaces par niveau, sans tabulations mélangées"
+     ],
+     [
+      "NameError",
+      "Faute de frappe ou variable pas encore définie",
+      "Vérifiez orthographe et majuscules, donnez une valeur de départ"
+     ],
+     [
+      "TypeError",
+      "\"Âge : \" + 12, mauvais arguments",
+      "str(), f-strings, vérifiez l’appel de fonction"
+     ],
+     [
+      "ValueError",
+      "int(\"abc\")",
+      "Vérifiez la saisie, utilisez try/except"
+     ],
+     [
+      "IndexError",
+      "Position au-delà de la fin d’une liste",
+      "Utilisez len() ou [-1]"
+     ],
+     [
+      "KeyError",
+      "Clé absente du dictionnaire",
+      "Utilisez in ou .get()"
+     ],
+     [
+      "AttributeError",
+      "Méthode inexistante, souvent sur None",
+      "Vérifiez le type et le nom de la méthode"
+     ],
+     [
+      "ZeroDivisionError",
+      "Division par 0",
+      "Vérifiez d’abord le diviseur"
+     ],
+     [
+      "ModuleNotFoundError",
+      "Faute de frappe ou paquet indisponible",
+      "Vérifiez le nom et le dossier"
+     ],
+     [
+      "FileNotFoundError",
+      "Fichier absent du dossier du programme",
+      "Vérifiez nom, extension et emplacement"
+     ],
+     [
+      "RecursionError",
+      "Récursion sans cas de base",
+      "Ajoutez un cas d’arrêt"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Se faire aider face à une erreur",
+   "paragraphs": [
+    "Lisez la dernière ligne, allez au numéro de ligne indiqué et comparez le code avec ce que dit le message. Cela suffit pour la plupart des erreurs. Affichez la valeur de vos variables juste avant la ligne qui plante : on voit souvent tout de suite qu’une liste est vide ou qu’un nombre est en fait du texte.",
+    "Dans Python Editor, une erreur s’affiche avec son numéro de ligne, et en dessous une courte explication en termes simples indique ce qui ne va pas, par exemple pour une NameError ou une IndentationError. Si vous bloquez encore, Python Editor AI (inclus dans Pro, votre premier message est gratuit) peut expliquer l’erreur et proposer une correction, et vous voyez chaque modification en diff avant de l’appliquer. Plus de détails dans le guide sur l’[assistant de code IA](guide:ai-coding-assistant). Pour vous entraîner, essayez ces [projets Python pour débutants](guide:python-projects-for-beginners)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Que signifie un traceback en Python ?",
+   "a": "Un traceback est le rapport de Python indiquant où un programme s’est arrêté et pourquoi. Lisez-le par le bas : la dernière ligne donne l’erreur et son message, les lignes au-dessus montrent le fichier, le numéro de ligne et le code qui y a mené."
+  },
+  {
+   "q": "Comment corriger une NameError en Python ?",
+   "a": "Vérifiez le nom (fautes de frappe, majuscules), assurez-vous que la variable reçoit une valeur avant d’être utilisée, et importez le module que vous utilisez. Une NameError vient presque toujours de l’une de ces trois causes."
+  },
+  {
+   "q": "Pourquoi le numéro de ligne d’une SyntaxError semble-t-il faux ?",
+   "a": "Python ne remarque certaines erreurs qu’à la ligne suivante, par exemple une parenthèse jamais fermée. Si la ligne signalée semble correcte, regardez celle du dessus."
+  },
+  {
+   "q": "Quelle différence entre TypeError et ValueError ?",
+   "a": "Une TypeError signifie que le type ne convient pas à l’opération, comme additionner du texte et un nombre. Une ValueError signifie que le type est bon mais pas la valeur, comme int(\"abc\")."
+  },
+  {
+   "q": "Python Editor peut-il expliquer mon erreur ?",
+   "a": "Oui. Python Editor affiche une courte explication en termes simples sous chaque erreur. Avec Pro, Python Editor AI peut aussi expliquer l’erreur en détail et proposer une correction ; votre premier message est gratuit."
+  }
+ ]
+}

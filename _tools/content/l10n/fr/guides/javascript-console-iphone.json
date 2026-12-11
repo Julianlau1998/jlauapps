@@ -1,0 +1,129 @@
+{
+ "source": "javascript-console-iphone",
+ "app": "code-editor",
+ "slug": "console-javascript-iphone",
+ "title": "Console JavaScript sur iPhone : console.log et erreurs",
+ "description": "Voir console.log et les erreurs JavaScript sur iPhone et iPad : inspecteur web de Safari, console intégrée, messages d’erreur courants et leur solution.",
+ "h1": "Déboguer du JavaScript sur iPhone avec une console",
+ "intro": "Sur un ordinateur, vous appuyez sur une touche et les outils de développement du navigateur s’ouvrent. Sur iPhone, il n’y a pas ce panneau à côté de la page, et beaucoup finissent par deviner pourquoi un bouton ne fait rien. Il existe deux façons d’avoir une console : brancher l’iPhone sur un Mac et utiliser l’inspecteur web de Safari, ou utiliser une app d’édition avec une console intégrée.\n\nCe guide couvre les deux, les méthodes de console utilisées au quotidien, les messages d’erreur les plus fréquents sur les appareils Apple et comment les lire.",
+ "sections": [
+  {
+   "h2": "Pourquoi il vous faut une console sur iPhone",
+   "paragraphs": [
+    "Quand JavaScript rencontre une erreur, il arrête d’exécuter ce morceau de code, et la page a simplement l’air figée. La console est l’endroit où cette erreur est signalée, avec la ligne où elle s’est produite. Sans console, vous ne voyez que le symptôme, jamais la cause.",
+    "Code Editor a une console intégrée : la sortie de console.log, les avertissements et les erreurs avec leur numéro de ligne apparaissent juste sous l’aperçu en direct, et toucher une erreur vous amène à sa ligne. Si vous débutez avec les pages web, le guide pour [coder en HTML, CSS et JavaScript sur iPad](guide:html-on-ipad) déroule un exemple complet."
+   ]
+  },
+  {
+   "h2": "L’inspecteur web de Safari avec un Mac",
+   "paragraphs": [
+    "Si vous avez un Mac, Safari peut afficher la console d’une page ouverte sur votre iPhone ou iPad. Activez l’inspecteur web dans les réglages de Safari sur l’iPhone, sous Avancé, activez les fonctionnalités pour les développeurs web dans les réglages avancés de Safari sur le Mac, branchez l’iPhone et choisissez-le dans le menu Développement de Safari sur le Mac.",
+    "Cela marche bien pour tester un site en ligne, mais vous attache à un bureau. Pour écrire et déboguer sur l’iPhone seul, il vous faut une app avec sa propre console."
+   ]
+  },
+  {
+   "h2": "console.log, console.warn et console.error",
+   "paragraphs": [
+    "Ces trois méthodes couvrent l’essentiel du débogage. Elles acceptent toutes plusieurs valeurs séparées par des virgules : vous pouvez donc étiqueter ce que vous affichez."
+   ],
+   "code": "const items = [\"pomme\", \"poire\"];\n\nconsole.log(\"Éléments :\", items);\nconsole.warn(\"Seulement\", items.length, \"éléments\");\nconsole.error(\"Impossible de charger les prix\");",
+   "list": [
+    "console.log pour la sortie courante : valeurs, points de contrôle, messages « je suis passé ici »",
+    "console.warn pour quelque chose d’inattendu mais pas bloquant, comme une liste vide",
+    "console.error quand quelque chose a échoué, par exemple une requête"
+   ]
+  },
+  {
+   "h2": "Une méthode de débogage simple",
+   "paragraphs": [
+    "La plupart des bugs se trouvent en vérifiant vos hypothèses une par une. Affichez la valeur juste avant la ligne qui pose problème et comparez-la avec ce que vous attendiez.",
+    "Un grand classique : un total qui sort sous forme de texte au lieu d’un nombre. Afficher le résultat montre \"053\" au lieu de 8, parce qu’un prix est la chaîne \"5\" et que l’opérateur + concatène les chaînes au lieu de les additionner. Une conversion avec Number(price) règle le problème. Si vous bloquez, un [assistant IA pour coder](guide:ai-coding-assistant) peut expliquer un message d’erreur. Collez-le avec le numéro de ligne."
+   ],
+   "code": "function total(prices) {\n  let sum = 0;\n  for (const price of prices) {\n    sum += price;\n  }\n  return sum;\n}\n\nconsole.log(total([\"5\", 3])); // \"053\" au lieu de 8"
+  },
+  {
+   "h2": "Messages d’erreur courants sur iPhone et iPad",
+   "paragraphs": [
+    "Safari et presque tous les autres navigateurs sur iPhone et iPad utilisent le moteur JavaScript d’Apple, dont les messages sont formulés autrement que dans les tutoriels basés sur Chrome. Voici ceux que vous rencontrerez le plus souvent, avec leur cause habituelle."
+   ],
+   "table": {
+    "head": [
+     "Message",
+     "Cause typique"
+    ],
+    "rows": [
+     [
+      "ReferenceError: Can't find variable: totl",
+      "Une faute de frappe dans un nom de variable, ou la variable est déclarée ailleurs"
+     ],
+     [
+      "TypeError: null is not an object (evaluating 'button.addEventListener')",
+      "getElementById ou querySelector n’a rien trouvé : mauvais id, ou le script s’exécute avant que l’élément existe"
+     ],
+     [
+      "TypeError: undefined is not an object (evaluating 'user.name')",
+      "Une variable ou une propriété n’a pas encore de valeur"
+     ],
+     [
+      "TypeError: … is not a function",
+      "Un nom de méthode mal écrit, comme fliter au lieu de filter"
+     ],
+     [
+      "SyntaxError: Unexpected end of script",
+      "Une accolade ou une parenthèse fermante manquante"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Comment lire un message d’erreur",
+   "paragraphs": [
+    "Un message d’erreur a trois parties utiles. Le type (ReferenceError, TypeError, SyntaxError) donne la catégorie. Le texte explique ce qui a échoué, souvent en citant l’expression exacte entre parenthèses. Et le numéro de ligne vous dit où regarder.",
+    "Attention : la ligne de l’erreur n’est pas toujours celle de la faute. Si button vaut null à la ligne 12, le vrai problème peut être un mauvais id dans votre HTML ou une balise script placée dans le head avant que le body existe. Partez de la ligne signalée, puis remontez la valeur jusqu’à son origine."
+   ],
+   "list": [
+    "SyntaxError : le code n’a même pas pu être lu. Vérifiez parenthèses, guillemets et virgules autour de la ligne.",
+    "ReferenceError : un nom n’existe pas. Vérifiez l’orthographe et l’endroit où il est déclaré.",
+    "TypeError : une valeur n’a pas le bon type. Affichez la valeur juste avant la ligne."
+   ]
+  },
+  {
+   "h2": "Essayer des choses dans l’invite de la console",
+   "paragraphs": [
+    "Parfois, vous voulez juste savoir ce que renvoie une expression. Que donne \"5\" + 3, ou comment se comporte une méthode de tableau ? Dans Code Editor, vous pouvez taper du JavaScript dans l’invite de la console et voir le résultat aussitôt, avec un historique comme dans un terminal. C’est souvent plus rapide que de modifier le fichier et de recharger."
+   ]
+  },
+  {
+   "h2": "Faire le ménage avant de publier",
+   "paragraphs": [
+    "La sortie de débogage est pour vous. Avant de publier, supprimez les lignes console.log qui affichent des valeurs internes, gardez console.error pour les vrais échecs et vérifiez que la console ne montre aucune erreur quand vous utilisez la page comme un visiteur."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on voir la sortie de console.log sur iPhone ?",
+   "a": "Pas dans Safari seul. Il vous faut soit un Mac avec l’inspecteur web de Safari relié à l’iPhone, soit une app avec une console intégrée. Code Editor affiche la sortie de la console, les avertissements et les erreurs directement sous l’aperçu de la page."
+  },
+  {
+   "q": "Comment ouvrir la console dans Safari sur iPhone ?",
+   "a": "Safari sur iPhone n’a pas de console à lui. Activez l’inspecteur web dans les réglages de Safari sur l’iPhone, sous Avancé, branchez l’iPhone sur un Mac et choisissez-le dans le menu Développement de Safari sur le Mac."
+  },
+  {
+   "q": "Pourquoi mon message d’erreur est-il différent de celui des tutoriels ?",
+   "a": "La plupart des tutoriels montrent les messages de Chrome. Sur iPhone et iPad, les navigateurs utilisent en général le moteur JavaScript d’Apple, qui formule les mêmes erreurs autrement, par exemple « Can't find variable: x » au lieu de « x is not defined »."
+  },
+  {
+   "q": "Pourquoi mon élément vaut-il null ?",
+   "a": "En général, l’id dans getElementById ne correspond pas exactement au HTML, ou le script s’exécute avant que l’élément existe. Placez la balise script à la fin du body ou attendez l’événement DOMContentLoaded."
+  },
+  {
+   "q": "Pourquoi mon JavaScript marche-t-il sur l’ordinateur mais pas sur iPhone ?",
+   "a": "Causes fréquentes : une fonctionnalité que le moteur du navigateur sur iPhone ne gère pas encore, des noms de fichier dont les majuscules et minuscules ne correspondent pas, ou du code qui dépend d’événements de souris comme le survol au lieu des touchers. La console indique en général quelle ligne échoue."
+  },
+  {
+   "q": "Peut-on exécuter du JavaScript directement sur iPhone ?",
+   "a": "Oui. Les navigateurs sur iPhone exécutent le JavaScript des pages web, et dans Code Editor vous pouvez aussi taper du JavaScript dans l’invite de la console et voir le résultat tout de suite."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "source": "python-turtle-examples",
+ "app": "python-editor",
+ "slug": "exemples-python-turtle",
+ "title": "Exemples Python turtle : 5 programmes simples pour débuter",
+ "description": "Cinq exemples Python turtle courts, prêts à lancer : un carré, une étoile remplie, une spirale colorée, une rosace de cercles et un arbre récursif.",
+ "h1": "Python turtle : 5 exemples pour commencer",
+ "intro": "Le module turtle est l’une des portes d’entrée les plus accueillantes vers la programmation. Vous donnez des ordres à une petite tortue (avance, tourne à gauche, change de couleur), et elle trace un trait partout où elle passe. Les boucles, les fonctions et même la récursivité deviennent tout à coup visibles.\n\nVoici cinq petits programmes, du simple carré à l’arbre récursif. Chacun fonctionne tel quel, et chacun apporte une notion nouvelle.",
+ "sections": [
+  {
+   "h2": "Les commandes de base",
+   "paragraphs": [
+    "Tous les exemples utilisent la même poignée de commandes. La tortue part du centre de l’écran, tournée vers la droite. Les distances sont en pixels, les angles en degrés."
+   ],
+   "list": [
+    "forward(distance) et backward(distance) : avancer et reculer en dessinant",
+    "left(angle) et right(angle) : tourner sur place",
+    "penup() et pendown() : lever et baisser le crayon",
+    "color(), pencolor() et pensize() : changer l’aspect des traits",
+    "speed(0) : dessiner le plus vite possible",
+    "turtle.done() : terminer le dessin"
+   ]
+  },
+  {
+   "h2": "Exemple 1 : un carré",
+   "paragraphs": [
+    "Un carré, c’est quatre côtés égaux avec un virage de 90 degrés après chacun. Plutôt que d’écrire quatre fois forward et left, une boucle for les répète. Le tiret bas est un nom courant pour une variable de boucle dont on ne se sert pas."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.pensize(3)\nt.color(\"royalblue\")\n\nfor _ in range(4):\n    t.forward(150)\n    t.left(90)\n\nturtle.done()"
+  },
+  {
+   "h2": "Exemple 2 : une étoile remplie",
+   "paragraphs": [
+    "Pour une étoile à cinq branches, la tortue tourne de 144 degrés à chaque pointe. Après cinq virages, elle a tourné de 720 degrés au total (deux tours complets) et revient à son point de départ. color() avec deux valeurs fixe la couleur du trait et celle du remplissage ; tout ce qui est dessiné entre begin_fill() et end_fill() est rempli."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.color(\"orange\", \"gold\")\nt.begin_fill()\nfor _ in range(5):\n    t.forward(200)\n    t.right(144)\nt.end_fill()\n\nturtle.done()"
+  },
+  {
+   "h2": "Exemple 3 : une spirale colorée",
+   "paragraphs": [
+    "Ici, le trait s’allonge à chaque étape, car la distance dépend du compteur de boucle i. Tourner de 59 degrés au lieu de 60 décale légèrement l’hexagone à chaque tour, ce qui crée la spirale. i % 6 choisit tour à tour la couleur suivante parmi les six."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(120):\n    t.pencolor(colors[i % 6])\n    t.forward(i * 2)\n    t.left(59)\n\nturtle.done()"
+  },
+  {
+   "h2": "Exemple 4 : une rosace de cercles",
+   "paragraphs": [
+    "circle(80) dessine un cercle de 80 pixels de rayon à partir de la position de la tortue. Tourner de 360 divisé par le nombre de couleurs après chaque cercle les répartit régulièrement autour du centre. Ajoutez des couleurs à la liste et le motif s’adapte tout seul."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(2)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor color in colors:\n    t.color(color)\n    t.circle(80)\n    t.left(360 / len(colors))\n\nturtle.done()"
+  },
+  {
+   "h2": "Exemple 5 : un arbre récursif",
+   "paragraphs": [
+    "Un arbre, c’est une branche surmontée de deux arbres plus petits. Cette phrase résume toute l’idée de la récursivité : la fonction tree() s’appelle elle-même pour chaque branche plus petite, jusqu’à ce que depth atteigne 0. Le point clé est la fin de la fonction : après avoir dessiné les deux sous-branches, la tortue se retourne et recule, pour finir exactement là où elle a commencé. Sans cela, les branches se retrouveraient au mauvais endroit.",
+    "Essayez de modifier l’angle de 25 degrés, le facteur 0.7 ou la profondeur. De petits changements donnent des arbres très différents. Restez raisonnable sur depth : chaque niveau supplémentaire double le nombre de branches."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.left(90)\nt.penup()\nt.goto(0, -200)\nt.pendown()\nt.color(\"saddlebrown\")\n\ndef tree(length, depth):\n    if depth == 0:\n        return\n    t.pensize(depth)\n    t.forward(length)\n    t.left(25)\n    tree(length * 0.7, depth - 1)\n    t.right(50)\n    tree(length * 0.7, depth - 1)\n    t.left(25)\n    t.backward(length)\n\ntree(120, 7)\nturtle.done()"
+  },
+  {
+   "h2": "Des idées pour aller plus loin",
+   "paragraphs": [
+    "Une fois que tout fonctionne, changez une seule chose à la fois et prévoyez le résultat avant de lancer le code. C’est cette habitude qui transforme la copie en compréhension."
+   ],
+   "list": [
+    "Transformez le carré en fonction square(size) et dessinez-en plusieurs tailles.",
+    "Demandez le nombre de branches de l’étoile avec input(). Un nombre impair n fonctionne avec un angle de 180 − 180 / n.",
+    "Dessinez une maison à partir d’un carré et d’un triangle.",
+    "Utilisez penup() et goto(x, y) pour placer plusieurs dessins côte à côte."
+   ]
+  },
+  {
+   "h2": "Les erreurs fréquentes",
+   "paragraphs": [
+    "La plupart des problèmes avec turtle se ramènent à quelques classiques. Si un dessin ne ressemble pas à ce que vous attendiez, vérifiez d’abord ces points."
+   ],
+   "list": [
+    "Nommer votre fichier turtle.py : Python importe alors votre fichier au lieu du module, et turtle.Turtle n’existe plus. Choisissez un autre nom.",
+    "Oublier pendown() après penup() : la tortue se déplace mais ne dessine rien.",
+    "Confondre left et right : la figure est inversée ou ne se referme jamais.",
+    "Des angles dont le total ne tombe pas juste : une figure fermée exige des virages dont la somme est un multiple de 360 degrés."
+   ]
+  },
+  {
+   "h2": "turtle sur iPhone et iPad",
+   "paragraphs": [
+    "Sur ordinateur, turtle ouvre sa propre fenêtre. Sur iPhone ou iPad, il vous faut une app qui prend en charge le module. C’est le cas de Python Editor : vous regardez la tortue dessiner étoiles, spirales et maisons, comme en cours d’informatique, et cela fonctionne aussi hors ligne. L’un de ses 20 exemples inclus est une spirale colorée que vous pouvez ouvrir et modifier. Vous débutez avec Python sur téléphone ? Voici comment [exécuter du Python sur iPhone et iPad](guide:run-python-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pourquoi la fenêtre turtle se ferme-t-elle tout de suite sur mon ordinateur ?",
+   "a": "Quand le programme se termine, la fenêtre peut se fermer avec lui. turtle.done() à la fin la garde ouverte jusqu’à ce que vous la fermiez vous-même."
+  },
+  {
+   "q": "Comment faire dessiner la tortue plus vite ?",
+   "a": "Appelez speed(0) sur votre tortue avant de dessiner. Les valeurs de 1 à 10 vont du plus lent au plus rapide ; 0 signifie le plus vite possible."
+  },
+  {
+   "q": "Comment dessiner un cercle avec Python turtle ?",
+   "a": "Utilisez circle(radius), par exemple t.circle(80). Le cercle part de la position de la tortue et tourne vers la gauche ; un rayon négatif le fait tourner vers la droite."
+  },
+  {
+   "q": "Comment cacher la tortue ?",
+   "a": "Appelez t.hideturtle(). Le dessin reste, seule la tortue disparaît. t.showturtle() la fait réapparaître."
+  },
+  {
+   "q": "Peut-on utiliser Python turtle sur iPad ?",
+   "a": "Oui, avec une app qui prend en charge le module turtle. Dans Python Editor, la tortue dessine directement sur l’appareil, même hors ligne."
+  }
+ ]
+}

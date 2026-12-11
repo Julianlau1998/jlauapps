@@ -1,0 +1,95 @@
+{
+ "source": "latex-on-ipad",
+ "app": "latex-editor",
+ "slug": "latex-sur-ipad",
+ "title": "LaTeX sur iPad et iPhone : écrire hors ligne avec aperçu",
+ "description": "Écrivez du LaTeX sur iPad et iPhone avec un aperçu en direct, sans installer TeX ni connexion Internet. Bases du document, mode maths, export et Overleaf.",
+ "h1": "Comment écrire du LaTeX sur iPad et iPhone",
+ "intro": "Oui, vous pouvez écrire du LaTeX sur un iPad ou un iPhone. Pas besoin d’installer une distribution TeX : il suffit d’une app d’édition qui compose pendant la saisie. Texlet, par exemple, affiche un aperçu en direct des formules et des documents entiers, fonctionne hors ligne et garde votre travail dans de simples fichiers .tex.\n\nLe LaTeX est du texte brut. Bonne nouvelle pour qui veut travailler sur iPad ou iPhone : nul besoin d’un ordinateur pour l’écrire, seulement d’un éditeur et de quelque chose qui transforme votre source en rendu composé. Une distribution TeX complète est trop lourde pour un téléphone, mais pour des formules, des notes de cours et des documents courts, un bon éditeur avec aperçu en direct fait l’essentiel du travail.\n\nCe guide présente la structure de base d’un document LaTeX, la différence entre maths en ligne et maths centrées, une méthode de travail adaptée à l’écran tactile et la façon de récupérer votre travail hors de l’appareil.",
+ "sections": [
+  {
+   "h2": "La structure de base d’un document LaTeX",
+   "paragraphs": [
+    "Tout document LaTeX a deux parties. Le préambule vient d’abord : il déclare la classe de document et charge les packages. Tout ce qui se trouve entre \\begin{document} et \\end{document} constitue le contenu. Un article minimal ressemble à ceci :"
+   ],
+   "code": "\\documentclass{article}\n\\usepackage[french]{babel}\n\\usepackage{amsmath}\n\n\\title{Compte rendu de TP}\n\\author{Camille Martin}\n\\date{\\today}\n\n\\begin{document}\n\\maketitle\n\n\\section{Introduction}\nL'énergie cinétique vaut $E = \\frac{1}{2} m v^2$.\n\n\\subsection{Méthode}\n\\begin{itemize}\n  \\item Mesurer la masse.\n  \\item Mesurer la vitesse.\n\\end{itemize}\n\n\\end{document}"
+  },
+  {
+   "h2": "Sections, listes et commentaires",
+   "paragraphs": [
+    "La structure vient des commandes, pas de la mise en forme. \\section{…}, \\subsection{…} et \\subsubsection{…} créent des titres numérotés ; les versions étoilées comme \\section*{…} omettent le numéro. Les listes à puces utilisent l’environnement itemize, les listes numérotées enumerate, et chaque entrée commence par \\item.",
+    "Le signe pourcentage ouvre un commentaire qui court jusqu’à la fin de la ligne. Cela signifie aussi que certains caractères ont un sens particulier et doivent être échappés si vous voulez les afficher tels quels :"
+   ],
+   "list": [
+    "\\% pour un signe pourcentage",
+    "\\$ pour un signe dollar",
+    "\\& pour une esperluette",
+    "\\# pour un dièse",
+    "\\_ pour un tiret bas",
+    "\\{ et \\} pour les accolades",
+    "\\textbackslash pour une barre oblique inversée dans le texte"
+   ]
+  },
+  {
+   "h2": "Maths en ligne ou maths centrées",
+   "paragraphs": [
+    "Les maths en ligne s’insèrent dans une phrase et s’écrivent entre signes dollar : $a^2 + b^2 = c^2$. L’équivalent \\( … \\) fonctionne aussi. Elles sont composées de façon compacte pour ne pas perturber l’interligne, c’est pourquoi fractions et sommes y paraissent plus petites. L’[aide-mémoire LaTeX pour les maths](guide:latex-math-cheat-sheet) liste les commandes pour les fractions, les sommes, les lettres grecques et plus encore.",
+    "Les maths centrées (display) ont leur propre ligne. Utilisez \\[ … \\] pour une formule non numérotée et l’environnement equation pour une formule numérotée. La syntaxe $$ … $$ vient de plain TeX ; elle fonctionne généralement, mais dans un document LaTeX, \\[ … \\] est la forme recommandée."
+   ],
+   "code": "En ligne : les racines sont $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.\n\nCentrée, non numérotée :\n\\[\n  \\int_0^1 x^2 \\, dx = \\frac{1}{3}\n\\]\n\nCentrée, numérotée :\n\\begin{equation}\n  e^{i\\pi} + 1 = 0\n\\end{equation}"
+  },
+  {
+   "h2": "Une méthode de travail adaptée à l’écran tactile",
+   "paragraphs": [
+    "La boucle LaTeX classique : écrire, compiler, regarder le PDF, corriger, recompiler. Sur un petit écran, elle devient vite pénible. Un aperçu en direct la raccourcit : vous voyez le rendu composé pendant la saisie et repérez une accolade manquante tout de suite, plutôt qu’à la compilation suivante.",
+    "Texlet est construit autour de cette idée. L’aperçu se place sous votre formule sur iPhone et à côté sur iPad, et vous pouvez le passer en plein écran. Il fonctionne sans compte et sans connexion Internet. Au-dessus du clavier, des blocs proposent fractions, racines, exposants et indices, lettres grecques, sommes, intégrales, flèches, parenthèses, [matrices](guide:latex-matrix) et environnements : vous tapez moins de barres obliques inversées sur le clavier tactile. Les parenthèses se ferment toutes seules, et Retour après \\begin{…} ajoute le \\end{…} correspondant.",
+    "Quelques habitudes aident sur n’importe quel appareil :"
+   ],
+   "list": [
+    "Écrivez une formule ou une section à la fois et vérifiez l’aperçu avant de passer à la suite.",
+    "Gardez les longues formules lisibles avec des retours à la ligne et des espaces dans la source ; LaTeX les ignore en mode mathématique. Seules les lignes vides sont interdites à l’intérieur d’une formule.",
+    "Définissez une fois pour toutes les notations répétées avec \\newcommand, par exemple \\newcommand{\\R}{\\mathbb{R}}.",
+    "Utilisez un clavier externe pour les documents longs ; l’iPad devient bien plus agréable pour le LaTeX avec un clavier."
+   ]
+  },
+  {
+   "h2": "Fichiers, copie et export",
+   "paragraphs": [
+    "Comme le LaTeX est du texte brut, ce que vous pouvez garder de plus portable, c’est le fichier .tex lui-même. Texlet enregistre vos formules sous forme de fichiers .tex ordinaires dans l’app Fichiers, sous « Sur mon iPhone › Texlet », et peut ouvrir des fichiers .tex depuis iCloud Drive ou d’autres apps et les modifier là où ils se trouvent. Copier le code LaTeX se fait d’un toucher, et l’impression est intégrée.",
+    "Si vous avez besoin du rendu composé ailleurs, Texlet Pro ajoute l’export en PDF (vectoriel) et PNG, et permet de copier une formule en image qui reste nette dans Keynote, Pages ou Notes. Pro synchronise aussi vos fichiers entre iPhone et iPad via iCloud."
+   ]
+  },
+  {
+   "h2": "Quand il vous faut une distribution TeX complète",
+   "paragraphs": [
+    "Un mémoire avec bibliographie, beaucoup de packages ou un modèle d’université strict se compile mieux avec une distribution TeX complète sur ordinateur ou un service en ligne. Comme votre source reste dans de simples fichiers .tex, rien de ce que vous écrivez sur l’iPad n’est enfermé : vous pouvez rédiger formules et sections en déplacement et reprendre le texte pour la compilation finale."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on écrire du LaTeX hors ligne sur iPad ?",
+   "a": "Oui. Il vous faut un éditeur qui affiche le LaTeX sur l’appareil. L’aperçu en direct de Texlet fonctionne sans connexion Internet : vous pouvez écrire et vérifier vos formules dans le train ou dans un amphi sans Wi-Fi."
+  },
+  {
+   "q": "Peut-on utiliser Overleaf sur iPad ?",
+   "a": "Overleaf est une application web, vous pouvez donc l’ouvrir dans Safari sur iPad. Il faut une connexion Internet, car vos documents sont compilés sur les serveurs d’Overleaf. Pour écrire hors ligne, utilisez un éditeur qui compose sur l’appareil."
+  },
+  {
+   "q": "Existe-t-il un éditeur LaTeX gratuit pour iPad et iPhone ?",
+   "a": "Oui. Dans Texlet, l’écriture avec l’aperçu en direct, les blocs au-dessus du clavier et vos fichiers .tex fonctionnent sans abonnement. Texlet Pro ajoute notamment l’export PDF et PNG, la copie de formules en image et la synchronisation iCloud."
+  },
+  {
+   "q": "Quelle différence entre $…$ et \\[…\\] ?",
+   "a": "$…$ place les maths dans la phrase et les compose de façon compacte. \\[…\\] met la formule sur sa propre ligne centrée, en style display. Utilisez l’environnement equation si la formule doit être numérotée."
+  },
+  {
+   "q": "Faut-il \\documentclass pour une seule formule ?",
+   "a": "Non. Une formule seule peut s’écrire telle quelle, par exemple \\frac{a}{b} ou $E = mc^2$. Le préambule et \\begin{document} deviennent utiles dès que vous écrivez un document complet avec sections, titre et texte courant."
+  },
+  {
+   "q": "Peut-on écrire un mémoire en LaTeX sur iPad ?",
+   "a": "Vous pouvez rédiger texte et formules sur l’iPad. Pour la compilation finale d’un mémoire avec bibliographie, beaucoup de packages ou un modèle d’université, une distribution TeX complète sur ordinateur ou un service en ligne reste le choix le plus sûr. De simples fichiers .tex facilitent le transfert de votre travail."
+  }
+ ]
+}

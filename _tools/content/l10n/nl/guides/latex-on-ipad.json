@@ -1,0 +1,95 @@
+{
+ "source": "latex-on-ipad",
+ "app": "latex-editor",
+ "slug": "latex-op-ipad",
+ "title": "LaTeX op iPad en iPhone: offline met live voorvertoning",
+ "description": "LaTeX schrijven op iPad en iPhone met live voorvertoning, zonder TeX-installatie en zonder internet. Plus de basis van een document, wiskundemodus, export en Overleaf.",
+ "h1": "LaTeX schrijven op iPad en iPhone",
+ "intro": "Ja, je kunt LaTeX schrijven op een iPad of iPhone. Je installeert geen TeX-distributie, maar gebruikt een editor-app die zet terwijl je typt. Texlet bijvoorbeeld toont een live voorvertoning van formules en hele documenten, werkt offline en bewaart je werk in gewone .tex-bestanden.\n\nLaTeX is platte tekst. Goed nieuws voor iedereen die op een iPad of iPhone wil werken: je hebt geen desktopcomputer nodig om het te schrijven, alleen een editor en iets dat je brontekst omzet in gezette uitvoer. Een volledige TeX-distributie is te groot voor een telefoon, maar voor formules, collegeaantekeningen en korte documenten kom je met een goede editor met live voorvertoning een heel eind.\n\nDeze gids behandelt de basisopbouw van een LaTeX-document, het verschil tussen wiskunde in de tekst en abgezette formules, een werkwijze die goed werkt op een aanraakscherm en hoe je je werk weer van het apparaat af krijgt.",
+ "sections": [
+  {
+   "h2": "De basisopbouw van een LaTeX-document",
+   "paragraphs": [
+    "Elk LaTeX-document heeft twee delen. Eerst komt de preambule: die geeft de documentklasse op en laadt pakketten. Alles tussen \\begin{document} en \\end{document} is de eigenlijke inhoud. Een minimaal artikel ziet er zo uit:"
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\n\\title{Practicumverslag}\n\\author{Sam de Vries}\n\\date{\\today}\n\n\\begin{document}\n\\maketitle\n\n\\section{Inleiding}\nDe kinetische energie is $E = \\frac{1}{2} m v^2$.\n\n\\subsection{Methode}\n\\begin{itemize}\n  \\item Meet de massa.\n  \\item Meet de snelheid.\n\\end{itemize}\n\n\\end{document}"
+  },
+  {
+   "h2": "Hoofdstukken, lijsten en commentaar",
+   "paragraphs": [
+    "Structuur ontstaat door commando’s, niet door opmaak. \\section{…}, \\subsection{…} en \\subsubsection{…} maken genummerde koppen; de versies met sterretje zoals \\section*{…} laten het nummer weg. Opsommingen gebruiken de omgeving itemize, genummerde lijsten enumerate, en elk item begint met \\item.",
+    "Een procentteken begint commentaar dat tot het eind van de regel loopt. Dat betekent ook dat sommige tekens een speciale betekenis hebben en geëscaped moeten worden als je ze als tekst wilt:"
+   ],
+   "list": [
+    "\\% voor een procentteken",
+    "\\$ voor een dollarteken",
+    "\\& voor een ampersand",
+    "\\# voor een hekje",
+    "\\_ voor een underscore",
+    "\\{ en \\} voor accolades",
+    "\\textbackslash voor een backslash in tekst"
+   ]
+  },
+  {
+   "h2": "Wiskunde in de tekst of als losse formule",
+   "paragraphs": [
+    "Wiskunde in de tekst staat midden in een zin en schrijf je tussen dollartekens: $a^2 + b^2 = c^2$. Het gelijkwaardige \\( … \\) werkt ook. Formules in de tekst worden compact gezet zodat de regelafstand niet verstoord wordt; daarom zien breuken en sommen er daar kleiner uit. De [LaTeX-cheatsheet voor wiskunde](guide:latex-math-cheat-sheet) zet de commando’s voor breuken, sommen, Griekse letters en meer op een rij.",
+    "Een losse formule (display math) krijgt een eigen, gecentreerde regel. Gebruik \\[ … \\] voor een formule zonder nummer en de omgeving equation voor een genummerde. De syntax met dubbele dollars $$ … $$ komt uit plain TeX; die werkt meestal, maar in LaTeX-documenten is \\[ … \\] de aanbevolen vorm."
+   ],
+   "code": "In de tekst: de nulpunten zijn $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.\n\nLosse formule, zonder nummer:\n\\[\n  \\int_0^1 x^2 \\, dx = \\frac{1}{3}\n\\]\n\nLosse formule, genummerd:\n\\begin{equation}\n  e^{i\\pi} + 1 = 0\n\\end{equation}"
+  },
+  {
+   "h2": "Een werkwijze die werkt op een aanraakscherm",
+   "paragraphs": [
+    "De klassieke LaTeX-cyclus is: schrijven, compileren, PDF bekijken, verbeteren, opnieuw compileren. Op een klein scherm wordt dat al snel omslachtig. Een live voorvertoning maakt de cyclus korter: je ziet het gezette resultaat terwijl je typt en vangt een ontbrekende accolade meteen af in plaats van na de volgende compilatie.",
+    "Texlet is rond dat idee gebouwd. De voorvertoning staat op de iPhone onder je formule en op de iPad ernaast, en je kunt hem schermvullend maken. Hij werkt zonder account en zonder internetverbinding. Boven het toetsenbord staan bouwstenen voor breuken, wortels, superscript en subscript, Griekse letters, sommen, integralen, pijlen, haakjes, [matrices](guide:latex-matrix) en omgevingen, zodat je op het schermtoetsenbord minder backslashes typt. Haakjes sluiten vanzelf, en Return na \\begin{…} voegt de bijbehorende \\end{…} toe.",
+    "Een paar gewoontes helpen op elk apparaat:"
+   ],
+   "list": [
+    "Schrijf één formule of één onderdeel tegelijk en kijk in de voorvertoning voordat je verdergaat.",
+    "Houd lange formules leesbaar met regeleinden en spaties in de brontekst; LaTeX negeert die in wiskundemodus. Alleen lege regels mogen niet in een formule staan.",
+    "Definieer terugkerende notatie één keer met \\newcommand, bijvoorbeeld \\newcommand{\\R}{\\mathbb{R}}.",
+    "Gebruik voor langere documenten een extern toetsenbord; daarmee is LaTeX op de iPad veel prettiger."
+   ]
+  },
+  {
+   "h2": "Bestanden, kopiëren en exporteren",
+   "paragraphs": [
+    "Omdat LaTeX platte tekst is, is het .tex-bestand zelf het meest draagbare wat je kunt bewaren. Texlet bewaart je formules als gewone .tex-bestanden in de Bestanden-app onder ‘Op mijn iPhone › Texlet’, en kan .tex-bestanden uit iCloud Drive of andere apps openen en ter plekke bewerken. De LaTeX-code kopiëren kost één tik, en afdrukken is ingebouwd.",
+    "Heb je het gezette resultaat elders nodig, dan voegt Texlet Pro export als PDF (als vectorafbeelding) en PNG toe, en kun je een formule kopiëren als afbeelding die scherp blijft in Keynote, Pages of Notities. Pro synchroniseert je bestanden ook via iCloud tussen iPhone en iPad."
+   ]
+  },
+  {
+   "h2": "Wanneer je een volledige TeX-distributie nodig hebt",
+   "paragraphs": [
+    "Een scriptie met literatuurlijst, veel pakketten of een strikt sjabloon van de universiteit compileer je het best met een volledige TeX-distributie op een computer of met een onlinedienst. Omdat je brontekst in gewone .tex-bestanden staat, zit niets wat je op de iPad schrijft opgesloten: je kunt onderweg formules en hoofdstukken opzetten en de tekst meenemen naar de uiteindelijke build."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan ik offline LaTeX schrijven op een iPad?",
+   "a": "Ja. Je hebt een editor nodig die LaTeX op het apparaat zelf weergeeft. De live voorvertoning van Texlet werkt zonder internetverbinding, dus je kunt in de trein of in de collegezaal zonder wifi formules schrijven en controleren."
+  },
+  {
+   "q": "Kan ik Overleaf gebruiken op een iPad?",
+   "a": "Overleaf is een webapp, dus je kunt hem in Safari op een iPad openen. Je hebt wel internet nodig, want je documenten worden op de servers van Overleaf gecompileerd. Om offline te schrijven, gebruik je een editor die op het apparaat zet."
+  },
+  {
+   "q": "Is er een gratis LaTeX-editor voor iPad en iPhone?",
+   "a": "Ja. In Texlet werken schrijven met de live voorvertoning, de bouwstenen boven het toetsenbord en je .tex-bestanden zonder abonnement. Texlet Pro voegt onder meer export naar PDF en PNG, formules kopiëren als afbeelding en iCloud-synchronisatie toe."
+  },
+  {
+   "q": "Wat is het verschil tussen $…$ en \\[…\\]?",
+   "a": "$…$ zet wiskunde compact midden in een zin. \\[…\\] zet de formule op een eigen, gecentreerde regel in displaystijl. Gebruik de omgeving equation als de formule een nummer moet krijgen."
+  },
+  {
+   "q": "Heb ik \\documentclass nodig voor één formule?",
+   "a": "Nee. Eén formule kun je los schrijven, bijvoorbeeld \\frac{a}{b} of $E = mc^2$. De preambule en \\begin{document} worden pas belangrijk als je een volledig document schrijft met hoofdstukken, een titel en doorlopende tekst."
+  },
+  {
+   "q": "Kan ik een scriptie in LaTeX schrijven op een iPad?",
+   "a": "Je kunt tekst en formules op de iPad opzetten. Voor de uiteindelijke build van een scriptie met literatuurlijst, veel pakketten of een sjabloon van de universiteit is een volledige TeX-distributie op een computer of een onlinedienst de veiligere keuze. Met gewone .tex-bestanden zet je je werk makkelijk over."
+  }
+ ]
+}

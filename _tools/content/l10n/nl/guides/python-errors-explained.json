@@ -1,0 +1,183 @@
+{
+ "source": "python-errors-explained",
+ "app": "python-editor",
+ "slug": "python-foutmeldingen-uitgelegd",
+ "title": "Python-foutmeldingen uitgelegd voor beginners",
+ "description": "Python-foutmeldingen uitgelegd: zo lees je een traceback en los je SyntaxError, NameError, TypeError, KeyError en andere veelvoorkomende fouten op. Zoek de jouwe op.",
+ "h1": "Python-foutmeldingen uitgelegd voor beginners",
+ "intro": "Elke Python-programmeur ziet elke dag foutmeldingen. Beginners zien er alleen meer. Python vertelt je vrij precies wat er misging en waar, als je weet hoe je de melding leest.\n\nIn deze gids leer je een traceback lezen. Daarna komen de fouten langs die je het vaakst tegenkomt, elk met de oorzaak, een typisch voorbeeld en de oplossing. Een tabel aan het eind vat ze allemaal samen.",
+ "sections": [
+  {
+   "h2": "Zo lees je een traceback",
+   "paragraphs": [
+    "Stopt een programma met een fout, dan print Python een traceback. Lees die van onderen naar boven: de laatste regel noemt het type fout en een korte melding. De regels erboven laten zien waar het gebeurde: het bestand, het regelnummer en de coderegel zelf. Roepen functies elkaar aan, dan toont de traceback elke stap, en de onderste is waar de fout uiteindelijk optrad.",
+    "Dit kleine programma crasht omdat de lijst leeg is:"
+   ],
+   "code": "def gemiddelde(waarden):\n    return sum(waarden) / len(waarden)\n\ncijfers = []\nprint(gemiddelde(cijfers))",
+   "list": [
+    "De laatste regel luidt ZeroDivisionError: division by zero. Dat is wat er misging.",
+    "Direct daarboven wijst line 2 in gemiddelde naar return sum(waarden) / len(waarden). Dat is waar.",
+    "Verder naar boven toont line 5 de aanroep print(gemiddelde(cijfers)) die daar naartoe leidde. De echte oorzaak, een lege lijst, staat vaak in een eerdere regel dan de regel die crasht."
+   ]
+  },
+  {
+   "h2": "SyntaxError en IndentationError",
+   "paragraphs": [
+    "Deze twee verschijnen nog voordat je programma start: Python begrijpt de code niet. Een SyntaxError betekent meestal een ontbrekende dubbele punt na if, for, while, def of class, een haakje dat nooit gesloten is of een aanhalingsteken zonder partner. Nieuwere Python-versies zeggen het vrij duidelijk, bijvoorbeeld SyntaxError: expected ':' of '(' was never closed. Soms wijst het regelnummer naar de regel ná de fout. Kijk dan één regel hoger.",
+    "Een IndentationError betekent dat de regels van een blok niet gelijk inspringen: expected an indented block na de dubbele punt, of unexpected indent op een regel die niet hoort in te springen. Gebruik vier spaties per niveau en meng nooit tabs en spaties. Correcte code ziet er zo uit:"
+   ],
+   "code": "leeftijd = 15\n\nif leeftijd >= 13:\n    print(\"Welkom!\")\n    print(\"Je mag lid worden van de club.\")\nelse:\n    print(\"Sorry, je bent te jong.\")"
+  },
+  {
+   "h2": "NameError: name is not defined",
+   "paragraphs": [
+    "NameError: name 'totl' is not defined betekent dat Python die naam niet kent. Bijna altijd is het een tikfout, een ander gebruik van hoofdletters (Totaal en totaal zijn twee verschillende namen), een variabele die je gebruikt voordat hij een waarde heeft, of een module die je vergat te importeren (math.sqrt zonder import math). Nieuwere versies voegen vaak een suggestie toe zoals Did you mean: 'totaal'?",
+    "Nog een klassieker: een variabele die alleen binnen een if-tak een waarde krijgt, terwijl die tak niet werd uitgevoerd. Geef hem een beginwaarde vóór de if of de lus:"
+   ],
+   "code": "totaal = 0\nfor prijs in [2.5, 4.0, 1.25]:\n    totaal = totaal + prijs\n\nprint(totaal)"
+  },
+  {
+   "h2": "TypeError: het verkeerde type voor een bewerking",
+   "paragraphs": [
+    "Een TypeError betekent dat een waarde het verkeerde type heeft voor wat je ermee doet. De bekendste voor beginners is can only concatenate str (not \"int\") to str: je probeerde tekst en een getal met + aan elkaar te plakken. Zet het getal om met str(), of gebruik een f-string, die dat voor je doet.",
+    "Een TypeError krijg je ook als je een functie aanroept met het verkeerde aantal argumenten (groet() missing 1 required positional argument: 'naam'), iets aanroept dat geen functie is, of len() gebruikt op een getal."
+   ],
+   "code": "naam = \"Mia\"\nleeftijd = 12\n\n# print(\"Mia is \" + leeftijd) geeft een TypeError\nprint(naam + \" is \" + str(leeftijd))\nprint(f\"{naam} is {leeftijd}\")"
+  },
+  {
+   "h2": "ValueError: het juiste type, de verkeerde waarde",
+   "paragraphs": [
+    "int(\"abc\") stopt met ValueError: invalid literal for int() with base 10: 'abc'. Het type klopt (int() accepteert tekst), maar deze tekst is geen getal. Dat gebeurt het vaakst bij input(), dat altijd tekst teruggeeft. Een try/except-blok vangt de fout op en vraagt opnieuw in plaats van te crashen:"
+   ],
+   "code": "while True:\n    tekst = input(\"Hoe oud ben je? \")\n    try:\n        leeftijd = int(tekst)\n        break\n    except ValueError:\n        print(f\"'{tekst}' is geen heel getal, probeer het opnieuw.\")\n\nprint(f\"Volgend jaar word je {leeftijd + 1}.\")"
+  },
+  {
+   "h2": "IndexError, KeyError en AttributeError",
+   "paragraphs": [
+    "IndexError: list index out of range betekent dat je om een positie vroeg die de lijst niet heeft. Een lijst met drie items heeft de posities 0, 1 en 2, dus kleuren[3] bestaat niet. Controleer de lengte met len(), of gebruik kleuren[-1] voor het laatste item.",
+    "KeyError: 'leeftijd' is de variant voor dictionary’s: de sleutel bestaat niet. Controleer de spelling, test met if \"leeftijd\" in persoon, of gebruik persoon.get(\"leeftijd\") met een standaardwaarde.",
+    "AttributeError: 'list' object has no attribute 'push' betekent dat de waarde geen methode of attribuut met die naam heeft. Vaak is het een methode uit een andere programmeertaal, of zit er iets anders in de variabele dan je denkt, bijvoorbeeld None omdat een functie haar return vergat."
+   ],
+   "code": "kleuren = [\"rood\", \"groen\", \"blauw\"]\nprint(kleuren[len(kleuren) - 1])   # laatste item, hetzelfde als kleuren[-1]\n\npersoon = {\"naam\": \"Ada\", \"punten\": 42}\nprint(persoon.get(\"leeftijd\", \"onbekend\"))   # geen KeyError\n\nkleuren.append(\"geel\")   # lijsten hebben append, geen push\nprint(kleuren)"
+  },
+  {
+   "h2": "ZeroDivisionError, RecursionError en andere fouten tijdens het draaien",
+   "paragraphs": [
+    "ZeroDivisionError: division by zero treedt op bij / en % als de deler 0 is, vaak door een lege lijst bij een gemiddelde. Controleer dat vóór het delen:",
+    "RecursionError: maximum recursion depth exceeded betekent dat een functie zichzelf blijft aanroepen zonder ooit te stoppen. Controleer of je recursieve functie een basisgeval heeft dat teruggeeft zonder zichzelf opnieuw aan te roepen, en of elke aanroep daar dichter bij komt."
+   ],
+   "code": "def gemiddelde(waarden):\n    if not waarden:\n        return 0\n    return sum(waarden) / len(waarden)\n\nprint(gemiddelde([]))\nprint(gemiddelde([3, 4, 5]))"
+  },
+  {
+   "h2": "ModuleNotFoundError en FileNotFoundError",
+   "paragraphs": [
+    "ModuleNotFoundError: No module named 'x' betekent dat Python de module niet vindt. Controleer eerst de spelling. Je eigen modules moeten in dezelfde map staan als het programma. In Python Editor zitten numpy en matplotlib ingebouwd, en andere pakketten uit de verzameling van Pyodide, zoals pandas, scipy of sympy, worden gedownload als je ze voor het eerst importeert. Daarvoor heb je één keer een internetverbinding nodig. Niet elk pakket van PyPI zit in die verzameling, dus sommige imports kunnen op het apparaat helemaal niet werken.",
+    "FileNotFoundError: [Errno 2] No such file or directory betekent dat het bestand niet staat waar het programma zoekt. Een relatieve naam zoals data.csv wordt gezocht in de map van het programma. Controleer de naam, de extensie en hoofd- en kleine letters. In Python Editor draait een programma in de map van zijn bestand, dus zet het bestand naast je script. Een projectmap werkt het best. Bestanden die een programma daar schrijft, bestaan alleen zolang het draait en worden niet in de map opgeslagen, dus een bestand uit de ene run is er bij de volgende niet meer. Meer daarover in [CSV- en JSON-bestanden lezen in Python](guide:python-read-csv-json)."
+   ]
+  },
+  {
+   "h2": "De meest voorkomende fouten op een rij",
+   "paragraphs": [
+    "Houd deze tabel bij de hand tot de meldingen je bekend voorkomen:"
+   ],
+   "table": {
+    "head": [
+     "Fout",
+     "Typische oorzaak",
+     "Oplossing"
+    ],
+    "rows": [
+     [
+      "SyntaxError",
+      "Ontbrekende dubbele punt, haakje of aanhalingsteken",
+      "Controleer de regel en de regel erboven"
+     ],
+     [
+      "IndentationError",
+      "Ongelijk inspringen",
+      "Vier spaties per niveau, geen tabs ertussen"
+     ],
+     [
+      "NameError",
+      "Tikfout of variabele nog zonder waarde",
+      "Controleer spelling en hoofdletters, geef een beginwaarde"
+     ],
+     [
+      "TypeError",
+      "\"Leeftijd: \" + 12, verkeerde argumenten",
+      "str(), f-strings, controleer de functieaanroep"
+     ],
+     [
+      "ValueError",
+      "int(\"abc\")",
+      "Controleer de invoer, gebruik try/except"
+     ],
+     [
+      "IndexError",
+      "Positie voorbij het eind van een lijst",
+      "Gebruik len() of [-1]"
+     ],
+     [
+      "KeyError",
+      "Sleutel staat niet in de dictionary",
+      "Gebruik in of .get()"
+     ],
+     [
+      "AttributeError",
+      "Methode die niet bestaat, vaak op None",
+      "Controleer het type en de naam van de methode"
+     ],
+     [
+      "ZeroDivisionError",
+      "Delen door 0",
+      "Controleer eerst de deler"
+     ],
+     [
+      "ModuleNotFoundError",
+      "Tikfout of pakket niet beschikbaar",
+      "Controleer de naam en de map"
+     ],
+     [
+      "FileNotFoundError",
+      "Bestand staat niet in de map van het programma",
+      "Controleer naam, extensie en locatie"
+     ],
+     [
+      "RecursionError",
+      "Recursie zonder basisgeval",
+      "Voeg een geval toe dat stopt"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Hulp bij een fout",
+   "paragraphs": [
+    "Lees de laatste regel, ga naar het regelnummer en vergelijk de code met wat de melding zegt. Daarmee los je de meeste fouten op. Print de waarden van je variabelen vlak voor de regel die crasht; vaak zie je dan meteen dat een lijst leeg is of dat een getal eigenlijk tekst is.",
+    "In Python Editor toont een fout zijn regelnummer, met daaronder een korte, begrijpelijke uitleg over wat er misging, bijvoorbeeld bij een NameError of een IndentationError. Kom je er nog niet uit, dan kan Python Editor AI (onderdeel van Pro, je eerste bericht is gratis) de fout uitleggen en een oplossing voorstellen. Elke wijziging zie je als diff voordat je hem toepast. Meer daarover in de gids over de [AI-codeerassistent](guide:ai-coding-assistant). Wil je oefenen, probeer dan deze [Python-projecten voor beginners](guide:python-projects-for-beginners)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wat betekent een traceback in Python?",
+   "a": "Een traceback is het verslag van Python over waar een programma stopte en waarom. Lees hem van onderen: de laatste regel noemt de fout en de melding, de regels erboven tonen het bestand, het regelnummer en de code die daar naartoe leidde."
+  },
+  {
+   "q": "Hoe los ik een NameError op in Python?",
+   "a": "Controleer de naam op tikfouten en hoofdletters, zorg dat de variabele een waarde krijgt voordat je hem gebruikt, en importeer de module die je gebruikt. Een NameError komt bijna altijd door een van deze drie."
+  },
+  {
+   "q": "Waarom lijkt het regelnummer bij een SyntaxError niet te kloppen?",
+   "a": "Sommige fouten merkt Python pas op de volgende regel, bijvoorbeeld een haakje dat nooit gesloten is. Ziet de genoemde regel er goed uit, controleer dan de regel erboven."
+  },
+  {
+   "q": "Wat is het verschil tussen TypeError en ValueError?",
+   "a": "Een TypeError betekent dat het type niet past bij de bewerking, zoals tekst en een getal optellen. Een ValueError betekent dat het type klopt maar de waarde niet, zoals bij int(\"abc\")."
+  },
+  {
+   "q": "Kan Python Editor mijn fout uitleggen?",
+   "a": "Ja. Python Editor toont onder een fout een korte, begrijpelijke uitleg. Met Pro kan Python Editor AI de fout ook uitgebreid uitleggen en een oplossing voorstellen; je eerste bericht is gratis."
+  }
+ ]
+}

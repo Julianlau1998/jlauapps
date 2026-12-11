@@ -1,0 +1,197 @@
+{
+ "source": "calculate-fuel-consumption",
+ "app": "gas-cost-calculator",
+ "slug": "beregn-braendstofforbrug",
+ "title": "Beregn bilens forbrug: km/l, L/100 km og fuld tank",
+ "description": "Beregn bilens reelle brændstofforbrug med fuld-tank-metoden: kørte km ÷ tankede liter. Plus omregning mellem km/l og L/100 km, og hvorfor bilen viser andet.",
+ "h1": "Beregn bilens reelle brændstofforbrug (km/l og L/100 km)",
+ "intro": "Du beregner bilens reelle forbrug ved at fylde tanken, til pistolen klikker, nulstille tripmåleren, køre som normalt og tanke igen på samme måde. Derefter dividerer du de kørte kilometer med de liter, du lige har fyldt på: 640 km ÷ 36,4 liter = 17,6 km/l. Vil du have L/100 km, regner du liter ÷ km × 100, og du skifter mellem de to med 100 ÷ tallet.\n\nJo længere du fører log, jo mere præcist bliver tallet. Gas Cost Calculator har en tanklog, der gør det fra én fuld tank til den næste. Nedenfor finder du metoden trin for trin, et eksempel på en log, en omregningstabel og grundene til, at bilens display ofte viser et bedre tal end tankstationen.",
+ "sections": [
+  {
+   "h2": "Fuld-tank-metoden trin for trin",
+   "paragraphs": [
+    "Det er den mest pålidelige måde at måle forbruget på uden specialudstyr. Den virker, fordi anden tankning erstatter præcis det brændstof, du har brugt siden den første."
+   ],
+   "list": [
+    "Fyld tanken, til pistolen slår fra første gang. Lad være med at efterfylde.",
+    "Noter kilometertælleren, eller nulstil tripmåleren.",
+    "Kør som du plejer, til du skal tanke igen.",
+    "Tank på samme måde, gerne ved samme stander, og noter literne og de kilometer, du har kørt siden sidst.",
+    "km/l = kørte km ÷ tankede liter. L/100 km = tankede liter ÷ kørte km × 100."
+   ]
+  },
+  {
+   "h2": "Eksempel: en tanklog over tre tankninger",
+   "paragraphs": [
+    "Én tankning kan give et skævt tal, fordi standerne slår fra ved lidt forskellige niveauer. Over flere tankninger udligner forskellene sig. Tag ikke gennemsnittet af de enkelte tal; læg alle kilometer og alle liter sammen, og divider totalerne. Første tankning er kun startpunktet og tæller ikke med. Priserne er runde eksempelværdier."
+   ],
+   "table": {
+    "head": [
+     "Tankning",
+     "Km siden sidst",
+     "Liter",
+     "Pris/l",
+     "Beløb",
+     "km/l"
+    ],
+    "rows": [
+     [
+      "1 (start)",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "2",
+      "640",
+      "36,4",
+      "14,20 kr.",
+      "516,88 kr.",
+      "17,6"
+     ],
+     [
+      "3",
+      "560",
+      "33,1",
+      "14,60 kr.",
+      "483,26 kr.",
+      "16,9"
+     ],
+     [
+      "4",
+      "610",
+      "34,8",
+      "13,90 kr.",
+      "483,72 kr.",
+      "17,5"
+     ],
+     [
+      "I alt",
+      "1.810",
+      "104,3",
+      "",
+      "1.483,86 kr.",
+      "17,4"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Hvad loggen fortæller dig",
+   "paragraphs": [
+    "Dit reelle forbrug over 1.810 km er 1.810 ÷ 104,3 = 17,4 km/l, eller 5,76 L/100 km. Din brændstofudgift pr. km er 1.483,86 kr. ÷ 1.810 = ca. 0,82 kr. Med det tal kan du [beregne benzinudgiften for enhver tur](guide:calculate-gas-cost-trip) eller [dele benzinpengene med passagererne](guide:split-gas-money) ud fra det, din bil faktisk bruger."
+   ]
+  },
+  {
+   "h2": "Omregning mellem km/l og L/100 km",
+   "paragraphs": [
+    "Kilometer pr. liter måler afstand pr. brændstof (højere er bedre), liter pr. 100 km måler brændstof pr. afstand (lavere er bedre). Fordi det ene er det omvendte af det andet, dividerer du en konstant med tallet. Til amerikanske eller britiske mpg-tal gælder andre konstanter, fordi en amerikansk gallon er 3,785 liter og en britisk 4,546 liter."
+   ],
+   "code": "L/100 km = 100 ÷ km/l          km/l = 100 ÷ L/100 km\nL/100 km = 235,21 ÷ US mpg     L/100 km = 282,48 ÷ UK mpg"
+  },
+  {
+   "h2": "Omregningstabel",
+   "paragraphs": [],
+   "table": {
+    "head": [
+     "km/l",
+     "L/100 km",
+     "US mpg"
+    ],
+    "rows": [
+     [
+      "10",
+      "10,0",
+      "23,5"
+     ],
+     [
+      "12,5",
+      "8,0",
+      "29,4"
+     ],
+     [
+      "15",
+      "6,7",
+      "35,3"
+     ],
+     [
+      "20",
+      "5,0",
+      "47,0"
+     ],
+     [
+      "25",
+      "4,0",
+      "58,8"
+     ],
+     [
+      "30",
+      "3,3",
+      "70,6"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Derfor viser bilens display et andet tal",
+   "paragraphs": [
+    "Mange bilister oplever, at kørecomputeren viser et lavere forbrug end deres egen beregning. Nogle få procents forskel er almindeligt. Der er flere grunde:"
+   ],
+   "list": [
+    "Kørecomputeren måler ikke brændstoffet ved standeren. Den beregner forbruget ud fra, hvor længe indsprøjtningsdyserne er åbne, og det har sine egne tolerancer.",
+    "Standerne slår fra ved lidt forskellige niveauer, så én enkelt tankning kan være skæv. Flere tankninger udligner det.",
+    "Kilometertælleren kan vise lidt forkert, fx med en anden dækstørrelse eller slidte dæk.",
+    "Nogle biler nulstiller gennemsnittet automatisk eller viser kun den seneste kørsel.",
+    "Bilens officielle WLTP-tal er målt under testforhold og er endnu et tredje tal. Motorvejsfart, kulde, korte ture og tagbøjler hæver alle det reelle forbrug."
+   ]
+  },
+  {
+   "h2": "Enkle måder at sænke forbruget på",
+   "paragraphs": [
+    "Når du kender dit reelle tal, kan du se, hvad der hjælper. Typiske håndtag:"
+   ],
+   "list": [
+    "Tjek dæktrykket jævnligt; for lavt tryk hæver forbruget.",
+    "Kør lidt langsommere på motorvejen. Luftmodstanden vokser hurtigt med farten.",
+    "Tag tagbøjler og tagboks af, når du ikke bruger dem.",
+    "Saml korte ture; en kold motor bruger mere brændstof.",
+    "Sammenlign din log før og efter en ændring, så du ser, hvad den reelt giver. Pendler du langt, påvirker en lavere pris pr. km også, hvor stor en del af udgiften kørselsfradraget dækker."
+   ]
+  },
+  {
+   "h2": "Log dine tankninger i Gas Cost Calculator",
+   "paragraphs": [
+    "Gas Cost Calculator har en garage og en tanklog. Gem din bil, eller vælg en af over 70 populære modeller med deres typiske forbrug, og log derefter hver tankning. Appen måler bilens reelle forbrug fra én fuld tank til den næste og viser din pris pr. km, dit månedlige forbrug og din gennemsnitspris pr. liter. Med ét tryk bruger du det målte forbrug i turberegneren, så hvert overslag bygger på din bil i stedet for en brochure. Du vælger selv km og L/100 km eller miles og mpg.",
+    "Ingen reklamer, diagrammer til tankloggen med diagramwidgetten, ubegrænset antal køretøjer og CSV-eksport af dine tankninger er en del af Gas Cost Calculator Pro."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvordan beregner jeg min bils forbrug?",
+   "a": "Fyld tanken, til pistolen klikker, nulstil tripmåleren, kør, og tank igen på samme måde. Divider de kørte kilometer med literne fra anden tankning, så har du km/l. Tanklogen i Gas Cost Calculator gør det automatisk fra én fuld tank til den næste."
+  },
+  {
+   "q": "Hvordan omregner jeg km/l til L/100 km?",
+   "a": "Divider 100 med tallet. 20 km/l er 5,0 L/100 km, og 6,5 L/100 km er 15,4 km/l. Fra amerikanske mpg dividerer du 235,21 med tallet."
+  },
+  {
+   "q": "Hvorfor viser bilens display et lavere forbrug end min beregning?",
+   "a": "Kørecomputeren beregner forbruget ud fra indsprøjtningen og ser ikke, hvad der kommer i tanken. Nogle procents forskel er almindeligt. Fuld-tank-metoden over flere tankninger giver det mest pålidelige tal."
+  },
+  {
+   "q": "Hvor mange tankninger skal der til for et præcist tal?",
+   "a": "Én giver en grov værdi. Tre eller flere tankninger, hvor du dividerer de samlede kilometer med de samlede liter, giver et meget mere stabilt tal."
+  },
+  {
+   "q": "Skal jeg tage gennemsnittet af hver tanknings forbrug?",
+   "a": "Nej. Læg alle kilometer og alle liter sammen, og divider totalerne. Et gennemsnit af enkelttallene giver korte tankninger samme vægt som lange."
+  },
+  {
+   "q": "Hvad er et godt forbrug?",
+   "a": "Det afhænger af bilen. Sammenlign dit tal med det officielle tal for din model og med dine egne tidligere værdier; et pludseligt fald kan pege på for lavt dæktryk eller et teknisk problem."
+  }
+ ]
+}

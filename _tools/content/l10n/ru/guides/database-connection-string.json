@@ -1,0 +1,229 @@
+{
+ "source": "database-connection-string",
+ "app": "dbeditor",
+ "slug": "database-connection-string",
+ "title": "Строка подключения к базе данных: формат URL",
+ "description": "Строка подключения к базе данных простыми словами: формат URL для PostgreSQL, MySQL и SQLite, кодирование спецсимволов в пароле, параметры и примеры.",
+ "h1": "Строка подключения к базе данных: как устроен URL",
+ "intro": "Строка подключения к базе данных (connection string) это URL вида scheme://user:password@host:port/database?parameter=value, например postgresql://app:secret@db.example.com:5432/shop?sslmode=require. Схема указывает тип базы данных (postgresql, mysql, sqlite), а спецсимволы в имени пользователя или пароле, такие как @, : или #, нужно закодировать в процентной кодировке: p@ss превращается в p%40ss.\n\nХостинги вроде Supabase, Neon или PlanetScale выдают такой URL готовым для копирования, а DB Editor: базы данных SQL превращает вставленный URL в сохранённое подключение на iPhone, iPad и Mac. В этом руководстве мы разберём URL по частям, покажем форматы для PostgreSQL, MySQL и SQLite, объясним, как кодировать пароли и какие параметры важны.",
+ "sections": [
+  {
+   "h2": "Из чего состоит URL подключения",
+   "table": {
+    "head": [
+     "Часть",
+     "Пример",
+     "Примечание"
+    ],
+    "rows": [
+     [
+      "Схема",
+      "`postgresql://`",
+      "Работает и postgres://; также mysql://, mariadb://, sqlite://"
+     ],
+     [
+      "Пользователь",
+      "`app`",
+      "Роль или пользователь базы данных"
+     ],
+     [
+      "Пароль",
+      "`secret`",
+      "После двоеточия; спецсимволы кодируются"
+     ],
+     [
+      "Хост",
+      "`db.example.com`",
+      "Имя или IP; IPv6 в квадратных скобках, например [2001:db8::1]"
+     ],
+     [
+      "Порт",
+      "`5432`",
+      "Необязателен; по умолчанию 5432 (PostgreSQL) и 3306 (MySQL)"
+     ],
+     [
+      "База данных",
+      "`shop`",
+      "После косой черты; для SQLite путь к файлу"
+     ],
+     [
+      "Параметры",
+      "`?sslmode=require`",
+      "После вопросительного знака, через &"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Примеры для PostgreSQL, MySQL и SQLite",
+   "paragraphs": [
+    "Клиентская библиотека PostgreSQL принимает также несколько хостов через запятую и параметры вроде connect_timeout или application_name. MySQL использует ту же схему; опция TLS там называется ssl-mode. У SQLite нет сервера, поэтому URL указывает только на файл; как открыть такой файл напрямую, читайте в руководстве [Как открыть файл SQLite на iPhone](guide:open-sqlite-file-iphone)."
+   ],
+   "code": "# PostgreSQL\npostgresql://app:secret@db.example.com:5432/shop?sslmode=require\n\n# MySQL / MariaDB\nmysql://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED\n\n# SQLite (стиль SQLAlchemy: три слеша для относительного пути, четыре для абсолютного)\nsqlite:///data/shop.db\nsqlite:////var/lib/app/shop.db"
+  },
+  {
+   "h2": "Спецсимволы в паролях",
+   "paragraphs": [
+    "Символы @, :, /, ?, # и & служат в URL разделителями. Если какой-то из них встречается в пароле, парсер разрежет URL не в том месте: @ в пароле превратит остаток строки в «хост», а # начнёт фрагмент и отбросит всё, что после него. Замените такие символы их процентным кодом. Буквы, цифры, дефис, точка, подчёркивание и тильда остаются как есть."
+   ],
+   "table": {
+    "head": [
+     "Символ",
+     "Код"
+    ],
+    "rows": [
+     [
+      "@",
+      "`%40`"
+     ],
+     [
+      ":",
+      "`%3A`"
+     ],
+     [
+      "/",
+      "`%2F`"
+     ],
+     [
+      "?",
+      "`%3F`"
+     ],
+     [
+      "#",
+      "`%23`"
+     ],
+     [
+      "&",
+      "`%26`"
+     ],
+     [
+      "=",
+      "`%3D`"
+     ],
+     [
+      "%",
+      "`%25`"
+     ],
+     [
+      "+",
+      "`%2B`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Как закодировать пароль в коде",
+   "paragraphs": [
+    "По возможности не кодируйте вручную. Обе строки ниже превращают p@ss:w/rd#1 в p%40ss%3Aw%2Frd%231. В Python задайте safe пустой строкой, чтобы закодировалась и косая черта; encodeURIComponent в JavaScript делает это сам. Строки на Python можно выполнить прямо на телефоне, как описано в руководстве [Как запускать Python на iPhone](guide:run-python-on-iphone)."
+   ],
+   "code": "# Python\nfrom urllib.parse import quote\npassword = quote(\"p@ss:w/rd#1\", safe=\"\")   # p%40ss%3Aw%2Frd%231\nurl = f\"postgresql://app:{password}@db.example.com:5432/shop?sslmode=require\"\n\n// JavaScript\nconst password = encodeURIComponent(\"p@ss:w/rd#1\"); // p%40ss%3Aw%2Frd%231\nconst url = `postgresql://app:${password}@db.example.com:5432/shop?sslmode=require`;"
+  },
+  {
+   "h2": "Параметры, которые стоит знать",
+   "table": {
+    "head": [
+     "Параметр",
+     "База данных",
+     "Что делает"
+    ],
+    "rows": [
+     [
+      "`sslmode=require`",
+      "PostgreSQL",
+      "Шифрует; verify-full дополнительно проверяет сертификат"
+     ],
+     [
+      "`sslrootcert=…`",
+      "PostgreSQL",
+      "Путь к сертификату CA для проверки"
+     ],
+     [
+      "`connect_timeout=10`",
+      "PostgreSQL",
+      "Сколько секунд ждать подключения"
+     ],
+     [
+      "`application_name=…`",
+      "PostgreSQL",
+      "Имя, которое видно в pg_stat_activity"
+     ],
+     [
+      "`ssl-mode=REQUIRED`",
+      "MySQL",
+      "Шифрует; VERIFY_IDENTITY дополнительно проверяет сертификат"
+     ],
+     [
+      "`channel_binding=require`",
+      "PostgreSQL",
+      "Привязывает вход к TLS-соединению (использует Neon)"
+     ],
+     [
+      "`mode=ro`",
+      "SQLite (URI file:)",
+      "Открывает файл только для чтения"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Варианты для фреймворков и драйверов",
+   "paragraphs": [
+    "Многие инструменты читают URL из переменной окружения DATABASE_URL, но некоторым нужен свой вариант. JDBC добавляет в начало jdbc: и обычно принимает пользователя и пароль как параметры. SQLAlchemy указывает драйвер после знака плюс. URL SQLite в Prisma начинается с file:. Для transaction pooler в Supabase нужно отключить prepared statements; в Prisma это делается параметром pgbouncer=true в URL."
+   ],
+   "code": "# JDBC (Java, Kotlin): учётные данные как параметры\njdbc:postgresql://db.example.com:5432/shop?user=app&password=secret&sslmode=require\njdbc:mysql://db.example.com:3306/shop?user=app&password=secret&sslMode=REQUIRED\n\n# SQLAlchemy (Python): драйвер после знака плюс\npostgresql+psycopg://app:secret@db.example.com:5432/shop\nmysql+pymysql://app:secret@db.example.com:3306/shop\n\n# Prisma: файл SQLite относительно схемы\nfile:./dev.db"
+  },
+  {
+   "h2": "Где найти строку подключения",
+   "list": [
+    "Supabase: нажмите Connect в проекте; для клиентского приложения скопируйте строку session pooler.",
+    "Neon: нажмите Connect в консоли и выберите ветку, базу данных и роль.",
+    "PlanetScale: создайте пароль на странице Connect; он показывается только один раз.",
+    "Railway: вкладка Variables сервиса базы данных, переменная DATABASE_PUBLIC_URL или MYSQL_PUBLIC_URL для доступа извне, после включения публичной сети (public networking).",
+    "AWS RDS и DigitalOcean: готовый URL есть не везде; соберите его из endpoint, порта, пользователя и базы данных, которые показаны в консоли."
+   ]
+  },
+  {
+   "h2": "Частые ошибки",
+   "list": [
+    "Незакодированный @ или # в пароле. Закодируйте его или смените пароль на такой, где нет спецсимволов.",
+    "Забытые заглушки вроде [YOUR-PASSWORD] из Supabase. Квадратные скобки тоже нужно заменить.",
+    "Неверный порт для пулера: в Supabase 5432 для режима session и 6543 для режима transaction.",
+    "sslmode в URL для MySQL или ssl-mode для PostgreSQL. У каждой базы данных своё название этой опции.",
+    "Строка подключения, закоммиченная в Git. Храните её в переменной окружения или менеджере секретов."
+   ]
+  },
+  {
+   "h2": "Как вставить URL в DB Editor",
+   "paragraphs": [
+    "В DB Editor создайте новое подключение и выберите «Подключение по URL». Приложение понимает URL вида postgres://, postgresql://, mysql://, mariadb://, а также JDBC и формат SQLAlchemy, заполняет хост, порт, пользователя и базу данных и превращает sslmode или ssl-mode в соответствующую настройку шифрования. URL sqlite:/// переключает форму на SQLite; сам файл вы затем выбираете в диалоге «Файлы». Пароль при сохранении попадает в связку ключей. DB Editor справляется даже со многими незакодированными паролями, но другие инструменты нет, так что кодировать всё равно полезно.",
+    "После подключения вы просматриваете таблицы, выполняете SQL и правите строки с предпросмотром сгенерированного SQL, а рабочие (production) подключения открываются только для чтения. Неограниченное число подключений, SSH-туннели, графики и дашборды, экспорт результатов и синхронизация через iCloud входят в DB Editor Pro. Подробности по провайдерам в наших руководствах по [Supabase](guide:supabase-on-iphone), [PostgreSQL](guide:connect-postgresql-iphone) и [MySQL](guide:mysql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Что такое строка подключения к базе данных?",
+   "a": "Одна строка со всем, что нужно для подключения: тип, пользователь, пароль, хост, порт, база данных и опции, обычно в виде URL, например postgresql://user:password@host:5432/database?sslmode=require."
+  },
+  {
+   "q": "Как указать в строке подключения пароль с символом @?",
+   "a": "Закодируйте его: @ превращается в %40, то есть p@ss становится p%40ss. Так же кодируйте :, /, ?, #, & и %."
+  },
+  {
+   "q": "Какой формат у строки подключения к PostgreSQL?",
+   "a": "postgresql://user:password@host:port/database?param=value. Работает и postgres://, порт по умолчанию 5432."
+  },
+  {
+   "q": "Какой формат у строки подключения к MySQL?",
+   "a": "mysql://user:password@host:port/database, для TLS с параметром ssl-mode=REQUIRED или строже. Порт по умолчанию 3306."
+  },
+  {
+   "q": "Как записать строку подключения к SQLite?",
+   "a": "Зависит от инструмента: SQLAlchemy использует sqlite:///relative.db и sqlite:////absolute/path.db, Prisma file:./dev.db, а собственные URI-имена файлов SQLite выглядят как file:data.db?mode=ro."
+  },
+  {
+   "q": "Можно ли вставить строку подключения в приложение на iPhone?",
+   "a": "Да. DB Editor превращает вставленный URL postgres://, mysql://, mariadb:// или JDBC в сохранённое подключение на iPhone, iPad и Mac и хранит пароль в связке ключей."
+  }
+ ]
+}

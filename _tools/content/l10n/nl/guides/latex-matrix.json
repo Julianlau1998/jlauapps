@@ -1,0 +1,139 @@
+{
+ "source": "latex-matrix",
+ "app": "latex-editor",
+ "slug": "latex-matrix",
+ "title": "Matrix in LaTeX: pmatrix, bmatrix, vmatrix en code",
+ "description": "Zo schrijf je een matrix in LaTeX: pmatrix, bmatrix en vmatrix, matrices in de tekst en aangevulde matrices, align, cases en stelsels, met code om te kopiëren.",
+ "h1": "Matrices en uitgelijnde vergelijkingen schrijven in LaTeX",
+ "intro": "Om een matrix in LaTeX te schrijven, laad je het pakket amsmath en gebruik je pmatrix voor ronde haken of bmatrix voor vierkante haken, bijvoorbeeld \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}. & scheidt de kolommen en \\\\ sluit een rij af.\n\nMatrices, afleidingen over meerdere regels en stelsels vergelijkingen werken in LaTeX allemaal volgens hetzelfde idee: een omgeving zet inhoud in rijen en kolommen, & scheidt kolommen en \\\\ sluit een rij af. Heb je dat eenmaal door, dan zijn pmatrix, align en cases eenvoudig.\n\nBehalve array, dat in LaTeX zelf zit, komen alle omgevingen in deze gids uit het pakket amsmath. Zet in een volledig document \\usepackage{amsmath} in de preambule; zonder krijg je fouten zoals ‘Environment pmatrix undefined’.",
+ "sections": [
+  {
+   "h2": "De matrixomgevingen",
+   "paragraphs": [
+    "amsmath heeft één matrixomgeving per soort haakjes. De inhoud schrijf je altijd op dezelfde manier, alleen de haakjes veranderen. Je gebruikt ze allemaal in wiskundemodus, bijvoorbeeld binnen \\[ … \\]."
+   ],
+   "table": {
+    "head": [
+     "Haakjes",
+     "Omgeving"
+    ],
+    "rows": [
+     [
+      "Geen haakjes",
+      "`matrix`"
+     ],
+     [
+      "Ronde haken ( )",
+      "`pmatrix`"
+     ],
+     [
+      "Vierkante haken [ ]",
+      "`bmatrix`"
+     ],
+     [
+      "Accolades { }",
+      "`Bmatrix`"
+     ],
+     [
+      "Enkele strepen | | (determinant)",
+      "`vmatrix`"
+     ],
+     [
+      "Dubbele strepen ‖ ‖ (norm)",
+      "`Vmatrix`"
+     ],
+     [
+      "Klein, voor formules in de tekst",
+      "`smallmatrix`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "pmatrix, bmatrix en vmatrix in de praktijk",
+   "paragraphs": [
+    "Schrijf de elementen rij voor rij. Scheid kolommen met & en sluit elke rij behalve de laatste af met \\\\. Een vmatrix is de gebruikelijke manier om een determinant te noteren."
+   ],
+   "code": "\\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}\n\n\\begin{bmatrix}\n  1 & 0 & 0 \\\\\n  0 & 1 & 0 \\\\\n  0 & 0 & 1\n\\end{bmatrix}\n\n\\det(A) = \\begin{vmatrix}\n  a & b \\\\\n  c & d\n\\end{vmatrix} = ad - bc"
+  },
+  {
+   "h2": "Grote matrices met puntjes",
+   "paragraphs": [
+    "Voor algemene m × n-matrices tekent \\cdots gecentreerde horizontale puntjes, \\vdots verticale en \\ddots diagonale puntjes. Standaard staan matrices in amsmath maximaal 10 kolommen toe; wil je er meer, zet dan \\setcounter{MaxMatrixCols}{20} in de preambule. Commando’s voor de elementen zelf, zoals Griekse letters, breuken en indices, staan in de [LaTeX-cheatsheet voor wiskunde](guide:latex-math-cheat-sheet)."
+   ],
+   "code": "A = \\begin{pmatrix}\n  a_{11} & a_{12} & \\cdots & a_{1n} \\\\\n  a_{21} & a_{22} & \\cdots & a_{2n} \\\\\n  \\vdots & \\vdots & \\ddots & \\vdots \\\\\n  a_{m1} & a_{m2} & \\cdots & a_{mn}\n\\end{pmatrix}"
+  },
+  {
+   "h2": "Aangevulde matrices en kleine matrices in de tekst",
+   "paragraphs": [
+    "De matrixomgevingen kunnen geen verticale lijn tekenen. Voor een aangevulde coëfficiëntenmatrix gebruik je de omgeving array met een kolomspecificatie zoals {cc|c} en zet je die tussen \\left( … \\right). Elke letter staat voor een gecentreerde kolom en | tekent de lijn.",
+    "In doorlopende tekst is een gewone pmatrix te hoog. Gebruik smallmatrix en zet de haakjes er zelf omheen, bijvoorbeeld $\\bigl(\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\bigr)$."
+   ],
+   "code": "\\left(\\begin{array}{cc|c}\n  1 & 2 & 5 \\\\\n  3 & 4 & 6\n\\end{array}\\right)"
+  },
+  {
+   "h2": "Vergelijkingen uitlijnen met align",
+   "paragraphs": [
+    "align zet meerdere vergelijkingen onder elkaar en lijnt ze uit op de &, die meestal direct voor het isgelijkteken staat. Elke regel krijgt een nummer; align* laat de nummers weg en \\notag haalt het nummer van één regel weg.",
+    "align is zelf een display-omgeving. Zet hem niet binnen \\[ … \\] of equation, want dan krijg je een fout. Heb je een uitgelijnd blok nodig binnen een bestaande display, gebruik dan aligned."
+   ],
+   "code": "\\begin{align}\n  f(x) &= (x + 1)^2 \\\\\n       &= x^2 + 2x + 1\n\\end{align}\n\n\\begin{align*}\n  a &= b + c \\\\\n  d &= e - f\n\\end{align*}\n\n\\[\n  \\begin{aligned}\n    (a + b)^2 &= (a + b)(a + b) \\\\\n              &= a^2 + 2ab + b^2\n  \\end{aligned}\n\\]"
+  },
+  {
+   "h2": "Gevalsonderscheidingen met cases",
+   "paragraphs": [
+    "cases zet een accolade links met twee kolommen: de waarde en de voorwaarde, gescheiden door &. \\text{…} houdt woorden rechtop en met normale spaties."
+   ],
+   "code": "|x| = \\begin{cases}\n  x  & \\text{als } x \\geq 0 \\\\\n  -x & \\text{als } x < 0\n\\end{cases}"
+  },
+  {
+   "h2": "Stelsels vergelijkingen",
+   "paragraphs": [
+    "Voor een stelsel lineaire vergelijkingen combineer je aligned met een accolade links. \\right. is de onzichtbare partner die \\left\\{ nodig heeft. Dankzij de & staan de isgelijktekens netjes onder elkaar. Werk je liever met de matrixvorm, schrijf het stelsel dan als aangevulde matrix zoals hierboven."
+   ],
+   "code": "\\left\\{\n\\begin{aligned}\n  2x + 3y &= 7 \\\\\n   x -  y &= 1\n\\end{aligned}\n\\right."
+  },
+  {
+   "h2": "Veelvoorkomende fouten",
+   "list": [
+    "‘Misplaced alignment tab character &’: een & buiten een matrix-, align-, cases- of array-omgeving (bijvoorbeeld in een gewone equation), of een & in doorlopende tekst die als \\& geschreven moet worden.",
+    "‘Environment pmatrix undefined’: amsmath is niet geladen.",
+    "Elke \\begin{…} heeft een \\end{…} nodig met precies dezelfde naam.",
+    "Geen \\\\ na de laatste rij, want dat kan een lege rij of extra ruimte opleveren.",
+    "Een ontbrekende \\right. na \\left\\{ zorgt ervoor dat de formule niet wordt weergegeven."
+   ]
+  },
+  {
+   "h2": "Matrices schrijven op iPhone en iPad",
+   "paragraphs": [
+    "& en \\\\ typen op een schermtoetsenbord is omslachtig. Texlet heeft boven het toetsenbord bouwstenen voor matrices en omgevingen, en Return na \\begin{…} voegt de bijbehorende \\end{…} toe, wat de meest voorkomende fout uit dit lijstje voorkomt. De live voorvertoning zet matrices en gevalsonderscheidingen terwijl je typt, ook offline, dus je ziet meteen of er in een rij een element ontbreekt. Met Texlet Pro exporteer je het resultaat als PDF of PNG of kopieer je het als afbeelding. Meer tips voor het aanraakscherm: [LaTeX schrijven op iPad en iPhone](guide:latex-on-ipad)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wat is het verschil tussen pmatrix en bmatrix?",
+   "a": "Alleen de haakjes: pmatrix gebruikt ronde haken, bmatrix vierkante. vmatrix gebruikt verticale strepen, zoals bij determinanten. Alle drie horen bij amsmath."
+  },
+  {
+   "q": "Hoe schrijf ik een kolomvector in LaTeX?",
+   "a": "Gebruik een matrix met één kolom en sluit elk element behalve het laatste af met \\\\, bijvoorbeeld \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}."
+  },
+  {
+   "q": "Hoe schrijf ik de getransponeerde van een matrix?",
+   "a": "Schrijf A^T of, typografisch netter, A^\\top. Met amssymb kun je ook A^\\intercal gebruiken."
+  },
+  {
+   "q": "Waarom krijg ik een fout als ik align binnen \\[ … \\] zet?",
+   "a": "align maakt al een eigen display. Gebruik binnen \\[ … \\] of equation daarom aligned, dat een uitgelijnd blok binnen een bestaande formule maakt."
+  },
+  {
+   "q": "Hoe schrijf ik een stelsel vergelijkingen in LaTeX?",
+   "a": "Gebruik \\left\\{ \\begin{aligned} … \\end{aligned} \\right. en zet een & voor elk isgelijkteken. Voor een stuksgewijs gedefinieerde functie gebruik je de omgeving cases."
+  },
+  {
+   "q": "Hoe maak ik een matrix met meer dan 10 kolommen?",
+   "a": "Matrices in amsmath staan standaard 10 kolommen toe. Zet \\setcounter{MaxMatrixCols}{20} (of een hoger getal) in de preambule, of gebruik de omgeving array."
+  }
+ ]
+}

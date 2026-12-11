@@ -1,0 +1,187 @@
+{
+ "source": "calculate-vat",
+ "app": "mwst-rechner",
+ "slug": "beregn-moms",
+ "title": "Beregn moms: læg moms til og træk moms fra (formler)",
+ "description": "Læg moms til med × 1,25, og træk den fra med ÷ 1,25: momsen er 20 % af prisen inkl. moms. Regneeksempler og den klassiske fejl med at trække 25 % fra.",
+ "h1": "Beregn moms: sådan lægger du moms til, trækker den fra og undgår den klassiske fejl",
+ "intro": "Vil du lægge moms til, ganger du prisen ekskl. moms med 1 + satsen: 100 kr. × 1,25 = 125 kr. med den danske momssats på 25 %. Vil du trække momsen fra en pris inkl. moms, dividerer du med samme faktor: 125 kr. ÷ 1,25 = 100 kr. ekskl. moms, og momsen er 25 kr., altså en femtedel (20 %) af prisen inkl. moms. Træk aldrig 25 % fra prisen inkl. moms; det giver 93,75 kr. og er forkert.\n\nVAT Calculator til iPhone og iPad klarer det hele, mens du skriver, for 32 lande, Danmark inklusive. Denne guide gennemgår formlerne for Danmark og Tyskland, regneeksempler og de fejl, folk oftest laver.",
+ "sections": [
+  {
+   "h2": "De to formler, du skal bruge",
+   "paragraphs": [
+    "Netto er prisen ekskl. moms, brutto er prisen inkl. moms. Satsen skrives som decimaltal, så 25 % er 0,25 og 19 % er 0,19."
+   ],
+   "code": "Læg moms til:   brutto = netto × (1 + sats)\nTræk moms fra:  netto  = brutto ÷ (1 + sats)\nMomsbeløb:      moms   = brutto × sats ÷ (1 + sats)",
+   "list": [
+    "Danmark 25 %: brutto = netto × 1,25, netto = brutto ÷ 1,25 (eller brutto × 0,8), moms = brutto ÷ 5",
+    "Tyskland 19 %: brutto = netto × 1,19, netto = brutto ÷ 1,19, moms = brutto × 0,19 ÷ 1,19",
+    "Tyskland 7 %: brutto = netto × 1,07, netto = brutto ÷ 1,07, moms = brutto × 0,07 ÷ 1,07"
+   ]
+  },
+  {
+   "h2": "Læg moms til: eksempler",
+   "paragraphs": [
+    "At lægge moms til er den nemme vej. Du tager prisen ekskl. moms og ganger med 1 plus satsen, eller du regner momsen ud først og lægger den til."
+   ],
+   "table": {
+    "head": [
+     "Pris ekskl. moms",
+     "Sats",
+     "Moms",
+     "Pris inkl. moms"
+    ],
+    "rows": [
+     [
+      "100,00 kr.",
+      "25 %",
+      "25,00 kr.",
+      "125,00 kr."
+     ],
+     [
+      "399,00 kr.",
+      "25 %",
+      "99,75 kr.",
+      "498,75 kr."
+     ],
+     [
+      "1.000,00 kr.",
+      "25 %",
+      "250,00 kr.",
+      "1.250,00 kr."
+     ],
+     [
+      "250,00 €",
+      "19 %",
+      "47,50 €",
+      "297,50 €"
+     ],
+     [
+      "40,00 €",
+      "7 %",
+      "2,80 €",
+      "42,80 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Træk moms fra: eksempler",
+   "paragraphs": [
+    "Har du kun prisen inkl. moms, fx fra en kvittering, dividerer du. Rund nettobeløbet af til hele øre eller cent, og regn derefter momsen ud som brutto minus netto, så de tre tal altid passer sammen."
+   ],
+   "table": {
+    "head": [
+     "Pris inkl. moms",
+     "Sats",
+     "Netto (brutto ÷ faktor)",
+     "Moms"
+    ],
+    "rows": [
+     [
+      "125,00 kr.",
+      "25 %",
+      "100,00 kr.",
+      "25,00 kr."
+     ],
+     [
+      "499,00 kr.",
+      "25 %",
+      "399,20 kr.",
+      "99,80 kr."
+     ],
+     [
+      "10.000,00 kr.",
+      "25 %",
+      "8.000,00 kr.",
+      "2.000,00 kr."
+     ],
+     [
+      "119,00 €",
+      "19 %",
+      "100,00 €",
+      "19,00 €"
+     ],
+     [
+      "1.000,00 €",
+      "19 %",
+      "840,34 €",
+      "159,66 €"
+     ],
+     [
+      "25,00 €",
+      "7 %",
+      "23,36 €",
+      "1,64 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Den klassiske fejl: at trække satsen fra",
+   "paragraphs": [
+    "Mange trækker momsen fra ved at tage 25 % af prisen inkl. moms. Det er forkert, fordi de 25 % er beregnet af prisen ekskl. moms, ikke af prisen inkl. moms. Af 125 kr. får du så 93,75 kr. netto og 31,25 kr. i moms, når det rigtige svar er 100 kr. og 25 kr. Momsens andel af en pris inkl. moms er altid mindre end satsen: en femtedel (20 %) ved 25 %, 15,97 % ved 19 % og 6,54 % ved 7 %.",
+    "Fejlen vokser med beløbet. På en faktura på 10.000 kr. inkl. moms giver 25 % fra 7.500 kr. netto i stedet for 8.000 kr., så du opgør din omsætning 500 kr. for lavt eller dit fradrag for købsmoms for højt. Husk derfor tommelfingerreglen: momsen udgør 20 % af prisen inkl. moms."
+   ]
+  },
+  {
+   "h2": "Flere fejl, du skal undgå",
+   "paragraphs": [
+    "Det er de fejl, der dukker op igen og igen på fakturaer og i regneark:"
+   ],
+   "list": [
+    "Forkert sats. I Danmark er næsten alt momspligtigt med 25 %, men nogle ydelser er momsfri, fx sundhedsydelser og undervisning, og aviser har nulmoms. Fra 1. juli 2027 får bøger også nulmoms. Handler du i Tyskland, gælder 7 % for fødevarer og bøger, og siden januar 2026 også for mad på restauranter, mens drikkevarer stadig koster 19 %.",
+    "At runde hver linje af for sig og så lægge sammen. Totalen kan afvige med nogle øre; regn hellere momsen ud pr. sats på totalen.",
+    "At blande priser inkl. og ekskl. moms på samme faktura. Omregn først alt til netto, og læg så moms til pr. sats.",
+    "At glemme, at priser til forbrugere skal være inkl. moms, mens prislister til erhverv ofte er ekskl. moms."
+   ]
+  },
+  {
+   "h2": "Find satsen ud fra netto og brutto",
+   "paragraphs": [
+    "Nogle gange kender du begge priser og vil tjekke, hvilken sats der er brugt. Divider brutto med netto, træk 1 fra, og gang med 100: 125 kr. ÷ 100 kr. = 1,25, altså 25 %. 42,80 € ÷ 40 € = 1,07, altså 7 %. Bliver resultatet ikke en pæn sats, er en af priserne sandsynligvis afrundet eller indeholder rabat."
+   ]
+  },
+  {
+   "h2": "Hvilken sats gælder?",
+   "paragraphs": [
+    "Pr. december 2026 har Danmark én momssats på 25 % og ingen nedsatte satser; visse ydelser er momsfri, og aviser har 0 %. Tyskland bruger 19 % og 7 %. Normalsatserne i EU går fra 17 % i Luxembourg til 27 % i Ungarn; se vores tabel over [momssatser i Europa](guide:vat-rates-europe). Indeholder en faktura varer med forskellige satser, kan du læse, hvordan du [deler en faktura op efter momssats](guide:invoice-multiple-vat-rates).",
+    "I USA findes der ingen moms. Der lægges sales tax på ved kassen, fastsat af delstater og byer, men regnestykket for at lægge den til eller trække den fra er det samme."
+   ]
+  },
+  {
+   "h2": "Beregn moms med VAT Calculator",
+   "paragraphs": [
+    "I VAT Calculator indtaster du ét beløb, netto, brutto, moms eller satsen, og resten vises med det samme. Satserne for Danmark, Tyskland og 30 andre lande ligger ét tryk væk, og du kan tilføje dine egne hurtigsatser. Appen afrunder som på en faktura, så netto plus moms altid giver præcis bruttobeløbet.",
+    "Nyttige ekstra værktøjer er indbygget: find satsen ud fra netto og brutto, regn rabat og kontantrabat ud, læg fakturaer med flere momssatser sammen, og gem beregninger med noter. Dine tal bliver på din enhed. Sælger du via PayPal, hjælper vores guide om [PayPal-gebyrer](guide:paypal-fees-calculator) med resten af din prissætning. Scanning af kvitteringer, et momsoverblik pr. måned, kvartal og år, eksport som PDF og CSV, ubegrænset antal fakturaposter, accentfarver og ingen reklamer er en del af VAT Calculator Pro.",
+    "Denne guide er generel information og ikke skatterådgivning."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvordan trækker jeg 25 % moms fra en pris?",
+   "a": "Divider prisen inkl. moms med 1,25, eller gang med 0,8. Af 125 kr. er 100 kr. netto og 25 kr. moms. Ved 25 % udgør momsen altid en femtedel (20 %) af prisen inkl. moms."
+  },
+  {
+   "q": "Hvordan lægger jeg 25 % moms til?",
+   "a": "Gang prisen ekskl. moms med 1,25. 100 kr. ekskl. moms bliver til 125 kr. inkl. moms, og momsen er 25 kr."
+  },
+  {
+   "q": "Hvorfor er det forkert at trække 25 % fra prisen inkl. moms?",
+   "a": "De 25 % er beregnet af prisen ekskl. moms. Trækker du 25 % fra 125 kr., får du 93,75 kr., men den rigtige nettopris er 100 kr. Momsens andel af en pris inkl. 25 % moms er 20 %."
+  },
+  {
+   "q": "Hvordan trækker jeg 19 % tysk moms fra?",
+   "a": "Divider prisen inkl. moms med 1,19. 119 € inkl. moms er 100 € netto og 19 € moms. Vil du kun have momsbeløbet, ganger du prisen inkl. moms med 0,19 ÷ 1,19, cirka 15,97 %."
+  },
+  {
+   "q": "Hvordan finder jeg momssatsen ud fra to priser?",
+   "a": "Divider brutto med netto, træk 1 fra, og gang med 100. 42,80 € ÷ 40,00 € = 1,07, så satsen er 7 %."
+  },
+  {
+   "q": "Hvilken app beregner moms hurtigt?",
+   "a": "VAT Calculator til iPhone og iPad lægger moms til eller trækker den fra, mens du skriver, med satser for 32 lande, fakturaer med flere satser og et værktøj til at finde satsen. Selve beregneren er gratis."
+  }
+ ]
+}

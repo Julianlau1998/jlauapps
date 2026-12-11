@@ -1,0 +1,109 @@
+{
+ "source": "open-readme-md-iphone",
+ "app": "markdown-editor",
+ "slug": "abrir-readme-md-iphone",
+ "title": "Abrir un README.md en el iPhone: GitHub, Mail y Archivos",
+ "description": "Cómo leer un README.md en el iPhone o el iPad: con formato en GitHub, como adjunto de correo o desde la app Archivos, y cómo editarlo con una app de Markdown.",
+ "h1": "Cómo abrir y leer un archivo README.md en el iPhone",
+ "intro": "Si el README está en GitHub, abre el repositorio en Safari o en la app de GitHub: el README aparece con formato debajo de la lista de archivos. Si es un archivo (de un correo, una descarga o la app Archivos), iOS solo muestra el texto en bruto con todos los símbolos # y *, así que ábrelo en una app de Markdown como Markdown Editor para verlo con formato y editarlo.\n\nREADME.md es el nombre de archivo estándar para la descripción de un proyecto de software. La extensión .md significa Markdown, un formato de texto plano en el que # marca un título y **texto** significa negrita. En un ordenador, los editores y las webs lo convierten en texto con formato. En un iPhone, depende de dónde venga el archivo.\n\nEsta guía cubre las tres fuentes habituales (GitHub, correo, app Archivos) y lo que ves en cada caso.",
+ "sections": [
+  {
+   "h2": "README en GitHub: Safari o la app de GitHub",
+   "paragraphs": [
+    "El caso más fácil no necesita ninguna app extra. Abre la página del repositorio en github.com en Safari: GitHub muestra el README automáticamente con formato debajo de la lista de archivos, con títulos, listas, bloques de código, tablas e imágenes. Lo mismo pasa al tocar cualquier otro archivo .md del repositorio.",
+    "La app de GitHub para iOS también muestra el README en la página de cada repositorio. Algunos usuarios cuentan que las imágenes con rutas relativas no siempre cargan en la app aunque sí en el navegador, así que si falta una imagen, prueba con Safari.",
+    "Si prefieres el código fuente tal cual, toca «Raw» en la página del archivo. Eso muestra el texto Markdown sin formato, que es lo que copiarías en un editor."
+   ]
+  },
+  {
+   "h2": "Guardar un README de GitHub en el iPhone",
+   "paragraphs": [
+    "Para tener un README sin conexión o editarlo, lo necesitas como archivo o como texto:"
+   ],
+   "list": [
+    "Abre la página del archivo README.md en github.com en Safari.",
+    "Toca «Raw» para ver el texto Markdown sin formato.",
+    "O bien seleccionas todo el texto, lo copias y lo pegas en un documento nuevo de tu app de Markdown,",
+    "o vuelves atrás, mantienes pulsado el enlace «Raw» y eliges «Descargar archivo enlazado». Safari lo guarda en la carpeta Descargas de la app Archivos.",
+    "Abre el archivo guardado en una app de Markdown para leerlo con formato."
+   ]
+  },
+  {
+   "h2": "README como adjunto de correo",
+   "paragraphs": [
+    "Cuando llega un archivo .md a Mail, al tocarlo se abre una vista previa rápida. Esa vista previa trata el Markdown como texto plano: ves el contenido, pero con los símbolos en bruto y sin formato.",
+    "Para leerlo bien, toca el botón de compartir en la vista previa y elige una app de Markdown, o elige primero «Guardar en Archivos» y ábrelo desde ahí. Guardarlo en Archivos es mejor costumbre si quieres editarlo más tarde, porque sabes dónde está."
+   ]
+  },
+  {
+   "h2": "Lo que muestra la app Archivos con los archivos .md",
+   "paragraphs": [
+    "La app Archivos guarda los archivos .md como cualquier otro archivo. Al tocar uno, la vista previa integrada (Vista Rápida) muestra su texto en bruto. En el momento de escribir esto, el iPhone y el iPad no muestran el formato de Markdown en esa vista previa. Apple ha añadido vistas previas de Markdown con formato a Vista Rápida en el Mac en la beta de macOS 27.3, pero en iOS todavía no hay señales de ello.",
+    "Según cuentan desarrolladores, en las versiones actuales de iOS Vista Rápida muestra el Markdown como texto plano incluso cuando una app ofrece su propia extensión de vista previa. Así que, para verlo con formato, abre el archivo en una app de Markdown en lugar de fiarte de la vista previa de Archivos."
+   ]
+  },
+  {
+   "h2": "Leer y editar un README con Markdown Editor",
+   "paragraphs": [
+    "Markdown Editor abre archivos de Markdown y de texto desde iCloud Drive u otras apps y los edita justo donde están, así que tus cambios van al archivo original, no a una copia. Eso importa con los README que viven en una carpeta sincronizada.",
+    "Así funciona:"
+   ],
+   "list": [
+    "Busca el README.md en la app Archivos (o guárdalo ahí antes desde Mail o Safari).",
+    "Mantén pulsado el archivo, toca «Compartir» y elige Markdown Editor, o ábrelo desde dentro de la app.",
+    "Toca el ojo para ver la vista previa con formato, con títulos, tablas, casillas, listas anidadas, bloques de código e imágenes.",
+    "Para cambiar algo, vuelve al texto. La barra de formato inserta títulos, listas, enlaces, código y tablas con un toque.",
+    "Si sobre todo lees archivos README, haz que los documentos se abran directamente en la vista previa."
+   ]
+  },
+  {
+   "h2": "Cómo es un README típico",
+   "paragraphs": [
+    "La mayoría de README usan solo unos pocos elementos de Markdown: un título, secciones cortas, una lista de funciones, los comandos de instalación en un bloque de código y quizá una tabla. Si escribes el tuyo, este esqueleto es un buen comienzo (toda la sintaxis se explica en la [chuleta de Markdown](guide:markdown-cheat-sheet)):"
+   ],
+   "code": "# Nombre del proyecto\n\nUna frase sobre lo que hace este proyecto.\n\n## Funciones\n\n- Configuración rápida\n- Funciona sin conexión\n- [x] Probado en iOS\n\n## Instalación\n\n```bash\nnpm install nombre-del-proyecto\n```\n\n## Licencia\n\nMIT"
+  },
+  {
+   "h2": "Imágenes y enlaces en un README",
+   "paragraphs": [
+    "Un README suele mostrar capturas con rutas relativas como docs/pantalla.png dentro de la sintaxis de imagen de Markdown. Esas imágenes solo aparecen si el archivo de imagen está en esa ruta junto al README. En GitHub funciona porque está todo el repositorio. Si solo guardaste el README.md en tu iPhone, la imagen falta. Usa la web de GitHub para ver el README con todas sus imágenes, o descarga también las imágenes.",
+    "Los enlaces a otros archivos del repositorio se comportan igual. Las direcciones web completas (https://…) funcionan en todas partes."
+   ]
+  },
+  {
+   "h2": "¿Qué forma te conviene?",
+   "list": [
+    "Leer una vez el README de un proyecto: abre el repositorio en Safari.",
+    "Seguir un proyecto con regularidad: la app de GitHub.",
+    "Un README que te enviaron por correo o que quieres tener sin conexión: guárdalo en Archivos y ábrelo en una app de Markdown.",
+    "Editar un README sobre la marcha: un editor de Markdown que edite archivos en su sitio, como Markdown Editor. Más sobre esto en [Markdown en el iPhone](guide:markdown-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Por qué mi README.md parece código en el iPhone?",
+   "a": "Porque la vista previa de archivos de iOS muestra el Markdown como texto plano. Los símbolos # y * son instrucciones de formato que necesitan un visor de Markdown para convertirse en títulos y negrita. Abre el archivo en una app de Markdown o míralo en github.com."
+  },
+  {
+   "q": "¿Puedo ver un README.md en el iPhone sin instalar ninguna app?",
+   "a": "Sí, si está en GitHub: Safari lo muestra con formato en la página del repositorio. Un archivo .md suelto solo se abre como texto en bruto en la app Archivos o en la vista previa de Mail."
+  },
+  {
+   "q": "¿La app de GitHub muestra los archivos README?",
+   "a": "Sí, el README aparece en la página de cada repositorio dentro de la app. Si las imágenes con rutas relativas no cargan, la web de GitHub en Safari suele mostrarlas."
+  },
+  {
+   "q": "¿Cómo descargo un README.md de GitHub en mi iPhone?",
+   "a": "En la página del archivo, mantén pulsado «Raw» y elige «Descargar archivo enlazado», que lo guarda en Descargas en la app Archivos. Otra opción: abre Raw, copia el texto y pégalo en un documento de Markdown nuevo."
+  },
+  {
+   "q": "¿Puedo editar un README.md en mi iPhone?",
+   "a": "Sí. Markdown Editor abre archivos .md desde la app Archivos, iCloud Drive u otras apps y los edita en su sitio. Para llevar los cambios a un repositorio de GitHub sigues necesitando Git o la web de GitHub."
+  },
+  {
+   "q": "¿Qué app abre archivos .md en el iPhone?",
+   "a": "Cualquier app de Markdown que pueda abrir archivos desde la app Archivos, por ejemplo Markdown Editor, iA Writer o 1Writer. Nuestra [comparativa de apps de Markdown para iPhone](guide:best-markdown-apps-iphone) explica cuál le va a cada uno."
+  }
+ ]
+}

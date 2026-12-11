@@ -1,0 +1,120 @@
+{
+ "source": "git-github-ipad",
+ "app": "code-editor",
+ "slug": "git-github-ipad-iphone",
+ "title": "Git en iPad y iPhone: clonar, commit y push a GitHub",
+ "description": "Usa Git y GitHub en iPad y iPhone: clonar, hacer commit, push y pull, trabajar con ramas y resolver conflictos de fusión, explicado para principiantes.",
+ "h1": "Git y GitHub en iPad y iPhone: clonar, hacer commit, push y fusionar",
+ "intro": "Git guarda la historia de tu código: cada paso guardado, cada experimento en una rama aparte y una copia en GitHub que pueden recoger otros dispositivos y otras personas. Durante mucho tiempo eso significaba un terminal en un ordenador. Hoy el trabajo diario con Git también se puede hacer en un iPad o un iPhone.\n\nEsta guía explica lo básico de Git con palabras sencillas (repositorio, commit, push y pull, ramas, fusiones y conflictos) y recorre un flujo de trabajo típico en un dispositivo táctil, desde clonar un repositorio hasta terminar una fusión.",
+ "sections": [
+  {
+   "h2": "Git en cinco minutos: las palabras que necesitas",
+   "paragraphs": [
+    "Git es un sistema de control de versiones. No guarda una copia de tu carpeta cada vez que guardas; guarda instantáneas que tú decides hacer, cada una con un mensaje corto. GitHub es una web que aloja repositorios Git, así que tu historial vive en un segundo sitio y otras personas pueden trabajar en él contigo.",
+    "Estos son los términos que te vas a encontrar en todas partes:"
+   ],
+   "list": [
+    "Repositorio (repo): una carpeta de proyecto que Git sigue, con todo su historial.",
+    "Commit: una instantánea de tus cambios con un mensaje como «Añadir formulario de contacto».",
+    "Remoto / origin: la copia del repositorio en un servidor; origin es el nombre habitual del que clonaste.",
+    "Push: enviar tus commits nuevos al remoto. Pull: traer los commits nuevos del remoto y añadirlos a tu copia.",
+    "Rama (branch): una línea de trabajo aparte, por ejemplo una función nueva, sin tocar main.",
+    "Fusión (merge): llevar los commits de una rama a otra.",
+    "Conflicto: los dos lados cambiaron las mismas líneas de forma distinta y Git no puede decidir qué versión es la buena.",
+    ".gitignore: una lista de archivos que Git debe dejar fuera, como los resultados de compilación o archivos del sistema."
+   ]
+  },
+  {
+   "h2": "Git en iPad y iPhone: qué se puede hacer",
+   "paragraphs": [
+    "iOS no tiene terminal, así que no puedes instalar la herramienta de línea de comandos git. Lo que necesitas es una app con Git integrado. Code Editor incluye libgit2, la biblioteca Git que usan muchas herramientas de escritorio, así que clonar, hacer commit, crear ramas, fusionar, hacer push y pull ocurre todo en el dispositivo (Git y GitHub forman parte de Code Editor Pro).",
+    "Un límite que conviene conocer: Code Editor se comunica con GitHub solo por HTTPS. No admite claves SSH, así que inicias sesión con tu cuenta de GitHub. Los repositorios públicos se pueden clonar sin iniciar sesión."
+   ]
+  },
+  {
+   "h2": "Clonar un repositorio de GitHub",
+   "paragraphs": [
+    "Clonar copia un repositorio con todo su historial en tu dispositivo. En Code Editor, abre el menú Abrir y elige «Clonar desde GitHub…». Pega la dirección de un repositorio, por ejemplo https://github.com/usuario/proyecto, o inicia sesión con GitHub y elige uno de tus repositorios de la lista.",
+    "El inicio de sesión se hace en la propia página de GitHub, así que la app nunca ve tu contraseña; el token de acceso se guarda en el llavero. El clon se convierte en un proyecto con lista de archivos, pestañas y búsqueda, como cualquier otra carpeta."
+   ],
+   "list": [
+    "Los clones siempre van a la carpeta local Proyectos de la app, no a iCloud Drive.",
+    "El motivo: Git guarda muchos archivos pequeños en su carpeta .git, y si iCloud los sincroniza en segundo plano puede estropear un repositorio. Git ya es tu sincronización: push en un dispositivo, pull en el otro.",
+    "Si un repositorio está en iCloud Drive, Code Editor muestra un aviso en Control de versiones."
+   ]
+  },
+  {
+   "h2": "El ciclo de cada día: cambiar, hacer commit, hacer push",
+   "paragraphs": [
+    "En un proyecto, abre el menú Más y elige «Control de versiones» (en el Mac también hay un menú Control de versiones, ⌥⌘C). Ahí aparece cada archivo modificado. Toca uno para ver sus diferencias, con las líneas eliminadas en rojo y las añadidas en verde. Escribe un mensaje de commit en el campo de abajo y haz commit. Si no se te ocurre un mensaje, el botón ✨ te sugiere uno de una línea con Code Editor AI a partir de tus cambios.",
+    "Subir (push) envía tus commits a GitHub. Antes, Code Editor te muestra un resumen de los commits que salen y de los archivos que cambian, para que veas exactamente qué se publica. Las flechas junto al nombre de la rama indican cuántos commits vas por delante o por detrás del remoto; Traer (pull) descarga los commits nuevos del remoto.",
+    "Un buen hábito, en cualquier dispositivo:"
+   ],
+   "list": [
+    "Haz pull antes de empezar a trabajar, sobre todo si también usas un ordenador.",
+    "Haz commits de cambios pequeños y relacionados, con un mensaje que diga qué cambió y por qué.",
+    "Haz push cuando termines una parte del trabajo, para que los otros dispositivos puedan traerla.",
+    "Mira el historial en Control de versiones para ver qué pasó y cuándo."
+   ]
+  },
+  {
+   "h2": "Trabajar con ramas",
+   "paragraphs": [
+    "Una rama te deja probar algo sin arriesgar la versión que funciona en main. Crea una para una función, haz commits en ella y fusiónala de vuelta en main cuando esté lista. Si la idea no salió bien, bórrala.",
+    "El menú de ramas de Control de versiones en Code Editor cambia de rama, crea ramas nuevas, activa ramas que solo existen en GitHub (ramas remotas) y fusiona otra rama en la actual. Si cambias de rama con cambios sin commit, la app te pregunta antes: descartar los cambios o llevártelos a la otra rama. Git a secas se los lleva sin decir nada, y eso suele sorprender cuando las mismas ediciones aparecen de repente en otra rama."
+   ]
+  },
+  {
+   "h2": "Resolver conflictos de fusión",
+   "paragraphs": [
+    "Un conflicto aparece cuando las mismas líneas se cambiaron de forma distinta en los dos lados. Por ejemplo, editaste un título en el iPad mientras en el ordenador también se cambiaba, y luego hiciste pull. Git marca el punto en el archivo así:"
+   ],
+   "code": "<<<<<<< HEAD\n<h1>Bienvenido a mi web</h1>\n=======\n<h1>Hola y bienvenido</h1>\n>>>>>>> origin/main"
+  },
+  {
+   "h2": "Conflictos en Code Editor",
+   "paragraphs": [
+    "Control de versiones muestra los archivos con conflictos; toca uno para abrirlo. En el editor, cada bloque en conflicto aparece coloreado (verde es la versión de este dispositivo, azul la otra) y una barra encima del código salta de un conflicto a otro. Para el conflicto donde está el cursor elige «Mantener la tuya», «Usar la otra» o «Mantener ambas», o aplica la misma elección a todo el archivo desde su menú en Control de versiones.",
+    "Cuando las dos versiones tienen algo que merece la pena, «Combinar con IA» le pasa el archivo a Code Editor AI, que las une en una sola versión para que la revises. Cuando no quedan conflictos, Control de versiones te lo dice: haz commit y la fusión habrá terminado."
+   ],
+   "list": [
+    "Lee las dos versiones antes de elegir. La más nueva no siempre es la buena.",
+    "Después de resolver, mira la vista previa o ejecuta el código antes de hacer commit.",
+    "Haz pull a menudo; las fusiones pequeñas y frecuentes rara vez dan conflictos."
+   ]
+  },
+  {
+   "h2": "Subir un proyecto existente a GitHub",
+   "paragraphs": [
+    "Un proyecto que todavía no es un repositorio Git puede ir a GitHub en un solo paso. Control de versiones ofrece «Publicar en GitHub»: crea el repositorio en tu cuenta, hace el primer commit con un .gitignore y lo sube. Si prefieres dejarlo todo en el dispositivo de momento, convierte el proyecto en un repositorio local. Podrás publicarlo más adelante.",
+    "Tus commits llevan tu nombre de GitHub y la dirección noreply privada de GitHub, así que tu correo real no acaba en un historial público. Puedes cambiar las dos cosas en Ajustes › GitHub. ¿Tu proyecto es una web? Entonces GitHub Pages puede ponerla en línea gratis. Mira [publicar una web con GitHub Pages](guide:publish-website-github-pages)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Puedo usar Git en un iPad sin ordenador?",
+   "a": "Sí, con una app que tenga Git integrado. iOS no tiene terminal para el comando git, pero apps como Code Editor incluyen una biblioteca Git y hacen clone, commit, ramas, fusiones, push y pull en el propio dispositivo."
+  },
+  {
+   "q": "¿Necesito una cuenta de GitHub para clonar un repositorio?",
+   "a": "No para repositorios públicos: pega la URL y clona. Para repositorios privados y para subir tus propios commits inicias sesión con GitHub."
+  },
+  {
+   "q": "¿Code Editor admite claves SSH?",
+   "a": "No. Se conecta a GitHub por HTTPS y usa tu inicio de sesión de GitHub en lugar de claves SSH."
+  },
+  {
+   "q": "¿Debo guardar un repositorio Git en iCloud Drive?",
+   "a": "Mejor no. iCloud sincroniza archivos en segundo plano y eso puede dejar la carpeta .git de un repositorio en mal estado. Guarda los repositorios en el dispositivo y usa push y pull para pasar el trabajo de un dispositivo a otro."
+  },
+  {
+   "q": "¿Qué diferencia hay entre commit y push?",
+   "a": "Un commit guarda una instantánea en tu repositorio local. Push sube tus commits nuevos al remoto, por ejemplo GitHub. Hasta que no haces push, nadie más ve tus commits."
+  },
+  {
+   "q": "¿Git es gratis en Code Editor?",
+   "a": "Git y GitHub forman parte de Code Editor Pro. La versión gratuita te deja editar, ver la vista previa y ejecutar código en proyectos sin Git."
+  }
+ ]
+}

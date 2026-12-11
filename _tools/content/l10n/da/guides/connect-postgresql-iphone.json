@@ -1,0 +1,178 @@
+{
+ "source": "connect-postgresql-iphone",
+ "app": "dbeditor",
+ "slug": "forbind-postgresql-iphone",
+ "title": "Forbind til PostgreSQL fra iPhone: Neon, RDS, egen server",
+ "description": "Forbind til PostgreSQL fra iPhone eller iPad: URL-format, sslmode, firewalls og allowlists til Neon, AWS RDS og din egen server samt typiske fejl.",
+ "h1": "Sådan forbinder du til en PostgreSQL-database fra din iPhone",
+ "intro": "For at forbinde til PostgreSQL fra en iPhone skal du bruge en Postgres-klient og fem værdier: host, port (som regel 5432), database, bruger og adgangskode, ofte samlet i én URL som postgresql://user:password@host:5432/database?sslmode=require. Serveren skal kunne nås fra internettet, så dens firewall eller allowlist skal lukke din telefon ind, og forbindelsen bør bruge TLS.\n\nDB Editor: SQL Database Client tager hele URL’en med én indsættelse og har skabeloner til Neon, AWS RDS, Supabase, PlanetScale, Railway og DigitalOcean. Denne guide forklarer URL’en, værdierne for sslmode, hvad du skal åbne i firewallen til Neon, RDS og din egen server, og hvad de almindelige fejlmeddelelser betyder, pr. december 2026.",
+ "sections": [
+  {
+   "h2": "Forbindelses-URL’en til PostgreSQL",
+   "paragraphs": [
+    "PostgreSQL’s eget klientbibliotek definerer URL’en som postgresql://[user[:password]@][host][:port][/dbname][?param=value&…]. postgres:// virker også. Indeholder adgangskoden tegn som @, : eller /, skal de procentkodes; vores guide om [forbindelsesstrengen til databasen](guide:database-connection-string) viser hvordan. Typiske eksempler:"
+   ],
+   "code": "postgresql://user:password@host:5432/database?sslmode=require\n\n# Neon (pooled)\npostgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require\n\n# AWS RDS\npostgresql://postgres:secret@mydb.abc123xyz.eu-central-1.rds.amazonaws.com:5432/postgres?sslmode=require\n\n# Din egen server\npostgresql://app:secret@db.example.com:5432/shop?sslmode=require"
+  },
+  {
+   "h2": "sslmode: hvilken værdi skal du bruge",
+   "paragraphs": [
+    "sslmode afgør, om forbindelsen er krypteret, og om serverens certifikat bliver tjekket. Standarden i libpq er prefer, som prøver TLS, men uden varsel falder tilbage til en ukrypteret forbindelse. Over internettet bruger du require eller strengere."
+   ],
+   "table": {
+    "head": [
+     "sslmode",
+     "Krypteret",
+     "Certifikat tjekkes",
+     "Brug den til"
+    ],
+    "rows": [
+     [
+      "`disable`",
+      "Nej",
+      "Nej",
+      "Kun lokale tests"
+     ],
+     [
+      "`prefer`",
+      "Hvis serveren tilbyder det",
+      "Nej",
+      "Undgå over internettet"
+     ],
+     [
+      "`require`",
+      "Ja",
+      "Nej",
+      "Det normale minimum"
+     ],
+     [
+      "`verify-ca`",
+      "Ja",
+      "Kun udsteder",
+      "Når hostnavnet ikke passer"
+     ],
+     [
+      "`verify-full`",
+      "Ja",
+      "Udsteder og hostnavn",
+      "Det sikreste valg"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Certifikater til verify-full",
+   "paragraphs": [
+    "For at verificere skal klienten kende den certifikatudsteder (CA), der har signeret servercertifikatet. Neon bruger offentligt betroede certifikater. AWS RDS og Supabase bruger deres egne CA’er: til RDS henter du den globale certifikatpakke fra AWS, til Supabase certifikatet fra dit projekts databaseindstillinger. I DB Editor vælger en indsat URL med sslmode=require »Kun kryptering«, verify-ca eller verify-full vælger »Verificér certifikat«, og du kan indsætte et PEM-rodcertifikat til udbydere med egen CA."
+   ]
+  },
+  {
+   "h2": "Neon",
+   "paragraphs": [
+    "I Neon-konsollen klikker du Connect, vælger branch, database og rolle og kopierer strengen. Hosten starter med ep-; med connection pooling slået til indeholder den -pooler, hvilket er fint til en klientapp. Neon kræver TLS til alle forbindelser, og strengene indeholder sslmode=require og channel_binding=require; indsæt URL’en, som den er. Som standard, og altid på gratisplanen, går en compute i dvale efter 5 minutter uden aktivitet og vågner inden for få hundrede millisekunder ved næste forespørgsel, så den første forbindelse efter en pause kan tage lidt længere."
+   ]
+  },
+  {
+   "h2": "AWS RDS",
+   "paragraphs": [
+    "Endpoint og port står på fanen Connectivity & security for din instans, master-brugernavnet under Configuration. To ting skal være på plads, før en telefon kan forbinde: instansen er sat til Publicly accessible, og dens security group har en indgående regel for port 5432 fra din IP-adresse. Din telefons adresse skifter mellem wi-fi og mobildata, så en regel for én IP holder ikke længe; en SSH-tunnel gennem en server inde i VPC’en er den mere stabile vej. På RDS for PostgreSQL 15 og nyere er rds.force_ssl slået til som standard, så ukrypterede forbindelser afvises."
+   ]
+  },
+  {
+   "h2": "Din egen server",
+   "paragraphs": [
+    "En frisk PostgreSQL-installation lytter som regel kun på localhost. Tre steder afgør, om du kommer ind: listen_addresses i postgresql.conf, en passende linje i pg_hba.conf og din firewall, som skal tillade port 5432. Genstart PostgreSQL efter ændringer i listen_addresses eller ssl; til pg_hba.conf er en reload nok."
+   ],
+   "code": "# postgresql.conf\nlisten_addresses = '*'\nssl = on\n\n# pg_hba.conf: kun TLS, kun denne adresse, adgangskode via SCRAM\n# TYPE    DATABASE  USER  ADDRESS          METHOD\nhostssl   shop      app   203.0.113.7/32   scram-sha-256",
+   "list": [
+    "Hold adressen så snæver som muligt. 0.0.0.0/0 åbner porten for hele internettet.",
+    "Endnu sikrere: lad Postgres blive på localhost, og nå den gennem en [SSH-tunnel](guide:ssh-tunnel-database), så kun port 22 er åben."
+   ]
+  },
+  {
+   "h2": "Typiske fejl og hvad de betyder",
+   "table": {
+    "head": [
+     "Meddelelse",
+     "Typisk årsag",
+     "Løsning"
+    ],
+    "rows": [
+     [
+      "could not translate host name",
+      "Tastefejl i hosten eller ingen DNS",
+      "Kopiér hosten igen; tjek netværket"
+     ],
+     [
+      "Connection refused",
+      "Intet lytter på den port",
+      "Tjek port, listen_addresses, og at serveren kører"
+     ],
+     [
+      "timeout",
+      "Firewall eller security group smider trafikken væk",
+      "Tillad din IP, eller brug en SSH-tunnel"
+     ],
+     [
+      "no pg_hba.conf entry for host … SSL off",
+      "TLS er slået fra, men serveren kræver det",
+      "Sæt sslmode=require"
+     ],
+     [
+      "no pg_hba.conf entry for host …",
+      "Din IP, bruger eller database er ikke tilladt",
+      "Tilføj en hostssl-linje, og lav en reload"
+     ],
+     [
+      "password authentication failed for user",
+      "Forkert bruger eller adgangskode",
+      "Tjek begge; procentkod specialtegn"
+     ],
+     [
+      "database … does not exist",
+      "Forkert databasenavn",
+      "Brug navnet fra udbyderen, fx neondb eller postgres"
+     ],
+     [
+      "too many clients already",
+      "Grænsen for forbindelser er nået",
+      "Brug udbyderens pooler"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Forbind i DB Editor",
+   "paragraphs": [
+    "Opret en ny forbindelse, vælg en cloudskabelon, eller vælg »Forbindelse fra URL«, og indsæt din streng. DB Editor læser host, port, bruger, adgangskode, database og sslmode, gemmer adgangskoden i nøgleringen og lader dig vælge, hvor den ligger: iCloud-nøglering, kun denne enhed eller Face ID ved hver forbindelse. Sæt miljøet til produktion for din rigtige database, så åbner DB Editor den skrivebeskyttet med en rød ramme. Tryk på Test forbindelse for at få en tydelig besked, hvis noget er galt.",
+    "Når du er forbundet, gennemser du tabeller, kører SQL med forslag og forespørgselsplaner, redigerer rækker med forhåndsvisning af den genererede SQL og kigger på ER-diagrammet. SSH-tunneler med nøgler, ubegrænsede forbindelser, grafer og dashboards, eksport af resultater og synkronisering via iCloud er en del af DB Editor Pro. Bruger du Supabase? Læs vores [Supabase-guide](guide:supabase-on-iphone) om pooleren. Sammenligner du apps? Se [sammenligningen af SQL-klienter](guide:best-sql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvordan forbinder jeg til PostgreSQL fra min iPhone?",
+   "a": "Installér en Postgres-klient som DB Editor, indsæt din forbindelses-URL (postgresql://user:password@host:5432/database?sslmode=require) eller udfyld felterne, og sørg for, at serverens firewall lukker din telefon ind."
+  },
+  {
+   "q": "Hvad er standardporten for PostgreSQL?",
+   "a": "5432. Nogle udbydere bruger andre porte, fx 25060 hos DigitalOcean eller en egen proxyport hos Railway, så kopiér porten fra din udbyder."
+  },
+  {
+   "q": "Hvilken sslmode skal jeg bruge?",
+   "a": "Mindst require, som krypterer forbindelsen. verify-full tjekker også certifikat og hostnavn; til AWS RDS eller Supabase skal du bruge deres CA-certifikat til det."
+  },
+  {
+   "q": "Hvorfor får min forbindelse timeout?",
+   "a": "En timeout betyder næsten altid, at en firewall eller security group smider trafikken væk. Tillad din aktuelle IP-adresse, eller forbind gennem en SSH-tunnel."
+  },
+  {
+   "q": "Hvad betyder »no pg_hba.conf entry for host«?",
+   "a": "Serveren har ingen regel, der tillader din adresse, bruger og database. Slutter meddelelsen med »SSL off«, kræver serveren TLS; sæt sslmode=require. Ellers tilføjer du en passende hostssl-linje i pg_hba.conf."
+  },
+  {
+   "q": "Kan jeg bruge Neon fra min iPhone?",
+   "a": "Ja. Kopiér strengen fra Neons Connect-dialog, og indsæt den i DB Editor. Efter nogle minutter uden aktivitet går compute i dvale, så den første forespørgsel kan tage lidt længere."
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "source": "markdown-tables",
+ "app": "markdown-editor",
+ "slug": "markdown-tabellen",
+ "title": "Markdown-tabel maken, uitlijnen en opmaken",
+ "description": "Tabellen in Markdown: pipes en kopregel, kolommen uitlijnen met dubbele punten, | escapen, opmaak en regeleinden in cellen en de beperkingen. Met voorbeelden.",
+ "h1": "Zo maak je tabellen in Markdown",
+ "intro": "Tabellen horen niet bij de oorspronkelijke Markdown en ook niet bij CommonMark. Ze komen uit GitHub Flavored Markdown (GFM), en omdat GitHub ze populair heeft gemaakt, ondersteunt bijna elke moderne Markdown-editor en sitegenerator dezelfde syntax met pipes.\n\nIn deze gids lees je hoe een tabel is opgebouwd, hoe je kolommen uitlijnt, hoe escapen en opmaak in cellen werken en tegen welke beperkingen je vroeg of laat aanloopt.",
+ "sections": [
+  {
+   "h2": "De basisopbouw",
+   "paragraphs": [
+    "Een Markdown-tabel bestaat uit drie delen: een kopregel, een scheidingsregel en een willekeurig aantal gewone rijen. Pipes (|) scheiden de cellen. De scheidingsregel bestaat uit streepjes, één groep per kolom, en vertelt de renderer dat de regels erboven en eronder samen een tabel vormen."
+   ],
+   "code": "| Fruit  | Prijs | Op voorraad |\n| ------ | ----: | :---------: |\n| Appel  |  1,20 |     ja      |\n| Peer   |  0,90 |     nee     |\n| Banaan |  0,35 |     ja      |"
+  },
+  {
+   "h2": "De regels die ertoe doen",
+   "list": [
+    "De kopregel is verplicht. GFM kent geen tabellen zonder kop.",
+    "De scheidingsregel moet precies evenveel cellen hebben als de kopregel, anders wordt het blok niet als tabel herkend.",
+    "Elke scheidingscel heeft minstens één streepje nodig. Drie is de gangbare conventie en wordt overal begrepen.",
+    "Rijen met minder cellen worden aangevuld met lege cellen; extra cellen worden genegeerd.",
+    "Pipes aan het begin en eind van de regel zijn optioneel, maar maken de brontekst beter leesbaar. Bij een tabel met één kolom laat je ze staan.",
+    "De kolommen hoeven in de brontekst niet netjes onder elkaar te staan. Spaties rond de celinhoud worden weggehaald.",
+    "De tabel eindigt bij de eerste lege regel of bij het begin van een ander blok, zoals een kop of een lijst. Laat ook vóór de tabel een lege regel staan."
+   ],
+   "paragraphs": [
+    "De kortste geldige vorm werkt ook, maar leest lastiger:"
+   ],
+   "code": "Naam | Rol\n--- | ---\nAda | Beheerder\nLinus | Redacteur"
+  },
+  {
+   "h2": "Kolommen uitlijnen",
+   "paragraphs": [
+    "Dubbele punten in de scheidingsregel bepalen de uitlijning van een hele kolom, inclusief de kop. Rechts uitlijnen is handig voor getallen, zodat de decimalen onder elkaar staan."
+   ],
+   "table": {
+    "head": [
+     "Scheidingscel",
+     "Uitlijning"
+    ],
+    "rows": [
+     [
+      "`| --- |`",
+      "Standaard (meestal links)"
+     ],
+     [
+      "`| :--- |`",
+      "Links"
+     ],
+     [
+      "`| :---: |`",
+      "Gecentreerd"
+     ],
+     [
+      "`| ---: |`",
+      "Rechts"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Opmaak in cellen",
+   "paragraphs": [
+    "Cellen mogen inline Markdown bevatten (zie de [Markdown-cheatsheet](guide:markdown-cheat-sheet)): vet, cursief, code, links, afbeeldingen en doorhalen. Blokelementen kunnen niet: geen lijsten, geen koppen, geen codeblokken en geen alinea’s in een cel."
+   ],
+   "code": "| Commando     | Beschrijving               |\n| ------------ | -------------------------- |\n| `git status` | Toont **gewijzigde** bestanden |\n| `git log`    | Zie de [docs](https://git-scm.com/docs) |"
+  },
+  {
+   "h2": "Het pipe-teken escapen",
+   "paragraphs": [
+    "Een pipe in een cel zou een nieuwe kolom beginnen. Schrijf daarom \\|. In GFM geldt dat ook binnen codefragmenten in een tabel: `a \\| b` wordt weergegeven als a | b in codeopmaak."
+   ],
+   "code": "| Operator | Betekenis   |\n| -------- | ----------- |\n| `a \\| b` | a of b      |\n| \\|x\\|    | absolute waarde |"
+  },
+  {
+   "h2": "Wat Markdown-tabellen niet kunnen",
+   "paragraphs": [
+    "De syntax met pipes is bewust eenvoudig. Heb je een van de volgende dingen nodig, dan moet je uitwijken naar een HTML-tabel, en alleen waar je renderer HTML toestaat:"
+   ],
+   "list": [
+    "Samengevoegde cellen (geen colspan of rowspan)",
+    "Meerdere alinea’s of lijsten in één cel",
+    "Bijschriften",
+    "Vaste kolombreedtes",
+    "Tabellen zonder kopregel"
+   ]
+  },
+  {
+   "h2": "Regeleinden in cellen",
+   "paragraphs": [
+    "Een cel moet op één regel brontekst passen. Veel renderers, waaronder GitHub, accepteren de HTML-tag <br> in een cel om een regeleinde te forceren. Of dat elders werkt, hangt ervan af of de renderer HTML doorlaat."
+   ]
+  },
+  {
+   "h2": "Een spreadsheet omzetten naar een Markdown-tabel",
+   "paragraphs": [
+    "Kopieer je cellen uit Excel, Numbers of Google Spreadsheets en plak je ze in een teksteditor, dan krijg je meestal waarden gescheiden door tabs, geen Markdown-tabel. Vervang de tabs door pipes, zet onder de eerste regel een scheidingsregel met één --- per kolom, en je hebt een geldige tabel. Bij grote tabellen bespaart een converter of een script tijd. Controleer het resultaat wel even, want samengevoegde cellen en regeleinden uit de spreadsheet hebben geen tegenhanger in Markdown."
+   ]
+  },
+  {
+   "h2": "Tabellen schrijven op iPhone en iPad",
+   "paragraphs": [
+    "Pipes en streepjes typen op een telefoontoetsenbord is gepriegel. In Markdown Editor voegt de opmaakbalk boven het toetsenbord met één tik een tabel in, en de preview toont die als echte tabel. Op de iPad zie je brontekst en live preview naast elkaar, dus een ontbrekende pipe valt meteen op. Je documenten blijven gewone .md-bestanden in de Bestanden-app. Met Markdown Editor Pro exporteer je ze als opgemaakte PDF of HTML. Meer tips voor het schermtoetsenbord: [Markdown schrijven op iPhone en iPad](guide:markdown-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hoe lijn ik een kolom uit in een Markdown-tabel?",
+   "a": "Zet dubbele punten in de scheidingsregel: :--- voor links, :---: voor gecentreerd en ---: voor rechts. De uitlijning geldt voor de hele kolom."
+  },
+  {
+   "q": "Kan ik een Markdown-tabel maken zonder kopregel?",
+   "a": "Nee. GFM vereist een kopregel met de scheidingsregel eronder. Een veelgebruikte omweg is een kopregel met lege cellen, maar veel renderers tekenen die alsnog als lege regel."
+  },
+  {
+   "q": "Kan ik cellen samenvoegen in een Markdown-tabel?",
+   "a": "Nee. Markdown-tabellen kennen geen colspan of rowspan. Heb je samengevoegde cellen nodig, gebruik dan een HTML-tabel in een renderer die HTML toestaat."
+  },
+  {
+   "q": "Hoe zet ik een | in een tabelcel?",
+   "a": "Escape het teken met een backslash: \\|. In GitHub Flavored Markdown werkt dat ook binnen codefragmenten in de tabel."
+  },
+  {
+   "q": "Hoe maak ik een regeleinde in een tabelcel?",
+   "a": "Elke rij moet op één regel brontekst blijven. Waar HTML is toegestaan, zoals op GitHub, schrijf je <br> op de plek waar de regel moet afbreken."
+  },
+  {
+   "q": "Werken Markdown-tabellen overal?",
+   "a": "Niet overal. Tabellen komen uit GitHub Flavored Markdown, dus ze werken op GitHub en in de meeste moderne editors en sitegenerators, maar niet in renderers die alleen strikte CommonMark of de oorspronkelijke Markdown ondersteunen."
+  }
+ ]
+}

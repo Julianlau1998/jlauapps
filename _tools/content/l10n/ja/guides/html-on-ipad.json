@@ -1,0 +1,120 @@
+{
+ "source": "html-on-ipad",
+ "app": "code-editor",
+ "slug": "html-on-ipad",
+ "title": "iPadでHTML：CSSとJavaScriptでWebページを作る",
+ "description": "iPadやiPhoneでHTML、CSS、JavaScriptを書く方法。完成したサンプルページ、ライブプレビュー、プロジェクトフォルダ、スマホでのテスト、公開まで解説します。",
+ "h1": "iPadとiPhoneでHTML、CSS、JavaScriptを書く方法",
+ "intro": "Webページを作るのにノートパソコンは要りません。iPad、いやiPhoneでも、HTMLを書き、CSSで見た目を整え、JavaScriptで動きを付けられます。必要なのは、うまく回る作業の流れです。ファイルを置く場所、入力中に更新されるプレビュー、そしてエラーを確認する手段です。\n\nこのガイドでは、小さいながらも完成したサンプルページを順に作り、タッチ操作のデバイスで整理、プレビュー、テストする方法を紹介します。",
+ "sections": [
+  {
+   "h2": "iPadでコーディングするのに必要なもの",
+   "paragraphs": [
+    "Webページはただのテキストファイルです。ブラウザはindex.htmlを読み、style.cssとscript.jsへのリンクをたどって、すべてを組み立てます。つまりiPadで必要なのは3つ。複数のファイルを扱えるエディタ、結果を表示するプレビュー、そしてJavaScriptが何をしているかを見せるコンソールです。",
+    "Code Editorなら1つのアプリで3つともそろいます。入力するそばからHTMLページが表示され（iPhoneではコードの下、iPadでは横）、プロジェクトのCSS、JavaScript、画像も本物のWebサーバーと同じように読み込まれます。アカウントもインターネット接続も不要です。"
+   ]
+  },
+  {
+   "h2": "プロジェクトフォルダを用意する",
+   "paragraphs": [
+    "Webサイトはそれぞれ専用のフォルダに入れましょう。小さなプロジェクトなら、たいてい次のような構成です。index.htmlが入口で、ブラウザやWebホスティングが最初に開くファイルです。"
+   ],
+   "list": [
+    "index.html：ページの構造と内容",
+    "style.css：色、フォント、レイアウト",
+    "script.js：タップへの反応などの動き",
+    "images/：画像用のサブフォルダ。images/logo.pngのような相対パスで参照します"
+   ]
+  },
+  {
+   "h2": "サンプルページ：index.html",
+   "paragraphs": [
+    "小さなタップカウンターを作ります。スマートフォンではviewportのmetaタグが重要です。これがないと、モバイルブラウザはページをパソコンの幅で描画して縮小表示してしまいます。scriptタグをbodyの最後に置いているのは、スクリプトが実行される時点でボタンがすでに存在するようにするためです。"
+   ],
+   "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Tap counter</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Tap counter</h1>\n  <button id=\"tap\">Tap me</button>\n  <p id=\"count\">0 taps</p>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+  },
+  {
+   "h2": "スタイルシート：style.css",
+   "paragraphs": [
+    "このCSSはすべてを中央にそろえ、ボタンを押しやすい大きさにし、デバイスがダークモードのときは暗い配色に切り替えます。"
+   ],
+   "code": "body {\n  font-family: system-ui, sans-serif;\n  text-align: center;\n  padding: 2rem;\n}\n\nbutton {\n  font-size: 1.25rem;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 12px;\n  background: #2563eb;\n  color: white;\n}\n\n@media (prefers-color-scheme: dark) {\n  body {\n    background: #111;\n    color: #eee;\n  }\n}"
+  },
+  {
+   "h2": "スクリプト：script.js",
+   "paragraphs": [
+    "このJavaScriptはidでボタンと段落を見つけ、タップを数えて結果をページに書き戻します。console.logの行は訪問者ではなく自分のためのものです。タップのたびにコンソールに表示されるので、コードが動いていることを確認できます。"
+   ],
+   "code": "const button = document.getElementById(\"tap\");\nconst label = document.getElementById(\"count\");\nlet taps = 0;\n\nbutton.addEventListener(\"click\", () => {\n  taps += 1;\n  label.textContent = taps === 1 ? \"1 tap\" : `${taps} taps`;\n  console.log(\"Taps:\", taps);\n});"
+  },
+  {
+   "h2": "ライブプレビューで進める",
+   "paragraphs": [
+    "タッチスクリーンでのコーディングは、小さなステップで進めるのがいちばんです。1か所変えてプレビューを見て、次へ進みます。Code Editorではプレビューが入力中に更新され、スタイルシートを開いているときはそのスタイルが当たるページが表示されます。style.cssで色を調整しながら、ボタンが変わる様子を見られるわけです。タップひとつでプレビューをフルスクリーン表示にできます。",
+    "うまく動かないときは、コードをさらに変える前にコンソールを見ましょう。Code Editorでは、console.logの出力、警告、エラーが行番号付きでプレビューのすぐ下に表示され、エラーをタップするとその行へジャンプします。よく見るエラーメッセージは[iPhoneのJavaScriptコンソール](guide:javascript-console-iphone)のガイドで説明しています。"
+   ],
+   "list": [
+    "まずHTMLの構造を書き、すべての要素が表示されることを確認する。",
+    "CSSはルールを1つずつ足し、プレビューを見る。",
+    "JavaScriptは最後に加え、作りながらconsole.logで値を出力する。",
+    "すべて動いたらデバッグ用のログを削除する。"
+   ]
+  },
+  {
+   "h2": "タッチキーボードでコードを入力する",
+   "paragraphs": [
+    "画面のキーボードでは、山かっこ、波かっこ、Tabキーなど、コードに必要な文字の多くが奥に隠れています。追加のキー列があるエディタなら、切り替えの手間を大きく減らせます。Code Editorには、Tab、記号、ビルディングブロックを並べたキーボード上のバーがあり、HTML、CSS、JavaScriptの入力候補を表示し、括弧、引用符、HTMLタグを自動で閉じます。iPadにハードウェアキーボードをつなげば、キーボードショートカットも使えます。入力するより変更内容を説明したいなら、[AIコーディングアシスタント](guide:ai-coding-assistant)が下書きを作り、あなたはそれを確認するだけです。"
+   ]
+  },
+  {
+   "h2": "スマートフォンでページをテストする",
+   "paragraphs": [
+    "モバイルデバイスで作っているので、作りながら同時にテストもできています。それでも公開前に、いくつかの点は意識して確認しましょう。"
+   ],
+   "list": [
+    "iPadやiPhoneを回転させ、横スクロールなしでレイアウトが収まるか確認する。",
+    "ボタンやリンクはタップしやすい大きさに。目安は最低44ポイント程度です。",
+    "CSSがダークモードに対応しているなら、システムをダークモードに切り替えてみる。",
+    "相対パス（style.css、images/logo.png）を使い、アップロード後も同じように動くようにする。",
+    "サイトを公開したら、Safariやほかの人のデバイスでも開いてみる。"
+   ]
+  },
+  {
+   "h2": "ページを公開する",
+   "paragraphs": [
+    "ページが動いたら、ほかの人が見られるようにWebホスティングが必要です。静的なサイト（HTML、CSS、JavaScript、画像だけ）は、ほとんどのレンタルサーバーや静的ホスティングサービスで動きます。プロジェクトフォルダをアップロードすれば、index.htmlがトップページとして表示されます。"
+   ],
+   "list": [
+    "フォルダ構成はそのままにし、index.htmlを最上位に置く。",
+    "多くのWebサーバーはStyle.cssとstyle.cssを別のファイルとして扱うので、ファイル名が完全に一致しているか確認する。",
+    "Code Editor Proでは、プロジェクトをZIPファイルとして共有できます。パソコンや別のアプリに移すときなどに便利です。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "本当にiPadでWebサイトを作れますか？",
+   "a": "はい。HTML、CSS、JavaScriptはただのテキストファイルなので、使えるエディタとブラウザエンジンがあれば、どのデバイスでも作成してプレビューできます。公開するには、フォルダをWebホスティングにアップロードします。"
+  },
+  {
+   "q": "iPhoneでHTMLを書くのにインターネット接続は必要ですか？",
+   "a": "書いてプレビューするだけなら不要です。Code Editorはオフラインで動き、プロジェクトフォルダからファイルを読み込みます。インターネットが必要なのは、外部のフォントやライブラリなど、ページがWebから読み込むものだけです。"
+  },
+  {
+   "q": "ファイルはどこに保存されますか？",
+   "a": "Code Editorでは、どのプロジェクトも「ファイル」App内の普通のフォルダです。「ファイル」AppやiCloud Driveのフォルダを開いて、その場で編集することもできます。"
+  },
+  {
+   "q": "iPadで作ったWebサイトを公開するには？",
+   "a": "index.htmlを最上位に置いたまま、プロジェクトフォルダをWebホスティングや静的ホスティングサービスにアップロードします。相対パスのままにしておけば、アップロード後もスタイル、スクリプト、画像が読み込まれます。"
+  },
+  {
+   "q": "Webサイトを作るのにJavaScriptは必要ですか？",
+   "a": "いいえ。HTMLとCSSだけで静的なページは完成します。JavaScriptが必要なのは、タップに反応したり、再読み込みせずに内容を変えたりする動きのある部分だけです。"
+  },
+  {
+   "q": "iPadでPHPを実行できますか？",
+   "a": "PHPはブラウザではなくWebサーバーで動くので、ライブプレビューでは実行できません。Code EditorはPHPのコードをハイライト表示しますが、プレビューで表示できるのはHTML、CSS、JavaScriptです。"
+  }
+ ]
+}

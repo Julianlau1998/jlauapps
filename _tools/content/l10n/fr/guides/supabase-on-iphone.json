@@ -1,0 +1,126 @@
+{
+ "source": "supabase-on-iphone",
+ "app": "dbeditor",
+ "slug": "supabase-sur-iphone",
+ "title": "Supabase sur iPhone : gérer votre base Postgres",
+ "description": "Connectez-vous à votre base Postgres Supabase depuis iPhone, iPad ou Mac : où trouver la chaîne de connexion, direct ou pooler, SSL et accès en lecture seule.",
+ "h1": "Comment gérer votre base Supabase depuis iPhone, iPad et Mac",
+ "intro": "Pour ouvrir votre base Supabase sur un iPhone, cliquez sur Connect dans votre projet Supabase, copiez la chaîne de connexion du session pooler (port 5432, utilisateur postgres.<project-ref>), remplacez l’espace réservé du mot de passe et collez la chaîne dans un client Postgres. Utilisez le session pooler plutôt que la connexion directe, car l’hôte direct db.<project-ref>.supabase.co n’est joignable qu’en IPv6, sauf si vous payez l’option IPv4. Laissez SSL activé.\n\nDB Editor: Base de données SQL a un modèle Supabase qui remplit le port et le chiffrement et vous indique où se trouve chaque valeur dans le tableau de bord. Vous pouvez parcourir les tables, lancer du SQL et modifier des lignes avec un aperçu du SQL généré, et les connexions de production s’ouvrent en lecture seule par défaut. Ce guide couvre les options de connexion, SSL et un rôle en lecture seule pour vos données en ligne, à jour en décembre 2026.",
+ "sections": [
+  {
+   "h2": "Où trouver la chaîne de connexion",
+   "paragraphs": [
+    "Ouvrez votre projet dans le tableau de bord Supabase et cliquez sur Connect en haut de la page. La fenêtre liste toutes les façons de se connecter, chacune avec une chaîne à copier. L’hôte du pooler a la forme aws-<index>-<region>.pooler.supabase.com ; copiez-le depuis la fenêtre, car selon Supabase on ne peut pas le déduire de la seule région.",
+    "La chaîne contient [YOUR-PASSWORD] comme espace réservé. Supabase n’affiche plus le mot de passe de la base après la création du projet. Si vous ne l’avez plus, utilisez Reset database password dans la fenêtre Connect ou dans les réglages de la base. La réinitialisation casse toutes les connexions existantes qui utilisent l’ancien mot de passe, y compris le backend de votre app : mettez-les à jour d’abord. Si le mot de passe contient des caractères comme @, #, ? ou &, encodez-les en pourcentage dans l’URL ; notre guide sur la [chaîne de connexion](guide:database-connection-string) en donne le tableau."
+   ]
+  },
+  {
+   "h2": "Connexion directe, session pooler ou transaction pooler",
+   "paragraphs": [
+    "Supabase propose trois accès. Pour une app cliente sur votre téléphone, le session pooler est le choix sûr par défaut."
+   ],
+   "table": {
+    "head": [
+     "Connexion",
+     "Hôte et port",
+     "Utilisateur",
+     "Réseau",
+     "Idéal pour"
+    ],
+    "rows": [
+     [
+      "Directe",
+      "db.<ref>.supabase.co:5432",
+      "postgres",
+      "IPv6, IPv4 avec option",
+      "Migrations, pg_dump, serveurs permanents"
+     ],
+     [
+      "Session pooler",
+      "aws-…pooler.supabase.com:5432",
+      "postgres.<ref>",
+      "IPv4, toutes les offres",
+      "Apps clientes comme DB Editor, réseaux IPv4"
+     ],
+     [
+      "Transaction pooler",
+      "aws-…pooler.supabase.com:6543",
+      "postgres.<ref>",
+      "IPv4, toutes les offres",
+      "Fonctions serverless et edge functions"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Pourquoi le session pooler convient à un téléphone",
+   "paragraphs": [
+    "Que la connexion directe fonctionne sur votre iPhone dépend du réseau : beaucoup de réseaux mobiles ont IPv6, beaucoup de réseaux Wi-Fi d’hôtels, de bureaux ou à la maison non. Une connexion qui marche en 4G ou 5G et échoue en Wi-Fi en est le signe typique. Le session pooler fonctionne en IPv4, donc sur les deux, et il garde une connexion serveur par client : tout ce que fait une app cliente fonctionne normalement.",
+    "Le transaction pooler sur le port 6543 rend la connexion serveur après chaque transaction. Supabase précise qu’il ne gère pas les requêtes préparées, et l’état de session comme les commandes SET, LISTEN ou les tables temporaires ne survit pas d’une transaction à l’autre. Cela convient aux fonctions serverless courtes, pas à une session SQL interactive. Les projets Pro peuvent aussi utiliser un pooler dédié sur db.<ref>.supabase.co:6543, uniquement en mode transaction.",
+    "Attention au nom d’utilisateur : sur le pooler, c’est postgres.<project-ref>, avec un point et la référence de votre projet. Un simple postgres sur l’hôte du pooler échoue avec une erreur du type « Tenant or user not found »."
+   ]
+  },
+  {
+   "h2": "SSL : chiffrer et, si vous voulez, vérifier",
+   "paragraphs": [
+    "Connectez-vous toujours avec SSL. Dans une chaîne de connexion, c’est sslmode=require, qui chiffre la connexion mais ne vérifie pas qui se trouve en face. Supabase recommande au moins require, car beaucoup de pilotes utilisent prefer par défaut, qui peut se rabattre sur une connexion non chiffrée.",
+    "Pour vérifier aussi le serveur, téléchargez le certificat dans la configuration SSL des réglages de base de données de votre projet. Supabase signe ses certificats serveur avec sa propre autorité de certification : un client a donc besoin de ce fichier pour les vérifier. Dans DB Editor, choisissez Vérifier le certificat et collez le certificat comme certificat racine. Dans les mêmes réglages, vous pouvez imposer SSL pour toutes les connexions entrantes."
+   ]
+  },
+  {
+   "h2": "Accès en lecture seule pour la production",
+   "paragraphs": [
+    "L’utilisateur postgres peut tout modifier et tout supprimer. Pour jeter un œil rapide à vos données en ligne depuis un téléphone, un rôle séparé avec des droits de lecture seulement est plus sûr ; notre checklist pour [modifier une base de production sans risque](guide:edit-production-database-safely) explique pourquoi. Exécutez ceci une fois dans l’éditeur SQL de votre projet :"
+   ],
+   "code": "-- À exécuter une fois dans l'éditeur SQL de Supabase en tant que postgres\nCREATE ROLE phone_readonly WITH LOGIN PASSWORD 'choose-a-long-password';\n\nGRANT USAGE ON SCHEMA public TO phone_readonly;\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO phone_readonly;\n\n-- Les tables que postgres créera plus tard seront lisibles aussi\nALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public\n  GRANT SELECT ON TABLES TO phone_readonly;",
+   "list": [
+    "Connectez-vous via le session pooler avec l’utilisateur phone_readonly.<project-ref> et le mot de passe choisi.",
+    "Les tables avec row level security ne renvoient que les lignes qu’une politique autorise pour ce rôle. Sans politique correspondante, elles semblent vides ; ajoutez une politique pour phone_readonly ou continuez d’utiliser postgres pour ces tables.",
+    "Pour retirer l’accès plus tard, exécutez DROP OWNED BY phone_readonly; puis DROP ROLE phone_readonly;."
+   ]
+  },
+  {
+   "h2": "Configurer Supabase dans DB Editor",
+   "list": [
+    "Créez une nouvelle connexion et choisissez le modèle Supabase parmi les modèles cloud, ou choisissez « Connexion depuis une URL » et collez la chaîne du session pooler.",
+    "Vérifiez l’hôte (aws-…pooler.supabase.com), le port 5432, l’utilisateur postgres.<project-ref> et la base postgres. Le mot de passe va dans le trousseau.",
+    "Laissez le chiffrement sur Chiffrer uniquement, ou choisissez Vérifier le certificat et collez le certificat Supabase.",
+    "Réglez l’environnement sur production pour votre projet en ligne. DB Editor le signale en rouge et l’ouvre en lecture seule.",
+    "Touchez Tester la connexion, enregistrez et ouvrez vos tables."
+   ]
+  },
+  {
+   "h2": "Ce que vous pouvez en faire",
+   "paragraphs": [
+    "Les tables s’ouvrent comme un tableur, avec tri, filtres et une vue JSON pour les colonnes jsonb. L’éditeur SQL suggère vos tables et colonnes et propose plus de 40 snippets pour les requêtes courantes. Le diagramme ER montre comment vos tables sont reliées, et une requête peut tourner en widget ou en alerte, par exemple le nombre d’inscriptions du jour. Quand vous modifiez des lignes dans une connexion hors production, DB Editor montre d’abord chaque changement et le SQL, puis exécute le tout dans une seule transaction. Connexions illimitées, tunnels SSH, davantage de widgets et d’alertes, graphiques et tableaux de bord, export des résultats, synchronisation iCloud et absence de publicité font partie de DB Editor Pro.",
+    "Pour les configurations Postgres en général, dont Neon et RDS, voyez notre guide pour [se connecter à PostgreSQL depuis un iPhone](guide:connect-postgresql-iphone). Pour les autres apps, voyez le [comparatif des clients SQL](guide:best-sql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment se connecter à Supabase depuis un iPhone ?",
+   "a": "Cliquez sur Connect dans votre projet Supabase, copiez la chaîne du session pooler et collez-la dans un client Postgres comme DB Editor. Remplacez l’espace réservé du mot de passe et laissez SSL activé."
+  },
+  {
+   "q": "Pourquoi ma connexion directe à Supabase ne fonctionne-t-elle pas ?",
+   "a": "L’hôte direct db.<project-ref>.supabase.co renvoie une adresse IPv6, sauf si vous avez l’option IPv4. Sur les réseaux sans IPv6, la connexion échoue. Utilisez plutôt le session pooler sur le port 5432."
+  },
+  {
+   "q": "Port 5432 ou 6543 pour Supabase ?",
+   "a": "Le port 5432 sur l’hôte du pooler correspond au mode session, le bon choix pour une app cliente. Le port 6543 correspond au mode transaction pour les fonctions serverless ; il ne gère ni les requêtes préparées ni l’état de session."
+  },
+  {
+   "q": "Quel est le nom d’utilisateur du pooler Supabase ?",
+   "a": "postgres.<project-ref>, par exemple postgres.abcdefghijklmnop. Un rôle personnalisé suit le même modèle, comme phone_readonly.<project-ref>."
+  },
+  {
+   "q": "Où trouver le mot de passe de ma base Supabase ?",
+   "a": "Supabase ne l’affiche plus après la création du projet. Réinitialisez-le dans la fenêtre Connect ou dans les réglages de la base ; les connexions existantes avec l’ancien mot de passe cessent alors de fonctionner."
+  },
+  {
+   "q": "Puis-je modifier des tables Supabase sur mon téléphone ?",
+   "a": "Oui. Dans DB Editor, vous modifiez cellules et lignes, voyez le SQL généré avant d’enregistrer, et tout s’exécute dans une seule transaction. Les connexions marquées production restent en lecture seule tant que vous ne désactivez pas ce mode."
+  }
+ ]
+}

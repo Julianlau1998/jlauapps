@@ -1,0 +1,134 @@
+{
+ "source": "er-diagram-from-database",
+ "app": "dbeditor",
+ "slug": "er-diagram-fran-databas",
+ "title": "ER-diagram från en databas: skapa och läs det",
+ "description": "Vad ett ER-diagram visar (tabeller, nycklar, relationer, kardinalitet), hur du skapar ett från en PostgreSQL-, MySQL- eller SQLite-databas och hur du läser det.",
+ "h1": "ER-diagram: skapa ett från din befintliga databas och läs det rätt",
+ "intro": "Ett ER-diagram (entity relationship-diagram) visar en databas tabeller som rutor, deras kolumner med primär- och främmande nycklar och linjer för relationerna mellan dem. Linjernas ändar anger kardinaliteten, till exempel att en kund har noll eller många ordrar. För en befintlig databas behöver du inte rita det själv: ett verktyg läser de främmande nycklarna ur schemat och ritar upp diagrammet åt dig.\n\nDB Editor: SQL Database Client gör det på iPhone, iPad och Mac för PostgreSQL, MySQL, MariaDB och SQLite. Den här guiden förklarar notationen, visar hur du får ut relationerna ur varje databas med SQL och hur du läser resultatet utan att gissa.",
+ "sections": [
+  {
+   "h2": "Vad ett ER-diagram visar",
+   "paragraphs": [
+    "ER-diagram kommer från datamodellering, där de beskriver entiteter (saker som kunder eller produkter), deras attribut och relationerna mellan dem. För en relationsdatabas är kopplingen direkt: varje entitet är en tabell, varje attribut en kolumn."
+   ],
+   "list": [
+    "Tabeller: en ruta per tabell, med tabellnamnet som rubrik.",
+    "Kolumner: listade i rutan, ofta med datatyp.",
+    "Primärnyckel (PK): den eller de kolumner som identifierar en rad, oftast id. DB Editor markerar dem med en nyckelsymbol.",
+    "Främmande nyckel (FK): en kolumn som pekar på primärnyckeln i en annan tabell, som orders.customer_id.",
+    "Relationer: linjer mellan tabellerna, ritade utifrån varje främmande nyckel.",
+    "Kardinalitet: symboler vid linjernas ändar som anger hur många rader på varje sida som kan kopplas ihop."
+   ]
+  },
+  {
+   "h2": "Kardinalitet och kråkfotsnotation",
+   "paragraphs": [
+    "Den vanligaste notationen för databasdiagram är kråkfot (crow’s foot). Varje linjeände har två markeringar: den inre anger minimum, den yttre maximum. Ett streck betyder ett, en cirkel betyder noll och den tredelade kråkfoten betyder många. En cirkel plus en kråkfot läses alltså som noll eller många.",
+    "Om en sida är valfri beror på kolumnen med den främmande nyckeln: tillåter den NULL kan en rad finnas utan motpart, och relationen är valfri."
+   ],
+   "table": {
+    "head": [
+     "Relation",
+     "Exempel",
+     "Hur den byggs"
+    ],
+    "rows": [
+     [
+      "Ett till ett (1:1)",
+      "user och user_profile",
+      "Främmande nyckel med UNIQUE-villkor, eller primärnyckeln är också främmande nyckel"
+     ],
+     [
+      "Ett till många (1:n)",
+      "customer och orders",
+      "Främmande nyckel på många-sidan: orders.customer_id"
+     ],
+     [
+      "Många till många (n:m)",
+      "orders och products",
+      "Kopplingstabellen order_items med två främmande nycklar"
+     ],
+     [
+      "Valfri",
+      "order utan säljare",
+      "Kolumnen med främmande nyckel tillåter NULL"
+     ],
+     [
+      "Obligatorisk",
+      "orderrad utan order är omöjlig",
+      "Kolumnen med främmande nyckel är NOT NULL"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ett litet exempel i Mermaid",
+   "paragraphs": [
+    "Vill du skissa ett diagram för hand, till en README eller en designdiskussion, är Mermaid ett praktiskt textformat som GitHub och många Markdown-redigerare visar som diagram. Här lägger en kund noll eller många ordrar, varje order har minst en rad och en produkt kan finnas i noll eller många orderrader. Kopplingstabellen order_items löser upp relationen många till många mellan orders och products."
+   ],
+   "code": "erDiagram\n    CUSTOMERS ||--o{ ORDERS : places\n    ORDERS ||--|{ ORDER_ITEMS : contains\n    PRODUCTS ||--o{ ORDER_ITEMS : \"appears in\"\n    CUSTOMERS {\n        int id PK\n        text email\n    }\n    ORDERS {\n        int id PK\n        int customer_id FK\n        numeric total\n    }"
+  },
+  {
+   "h2": "Så läser du ett ER-diagram",
+   "paragraphs": [
+    "Ett diagram med 40 tabeller ser skrämmande ut till en början. Det hjälper att läsa i en bestämd ordning:"
+   ],
+   "list": [
+    "Börja med den centrala tabellen, oftast den med flest linjer, som users, customers eller orders.",
+    "Följ en linje i taget och läs den i båda riktningarna: en kund har många ordrar, varje order hör till exakt en kund.",
+    "Titta på den inre markeringen: en cirkel betyder valfri, så räkna med NULL-värden och använd LEFT JOIN när du frågar över relationen.",
+    "Hitta kopplingstabeller: små tabeller med två främmande nycklar och lite annat står för en relation många till många.",
+    "Leta efter tabeller utan linjer. Det är antingen uppslagstabeller, loggar eller tabeller vars relationer aldrig deklarerats som främmande nycklar."
+   ]
+  },
+  {
+   "h2": "Skapa diagrammet från en befintlig databas",
+   "paragraphs": [
+    "Alla diagramverktyg, DB Editor inräknat, bygger linjerna från villkoren för främmande nycklar i schemat. Du kan lista dem själv med de här frågorna, vilket också är bra för att kontrollera vad ett verktyg kommer att rita. PostgreSQL-frågan använder systemkatalogen eftersom information_schema bara visar villkor på tabeller som din roll äger eller har en annan behörighet än SELECT på."
+   ],
+   "code": "-- PostgreSQL: alla främmande nycklar med definition\nSELECT conrelid::regclass  AS table_name,\n       confrelid::regclass AS referenced_table,\n       pg_get_constraintdef(oid) AS definition\nFROM pg_constraint\nWHERE contype = 'f'\nORDER BY 1;\n\n-- MySQL och MariaDB: främmande nycklar i aktuell databas\nSELECT table_name, column_name,\n       referenced_table_name, referenced_column_name\nFROM information_schema.key_column_usage\nWHERE table_schema = DATABASE()\n  AND referenced_table_name IS NOT NULL\nORDER BY table_name;\n\n-- SQLite 3.16+: främmande nycklar för alla tabeller\nSELECT m.name AS table_name,\n       f.\"from\" AS column_name,\n       f.\"table\" AS referenced_table,\n       f.\"to\" AS referenced_column\nFROM sqlite_master AS m\nJOIN pragma_foreign_key_list(m.name) AS f\nWHERE m.type = 'table';"
+  },
+  {
+   "h2": "När relationerna saknas",
+   "paragraphs": [
+    "Visar diagrammet rutor utan linjer saknar databasen troligen villkor för främmande nycklar. Vissa ORM:er och ramverk håller relationerna bara i applikationskoden, MySQL-tabeller med den gamla motorn MyISAM kan inte lagra främmande nycklar och vissa team utelämnar dem med flit. I SQLite lagras och ritas villkoren, men de upprätthålls bara när en anslutning kör PRAGMA foreign_keys = ON, så datan kan ändå innehålla trasiga referenser.",
+    "För att få linjerna lägger du till de villkor som saknas. Leta först efter föräldralösa rader, annars misslyckas ALTER TABLE. SQLite kan inte lägga till en främmande nyckel i en befintlig tabell med ALTER TABLE. Där skapar du en ny tabell med villkoret, kopierar över datan och byter plats på tabellerna. Gör den här typen av schemaändring i en transaktion och testa den på en kopia först, som förklaras i [redigera en produktionsdatabas säkert](guide:edit-production-database-safely)."
+   ],
+   "code": "-- 1. Hitta föräldralösa rader: ordrar vars kund inte finns\nSELECT o.id, o.customer_id\nFROM orders AS o\nLEFT JOIN customers AS c ON c.id = o.customer_id\nWHERE o.customer_id IS NOT NULL\n  AND c.id IS NULL;\n\n-- 2. Lägg till villkoret (PostgreSQL, MySQL, MariaDB)\nALTER TABLE orders\n  ADD CONSTRAINT orders_customer_fk\n  FOREIGN KEY (customer_id) REFERENCES customers (id);"
+  },
+  {
+   "h2": "ER-diagrammet i DB Editor",
+   "paragraphs": [
+    "I DB Editor öppnar du en anslutning och växlar till ER-diagrammet. Appen läser schemat, placerar alla tabeller automatiskt och ritar varje främmande nyckel med kråkfotsändar. Främmande nycklar som tillåter NULL ritas som valfria. Du zoomar med två fingrar, drar tabeller till en bättre plats (layouten sparas), trycker på en tabell för att markera dess relationer och använder fokusläget för att bara visa en tabell och dess grannar. Ett schemafilter håller stora databaser läsbara.",
+    "Att visa diagrammet är gratis. Att exportera det som PNG eller PDF, för dokumentation eller en pull request, ingår i DB Editor Pro. När du vet hur tabellerna hänger ihop blir det mycket lättare att skriva JOIN-satserna i vår [SQL-fusklapp](guide:sql-cheat-sheet). Vill du testa på en lokal fil först, se [så öppnar du en SQLite-fil på iPhone](guide:open-sqlite-file-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Vad är ett ER-diagram?",
+   "a": "Ett entity relationship-diagram är en bild av en datamodell. För en databas visar det tabeller som rutor med kolumner och nycklar, och relationerna mellan tabellerna som linjer, med symboler som anger hur många rader på varje sida som kan kopplas ihop."
+  },
+  {
+   "q": "Hur skapar jag ett ER-diagram från en befintlig databas?",
+   "a": "Anslut ett verktyg som läser schemat, som DB Editor på iPhone, iPad eller Mac, och öppna dess vy för ER-diagram. Det bygger linjerna från villkoren för främmande nycklar. Du kan också lista de främmande nycklarna med SQL och skriva ner dem i ett textformat som Mermaid."
+  },
+  {
+   "q": "Vad betyder kråkfotssymbolen?",
+   "a": "Den tredelade kråkfoten betyder många. Ett streck betyder ett och en cirkel betyder noll. Markeringen närmast tabellen är maximum, den inre är minimum, så en cirkel med kråkfot läses som noll eller många."
+  },
+  {
+   "q": "Varför visar mitt ER-diagram inga relationer?",
+   "a": "För att databasen saknar villkor för främmande nycklar. Diagramverktyg kan bara rita relationer som är deklarerade i schemat. Lägg till villkoren efter att du rensat bort föräldralösa rader, annars förblir relationerna osynliga."
+  },
+  {
+   "q": "Hur visar jag en relation många till många?",
+   "a": "Med en kopplingstabell som har två främmande nycklar, till exempel order_items med order_id och product_id. I diagrammet syns den som två relationer ett till många som möts i kopplingstabellen."
+  },
+  {
+   "q": "Vad är skillnaden mellan ett ER-diagram och ett databasschema?",
+   "a": "Schemat är själva definitionen i databasen: tabeller, kolumner, typer, nycklar och villkor. ER-diagrammet är en visuell vy av det som fokuserar på tabeller och deras relationer, vilket gör strukturen lättare att förstå med en blick."
+  }
+ ]
+}

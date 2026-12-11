@@ -1,0 +1,113 @@
+{
+ "source": "python-turtle-examples",
+ "app": "python-editor",
+ "slug": "python-turtle-examples",
+ "title": "Pythonのturtleサンプル：初心者向け5選",
+ "description": "初心者向けに、すぐ動かせるPythonのturtleサンプルを5つ紹介。正方形、塗りつぶした星、カラフルならせん、円の輪、再帰で描く木まで。",
+ "h1": "Pythonのturtleグラフィックス：最初に試したい5つのサンプル",
+ "intro": "turtleモジュールは、プログラミングをいちばん親しみやすく始められる方法の1つです。小さなカメに命令（前に進む、左に曲がる、色を変える）を出すと、カメが通ったところに線が引かれます。ループ、関数、さらには再帰まで、目で見てわかるようになります。\n\nここでは、シンプルな正方形から再帰で描く木まで、5つの短いプログラムを紹介します。どれもそのまま動き、それぞれ1つずつ新しい考え方を学べます。",
+ "sections": [
+  {
+   "h2": "基本のコマンド",
+   "paragraphs": [
+    "どのサンプルも、同じいくつかのコマンドを使います。カメは画面の中央から右向きでスタートします。距離の単位はピクセル、角度の単位は度です。"
+   ],
+   "list": [
+    "forward(距離)とbackward(距離)：移動して線を引く",
+    "left(角度)とright(角度)：その場で向きを変える",
+    "penup()とpendown()：線を引くのをやめる、再開する",
+    "color()、pencolor()、pensize()：線の見た目を変える",
+    "speed(0)：できるだけ速く描く",
+    "turtle.done()：描画を終える"
+   ]
+  },
+  {
+   "h2": "サンプル1：正方形",
+   "paragraphs": [
+    "正方形は、同じ長さの4辺で、1辺ごとに90度曲がります。forwardとleftを4回書く代わりに、forループで繰り返します。アンダースコアは、使わないループ変数によく付ける名前です。"
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.pensize(3)\nt.color(\"royalblue\")\n\nfor _ in range(4):\n    t.forward(150)\n    t.left(90)\n\nturtle.done()"
+  },
+  {
+   "h2": "サンプル2：塗りつぶした星",
+   "paragraphs": [
+    "五芒星を描くには、カメが角ごとに144度曲がります。5回曲がると合計720度（2周）回って、スタート地点に戻ります。color()に2つの値を渡すと線の色と塗りの色を指定でき、begin_fill()とend_fill()の間に描いたものが塗りつぶされます。"
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.color(\"orange\", \"gold\")\nt.begin_fill()\nfor _ in range(5):\n    t.forward(200)\n    t.right(144)\nt.end_fill()\n\nturtle.done()"
+  },
+  {
+   "h2": "サンプル3：カラフルならせん",
+   "paragraphs": [
+    "ここでは、進む距離がループのカウンタiで決まるので、線が1歩ごとに長くなります。60度ではなく59度曲がることで、六角形が1周ごとに少しずつずれ、らせんになります。i % 6で、6色の中から次の色を順番に選びます。"
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(120):\n    t.pencolor(colors[i % 6])\n    t.forward(i * 2)\n    t.left(59)\n\nturtle.done()"
+  },
+  {
+   "h2": "サンプル4：円の輪",
+   "paragraphs": [
+    "circle(80)は、カメの位置から半径80ピクセルの円を描きます。円を1つ描くごとに、360を色の数で割った角度だけ曲がると、円が中心のまわりに均等に並びます。リストに色を加えれば、模様は自動で変わります。"
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(2)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor color in colors:\n    t.color(color)\n    t.circle(80)\n    t.left(360 / len(colors))\n\nturtle.done()"
+  },
+  {
+   "h2": "サンプル5：再帰で描く木",
+   "paragraphs": [
+    "木とは、上に小さな木が2本付いた枝のことです。この1文が再帰の考え方のすべてです。関数tree()は、depthが0になるまで、小さな枝ごとに自分自身を呼び出します。大事なのは関数の最後です。2本の小さな枝を描いた後、カメは向きを戻して後ろに下がり、スタートしたのとまったく同じ場所で終わります。これがないと、枝が間違った場所に描かれてしまいます。",
+    "25度の角度、0.7という係数、depthを変えてみましょう。少しの変化でまったく違う木になります。depthはほどほどにしておきましょう。1段増えるごとに枝の数が2倍になります。"
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.left(90)\nt.penup()\nt.goto(0, -200)\nt.pendown()\nt.color(\"saddlebrown\")\n\ndef tree(length, depth):\n    if depth == 0:\n        return\n    t.pensize(depth)\n    t.forward(length)\n    t.left(25)\n    tree(length * 0.7, depth - 1)\n    t.right(50)\n    tree(length * 0.7, depth - 1)\n    t.left(25)\n    t.backward(length)\n\ntree(120, 7)\nturtle.done()"
+  },
+  {
+   "h2": "さらに続けるためのアイデア",
+   "paragraphs": [
+    "動くようになったら、1か所ずつ変えて、実行する前に何が起きるかを予想してみましょう。この習慣が、写すだけの状態を理解へと変えてくれます。"
+   ],
+   "list": [
+    "正方形を関数square(size)にして、いろいろな大きさで描く。",
+    "星の角の数をinput()で聞く。奇数nなら、角度180-180/nでうまくいきます。",
+    "正方形と三角形で家を描く。",
+    "penup()とgoto(x, y)を使って、複数の絵を並べて描く。"
+   ]
+  },
+  {
+   "h2": "よくある間違い",
+   "paragraphs": [
+    "turtleのトラブルのほとんどは、いくつかの定番に行き着きます。絵がおかしいときは、まずここを確認しましょう。"
+   ],
+   "list": [
+    "自分のファイルをturtle.pyという名前にする：Pythonはモジュールではなく自分のファイルをimportし、turtle.Turtleが存在しなくなります。別の名前にしましょう。",
+    "penup()の後のpendown()を忘れる：カメは動きますが、何も描きません。",
+    "leftとrightを取り違える：形が左右反転したり、閉じなかったりします。",
+    "角度の合計が合わない：閉じた図形にするには、曲がる角度の合計が360度の倍数になる必要があります。"
+   ]
+  },
+  {
+   "h2": "iPhoneとiPadでturtleを動かす",
+   "paragraphs": [
+    "パソコンでは、turtleは専用のウインドウを開きます。iPhoneやiPadでは、このモジュールに対応したアプリが必要です。Python Editorは対応しています。情報の授業と同じように、カメが星やらせん、家を描いていく様子を眺められ、オフラインでも動きます。内蔵の20のサンプルの1つがカラフルならせんで、開いて書き換えられます。スマホでPythonを使うのが初めてなら、[iPhoneとiPadでPythonを実行する方法](guide:run-python-on-iphone)をご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "パソコンでturtleのウインドウがすぐに閉じてしまうのはなぜですか？",
+   "a": "プログラムが終わると、ウインドウも一緒に閉じることがあります。最後にturtle.done()を書いておけば、自分で閉じるまで開いたままになります。"
+  },
+  {
+   "q": "カメを速く描かせるには？",
+   "a": "描く前にカメに対してspeed(0)を呼びます。1から10までは遅いから速いへ、0はできるだけ速くという意味です。"
+  },
+  {
+   "q": "Pythonのturtleで円を描くには？",
+   "a": "circle(半径)を使います。たとえばt.circle(80)です。円はカメの位置から始まって左に曲がり、半径をマイナスにすると右に曲がります。"
+  },
+  {
+   "q": "カメを非表示にするには？",
+   "a": "t.hideturtle()を呼びます。絵は残り、カメだけが消えます。t.showturtle()で元に戻ります。"
+  },
+  {
+   "q": "iPadでPythonのturtleは使えますか？",
+   "a": "はい、turtleモジュールに対応したアプリなら使えます。Python Editorでは、カメが端末上で、オフラインでも描きます。"
+  }
+ ]
+}

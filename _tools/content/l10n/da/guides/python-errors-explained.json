@@ -1,0 +1,183 @@
+{
+ "source": "python-errors-explained",
+ "app": "python-editor",
+ "slug": "python-fejlmeddelelser-forklaret",
+ "title": "Python-fejlmeddelelser forklaret for begyndere",
+ "description": "Python-fejlmeddelelser forklaret: sådan læser du en traceback og retter SyntaxError, NameError, TypeError, KeyError og andre typiske fejl. Slå din fejl op her.",
+ "h1": "Python-fejlmeddelelser forklaret for begyndere",
+ "intro": "Alle Python-programmører ser fejlmeddelelser hver dag. Begyndere ser bare flere af dem. Python fortæller ret præcist, hvad der gik galt og hvor, når først du ved, hvordan du læser det.\n\nDenne guide viser dig, hvordan du læser en traceback, og gennemgår derefter de fejl, du oftest møder, hver med årsag, et typisk eksempel og løsningen. En tabel til sidst samler det hele.",
+ "sections": [
+  {
+   "h2": "Sådan læser du en traceback",
+   "paragraphs": [
+    "Når et program stopper med en fejl, udskriver Python en traceback. Læs den nedefra og op: Den sidste linje nævner fejltypen og en kort besked. Linjerne ovenover viser, hvor det skete: filen, linjenummeret og selve kodelinjen. Kalder funktioner hinanden, viser tracebacken hvert trin, og det nederste er der, hvor fejlen til sidst opstod.",
+    "Dette lille program går ned, fordi listen er tom:"
+   ],
+   "code": "def average(values):\n    return sum(values) / len(values)\n\nscores = []\nprint(average(scores))",
+   "list": [
+    "Den sidste linje lyder ZeroDivisionError: division by zero. Det er, hvad der gik galt.",
+    "Lige ovenover peger line 2 in average på return sum(values) / len(values). Det er hvor.",
+    "Længere oppe viser line 5 kaldet print(average(scores)), der førte derhen. Den egentlige årsag, en tom liste, står tit i en tidligere linje end den, der går ned."
+   ]
+  },
+  {
+   "h2": "SyntaxError og IndentationError",
+   "paragraphs": [
+    "De to dukker op, før dit program overhovedet starter: Python kan ikke forstå koden. En SyntaxError betyder som regel et manglende kolon efter if, for, while, def eller class, en parentes, der aldrig blev lukket, eller et anførselstegn uden sin makker. Nyere Python-versioner siger det ret tydeligt, f.eks. SyntaxError: expected ':' eller '(' was never closed. Nogle gange peger linjenummeret på linjen efter fejlen. Så kig én linje op.",
+    "En IndentationError betyder, at linjerne i en blok ikke er rykket ensartet ind: expected an indented block efter kolonnet eller unexpected indent på en linje, der ikke skulle rykkes ind. Brug fire mellemrum pr. niveau, og bland aldrig tabulatorer og mellemrum. Korrekt kode ser sådan ud:"
+   ],
+   "code": "age = 15\n\nif age >= 13:\n    print(\"Velkommen!\")\n    print(\"Du kan blive medlem af klubben.\")\nelse:\n    print(\"Beklager, du er for ung.\")"
+  },
+  {
+   "h2": "NameError: name is not defined",
+   "paragraphs": [
+    "NameError: name 'totl' is not defined betyder, at Python ikke kender det navn. Næsten altid er det en tastefejl, forskellige store og små bogstaver (Total og total er to forskellige navne), en variabel brugt, før den fik en værdi, eller et modul, du har glemt at importere (math.sqrt uden import math). Nyere versioner tilføjer ofte et forslag som Did you mean: 'total'?",
+    "En anden klassiker: en variabel, der kun får en værdi i en if-gren, som ikke blev kørt. Giv den en startværdi før if'en eller løkken:"
+   ],
+   "code": "total = 0\nfor price in [2.5, 4.0, 1.25]:\n    total = total + price\n\nprint(total)"
+  },
+  {
+   "h2": "TypeError: forkert type til en operation",
+   "paragraphs": [
+    "En TypeError betyder, at en værdi har den forkerte type til det, du gør med den. Den mest almindelige for begyndere er can only concatenate str (not \"int\") to str: Du har prøvet at sætte tekst og et tal sammen med +. Konvertér tallet med str(), eller brug en f-string, der gør det for dig.",
+    "TypeError opstår også, når du kalder en funktion med det forkerte antal argumenter (greet() missing 1 required positional argument: 'name'), kalder noget, der ikke er en funktion, eller bruger len() på et tal."
+   ],
+   "code": "name = \"Mia\"\nage = 12\n\n# print(\"Mia er \" + age) giver en TypeError\nprint(name + \" er \" + str(age))\nprint(f\"{name} er {age}\")"
+  },
+  {
+   "h2": "ValueError: rigtig type, forkert værdi",
+   "paragraphs": [
+    "int(\"abc\") stopper med ValueError: invalid literal for int() with base 10: 'abc'. Typen er rigtig (int() tager tekst), men denne tekst er ikke et tal. Det sker oftest med input(), der altid returnerer tekst. En try/except-blok fanger fejlen og spørger igen i stedet for at gå ned:"
+   ],
+   "code": "while True:\n    text = input(\"Hvor gammel er du? \")\n    try:\n        age = int(text)\n        break\n    except ValueError:\n        print(f\"'{text}' er ikke et helt tal, prøv igen.\")\n\nprint(f\"Næste år bliver du {age + 1}.\")"
+  },
+  {
+   "h2": "IndexError, KeyError og AttributeError",
+   "paragraphs": [
+    "IndexError: list index out of range betyder, at du har bedt om en position, listen ikke har. En liste med tre elementer har positionerne 0, 1 og 2, så colors[3] findes ikke. Tjek længden med len(), eller brug colors[-1] til det sidste element.",
+    "KeyError: 'age' er ordbogsudgaven: Nøglen findes ikke. Tjek stavningen, test med if \"age\" in person, eller brug person.get(\"age\") med en standardværdi.",
+    "AttributeError: 'list' object has no attribute 'push' betyder, at værdien ikke har en metode eller en egenskab med det navn. Tit er det en metode fra et andet sprog, eller også indeholder variablen noget andet, end du tror, f.eks. None, når en funktion har glemt sin return."
+   ],
+   "code": "colors = [\"rød\", \"grøn\", \"blå\"]\nprint(colors[len(colors) - 1])   # sidste element, samme som colors[-1]\n\nperson = {\"name\": \"Ada\", \"points\": 42}\nprint(person.get(\"age\", \"ukendt\"))   # ingen KeyError\n\ncolors.append(\"gul\")   # lister har append, ikke push\nprint(colors)"
+  },
+  {
+   "h2": "ZeroDivisionError, RecursionError og andre køretidsfejl",
+   "paragraphs": [
+    "ZeroDivisionError: division by zero sker med / og %, når divisoren er 0, tit på grund af en tom liste i et gennemsnit. Tjek, før du dividerer:",
+    "RecursionError: maximum recursion depth exceeded betyder, at en funktion bliver ved med at kalde sig selv uden nogensinde at stoppe. Tjek, at din rekursive funktion har et basistilfælde, der returnerer uden at kalde sig selv igen, og at hvert kald kommer tættere på det."
+   ],
+   "code": "def average(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([]))\nprint(average([3, 4, 5]))"
+  },
+  {
+   "h2": "ModuleNotFoundError og FileNotFoundError",
+   "paragraphs": [
+    "ModuleNotFoundError: No module named 'x' betyder, at Python ikke kan finde modulet. Tjek stavningen først. Dine egne moduler skal ligge i samme mappe som programmet. I Python Editor er numpy og matplotlib indbygget, og andre pakker fra Pyodides samling, f.eks. pandas, scipy eller sympy, hentes første gang, du importerer dem. Det kræver internet én gang. Ikke alle pakker fra PyPI findes der, så nogle imports kan slet ikke virke på enheden.",
+    "FileNotFoundError: [Errno 2] No such file or directory betyder, at filen ikke ligger dér, hvor programmet leder. Et relativt navn som data.csv søges i programmets mappe. Tjek navnet, filtypen og store og små bogstaver. I Python Editor kører et program i sin fils mappe, så læg filen ved siden af dit script. En projektmappe virker bedst. Filer, som et program skriver dér, findes kun, mens det kører, og gemmes ikke tilbage i mappen, så en fil, der er skrevet i én kørsel, er der ikke i den næste. Mere om det i [læs CSV- og JSON-filer i Python](guide:python-read-csv-json)."
+   ]
+  },
+  {
+   "h2": "De mest almindelige fejl i overblik",
+   "paragraphs": [
+    "Hav denne tabel ved hånden, indtil beskederne begynder at virke bekendte:"
+   ],
+   "table": {
+    "head": [
+     "Fejl",
+     "Typisk årsag",
+     "Løsning"
+    ],
+    "rows": [
+     [
+      "SyntaxError",
+      "Manglende kolon, parentes eller anførselstegn",
+      "Tjek linjen og linjen over"
+     ],
+     [
+      "IndentationError",
+      "Uensartet indrykning",
+      "Fire mellemrum pr. niveau, ingen tabulatorer blandet ind"
+     ],
+     [
+      "NameError",
+      "Tastefejl, eller variablen har ikke fået en værdi endnu",
+      "Tjek stavning og store/små bogstaver, sæt en startværdi"
+     ],
+     [
+      "TypeError",
+      "\"Alder: \" + 12, forkerte argumenter",
+      "str(), f-strings, tjek funktionskaldet"
+     ],
+     [
+      "ValueError",
+      "int(\"abc\")",
+      "Tjek input, brug try/except"
+     ],
+     [
+      "IndexError",
+      "Position efter listens slutning",
+      "Brug len() eller [-1]"
+     ],
+     [
+      "KeyError",
+      "Nøglen findes ikke i ordbogen",
+      "Brug in eller .get()"
+     ],
+     [
+      "AttributeError",
+      "Metode, der ikke findes, tit på None",
+      "Tjek typen og metodenavnet"
+     ],
+     [
+      "ZeroDivisionError",
+      "Division med 0",
+      "Tjek divisoren først"
+     ],
+     [
+      "ModuleNotFoundError",
+      "Tastefejl, eller pakken er ikke tilgængelig",
+      "Tjek navnet og mappen"
+     ],
+     [
+      "FileNotFoundError",
+      "Filen ligger ikke i programmets mappe",
+      "Tjek navn, filtype og placering"
+     ],
+     [
+      "RecursionError",
+      "Rekursion uden basistilfælde",
+      "Tilføj et tilfælde, der stopper"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Få hjælp til en fejl",
+   "paragraphs": [
+    "Læs den sidste linje, gå til linjenummeret, og sammenlign koden med det, beskeden siger. Det løser de fleste fejl. Udskriv værdierne af dine variabler lige før den linje, der går ned; det viser tit med det samme, at en liste er tom, eller at et tal er tekst.",
+    "I Python Editor viser en fejl sit linjenummer, og nedenunder forklarer et kort tip i almindeligt sprog, hvad der gik galt, f.eks. ved en NameError eller en IndentationError. Sidder du stadig fast, kan Python Editor AI (en del af Pro, din første besked er gratis) forklare fejlen og foreslå en rettelse, og du ser hver ændring som en diff, før du anvender den. Mere i guiden til [AI-kodeassistenten](guide:ai-coding-assistant). Vil du øve dig, så prøv disse [Python-projekter for begyndere](guide:python-projects-for-beginners)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvad betyder en traceback i Python?",
+   "a": "En traceback er Pythons rapport om, hvor et program stoppede og hvorfor. Læs den nedefra: Den sidste linje nævner fejlen og dens besked, linjerne ovenover viser filen, linjenummeret og den kode, der førte derhen."
+  },
+  {
+   "q": "Hvordan retter jeg en NameError i Python?",
+   "a": "Tjek navnet for tastefejl og store/små bogstaver, sørg for, at variablen får en værdi, før du bruger den, og importér det modul, du bruger. En NameError skyldes næsten altid en af de tre ting."
+  },
+  {
+   "q": "Hvorfor ser linjenummeret i en SyntaxError forkert ud?",
+   "a": "Python opdager nogle fejl først på den næste linje, f.eks. en parentes, der aldrig blev lukket. Ser den angivne linje fin ud, så tjek linjen ovenover."
+  },
+  {
+   "q": "Hvad er forskellen på TypeError og ValueError?",
+   "a": "En TypeError betyder, at typen ikke passer til operationen, f.eks. at lægge tekst og et tal sammen. En ValueError betyder, at typen er rigtig, men værdien ikke er, f.eks. int(\"abc\")."
+  },
+  {
+   "q": "Kan Python Editor forklare min fejl?",
+   "a": "Ja. Python Editor viser et kort tip i almindeligt sprog under en fejl. Med Pro kan Python Editor AI også forklare fejlen i detaljer og foreslå en rettelse; din første besked er gratis."
+  }
+ ]
+}

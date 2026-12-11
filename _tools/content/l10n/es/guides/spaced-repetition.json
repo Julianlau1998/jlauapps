@@ -1,0 +1,121 @@
+{
+ "source": "spaced-repetition",
+ "app": "cardfox",
+ "slug": "repeticion-espaciada",
+ "title": "Repetición espaciada: cómo aprender vocabulario con FSRS",
+ "description": "Cómo funciona la repetición espaciada: curva del olvido, recuerdo activo, qué significan Otra vez, Difícil, Bien y Fácil y cómo planifica FSRS los repasos.",
+ "h1": "Aprende vocabulario con repetición espaciada: cómo funciona (FSRS explicado)",
+ "intro": "La repetición espaciada consiste en repasar cada palabra justo antes de que la olvides, con intervalos entre repasos que crecen cada vez que la recuerdas: un día, unos días, una semana, luego semanas y meses. Junto con ponerte a prueba en lugar de releer, es la forma más fiable de que el vocabulario se quede a largo plazo.\n\nLa mayoría estudia justo al revés: lee la lista unas cuantas veces la tarde antes del examen, aprueba y una semana después ha olvidado la mitad de las palabras. No es falta de talento. Es como funciona la memoria cuando repasas en los momentos equivocados. Esta guía explica la curva del olvido, por qué ponerte a prueba es mejor que releer, qué significan los botones de valoración de las apps de tarjetas y qué aporta el algoritmo FSRS.",
+ "sections": [
+  {
+   "h2": "La curva del olvido: por qué desaparecen las palabras nuevas",
+   "paragraphs": [
+    "En la década de 1880, el psicólogo alemán Hermann Ebbinghaus memorizó listas de sílabas sin sentido y midió cuánto recordaba tras distintos periodos de tiempo. El resultado se conoce como la curva del olvido: la memoria cae rápido en las primeras horas y días después de aprender, y luego el descenso se frena.",
+    "La parte más útil de su trabajo es lo que pasa cuando repasas. Cada vez que recuerdas algo con éxito, la curva se vuelve más plana, así que el siguiente repaso puede esperar más. Una palabra que has recordado varias veces con intervalos crecientes puede aguantar meses entre repaso y repaso. Ese es todo el principio de la repetición espaciada."
+   ]
+  },
+  {
+   "h2": "Repetición espaciada y recuerdo activo",
+   "paragraphs": [
+    "La repetición espaciada responde a la pregunta «¿cuándo repaso?». El recuerdo activo responde a «¿cómo repaso?». Releer una lista parece productivo porque las palabras te suenan, pero reconocer es mucho más fácil que producir la palabra tú mismo. La investigación sobre el efecto del testeo concluye una y otra vez que sacar una respuesta de la memoria la refuerza más que volver a mirarla.",
+    "Las tarjetas combinan las dos ideas: ves un lado, intentas recordar el otro y solo entonces compruebas. Después, un programador decide cuándo vuelve esa tarjeta."
+   ],
+   "list": [
+    "Mira el anverso y di o escribe la respuesta antes de dar la vuelta a la tarjeta.",
+    "Sé sincero contigo mismo sobre si de verdad te la sabías.",
+    "Deja que la programación decida qué tarjetas tocan en lugar de repasarlo todo cada día.",
+    "Aprende en ambas direcciones las palabras que tienes que producir, no solo reconocer."
+   ]
+  },
+  {
+   "h2": "Otra vez, Difícil, Bien, Fácil: qué significan los botones",
+   "paragraphs": [
+    "Muchas apps de tarjetas te piden valorar cada respuesta con cuatro botones. La valoración no es una nota para ti. Es información que el programador usa para planificar el siguiente repaso."
+   ],
+   "table": {
+    "head": [
+     "Botón",
+     "Úsalo cuando",
+     "Qué suele pasar"
+    ],
+    "rows": [
+     [
+      "Otra vez",
+      "No te acordabas o te has equivocado",
+      "La tarjeta vuelve pronto, a menudo en la misma sesión"
+     ],
+     [
+      "Difícil",
+      "Te la sabías, pero con mucho esfuerzo",
+      "Un intervalo más corto que con Bien"
+     ],
+     [
+      "Bien",
+      "Te has acordado tras pensarlo un momento normal",
+      "El siguiente intervalo estándar, que crece con el tiempo"
+     ],
+     [
+      "Fácil",
+      "Te la sabías al instante",
+      "Un intervalo bastante más largo"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Qué es FSRS",
+   "paragraphs": [
+    "FSRS significa Free Spaced Repetition Scheduler. Es un algoritmo de programación de código abierto desarrollado en la comunidad de la repetición espaciada, y Anki lo añadió como opción en 2023. Los programadores más antiguos, como la familia SM-2 que muchas apps usan desde hace décadas, sobre todo multiplican un intervalo por un factor fijo. FSRS, en cambio, mantiene un pequeño modelo de tu memoria para cada tarjeta.",
+    "Ese modelo registra lo difícil que es una tarjeta para ti, lo estable que es el recuerdo (más o menos, cuánto dura antes de que sea probable que lo olvides) y la probabilidad actual de que aún lo recuerdes. Tras cada respuesta se actualizan esos valores, y el siguiente repaso se programa para el momento en que se espera que tu probabilidad de recordar baje a un nivel objetivo, normalmente alrededor del 90 %. Los parámetros del modelo se pueden ajustar a historiales de repaso reales, y por eso se adapta a cómo recuerdas tú de verdad y no a una fórmula igual para todos.",
+    "En la práctica significa menos repasos innecesarios de palabras que ya te sabes, y que las que se te escapan vuelven antes. Cardfox programa cada tarjeta con FSRS, así que tus respuestas «Otra vez», «Difícil», «Bien» o «Fácil» (o un deslizamiento) alimentan directamente ese modelo."
+   ]
+  },
+  {
+   "h2": "Una rutina diaria que funciona",
+   "paragraphs": [
+    "La repetición espaciada solo compensa si eres constante. Las sesiones cortas diarias ganan a las largas semanales porque la programación se basa en días concretos."
+   ],
+   "list": [
+    "Repasa primero tus tarjetas pendientes, todos los días. Es la parte que mantiene vivas las palabras antiguas.",
+    "Añade palabras nuevas en tandas pequeñas, por ejemplo una unidad del libro cada vez, en lugar de cientos de golpe.",
+    "No te saltes «Otra vez» por orgullo. Marcar con sinceridad una palabra olvidada es lo que hace que la programación sea precisa.",
+    "Si una palabra falla una y otra vez, cambia la tarjeta: añade una frase de ejemplo, una imagen o un truco de memoria.",
+    "Cuenta con más repasos en las primeras semanas después de añadir muchas tarjetas nuevas. La carga se equilibra a medida que crecen los intervalos."
+   ]
+  },
+  {
+   "h2": "Exámenes y fechas límite",
+   "paragraphs": [
+    "La repetición espaciada pura no sabe nada de tu examen del viernes. Si tienes una fecha fija, empieza con tiempo suficiente para que cada palabra reciba varios repasos antes, y sigue añadiendo unidades nuevas a un ritmo constante. En Cardfox puedes indicar la fecha del examen de un mazo, y la app la tiene en cuenta para que para entonces te lo sepas todo."
+   ]
+  },
+  {
+   "h2": "Empezar con Cardfox",
+   "paragraphs": [
+    "Cardfox es una app de tarjetas de vocabulario para iPhone y iPad que usa FSRS para programar los repasos. Puedes [escanear una página del libro de texto](guide:scan-vocabulary-from-textbook) para crear tarjetas, añadir las tuyas o [importarlas desde un archivo CSV o de Anki](guide:import-anki-csv), y luego estudiar dando la vuelta a las tarjetas o escribiendo la respuesta, en ambas direcciones. El recordatorio solo aparece los días con tarjetas pendientes. Si quieres probar el método que describe esta guía sin configurar nada a mano, es un buen punto de partida."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuántas palabras nuevas debo añadir al día?",
+   "a": "No hay una cifra universal. Empieza poco a poco, por ejemplo con 10 a 20 palabras nuevas al día, y fíjate en cuántos repasos vuelven durante la semana siguiente. Si los repasos diarios te llevan más tiempo del que puedes dedicar, añade menos palabras nuevas."
+  },
+  {
+   "q": "¿Cuánto duran los intervalos en la repetición espaciada?",
+   "a": "No hay un calendario fijo. Una palabra nueva suele volver al cabo de un día, luego a los pocos días, a la semana y más tarde a las semanas o meses. Los planes fijos como los días 1, 3, 7 y 14 son una aproximación sencilla; algoritmos como FSRS ajustan cada intervalo a lo bien que te sabes la tarjeta."
+  },
+  {
+   "q": "¿FSRS es mejor que el antiguo algoritmo SM-2?",
+   "a": "FSRS se diseñó para programar los repasos con más precisión modelando la dificultad de cada tarjeta y la estabilidad del recuerdo, lo que normalmente supone menos repasos para la misma retención. El método sigue dependiendo de que repases con regularidad y valores con sinceridad."
+  },
+  {
+   "q": "¿Puedo hacer repetición espaciada con tarjetas de papel?",
+   "a": "Sí. El método clásico es la caja de Leitner, que describió Sebastian Leitner en los años setenta: una tarjeta pasa al siguiente compartimento cuando te la sabes y vuelve al primero cuando no, y los compartimentos posteriores se repasan con menos frecuencia. Una app simplemente se encarga de la programación."
+  },
+  {
+   "q": "¿Qué pasa si me salto unos días?",
+   "a": "Las tarjetas pendientes se acumulan, pero no se pierde nada. Ponte al día en unos cuantos días, repasando las tarjetas pendientes antes de añadir nuevas. Algunas palabras necesitarán un «Otra vez», y es normal."
+  }
+ ]
+}

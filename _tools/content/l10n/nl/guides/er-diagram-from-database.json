@@ -1,0 +1,134 @@
+{
+ "source": "er-diagram-from-database",
+ "app": "dbeditor",
+ "slug": "er-diagram-van-database",
+ "title": "ER-diagram van een database: maken en lezen",
+ "description": "Wat een ER-diagram laat zien (tabellen, sleutels, relaties, cardinaliteit), hoe je er een maakt van een PostgreSQL-, MySQL- of SQLite-database en hoe je het leest.",
+ "h1": "ER-diagrammen: maak er een van je bestaande database en lees het goed",
+ "intro": "Een ER-diagram (entity-relationshipdiagram) toont de tabellen van een database als blokken, hun kolommen met primaire en vreemde sleutels, en lijnen voor de relaties ertussen. De uiteinden van de lijnen geven de cardinaliteit aan, bijvoorbeeld: één klant heeft nul of meer bestellingen. Voor een bestaande database hoef je het niet te tekenen: een tool leest de vreemde sleutels uit het schema en zet het diagram voor je neer.\n\nDB Editor: SQL-databaseclient doet dat op iPhone, iPad en Mac voor PostgreSQL, MySQL, MariaDB en SQLite. Deze gids legt de notatie uit, laat zien hoe je met SQL de relaties uit elke database haalt en hoe je het resultaat leest zonder te gokken.",
+ "sections": [
+  {
+   "h2": "Wat een ER-diagram laat zien",
+   "paragraphs": [
+    "ER-diagrammen komen uit de datamodellering, waar ze entiteiten beschrijven (dingen als klanten of producten), hun attributen en de relaties daartussen. Voor een relationele database is de vertaling direct: elke entiteit is een tabel, elk attribuut een kolom."
+   ],
+   "list": [
+    "Tabellen: één blok per tabel, met de tabelnaam als kop.",
+    "Kolommen: opgesomd in het blok, vaak met hun datatype.",
+    "Primaire sleutel (PK): de kolom of kolommen die een rij identificeren, meestal id. DB Editor markeert ze met een sleutelsymbool.",
+    "Vreemde sleutel (FK): een kolom die naar de primaire sleutel van een andere tabel wijst, zoals orders.customer_id.",
+    "Relaties: lijnen tussen de tabellen, getekend vanuit elke vreemde sleutel.",
+    "Cardinaliteit: symbolen aan de uiteinden die aangeven hoeveel rijen aan elke kant met elkaar verbonden kunnen zijn."
+   ]
+  },
+  {
+   "h2": "Cardinaliteit en kraaienpootnotatie",
+   "paragraphs": [
+    "De meest gebruikte notatie voor databasediagrammen is de kraaienpoot (crow’s foot). Elk lijnuiteinde heeft twee tekens: het binnenste geeft het minimum, het buitenste het maximum. Een streep betekent één, een cirkel nul, en de driepuntige kraaienpoot betekent veel. Een cirkel plus een kraaienpoot lees je dus als nul of meer.",
+    "Of een kant optioneel is, hangt af van de kolom met de vreemde sleutel: staat die NULL toe, dan kan een rij bestaan zonder partner en is de relatie optioneel."
+   ],
+   "table": {
+    "head": [
+     "Relatie",
+     "Voorbeeld",
+     "Hoe ze is opgebouwd"
+    ],
+    "rows": [
+     [
+      "Een-op-een (1:1)",
+      "user en user_profile",
+      "Vreemde sleutel met een UNIQUE-constraint, of de primaire sleutel is ook de vreemde sleutel"
+     ],
+     [
+      "Een-op-veel (1:n)",
+      "klant en bestellingen",
+      "Vreemde sleutel aan de veelkant: orders.customer_id"
+     ],
+     [
+      "Veel-op-veel (n:m)",
+      "bestellingen en producten",
+      "Koppeltabel order_items met twee vreemde sleutels"
+     ],
+     [
+      "Optioneel",
+      "bestelling zonder verkoper",
+      "Kolom met vreemde sleutel staat NULL toe"
+     ],
+     [
+      "Verplicht",
+      "bestelregel zonder bestelling is onmogelijk",
+      "Kolom met vreemde sleutel is NOT NULL"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Een klein voorbeeld in Mermaid",
+   "paragraphs": [
+    "Wil je een diagram met de hand schetsen, voor een README of een ontwerpoverleg, dan is Mermaid een handig tekstformaat dat GitHub en veel Markdown-editors als diagram weergeven. Hier plaatst een klant nul of meer bestellingen, heeft elke bestelling minstens één regel en kan een product in nul of meer bestelregels voorkomen. De koppeltabel order_items lost de veel-op-veelrelatie tussen bestellingen en producten op."
+   ],
+   "code": "erDiagram\n    CUSTOMERS ||--o{ ORDERS : places\n    ORDERS ||--|{ ORDER_ITEMS : contains\n    PRODUCTS ||--o{ ORDER_ITEMS : \"appears in\"\n    CUSTOMERS {\n        int id PK\n        text email\n    }\n    ORDERS {\n        int id PK\n        int customer_id FK\n        numeric total\n    }"
+  },
+  {
+   "h2": "Zo lees je een ER-diagram",
+   "paragraphs": [
+    "Een diagram met 40 tabellen ziet er eerst overweldigend uit. Lezen in een vaste volgorde helpt:"
+   ],
+   "list": [
+    "Begin bij de centrale tabel, meestal die met de meeste lijnen, zoals users, customers of orders.",
+    "Volg één lijn tegelijk en lees hem in beide richtingen: één klant heeft veel bestellingen, elke bestelling hoort bij precies één klant.",
+    "Kijk naar het binnenste teken: een cirkel betekent optioneel, dus reken op NULL-waarden en gebruik een LEFT JOIN als je eroverheen query't.",
+    "Herken koppeltabellen: kleine tabellen met twee vreemde sleutels en weinig meer staan voor een veel-op-veelrelatie.",
+    "Zoek tabellen zonder lijnen. Dat zijn opzoektabellen, logs of tabellen waarvan de relaties nooit als vreemde sleutels zijn vastgelegd."
+   ]
+  },
+  {
+   "h2": "Het diagram genereren uit een bestaande database",
+   "paragraphs": [
+    "Elke diagramtool, ook DB Editor, bouwt de lijnen op uit de foreign-keyconstraints in het schema. Met deze query's som je ze zelf op, wat ook handig is om te controleren wat een tool gaat tekenen. De PostgreSQL-query gebruikt de systeemcatalogus, omdat information_schema alleen constraints toont van tabellen waarvan je rol eigenaar is of waarop hij een ander recht dan SELECT heeft."
+   ],
+   "code": "-- PostgreSQL: alle vreemde sleutels met hun definitie\nSELECT conrelid::regclass  AS table_name,\n       confrelid::regclass AS referenced_table,\n       pg_get_constraintdef(oid) AS definition\nFROM pg_constraint\nWHERE contype = 'f'\nORDER BY 1;\n\n-- MySQL en MariaDB: vreemde sleutels van de huidige database\nSELECT table_name, column_name,\n       referenced_table_name, referenced_column_name\nFROM information_schema.key_column_usage\nWHERE table_schema = DATABASE()\n  AND referenced_table_name IS NOT NULL\nORDER BY table_name;\n\n-- SQLite 3.16+: vreemde sleutels van elke tabel\nSELECT m.name AS table_name,\n       f.\"from\" AS column_name,\n       f.\"table\" AS referenced_table,\n       f.\"to\" AS referenced_column\nFROM sqlite_master AS m\nJOIN pragma_foreign_key_list(m.name) AS f\nWHERE m.type = 'table';"
+  },
+  {
+   "h2": "Als er relaties ontbreken",
+   "paragraphs": [
+    "Toont het diagram blokken zonder lijnen, dan heeft de database waarschijnlijk geen foreign-keyconstraints. Sommige ORM's en frameworks houden relaties alleen in de applicatiecode bij, MySQL-tabellen met de oude MyISAM-engine kunnen geen vreemde sleutels opslaan, en sommige teams laten ze bewust weg. In SQLite worden de constraints wel opgeslagen en getekend, maar alleen afgedwongen als een verbinding PRAGMA foreign_keys = ON uitvoert, dus de data kan nog steeds kapotte verwijzingen bevatten.",
+    "Om de lijnen te krijgen, voeg je de ontbrekende constraints toe. Zoek eerst naar weesrijen, anders mislukt de ALTER TABLE. SQLite kan met ALTER TABLE geen vreemde sleutel aan een bestaande tabel toevoegen; daar maak je een nieuwe tabel met de constraint, kopieer je de data en wissel je de tabellen om. Doe zo'n schemawijziging in een transactie en test haar eerst op een kopie, zoals uitgelegd in [een productiedatabase veilig bewerken](guide:edit-production-database-safely)."
+   ],
+   "code": "-- 1. Wezen zoeken: bestellingen waarvan de klant niet bestaat\nSELECT o.id, o.customer_id\nFROM orders AS o\nLEFT JOIN customers AS c ON c.id = o.customer_id\nWHERE o.customer_id IS NOT NULL\n  AND c.id IS NULL;\n\n-- 2. De constraint toevoegen (PostgreSQL, MySQL, MariaDB)\nALTER TABLE orders\n  ADD CONSTRAINT orders_customer_fk\n  FOREIGN KEY (customer_id) REFERENCES customers (id);"
+  },
+  {
+   "h2": "Het ER-diagram in DB Editor",
+   "paragraphs": [
+    "In DB Editor open je een verbinding en schakel je naar het ER-diagram. De app leest het schema, zet alle tabellen automatisch neer en tekent elke vreemde sleutel met kraaienpootuiteinden; vreemde sleutels die NULL toestaan, worden als optioneel getekend. Je zoomt met twee vingers, sleept tabellen naar een betere plek (de indeling wordt onthouden), tikt op een tabel om de relaties te markeren en gebruikt de focusmodus om alleen één tabel en zijn buren te tonen. Een schemafilter houdt grote databases overzichtelijk.",
+    "Het diagram bekijken is gratis. Exporteren als PNG of PDF, voor documentatie of een pull request, hoort bij DB Editor Pro. Weet je eenmaal hoe de tabellen samenhangen, dan schrijf je de JOINs uit onze [SQL-cheatsheet](guide:sql-cheat-sheet) veel makkelijker. Wil je het eerst op een lokaal bestand proberen, lees dan [hoe je een SQLite-bestand opent op de iPhone](guide:open-sqlite-file-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wat is een ER-diagram?",
+   "a": "Een entity-relationshipdiagram is een afbeelding van een datamodel. In een database toont het tabellen als blokken met hun kolommen en sleutels, en de relaties tussen tabellen als lijnen, met symbolen die aangeven hoeveel rijen aan elke kant met elkaar verbonden kunnen zijn."
+  },
+  {
+   "q": "Hoe maak ik een ER-diagram van een bestaande database?",
+   "a": "Verbind een tool die het schema leest, zoals DB Editor op iPhone, iPad of Mac, en open de ER-diagramweergave. Die bouwt de lijnen op uit de foreign-keyconstraints. Je kunt de vreemde sleutels ook met SQL opsommen en ze in een tekstformaat als Mermaid uitschrijven."
+  },
+  {
+   "q": "Wat betekent het kraaienpootsymbool?",
+   "a": "De driepuntige kraaienpoot betekent veel. Een streep betekent één en een cirkel nul. Het teken het dichtst bij de tabel is het maximum, het binnenste het minimum, dus een cirkel met een kraaienpoot lees je als nul of meer."
+  },
+  {
+   "q": "Waarom toont mijn ER-diagram geen relaties?",
+   "a": "Omdat de database geen foreign-keyconstraints heeft. Diagramtools kunnen alleen relaties tekenen die in het schema zijn vastgelegd. Voeg de constraints toe nadat je weesrijen hebt opgeruimd, anders blijven de relaties onzichtbaar."
+  },
+  {
+   "q": "Hoe toon ik een veel-op-veelrelatie?",
+   "a": "Met een koppeltabel die twee vreemde sleutels bevat, bijvoorbeeld order_items met order_id en product_id. In het diagram zie je dan twee een-op-veelrelaties die in de koppeltabel samenkomen."
+  },
+  {
+   "q": "Wat is het verschil tussen een ER-diagram en een databaseschema?",
+   "a": "Het schema is de echte definitie in de database: tabellen, kolommen, types, sleutels en constraints. Het ER-diagram is een visuele weergave daarvan die zich richt op tabellen en hun relaties, zodat je de structuur in één oogopslag begrijpt."
+  }
+ ]
+}

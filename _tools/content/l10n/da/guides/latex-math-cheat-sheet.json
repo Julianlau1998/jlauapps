@@ -1,0 +1,514 @@
+{
+ "source": "latex-math-cheat-sheet",
+ "app": "latex-editor",
+ "slug": "latex-matematik-snydeark",
+ "title": "LaTeX-snydeark: brøker, græske bogstaver, integraler",
+ "description": "Snydeark med LaTeX-symboler til matematik: brøker, rødder, summer, integraler, græske bogstaver, relationer, pile og parenteser i tabeller med noter om amsmath.",
+ "h1": "LaTeX-snydeark til matematik: brøker, rødder, integraler og græske bogstaver",
+ "intro": "Dette snydeark samler de LaTeX-kommandoer til matematik, du oftest får brug for, ordnet efter emne. Alle kommandoer skal stå i matematiktilstand, så pak dem ind i $…$ til formler i teksten eller \\[…\\] til en formel på egen linje.\n\nDe fleste kommandoer er en del af selve LaTeX. Nogle kommer fra pakkerne amsmath eller amssymb; de er markeret i tabellerne. I et fuldt LaTeX-dokument indlæser du dem i præamblen med \\usepackage{amsmath} og \\usepackage{amssymb}. Mange formeleditorer og web-renderere har kommandoerne med fra start.",
+ "sections": [
+  {
+   "h2": "Brøker, rødder, potenser og indekser",
+   "paragraphs": [
+    "Tuborgparenteser samler alt, der hører sammen. x^2 virker til et enkelt tegn, men x^{10} kræver tuborgparenteser, ellers hæves kun 1-tallet. Det samme gælder sænket skrift og argumenterne til \\frac og \\sqrt."
+   ],
+   "table": {
+    "head": [
+     "Hvad",
+     "Kommando",
+     "Eksempel / note"
+    ],
+    "rows": [
+     [
+      "Hævet skrift",
+      "`x^{2}`",
+      "x i anden"
+     ],
+     [
+      "Sænket skrift",
+      "`a_{n}`",
+      "a med indeks n"
+     ],
+     [
+      "Brøk",
+      "`\\frac{a}{b}`",
+      "a over b"
+     ],
+     [
+      "Brøk i displaystørrelse (amsmath)",
+      "`\\dfrac{a}{b}`",
+      "stor brøk i teksten"
+     ],
+     [
+      "Brøk i tekststørrelse (amsmath)",
+      "`\\tfrac{1}{2}`",
+      "lille brøk"
+     ],
+     [
+      "Kvadratrod",
+      "`\\sqrt{x}`",
+      "roden af x"
+     ],
+     [
+      "n'te rod",
+      "`\\sqrt[n]{x}`",
+      "kubikrod: \\sqrt[3]{8}"
+     ],
+     [
+      "Binomialkoefficient (amsmath)",
+      "`\\binom{n}{k}`",
+      "n over k"
+     ],
+     [
+      "Tekst i en formel (amsmath)",
+      "`\\text{hvis } x > 0`",
+      "opretstående ord"
+     ],
+     [
+      "Gangeprik",
+      "`a \\cdot b`",
+      "centreret prik"
+     ],
+     [
+      "Gangekryds",
+      "`a \\times b`",
+      "kryds"
+     ],
+     [
+      "Plus/minus",
+      "`\\pm`",
+      "x = \\pm 1"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Græske bogstaver",
+   "paragraphs": [
+    "Små græske bogstaver skrives som deres navn med en backslash. Til store bogstaver skriver du kommandoens første bogstav stort, men kun hvor det store bogstav ser anderledes ud end et latinsk. Store alfa, beta og de andre er bare de latinske bogstaver A, B og så videre; der findes ingen \\Alpha i standard-LaTeX. Der findes heller ingen \\omicron; brug et almindeligt o.",
+    "Varianter: \\varepsilon, \\vartheta, \\varphi, \\varrho, \\varsigma og \\varpi. Mange foretrækker \\varepsilon og \\varphi, fordi de ligner håndskrift."
+   ],
+   "table": {
+    "head": [
+     "Bogstav",
+     "Lille",
+     "Stort"
+    ],
+    "rows": [
+     [
+      "Alpha",
+      "`\\alpha`",
+      "almindeligt A"
+     ],
+     [
+      "Beta",
+      "`\\beta`",
+      "almindeligt B"
+     ],
+     [
+      "Gamma",
+      "`\\gamma`",
+      "`\\Gamma`"
+     ],
+     [
+      "Delta",
+      "`\\delta`",
+      "`\\Delta`"
+     ],
+     [
+      "Epsilon",
+      "`\\epsilon`",
+      "almindeligt E"
+     ],
+     [
+      "Zeta",
+      "`\\zeta`",
+      "almindeligt Z"
+     ],
+     [
+      "Eta",
+      "`\\eta`",
+      "almindeligt H"
+     ],
+     [
+      "Theta",
+      "`\\theta`",
+      "`\\Theta`"
+     ],
+     [
+      "Iota",
+      "`\\iota`",
+      "almindeligt I"
+     ],
+     [
+      "Kappa",
+      "`\\kappa`",
+      "almindeligt K"
+     ],
+     [
+      "Lambda",
+      "`\\lambda`",
+      "`\\Lambda`"
+     ],
+     [
+      "Mu",
+      "`\\mu`",
+      "almindeligt M"
+     ],
+     [
+      "Nu",
+      "`\\nu`",
+      "almindeligt N"
+     ],
+     [
+      "Xi",
+      "`\\xi`",
+      "`\\Xi`"
+     ],
+     [
+      "Pi",
+      "`\\pi`",
+      "`\\Pi`"
+     ],
+     [
+      "Rho",
+      "`\\rho`",
+      "almindeligt P"
+     ],
+     [
+      "Sigma",
+      "`\\sigma`",
+      "`\\Sigma`"
+     ],
+     [
+      "Tau",
+      "`\\tau`",
+      "almindeligt T"
+     ],
+     [
+      "Upsilon",
+      "`\\upsilon`",
+      "`\\Upsilon`"
+     ],
+     [
+      "Phi",
+      "`\\phi`",
+      "`\\Phi`"
+     ],
+     [
+      "Chi",
+      "`\\chi`",
+      "almindeligt X"
+     ],
+     [
+      "Psi",
+      "`\\psi`",
+      "`\\Psi`"
+     ],
+     [
+      "Omega",
+      "`\\omega`",
+      "`\\Omega`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Summer, integraler, grænseværdier og funktioner",
+   "paragraphs": [
+    "Grænser for summer, produkter og integraler skrives som sænket og hævet skrift. I displaymatematik står de over og under symbolet, i teksten rykker de ud til siden. Det lille mellemrum \\, før dx er en typografisk konvention, der adskiller differentialet fra integranden."
+   ],
+   "table": {
+    "head": [
+     "Hvad",
+     "Kommando",
+     "Eksempel / note"
+    ],
+    "rows": [
+     [
+      "Sum",
+      "`\\sum_{i=1}^{n} a_i`",
+      "sum fra i = 1 til n"
+     ],
+     [
+      "Produkt",
+      "`\\prod_{i=1}^{n} a_i`",
+      "produkt"
+     ],
+     [
+      "Integral",
+      "`\\int_{a}^{b} f(x)\\,dx`",
+      "bestemt integral"
+     ],
+     [
+      "Dobbeltintegral (amsmath)",
+      "`\\iint_{D} f\\,dA`",
+      "fladeintegral"
+     ],
+     [
+      "Tripelintegral (amsmath)",
+      "`\\iiint_{V} f\\,dV`",
+      "rumintegral"
+     ],
+     [
+      "Kurveintegral",
+      "`\\oint_{C} \\vec{F} \\cdot d\\vec{r}`",
+      "lukket kurve"
+     ],
+     [
+      "Grænseværdi",
+      "`\\lim_{x \\to 0} \\frac{\\sin x}{x}`",
+      "grænseværdi"
+     ],
+     [
+      "Uendelig",
+      "`\\infty`",
+      "\\sum_{n=1}^{\\infty}"
+     ],
+     [
+      "Partiel afledt",
+      "`\\frac{\\partial f}{\\partial x}`",
+      "partiel"
+     ],
+     [
+      "Nabla",
+      "`\\nabla f`",
+      "gradient"
+     ],
+     [
+      "Funktioner",
+      "`\\sin x, \\cos x, \\ln x, \\log x, \\exp x`",
+      "opretstående funktionsnavne"
+     ],
+     [
+      "Egen operator (amsmath)",
+      "`\\operatorname{sgn}(x)`",
+      "opretstående, korrekte mellemrum"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Relationer, mængder, logik og pile",
+   "paragraphs": [
+    "\\le og \\ge er korte former af \\leq og \\geq, \\ne er en kort form af \\neq. \\iff (indbygget i LaTeX) og \\implies (amsmath) giver lange pile med ekstra luft omkring."
+   ],
+   "table": {
+    "head": [
+     "Hvad",
+     "Kommando"
+    ],
+    "rows": [
+     [
+      "Mindre end eller lig med",
+      "`\\leq`"
+     ],
+     [
+      "Større end eller lig med",
+      "`\\geq`"
+     ],
+     [
+      "Forskellig fra",
+      "`\\neq`"
+     ],
+     [
+      "Cirka lig med",
+      "`\\approx`"
+     ],
+     [
+      "Identisk / kongruent",
+      "`\\equiv`"
+     ],
+     [
+      "Proportional med",
+      "`\\propto`"
+     ],
+     [
+      "Element i",
+      "`\\in`"
+     ],
+     [
+      "Ikke element i",
+      "`\\notin`"
+     ],
+     [
+      "Delmængde",
+      "`\\subset`"
+     ],
+     [
+      "Delmængde eller lig med",
+      "`\\subseteq`"
+     ],
+     [
+      "Foreningsmængde / fællesmængde",
+      "`\\cup, \\cap`"
+     ],
+     [
+      "For alle / der findes",
+      "`\\forall, \\exists`"
+     ],
+     [
+      "Tom mængde",
+      "`\\emptyset`"
+     ],
+     [
+      "Pil (kort form \\to)",
+      "`\\rightarrow`"
+     ],
+     [
+      "Medfører",
+      "`\\Rightarrow`"
+     ],
+     [
+      "Hvis og kun hvis",
+      "`\\Leftrightarrow`"
+     ],
+     [
+      "Afbilder til",
+      "`\\mapsto`"
+     ],
+     [
+      "Logisk og / eller / ikke",
+      "`\\land, \\lor, \\neg`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Accenter og matematikskrifttyper",
+   "paragraphs": [
+    "Accenter virker på det næste tegn eller den næste gruppe. Til accenter over flere bogstaver bruger du de brede former \\widehat{…} og \\widetilde{…} eller \\overline{…}."
+   ],
+   "table": {
+    "head": [
+     "Hvad",
+     "Kommando"
+    ],
+    "rows": [
+     [
+      "Vektorpil",
+      "`\\vec{v}`"
+     ],
+     [
+      "Hat",
+      "`\\hat{x}`"
+     ],
+     [
+      "Streg (middelværdi)",
+      "`\\bar{x}`"
+     ],
+     [
+      "Lang streg",
+      "`\\overline{AB}`"
+     ],
+     [
+      "Tilde",
+      "`\\tilde{a}`"
+     ],
+     [
+      "Prik / dobbeltprik (afledt)",
+      "`\\dot{x}, \\ddot{x}`"
+     ],
+     [
+      "Fed (opret)",
+      "`\\mathbf{v}`"
+     ],
+     [
+      "Fede græske bogstaver (amsmath)",
+      "`\\boldsymbol{\\alpha}`"
+     ],
+     [
+      "Opret",
+      "`\\mathrm{d}x`"
+     ],
+     [
+      "Talmængder (amssymb)",
+      "`\\mathbb{R}, \\mathbb{N}, \\mathbb{Z}`"
+     ],
+     [
+      "Kalligrafisk",
+      "`\\mathcal{L}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Parenteser, prikker og mellemrum",
+   "paragraphs": [
+    "Almindelige parenteser beholder deres størrelse. \\left og \\right får et par afgrænsere til at vokse med indholdet imellem dem; de skal altid komme i par. Har du kun brug for den ene side, bruger du et punktum som usynlig partner: \\left. … \\right|. Matricer, justerede ligninger, ligningssystemer og gaffelforskrifter gennemgås i [guiden om LaTeX-matricer](guide:latex-matrix)."
+   ],
+   "table": {
+    "head": [
+     "Hvad",
+     "Kommando"
+    ],
+    "rows": [
+     [
+      "Parenteser, der vokser",
+      "`\\left( \\frac{a}{b} \\right)`"
+     ],
+     [
+      "Tuborgparenteser",
+      "`\\{ x \\mid x > 0 \\}`"
+     ],
+     [
+      "Vinkelparenteser",
+      "`\\langle u, v \\rangle`"
+     ],
+     [
+      "Numerisk værdi (amsmath)",
+      "`\\lvert x \\rvert`"
+     ],
+     [
+      "Norm (amsmath)",
+      "`\\lVert v \\rVert`"
+     ],
+     [
+      "Nedrunding / oprunding",
+      "`\\lfloor x \\rfloor, \\lceil x \\rceil`"
+     ],
+     [
+      "Prikker på grundlinjen / centreret",
+      "`\\ldots, \\cdots`"
+     ],
+     [
+      "Lille / mellem / stort mellemrum",
+      "`\\, \\; \\quad`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Prøv kommandoerne uden opsætning",
+   "paragraphs": [
+    "Den hurtigste måde at lære kommandoerne på er at skrive dem og se resultatet, på en computer eller, som beskrevet i [sådan skriver du LaTeX på iPad og iPhone](guide:latex-on-ipad), på en tablet eller telefon. Texlet viser en live-preview af din formel, mens du skriver, virker offline og har byggeklodser over tastaturet til brøker, rødder, hævet og sænket skrift, græske bogstaver, summer, integraler, relationer, pile og parenteser. Appen har også en LaTeX-guide med eksempler, og med Texlet Pro kan du kopiere en færdig formel som billede eller eksportere den som PDF eller PNG."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvordan skriver jeg en brøk i LaTeX?",
+   "a": "Brug \\frac{tæller}{nævner}, fx \\frac{a}{b}. Med amsmath tvinger \\dfrac{a}{b} en stor brøk frem og \\tfrac{a}{b} en lille."
+  },
+  {
+   "q": "Hvordan skriver jeg en kvadratrod eller en n'te rod?",
+   "a": "\\sqrt{x} giver kvadratroden; det valgfrie argument i firkantede parenteser angiver rodeksponenten, fx \\sqrt[3]{x} for kubikroden."
+  },
+  {
+   "q": "Hvordan skriver jeg tekst inde i en formel?",
+   "a": "Brug \\text{…} fra amsmath, fx x > 0 \\text{ for alle } x. Mellemrum inde i \\text bevares, så tilføj dem selv i starten og slutningen, hvor det er nødvendigt."
+  },
+  {
+   "q": "Hvordan skriver jeg gradtegnet i LaTeX?",
+   "a": "I matematiktilstand skriver du ^\\circ, fx $90^\\circ$. I løbende tekst forstår aktuelle LaTeX-versioner også \\textdegree."
+  },
+  {
+   "q": "Hvordan får jeg parenteser til at vokse med en brøk?",
+   "a": "Skriv \\left( … \\right) omkring indholdet. Afgrænserne skaleres til højden af det, der står imellem dem; begge dele skal altid komme i par."
+  },
+  {
+   "q": "Hvorfor virker \\mathbb{R} ikke?",
+   "a": "\\mathbb er defineret i pakken amssymb (eller amsfonts). Tilføj \\usepackage{amssymb} i præamblen i dit dokument. Mange formeleditorer indlæser den automatisk."
+  }
+ ]
+}

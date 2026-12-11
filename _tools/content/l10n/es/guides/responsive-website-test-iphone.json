@@ -1,0 +1,148 @@
+{
+ "source": "responsive-website-test-iphone",
+ "app": "code-editor",
+ "slug": "probar-web-responsive-iphone",
+ "title": "Probar una web responsive en iPhone y iPad: checklist",
+ "description": "Prueba una web responsive en iPhone y iPad: etiqueta viewport, media queries mobile first, anchos de móvil, tableta y ordenador, zonas táctiles y checklist.",
+ "h1": "Cómo probar una web responsive en iPhone y iPad",
+ "intro": "La mayoría de la gente verá tu web primero en el móvil. Una página que queda genial en un portátil puede romperse en una pantalla de 390 píxeles: texto demasiado pequeño, botones demasiado juntos, una imagen que empuja todo hacia un lado. Diseño responsive significa una sola página que se adapta a cualquier ancho, y probarla significa revisar esos anchos a propósito.\n\nEsta guía explica lo básico que hace responsive una página, los anchos que merece la pena revisar, un pequeño ejemplo de CSS mobile first y una checklist para repasar antes de publicar. Puedes hacerlo todo en un iPhone o un iPad.",
+ "sections": [
+  {
+   "h2": "Qué significa responsive en realidad",
+   "paragraphs": [
+    "Una página responsive usa un solo archivo HTML y un solo conjunto de estilos para todas las pantallas. En lugar de anchos fijos, la maquetación usa unidades flexibles, rejillas que cambian su número de columnas e imágenes que se encogen con su contenedor. Las media queries del CSS cambian a otra maquetación cuando la pantalla es lo bastante ancha.",
+    "Probar va de los anchos intermedios, no solo de los tres tamaños que tenías en mente. Una maquetación que funciona a 390 y a 1280 píxeles puede verse rara a 600. Así que revisa los anchos habituales y luego haz la vista previa más estrecha y más ancha para ver dónde empiezan a romperse las cosas."
+   ]
+  },
+  {
+   "h2": "Empieza por la metaetiqueta viewport",
+   "paragraphs": [
+    "Sin esta línea en el head de tu página, el iPhone y el iPad muestran la página con un ancho de escritorio de unos 980 píxeles y la reducen, así que todo se ve diminuto y tus media queries nunca se activan. Tiene que estar en todas las páginas, no solo en index.html."
+   ],
+   "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+  },
+  {
+   "h2": "Mobile first con media queries min-width",
+   "paragraphs": [
+    "Escribe primero los estilos para la pantalla más pequeña, sin ninguna media query. Después añade reglas para pantallas más anchas con min-width. Así los móviles reciben el CSS más sencillo y cada paso solo añade lo que necesita una pantalla mayor. En este ejemplo, una rejilla de tarjetas tiene una columna en el móvil, dos en la tableta y tres en el portátil, donde además deja de crecer y se queda centrada."
+   ],
+   "code": "/* Estilos base: móviles */\n.cards {\n  display: grid;\n  gap: 1rem;\n  padding: 1rem;\n}\n\nimg {\n  max-width: 100%;\n  height: auto;\n}\n\n/* Tabletas y más anchas */\n@media (min-width: 768px) {\n  .cards {\n    grid-template-columns: repeat(2, 1fr);\n  }\n}\n\n/* Portátiles y más anchas */\n@media (min-width: 1024px) {\n  .cards {\n    grid-template-columns: repeat(3, 1fr);\n    max-width: 1100px;\n    margin: 0 auto;\n  }\n}"
+  },
+  {
+   "h2": "Los anchos que merece la pena probar",
+   "paragraphs": [
+    "Los anchos en CSS son píxeles CSS, no los píxeles físicos de la pantalla. Un iPhone con una pantalla de 1179 píxeles de ancho mide unos 390 píxeles CSS. Estos tamaños cubren a la mayoría de visitantes; revisa también la horizontal, porque un móvil girado de repente es más ancho que muchos puntos de corte."
+   ],
+   "table": {
+    "head": [
+     "Tamaño",
+     "Ancho (px CSS)",
+     "Qué revisar"
+    ],
+    "rows": [
+     [
+      "Móvil",
+      "390",
+      "Una columna, texto legible, sin desplazamiento lateral, botones fáciles de tocar"
+     ],
+     [
+      "Móvil en horizontal",
+      "unos 844",
+      "Poca altura: las cabeceras fijas y las secciones a altura completa pueden tapar el contenido"
+     ],
+     [
+      "Tableta en vertical",
+      "820",
+      "Se activa la maquetación de tableta, sin texto a una columna estirado por todo el ancho"
+     ],
+     [
+      "Portátil",
+      "1280",
+      "El contenido se queda centrado con un ancho razonable en lugar de pegarse a un lado"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tamaños de vista previa en Code Editor",
+   "paragraphs": [
+    "En Code Editor, la vista previa de la página tiene un botón redondo de tamaño abajo a la izquierda. Da a la página el ancho CSS real del dispositivo elegido y la reduce para que quepa en el espacio que tienes, así que tus media queries se comportan como en ese dispositivo. Los toques y el desplazamiento siguen funcionando en la página reducida, y el botón de pantalla completa que tiene al lado te da más espacio. La elección se mantiene para todas las páginas, así que puedes cambiar a Tablet una vez y seguir trabajando.",
+    "Si la consola muestra un error después de un cambio de maquetación, tócalo para saltar a la línea. La guía sobre la [consola de JavaScript en el iPhone](guide:javascript-console-iphone) explica los mensajes más habituales."
+   ],
+   "list": [
+    "Ajustar al espacio (la opción por defecto): la página llena la zona de vista previa. En el iPhone esta opción se llama Teléfono, porque la vista previa ya tiene tamaño de móvil.",
+    "Teléfono: 390 píxeles de ancho, en el iPad y el Mac.",
+    "Tablet: 820 × 1180.",
+    "Ordenador: 1280 × 800.",
+    "Horizontal: gira el móvil o la tableta a horizontal.",
+    "Recargar página: vuelve a cargar la página, por ejemplo para reiniciar animaciones o scripts."
+   ]
+  },
+  {
+   "h2": "Zonas táctiles, texto y formularios",
+   "paragraphs": [
+    "En un móvil, el dedo sustituye al puntero del ratón y no hay hover. Haz que botones y enlaces midan al menos unos 44 píxeles de alto y de ancho y deja espacio entre ellos. Mantén el texto principal en unos 16 píxeles o más. Los campos de formulario necesitan especial cuidado: cuando un campo tiene una fuente de menos de 16 píxeles, Safari en el iPhone hace zoom en la página en cuanto alguien lo toca, y el visitante tiene que reducirlo a mano."
+   ],
+   "code": "input,\nselect,\ntextarea {\n  font-size: 16px;\n}\n\nbutton,\n.nav a {\n  min-height: 44px;\n  padding: 0.75rem 1rem;\n}"
+  },
+  {
+   "h2": "Encuentra qué provoca el desplazamiento lateral",
+   "paragraphs": [
+    "Si en el móvil la página se puede arrastrar hacia los lados, hay un elemento más ancho que la pantalla. Los sospechosos habituales son imágenes y vídeos sin max-width: 100%, anchos fijos como width: 600px, palabras o URL largas, tablas y bloques de código, y elementos sacados fuera con márgenes negativos.",
+    "Una forma rápida de encontrar al culpable es un contorno temporal en cada elemento. Añade la regla de abajo, mira el tamaño de móvil en la vista previa y fíjate en qué caja sobresale por la derecha. Después quítala."
+   ],
+   "code": "/* Temporal: muestra todas las cajas */\n* {\n  outline: 1px solid red;\n}"
+  },
+  {
+   "h2": "Checklist antes de publicar",
+   "paragraphs": [
+    "Repasa esta lista con tamaño de móvil, tableta y ordenador, y una vez en horizontal. Usa contenido real, no texto de relleno: los nombres reales, los títulos largos y las fotos de verdad rompen maquetaciones que un texto de ejemplo corto esconde."
+   ],
+   "list": [
+    "La metaetiqueta viewport está en el head de todas las páginas.",
+    "No hay desplazamiento lateral a 390 píxeles.",
+    "El texto se lee sin hacer zoom y las líneas no son demasiado largas en pantallas anchas.",
+    "Botones y enlaces miden al menos unos 44 píxeles y no están apelotonados.",
+    "Los campos de formulario usan una fuente de al menos 16 píxeles.",
+    "Las imágenes se reducen y mantienen sus proporciones.",
+    "La navegación funciona sin hover, por ejemplo con un botón de menú en el móvil.",
+    "Móvil en horizontal: nada importante queda escondido detrás de una cabecera fija.",
+    "Modo oscuro: si tu CSS lo admite, pon el dispositivo en modo oscuro y revisa los colores.",
+    "La consola no muestra errores."
+   ]
+  },
+  {
+   "h2": "Después de publicar: prueba la web en línea",
+   "paragraphs": [
+    "Cuando la página esté en línea, por ejemplo en [GitHub Pages](guide:publish-website-github-pages), ábrela en Safari en tu iPhone y tu iPad y manda el enlace a algunas personas con otros dispositivos. Los navegadores reales añaden sus propias barras, que le quitan altura a la página.",
+    "Si tienes un Mac, el modo de diseño adaptable de Safari (en el menú Desarrollo) muestra la página con muchos tamaños de dispositivo, y el Inspector web te deja ver el CSS de cualquier elemento. Con un iPhone conectado, Safari en el Mac también puede inspeccionar la página que se está ejecutando en el móvil. Si todavía estás empezando, la guía para [programar HTML en el iPad](guide:html-on-ipad) te lleva por una primera página completa."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo pruebo una web responsive en mi iPhone?",
+   "a": "Asegúrate de que la página tiene la metaetiqueta viewport y mírala con ancho de móvil, en horizontal y en tamaños mayores. En Code Editor, el botón de tamaño de la vista previa cambia entre anchos de móvil, tableta y ordenador, reducidos para caber en tu pantalla."
+  },
+  {
+   "q": "¿Qué anchos de pantalla debo probar?",
+   "a": "Un buen mínimo es unos 390 píxeles para móviles, 820 píxeles para tabletas en vertical y 1280 píxeles para portátiles, más el móvil en horizontal. Prueba también los anchos intermedios para ver dónde empieza a romperse la maquetación."
+  },
+  {
+   "q": "¿Por qué mi página se ve diminuta en el iPhone?",
+   "a": "Lo más probable es que falte la metaetiqueta viewport. Sin ella, el iPhone muestra la página con ancho de escritorio y la reduce, y las media queries para pantallas pequeñas nunca se aplican."
+  },
+  {
+   "q": "¿Por qué Safari hace zoom cuando toco un campo de formulario?",
+   "a": "Safari en el iPhone hace zoom cuando un input, select o textarea tiene una fuente de menos de 16 píxeles. Pon la fuente de los campos de formulario en al menos 16px y el zoom deja de ocurrir."
+  },
+  {
+   "q": "¿Escribo el CSS mobile first o desktop first?",
+   "a": "Mobile first suele ser más fácil: estilos base para móviles y luego media queries min-width que añaden columnas y espacios para pantallas mayores. Los móviles reciben el CSS más sencillo y casi nunca tienes que deshacer reglas."
+  },
+  {
+   "q": "¿Una vista previa reducida es igual que un dispositivo real?",
+   "a": "Usa el ancho CSS del dispositivo, así que las media queries y la maquetación se comportan igual. Pero un navegador real añade sus propias barras y ajustes de fuente, así que revisa también la web publicada en dispositivos reales."
+  }
+ ]
+}

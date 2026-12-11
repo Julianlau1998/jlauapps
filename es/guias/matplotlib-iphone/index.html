@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>matplotlib en iPhone y iPad: gráficas de Python sin conexión</title>
+<meta name="description" content="Crea gráficas con matplotlib en iPhone y iPad: líneas, barras, dispersión, histogramas, sectores y subplots con etiquetas, leyendas y colores, sin conexión.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/matplotlib-iphone/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/matplotlib-on-iphone/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/matplotlib-auf-dem-iphone/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/matplotlib-iphone/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/matplotlib-iphone-ipad/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/matplotlib-on-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/matplotlib-on-iphone/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="matplotlib en iPhone y iPad: gráficas de Python sin conexión">
+<meta property="og:description" content="Crea gráficas con matplotlib en iPhone y iPad: líneas, barras, dispersión, histogramas, sectores y subplots con etiquetas, leyendas y colores, sin conexión.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/matplotlib-iphone/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-matplotlib-on-iphone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6450125642">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "matplotlib en iPhone y iPad: cómo hacer gráficas con Python", "description": "Crea gráficas con matplotlib en iPhone y iPad: líneas, barras, dispersión, histogramas, sectores y subplots con etiquetas, leyendas y colores, sin conexión.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/es/guias/matplotlib-iphone/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/es/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "matplotlib en iPhone y iPad: cómo hacer gráficas con Python", "item": "https://jlauapps.com/es/guias/matplotlib-iphone/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿matplotlib funciona en el iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En Python Editor, matplotlib y numpy vienen incluidos. plt.show() coloca la gráfica como imagen en la consola."}}, {"@type": "Question", "name": "¿Necesito conexión a internet para hacer gráficas?", "acceptedAnswer": {"@type": "Answer", "text": "No. numpy y matplotlib funcionan sin conexión en Python Editor. Solo otros paquetes, como pandas, se descargan una vez, la primera vez que los importas."}}, {"@type": "Question", "name": "¿Por qué plt.savefig() no crea ningún archivo?", "acceptedAnswer": {"@type": "Answer", "text": "En Python Editor, los archivos que escribe un programa se quedan en memoria durante la ejecución y no se guardan en tu carpeta. Usa plt.show() para ver la gráfica en la consola."}}, {"@type": "Question", "name": "¿Y si se me olvida plt.show()?", "acceptedAnswer": {"@type": "Answer", "text": "Las gráficas que has creado pero no has mostrado aparecen igualmente al final de la ejecución. Si llamas tú a plt.show(), decides en qué punto de la salida aparece cada gráfica."}}, {"@type": "Question", "name": "¿Puedo hacer varias gráficas a la vez?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Usa plt.subplots() para una cuadrícula en una sola figura, o llama a plt.show() después de cada gráfica para obtener varias imágenes seguidas."}}, {"@type": "Question", "name": "¿Es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Ejecutar Python, numpy, matplotlib, otros paquetes y notebooks es gratis en Python Editor. Pro añade funciones de comodidad como un asistente de IA, sincronización con iCloud y sin anuncios, con una suscripción mensual o anual."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f8cff">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/matplotlib-on-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/matplotlib-auf-dem-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/matplotlib-iphone/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/matplotlib-iphone-ipad/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/matplotlib-on-iphone/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Python Editor</p>
+    <h1>matplotlib en iPhone y iPad: cómo hacer gráficas con Python</h1>
+    <div class="guide-intro"><p>matplotlib es la biblioteca con la que se hacen la mayoría de las gráficas en Python, desde una línea rápida de mediciones hasta una cuadrícula de gráficos para un trabajo de clase. No necesitas un ordenador: con una app que ejecuta Python en el dispositivo, el mismo código funciona en un iPhone o un iPad, también sin wifi.</p><p>Esta guía recorre los tipos de gráfica que más vas a usar (líneas, barras, dispersión, histograma y sectores), muestra cómo añadir títulos, etiquetas, leyendas y colores, junta varias gráficas en una sola figura y explica por qué plt.show() es la forma de ver tu resultado.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Código offline, Jupyter e IA</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <section><h2>Cómo funciona matplotlib en un iPhone</h2><p>matplotlib normalmente abre una ventana o escribe un archivo de imagen. En un móvil no hay ventanas de escritorio, así que es la app la que tiene que mostrarte la gráfica.</p><p>En <a class="app-mention" href="/es/python-editor/">Python Editor</a>, numpy y matplotlib vienen incluidos y funcionan sin conexión. Cuando tu programa llama a plt.show(), la gráfica aparece como imagen directamente en la consola, entre las líneas que imprime tu programa. Las gráficas que has creado pero no has mostrado de forma explícita aparecen al final de la ejecución. Si es la primera vez que ejecutas Python en el móvil, empieza por <a href="/es/guias/ejecutar-python-iphone/">cómo ejecutar Python en iPhone y iPad</a>.</p></section><section><h2>Una gráfica de líneas con etiquetas y leyenda</h2><p>La gráfica de líneas es la clásica para valores que cambian con el tiempo. Esta compara la temperatura media de dos ciudades durante seis meses.</p><pre><code>import matplotlib.pyplot as plt
+
+months = [&quot;Ene&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Abr&quot;, &quot;May&quot;, &quot;Jun&quot;]
+berlin = [1, 2, 6, 11, 15, 18]
+rome = [8, 9, 12, 15, 19, 23]
+
+plt.plot(months, berlin, marker=&quot;o&quot;, color=&quot;tab:blue&quot;, label=&quot;Berlín&quot;)
+plt.plot(months, rome, marker=&quot;o&quot;, color=&quot;tab:orange&quot;, linestyle=&quot;--&quot;, label=&quot;Roma&quot;)
+plt.title(&quot;Temperatura media&quot;)
+plt.xlabel(&quot;Mes&quot;)
+plt.ylabel(&quot;°C&quot;)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()</code></pre><ul><li>label= da nombre a una línea, y plt.legend() muestra esos nombres en un recuadro.</li><li>color= acepta nombres como &quot;tab:blue&quot; o &quot;red&quot; y valores hexadecimales como &quot;#C44E52&quot;.</li><li>marker=&quot;o&quot; dibuja un punto en cada valor, y linestyle=&quot;--&quot; una línea discontinua.</li><li>alpha=0.3 aclara las líneas de la cuadrícula para que no compitan con los datos.</li></ul></section><section><h2>Gráficos de barras para categorías</h2><p>Cuando comparas cosas separadas en lugar de una evolución en el tiempo, las barras se leen mejor. plt.bar_label() escribe cada valor encima de su barra. Para nombres largos, plt.barh() dibuja las barras en horizontal.</p><pre><code>import matplotlib.pyplot as plt
+
+fruits = [&quot;Manzanas&quot;, &quot;Plátanos&quot;, &quot;Cerezas&quot;, &quot;Dátiles&quot;]
+sold = [34, 27, 12, 8]
+colors = [&quot;#4C72B0&quot;, &quot;#DD8452&quot;, &quot;#C44E52&quot;, &quot;#8C613C&quot;]
+
+bars = plt.bar(fruits, sold, color=colors)
+plt.bar_label(bars)
+plt.title(&quot;Fruta vendida esta semana&quot;)
+plt.ylabel(&quot;Unidades&quot;)
+plt.show()</code></pre></section><section><h2>Diagramas de dispersión y una línea de tendencia con numpy</h2><p>Un diagrama de dispersión muestra si dos valores van de la mano. Aquí numpy crea datos de ejemplo: 50 alumnos, las horas que estudiaron y su nota en el examen, con algo de variación aleatoria. np.polyfit() ajusta una recta a los puntos.</p><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(42)
+hours = rng.uniform(0, 10, 50)
+score = 40 + 5 * hours + rng.normal(0, 6, 50)
+
+plt.scatter(hours, score, c=score, cmap=&quot;viridis&quot;, s=40)
+plt.colorbar(label=&quot;Puntuación&quot;)
+
+m, b = np.polyfit(hours, score, 1)
+x = np.linspace(0, 10, 100)
+plt.plot(x, m * x + b, color=&quot;black&quot;, label=f&quot;Tendencia: {m:.1f} puntos por hora&quot;)
+
+plt.xlabel(&quot;Horas de estudio&quot;)
+plt.ylabel(&quot;Puntuación del examen&quot;)
+plt.legend()
+plt.show()</code></pre><ul><li>c=score colorea cada punto según su valor, y cmap elige la escala de colores.</li><li>s=40 fija el tamaño de los puntos.</li><li>La semilla fija 42 te da los mismos datos «aleatorios» en cada ejecución.</li></ul></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section><h2>Histogramas: cómo se reparten los valores</h2><p>Un histograma cuenta cuántos valores caen en cada intervalo. bins fija cuántos intervalos hay; prueba con 10 y con 40 para ver la diferencia. La línea discontinua marca la media.</p><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(1)
+heights = rng.normal(172, 8, 500)
+
+plt.hist(heights, bins=20, color=&quot;tab:green&quot;, edgecolor=&quot;white&quot;)
+plt.axvline(heights.mean(), color=&quot;black&quot;, linestyle=&quot;--&quot;,
+            label=f&quot;Media: {heights.mean():.1f} cm&quot;)
+plt.xlabel(&quot;Altura (cm)&quot;)
+plt.ylabel(&quot;Número de personas&quot;)
+plt.legend()
+plt.show()</code></pre></section><section><h2>Gráficos de sectores</h2><p>Los gráficos de sectores (o de tarta) muestran partes de un todo. Funcionan mejor con pocos sectores; con más de cinco o seis, un gráfico de barras suele ser más claro. autopct escribe el porcentaje en cada sector.</p><pre><code>import matplotlib.pyplot as plt
+
+labels = [&quot;Alquiler&quot;, &quot;Comida&quot;, &quot;Transporte&quot;, &quot;Ocio&quot;, &quot;Ahorro&quot;]
+amounts = [650, 300, 120, 150, 200]
+
+plt.pie(amounts, labels=labels, autopct=&quot;%1.0f%%&quot;, startangle=90)
+plt.title(&quot;Presupuesto mensual&quot;)
+plt.axis(&quot;equal&quot;)
+plt.show()</code></pre></section><section><h2>Varias gráficas en una figura con subplots</h2><p>plt.subplots() crea una cuadrícula de gráficas. Cada una es un objeto axes en el que dibujas con las mismas funciones; los títulos y las etiquetas usan entonces set_title(), set_xlabel() y set_ylabel(). fig.tight_layout() evita que las etiquetas se solapen.</p><pre><code>import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(7)
+x = np.linspace(0, 10, 200)
+fig, axes = plt.subplots(2, 2, figsize=(8, 6))
+
+axes[0, 0].plot(x, np.sin(x))
+axes[0, 0].set_title(&quot;Líneas&quot;)
+
+axes[0, 1].bar([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;], [3, 7, 5], color=&quot;tab:purple&quot;)
+axes[0, 1].set_title(&quot;Barras&quot;)
+
+axes[1, 0].scatter(x, np.cos(x) + rng.normal(0, 0.1, x.size), s=8)
+axes[1, 0].set_title(&quot;Dispersión&quot;)
+
+axes[1, 1].hist(rng.normal(size=1000), bins=30)
+axes[1, 1].set_title(&quot;Histograma&quot;)
+
+fig.tight_layout()
+plt.show()</code></pre></section><section><h2>Mostrar en lugar de guardar</h2><p>En el ordenador, muchos tutoriales terminan con plt.savefig(&quot;chart.png&quot;). En Python Editor, los archivos que escribe un programa se quedan en memoria durante la ejecución y no se guardan en tu carpeta. Así que plt.savefig() no deja ninguna imagen que puedas encontrar después. Usa plt.show() en su lugar: la gráfica aparece en la consola.</p><p>Leer datos funciona al revés: tu programa se ejecuta en la carpeta de su archivo, así que puede abrir un CSV o un JSON que esté al lado y representar lo que contiene. Cómo leer esos archivos lo tienes en <a href="/es/guias/python-leer-csv-json/">leer archivos CSV y JSON en Python</a>, y para tablas más grandes está <a href="/es/guias/pandas-ipad/">pandas en el iPad</a>. Estas son las funciones que más vas a usar:</p><div class="table-wrap"><table><thead><tr><th>Función</th><th>Qué hace</th></tr></thead><tbody><tr><td>plt.plot(x, y)</td><td>Gráfica de líneas</td></tr><tr><td>plt.bar(names, values) / plt.barh(...)</td><td>Barras verticales / horizontales</td></tr><tr><td>plt.scatter(x, y)</td><td>Diagrama de dispersión</td></tr><tr><td>plt.hist(values, bins=20)</td><td>Histograma</td></tr><tr><td>plt.pie(values, labels=...)</td><td>Gráfico de sectores</td></tr><tr><td>plt.title(), plt.xlabel(), plt.ylabel()</td><td>Título y etiquetas de los ejes</td></tr><tr><td>plt.legend()</td><td>Recuadro con los nombres dados en label=</td></tr><tr><td>plt.subplots(rows, cols)</td><td>Varias gráficas en una figura</td></tr><tr><td>plt.show()</td><td>Muestra la gráfica en la consola</td></tr></tbody></table></div></section><section><h2>Consejos para crear gráficas en una pantalla táctil</h2><p>Python Editor te sugiere nombres mientras escribes, también para numpy y matplotlib, y cierra paréntesis y comillas por ti. Eso ayuda con todos los argumentos de una llamada a plot. Si quieres explicar tus gráficas paso a paso, un <a href="/es/guias/jupyter-notebook-ipad/">notebook de Jupyter en el iPad</a> te permite ejecutar una celda cada vez y dejar cada gráfica junto a su código. Entre los ejemplos incluidos hay uno con datos y gráficas para empezar: menú Nuevo › Ejemplos… o «Ver ejemplos».</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
+        <p>Nuevo: Python Editor AI explica errores y corrige tu código, además de Git y GitHub. Python 3 sin conexión con numpy, matplotlib, turtle y Jupyter.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/python-editor/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿matplotlib funciona en el iPhone?</summary><p>Sí. En Python Editor, matplotlib y numpy vienen incluidos. plt.show() coloca la gráfica como imagen en la consola.</p></details><details><summary>¿Necesito conexión a internet para hacer gráficas?</summary><p>No. numpy y matplotlib funcionan sin conexión en Python Editor. Solo otros paquetes, como pandas, se descargan una vez, la primera vez que los importas.</p></details><details><summary>¿Por qué plt.savefig() no crea ningún archivo?</summary><p>En Python Editor, los archivos que escribe un programa se quedan en memoria durante la ejecución y no se guardan en tu carpeta. Usa plt.show() para ver la gráfica en la consola.</p></details><details><summary>¿Y si se me olvida plt.show()?</summary><p>Las gráficas que has creado pero no has mostrado aparecen igualmente al final de la ejecución. Si llamas tú a plt.show(), decides en qué punto de la salida aparece cada gráfica.</p></details><details><summary>¿Puedo hacer varias gráficas a la vez?</summary><p>Sí. Usa plt.subplots() para una cuadrícula en una sola figura, o llama a plt.show() después de cada gráfica para obtener varias imágenes seguidas.</p></details><details><summary>¿Es gratis?</summary><p>Sí. Ejecutar Python, numpy, matplotlib, otros paquetes y notebooks es gratis en Python Editor. Pro añade funciones de comodidad como un asistente de IA, sincronización con iCloud y sin anuncios, con una suscripción mensual o anual.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Python Editor">
+    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/es/python-editor/">Python Editor</a>
+    <p>Código offline, Jupyter e IA</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/pandas-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>pandas en iPad y iPhone: análisis de datos con Python</h3>
+  <p>Usa pandas y numpy en iPad y iPhone: lee un CSV, revísalo con head y describe, filtra, agrupa, ordena y dibuja con matplotlib. Haz tu primer análisis.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ejecutar-python-iphone/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Cómo ejecutar Python en iPhone y iPad (sin conexión)</h3>
+  <p>Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/jupyter-notebook-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Jupyter Notebook en el iPad: abrir y ejecutar archivos .ipynb</h3>
+  <p>Sí, puedes usar notebooks de Jupyter en el iPad: abre archivos .ipynb, ejecuta celdas de código y Markdown y crea gráficas con matplotlib, sin conexión.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ejemplos-python-turtle/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Gráficos con Python turtle: 5 ejemplos para empezar</h3>
+  <p>Cinco ejemplos cortos de Python turtle para principiantes, listos para ejecutar: un cuadrado, una estrella rellena, una espiral de colores, círculos y un árbol.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6450125642" rel="noopener">
+  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/es/#contact">Contacto</a><a href="/imprint/">Aviso legal</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

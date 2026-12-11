@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PythonでCSVとJSONを読み込む方法</title>
+<meta name="description" content="PythonでCSVとJSONを読み込む方法。csv.reader、DictReader、json.load、ExcelのShift_JISのCSV、平均の計算、pandasまで。iPhoneとiPadでも動きます。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/python-read-csv-json/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/python-read-csv-json/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/python-csv-json-dateien-lesen/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/python-leer-csv-json/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/lire-fichier-csv-json-python/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/python-read-csv-json/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/python-read-csv-json/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PythonでCSVとJSONを読み込む方法">
+<meta property="og:description" content="PythonでCSVとJSONを読み込む方法。csv.reader、DictReader、json.load、ExcelのShift_JISのCSV、平均の計算、pandasまで。iPhoneとiPadでも動きます。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/python-read-csv-json/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-python-read-csv-json.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6450125642">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PythonでCSVファイルとJSONファイルを読み込む方法", "description": "PythonでCSVとJSONを読み込む方法。csv.reader、DictReader、json.load、ExcelのShift_JISのCSV、平均の計算、pandasまで。iPhoneとiPadでも動きます。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/python-read-csv-json/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/ja/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "PythonでCSVファイルとJSONファイルを読み込む方法", "item": "https://jlauapps.com/ja/guides/python-read-csv-json/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PythonでCSVファイルを読み込むには？", "acceptedAnswer": {"@type": "Answer", "text": "標準ライブラリのcsvモジュールを使います。withブロックでopen(\"data.csv\", newline=\"\", encoding=\"utf-8\")としてファイルを開き、リストで受け取るならcsv.reader、見出し行をキーにした辞書で受け取るならcsv.DictReaderに渡します。"}}, {"@type": "Question", "name": "ExcelのCSVを読み込むと文字化けやエラーになるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "日本語版Excelの「CSV（コンマ区切り）」はShift_JISで保存されるためです。いちばん確実なのは「CSV UTF-8（コンマ区切り）」で保存し直し、csv.readerやpandas.read_csvでencoding=\"utf-8-sig\"を指定することです。Shift_JISのまま読むなら、環境が対応していればencoding=\"cp932\"を指定します。1,234のような桁区切りはカンマを取り除いてからfloat()を使うか、pandasでthousands=\",\"を指定します。"}}, {"@type": "Question", "name": "iPhoneのPythonでCSVファイルを読み込めますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Python Editorでは、同じプロジェクトのスクリプトの隣にCSVファイルを置けば、open(\"data.csv\")で読み込めます。端末上で、オフラインでも動きます。csvモジュールとjsonモジュールは標準ライブラリに含まれています。"}}, {"@type": "Question", "name": "json.loadとjson.loadsの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "json.loadは開いたファイルからJSONを読み込み、json.loadsは文字列のJSONを解析します。json.dump（ファイルへ）とjson.dumps（文字列へ）も同じ関係です。"}}, {"@type": "Question", "name": "Python Editorでプログラムからファイルを保存できますか？", "acceptedAnswer": {"@type": "Answer", "text": "書き出しは実行中は動きますが、ファイルはプロジェクトのフォルダには保存されません。結果を残すには、出力してそのテキストをプロジェクトのファイルにコピーしましょう。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f8cff">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/python-read-csv-json/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-csv-json-dateien-lesen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/python-leer-csv-json/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/lire-fichier-csv-json-python/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-read-csv-json/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Python Editorのガイド</p>
+    <h1>PythonでCSVファイルとJSONファイルを読み込む方法</h1>
+    <div class="guide-intro"><p>小さなプログラムは、本物のデータを扱いはじめると面白くなります。成績の一覧、家計簿、クイズの問題などです。いちばんよく出会う形式はCSVとJSONで、Pythonの標準ライブラリなら追加のパッケージなしでどちらも読み込めます。</p><p>このガイドでは、データファイルを置く場所、csv.reader、csv.DictReader、json.loadの使い方、日本語版ExcelのCSV（Shift_JISや桁区切りのカンマ）の扱い方、pandasのほうが向いている場面、ファイルを書き出すときの注意点を説明します。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/python-editor/">Python Editor: IDE＆ノートブック</a><p>オフラインでコード実行・Jupyter・AI</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <section><h2>データファイルを置く場所</h2><p>open(&quot;data.csv&quot;)は相対パスを使っています。Pythonは、プログラムが実行されているフォルダでファイルを探します。ファイルが別の場所にあると、FileNotFoundErrorになります。</p><p><a class="app-mention" href="/ja/python-editor/">Python Editor</a>ではフォルダがそれぞれ1つのプロジェクトになり、プログラムは自分のファイルがあるフォルダで実行されます。ですから、同じプロジェクトのmain.pyの隣にdata.csvを置けば、open(&quot;data.csv&quot;)で見つかります。CSVやJSONのファイルは、シンタックスハイライト付きでアプリ内で作成、編集でき、「ファイル」AppやiCloud Driveのフォルダをその場所のまま開くこともできます。スマホでPythonを動かすのが初めてなら、<a href="/ja/guides/run-python-on-iphone/">iPhoneとiPadでPythonを実行する方法</a>から始めましょう。</p><ul><li>ファイルは必ずwithブロックで開きましょう。エラーが起きても、ファイルを自動で閉じてくれます。</li><li>encoding=&quot;utf-8&quot;を指定すると、日本語やアクセント記号がどの端末でも同じように読み込まれます。</li><li>CSVファイルではnewline=&quot;&quot;も指定します。csvモジュールが改行を自分で処理するためです。</li></ul></section><section><h2>csv.readerでCSVファイルを読み込む</h2><p>data.csvの1行目が見出し行name,pointsで、その後に1人1行、Ada,42のような行が続くとします。csv.readerは各行を文字列のリストとして返します。next(reader)で、まず見出し行を取り出します。</p><pre><code>import csv
+
+with open(&quot;data.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    reader = csv.reader(f)
+    header = next(reader)
+    for row in reader:
+        name = row[0]
+        points = int(row[1])
+        print(f&quot;{name}: {points} points&quot;)</code></pre><ul><li>CSVファイルの値はすべてテキストなので、数値はint()やfloat()で変換します。</li><li>csv.readerは、&quot;Smith, Ada&quot;のように引用符で囲まれた中にカンマがある値も正しく扱えます。単純なsplit(&quot;,&quot;)では分割されてしまいます。</li></ul></section><section><h2>csv.DictReaderで平均を計算する</h2><p>csv.DictReaderを使うと、各行が見出し行をキーにした辞書になります。row[1]より読みやすく、誰かが列を追加してもコードはそのまま動きます。このスクリプトはすべての行を読み込み、平均を計算し、最高得点を見つけます。</p><pre><code>import csv
+
+with open(&quot;data.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as f:
+    rows = list(csv.DictReader(f))
+
+points = [float(row[&quot;points&quot;]) for row in rows]
+average = sum(points) / len(points)
+best = max(rows, key=lambda row: float(row[&quot;points&quot;]))
+
+print(f&quot;{len(rows)} entries, average {average:.1f}&quot;)
+print(&quot;Best:&quot;, best[&quot;name&quot;])</code></pre><ul><li>list(...)でファイルが開いている間にすべて読み込むので、withブロックの後でもrowsを使えます。</li><li>キーは見出し行に書かれたとおりになります。&quot;points &quot;のようにスペースが入っていると、row[&quot;points&quot;]はKeyErrorになります。</li><li>Python Editorの内蔵サンプルには、CSVファイルの成績を扱うものがあります。「サンプル…」か「サンプルを見る」から開いて、自分用に書き換えましょう。</li></ul></section><section><h2>日本語版ExcelのCSV：Shift_JISと桁区切り</h2><p>日本語版のExcelで「CSV（コンマ区切り）」として保存したファイルは、UTF-8ではなくShift_JIS（Windowsではcp932）で書かれています。encoding=&quot;utf-8&quot;のまま読むとUnicodeDecodeErrorになります。いちばん確実なのは、Excelで「CSV UTF-8（コンマ区切り）」を選んで保存し直すことです。このファイルは先頭に見えない印（BOM）が付くので、encoding=&quot;utf-8&quot;で読むとこれが最初の列名に入り込み、row[&quot;日付&quot;]がKeyErrorになります。encoding=&quot;utf-8-sig&quot;で読めば取り除けます。Shift_JISのまま読みたい場合は、お使いの環境が対応していればencoding=&quot;cp932&quot;を指定します。</p><p>金額が1,234のように桁区切りのカンマ付きで保存されていると、その値は引用符で囲まれ、float()ではそのまま変換できません。カンマを取り除いてから数値にしましょう。</p><pre><code>import csv
+
+def to_number(text):
+    return float(text.replace(&quot;,&quot;, &quot;&quot;))
+
+with open(&quot;uriage.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8-sig&quot;) as f:
+    rows = list(csv.DictReader(f))
+
+total = sum(to_number(row[&quot;金額&quot;]) for row in rows)
+print(f&quot;{len(rows)}件、合計 {total:,.0f}円&quot;)</code></pre></section><a class="guide-strip" href="/ja/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Python Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>json.loadとjson.loadsでJSONを読み込む</h2><p>JSONはそのままPythonに対応します。オブジェクトは辞書に、配列はリストに、true/false/nullはTrue/False/Noneになります。json.loadは開いたファイルから読み込みます。ここではquiz.jsonに{&quot;question&quot;: &quot;Capital of France?&quot;, &quot;answer&quot;: &quot;Paris&quot;}のようなオブジェクトのリストが入っていて、プログラムはそれを小さなクイズにします。内蔵サンプルにもJSONのクイズがあります。</p><pre><code>import json
+
+with open(&quot;quiz.json&quot;, encoding=&quot;utf-8&quot;) as f:
+    questions = json.load(f)
+
+score = 0
+for item in questions:
+    reply = input(item[&quot;question&quot;] + &quot; &quot;)
+    if reply.strip().lower() == item[&quot;answer&quot;].lower():
+        score += 1
+
+print(f&quot;{score} of {len(questions)} correct&quot;)</code></pre></section><section><h2>手元にあるテキストにはjson.loads</h2><p>json.loads（文字列を表すsが付きます）は、すでに変数に入っているJSONを解析します。たとえばプログラムに貼り付けたテキストです。存在しないかもしれないキーには.get()を使えば、プログラムがKeyErrorで止まりません。</p><pre><code>import json
+
+text = &#x27;{&quot;name&quot;: &quot;Ada&quot;, &quot;scores&quot;: [42, 37, 50]}&#x27;
+data = json.loads(text)
+
+print(data[&quot;name&quot;], &quot;best score:&quot;, max(data[&quot;scores&quot;]))
+print(&quot;Class:&quot;, data.get(&quot;class&quot;, &quot;unknown&quot;))</code></pre><ul><li>JSONではダブルクォートが必要です。{&#x27;name&#x27;: &#x27;Ada&#x27;}はPythonの辞書であって正しいJSONではなく、JSONDecodeErrorになります。</li><li>最後の要素の後ろのカンマも、JSONとしては不正です。エラーメッセージに行と列が表示されます。</li></ul></section><section><h2>代わりにpandas.read_csvを使う</h2><p>大きな表、グループ化、統計を扱うなら、pandasを使うとコードをかなり減らせます。read_csvなら、Shift_JISも桁区切りのカンマも引数で指定するだけです。Python Editorでは、pandasは最初にimportしたときに自動でダウンロードされ、その後は端末に残ります。最初の一度だけインターネット接続が必要です。詳しくは<a href="/ja/guides/pandas-on-ipad/">iPadでpandasを使う方法</a>へ。</p><pre><code>import pandas as pd
+
+df = pd.read_csv(&quot;uriage.csv&quot;, encoding=&quot;cp932&quot;, thousands=&quot;,&quot;)
+
+print(df.head())
+print(&quot;平均:&quot;, round(df[&quot;金額&quot;].mean()))</code></pre><ul><li>pd.read_jsonを使えば、同じようにJSONを表として読み込めます。</li><li>数十行程度なら、csvモジュールで十分で、ダウンロードも必要ありません。</li></ul></section><section><h2>CSVファイルとJSONファイルを書き出す</h2><p>書き出しは読み込みの逆です。json.dumpは開いたファイルにデータを書き、csv.writerは行を書きます。パソコンの普通のPythonなら、これでプログラムのフォルダにファイルが作られます。</p><p>正直に書いておくと、制限が1つあります。Python Editorでは、プログラムが書き出したファイルはプロジェクトのフォルダには保存されず、実行中にメモリ上に存在するだけです。結果を残すには、出力したテキストをプロジェクトのファイルにコピーしましょう。json.dumpsとio.StringIOを使えば、ファイルに書くのと同じテキストが得られます。</p><pre><code>import csv
+import io
+import json
+
+result = {&quot;entries&quot;: 3, &quot;average&quot;: 43.0}
+
+# On a computer: writes result.json into the folder
+# with open(&quot;result.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+#     json.dump(result, f, indent=2, ensure_ascii=False)
+
+print(json.dumps(result, indent=2, ensure_ascii=False))
+
+buffer = io.StringIO()
+writer = csv.writer(buffer)
+writer.writerow([&quot;name&quot;, &quot;points&quot;])
+writer.writerow([&quot;Ada&quot;, 42])
+print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=Falseを指定すると、日本語が\u3042のような形ではなく、読める文字のまま書き出されます。</li><li>日本語版Excelで開くファイルは、encoding=&quot;utf-8-sig&quot;で書き出すと文字化けしません。</li></ul></section><section><h2>ファイル読み込みでよくあるエラー</h2><p>Python Editorはエラーごとに行番号を表示し、その下にわかりやすい短いヒントを出します。データファイルでよく見るエラーは次のとおりです。ほかのエラーは<a href="/ja/guides/python-errors-explained/">Pythonのエラーメッセージの解説</a>にあります。データで何を作るかのアイデアは<a href="/ja/guides/python-projects-for-beginners/">初心者向けのPythonプロジェクト</a>をご覧ください。</p><div class="table-wrap"><table><thead><tr><th>エラー</th><th>よくある意味</th></tr></thead><tbody><tr><td>FileNotFoundError</td><td>ファイルがプログラムのフォルダにない、または名前が違う（data.CSV、data.csv.txt）</td></tr><tr><td>KeyError</td><td>列名のタイプミス、余分なスペース、先頭に付いたBOM</td></tr><tr><td>ValueError</td><td>float(&quot;1,234&quot;)：桁区切りのカンマを取り除いていない</td></tr><tr><td>UnicodeDecodeError</td><td>ファイルがUTF-8ではない。「CSV UTF-8」で保存し直すか、環境が対応していればencoding=&quot;cp932&quot;を試す</td></tr><tr><td>json.JSONDecodeError</td><td>JSON内のシングルクォート、末尾のカンマ、閉じ忘れた括弧</td></tr></tbody></table></div></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/python-editor/">Python Editor: IDE＆ノートブック</a></h2>
+        <p>Python Editor AIがエラーを説明してコードを修正。GitとGitHubにも対応。numpy、matplotlib、turtle、Jupyterノートブック付きのPython 3をオフラインで。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/python-editor/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>PythonでCSVファイルを読み込むには？</summary><p>標準ライブラリのcsvモジュールを使います。withブロックでopen(&quot;data.csv&quot;, newline=&quot;&quot;, encoding=&quot;utf-8&quot;)としてファイルを開き、リストで受け取るならcsv.reader、見出し行をキーにした辞書で受け取るならcsv.DictReaderに渡します。</p></details><details><summary>ExcelのCSVを読み込むと文字化けやエラーになるのはなぜですか？</summary><p>日本語版Excelの「CSV（コンマ区切り）」はShift_JISで保存されるためです。いちばん確実なのは「CSV UTF-8（コンマ区切り）」で保存し直し、csv.readerやpandas.read_csvでencoding=&quot;utf-8-sig&quot;を指定することです。Shift_JISのまま読むなら、環境が対応していればencoding=&quot;cp932&quot;を指定します。1,234のような桁区切りはカンマを取り除いてからfloat()を使うか、pandasでthousands=&quot;,&quot;を指定します。</p></details><details><summary>iPhoneのPythonでCSVファイルを読み込めますか？</summary><p>はい。Python Editorでは、同じプロジェクトのスクリプトの隣にCSVファイルを置けば、open(&quot;data.csv&quot;)で読み込めます。端末上で、オフラインでも動きます。csvモジュールとjsonモジュールは標準ライブラリに含まれています。</p></details><details><summary>json.loadとjson.loadsの違いは何ですか？</summary><p>json.loadは開いたファイルからJSONを読み込み、json.loadsは文字列のJSONを解析します。json.dump（ファイルへ）とjson.dumps（文字列へ）も同じ関係です。</p></details><details><summary>Python Editorでプログラムからファイルを保存できますか？</summary><p>書き出しは実行中は動きますが、ファイルはプロジェクトのフォルダには保存されません。結果を残すには、出力してそのテキストをプロジェクトのファイルにコピーしましょう。</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Python Editor">
+    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/ja/python-editor/">Python Editor</a>
+    <p>オフラインでコード実行・Jupyter・AI</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/pandas-on-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>iPadとiPhoneでpandas：Pythonでデータ分析</h3>
+  <p>iPadとiPhoneでpandasとnumpyを使う方法。CSVを読み込み、headとdescribeで確認し、絞り込み、集計、並べ替え、matplotlibでグラフ化まで。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/python-errors-explained/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>初心者向け：Pythonのエラーメッセージの読み方と直し方</h3>
+  <p>Pythonのエラーメッセージを初心者向けに解説。トレースバックの読み方と、SyntaxError、NameError、TypeError、KeyErrorなどよくあるエラーの直し方。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/run-python-on-iphone/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>iPhoneとiPadでPythonを実行する方法（オフライン）</h3>
+  <p>iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/python-turtle-examples/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Pythonのturtleグラフィックス：最初に試したい5つのサンプル</h3>
+  <p>初心者向けに、すぐ動かせるPythonのturtleサンプルを5つ紹介。正方形、塗りつぶした星、カラフルならせん、円の輪、再帰で描く木まで。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener">
+  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/ja/#contact">お問い合わせ</a><a href="/imprint/">運営者情報</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

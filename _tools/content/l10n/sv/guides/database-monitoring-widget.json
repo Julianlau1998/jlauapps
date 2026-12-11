@@ -1,0 +1,131 @@
+{
+ "source": "database-monitoring-widget",
+ "app": "dbeditor",
+ "slug": "databas-nyckeltal-widget-iphone",
+ "title": "Databasens nyckeltal på iPhone: SQL-widgetar och larm",
+ "description": "Följ registreringar, misslyckade betalningar eller långsamma frågor i databasen på iPhone: SQL som ger en siffra, widgetar på hemskärmen, larm och dashboards.",
+ "h1": "Följ databasens nyckeltal på iPhone med SQL-widgetar och larm",
+ "intro": "För att följa ett nyckeltal från databasen på din iPhone skriver du en SQL-fråga som returnerar en enda siffra, till exempel dagens registreringar, sparar den som en monitor i en databasapp och lägger den på hemskärmen som widget med en larmgräns. Anslut med en roll som bara kan läsa, och räkna med att iOS uppdaterar widgeten var 15:e till 60:e minut, inte i realtid.\n\nDB Editor: SQL Database Client gör precis det för PostgreSQL, MySQL, MariaDB och SQLite: vilken sparad fråga som helst kan bli en widget, ett larm eller, på Mac, en siffra i menyraden. Den här guiden visar bra frågor för affärsnyckeltal och databasens hälsa, hur du ställer in dem och vad du kan vänta dig av widgetarnas uppdateringar.",
+ "sections": [
+  {
+   "h2": "Vad som gör en bra fråga för ett nyckeltal",
+   "paragraphs": [
+    "En widget visar ett värde, så frågan ska returnera en rad med en siffra. Räkna, summera eller ta ett medelvärde över ett tydligt tidsfönster, ge kolumnen ett läsbart namn med AS och håll frågan billig: den körs om och om igen i bakgrunden, så den bör använda ett index och vara klar på långt under en sekund.",
+    "Tänk på tidszonen. I PostgreSQL använder current_date sessionens tidszon och i MySQL använder CURDATE() serverns. Kör servern på UTC börjar ”i dag” vid midnatt UTC, vilket är klockan ett eller två på natten i Sverige."
+   ],
+   "list": [
+    "En rad, en siffra: count(*), sum(…), avg(…) eller en enskild kolumn.",
+    "Ett fast tidsfönster: i dag, senaste timmen, senaste 7 dagarna.",
+    "Indexerade kolumner i WHERE, till exempel created_at.",
+    "Bara läsning: ett nyckeltal behöver aldrig skriva."
+   ]
+  },
+  {
+   "h2": "Exempelfrågor för affärsnyckeltal",
+   "paragraphs": [
+    "Frågorna utgår från typiska tabeller som users, payments och orders. Anpassa tabell- och kolumnnamnen efter ditt schema. Syntaxen skiljer sig lite mellan PostgreSQL och MySQL, främst i datumfunktionerna."
+   ],
+   "code": "-- Registreringar i dag\nSELECT count(*) AS signups FROM users\nWHERE created_at >= current_date;                       -- PostgreSQL\nSELECT COUNT(*) AS signups FROM users\nWHERE created_at >= CURDATE();                          -- MySQL\n\n-- Misslyckade betalningar senaste timmen\nSELECT count(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > now() - interval '1 hour';             -- PostgreSQL\nSELECT COUNT(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > DATE_SUB(NOW(), INTERVAL 1 HOUR);    -- MySQL\n\n-- Dagens intäkter i kronor (belopp sparade i öre)\nSELECT coalesce(sum(amount_cents), 0) / 100.0 AS revenue\nFROM orders WHERE paid_at >= current_date;             -- PostgreSQL"
+  },
+  {
+   "h2": "Larmregler som är värda en notis",
+   "paragraphs": [
+    "En siffra på hemskärmen är trevligt, men det är larmet som räddar dig. Bra larm är sällsynta och går att agera på: får du ett varje dag börjar du ignorera alla. Börja med gränser som bara slår till när något tydligt är fel, och skärp dem senare."
+   ],
+   "table": {
+    "head": [
+     "Nyckeltal",
+     "Exempelregel",
+     "Vad det fångar"
+    ],
+    "rows": [
+     [
+      "Misslyckade betalningar, senaste timmen",
+      "> 5",
+      "Problem hos betalleverantören eller i kassan"
+     ],
+     [
+      "Registreringar i dag, kollat vid lunch",
+      "< 3",
+      "Trasigt registreringsformulär eller e-postverifiering"
+     ],
+     [
+      "Ordrar som inte skickats efter 2 dagar",
+      "> 0",
+      "Fastnad orderhantering"
+     ],
+     [
+      "Satser med snitt över 500 ms",
+      "> 0",
+      "Saknat index eller en långsam deploy"
+     ],
+     [
+      "Aktiva anslutningar",
+      "> 80",
+      "Anslutningsläckor innan du når gränsen"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Databasens hälsa: långsamma frågor, anslutningar och storlek",
+   "paragraphs": [
+    "Tekniska nyckeltal kommer från databasens egen statistik. I PostgreSQL registrerar pg_stat_statements hur ofta varje sats körts och hur lång tid den tagit. Många hanterade tjänster laddar den redan, annars lägger du till den i shared_preload_libraries och kör CREATE EXTENSION pg_stat_statements. För att se andra användares satser ger du övervakningsrollen pg_read_all_stats eller pg_monitor. MySQL har liknande siffror i performance_schema, där tider lagras i pikosekunder, så 500 ms är 500 × 10⁹."
+   ],
+   "code": "-- PostgreSQL: satser med ett snitt på mer än 500 ms\n-- (kräver tillägget pg_stat_statements, kolumnnamn från PostgreSQL 13)\nSELECT count(*) AS slow_statements FROM pg_stat_statements\nWHERE mean_exec_time > 500 AND calls > 10;\n\n-- MySQL: samma sak med performance_schema (tidsvärden i pikosekunder)\nSELECT COUNT(*) AS slow_statements\nFROM performance_schema.events_statements_summary_by_digest\nWHERE AVG_TIMER_WAIT > 500 * 1000000000 AND COUNT_STAR > 10;\n\n-- Aktiva anslutningar\nSELECT count(*) FROM pg_stat_activity WHERE state = 'active';   -- PostgreSQL\nSELECT VARIABLE_VALUE FROM performance_schema.global_status\nWHERE VARIABLE_NAME = 'Threads_running';                         -- MySQL\n\n-- Databasens storlek i MB\nSELECT pg_database_size(current_database()) / 1024 / 1024 AS size_mb;   -- PostgreSQL\nSELECT ROUND(SUM(data_length + index_length) / 1024 / 1024) AS size_mb\nFROM information_schema.TABLES WHERE table_schema = DATABASE();          -- MySQL"
+  },
+  {
+   "h2": "Så ställer du in det i DB Editor",
+   "paragraphs": [
+    "Lägg först till din anslutning, antingen från en mall för Supabase, Neon, PlanetScale, Railway, AWS RDS eller DigitalOcean eller genom att klistra in en anslutnings-URL som postgres://…. Skriv sedan frågan i SQL-redigeraren, spara den och skapa en monitor av den:"
+   ],
+   "list": [
+    "Välj kolumnen som innehåller värdet, en rubrik och en valfri enhet som kr eller ms.",
+    "Välj uppdateringsintervall: 15, 30, 60 eller 180 minuter.",
+    "Lägg till larmregler, till exempel värde större än 5. Du får en notis när värdet börjar matcha en regel, och larmen kontrolleras vid varje uppdatering.",
+    "På Mac visar du monitorn i menyraden. På iPhone och iPad håller du fingret på hemskärmen och lägger till DB Editor-widgeten.",
+    "Gratisversionen innehåller en widget eller ett larm för en fråga. Fler av dem, samt diagram och dashboards som samlar flera siffror på en skärm, ingår i DB Editor Pro."
+   ]
+  },
+  {
+   "h2": "Hur ofta widgetar uppdateras i iOS",
+   "paragraphs": [
+    "Intervallet du väljer är en önskan, inget löfte. iOS bestämmer när widgetar och bakgrundsuppdateringar faktiskt körs. Enligt Apples dokumentation för WidgetKit får en widget som användaren tittar på ofta normalt 40 till 70 uppdateringar per dag, vilket enligt Apple ungefär motsvarar en omladdning var 15:e till 60:e minut. Varje widget visar tidpunkten för sin senaste uppdatering, och när du öppnar appen uppdateras den direkt.",
+    "Två inställningar spelar roll. Bakgrundsuppdatering måste vara tillåten för DB Editor, och anslutningens lösenord måste gå att använda i bakgrunden. Sparar du inloggningsuppgifterna så att Face ID krävs vid varje användning kan widgetar och larm inte läsa dem. För riktiga driftstopp som måste väcka dig på natten använder du ett särskilt larmverktyg (paging). Widgetar är till för att hålla koll på trender."
+   ]
+  },
+  {
+   "h2": "Ansluta säkert",
+   "paragraphs": [
+    "Använd en separat roll som bara får köra SELECT och ge den en statement_timeout, som beskrivs i [redigera en produktionsdatabas säkert](guide:edit-production-database-safely). Ligger databasen i ett privat nätverk visar [guiden om SSH-tunnlar](guide:ssh-tunnel-database) hur du når den via en bastionsvärd.",
+    "Supabase, läget i december 2026: den direkta värden db.<project-ref>.supabase.co på port 5432 har bara IPv6 i planerna Free och Pro, om du inte lägger till IPv4-tillägget. På nätverk utan IPv6 använder du den delade poolern på aws-<index>-<region>.pooler.supabase.com, port 5432 för session mode eller 6543 för transaction mode, med användarnamnet postgres.<project-ref>. Kopiera exakt värdnamn från Connect-dialogen och ange sslmode=require. [Supabase-guiden](guide:supabase-on-iphone) har detaljerna. Fler SQL-mönster finns i vår [SQL-fusklapp](guide:sql-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jag se databasens nyckeltal som en widget på iPhone?",
+   "a": "Ja. Med DB Editor sparar du en SQL-fråga som returnerar en siffra, gör om den till en monitor och lägger till widgeten på hemskärmen. Det fungerar med PostgreSQL, MySQL, MariaDB och SQLite."
+  },
+  {
+   "q": "Hur ofta uppdateras en databaswidget?",
+   "a": "Du kan välja 15, 30, 60 eller 180 minuter, men iOS bestämmer den faktiska tidpunkten. Enligt Apple får en widget som visas ofta normalt 40 till 70 uppdateringar per dag. Widgeten visar alltid när den senast uppdaterades."
+  },
+  {
+   "q": "Kan jag få en pushnotis när antalet misslyckade betalningar ökar?",
+   "a": "Ja. Lägg till en larmregel i monitorn, till exempel misslyckade betalningar större än 5. Du får en notis när värdet börjar matcha regeln, och det kontrolleras vid varje uppdatering."
+  },
+  {
+   "q": "Är det säkert att koppla en widget till produktionsdatabasen?",
+   "a": "Använd en roll med enbart läsbehörighet, en statement timeout och en billig, indexerad fråga. Då kan widgeten bara läsa och inte göra databasen märkbart långsammare."
+  },
+  {
+   "q": "Hur hittar jag långsamma frågor i PostgreSQL?",
+   "a": "Aktivera tillägget pg_stat_statements och ställ frågor mot det, till exempel räkna satserna med mean_exec_time över 500 ms. I MySQL finns samma information i performance_schema.events_statements_summary_by_digest, med tider i pikosekunder."
+  },
+  {
+   "q": "Varför visar min widget ett gammalt värde?",
+   "a": "Antingen har iOS inte gett nästa uppdatering ännu, bakgrundsuppdatering är avstängd, eller så kräver anslutningens inloggningsuppgifter Face ID vid varje användning och kan inte läsas i bakgrunden. Öppnar du appen uppdateras värdet direkt."
+  }
+ ]
+}

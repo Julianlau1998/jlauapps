@@ -1,0 +1,120 @@
+{
+ "source": "html-on-ipad",
+ "app": "code-editor",
+ "slug": "html-paa-ipad",
+ "title": "HTML på iPad: kod en webside med CSS og JavaScript",
+ "description": "Kod HTML, CSS og JavaScript på iPad eller iPhone: en komplet eksempelside, live-preview, projektmapper, test på mobilen og udgivelse. Byg din side nu.",
+ "h1": "Sådan koder du HTML, CSS og JavaScript på iPad og iPhone",
+ "intro": "Du behøver ikke en bærbar for at bygge en webside. En iPad, eller bare en iPhone, er nok til at skrive HTML, style den med CSS og gøre den interaktiv med JavaScript. Det, du har brug for, er en god arbejdsgang: et sted til dine filer, en preview, der opdateres, mens du skriver, og en måde at se fejl på.\n\nDenne guide tager dig gennem en lille, men komplet eksempelside og viser, hvordan du organiserer, ser preview af og tester den på en touchenhed.",
+ "sections": [
+  {
+   "h2": "Det skal du bruge for at kode på iPad",
+   "paragraphs": [
+    "Websider er almindelige tekstfiler. En browser læser index.html, følger linkene til style.css og script.js og sætter det hele sammen. Så på en iPad har du brug for tre ting: en editor, der kan håndtere flere filer, en preview, der viser resultatet, og en konsol, der viser, hvad din JavaScript laver.",
+    "Code Editor klarer alle tre i én app: den viser din HTML-side, mens du skriver (under koden på iPhone, ved siden af på iPad), og indlæser CSS, JavaScript og billeder fra projektet, præcis som en rigtig webserver ville. Den virker uden konto og uden internet."
+   ]
+  },
+  {
+   "h2": "Opret en projektmappe",
+   "paragraphs": [
+    "Hold hver hjemmeside i sin egen mappe. Et typisk lille projekt ser sådan ud, med index.html som indgangen, som browsere og webhoteller åbner først."
+   ],
+   "list": [
+    "index.html: sidens struktur og indhold",
+    "style.css: farver, skrifttyper og layout",
+    "script.js: adfærd, fx at reagere på tryk",
+    "images/: en undermappe til billeder, som du henviser til med relative stier som images/logo.png"
+   ]
+  },
+  {
+   "h2": "Eksempelsiden: index.html",
+   "paragraphs": [
+    "Her er en lille trykketæller. Meta-tagget viewport er vigtigt på telefoner: uden det viser mobilbrowsere siden i computerbredde og zoomer ud. Script-tagget står sidst i body, så knappen allerede findes, når scriptet kører."
+   ],
+   "code": "<!DOCTYPE html>\n<html lang=\"da\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Trykketæller</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Trykketæller</h1>\n  <button id=\"tap\">Tryk her</button>\n  <p id=\"count\">0 tryk</p>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+  },
+  {
+   "h2": "Stylesheetet: style.css",
+   "paragraphs": [
+    "CSS'en centrerer alt, giver knappen en behagelig størrelse at trykke på og skifter til mørke farver, når enheden er i mørk tilstand."
+   ],
+   "code": "body {\n  font-family: system-ui, sans-serif;\n  text-align: center;\n  padding: 2rem;\n}\n\nbutton {\n  font-size: 1.25rem;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 12px;\n  background: #2563eb;\n  color: white;\n}\n\n@media (prefers-color-scheme: dark) {\n  body {\n    background: #111;\n    color: #eee;\n  }\n}"
+  },
+  {
+   "h2": "Scriptet: script.js",
+   "paragraphs": [
+    "JavaScript'en finder knappen og afsnittet ud fra deres id, tæller hvert tryk og skriver resultatet tilbage på siden. Linjen med console.log er til dig, ikke til den besøgende: den viser hvert tryk i konsollen, så du kan se koden køre."
+   ],
+   "code": "const button = document.getElementById(\"tap\");\nconst label = document.getElementById(\"count\");\nlet taps = 0;\n\nbutton.addEventListener(\"click\", () => {\n  taps += 1;\n  label.textContent = `${taps} tryk`;\n  console.log(\"Tryk:\", taps);\n});"
+  },
+  {
+   "h2": "En arbejdsgang med live-preview",
+   "paragraphs": [
+    "At kode på en touchskærm fungerer bedst i små skridt. Ændr én ting, kig på preview, og gå så videre. I Code Editor opdateres preview, mens du skriver, og et stylesheet viser den side, det styler, så du kan justere en farve i style.css og se knappen ændre sig. Ét tryk åbner preview i fuld skærm.",
+    "Når noget ikke virker, så kig i konsollen, før du ændrer mere kode. Code Editor viser output fra console.log, advarsler og fejl med linjenummer lige under preview; et tryk på en fejl hopper til linjen. Guiden til [JavaScript-konsollen på iPhone](guide:javascript-console-iphone) forklarer de fejlmeddelelser, du oftest vil se."
+   ],
+   "list": [
+    "Skriv HTML-strukturen først, og tjek, at hvert element dukker op.",
+    "Tilføj CSS regel for regel, og hold øje med preview.",
+    "Tilføj JavaScript til sidst, og log værdier med console.log, mens du bygger.",
+    "Fjern dine debug-logs, når alt virker."
+   ]
+  },
+  {
+   "h2": "Skriv kode på et touchtastatur",
+   "paragraphs": [
+    "Skærmtastaturet gemmer mange af de tegn, kode har brug for, som vinkelparenteser, krøllede parenteser og Tab-tasten. En editor med en ekstra tasterække sparer en masse skift. Code Editor har en bjælke over tastaturet med Tab, tegn og byggeklodser, forslag, mens du skriver, til HTML, CSS og JavaScript, og den lukker selv parenteser, anførselstegn og HTML-tags. Med et fysisk tastatur på iPad virker tastaturgenveje også. Og vil du hellere beskrive en ændring end skrive den, kan en [AI-kodeassistent](guide:ai-coding-assistant) lave et udkast, som du tjekker."
+   ]
+  },
+  {
+   "h2": "Test din side på mobilen",
+   "paragraphs": [
+    "Fordi du bygger på en mobil enhed, tester du samtidig på en. Tjek alligevel nogle ting bevidst, før du udgiver."
+   ],
+   "list": [
+    "Drej din iPad eller iPhone, og tjek, at layoutet stadig passer uden at scrolle sidelæns.",
+    "Gør knapper og links store nok til at trykke på. Omkring 44 punkter er et godt minimum.",
+    "Skift systemet til mørk tilstand, hvis din CSS understøtter det.",
+    "Brug relative stier (style.css, images/logo.png), så siden virker på samme måde efter upload.",
+    "Når siden er online, så åbn den i Safari og også på andre folks enheder."
+   ]
+  },
+  {
+   "h2": "Udgiv din side",
+   "paragraphs": [
+    "Når siden virker, skal den have et webhotel, så andre kan se den. En statisk side (kun HTML, CSS, JavaScript og billeder) kører på næsten ethvert webhotel eller enhver tjeneste til statisk hosting. Du uploader projektmappen, og webhotellet viser index.html som startside."
+   ],
+   "list": [
+    "Behold mappestrukturen, som den er, med index.html i øverste niveau.",
+    "Tjek, at filnavnene passer præcis, for mange webservere ser Style.css og style.css som to forskellige filer.",
+    "Med Code Editor Pro kan du dele et projekt som ZIP-fil, fx for at flytte det til en computer eller en anden app."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jeg virkelig bygge en hjemmeside på en iPad?",
+   "a": "Ja. HTML, CSS og JavaScript er almindelige tekstfiler, så enhver enhed med en god editor og en browsermotor kan lave dem og vise preview. For at udgive uploader du mappen til et webhotel."
+  },
+  {
+   "q": "Skal jeg have internet for at kode HTML på iPhone?",
+   "a": "Ikke for at skrive og se preview. Code Editor virker offline og indlæser filerne fra din projektmappe. Du skal kun bruge internet til ting, din side henter fra nettet, fx eksterne skrifttyper eller biblioteker."
+  },
+  {
+   "q": "Hvor bliver mine filer gemt?",
+   "a": "I Code Editor er hvert projekt en almindelig mappe i appen Arkiver. Du kan også åbne en mappe fra Arkiver eller iCloud Drive og redigere den, dér hvor den ligger."
+  },
+  {
+   "q": "Hvordan udgiver jeg en hjemmeside, jeg har lavet på iPad?",
+   "a": "Upload projektmappen til et webhotel eller en tjeneste til statisk hosting, med index.html i øverste niveau. Behold de relative stier, så styles, scripts og billeder stadig indlæses efter upload."
+  },
+  {
+   "q": "Skal jeg bruge JavaScript for at bygge en hjemmeside?",
+   "a": "Nej. HTML og CSS alene giver en komplet statisk side. JavaScript skal kun bruges til interaktive dele, fx at reagere på tryk eller ændre indhold uden at genindlæse."
+  },
+  {
+   "q": "Kan jeg køre PHP på iPad?",
+   "a": "PHP kører på en webserver, ikke i browseren, så en live-preview kan ikke udføre det. Code Editor fremhæver PHP-kode, men dens preview viser HTML, CSS og JavaScript."
+  }
+ ]
+}

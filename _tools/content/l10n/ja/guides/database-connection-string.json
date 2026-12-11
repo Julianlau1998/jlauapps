@@ -1,0 +1,229 @@
+{
+ "source": "database-connection-string",
+ "app": "dbeditor",
+ "slug": "database-connection-string",
+ "title": "データベース接続文字列：URL形式の書き方",
+ "description": "データベース接続文字列をわかりやすく解説。PostgreSQL・MySQL・SQLiteのURL形式、特殊文字を含むパスワードのURLエンコード、パラメータと例を紹介します。",
+ "h1": "データベースの接続文字列：URLの組み立て方",
+ "intro": "データベースの接続文字列は、scheme://user:password@host:port/database?parameter=value という形のURLです。たとえば postgresql://app:secret@db.example.com:5432/shop?sslmode=require のようになります。スキームはデータベースの種類（postgresql、mysql、sqlite）を表し、ユーザー名やパスワードに @、:、# などの特殊文字が含まれる場合はパーセントエンコードが必要です。p@ss なら p%40ss になります。\n\nSupabase、Neon、PlanetScaleなどのサービスでは、このURLをそのままコピーできます。DB Editor: SQLデータベースは、貼り付けたURLをiPhone、iPad、Macで保存済みの接続に変換します。このガイドでは、URLを部分ごとに分解し、PostgreSQL、MySQL、SQLiteの形式、パスワードのエンコード方法、重要なパラメータを説明します。",
+ "sections": [
+  {
+   "h2": "接続URLの構成要素",
+   "table": {
+    "head": [
+     "部分",
+     "例",
+     "補足"
+    ],
+    "rows": [
+     [
+      "スキーム",
+      "`postgresql://`",
+      "postgres:// でも可。mysql://、mariadb://、sqlite://"
+     ],
+     [
+      "ユーザー",
+      "`app`",
+      "データベースのロールまたはユーザー"
+     ],
+     [
+      "パスワード",
+      "`secret`",
+      "コロンの後に書く。特殊文字はパーセントエンコード"
+     ],
+     [
+      "ホスト",
+      "`db.example.com`",
+      "ホスト名またはIP。IPv6は [2001:db8::1] のように角かっこで囲む"
+     ],
+     [
+      "ポート",
+      "`5432`",
+      "省略可。既定値は5432（PostgreSQL）と3306（MySQL）"
+     ],
+     [
+      "データベース",
+      "`shop`",
+      "スラッシュの後に書く。SQLiteではファイルのパス"
+     ],
+     [
+      "パラメータ",
+      "`?sslmode=require`",
+      "疑問符の後に書き、& でつなぐ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "PostgreSQL、MySQL、SQLiteの例",
+   "paragraphs": [
+    "PostgreSQLのクライアントライブラリは、カンマ区切りの複数ホストや、connect_timeout、application_nameなどの設定もパラメータとして受け付けます。MySQLも同じ形式で、TLSのオプション名はssl-modeです。SQLiteにはサーバーがないため、URLはファイルを指定するだけです。そうしたファイルを直接開く方法は[iPhoneでSQLiteファイルを開く](guide:open-sqlite-file-iphone)ガイドで紹介しています。"
+   ],
+   "code": "# PostgreSQL\npostgresql://app:secret@db.example.com:5432/shop?sslmode=require\n\n# MySQL / MariaDB\nmysql://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED\n\n# SQLite（SQLAlchemy形式：スラッシュ3つで相対パス、4つで絶対パス）\nsqlite:///data/shop.db\nsqlite:////var/lib/app/shop.db"
+  },
+  {
+   "h2": "パスワードに含まれる特殊文字",
+   "paragraphs": [
+    "URLでは @、:、/、?、#、& が区切り文字として使われます。これらがパスワードに含まれていると、パーサーが間違った位置でURLを区切ってしまいます。パスワード中の @ があると残りの部分がホスト名と解釈され、# があるとそこからフラグメントとみなされて以降が捨てられます。こうした文字はパーセントコードに置き換えましょう。英字、数字、ハイフン、ドット、アンダースコア、チルダはそのままで大丈夫です。"
+   ],
+   "table": {
+    "head": [
+     "文字",
+     "エンコード後"
+    ],
+    "rows": [
+     [
+      "@",
+      "`%40`"
+     ],
+     [
+      ":",
+      "`%3A`"
+     ],
+     [
+      "/",
+      "`%2F`"
+     ],
+     [
+      "?",
+      "`%3F`"
+     ],
+     [
+      "#",
+      "`%23`"
+     ],
+     [
+      "&",
+      "`%26`"
+     ],
+     [
+      "=",
+      "`%3D`"
+     ],
+     [
+      "%",
+      "`%25`"
+     ],
+     [
+      "+",
+      "`%2B`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "コードでパスワードをエンコードする",
+   "paragraphs": [
+    "できるだけ手作業でエンコードするのは避けましょう。下の2つのコードは、どちらも p@ss:w/rd#1 を p%40ss%3Aw%2Frd%231 に変換します。Pythonではsafeに空文字列を指定して、スラッシュもエンコードされるようにします。JavaScriptのencodeURIComponentは最初からそうなっています。Pythonのコードは、[iPhoneでPythonを実行する](guide:run-python-on-iphone)ガイドの方法でスマートフォン上でも実行できます。"
+   ],
+   "code": "# Python\nfrom urllib.parse import quote\npassword = quote(\"p@ss:w/rd#1\", safe=\"\")   # p%40ss%3Aw%2Frd%231\nurl = f\"postgresql://app:{password}@db.example.com:5432/shop?sslmode=require\"\n\n// JavaScript\nconst password = encodeURIComponent(\"p@ss:w/rd#1\"); // p%40ss%3Aw%2Frd%231\nconst url = `postgresql://app:${password}@db.example.com:5432/shop?sslmode=require`;"
+  },
+  {
+   "h2": "知っておきたいパラメータ",
+   "table": {
+    "head": [
+     "パラメータ",
+     "データベース",
+     "働き"
+    ],
+    "rows": [
+     [
+      "`sslmode=require`",
+      "PostgreSQL",
+      "暗号化する。verify-fullなら証明書も検証"
+     ],
+     [
+      "`sslrootcert=…`",
+      "PostgreSQL",
+      "検証に使うCA証明書のパス"
+     ],
+     [
+      "`connect_timeout=10`",
+      "PostgreSQL",
+      "接続を待つ秒数"
+     ],
+     [
+      "`application_name=…`",
+      "PostgreSQL",
+      "pg_stat_activityに表示される名前"
+     ],
+     [
+      "`ssl-mode=REQUIRED`",
+      "MySQL",
+      "暗号化する。VERIFY_IDENTITYなら証明書も検証"
+     ],
+     [
+      "`channel_binding=require`",
+      "PostgreSQL",
+      "ログインをTLS接続に結び付ける（Neonで使用）"
+     ],
+     [
+      "`mode=ro`",
+      "SQLite（file: URI）",
+      "ファイルを読み取り専用で開く"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "フレームワークやドライバーごとの書き方",
+   "paragraphs": [
+    "多くのツールはDATABASE_URLという環境変数からURLを読み込みますが、独自の書き方を求めるものもあります。JDBCは先頭にjdbc:を付け、ユーザーとパスワードは通常パラメータとして渡します。SQLAlchemyはプラス記号の後にドライバー名を加えます。PrismaのSQLite用URLはfile:で始まります。Supabaseのトランザクションプーラーではプリペアドステートメントを無効にする必要があり、PrismaではURLにpgbouncer=trueを付けて対応します。"
+   ],
+   "code": "# JDBC（Java、Kotlin）：認証情報はパラメータで渡す\njdbc:postgresql://db.example.com:5432/shop?user=app&password=secret&sslmode=require\njdbc:mysql://db.example.com:3306/shop?user=app&password=secret&sslMode=REQUIRED\n\n# SQLAlchemy（Python）：プラス記号の後にドライバー名\npostgresql+psycopg://app:secret@db.example.com:5432/shop\nmysql+pymysql://app:secret@db.example.com:3306/shop\n\n# Prisma：スキーマからの相対パスでSQLiteファイルを指定\nfile:./dev.db"
+  },
+  {
+   "h2": "接続文字列の確認場所",
+   "list": [
+    "Supabase：プロジェクトで「Connect」をクリック。クライアントアプリ用にはセッションプーラーの接続文字列をコピーします。",
+    "Neon：コンソールで「Connect」をクリックし、ブランチ、データベース、ロールを選びます。",
+    "PlanetScale：「Connect」ページでパスワードを作成します。表示されるのは1回だけです。",
+    "Railway：パブリックネットワークを有効にすると、データベースサービスの「Variables」タブに外部アクセス用のDATABASE_PUBLIC_URLまたはMYSQL_PUBLIC_URLが表示されます。",
+    "AWS RDSとDigitalOcean：どの画面にも完成したURLがあるわけではありません。コンソールに表示されるエンドポイント、ポート、ユーザー、データベースから組み立てます。"
+   ]
+  },
+  {
+   "h2": "よくある間違い",
+   "list": [
+    "パスワード中の @ や # をエンコードしていない。エンコードするか、特殊文字を含まないパスワードに変更しましょう。",
+    "Supabaseの[YOUR-PASSWORD]のようなプレースホルダーが残っている。角かっこも含めて置き換えます。",
+    "プーラーのポートが違う。Supabaseはセッションモードが5432、トランザクションモードが6543です。",
+    "MySQLにsslmode、PostgreSQLにssl-modeと書いている。オプション名はデータベースごとに異なります。",
+    "接続文字列をGitにコミットしている。環境変数やシークレット管理ツールに保管しましょう。"
+   ]
+  },
+  {
+   "h2": "DB EditorにURLを貼り付ける",
+   "paragraphs": [
+    "DB Editorで新しい接続を作成し、「URLから接続」を選びます。postgres://、postgresql://、mysql://、mariadb://、JDBC、SQLAlchemy形式のURLを読み取り、ホスト、ポート、ユーザー、データベースを入力し、sslmodeやssl-modeを対応する暗号化設定に変換します。sqlite:/// のURLならフォームがSQLiteに切り替わり、ファイル自体は「ファイル」ダイアログで選びます。パスワードは保存時にキーチェーンに格納されます。DB Editorはエンコードされていないパスワードの多くも正しく扱えますが、ほかのツールではそうはいかないので、エンコードは習慣にしておくのがおすすめです。",
+    "接続できたら、テーブルの閲覧、SQLの実行、生成されるSQLをプレビューしながらの行の編集ができ、本番の接続は読み取り専用で開きます。接続数の無制限、SSHトンネル、グラフとダッシュボード、結果の書き出し、iCloud同期はDB Editor Proに含まれます。サービスごとの詳細は[Supabase](guide:supabase-on-iphone)、[PostgreSQL](guide:connect-postgresql-iphone)、[MySQL](guide:mysql-client-iphone)の各ガイドをご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "データベースの接続文字列とは何ですか？",
+   "a": "接続に必要な情報（種類、ユーザー、パスワード、ホスト、ポート、データベース、オプション）をすべて1行にまとめたものです。通常は postgresql://user:password@host:5432/database?sslmode=require のようなURL形式です。"
+  },
+  {
+   "q": "@を含むパスワードを接続文字列に書くには？",
+   "a": "パーセントエンコードします。@は%40になるので、p@ssはp%40ssです。:、/、?、#、&、%も同様にエンコードしてください。"
+  },
+  {
+   "q": "PostgreSQLの接続文字列の形式は？",
+   "a": "postgresql://user:password@host:port/database?param=value です。postgres:// でも構いません。ポートの既定値は5432です。"
+  },
+  {
+   "q": "MySQLの接続文字列の形式は？",
+   "a": "mysql://user:password@host:port/database で、TLSを使うにはパラメータにssl-mode=REQUIRED以上を指定します。既定のポートは3306です。"
+  },
+  {
+   "q": "SQLiteの接続文字列はどう書きますか？",
+   "a": "ツールによって異なります。SQLAlchemyは sqlite:///relative.db と sqlite:////absolute/path.db、Prismaは file:./dev.db、SQLite自身のURIファイル名は file:data.db?mode=ro のようになります。"
+  },
+  {
+   "q": "接続文字列をiPhoneアプリに貼り付けられますか？",
+   "a": "できます。DB Editorは、貼り付けたpostgres://、mysql://、mariadb://、JDBCのURLをiPhone、iPad、Macで保存済みの接続に変換し、パスワードをキーチェーンに保存します。"
+  }
+ ]
+}

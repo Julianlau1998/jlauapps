@@ -1,0 +1,113 @@
+{
+ "source": "python-turtle-examples",
+ "app": "python-editor",
+ "slug": "ejemplos-python-turtle",
+ "title": "Ejemplos de Python turtle: 5 programas fáciles",
+ "description": "Cinco ejemplos cortos de Python turtle para principiantes, listos para ejecutar: un cuadrado, una estrella rellena, una espiral de colores, círculos y un árbol.",
+ "h1": "Gráficos con Python turtle: 5 ejemplos para empezar",
+ "intro": "El módulo turtle es una de las formas más amables de empezar a programar. Le das órdenes a una pequeña tortuga (avanza, gira a la izquierda, cambia de color) y va dibujando una línea por donde pasa. De repente, los bucles, las funciones e incluso la recursión se vuelven visibles.\n\nAquí tienes cinco programas cortos, desde un simple cuadrado hasta un árbol recursivo. Todos funcionan tal cual, y cada uno enseña una idea nueva.",
+ "sections": [
+  {
+   "h2": "Las órdenes básicas",
+   "paragraphs": [
+    "Todos los ejemplos usan el mismo puñado de órdenes. La tortuga empieza en el centro de la pantalla, mirando a la derecha. Las distancias van en píxeles y los ángulos en grados."
+   ],
+   "list": [
+    "forward(distancia) y backward(distancia): moverse y dibujar",
+    "left(ángulo) y right(ángulo): girar sin moverse",
+    "penup() y pendown(): dejar de dibujar y volver a dibujar",
+    "color(), pencolor() y pensize(): cambiar el aspecto de las líneas",
+    "speed(0): dibujar lo más rápido posible",
+    "turtle.done(): terminar el dibujo"
+   ]
+  },
+  {
+   "h2": "Ejemplo 1: un cuadrado",
+   "paragraphs": [
+    "Un cuadrado son cuatro lados iguales con un giro de 90 grados después de cada uno. En lugar de escribir forward y left cuatro veces, un bucle for los repite. El guion bajo es un nombre habitual para una variable de bucle que no necesitas."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.pensize(3)\nt.color(\"royalblue\")\n\nfor _ in range(4):\n    t.forward(150)\n    t.left(90)\n\nturtle.done()"
+  },
+  {
+   "h2": "Ejemplo 2: una estrella rellena",
+   "paragraphs": [
+    "Para una estrella de cinco puntas, la tortuga gira 144 grados en cada punta. Después de cinco giros ha girado 720 grados en total (dos vueltas) y vuelve al punto de partida. color() con dos valores fija el color de la línea y el del relleno; todo lo que se dibuja entre begin_fill() y end_fill() se rellena."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.color(\"orange\", \"gold\")\nt.begin_fill()\nfor _ in range(5):\n    t.forward(200)\n    t.right(144)\nt.end_fill()\n\nturtle.done()"
+  },
+  {
+   "h2": "Ejemplo 3: una espiral de colores",
+   "paragraphs": [
+    "Aquí la línea se alarga en cada paso porque la distancia depende del contador del bucle i. Girar 59 grados en lugar de 60 hace que el hexágono se desplace un poco en cada vuelta, y así se forma la espiral. i % 6 va eligiendo por turnos el siguiente de los seis colores."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(120):\n    t.pencolor(colors[i % 6])\n    t.forward(i * 2)\n    t.left(59)\n\nturtle.done()"
+  },
+  {
+   "h2": "Ejemplo 4: un anillo de círculos",
+   "paragraphs": [
+    "circle(80) dibuja un círculo de 80 píxeles de radio, empezando en la posición de la tortuga. Girar 360 dividido entre el número de colores después de cada círculo los reparte por igual alrededor del centro. Añade más colores a la lista y el dibujo se adapta solo."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.pensize(2)\ncolors = [\"red\", \"orange\", \"gold\", \"green\", \"blue\", \"purple\"]\n\nfor color in colors:\n    t.color(color)\n    t.circle(80)\n    t.left(360 / len(colors))\n\nturtle.done()"
+  },
+  {
+   "h2": "Ejemplo 5: un árbol con recursión",
+   "paragraphs": [
+    "Un árbol es una rama con dos árboles más pequeños encima. Esa frase es toda la idea de la recursión: la función tree() se llama a sí misma para cada rama más pequeña hasta que depth llega a 0. La parte importante es el final de la función: después de dibujar las dos subramas, la tortuga gira de vuelta y retrocede, así que termina exactamente donde empezó. Sin eso, las ramas acabarían en sitios equivocados.",
+    "Prueba a cambiar el ángulo de 25 grados, el factor 0.7 o la profundidad. Cambios pequeños dan árboles muy distintos. No te pases con depth: cada nivel extra duplica el número de ramas."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\nt.left(90)\nt.penup()\nt.goto(0, -200)\nt.pendown()\nt.color(\"saddlebrown\")\n\ndef tree(length, depth):\n    if depth == 0:\n        return\n    t.pensize(depth)\n    t.forward(length)\n    t.left(25)\n    tree(length * 0.7, depth - 1)\n    t.right(50)\n    tree(length * 0.7, depth - 1)\n    t.left(25)\n    t.backward(length)\n\ntree(120, 7)\nturtle.done()"
+  },
+  {
+   "h2": "Ideas para seguir",
+   "paragraphs": [
+    "Cuando te funcionen, cambia una cosa cada vez y piensa qué va a pasar antes de ejecutar el código. Ese hábito es lo que convierte copiar en entender."
+   ],
+   "list": [
+    "Convierte el cuadrado en una función square(size) y dibuja varios tamaños.",
+    "Pide el número de puntas de la estrella con input(). Un número impar n funciona con un ángulo de 180 − 180 / n.",
+    "Dibuja una casa con un cuadrado y un triángulo.",
+    "Usa penup() y goto(x, y) para colocar varios dibujos uno al lado de otro."
+   ]
+  },
+  {
+   "h2": "Errores habituales",
+   "paragraphs": [
+    "La mayoría de los problemas con turtle se reducen a unos pocos clásicos. Si un dibujo sale mal, revisa esto primero."
+   ],
+   "list": [
+    "Llamar a tu propio archivo turtle.py: Python importa entonces tu archivo en lugar del módulo, y turtle.Turtle deja de existir. Elige otro nombre.",
+    "Olvidar pendown() después de penup(): la tortuga se mueve pero no dibuja nada.",
+    "Confundir left y right: la figura sale reflejada o no llega a cerrarse.",
+    "Ángulos que no cuadran: una figura cerrada necesita giros que sumen un múltiplo de 360 grados."
+   ]
+  },
+  {
+   "h2": "turtle en iPhone y iPad",
+   "paragraphs": [
+    "En un ordenador, turtle abre su propia ventana. En un iPhone o un iPad necesitas una app compatible con el módulo. Python Editor lo es: puedes ver cómo la tortuga dibuja estrellas, espirales y casas, igual que en clase de informática, y también funciona sin conexión. Uno de sus 20 ejemplos incluidos es una espiral de colores que puedes abrir y modificar. ¿Es tu primera vez con Python en el móvil? Aquí tienes [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Por qué la ventana de turtle se cierra enseguida en mi ordenador?",
+   "a": "Cuando el programa termina, la ventana puede cerrarse con él. turtle.done() al final la mantiene abierta hasta que la cierres tú."
+  },
+  {
+   "q": "¿Cómo hago que la tortuga dibuje más rápido?",
+   "a": "Llama a speed(0) en tu tortuga antes de dibujar. Los valores de 1 a 10 van de lento a rápido; 0 significa lo más rápido posible."
+  },
+  {
+   "q": "¿Cómo dibujo un círculo con Python turtle?",
+   "a": "Usa circle(radio), por ejemplo t.circle(80). El círculo empieza en la posición de la tortuga y se curva hacia la izquierda; con un radio negativo se curva hacia la derecha."
+  },
+  {
+   "q": "¿Cómo oculto la tortuga?",
+   "a": "Llama a t.hideturtle(). El dibujo se queda y solo desaparece la tortuga. t.showturtle() la vuelve a mostrar."
+  },
+  {
+   "q": "¿Puedo usar Python turtle en el iPad?",
+   "a": "Sí, con una app compatible con el módulo turtle. En Python Editor, la tortuga dibuja directamente en el dispositivo, también sin conexión."
+  }
+ ]
+}

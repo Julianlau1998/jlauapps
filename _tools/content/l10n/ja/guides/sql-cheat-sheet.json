@@ -1,0 +1,271 @@
+{
+ "source": "sql-cheat-sheet",
+ "app": "dbeditor",
+ "slug": "sql-cheat-sheet",
+ "title": "SQLチートシート：PostgreSQL・MySQL・SQLite",
+ "description": "例文付きのSQLチートシート。SELECT、WHERE、JOIN、GROUP BY、INSERT、UPDATE、DELETE、トランザクションと、PostgreSQL・MySQL・SQLiteの違いをまとめました。",
+ "h1": "SQLチートシート：よく使うコマンドと、PostgreSQL・MySQL・SQLiteの違い",
+ "intro": "日々のSQL作業で使うコマンドは十数個ほどです。データを読むには SELECT … FROM … WHERE … ORDER BY … LIMIT、テーブルを組み合わせるにはJOIN、集計するにはGROUP BYとCOUNTやSUM、データを変更するにはトランザクション（BEGIN … COMMIT）の中でINSERT、UPDATE、DELETEを使います。基本の構文はPostgreSQL、MySQL、SQLiteで共通で、違いが出るのはアップサート、文字列関数、日付、一部のJOINの種類です。\n\nどの例も、スマートフォンのDB Editor: SQLデータベースで試せます。PostgreSQL、MySQL、MariaDB、SQLiteに接続でき、デモデータベースも付いています。このチートシートでは、customers（id、name、email、country、created_at）とorders（id、customer_id、total、status、created_at、shipped_at）の2つのテーブルを例に使います。",
+ "sections": [
+  {
+   "h2": "SELECT、WHERE、ORDER BY、LIMIT",
+   "paragraphs": [
+    "クエリは1つ以上のテーブルから読み取り、WHEREで行を絞り込み、ORDER BYで並べ替え、LIMITで結果を切り出します。文字列はシングルクォートで囲みます。LIMIT … OFFSET … は3つのデータベースすべてで同じように使えます。"
+   ],
+   "code": "-- すべての列、すべての行（小さなテーブル向け）\nSELECT * FROM customers;\n\n-- 列を選び、絞り込み、並べ替え、件数を制限\nSELECT id, name, email\nFROM customers\nWHERE country = 'JP'\n  AND created_at >= '2026-01-01'\nORDER BY created_at DESC\nLIMIT 20 OFFSET 40;  -- 41行目から60行目\n\n-- 重複のない値と別名\nSELECT DISTINCT country AS land FROM customers;",
+   "table": {
+    "head": [
+     "演算子",
+     "例",
+     "意味"
+    ],
+    "rows": [
+     [
+      "=, <>, <, >=",
+      "`total >= 100`",
+      "値を比較する（<> は「等しくない」）"
+     ],
+     [
+      "AND, OR, NOT",
+      "`country = 'JP' AND total > 50`",
+      "条件を組み合わせる。ANDとORを混ぜるときはかっこを使う"
+     ],
+     [
+      "IN",
+      "`status IN ('paid', 'shipped')`",
+      "値がリストに含まれる"
+     ],
+     [
+      "BETWEEN",
+      "`total BETWEEN 10 AND 20`",
+      "範囲（両端を含む）"
+     ],
+     [
+      "LIKE",
+      "`email LIKE '%@gmail.com'`",
+      "パターン：%は任意の文字列、_は任意の1文字"
+     ],
+     [
+      "IS NULL",
+      "`shipped_at IS NULL`",
+      "値が空。= NULL は決して一致しない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "JOINの種類",
+   "paragraphs": [
+    "JOINは、条件に基づいて2つのテーブルの行を組み合わせます。条件は通常、customers.idを参照するorders.customer_idのような外部キーです。こうしたつながりを先に図で見たい場合は、[データベースからER図を作成する方法](guide:er-diagram-from-database)をご覧ください。"
+   ],
+   "code": "-- 顧客名付きの注文（顧客がいる注文のみ）\nSELECT o.id, o.total, c.name\nFROM orders AS o\nINNER JOIN customers AS c ON c.id = o.customer_id;\n\n-- 注文の有無にかかわらず、すべての顧客\nSELECT c.name, o.id AS order_id\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id;\n\n-- 一度も注文していない顧客\nSELECT c.name\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nWHERE o.id IS NULL;",
+   "table": {
+    "head": [
+     "JOIN",
+     "返す行",
+     "対応"
+    ],
+    "rows": [
+     [
+      "INNER JOIN",
+      "両方のテーブルで一致する行のみ",
+      "3つすべて"
+     ],
+     [
+      "LEFT JOIN",
+      "左のテーブルのすべての行。右側に一致がなければNULL",
+      "3つすべて"
+     ],
+     [
+      "RIGHT JOIN",
+      "右のテーブルのすべての行",
+      "PostgreSQL、MySQL、SQLite 3.39.0以降"
+     ],
+     [
+      "FULL OUTER JOIN",
+      "両方のテーブルのすべての行",
+      "PostgreSQL、SQLite 3.39.0以降。MySQLは非対応（LEFT JOINとRIGHT JOINをUNIONで組み合わせる）"
+     ],
+     [
+      "CROSS JOIN",
+      "行のすべての組み合わせ",
+      "3つすべて"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "GROUP BY、HAVING、集計関数",
+   "paragraphs": [
+    "GROUP BYは、同じ値を持つ行をグループごとに1行にまとめます。WHEREはグループ化の前に行を、HAVINGはグループ化の後にグループを絞り込みます。SELECTに書く列は、GROUP BYに含めるか集計関数の中に入れる必要があります。PostgreSQLはこれを厳密にチェックし、MySQLも既定のONLY_FULL_GROUP_BYモードでチェックしますが、SQLiteは何も言わずにグループ内のどれかの行の値を選びます。"
+   ],
+   "code": "SELECT country,\n       COUNT(*)        AS customers,\n       MIN(created_at) AS first_signup\nFROM customers\nGROUP BY country\nHAVING COUNT(*) >= 10\nORDER BY customers DESC;\n\n-- ステータスごとの売上（支払済みと返金済みの注文のみ）\nSELECT status, COUNT(*) AS orders, SUM(total) AS revenue\nFROM orders\nWHERE status IN ('paid', 'refunded')\nGROUP BY status;",
+   "list": [
+    "COUNT(*)は行数を、COUNT(列)はNULLでない値の数を数えます",
+    "SUM、AVG、MIN、MAXはNULL値を無視します",
+    "COUNT(DISTINCT customer_id)は重複のない値の数を数えます",
+    "論理的な処理順は FROM、WHERE、GROUP BY、HAVING、SELECT、ORDER BY、LIMIT です。そのため、SELECTで付けた別名はORDER BYでは使えますが、WHEREでは使えません。"
+   ]
+  },
+  {
+   "h2": "INSERTとアップサート",
+   "paragraphs": [
+    "単純なINSERTはどこでも同じです。アップサート（挿入し、キーがすでにあれば更新する）では方言が分かれます。PostgreSQLとSQLiteはON CONFLICT、MySQLはON DUPLICATE KEY UPDATEを使います。MySQL 8.0.20以降、新しい値をVALUES()で参照する書き方は非推奨となり、MySQLのマニュアルでは行の別名を使うよう勧めています。MariaDBはこの別名に対応しておらず、引き続きVALUES(name)を使います。"
+   ],
+   "code": "-- 1行（どこでも動く）\nINSERT INTO customers (name, email, country)\nVALUES ('Ada', 'ada@example.com', 'GB');\n\n-- 複数行をまとめて\nINSERT INTO customers (name, email, country)\nVALUES ('Linus', 'linus@example.com', 'FI'),\n       ('Grace', 'grace@example.com', 'US');\n\n-- アップサート：PostgreSQLとSQLite 3.24以降\nINSERT INTO customers (id, name, email)\nVALUES (42, 'Ada', 'ada@example.com')\nON CONFLICT (id) DO UPDATE SET name = excluded.name;\n\n-- アップサート：MySQL 8.0.19以降（非推奨のVALUES()の代わりに行の別名）\nINSERT INTO customers (id, name, email)\nVALUES (42, 'Ada', 'ada@example.com') AS new\nON DUPLICATE KEY UPDATE name = new.name;"
+  },
+  {
+   "h2": "UPDATEとDELETE",
+   "paragraphs": [
+    "WHERE句のないUPDATEやDELETEは、テーブルのすべての行を変更します。WHERE句を先に書き、SELECTとして実行して対象の行と件数を確認してから、UPDATEやDELETEに書き換えましょう。本番のシステムでは、[本番データベースを安全に編集する](guide:edit-production-database-safely)ガイドで説明しているように、トランザクションの中で行います。"
+   ],
+   "code": "-- まず、どの行が対象になるかを確認\nSELECT id, status FROM orders WHERE id = 1001;\n\n-- そのうえで、その行だけを変更\nUPDATE orders\nSET status = 'shipped', shipped_at = CURRENT_TIMESTAMP\nWHERE id = 1001;\n\nDELETE FROM orders\nWHERE status = 'cancelled'\n  AND created_at < '2025-01-01';",
+   "list": [
+    "MySQLではUPDATEとDELETEにLIMITを付けられます。PostgreSQLは不可、SQLiteは特別なオプション付きでコンパイルした場合のみ可能です。",
+    "MySQLのセーフアップデートモード（sql_safe_updates）は、WHEREにキーもLIMITもないUPDATEとDELETEを拒否します。",
+    "RETURNINGを使うと変更した行がすぐに表示されます。PostgreSQLは対応、SQLiteは3.35.0以降、MariaDBはDELETEで対応し、INSERTは10.5以降、単一テーブルのUPDATEは13.0以降。MySQLは非対応です。"
+   ]
+  },
+  {
+   "h2": "トランザクション：BEGIN、COMMIT、ROLLBACK",
+   "paragraphs": [
+    "トランザクションは複数のステートメントをまとめ、すべてが反映されるか、どれも反映されないかのどちらかにします。COMMITするまでほかのセッションには変更が見えず、ROLLBACKで取り消せます。SAVEPOINT 名前 と ROLLBACK TO 名前 を使えば、トランザクションの一部だけを取り消せます。セーブポイントは3つのデータベースすべてで使えます。"
+   ],
+   "code": "BEGIN;  -- MySQLでは START TRANSACTION; も可\n\nUPDATE orders SET status = 'refunded' WHERE id = 1001;\nINSERT INTO refunds (order_id, amount) VALUES (1001, 49.90);\n\n-- すべて問題なければ\nCOMMIT;\n-- 問題があれば COMMIT; の代わりに ROLLBACK;",
+   "list": [
+    "PostgreSQLとSQLiteでは、CREATE TABLEやALTER TABLEなどのスキーマ変更もロールバックできます。",
+    "MySQLはほとんどのDDLステートメントの前後で暗黙的にコミットするため、ROLLBACKでALTER TABLEを取り消すことはできません。",
+    "トランザクションは短くしましょう。開いたままのトランザクションはロックを保持し、ほかのユーザーの処理を止めることがあります。"
+   ]
+  },
+  {
+   "h2": "PostgreSQL、MySQL、SQLiteの違い",
+   "paragraphs": [
+    "移植性のあるSQLのほとんどは、3つすべてでそのまま動きます。あるデータベースからコピーしたクエリが別のデータベースで失敗しやすいのは、次のような部分です。特に記載がなければ、MariaDBはMySQLと同じ動きをします。"
+   ],
+   "table": {
+    "head": [
+     "やりたいこと",
+     "PostgreSQL",
+     "MySQL",
+     "SQLite"
+    ],
+    "rows": [
+     [
+      "文字列の連結",
+      "`first || ' ' || last`",
+      "`CONCAT(first, ' ', last)`",
+      "`first || ' ' || last`"
+     ],
+     [
+      "大文字・小文字を区別しない検索",
+      "`name ILIKE 'ada%'`",
+      "LIKE（既定の照合順序では区別しない）",
+      "LIKE（ASCII文字は区別しない）"
+     ],
+     [
+      "現在時刻",
+      "`now()`",
+      "`NOW()`",
+      "`datetime('now')`（UTC）"
+     ],
+     [
+      "今日の日付",
+      "`current_date`",
+      "`CURDATE()`",
+      "`date('now')`（UTC）"
+     ],
+     [
+      "自動採番のID",
+      "`GENERATED ALWAYS AS IDENTITY` または serial",
+      "`AUTO_INCREMENT`",
+      "`INTEGER PRIMARY KEY`"
+     ],
+     [
+      "識別子の引用符",
+      "ダブルクォート",
+      "バッククォート（ANSI_QUOTESならダブルクォート）",
+      "ダブルクォート"
+     ],
+     [
+      "アップサート",
+      "`ON CONFLICT … DO UPDATE`",
+      "`ON DUPLICATE KEY UPDATE`",
+      "`ON CONFLICT … DO UPDATE`（3.24以降）"
+     ],
+     [
+      "RETURNING",
+      "対応",
+      "非対応（MariaDB：DELETE、INSERTは10.5以降、UPDATEは13.0以降）",
+      "対応（3.35以降）"
+     ],
+     [
+      "FULL OUTER JOIN",
+      "対応",
+      "非対応",
+      "対応（3.39以降）"
+     ],
+     [
+      "トランザクション内のスキーマ変更",
+      "可能",
+      "不可（暗黙的にコミット）",
+      "可能"
+     ],
+     [
+      "整数の割り算 7 / 2",
+      "3",
+      "3.5000",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "よくある間違い",
+   "paragraphs": [
+    "「なぜ結果がおかしいの？」となる原因の多くはこれらです。特にデータベースを切り替えたときに起こりがちです。"
+   ],
+   "list": [
+    "= NULL で比較している。これは決して真になりません。IS NULL か IS NOT NULL を使います。",
+    "NULLを返すサブクエリにNOT INを使っている。条件全体が何にも一致しなくなります。NOT EXISTSのほうが安全です。",
+    "文字列をダブルクォートで囲んでいる。PostgreSQLは\"paid\"を列名と解釈するので、必ず'paid'と書きます。",
+    "LEFT JOINの右側のテーブルをWHEREで絞り込んでいる。知らないうちにINNER JOINと同じになってしまいます。条件はONに書きましょう。",
+    "SQLiteでテキストとして保存した日付を比較している。正しく並ぶのはISO形式のYYYY-MM-DDの場合だけです。",
+    "LIMITにORDER BYを付け忘れている。順序を指定しないと、データベースは任意の行を返し、実行するたびに順序が変わることがあります。"
+   ]
+  },
+  {
+   "h2": "iPhone、iPad、MacでSQLを実行する",
+   "paragraphs": [
+    "DB Editorでは、接続を開いてSQLエディタに切り替えます。シンタックスハイライト、入力中のテーブル名と列名の候補表示があり、上のようなクエリ向けの組み込みスニペットを40以上収録しています。:customerのようなパラメータで同じクエリを別の値で使い回せ、履歴には実行した内容が残り、実行計画ではデータベースがステートメントをどう処理するかを確認できます。グリッドでテーブルを編集すると、保存前に生成されるSQLが表示されるので、UPDATEやDELETEの構文を覚えるのにも役立ちます。",
+    "サーバーなしで練習するなら内蔵のデモデータベースを使うか、[iPhoneでSQLiteファイルを開く方法](guide:open-sqlite-file-iphone)のとおりにファイルを開きましょう。独自のスニペット、結果をCSV、JSON、SQLファイルとして保存する機能、結果からのグラフ作成はDB Editor Proに含まれます。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "いちばん重要なSQLコマンドは？",
+   "a": "データを読むSELECT（WHERE、ORDER BY、LIMIT、GROUP BYと組み合わせる）、テーブルを組み合わせるJOIN、データを変更するINSERT、UPDATE、DELETE、そして変更をトランザクションで囲むBEGIN、COMMIT、ROLLBACKです。これだけで日常の作業のほとんどをこなせます。"
+  },
+  {
+   "q": "PostgreSQL、MySQL、SQLiteのSQLは同じですか？",
+   "a": "基本は同じで、SELECT、JOIN、GROUP BY、INSERT、UPDATE、DELETEはほぼ同じように動きます。違いが出るのは、上の表にあるとおり、アップサート、文字列の連結、日付関数、識別子の引用符、RETURNING、FULL OUTER JOINです。"
+  },
+  {
+   "q": "WHEREとHAVINGの違いは？",
+   "a": "WHEREはグループ化の前に個々の行を絞り込みます。HAVINGはGROUP BYの後にグループを絞り込むので、COUNT(*) > 10のような集計を使えます。グループ化の処理を減らせるので、できるだけWHEREで絞り込みましょう。"
+  },
+  {
+   "q": "INNER JOINとLEFT JOINの違いは？",
+   "a": "INNER JOINは両方のテーブルで一致する行だけを返します。LEFT JOINは左のテーブルのすべての行を返し、一致がない場合は右のテーブルの列をNULLで埋めます。注文のない顧客を探すときはこれを使います。"
+  },
+  {
+   "q": "UPDATEやDELETEを元に戻すには？",
+   "a": "まだコミットしていないトランザクションの中で実行した場合に限り、ROLLBACKですべて元に戻せます。COMMITの後や自動コミットモードでは変更は確定し、データを戻せるのはバックアップだけです。だからこそ、WHERE句をまずSELECTとして実行しましょう。"
+  },
+  {
+   "q": "iPhoneでSQLを練習できますか？",
+   "a": "できます。DB Editorは、iPhone、iPad、MacでPostgreSQL、MySQL、MariaDB、SQLiteに対してSQLを実行でき、デモデータベースを使えば、サーバーを用意しなくてもこのチートシートのすべてのクエリを試せます。"
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "source": "markdown-cheat-sheet",
+ "app": "markdown-editor",
+ "slug": "chuleta-markdown",
+ "title": "Chuleta de Markdown: toda la sintaxis de un vistazo",
+ "description": "Chuleta de Markdown: títulos, negrita, cursiva, enlaces, imágenes, listas, código y citas, más tablas GFM, listas de tareas y tachado. Guárdala y copia.",
+ "h1": "Chuleta de Markdown: toda la sintaxis de un vistazo",
+ "intro": "Markdown convierte texto plano en documentos con formato usando unos pocos caracteres. Esta chuleta reúne la sintaxis en dos grupos: el núcleo que entiende cualquier renderizador compatible con CommonMark y las extensiones de GitHub Flavored Markdown (GFM), que la mayoría de editores modernos también admiten.\n\nSi algo de la sintaxis no se muestra bien en tu app, mira primero a qué grupo pertenece. Las tablas, las listas de tareas y el tachado no forman parte de CommonMark.",
+ "sections": [
+  {
+   "h2": "CommonMark: la sintaxis básica",
+   "paragraphs": [
+    "Los títulos necesitan un espacio después de las almohadillas: # Título es un título, #Título no. Usa asteriscos para el énfasis dentro de una palabra: in*creí*ble sale con cursiva en medio, mientras que los guiones bajos dentro de palabras como nombre_en_snake_case se quedan tal cual."
+   ],
+   "table": {
+    "head": [
+     "Elemento",
+     "Sintaxis",
+     "Alternativa"
+    ],
+    "rows": [
+     [
+      "Título de nivel 1 a 6",
+      "`# Título`",
+      "`###### Título`"
+     ],
+     [
+      "Negrita",
+      "`**negrita**`",
+      "`__negrita__`"
+     ],
+     [
+      "Cursiva",
+      "`*cursiva*`",
+      "`_cursiva_`"
+     ],
+     [
+      "Negrita y cursiva",
+      "`***negrita cursiva***`",
+      "`___negrita cursiva___`"
+     ],
+     [
+      "Código en línea",
+      "`código` (una comilla invertida a cada lado)",
+      "usa dos comillas invertidas si el código contiene una"
+     ],
+     [
+      "Enlace",
+      "`[texto](https://example.com)`",
+      "`[texto](https://example.com \"Título\")`"
+     ],
+     [
+      "Enlace de referencia",
+      "`[texto][1]`",
+      "`[1]: https://example.com`"
+     ],
+     [
+      "Imagen",
+      "`![Texto alternativo](imagen.png)`",
+      "`![Texto alternativo](imagen.png \"Título\")`"
+     ],
+     [
+      "Enlace automático",
+      "`<https://example.com>`",
+      "no hay"
+     ],
+     [
+      "Cita",
+      "`> Cita`",
+      "`>> cita anidada`"
+     ],
+     [
+      "Lista con viñetas",
+      "`- Elemento`",
+      "`* Elemento`"
+     ],
+     [
+      "Lista numerada",
+      "`1. Elemento`",
+      "`1) Elemento`"
+     ],
+     [
+      "Línea horizontal",
+      "`---`",
+      "`***`"
+     ],
+     [
+      "Salto de línea forzado",
+      "dos espacios al final de la línea",
+      "una barra invertida al final de la línea"
+     ],
+     [
+      "Escapar un carácter",
+      "`\\*sin cursiva\\*`",
+      "funciona con todos los signos de puntuación ASCII"
+     ],
+     [
+      "Bloque de código con sangría",
+      "sangra cada línea con cuatro espacios",
+      "mejor usar bloques de código delimitados"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Extensiones de GitHub Flavored Markdown",
+   "paragraphs": [
+    "GFM es un superconjunto de CommonMark. GitHub, muchos generadores de sitios estáticos y la mayoría de editores de Markdown admiten estas extensiones. Las notas al pie funcionan en GitHub y en muchos editores, pero no forman parte de la especificación GFM, así que el soporte varía. Las tablas tienen más reglas de las que caben en una fila. La alineación, cómo escapar | y los saltos de línea se explican en [cómo hacer tablas en Markdown](guide:markdown-tables)."
+   ],
+   "table": {
+    "head": [
+     "Elemento",
+     "Sintaxis",
+     "Nota"
+    ],
+    "rows": [
+     [
+      "Tabla",
+      "`| A | B |`",
+      "fila de encabezado y luego una fila como | --- | --- |"
+     ],
+     [
+      "Lista de tareas",
+      "`- [ ] pendiente`",
+      "`- [x] hecho`"
+     ],
+     [
+      "Tachado",
+      "`~~texto~~`",
+      "GFM también acepta una sola virgulilla"
+     ],
+     [
+      "Enlace automático de URL sueltas",
+      "`www.example.com`",
+      "`https://example.com`"
+     ],
+     [
+      "Nota al pie (GitHub, no está en la especificación GFM)",
+      "`Texto[^1]`",
+      "`[^1]: La nota.`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Bloques de código",
+   "paragraphs": [
+    "Para código de varias líneas, pon tres comillas invertidas en una línea propia antes y después del código. La palabra después de las comillas de apertura es el lenguaje; muchos renderizadores la usan para el resaltado de sintaxis. Tres virgulillas (~~~) funcionan igual."
+   ],
+   "code": "```python\ndef saludar(nombre):\n    return f\"Hola, {nombre}\"\n```"
+  },
+  {
+   "h2": "Listas anidadas y listas de tareas",
+   "paragraphs": [
+    "Un elemento anidado debe sangrarse hasta donde empieza el texto de su elemento padre: dos espacios bajo «- Elemento», tres bajo «1. Elemento». Los números de una lista ordenada no tienen por qué ser correlativos; el renderizador cuenta a partir del primero."
+   ],
+   "code": "- Fruta\n  - Manzana\n  - Pera\n1. Primer paso\n   1. Subpaso\n\n- [x] Escribir el borrador\n- [ ] Revisar"
+  },
+  {
+   "h2": "Títulos alternativos",
+   "paragraphs": [
+    "CommonMark también acepta títulos «setext», subrayados con signos igual o guiones. Solo sirven para los niveles 1 y 2."
+   ],
+   "code": "Título 1\n=========\n\nTítulo 2\n---------"
+  },
+  {
+   "h2": "Trampas habituales",
+   "list": [
+    "--- justo debajo de una línea de texto convierte esa línea en un título. Deja una línea en blanco encima de una línea horizontal.",
+    "Un salto de línea simple dentro de un párrafo se muestra como un espacio. Termina la línea con dos espacios o una barra invertida, o deja una línea en blanco para empezar un párrafo nuevo.",
+    "Deja una línea en blanco entre bloques como párrafos, listas, tablas y bloques de código. Siempre es válido y evita sorpresas en renderizadores más estrictos.",
+    "CommonMark permite HTML en bruto, pero muchas apps y webs lo filtran por seguridad.",
+    "Para mostrar un *, _, # o [ literal, ponle delante una barra invertida."
+   ]
+  },
+  {
+   "h2": "Ver el resultado mientras escribes",
+   "paragraphs": [
+    "Markdown Editor resalta títulos, negrita, cursiva, código, enlaces, listas y citas mientras escribes, y su barra de formato sobre el teclado inserta títulos, listas, casillas de verificación, enlaces, código, citas, tablas e imágenes con un toque. Un toque en el ojo abre la vista previa con tablas, casillas, listas anidadas, bloques de código e imágenes; en el iPad, el texto y la vista previa están uno al lado del otro (más en [escribir Markdown en el iPhone y el iPad](guide:markdown-on-iphone)). Con Markdown Editor Pro puedes exportar un documento como PDF o HTML con formato."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo pongo texto en negrita y cursiva en Markdown?",
+   "a": "Usa **negrita** para negrita, *cursiva* para cursiva y ***texto*** para ambas. Los guiones bajos (__negrita__, _cursiva_) también funcionan, pero no dentro de palabras."
+  },
+  {
+   "q": "¿Qué diferencia hay entre CommonMark y GitHub Flavored Markdown?",
+   "a": "CommonMark es una especificación precisa de la sintaxis básica de Markdown. GitHub Flavored Markdown se basa en ella y añade tablas, listas de tareas, tachado y enlaces automáticos para URL sueltas."
+  },
+  {
+   "q": "¿Cómo empiezo una línea nueva sin crear un párrafo nuevo?",
+   "a": "Termina la línea con dos espacios o con una barra invertida. Un salto de línea normal se muestra como un espacio, y una línea en blanco empieza un párrafo nuevo."
+  },
+  {
+   "q": "¿Cómo subrayo texto en Markdown?",
+   "a": "Markdown no tiene sintaxis para subrayar; _texto_ es cursiva, no subrayado. Donde se permite HTML, funciona <u>texto</u>. Además, el subrayado se confunde fácilmente con los enlaces, así que la negrita suele ser mejor opción."
+  },
+  {
+   "q": "¿Cómo escribo un comentario en Markdown?",
+   "a": "No existe una sintaxis propia para comentarios. Donde se permite HTML, <!-- comentario --> oculta el texto en el resultado. Un truco habitual que no necesita HTML es una referencia de enlace sin usar, como [//]: # (comentario)."
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Se connecter à PostgreSQL sur iPhone : Neon, RDS, serveur</title>
+<meta name="description" content="Connectez-vous à PostgreSQL depuis votre iPhone ou iPad : format d’URL, sslmode, pare-feu et listes d’accès pour Neon, AWS RDS et votre serveur, erreurs.">
+<link rel="canonical" href="https://jlauapps.com/fr/guides/connexion-postgresql-iphone/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/connect-postgresql-iphone/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/postgresql-iphone-verbinden/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/conectar-postgresql-iphone/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/connexion-postgresql-iphone/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/connect-postgresql-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/connect-postgresql-iphone/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Se connecter à PostgreSQL sur iPhone : Neon, RDS, serveur">
+<meta property="og:description" content="Connectez-vous à PostgreSQL depuis votre iPhone ou iPad : format d’URL, sslmode, pare-feu et listes d’accès pour Neon, AWS RDS et votre serveur, erreurs.">
+<meta property="og:url" content="https://jlauapps.com/fr/guides/connexion-postgresql-iphone/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-connect-postgresql-iphone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6842928753">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comment se connecter à une base PostgreSQL depuis votre iPhone", "description": "Connectez-vous à PostgreSQL depuis votre iPhone ou iPad : format d’URL, sslmode, pare-feu et listes d’accès pour Neon, AWS RDS et votre serveur, erreurs.", "inLanguage": "fr", "datePublished": "2026-11-09", "dateModified": "2026-12-11", "mainEntityOfPage": "https://jlauapps.com/fr/guides/connexion-postgresql-iphone/", "image": "https://jlauapps.com/assets/apps/dbeditor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "DB Editor", "url": "https://jlauapps.com/fr/dbeditor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Comment se connecter à une base PostgreSQL depuis votre iPhone", "item": "https://jlauapps.com/fr/guides/connexion-postgresql-iphone/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment se connecter à PostgreSQL depuis un iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Installez un client Postgres comme DB Editor, collez votre URL de connexion (postgresql://user:password@host:5432/database?sslmode=require) ou remplissez les champs, et vérifiez que le pare-feu du serveur laisse passer votre téléphone."}}, {"@type": "Question", "name": "Quel est le port PostgreSQL par défaut ?", "acceptedAnswer": {"@type": "Answer", "text": "5432. Certains fournisseurs utilisent d’autres ports, comme 25060 chez DigitalOcean ou un port de proxy personnalisé chez Railway : copiez donc le port indiqué par votre fournisseur."}}, {"@type": "Question", "name": "Quel sslmode utiliser ?", "acceptedAnswer": {"@type": "Answer", "text": "Au moins require, qui chiffre la connexion. verify-full vérifie en plus le certificat et le nom d’hôte ; pour AWS RDS ou Supabase, il vous faut pour cela leur certificat d’AC."}}, {"@type": "Question", "name": "Pourquoi ma connexion expire-t-elle (timeout) ?", "acceptedAnswer": {"@type": "Answer", "text": "Un timeout signifie presque toujours qu’un pare-feu ou un groupe de sécurité bloque le trafic. Autorisez votre adresse IP actuelle ou connectez-vous via un tunnel SSH."}}, {"@type": "Question", "name": "Que signifie « no pg_hba.conf entry for host » ?", "acceptedAnswer": {"@type": "Answer", "text": "Le serveur n’a aucune règle qui autorise votre adresse, votre utilisateur et votre base. Si le message se termine par « SSL off », le serveur exige TLS : indiquez sslmode=require. Sinon, ajoutez une ligne hostssl correspondante dans pg_hba.conf."}}, {"@type": "Question", "name": "Puis-je utiliser Neon depuis mon iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Copiez la chaîne depuis la fenêtre Connect de Neon et collez-la dans DB Editor. Après quelques minutes d’inactivité, le compute se met en veille : la première requête peut prendre un peu plus de temps."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#3b82f6">
+<header class="topbar">
+  <a class="brand" href="/fr/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/fr/#apps">Apps</a>
+    <a href="/fr/guides/">Guides</a>
+    <a href="/fr/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Langue: Français"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Français</span></summary><ul><li><a href="/guides/connect-postgresql-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/postgresql-iphone-verbinden/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/conectar-postgresql-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/connexion-postgresql-iphone/" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/ja/guides/connect-postgresql-iphone/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/fr/">JL Apps</a> › <a href="/fr/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides pour DB Editor</p>
+    <h1>Comment se connecter à une base PostgreSQL depuis votre iPhone</h1>
+    <div class="guide-intro"><p>Pour vous connecter à PostgreSQL depuis un iPhone, il vous faut une app cliente Postgres et cinq valeurs : hôte, port (en général 5432), base de données, utilisateur et mot de passe, souvent réunis dans une URL comme postgresql://user:password@host:5432/database?sslmode=require. Le serveur doit être joignable depuis Internet : son pare-feu ou sa liste d’accès autorisés doit laisser passer votre téléphone, et la connexion doit passer par TLS.</p><p><a class="app-mention" href="/fr/dbeditor/">DB Editor</a>: Base de données SQL accepte l’URL complète d’un simple collage et propose des modèles pour Neon, AWS RDS, Supabase, PlanetScale, Railway et DigitalOcean. Ce guide explique l’URL, les valeurs de sslmode, ce qu’il faut ouvrir dans le pare-feu pour Neon, RDS et votre propre serveur, et ce que signifient les messages d’erreur habituels, à jour en décembre 2026.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <div><p class="kicker">L’app qu’il vous faut</p><a class="name" href="/fr/dbeditor/">DB Editor: Base de données SQL</a><p>PostgreSQL, MySQL et SQLite</p></div>
+      <a class="store-badge" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+    </div>
+    <section><h2>L’URL de connexion PostgreSQL</h2><p>La bibliothèque cliente de PostgreSQL définit l’URL ainsi : postgresql://[user[:password]@][host][:port][/dbname][?param=value&amp;…]. postgres:// fonctionne aussi. Si le mot de passe contient des caractères comme @, : ou /, ils doivent être encodés en pourcentage ; notre guide sur la <a href="/fr/guides/chaine-de-connexion-base-de-donnees/">chaîne de connexion</a> montre comment faire. Exemples typiques :</p><pre><code>postgresql://user:password@host:5432/database?sslmode=require
+
+# Neon (pooled)
+postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&amp;channel_binding=require
+
+# AWS RDS
+postgresql://postgres:secret@mydb.abc123xyz.eu-central-1.rds.amazonaws.com:5432/postgres?sslmode=require
+
+# Votre propre serveur
+postgresql://app:secret@db.example.com:5432/shop?sslmode=require</code></pre></section><section><h2>sslmode : quelle valeur choisir</h2><p>sslmode détermine si la connexion est chiffrée et si le certificat du serveur est vérifié. La valeur par défaut de libpq est prefer : elle tente TLS mais se rabat sans prévenir sur une connexion non chiffrée. Sur Internet, utilisez require ou plus strict.</p><div class="table-wrap"><table><thead><tr><th>sslmode</th><th>Chiffré</th><th>Certificat vérifié</th><th>À utiliser pour</th></tr></thead><tbody><tr><td><code>disable</code></td><td>Non</td><td>Non</td><td>Tests en local uniquement</td></tr><tr><td><code>prefer</code></td><td>Si le serveur le propose</td><td>Non</td><td>À éviter sur Internet</td></tr><tr><td><code>require</code></td><td>Oui</td><td>Non</td><td>Le minimum habituel</td></tr><tr><td><code>verify-ca</code></td><td>Oui</td><td>Émetteur seulement</td><td>Quand le nom d’hôte ne correspond pas</td></tr><tr><td><code>verify-full</code></td><td>Oui</td><td>Émetteur et nom d’hôte</td><td>Le choix le plus sûr</td></tr></tbody></table></div></section><section><h2>Certificats pour verify-full</h2><p>Pour vérifier, le client a besoin de l’autorité de certification qui a signé le certificat du serveur. Neon utilise des certificats reconnus publiquement. AWS RDS et Supabase utilisent leurs propres AC : pour RDS, téléchargez le bundle de certificats global d’AWS ; pour Supabase, le certificat dans les réglages de base de données de votre projet. Dans DB Editor, coller une URL avec sslmode=require sélectionne Chiffrer uniquement, verify-ca ou verify-full sélectionne Vérifier le certificat, et vous pouvez coller un certificat racine PEM pour les fournisseurs qui ont leur propre AC.</p></section><section><h2>Neon</h2><p>Dans la console Neon, cliquez sur Connect, choisissez la branche, la base et le rôle, puis copiez la chaîne. L’hôte commence par ep- ; avec le connection pooling activé, il contient -pooler, ce qui convient très bien à une app cliente. Neon exige TLS pour toute connexion et ses chaînes contiennent sslmode=require et channel_binding=require : collez l’URL telle quelle. Par défaut, et toujours sur l’offre gratuite, un compute se met en veille après 5 minutes d’inactivité et se réveille en quelques centaines de millisecondes à la requête suivante ; la première connexion après une pause peut donc prendre un peu plus de temps.</p></section><a class="guide-strip" href="/fr/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Le faire avec DB Editor</span><b>En savoir plus →</b></a><section><h2>AWS RDS</h2><p>Le point de terminaison et le port se trouvent dans l’onglet Connectivity &amp; security de votre instance, le nom de l’utilisateur principal sous Configuration. Deux conditions doivent être remplies pour qu’un téléphone se connecte : l’instance est réglée sur Publicly accessible, et son groupe de sécurité a une règle entrante pour le port 5432 depuis votre adresse IP. L’adresse de votre téléphone change entre le Wi-Fi et le réseau mobile, si bien qu’une règle pour une seule IP casse vite ; un tunnel SSH via un serveur dans le VPC est la voie la plus stable. Pour RDS for PostgreSQL 15 et versions ultérieures, rds.force_ssl est activé par défaut : les connexions non chiffrées sont refusées.</p></section><section><h2>Votre propre serveur</h2><p>Une installation neuve de PostgreSQL n’écoute en général que sur localhost. Trois endroits décident si vous entrez : listen_addresses dans postgresql.conf, une ligne correspondante dans pg_hba.conf et votre pare-feu, qui doit autoriser le port 5432. Redémarrez PostgreSQL après avoir modifié listen_addresses ou ssl ; un rechargement (reload) suffit pour pg_hba.conf.</p><pre><code># postgresql.conf
+listen_addresses = &#x27;*&#x27;
+ssl = on
+
+# pg_hba.conf : TLS uniquement, cette adresse uniquement, mot de passe via SCRAM
+# TYPE    DATABASE  USER  ADDRESS          METHOD
+hostssl   shop      app   203.0.113.7/32   scram-sha-256</code></pre><ul><li>Gardez la plage d’adresses aussi étroite que possible. 0.0.0.0/0 ouvre le port à tout Internet.</li><li>Encore plus sûr : laissez Postgres sur localhost et accédez-y par un <a href="/fr/guides/tunnel-ssh-base-de-donnees/">tunnel SSH</a>, ainsi seul le port 22 est ouvert.</li></ul></section><section><h2>Erreurs courantes et leur signification</h2><div class="table-wrap"><table><thead><tr><th>Message</th><th>Cause habituelle</th><th>Solution</th></tr></thead><tbody><tr><td>could not translate host name</td><td>Faute de frappe dans l’hôte ou pas de DNS</td><td>Recopiez l’hôte ; vérifiez le réseau</td></tr><tr><td>Connection refused</td><td>Rien n’écoute sur ce port</td><td>Vérifiez le port, listen_addresses et que le serveur tourne</td></tr><tr><td>timeout</td><td>Le pare-feu ou le groupe de sécurité bloque le trafic</td><td>Autorisez votre IP ou utilisez un tunnel SSH</td></tr><tr><td>no pg_hba.conf entry for host … SSL off</td><td>TLS est désactivé, mais le serveur l’exige</td><td>Indiquez sslmode=require</td></tr><tr><td>no pg_hba.conf entry for host …</td><td>Votre IP, utilisateur ou base n’est pas autorisé</td><td>Ajoutez une ligne hostssl et rechargez</td></tr><tr><td>password authentication failed for user</td><td>Mauvais utilisateur ou mot de passe</td><td>Vérifiez les deux ; encodez les caractères spéciaux en pourcentage</td></tr><tr><td>database … does not exist</td><td>Mauvais nom de base</td><td>Prenez le nom donné par le fournisseur, par ex. neondb ou postgres</td></tr><tr><td>too many clients already</td><td>Limite de connexions atteinte</td><td>Utilisez le pooler du fournisseur</td></tr></tbody></table></div></section><section><h2>Se connecter dans DB Editor</h2><p>Créez une nouvelle connexion, choisissez un modèle cloud ou « Connexion depuis une URL » et collez votre chaîne. DB Editor lit l’hôte, le port, l’utilisateur, le mot de passe, la base et sslmode, stocke le mot de passe dans le trousseau et vous laisse choisir où il est conservé : trousseau iCloud, cet appareil uniquement, ou Face ID à chaque connexion. Réglez l’environnement sur production pour votre base en ligne : DB Editor l’ouvre alors en lecture seule avec un cadre rouge. Touchez Tester la connexion pour obtenir un message clair en cas de problème.</p><p>Une fois connecté, vous parcourez les tables, lancez du SQL avec suggestions et plans d’exécution, modifiez des lignes avec un aperçu du SQL généré et consultez le diagramme ER. Les tunnels SSH avec clés, les connexions illimitées, les graphiques et tableaux de bord, l’export des résultats et la synchronisation iCloud font partie de DB Editor Pro. Vous utilisez Supabase ? Lisez notre <a href="/fr/guides/supabase-sur-iphone/">guide Supabase</a> pour les détails du pooler. Vous comparez des apps ? Voyez le <a href="/fr/guides/meilleur-client-sql-iphone/">comparatif des clients SQL</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">L’app qu’il vous faut</p>
+        <h2><a href="/fr/dbeditor/">DB Editor: Base de données SQL</a></h2>
+        <p>Vos bases de données en poche : parcourez et modifiez vos tables, lancez du SQL, avec diagrammes ER, graphiques et widgets. Pour Supabase, Neon, AWS RDS…</p>
+        <a class="store-badge" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+        <a class="text-link" href="/fr/dbeditor/">En savoir plus →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Questions fréquentes</h2><div class="faq-list"><details><summary>Comment se connecter à PostgreSQL depuis un iPhone ?</summary><p>Installez un client Postgres comme DB Editor, collez votre URL de connexion (postgresql://user:password@host:5432/database?sslmode=require) ou remplissez les champs, et vérifiez que le pare-feu du serveur laisse passer votre téléphone.</p></details><details><summary>Quel est le port PostgreSQL par défaut ?</summary><p>5432. Certains fournisseurs utilisent d’autres ports, comme 25060 chez DigitalOcean ou un port de proxy personnalisé chez Railway : copiez donc le port indiqué par votre fournisseur.</p></details><details><summary>Quel sslmode utiliser ?</summary><p>Au moins require, qui chiffre la connexion. verify-full vérifie en plus le certificat et le nom d’hôte ; pour AWS RDS ou Supabase, il vous faut pour cela leur certificat d’AC.</p></details><details><summary>Pourquoi ma connexion expire-t-elle (timeout) ?</summary><p>Un timeout signifie presque toujours qu’un pare-feu ou un groupe de sécurité bloque le trafic. Autorisez votre adresse IP actuelle ou connectez-vous via un tunnel SSH.</p></details><details><summary>Que signifie « no pg_hba.conf entry for host » ?</summary><p>Le serveur n’a aucune règle qui autorise votre adresse, votre utilisateur et votre base. Si le message se termine par « SSL off », le serveur exige TLS : indiquez sslmode=require. Sinon, ajoutez une ligne hostssl correspondante dans pg_hba.conf.</p></details><details><summary>Puis-je utiliser Neon depuis mon iPhone ?</summary><p>Oui. Copiez la chaîne depuis la fenêtre Connect de Neon et collez-la dans DB Editor. Après quelques minutes d’inactivité, le compute se met en veille : la première requête peut prendre un peu plus de temps.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="DB Editor">
+    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/fr/dbeditor/">DB Editor</a>
+    <p>PostgreSQL, MySQL et SQLite</p>
+    <a class="store-badge" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+    <span class="fine">Gratuit sur l’App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/supabase-sur-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Comment gérer votre base Supabase depuis iPhone, iPad et Mac</h3>
+  <p>Connectez-vous à votre base Postgres Supabase depuis iPhone, iPad ou Mac : où trouver la chaîne de connexion, direct ou pooler, SSL et accès en lecture seule.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/chaine-de-connexion-base-de-donnees/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Chaîne de connexion à une base de données : comment l’URL est construite</h3>
+  <p>La chaîne de connexion expliquée : format d’URL pour PostgreSQL, MySQL et SQLite, mots de passe avec caractères spéciaux encodés, paramètres, exemples.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/client-mysql-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>MySQL et MariaDB sur votre iPhone : se connecter, chiffrer, corriger les erreurs</h3>
+  <p>MySQL ou MariaDB sur iPhone et iPad : connexion à PlanetScale, AWS RDS et DigitalOcean, TLS avec ssl-mode et solutions aux erreurs les plus courantes.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/meilleur-client-sql-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Quel client SQL pour votre iPhone ? Huit apps comparées</h3>
+  <p>Les clients SQL pour iPhone et iPad comparés : DB Editor, TablePlus, SQLPro Studio, Supanator, MobileDB et d’autres. Bases, SSH, limites gratuites.</p>
+  <span class="more-link">Lire le guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener">
+  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>Gratuit sur l’App Store</small></span><em>Obtenir</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/fr/#contact">Contact</a><a href="/imprint/">Mentions légales</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

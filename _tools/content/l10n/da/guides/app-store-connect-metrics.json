@@ -1,0 +1,130 @@
+{
+ "source": "app-store-connect-metrics",
+ "app": "connect-insights",
+ "slug": "app-store-connect-tal-forklaret",
+ "title": "App Store Connect-tal: units, proceeds og konvertering",
+ "description": "Hvad betyder impressions, sidevisninger, konverteringsrate, units, redownloads, sales og proceeds i App Store Connect, og hvorfor er tallene forskellige?",
+ "h1": "App Store Connect-tal forklaret: units, proceeds og konverteringsrate",
+ "intro": "App Store Connect fordeler sine tal på Sales and Trends, App Analytics, Payments and Financial Reports, og mange af dem lyder ens. Kort sagt: impressions (visninger) og product page views (sidevisninger) viser, hvor tit din app blev set, konverteringsraten viser, hvor mange af dem der downloadede den, units tæller downloads første gang og køb, og proceeds er det, du faktisk tjener efter Apples kommission.\n\nDenne guide forklarer hvert af de centrale tal i detaljer, hvordan de hænger sammen, og hvorfor to skærme i App Store Connect kan vise forskellige tal for noget, der ligner det samme.",
+ "sections": [
+  {
+   "h2": "Tragten: fra visninger til downloads",
+   "paragraphs": [
+    "Impressions tæller, hvor tit din app er blevet set i App Store, fx i søgeresultater, på fanerne I dag, Spil eller Apps eller på din produktside, når den var synlig i mere end et sekund. App Store Connect viser også unikke visninger (unique impressions), som tæller hver enhed én gang om dagen.",
+    "Product page views tæller, hvor tit nogen har åbnet din produktside. Mange downloads sker helt uden en sidevisning, direkte fra Hent-knappen i søgeresultaterne, og derfor betyder dit appikon, navn, undertitel og de første skærmbilleder så meget. Hvordan du bruger navn og undertitel til søgning, står i guiden om [søgeord i App Store](guide:aso-keywords).",
+    "Konverteringsraten er downloads divideret med unikke visninger. Apple tæller både downloads første gang og redownloads med her. En separat konverteringsrate for produktsiden sammenligner downloads, der er startet på produktsiden, med unikke sidevisninger. Begge beregnes ud fra data i App Analytics."
+   ]
+  },
+  {
+   "h2": "Et hurtigt eksempel",
+   "paragraphs": [
+    "Tallene her er opdigtede og skal bare vise regnestykket. Sig, at din app på en måned havde 40.000 unikke visninger, 5.000 unikke sidevisninger, 1.500 downloads første gang og 300 redownloads, og at 900 downloads blev startet fra produktsiden."
+   ],
+   "table": {
+    "head": [
+     "Tal",
+     "Beregning",
+     "Resultat"
+    ],
+    "rows": [
+     [
+      "Downloads i alt",
+      "1.500 + 300",
+      "1.800"
+     ],
+     [
+      "Konverteringsrate",
+      "1.800 ÷ 40.000",
+      "4,5 %"
+     ],
+     [
+      "Konverteringsrate for produktsiden",
+      "900 ÷ 5.000",
+      "18 %"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Units, downloads første gang og redownloads",
+   "paragraphs": [
+    "Downloads første gang (first-time downloads) er downloads fra folk, der aldrig før har haft din app på deres konto. Redownloads er downloads fra folk, der har haft den før, fx efter at have slettet den, på en ny enhed eller efter gendannelse af en sikkerhedskopi. Opdateringer tælles for sig og tæller ikke som downloads.",
+    "App units i Sales and Trends tæller downloads første gang og køb af din app, ikke redownloads eller opdateringer. Total downloads i App Analytics lægger downloads første gang og redownloads sammen. Køb i appen tælles som deres egne units.",
+    "Så hvis nogen spørger, hvor mange downloads din app har haft, så afgør først, om du mener nye personer (downloads første gang) eller alle installationer fra App Store (downloads i alt)."
+   ]
+  },
+  {
+   "h2": "Sessioner, aktive enheder, sletninger og kilder til downloads",
+   "paragraphs": [
+    "App Analytics viser også, hvad der sker efter downloadet. Sessions tæller, hvor tit din app er blevet brugt i mindst to sekunder. Active devices tæller enheder med mindst én session i den valgte periode. Deletions tæller, hvor tit din app er blevet fjernet fra en enhed.",
+    "Tallene for brug omfatter kun folk, der har sagt ja til at dele analysedata med appudviklere, så læs dem som en tendens og ikke som et præcist antal. Dit reelle antal brugere er højere.",
+    "Kildetyperne (source types) viser, hvor downloads kom fra: søgning i App Store, browsing i App Store (fx fanen I dag, hitlister eller kategorier), henvisninger fra websider og apps og et par andre. En stor andel fra søgning betyder, at dine søgeord gør arbejdet; et hop i browsing betyder tit, at du er blevet fremhævet eller er steget på hitlisterne."
+   ]
+  },
+  {
+   "h2": "Sales og proceeds",
+   "paragraphs": [
+    "Sales er det beløb, kunderne har betalt for din app og køb i appen. Proceeds er det, du får efter Apples kommission og gældende skatter og afgifter, og det er tallet, der betyder noget for din indkomst. Viser din app også reklamer, kommer den indtægt oveni og rapporteres i AdMob med sine egne tal, fx [eCPM og RPM](guide:admob-metrics-explained).",
+    "Standardkommissionen er 30 %. Udviklere i App Store Small Business Program betaler 15 %. For abonnementer med automatisk fornyelse falder kommissionen til 15 %, når en abonnent har haft ét års betalt abonnement. I nogle regioner, fx EU, findes alternative forretningsvilkår med andre satser.",
+    "Eksempel med en opdigtet nettopris på 39 kr. efter moms: med 30 % kommission er dine proceeds ca. 27,30 kr., med 15 % ca. 33,15 kr."
+   ]
+  },
+  {
+   "h2": "Hvorfor tallene er forskellige fra skærm til skærm",
+   "paragraphs": [
+    "Sales and Trends, App Analytics og Payments har hver deres datakilde og timing, så små forskelle er normale."
+   ],
+   "list": [
+    "Forsinkelse: Sales and Trends viser som regel dagen før, mens App Analytics kan tage en dag eller to længere.",
+    "Definitioner: units i Sales and Trends er uden redownloads, total downloads i App Analytics er med.",
+    "Valuta: proceeds i rapporterne omregnes med andre kurser end din faktiske betaling, som bruger valutakursen på udbetalingstidspunktet.",
+    "Refusioner og justeringer dukker op senere og ændrer tidligere totaler i de økonomiske rapporter.",
+    "Betalinger følger Apples regnskabskalender, så en udbetaling passer ikke præcis til en kalendermåned."
+   ]
+  },
+  {
+   "h2": "Hvilket tal svarer på hvilket spørgsmål",
+   "paragraphs": [],
+   "list": [
+    "Virker min produktside i App Store? Konverteringsraten og konverteringsraten for produktsiden.",
+    "Får jeg nye brugere? Downloads første gang.",
+    "Kommer folk tilbage efter at have slettet appen? Redownloads.",
+    "Hvor meget har jeg tjent? Proceeds, ikke sales.",
+    "Kommer pengene fra nye kunder eller eksisterende abonnenter? Proceeds fordelt på nye abonnementer og fornyelser."
+   ]
+  },
+  {
+   "h2": "Se det hele i én app",
+   "paragraphs": [
+    "Connect Insights samler disse tal på iPhone, iPad, Mac og Apple Watch. Det gratis overblik viser downloads, indtægter, salg, aktive abonnementer, gratis prøveperioder og køb, sammenlignet med perioden eller året før, med dine bedste apps og lande. I appen betyder downloads downloads første gang, redownloads vises for sig, og indtægter er det, du tjener efter Apples kommission.",
+    "Med Connect Insights Pro får du App Store-analyse som sessioner, aktive enheder, sletninger og hvor dine downloads kommer fra, plus abonnementer live og udbetalinger pr. måned og valuta. Appen bruger din egen App Store Connect API-nøgle, som bliver i nøgleringen på din enhed."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Tæller app units redownloads med?",
+   "a": "Nej. App units i Sales and Trends tæller downloads første gang og køb. Redownloads og opdateringer er ikke med. Total downloads i App Analytics omfatter redownloads."
+  },
+  {
+   "q": "Hvad er forskellen på sales og proceeds?",
+   "a": "Sales er det, kunderne har betalt. Proceeds er det, du får efter Apples kommission og gældende skatter og afgifter."
+  },
+  {
+   "q": "Hvordan beregnes konverteringsraten i App Store?",
+   "a": "Det er downloads i alt, altså downloads første gang og redownloads, divideret med unikke visninger. En separat konverteringsrate for produktsiden bruger unikke sidevisninger."
+  },
+  {
+   "q": "Hvad er en god konverteringsrate i App Store?",
+   "a": "Der findes ikke ét godt tal. Det afhænger meget af kategori, pris og trafikkilde, og trafik fra søgning konverterer som regel meget bedre end trafik fra browsing. Sammenlign din egen rate over tid og med benchmarks for sammenlignelige apps (peer groups) i App Analytics i stedet for at jagte et tal fra et blogindlæg."
+  },
+  {
+   "q": "Hvornår udbetaler Apple proceeds?",
+   "a": "Apple betaler senest 45 dage efter udgangen af den regnskabsmåned, hvor salget skete, så længe dine bank- og skatteoplysninger er udfyldt, og din indtjening har nået minimumsbeløbet for udbetaling."
+  },
+  {
+   "q": "Hvorfor er mine tal i App Store Connect forskellige fra skærm til skærm?",
+   "a": "Sales and Trends, App Analytics og Payments bruger forskellige definitioner, datakilder, timing og valutakurser. Units er uden redownloads, mens total downloads er med, analysedata kommer senere, og refusioner ændrer tidligere totaler."
+  }
+ ]
+}

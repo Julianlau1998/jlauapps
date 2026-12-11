@@ -1,0 +1,128 @@
+{
+ "source": "python-for-school-ipad",
+ "app": "python-editor",
+ "slug": "python-for-school-ipad",
+ "title": "学校の授業でPythonをiPadで使う方法",
+ "description": "情報の授業でiPadからPythonを使う方法。アカウント不要の準備、オフラインでできること、授業でよく扱うテーマのコード例、課題の提出方法まで。",
+ "h1": "iPadで学校のPython：生徒と先生のためのガイド",
+ "intro": "iPadを使う学校は多く、情報の授業ではPythonもよく扱われます。この2つは相性が良い組み合わせです。独自のPythonインタプリタを持つアプリなら、生徒は何もインストールせず、アカウントも作らず、学校のWi-Fiに左右されることもなく、本物のPython 3のコードをiPadで書いて実行できます。\n\nこのガイドでは、授業での始め方、扱えるテーマとそのコード例、生徒の課題の提出方法、テストの前に先生が考えておきたいことを紹介します。",
+ "sections": [
+  {
+   "h2": "授業での準備：インストールもアカウントも不要",
+   "paragraphs": [
+    "iPadでは、パソコンのようにPythonをインストールすることはできません。その代わりに、アプリがPythonを持ってきます。Python Editorは、iPhone、iPad、Macの上でPython 3を直接実行し、アカウントも必要ありません。生徒はアプリを開けばすぐに始められます。",
+    "コードはiPad自体で動くので、Wi-Fiが遅くても授業は止まりません。Pythonの実行、numpy、matplotlib、turtleグラフィックス、サンプルはすべてオフラインで動きます。pandasなどの追加パッケージだけは、プログラムが最初にimportしたときに一度ダウンロードされ、その後は端末に残ります。使う予定があるなら、接続が安定しているときにクラスで一度importしておきましょう。コードの実行の基本は[iPhoneとiPadでPythonを実行する方法](guide:run-python-on-iphone)で解説しています。"
+   ],
+   "list": [
+    "無料：Pythonの実行、パッケージ、ノートブック、20のサンプル、プロジェクト、turtle、エラーのヒント。",
+    "pipもターミナルの設定もないので、最初の授業の前に設定することは何もありません。",
+    "課題の配布や回収などのクラス管理機能はアプリにはありません。それには学校でいつも使っているツールを使ってください。"
+   ]
+  },
+  {
+   "h2": "変数、入力、条件分岐",
+   "paragraphs": [
+    "最初の授業では、たいてい変数、input()、ifを扱います。Python Editorでは、input()はダイアログで答えを求め、print()はターミナルのようなコンソールに書き出すので、対話型のプログラムもパソコンと同じように動きます。"
+   ],
+   "code": "age = int(input(\"How old are you? \"))\n\nif age >= 18:\n    print(\"You are an adult.\")\nelif age >= 13:\n    print(\"You are a teenager.\")\nelse:\n    print(\"You are a child.\")\n\nprint(\"In ten years you will be\", age + 10)",
+   "list": [
+    "input()は常にテキストを返すので、int()で数値に変換します。",
+    "インデントで、どの行がどの分岐に属するかを示します。",
+    "数字の代わりに単語を入力するとValueErrorになります。エラーについて話すのにちょうどいいタイミングです。"
+   ]
+  },
+  {
+   "h2": "ループと関数",
+   "paragraphs": [
+    "多くの授業で時間をかけるのがループと関数です。この小さなプログラムは関数を定義し、ループの中で使って掛け算の表を表示します。"
+   ],
+   "code": "def times_table(n, up_to=10):\n    for i in range(1, up_to + 1):\n        print(f\"{i} x {n} = {i * n}\")\n\nnumber = int(input(\"Which table? \"))\ntimes_table(number)\n\ntotal = 0\ncount = 0\nwhile total < 100:\n    count += 1\n    total += count\nprint(f\"1 + 2 + ... + {count} = {total}\")",
+   "list": [
+    "range(1, up_to + 1)は1からup_toまで、up_toも含めて数えます。",
+    "whileループは条件が真の間ずっと繰り返します。",
+    "up_toや100という上限を変えてもう一度実行すれば、結果がどう変わるかを確かめられます。"
+   ]
+  },
+  {
+   "h2": "初心者向けのturtleグラフィックス",
+   "paragraphs": [
+    "turtleグラフィックスはループを目に見える形にしてくれるので、学校で人気があります。Python Editorでは、turtleモジュールがコンソールの中に1ステップずつアニメーションで描きます。onkeyやonclickなどのキーボードやクリックのイベントは発生しないので、ゲームより絵を描く用途に向いています。ほかのアイデアは[Pythonのturtleのサンプル](guide:python-turtle-examples)にあります。"
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(60):\n    t.pencolor(colors[i % len(colors)])\n    t.forward(i * 4)\n    t.left(91)\n\nturtle.done()"
+  },
+  {
+   "h2": "リスト、ファイル、データ",
+   "paragraphs": [
+    "授業が進むと、リストやデータの扱いに移ります。Python Editorではフォルダがそれぞれ1つのプロジェクトになり、ファイル一覧とタブが使え、プログラムは自分のファイルがあるフォルダで実行されます。つまりgrades.csvがスクリプトの隣にあれば、open(\"grades.csv\")で読み込め、自作のモジュールもimportできます。見出し行name,gradeと、Mia,2のような行を持つgrades.csvを、次のスクリプトの隣に置きましょう。"
+   ],
+   "code": "import csv\n\nwith open(\"grades.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ngrades = [int(row[\"grade\"]) for row in rows]\nprint(\"Students:\", len(grades))\nprint(\"Average:\", round(sum(grades) / len(grades), 2))\nprint(\"Best grade:\", min(grades))",
+   "list": [
+    "CSVやJSONを含め、プロジェクトのファイルは読み込めます。",
+    "open(\"out.txt\", \"w\")でプログラムが書き出したファイルは、フォルダには保存されず、プログラムの実行中にだけ存在します。",
+    "詳しくは[PythonでCSVとJSONを読み込む方法](guide:python-read-csv-json)へ。"
+   ]
+  },
+  {
+   "h2": "matplotlibでグラフを描く",
+   "paragraphs": [
+    "numpyとmatplotlibは内蔵されていて、オフラインで使えます。plt.show()でグラフが画像としてコンソールに表示されるので、生徒は自分のデータの結果をすぐに見られます。詳しくは[iPhoneでmatplotlibを使う方法](guide:matplotlib-on-iphone)をご覧ください。"
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nsubjects = [\"Math\", \"English\", \"Biology\", \"History\"]\nhours = [5, 4, 2, 3]\n\nplt.bar(subjects, hours, color=\"steelblue\")\nplt.title(\"Lessons per week\")\nplt.ylabel(\"Hours\")\nplt.show()"
+  },
+  {
+   "h2": "ワークシートにはノートブック",
+   "paragraphs": [
+    "Jupyterノートブック（.ipynb）はワークシートにぴったりです。説明や課題はMarkdownセルに、コードはコードセルに書き、生徒はそれを完成させて1つずつ実行します。セル同士で変数を共有するので、前の課題の続きとして次の課題を作れます。Python Editorはノートブックを開いて書けるので、先生が用意したものを、生徒が自分のコピーで進められます。pandasの表はプレーンテキストで表示されます。詳しくは[iPadでJupyterノートブックを使う方法](guide:jupyter-notebook-on-ipad)へ。"
+   ]
+  },
+  {
+   "h2": "課題の共有と提出",
+   "paragraphs": [
+    "Python Editorは本物のファイルを扱い、「ファイル」AppやiCloud Driveのファイルやフォルダもその場所のまま開けます。そのため、課題を共有する方法はいくつかあります。"
+   ],
+   "list": [
+    "「ファイル」Appから：.pyや.ipynbのファイルをAirDropで共有したり、学校のプラットフォームにアップロードしたりします。",
+    "「ファイル」AppやiCloud Driveの共有フォルダを、コピーせずにその場所のまま開きます。",
+    "Proなら：プロジェクト全体をZIPファイルで書き出したり、GitとGitHubでクローン、コミット、プッシュ、プルをしたりできます（[iPadでGitとGitHubを使う方法](guide:git-github-ipad)を参照）。"
+   ]
+  },
+  {
+   "h2": "入力のコツとキーボード",
+   "paragraphs": [
+    "画面に直接コードを打つのには、少し慣れが必要です。Python Editorは、コロンの後に自動でインデントし、括弧や引用符を閉じ、Python、math、random、turtle、numpyなどの名前を入力中に候補として出し、キーボードの上のバーにはTab、記号、if、for、def、class、try、with openなどのビルディングブロックが並びます。外付けキーボードならキーボードショートカットも使え、コードを書くうえではiPadがノートパソコンにかなり近づきます。"
+   ]
+  },
+  {
+   "h2": "テストや小テスト：先生が決めること",
+   "paragraphs": [
+    "テストで生徒がエディタを使ってよいか、どんな形で使うかは、先生と学校が決めることです。Python Editorはエラーの下にわかりやすい短いヒントを表示します。学習には役立ちますが、答えの一部を教えてしまうこともあります。Proでは、Python Editor AIがエラーを説明し、コードを書くこともできます。そうした手助けなしでテストを行うなら、ルールをはっきり決め、学校がすでに使っている端末の設定や試験用ツールを使ってください。アプリ自体に試験モードはありません。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPadでPythonを使うのに、生徒のアカウントは必要ですか？",
+   "a": "いいえ。Python Editorにアカウントは必要ありません。生徒はアプリを開けば、すぐにPython 3を書いて実行できます。"
+  },
+  {
+   "q": "授業中、インターネットなしでiPadのPythonは動きますか？",
+   "a": "はい。Python 3、numpy、matplotlib、turtleグラフィックスはiPad自体で動き、オフラインでも使えます。pandasなどの追加パッケージだけは、最初のimportでダウンロードするときに一度だけ接続が必要です。"
+  },
+  {
+   "q": "iPadでturtleは使えますか？",
+   "a": "はい。Python Editorでは、turtleモジュールがコンソールにアニメーションで描きます。onkeyやonclickなどのキーボードやクリックのイベントは発生しないので、ゲームより絵を描くのに向いています。"
+  },
+  {
+   "q": "生徒はPythonのファイルをどうやって提出しますか？",
+   "a": "本物のファイルなので、「ファイル」Appから、たとえばAirDropや学校のプラットフォームへのアップロードで共有できます。Proなら、プロジェクト全体をZIPファイルで書き出したり、GitHubにプッシュしたりできます。"
+  },
+  {
+   "q": "先生がアプリでクラスを管理できますか？",
+   "a": "いいえ。Python Editorには、課題の配布や回収などのクラス管理機能はありません。それには学校の既存のツールを使ってください。"
+  },
+  {
+   "q": "学校でPython Editorを無料で使えますか？",
+   "a": "はい。Pythonの実行、パッケージ、ノートブック、サンプル、プロジェクト、turtleは無料です。Proでは、AIアシスタント、GitとGitHub、iCloud同期、広告なしなどの機能が、月額または年額のサブスクリプションで加わります。"
+  }
+ ]
+}

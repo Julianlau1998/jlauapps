@@ -1,0 +1,140 @@
+{
+ "source": "python-projects-for-beginners",
+ "app": "python-editor",
+ "slug": "python-projecten-voor-beginners",
+ "title": "Python-projecten voor beginners: 8 kleine programma’s",
+ "description": "8 Python-projecten voor beginners met volledige code: raad het getal, steen-papier-schaar, rekenmachine, quiz, wachtwoordgenerator en meer. Begin meteen.",
+ "h1": "Python-projecten voor beginners: 8 kleine programma’s met volledige code",
+ "intro": "Lezen over lussen en lijsten brengt je maar tot een bepaald punt. Python leer je door kleine programma’s te schrijven die iets doen, ze kapot te maken en weer te repareren. Elk project hieronder past op één scherm, gebruikt alleen de standaardbibliotheek en leert je een of twee nieuwe ideeën.\n\nAlle projecten draaien in standaard Python 3 op een computer, en op een iPhone of iPad met een app als Python Editor, waar input() in een klein venster om je antwoord vraagt en het in de console toont. Heb je dat nog niet ingesteld, begin dan met [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone).",
+ "sections": [
+  {
+   "h2": "1. Raad het getal",
+   "paragraphs": [
+    "Het klassieke eerste project: de computer kiest een geheim getal en vertelt of je gok te hoog of te laag was. Het is kort, maar gebruikt al de meeste basisonderdelen."
+   ],
+   "code": "import random\n\ngeheim = random.randint(1, 100)\npogingen = 0\n\nprint(\"Ik denk aan een getal tussen 1 en 100.\")\nwhile True:\n    gok = int(input(\"Je gok: \"))\n    pogingen += 1\n    if gok < geheim:\n        print(\"Te laag.\")\n    elif gok > geheim:\n        print(\"Te hoog.\")\n    else:\n        print(f\"Goed! Je had {pogingen} pogingen nodig.\")\n        break",
+   "list": [
+    "random.randint(1, 100) kiest een heel getal, beide grenzen inbegrepen.",
+    "int() maakt van de tekst uit input() een getal.",
+    "while True met break herhaalt tot de gok goed is, en pogingen += 1 telt mee.",
+    "Probeer daarna: beperk het aantal gokken tot 7, of vang een ValueError op als iemand een woord typt."
+   ]
+  },
+  {
+   "h2": "2. Steen, papier, schaar",
+   "paragraphs": [
+    "Dit spel introduceert lijsten en dictionary’s. De dictionary verslaat zegt welke keuze van welke wint, zodat je geen lange reeks if-statements nodig hebt."
+   ],
+   "code": "import random\n\nkeuzes = [\"steen\", \"papier\", \"schaar\"]\nverslaat = {\"steen\": \"schaar\", \"papier\": \"steen\", \"schaar\": \"papier\"}\nstand = {\"jij\": 0, \"computer\": 0}\n\nwhile True:\n    speler = input(\"steen, papier of schaar (leeg om te stoppen): \").strip().lower()\n    if speler == \"\":\n        break\n    if speler not in keuzes:\n        print(\"Typ steen, papier of schaar.\")\n        continue\n    computer = random.choice(keuzes)\n    print(\"Computer:\", computer)\n    if speler == computer:\n        print(\"Gelijkspel.\")\n    elif verslaat[speler] == computer:\n        print(\"Jij wint deze ronde.\")\n        stand[\"jij\"] += 1\n    else:\n        print(\"De computer wint deze ronde.\")\n        stand[\"computer\"] += 1\n\nprint(f\"Eindstand: jij {stand['jij']}, computer {stand['computer']}\")",
+   "list": [
+    "random.choice() kiest één item uit een lijst.",
+    ".strip().lower() maakt van \"Steen \" en \"steen\" hetzelfde antwoord.",
+    "continue slaat de rest van de lus over en vraagt opnieuw.",
+    "Probeer daarna: voeg hagedis en Spock toe, met een lijst van wat elk verslaat."
+   ]
+  },
+  {
+   "h2": "3. Een eenvoudige rekenmachine",
+   "paragraphs": [
+    "Hier schrijf je je eigen functie en vang je fouten op. Typ een som zoals 7.5 / 3 met spaties tussen de delen (Python gebruikt een punt als decimaalteken). In plaats van te crashen bij verkeerde invoer vangt het programma de fout op en legt het uit wat het verwacht. Wat die fouten betekenen, lees je in [Python-foutmeldingen uitgelegd](guide:python-errors-explained)."
+   ],
+   "code": "def bereken(a, op, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    if op == \"/\":\n        return a / b\n    raise ValueError(f\"Onbekende operator: {op}\")\n\nwhile True:\n    regel = input(\"Som zoals 12 * 4 (leeg om te stoppen): \")\n    if regel == \"\":\n        break\n    try:\n        a, op, b = regel.split()\n        uitkomst = bereken(float(a), op, float(b))\n        print(\"=\", uitkomst)\n    except ValueError:\n        print(\"Typ een getal, een operator en een getal, gescheiden door spaties.\")\n    except ZeroDivisionError:\n        print(\"Je kunt niet door nul delen.\")",
+   "list": [
+    "def definieert een functie die een resultaat teruggeeft.",
+    "regel.split() knipt de tekst op bij de spaties; uitpakken in drie namen geeft een ValueError als het niet precies drie delen zijn.",
+    "try en except vangen ValueError en ZeroDivisionError op, zodat de lus blijft lopen."
+   ]
+  },
+  {
+   "h2": "4. Tafels oefenen",
+   "paragraphs": [
+    "Tien willekeurige keersommen en aan het eind een score. Een for-lus is het juiste gereedschap als je van tevoren weet hoe vaak iets moet gebeuren."
+   ],
+   "code": "import random\n\nrondes = 10\ngoed = 0\n\nfor i in range(1, rondes + 1):\n    a = random.randint(2, 10)\n    b = random.randint(2, 10)\n    antwoord = input(f\"Vraag {i}: {a} x {b} = \")\n    if antwoord.strip() == str(a * b):\n        print(\"Goed!\")\n        goed += 1\n    else:\n        print(f\"Net niet, het is {a * b}.\")\n\nprint(f\"Je had er {goed} van de {rondes} goed.\")",
+   "list": [
+    "range(1, rondes + 1) telt van 1 tot en met 10.",
+    "Door het antwoord te vergelijken met str(a * b) crasht het programma niet als iemand een woord typt.",
+    "Probeer daarna: meet de tijd met de module time, of vraag aan het eind elke foute som opnieuw."
+   ]
+  },
+  {
+   "h2": "5. Wachtwoordgenerator",
+   "paragraphs": [
+    "Een handig hulpmiddel in een paar regels. De module string levert kant-en-klare reeksen tekens, en de module secrets kiest daaruit op een manier die geschikt is voor wachtwoorden. random is bedoeld voor spelletjes, niet voor beveiliging."
+   ],
+   "code": "import secrets\nimport string\n\ndef maak_wachtwoord(lengte=16, symbolen=True):\n    alfabet = string.ascii_letters + string.digits\n    if symbolen:\n        alfabet += \"!@#$%&*?-_\"\n    return \"\".join(secrets.choice(alfabet) for _ in range(lengte))\n\nlengte = int(input(\"Lengte (leeg voor 16): \") or 16)\nfor _ in range(5):\n    print(maak_wachtwoord(lengte))",
+   "list": [
+    "\"\".join(...) plakt losse tekens aan elkaar tot één string.",
+    "Een standaardwaarde zoals lengte=16 maakt een parameter optioneel.",
+    "input(...) or 16 gebruikt 16 als de invoer leeg blijft."
+   ]
+  },
+  {
+   "h2": "6. Takenlijst in de console",
+   "paragraphs": [
+    "Een klein programma met een menu: taken toevoegen, tonen en afvinken. Een goede oefening om gegevens in een lijst bij te houden en invoer te controleren voordat je hem gebruikt.",
+    "De lijst staat in het geheugen en is weg als het programma stopt. Op een computer zou de volgende stap zijn om hem met json in een bestand op te slaan. In Python Editor kan je programma bestanden uit zijn map lezen, maar bestanden die het schrijft worden niet in de map opgeslagen. Ze bestaan alleen zolang het draait."
+   ],
+   "code": "taken = []\n\ndef toon():\n    if not taken:\n        print(\"Niets te doen.\")\n    for nummer, taak in enumerate(taken, start=1):\n        print(f\"{nummer}. {taak}\")\n\nwhile True:\n    opdracht = input(\"nieuw, klaar, lijst of stop: \").strip().lower()\n    if opdracht == \"nieuw\":\n        taken.append(input(\"Taak: \"))\n    elif opdracht == \"klaar\":\n        toon()\n        nummer = input(\"Nummer van de afgeronde taak: \")\n        if nummer.isdigit() and 1 <= int(nummer) <= len(taken):\n            print(\"Afgerond:\", taken.pop(int(nummer) - 1))\n        else:\n            print(\"Er is geen taak met dat nummer.\")\n    elif opdracht == \"lijst\":\n        toon()\n    elif opdracht == \"stop\":\n        break\n    else:\n        print(\"Onbekende opdracht.\")",
+   "list": [
+    "enumerate(taken, start=1) nummert de taken vanaf 1.",
+    "isdigit() controleert of de invoer een getal is voordat int() hem gebruikt.",
+    "pop() haalt een item weg en geeft het tegelijk terug."
+   ]
+  },
+  {
+   "h2": "7. Dobbelsimulator met statistiek",
+   "paragraphs": [
+    "Gooi 6000 keer met een dobbelsteen en tel hoe vaak elke kant boven komt. Elke kant zou ongeveer 1000 keer moeten vallen, en hoe vaker je gooit, hoe dichter de aandelen bij 16,7% komen."
+   ],
+   "code": "import random\nfrom collections import Counter\n\nworpen = 6000\ntelling = Counter(random.randint(1, 6) for _ in range(worpen))\n\nfor kant in range(1, 7):\n    aandeel = telling[kant] / worpen * 100\n    balk = \"#\" * round(aandeel)\n    print(f\"{kant}: {telling[kant]:5} ({aandeel:4.1f} %) {balk}\")",
+   "list": [
+    "Counter uit collections telt hoe vaak elke waarde voorkomt.",
+    "Het formaat :5 vult een getal aan tot vijf posities, :4.1f toont één decimaal.",
+    "\"#\" * 17 herhaalt een teken, zo maak je een eenvoudig staafdiagram in tekst.",
+    "Probeer daarna: gooi met twee dobbelstenen en tel de sommen van 2 tot 12. 7 komt het vaakst voor. Voor een echte grafiek, zie [matplotlib op de iPhone](guide:matplotlib-on-iphone)."
+   ]
+  },
+  {
+   "h2": "8. Priemgetallen",
+   "paragraphs": [
+    "Een getal is een priemgetal als het alleen deelbaar is door 1 en zichzelf. Je hoeft alleen delers te testen tot de wortel van het getal, daarom stopt de lus bij deler * deler <= n."
+   ],
+   "code": "def is_priem(n):\n    if n < 2:\n        return False\n    deler = 2\n    while deler * deler <= n:\n        if n % deler == 0:\n            return False\n        deler += 1\n    return True\n\ngrens = int(input(\"Toon priemgetallen tot en met: \"))\npriemgetallen = [n for n in range(2, grens + 1) if is_priem(n)]\nprint(priemgetallen)\nprint(f\"{len(priemgetallen)} priemgetallen tot en met {grens}\")",
+   "list": [
+    "Een functie die True of False teruggeeft, leest prettig in voorwaarden.",
+    "% geeft de rest; een rest van 0 betekent dat de deling precies uitkomt.",
+    "De list comprehension [n for n in ... if ...] bouwt een lijst in één regel."
+   ]
+  },
+  {
+   "h2": "Hoe je verder gaat",
+   "paragraphs": [
+    "Werken deze projecten, pas ze dan aan: nieuwe regels, meer vragen, een betere score. Combineer daarna wat je geleerd hebt met gegevens uit bestanden. [CSV en JSON lezen in Python](guide:python-read-csv-json) is een goede volgende stap.",
+    "Python Editor heeft 20 ingebouwde voorbeelden in zes onderwerpen: basis, spelletjes, getallen, turtle, data en grafieken, bestanden en klassen. Daar zitten raad het getal, steen-papier-schaar en priemgetallen bij, maar ook een kleurrijke turtle-spiraal, cijfers uit een CSV-bestand en een quiz uit JSON. Je opent ze via de voorbeelden in het menu voor nieuwe bestanden; elk voorbeeld wordt je eigen bestand om aan te passen."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wat is een goed eerste Python-project?",
+   "a": "Raad het getal. Het heeft maar een paar regels nodig, maar gebruikt variabelen, input(), een lus, voorwaarden en de module random. Dat is het meeste van wat je voor de andere projecten nodig hebt."
+  },
+  {
+   "q": "Hebben deze programma’s pakketten nodig?",
+   "a": "Nee. Alles hier gebruikt alleen de standaardbibliotheek van Python, zoals random, string, secrets en collections, dus het draait in elke Python 3."
+  },
+  {
+   "q": "Kan ik deze projecten op een iPhone of iPad doen?",
+   "a": "Ja. Python Editor draait Python 3 op het apparaat, ook offline, en input() vraagt in een klein venster om je antwoord en toont het in de console. De balk boven het toetsenbord heeft Tab, symbolen en bouwstenen zoals if, for en def."
+  },
+  {
+   "q": "Waarom crasht mijn programma als ik een woord typ in plaats van een getal?",
+   "a": "int() en float() geven een ValueError bij tekst die geen getal is. Vang die op met try en except, zoals de rekenmachine doet, of controleer de invoer eerst met isdigit(). Python Editor toont onder zulke fouten een korte, begrijpelijke uitleg."
+  },
+  {
+   "q": "Is Python Editor gratis?",
+   "a": "Ja. Python uitvoeren, de 20 voorbeelden, projecten, notebooks en de uitleg bij fouten zijn gratis. Pro voegt dingen toe zoals de AI-assistent Python Editor AI, iCloud-synchronisatie en geen advertenties, als maand- of jaarabonnement."
+  }
+ ]
+}

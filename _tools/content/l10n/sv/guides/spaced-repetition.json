@@ -1,0 +1,121 @@
+{
+ "source": "spaced-repetition",
+ "app": "cardfox",
+ "slug": "spaced-repetition",
+ "title": "Spaced repetition: så lär du dig glosor med FSRS",
+ "description": "Så fungerar spaced repetition: glömskekurvan, aktivt återkallande, vad Again, Hard, Good och Easy betyder och hur FSRS planerar. Plus en daglig rutin att testa.",
+ "h1": "Lär dig glosor med spaced repetition: så fungerar det (FSRS förklarat)",
+ "intro": "Spaced repetition, eller utspridd repetition, betyder att du repeterar varje ord precis innan du skulle glömma det, med uppehåll som blir längre varje gång du kommer ihåg: en dag, några dagar, en vecka och sedan veckor och månader. Tillsammans med att du förhör dig själv i stället för att läsa om är det det säkraste sättet att få glosor att sitta på lång sikt.\n\nDe flesta pluggar tvärtom: läser igenom listan några gånger kvällen före glosförhöret, klarar förhöret och har glömt hälften av orden en vecka senare. Det beror inte på bristande talang. Det är så minnet fungerar när du repeterar vid fel tillfällen. Den här guiden förklarar glömskekurvan, varför det är bättre att förhöra sig själv än att läsa om, vad betygsknapparna i flashcard-appar betyder och vad algoritmen FSRS tillför.",
+ "sections": [
+  {
+   "h2": "Glömskekurvan: därför försvinner nya ord",
+   "paragraphs": [
+    "På 1880-talet lärde sig den tyske psykologen Hermann Ebbinghaus listor med meningslösa stavelser utantill och mätte hur mycket han fortfarande kunde efter olika lång tid. Resultatet kallas glömskekurvan: minnet sjunker snabbt de första timmarna och dagarna efter inlärningen, sedan planar nedgången ut.",
+    "Den mer användbara delen av hans arbete är vad som händer när du repeterar. Varje gång du lyckas plocka fram något ur minnet blir kurvan flackare, så nästa repetition kan vänta längre. Ett ord som du har kommit ihåg flera gånger med allt längre mellanrum kan sitta i månader mellan repetitionerna. Det är hela principen bakom spaced repetition."
+   ]
+  },
+  {
+   "h2": "Spaced repetition och aktivt återkallande",
+   "paragraphs": [
+    "Spaced repetition svarar på frågan ”när ska jag repetera?”. Aktivt återkallande (active recall) svarar på ”hur ska jag repetera?”. Att läsa om en lista känns produktivt eftersom orden ser bekanta ut, men att känna igen ett ord är mycket lättare än att få fram det själv. Forskningen om testeffekten visar gång på gång att det stärker minnet mer att hämta ett svar ur minnet än att titta på det igen.",
+    "Flashcards förenar båda idéerna: du ser ena sidan, försöker komma ihåg den andra och kontrollerar först sedan. Därefter avgör ett schema när kortet kommer tillbaka."
+   ],
+   "list": [
+    "Titta på framsidan och säg eller skriv svaret innan du vänder kortet.",
+    "Var ärlig mot dig själv om du verkligen kunde det.",
+    "Låt schemat avgöra vilka kort som ska repeteras i stället för att gå igenom allt varje dag.",
+    "Öva i båda riktningarna på ord som du behöver kunna använda själv, inte bara känna igen."
+   ]
+  },
+  {
+   "h2": "Again, Hard, Good, Easy: vad knapparna betyder",
+   "paragraphs": [
+    "Många flashcard-appar ber dig betygsätta varje svar med fyra knappar. Betyget är inget omdöme om dig. Det är information som schemat använder för att planera nästa repetition."
+   ],
+   "table": {
+    "head": [
+     "Knapp",
+     "Använd den när",
+     "Vad som brukar hända"
+    ],
+    "rows": [
+     [
+      "Again (igen)",
+      "Du kom inte ihåg eller svarade fel",
+      "Kortet kommer tillbaka snart, ofta i samma pass"
+     ],
+     [
+      "Hard (svårt)",
+      "Du kunde det, men bara med verklig ansträngning",
+      "Ett kortare intervall än med Good"
+     ],
+     [
+      "Good (bra)",
+      "Du kom ihåg efter en normal stunds funderande",
+      "Standardintervallet, som växer med tiden"
+     ],
+     [
+      "Easy (lätt)",
+      "Du kunde det direkt",
+      "Ett märkbart längre intervall"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Vad FSRS är",
+   "paragraphs": [
+    "FSRS står för Free Spaced Repetition Scheduler. Det är en algoritm med öppen källkod för schemaläggning som har tagits fram i spaced repetition-communityn, och Anki lade till den som ett alternativ 2023. Äldre algoritmer, som SM-2-familjen som många appar har använt i årtionden, multiplicerar i stort sett ett intervall med en fast faktor. FSRS har i stället en liten modell av ditt minne för varje kort.",
+    "Modellen håller koll på hur svårt ett kort är för dig, hur stabilt minnet är (ungefär hur länge det håller innan du sannolikt glömmer) och den aktuella sannolikheten att du fortfarande kommer ihåg det. Efter varje svar uppdateras värdena, och nästa repetition planeras till den tidpunkt då sannolikheten att du minns väntas sjunka till en målnivå, ofta runt 90 procent. Modellens parametrar kan anpassas efter verkliga repetitionshistoriker, och därför anpassar den sig efter hur just du minns i stället för efter en formel som ska passa alla.",
+    "I praktiken betyder det färre onödiga repetitioner av ord du redan kan, och att orden som hela tiden glider undan kommer tillbaka snabbare. Cardfox schemalägger varje kort med FSRS, så dina svar Again/Hard/Good/Easy (eller ett svep) matas direkt in i den modellen."
+   ]
+  },
+  {
+   "h2": "En daglig rutin som fungerar",
+   "paragraphs": [
+    "Spaced repetition lönar sig bara om du är regelbunden. Korta pass varje dag slår långa pass en gång i veckan, eftersom schemat bygger på bestämda dagar."
+   ],
+   "list": [
+    "Repetera dagens kort först, varje dag. Det är den delen som håller de gamla orden vid liv.",
+    "Lägg till nya ord i små omgångar, till exempel ett kapitel i läroboken i taget, i stället för hundratals på en gång.",
+    "Hoppa inte över Again av stolthet. Det är när du ärligt markerar ett bortglömt ord som schemat blir rätt.",
+    "Om ett ord hela tiden sviktar, ändra kortet: lägg till en exempelmening, en bild eller ett minnesknep.",
+    "Räkna med fler repetitioner de första veckorna efter att du har lagt till många nya kort. Belastningen jämnar ut sig när intervallen växer."
+   ]
+  },
+  {
+   "h2": "Prov och deadlines",
+   "paragraphs": [
+    "Ren spaced repetition vet ingenting om ditt glosförhör på fredag. Om du har ett fast datum, börja så tidigt att varje ord hinner repeteras flera gånger innan dess, och lägg till nya kapitel i jämn takt. I Cardfox kan du ange ett provdatum för en kortlek, och appen tar hänsyn till det så att allt sitter till dess."
+   ]
+  },
+  {
+   "h2": "Kom i gång med Cardfox",
+   "paragraphs": [
+    "Cardfox är en app med flashcards för glosor till iPhone och iPad som schemalägger med FSRS. Du kan [skanna en sida i läroboken](guide:scan-vocabulary-from-textbook) för att skapa kort, lägga till egna eller [importera dem från en CSV- eller Anki-fil](guide:import-anki-csv), och sedan plugga genom att vända kort eller skriva svaret, i båda riktningarna. En påminnelse dyker bara upp de dagar du har kort att repetera. Om du vill testa metoden i den här guiden utan att ställa in något för hand är det en enkel startpunkt."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hur många nya ord ska jag lägga till per dag?",
+   "a": "Det finns inget universellt antal. Börja smått, till exempel 10 till 20 nya ord om dagen, och se hur många repetitioner som kommer tillbaka veckan efter. Om de dagliga repetitionerna tar längre tid än du hinner med, lägg till färre nya ord."
+  },
+  {
+   "q": "Hur långa är intervallen i spaced repetition?",
+   "a": "Det finns inget fast schema. Ett nytt ord kommer oftast tillbaka efter en dag, sedan efter några dagar, en vecka och senare efter veckor eller månader. Fasta planer som dag 1, 3, 7 och 14 är en enkel förenkling. Algoritmer som FSRS anpassar varje intervall efter hur väl du kan kortet."
+  },
+  {
+   "q": "Är FSRS bättre än den gamla algoritmen SM-2?",
+   "a": "FSRS togs fram för att planera repetitioner mer exakt genom att modellera varje korts svårighet och minnets stabilitet, vilket oftast ger färre repetitioner för samma inlärning. Metoden förutsätter fortfarande att du repeterar regelbundet och svarar ärligt."
+  },
+  {
+   "q": "Kan jag använda spaced repetition med papperskort?",
+   "a": "Ja. Den klassiska metoden är Leitnerlådan, som Sebastian Leitner beskrev på 1970-talet: ett kort flyttas till nästa fack när du kan det och tillbaka till det första när du inte kan det, och de senare facken repeteras mer sällan. En app tar helt enkelt över schemaläggningen."
+  },
+  {
+   "q": "Vad händer om jag missar några dagar?",
+   "a": "Korten som ska repeteras samlas på hög, men inget går förlorat. Beta av kön under några dagar och repetera de väntande korten innan du lägger till nya. En del ord kommer att behöva ett Again, och det är helt normalt."
+  }
+ ]
+}

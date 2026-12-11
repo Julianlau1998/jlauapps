@@ -1,0 +1,154 @@
+{
+ "source": "matplotlib-on-iphone",
+ "app": "python-editor",
+ "slug": "matplotlib-iphone",
+ "title": "matplotlib en iPhone y iPad: gráficas de Python sin conexión",
+ "description": "Crea gráficas con matplotlib en iPhone y iPad: líneas, barras, dispersión, histogramas, sectores y subplots con etiquetas, leyendas y colores, sin conexión.",
+ "h1": "matplotlib en iPhone y iPad: cómo hacer gráficas con Python",
+ "intro": "matplotlib es la biblioteca con la que se hacen la mayoría de las gráficas en Python, desde una línea rápida de mediciones hasta una cuadrícula de gráficos para un trabajo de clase. No necesitas un ordenador: con una app que ejecuta Python en el dispositivo, el mismo código funciona en un iPhone o un iPad, también sin wifi.\n\nEsta guía recorre los tipos de gráfica que más vas a usar (líneas, barras, dispersión, histograma y sectores), muestra cómo añadir títulos, etiquetas, leyendas y colores, junta varias gráficas en una sola figura y explica por qué plt.show() es la forma de ver tu resultado.",
+ "sections": [
+  {
+   "h2": "Cómo funciona matplotlib en un iPhone",
+   "paragraphs": [
+    "matplotlib normalmente abre una ventana o escribe un archivo de imagen. En un móvil no hay ventanas de escritorio, así que es la app la que tiene que mostrarte la gráfica.",
+    "En Python Editor, numpy y matplotlib vienen incluidos y funcionan sin conexión. Cuando tu programa llama a plt.show(), la gráfica aparece como imagen directamente en la consola, entre las líneas que imprime tu programa. Las gráficas que has creado pero no has mostrado de forma explícita aparecen al final de la ejecución. Si es la primera vez que ejecutas Python en el móvil, empieza por [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Una gráfica de líneas con etiquetas y leyenda",
+   "paragraphs": [
+    "La gráfica de líneas es la clásica para valores que cambian con el tiempo. Esta compara la temperatura media de dos ciudades durante seis meses."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nmonths = [\"Ene\", \"Feb\", \"Mar\", \"Abr\", \"May\", \"Jun\"]\nberlin = [1, 2, 6, 11, 15, 18]\nrome = [8, 9, 12, 15, 19, 23]\n\nplt.plot(months, berlin, marker=\"o\", color=\"tab:blue\", label=\"Berlín\")\nplt.plot(months, rome, marker=\"o\", color=\"tab:orange\", linestyle=\"--\", label=\"Roma\")\nplt.title(\"Temperatura media\")\nplt.xlabel(\"Mes\")\nplt.ylabel(\"°C\")\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.show()",
+   "list": [
+    "label= da nombre a una línea, y plt.legend() muestra esos nombres en un recuadro.",
+    "color= acepta nombres como \"tab:blue\" o \"red\" y valores hexadecimales como \"#C44E52\".",
+    "marker=\"o\" dibuja un punto en cada valor, y linestyle=\"--\" una línea discontinua.",
+    "alpha=0.3 aclara las líneas de la cuadrícula para que no compitan con los datos."
+   ]
+  },
+  {
+   "h2": "Gráficos de barras para categorías",
+   "paragraphs": [
+    "Cuando comparas cosas separadas en lugar de una evolución en el tiempo, las barras se leen mejor. plt.bar_label() escribe cada valor encima de su barra. Para nombres largos, plt.barh() dibuja las barras en horizontal."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nfruits = [\"Manzanas\", \"Plátanos\", \"Cerezas\", \"Dátiles\"]\nsold = [34, 27, 12, 8]\ncolors = [\"#4C72B0\", \"#DD8452\", \"#C44E52\", \"#8C613C\"]\n\nbars = plt.bar(fruits, sold, color=colors)\nplt.bar_label(bars)\nplt.title(\"Fruta vendida esta semana\")\nplt.ylabel(\"Unidades\")\nplt.show()"
+  },
+  {
+   "h2": "Diagramas de dispersión y una línea de tendencia con numpy",
+   "paragraphs": [
+    "Un diagrama de dispersión muestra si dos valores van de la mano. Aquí numpy crea datos de ejemplo: 50 alumnos, las horas que estudiaron y su nota en el examen, con algo de variación aleatoria. np.polyfit() ajusta una recta a los puntos."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nhours = rng.uniform(0, 10, 50)\nscore = 40 + 5 * hours + rng.normal(0, 6, 50)\n\nplt.scatter(hours, score, c=score, cmap=\"viridis\", s=40)\nplt.colorbar(label=\"Puntuación\")\n\nm, b = np.polyfit(hours, score, 1)\nx = np.linspace(0, 10, 100)\nplt.plot(x, m * x + b, color=\"black\", label=f\"Tendencia: {m:.1f} puntos por hora\")\n\nplt.xlabel(\"Horas de estudio\")\nplt.ylabel(\"Puntuación del examen\")\nplt.legend()\nplt.show()",
+   "list": [
+    "c=score colorea cada punto según su valor, y cmap elige la escala de colores.",
+    "s=40 fija el tamaño de los puntos.",
+    "La semilla fija 42 te da los mismos datos «aleatorios» en cada ejecución."
+   ]
+  },
+  {
+   "h2": "Histogramas: cómo se reparten los valores",
+   "paragraphs": [
+    "Un histograma cuenta cuántos valores caen en cada intervalo. bins fija cuántos intervalos hay; prueba con 10 y con 40 para ver la diferencia. La línea discontinua marca la media."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\nheights = rng.normal(172, 8, 500)\n\nplt.hist(heights, bins=20, color=\"tab:green\", edgecolor=\"white\")\nplt.axvline(heights.mean(), color=\"black\", linestyle=\"--\",\n            label=f\"Media: {heights.mean():.1f} cm\")\nplt.xlabel(\"Altura (cm)\")\nplt.ylabel(\"Número de personas\")\nplt.legend()\nplt.show()"
+  },
+  {
+   "h2": "Gráficos de sectores",
+   "paragraphs": [
+    "Los gráficos de sectores (o de tarta) muestran partes de un todo. Funcionan mejor con pocos sectores; con más de cinco o seis, un gráfico de barras suele ser más claro. autopct escribe el porcentaje en cada sector."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nlabels = [\"Alquiler\", \"Comida\", \"Transporte\", \"Ocio\", \"Ahorro\"]\namounts = [650, 300, 120, 150, 200]\n\nplt.pie(amounts, labels=labels, autopct=\"%1.0f%%\", startangle=90)\nplt.title(\"Presupuesto mensual\")\nplt.axis(\"equal\")\nplt.show()"
+  },
+  {
+   "h2": "Varias gráficas en una figura con subplots",
+   "paragraphs": [
+    "plt.subplots() crea una cuadrícula de gráficas. Cada una es un objeto axes en el que dibujas con las mismas funciones; los títulos y las etiquetas usan entonces set_title(), set_xlabel() y set_ylabel(). fig.tight_layout() evita que las etiquetas se solapen."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(7)\nx = np.linspace(0, 10, 200)\nfig, axes = plt.subplots(2, 2, figsize=(8, 6))\n\naxes[0, 0].plot(x, np.sin(x))\naxes[0, 0].set_title(\"Líneas\")\n\naxes[0, 1].bar([\"A\", \"B\", \"C\"], [3, 7, 5], color=\"tab:purple\")\naxes[0, 1].set_title(\"Barras\")\n\naxes[1, 0].scatter(x, np.cos(x) + rng.normal(0, 0.1, x.size), s=8)\naxes[1, 0].set_title(\"Dispersión\")\n\naxes[1, 1].hist(rng.normal(size=1000), bins=30)\naxes[1, 1].set_title(\"Histograma\")\n\nfig.tight_layout()\nplt.show()"
+  },
+  {
+   "h2": "Mostrar en lugar de guardar",
+   "paragraphs": [
+    "En el ordenador, muchos tutoriales terminan con plt.savefig(\"chart.png\"). En Python Editor, los archivos que escribe un programa se quedan en memoria durante la ejecución y no se guardan en tu carpeta. Así que plt.savefig() no deja ninguna imagen que puedas encontrar después. Usa plt.show() en su lugar: la gráfica aparece en la consola.",
+    "Leer datos funciona al revés: tu programa se ejecuta en la carpeta de su archivo, así que puede abrir un CSV o un JSON que esté al lado y representar lo que contiene. Cómo leer esos archivos lo tienes en [leer archivos CSV y JSON en Python](guide:python-read-csv-json), y para tablas más grandes está [pandas en el iPad](guide:pandas-on-ipad). Estas son las funciones que más vas a usar:"
+   ],
+   "table": {
+    "head": [
+     "Función",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "plt.plot(x, y)",
+      "Gráfica de líneas"
+     ],
+     [
+      "plt.bar(names, values) / plt.barh(...)",
+      "Barras verticales / horizontales"
+     ],
+     [
+      "plt.scatter(x, y)",
+      "Diagrama de dispersión"
+     ],
+     [
+      "plt.hist(values, bins=20)",
+      "Histograma"
+     ],
+     [
+      "plt.pie(values, labels=...)",
+      "Gráfico de sectores"
+     ],
+     [
+      "plt.title(), plt.xlabel(), plt.ylabel()",
+      "Título y etiquetas de los ejes"
+     ],
+     [
+      "plt.legend()",
+      "Recuadro con los nombres dados en label="
+     ],
+     [
+      "plt.subplots(rows, cols)",
+      "Varias gráficas en una figura"
+     ],
+     [
+      "plt.show()",
+      "Muestra la gráfica en la consola"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Consejos para crear gráficas en una pantalla táctil",
+   "paragraphs": [
+    "Python Editor te sugiere nombres mientras escribes, también para numpy y matplotlib, y cierra paréntesis y comillas por ti. Eso ayuda con todos los argumentos de una llamada a plot. Si quieres explicar tus gráficas paso a paso, un [notebook de Jupyter en el iPad](guide:jupyter-notebook-on-ipad) te permite ejecutar una celda cada vez y dejar cada gráfica junto a su código. Entre los ejemplos incluidos hay uno con datos y gráficas para empezar: menú Nuevo › Ejemplos… o «Ver ejemplos»."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿matplotlib funciona en el iPhone?",
+   "a": "Sí. En Python Editor, matplotlib y numpy vienen incluidos. plt.show() coloca la gráfica como imagen en la consola."
+  },
+  {
+   "q": "¿Necesito conexión a internet para hacer gráficas?",
+   "a": "No. numpy y matplotlib funcionan sin conexión en Python Editor. Solo otros paquetes, como pandas, se descargan una vez, la primera vez que los importas."
+  },
+  {
+   "q": "¿Por qué plt.savefig() no crea ningún archivo?",
+   "a": "En Python Editor, los archivos que escribe un programa se quedan en memoria durante la ejecución y no se guardan en tu carpeta. Usa plt.show() para ver la gráfica en la consola."
+  },
+  {
+   "q": "¿Y si se me olvida plt.show()?",
+   "a": "Las gráficas que has creado pero no has mostrado aparecen igualmente al final de la ejecución. Si llamas tú a plt.show(), decides en qué punto de la salida aparece cada gráfica."
+  },
+  {
+   "q": "¿Puedo hacer varias gráficas a la vez?",
+   "a": "Sí. Usa plt.subplots() para una cuadrícula en una sola figura, o llama a plt.show() después de cada gráfica para obtener varias imágenes seguidas."
+  },
+  {
+   "q": "¿Es gratis?",
+   "a": "Sí. Ejecutar Python, numpy, matplotlib, otros paquetes y notebooks es gratis en Python Editor. Pro añade funciones de comodidad como un asistente de IA, sincronización con iCloud y sin anuncios, con una suscripción mensual o anual."
+  }
+ ]
+}

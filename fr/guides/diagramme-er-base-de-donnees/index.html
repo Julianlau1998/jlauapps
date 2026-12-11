@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagramme ER d’une base de données : le créer et le lire</title>
+<meta name="description" content="Ce que montre un diagramme ER (tables, clés, relations, cardinalités), comment le générer depuis PostgreSQL, MySQL ou SQLite et comment bien le lire.">
+<link rel="canonical" href="https://jlauapps.com/fr/guides/diagramme-er-base-de-donnees/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/er-diagram-from-database/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/er-diagramm-erstellen/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/diagrama-er-desde-base-de-datos/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/diagramme-er-base-de-donnees/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/er-diagram-from-database/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/er-diagram-from-database/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagramme ER d’une base de données : le créer et le lire">
+<meta property="og:description" content="Ce que montre un diagramme ER (tables, clés, relations, cardinalités), comment le générer depuis PostgreSQL, MySQL ou SQLite et comment bien le lire.">
+<meta property="og:url" content="https://jlauapps.com/fr/guides/diagramme-er-base-de-donnees/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-er-diagram-from-database.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6842928753">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Diagramme ER : le générer depuis votre base existante et bien le lire", "description": "Ce que montre un diagramme ER (tables, clés, relations, cardinalités), comment le générer depuis PostgreSQL, MySQL ou SQLite et comment bien le lire.", "inLanguage": "fr", "datePublished": "2026-11-09", "dateModified": "2026-12-11", "mainEntityOfPage": "https://jlauapps.com/fr/guides/diagramme-er-base-de-donnees/", "image": "https://jlauapps.com/assets/apps/dbeditor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "DB Editor", "url": "https://jlauapps.com/fr/dbeditor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Diagramme ER : le générer depuis votre base existante et bien le lire", "item": "https://jlauapps.com/fr/guides/diagramme-er-base-de-donnees/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qu’est-ce qu’un diagramme ER ?", "acceptedAnswer": {"@type": "Answer", "text": "Un diagramme entité-association est une représentation visuelle d’un modèle de données. Pour une base de données, il montre les tables sous forme de boîtes avec leurs colonnes et leurs clés, et les relations entre tables sous forme de traits, avec des symboles qui indiquent combien de lignes de chaque côté peuvent être reliées."}}, {"@type": "Question", "name": "Comment créer un diagramme ER à partir d’une base existante ?", "acceptedAnswer": {"@type": "Answer", "text": "Connectez un outil qui lit le schéma, comme DB Editor sur iPhone, iPad ou Mac, et ouvrez sa vue diagramme ER. Il construit les traits à partir des contraintes de clés étrangères. Vous pouvez aussi lister les clés étrangères en SQL et les noter dans un format texte comme Mermaid."}}, {"@type": "Question", "name": "Que signifie le symbole patte de corbeau ?", "acceptedAnswer": {"@type": "Answer", "text": "La patte de corbeau à trois branches signifie plusieurs. Une barre signifie un et un cercle zéro. La marque la plus proche de la table indique le maximum, celle de l’intérieur le minimum : un cercle avec une patte de corbeau se lit donc zéro ou plusieurs."}}, {"@type": "Question", "name": "Pourquoi mon diagramme ER n’affiche-t-il aucune relation ?", "acceptedAnswer": {"@type": "Answer", "text": "Parce que la base n’a pas de contraintes de clés étrangères. Les outils de diagramme ne peuvent dessiner que les relations déclarées dans le schéma. Ajoutez les contraintes après avoir nettoyé les lignes orphelines, sinon les relations restent invisibles."}}, {"@type": "Question", "name": "Comment représenter une relation plusieurs à plusieurs ?", "acceptedAnswer": {"@type": "Answer", "text": "Avec une table de liaison qui contient deux clés étrangères, par exemple order_items avec order_id et product_id. Dans le diagramme, elle apparaît comme deux relations un à plusieurs qui se rejoignent dans la table de liaison."}}, {"@type": "Question", "name": "Quelle est la différence entre un diagramme ER et un schéma de base de données ?", "acceptedAnswer": {"@type": "Answer", "text": "Le schéma est la définition réelle dans la base : tables, colonnes, types, clés et contraintes. Le diagramme ER en est une vue visuelle centrée sur les tables et leurs relations, qui rend la structure plus facile à comprendre d’un coup d'œil."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#3b82f6">
+<header class="topbar">
+  <a class="brand" href="/fr/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/fr/#apps">Apps</a>
+    <a href="/fr/guides/">Guides</a>
+    <a href="/fr/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Langue: Français"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Français</span></summary><ul><li><a href="/guides/er-diagram-from-database/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/er-diagramm-erstellen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/diagrama-er-desde-base-de-datos/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/diagramme-er-base-de-donnees/" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/ja/guides/er-diagram-from-database/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/fr/">JL Apps</a> › <a href="/fr/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides pour DB Editor</p>
+    <h1>Diagramme ER : le générer depuis votre base existante et bien le lire</h1>
+    <div class="guide-intro"><p>Un diagramme ER (diagramme entité-association, ou entité-relation) représente les tables d’une base de données sous forme de boîtes, leurs colonnes avec clés primaires et étrangères, et des traits pour les relations entre elles. Les extrémités des traits indiquent la cardinalité, par exemple un client a zéro ou plusieurs commandes. Pour une base existante, inutile de le dessiner : un outil lit les clés étrangères dans le schéma et met le diagramme en page pour vous.</p><p><a class="app-mention" href="/fr/dbeditor/">DB Editor</a>: Base de données SQL le fait sur iPhone, iPad et Mac pour PostgreSQL, MySQL, MariaDB et SQLite. Ce guide explique la notation, montre comment extraire les relations de chaque base en SQL et comment lire le résultat sans deviner.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <div><p class="kicker">L’app qu’il vous faut</p><a class="name" href="/fr/dbeditor/">DB Editor: Base de données SQL</a><p>PostgreSQL, MySQL et SQLite</p></div>
+      <a class="store-badge" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+    </div>
+    <section><h2>Ce que montre un diagramme ER</h2><p>Les diagrammes ER viennent de la modélisation des données, où ils décrivent des entités (des choses comme des clients ou des produits), leurs attributs et les relations entre elles. Pour une base relationnelle, la correspondance est directe : chaque entité est une table, chaque attribut une colonne. En France, on les connaît aussi sous le nom de MCD, issu de la méthode Merise.</p><ul><li>Tables : une boîte par table, avec le nom de la table en en-tête.</li><li>Colonnes : listées dans la boîte, souvent avec leur type de données.</li><li>Clé primaire (PK) : la ou les colonnes qui identifient une ligne, en général id. DB Editor les marque d’un symbole de clé.</li><li>Clé étrangère (FK) : une colonne qui pointe vers la clé primaire d’une autre table, comme orders.customer_id.</li><li>Relations : des traits entre les tables, tracés à partir de chaque clé étrangère.</li><li>Cardinalité : des symboles aux extrémités des traits qui indiquent combien de lignes de chaque côté peuvent être reliées.</li></ul></section><section><h2>Cardinalités et notation « patte de corbeau »</h2><p>La notation la plus courante pour les diagrammes de bases de données est la patte de corbeau (crow’s foot). Chaque extrémité de trait porte deux marques : celle de l’intérieur donne le minimum, celle de l’extérieur le maximum. Une barre signifie un, un cercle zéro, et la patte à trois branches plusieurs. Un cercle suivi d’une patte de corbeau se lit donc zéro ou plusieurs.</p><p>Le caractère facultatif d’un côté dépend de la colonne de clé étrangère : si elle accepte NULL, une ligne peut exister sans partenaire, et la relation est facultative.</p><div class="table-wrap"><table><thead><tr><th>Relation</th><th>Exemple</th><th>Comment elle est construite</th></tr></thead><tbody><tr><td>Un à un (1:1)</td><td>user et user_profile</td><td>Clé étrangère avec contrainte UNIQUE, ou clé primaire qui est aussi clé étrangère</td></tr><tr><td>Un à plusieurs (1:n)</td><td>customer et orders</td><td>Clé étrangère du côté « plusieurs » : orders.customer_id</td></tr><tr><td>Plusieurs à plusieurs (n:m)</td><td>orders et products</td><td>Table de liaison order_items avec deux clés étrangères</td></tr><tr><td>Facultative</td><td>commande sans commercial</td><td>La colonne de clé étrangère accepte NULL</td></tr><tr><td>Obligatoire</td><td>une ligne de commande sans commande est impossible</td><td>La colonne de clé étrangère est NOT NULL</td></tr></tbody></table></div></section><section><h2>Un petit exemple en Mermaid</h2><p>Si vous voulez esquisser un diagramme à la main, pour un README ou une discussion de conception, Mermaid est un format texte pratique que GitHub et de nombreux éditeurs Markdown affichent sous forme de diagramme. Ici, un client passe zéro ou plusieurs commandes, chaque commande a au moins une ligne, et un produit peut apparaître dans zéro ou plusieurs lignes de commande. La table de liaison order_items résout la relation plusieurs à plusieurs entre commandes et produits.</p><pre><code>erDiagram
+    CUSTOMERS ||--o{ ORDERS : passe
+    ORDERS ||--|{ ORDER_ITEMS : contient
+    PRODUCTS ||--o{ ORDER_ITEMS : &quot;apparaît dans&quot;
+    CUSTOMERS {
+        int id PK
+        text email
+    }
+    ORDERS {
+        int id PK
+        int customer_id FK
+        numeric total
+    }</code></pre></section><a class="guide-strip" href="/fr/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Le faire avec DB Editor</span><b>En savoir plus →</b></a><section><h2>Comment lire un diagramme ER</h2><p>Un diagramme de 40 tables impressionne au premier abord. Le lire dans un ordre fixe aide :</p><ul><li>Commencez par la table centrale, en général celle qui a le plus de traits, comme users, customers ou orders.</li><li>Suivez un trait à la fois et lisez-le dans les deux sens : un client a plusieurs commandes, chaque commande appartient à exactement un client.</li><li>Regardez la marque intérieure : un cercle signifie facultatif, attendez-vous donc à des valeurs NULL et utilisez un LEFT JOIN quand vous interrogez à travers cette relation.</li><li>Repérez les tables de liaison : de petites tables avec deux clés étrangères et presque rien d’autre représentent une relation plusieurs à plusieurs.</li><li>Cherchez les tables sans traits. Ce sont soit des tables de référence, soit des journaux, soit des tables dont les relations n’ont jamais été déclarées comme clés étrangères.</li></ul></section><section><h2>Générer le diagramme depuis une base existante</h2><p>Tous les outils de diagramme, DB Editor compris, construisent les traits à partir des contraintes de clés étrangères du schéma. Vous pouvez les lister vous-même avec ces requêtes, ce qui permet aussi de vérifier ce qu’un outil va dessiner. La requête PostgreSQL passe par le catalogue système, car information_schema ne montre que les contraintes des tables dont votre rôle est propriétaire ou sur lesquelles il a un autre droit que SELECT.</p><pre><code>-- PostgreSQL : toutes les clés étrangères avec leur définition
+SELECT conrelid::regclass  AS table_name,
+       confrelid::regclass AS referenced_table,
+       pg_get_constraintdef(oid) AS definition
+FROM pg_constraint
+WHERE contype = &#x27;f&#x27;
+ORDER BY 1;
+
+-- MySQL et MariaDB : clés étrangères de la base courante
+SELECT table_name, column_name,
+       referenced_table_name, referenced_column_name
+FROM information_schema.key_column_usage
+WHERE table_schema = DATABASE()
+  AND referenced_table_name IS NOT NULL
+ORDER BY table_name;
+
+-- SQLite 3.16+ : clés étrangères de chaque table
+SELECT m.name AS table_name,
+       f.&quot;from&quot; AS column_name,
+       f.&quot;table&quot; AS referenced_table,
+       f.&quot;to&quot; AS referenced_column
+FROM sqlite_master AS m
+JOIN pragma_foreign_key_list(m.name) AS f
+WHERE m.type = &#x27;table&#x27;;</code></pre></section><section><h2>Quand les relations manquent</h2><p>Si le diagramme montre des boîtes sans traits, la base n’a probablement aucune contrainte de clé étrangère. Certains ORM et frameworks ne gardent les relations que dans le code de l’application, les tables MySQL sous l’ancien moteur MyISAM ne peuvent pas stocker de clés étrangères, et certaines équipes s’en passent volontairement. Dans SQLite, les contraintes sont stockées et dessinées, mais elles ne sont appliquées que si une connexion exécute PRAGMA foreign_keys = ON : les données peuvent donc contenir des références cassées.</p><p>Pour obtenir les traits, ajoutez les contraintes manquantes. Cherchez d’abord les lignes orphelines, sinon l’ALTER TABLE échoue. SQLite ne peut pas ajouter de clé étrangère à une table existante avec ALTER TABLE : il faut créer une nouvelle table avec la contrainte, copier les données et échanger les tables. Faites ce genre de changement de schéma dans une transaction et testez-le d’abord sur une copie, comme expliqué dans <a href="/fr/guides/modifier-base-de-production-sans-risque/">modifier une base de production sans risque</a>.</p><pre><code>-- 1. Trouver les orphelins : commandes dont le client n&#x27;existe pas
+SELECT o.id, o.customer_id
+FROM orders AS o
+LEFT JOIN customers AS c ON c.id = o.customer_id
+WHERE o.customer_id IS NOT NULL
+  AND c.id IS NULL;
+
+-- 2. Ajouter la contrainte (PostgreSQL, MySQL, MariaDB)
+ALTER TABLE orders
+  ADD CONSTRAINT orders_customer_fk
+  FOREIGN KEY (customer_id) REFERENCES customers (id);</code></pre></section><section><h2>Le diagramme ER dans DB Editor</h2><p>Dans DB Editor, vous ouvrez une connexion et passez au diagramme ER. L’app lit le schéma, dispose automatiquement toutes les tables et dessine chaque clé étrangère avec des extrémités en patte de corbeau ; les clés étrangères qui acceptent NULL sont dessinées comme facultatives. Vous zoomez à deux doigts, déplacez les tables à un meilleur endroit (la disposition est mémorisée), touchez une table pour mettre ses relations en évidence et utilisez le mode focus pour n’afficher qu’une table et ses voisines. Un filtre de schéma garde les grandes bases lisibles.</p><p>Consulter le diagramme est gratuit. L’exporter en PNG ou PDF, pour une documentation ou une pull request, fait partie de DB Editor Pro. Une fois que vous savez comment les tables sont reliées, les JOIN de notre <a href="/fr/guides/aide-memoire-sql/">aide-mémoire SQL</a> deviennent bien plus faciles à écrire. Pour essayer d’abord sur un fichier local, voyez <a href="/fr/guides/ouvrir-fichier-sqlite-iphone/">comment ouvrir un fichier SQLite sur iPhone</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">L’app qu’il vous faut</p>
+        <h2><a href="/fr/dbeditor/">DB Editor: Base de données SQL</a></h2>
+        <p>Vos bases de données en poche : parcourez et modifiez vos tables, lancez du SQL, avec diagrammes ER, graphiques et widgets. Pour Supabase, Neon, AWS RDS…</p>
+        <a class="store-badge" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+        <a class="text-link" href="/fr/dbeditor/">En savoir plus →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Questions fréquentes</h2><div class="faq-list"><details><summary>Qu’est-ce qu’un diagramme ER ?</summary><p>Un diagramme entité-association est une représentation visuelle d’un modèle de données. Pour une base de données, il montre les tables sous forme de boîtes avec leurs colonnes et leurs clés, et les relations entre tables sous forme de traits, avec des symboles qui indiquent combien de lignes de chaque côté peuvent être reliées.</p></details><details><summary>Comment créer un diagramme ER à partir d’une base existante ?</summary><p>Connectez un outil qui lit le schéma, comme DB Editor sur iPhone, iPad ou Mac, et ouvrez sa vue diagramme ER. Il construit les traits à partir des contraintes de clés étrangères. Vous pouvez aussi lister les clés étrangères en SQL et les noter dans un format texte comme Mermaid.</p></details><details><summary>Que signifie le symbole patte de corbeau ?</summary><p>La patte de corbeau à trois branches signifie plusieurs. Une barre signifie un et un cercle zéro. La marque la plus proche de la table indique le maximum, celle de l’intérieur le minimum : un cercle avec une patte de corbeau se lit donc zéro ou plusieurs.</p></details><details><summary>Pourquoi mon diagramme ER n’affiche-t-il aucune relation ?</summary><p>Parce que la base n’a pas de contraintes de clés étrangères. Les outils de diagramme ne peuvent dessiner que les relations déclarées dans le schéma. Ajoutez les contraintes après avoir nettoyé les lignes orphelines, sinon les relations restent invisibles.</p></details><details><summary>Comment représenter une relation plusieurs à plusieurs ?</summary><p>Avec une table de liaison qui contient deux clés étrangères, par exemple order_items avec order_id et product_id. Dans le diagramme, elle apparaît comme deux relations un à plusieurs qui se rejoignent dans la table de liaison.</p></details><details><summary>Quelle est la différence entre un diagramme ER et un schéma de base de données ?</summary><p>Le schéma est la définition réelle dans la base : tables, colonnes, types, clés et contraintes. Le diagramme ER en est une vue visuelle centrée sur les tables et leurs relations, qui rend la structure plus facile à comprendre d’un coup d&#x27;œil.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="DB Editor">
+    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/fr/dbeditor/">DB Editor</a>
+    <p>PostgreSQL, MySQL et SQLite</p>
+    <a class="store-badge" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+    <span class="fine">Gratuit sur l’App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/aide-memoire-sql/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Aide-mémoire SQL : les commandes essentielles et les différences entre PostgreSQL, MySQL et SQLite</h3>
+  <p>Aide-mémoire SQL avec exemples : SELECT, WHERE, JOIN, GROUP BY, INSERT, UPDATE, DELETE et transactions, et les différences entre PostgreSQL, MySQL, SQLite.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/modifier-base-de-production-sans-risque/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Comment modifier une base de données de production sans risque</h3>
+  <p>Modifier des données en production sans rien casser : sauvegarde d’abord, rôles en lecture seule, WHERE avant UPDATE, transactions et checklist en 10 points.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/ouvrir-fichier-sqlite-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Comment ouvrir et modifier un fichier SQLite sur iPhone, iPad et Mac</h3>
+  <p>Ouvrir, consulter et modifier des fichiers .sqlite et .db sur iPhone, iPad et Mac : app Fichiers, conteneurs Xcode, sauvegardes, fichiers WAL, bases SQLite.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/meilleur-client-sql-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Quel client SQL pour votre iPhone ? Huit apps comparées</h3>
+  <p>Les clients SQL pour iPhone et iPad comparés : DB Editor, TablePlus, SQLPro Studio, Supanator, MobileDB et d’autres. Bases, SSH, limites gratuites.</p>
+  <span class="more-link">Lire le guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/fr/app/id6842928753" rel="noopener">
+  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>Gratuit sur l’App Store</small></span><em>Obtenir</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/fr/#contact">Contact</a><a href="/imprint/">Mentions légales</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

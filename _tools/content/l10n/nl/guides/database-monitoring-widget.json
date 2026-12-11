@@ -1,0 +1,131 @@
+{
+ "source": "database-monitoring-widget",
+ "app": "dbeditor",
+ "slug": "database-monitoring-widget-iphone",
+ "title": "Databasecijfers op je iPhone: SQL-widgets en meldingen",
+ "description": "Volg aanmeldingen, mislukte betalingen of trage query's uit je database op je iPhone: SQL die één getal teruggeeft, widgets, meldingen en dashboards.",
+ "h1": "Volg je databasecijfers op de iPhone met SQL-widgets en meldingen",
+ "intro": "Om een databasecijfer op je iPhone te volgen, schrijf je een SQL-query die één getal teruggeeft, zoals het aantal aanmeldingen van vandaag. Die bewaar je als monitor in een database-app en zet je als widget met een meldingsdrempel op je beginscherm. Verbind met een rol die alleen mag lezen, en reken erop dat iOS de widget elke 15 tot 60 minuten ververst, niet realtime.\n\nDB Editor: SQL-databaseclient doet precies dit voor PostgreSQL, MySQL, MariaDB en SQLite: elke bewaarde query wordt een widget, een melding of, op de Mac, een getal in de menubalk. Deze gids laat goede query's zien voor bedrijfscijfers en de gezondheid van je database, hoe je ze instelt en wat je van het verversen van widgets kunt verwachten.",
+ "sections": [
+  {
+   "h2": "Wat maakt een goede query voor een cijfer",
+   "paragraphs": [
+    "Een widget toont één waarde, dus de query moet één rij met één getal teruggeven. Tel, som of middel iets over een duidelijk tijdvenster, geef de kolom met AS een leesbare naam en houd de query licht: hij draait steeds opnieuw op de achtergrond, dus hij moet een index raken en ruim binnen een seconde klaar zijn.",
+    "Let op de tijdzone. In PostgreSQL gebruikt current_date de tijdzone van de sessie, in MySQL gebruikt CURDATE() die van de server. Draait je server op UTC, dan begint “vandaag” om middernacht UTC, en dat is in Nederland 1 of 2 uur 's nachts."
+   ],
+   "list": [
+    "Eén rij, één getal: count(*), sum(…), avg(…) of één kolom.",
+    "Een vast tijdvenster: vandaag, het afgelopen uur, de afgelopen 7 dagen.",
+    "Geïndexeerde kolommen in de WHERE-clausule, bijvoorbeeld created_at.",
+    "Alleen-lezen: een cijfer hoeft nooit te schrijven."
+   ]
+  },
+  {
+   "h2": "Voorbeeldquery's voor bedrijfscijfers",
+   "paragraphs": [
+    "Deze query's gaan uit van gangbare tabellen zoals users, payments en orders. Pas de tabel- en kolomnamen aan je schema aan. De syntaxis verschilt iets tussen PostgreSQL en MySQL, vooral bij datumfuncties."
+   ],
+   "code": "-- Aanmeldingen vandaag\nSELECT count(*) AS signups FROM users\nWHERE created_at >= current_date;                       -- PostgreSQL\nSELECT COUNT(*) AS signups FROM users\nWHERE created_at >= CURDATE();                          -- MySQL\n\n-- Mislukte betalingen in het afgelopen uur\nSELECT count(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > now() - interval '1 hour';             -- PostgreSQL\nSELECT COUNT(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > DATE_SUB(NOW(), INTERVAL 1 HOUR);    -- MySQL\n\n-- Omzet vandaag in euro (bedragen opgeslagen in centen)\nSELECT coalesce(sum(amount_cents), 0) / 100.0 AS revenue\nFROM orders WHERE paid_at >= current_date;             -- PostgreSQL"
+  },
+  {
+   "h2": "Meldingsregels die een melding waard zijn",
+   "paragraphs": [
+    "Een getal op je beginscherm is fijn, een melding is wat je redt. Goede meldingen komen zelden en vragen om actie: krijg je er elke dag een, dan ga je ze allemaal negeren. Begin met drempels die alleen afgaan als er duidelijk iets mis is, en stel ze later scherper af."
+   ],
+   "table": {
+    "head": [
+     "Cijfer",
+     "Voorbeeldregel",
+     "Wat het opvangt"
+    ],
+    "rows": [
+     [
+      "Mislukte betalingen, afgelopen uur",
+      "> 5",
+      "Problemen bij de betaalprovider of in de checkout"
+     ],
+     [
+      "Aanmeldingen vandaag, gecontroleerd om 12.00 uur",
+      "< 3",
+      "Kapot aanmeldformulier of e-mailverificatie"
+     ],
+     [
+      "Bestellingen na 2 dagen niet verzonden",
+      "> 0",
+      "Vastgelopen orderafhandeling"
+     ],
+     [
+      "Statements met gemiddeld meer dan 500 ms",
+      "> 0",
+      "Ontbrekende index of een trage deploy"
+     ],
+     [
+      "Actieve verbindingen",
+      "> 80",
+      "Verbindingslekken voordat je de limiet raakt"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Gezondheid van de database: trage query's, verbindingen en grootte",
+   "paragraphs": [
+    "Technische cijfers komen uit de eigen statistieken van de database. In PostgreSQL houdt pg_stat_statements bij hoe vaak elk statement draaide en hoe lang het duurde. Veel managed providers laden die extensie al vooraf; anders voeg je hem toe aan shared_preload_libraries en voer je CREATE EXTENSION pg_stat_statements uit. Om statements van andere gebruikers te zien, geef je je monitoringrol pg_read_all_stats of pg_monitor. MySQL bewaart vergelijkbare cijfers in performance_schema, met tijden in picoseconden: 500 ms is dus 500 × 10⁹."
+   ],
+   "code": "-- PostgreSQL: statements met gemiddeld meer dan 500 ms\n-- (vereist de extensie pg_stat_statements, kolomnamen vanaf PostgreSQL 13)\nSELECT count(*) AS slow_statements FROM pg_stat_statements\nWHERE mean_exec_time > 500 AND calls > 10;\n\n-- MySQL: hetzelfde met performance_schema (timerwaarden in picoseconden)\nSELECT COUNT(*) AS slow_statements\nFROM performance_schema.events_statements_summary_by_digest\nWHERE AVG_TIMER_WAIT > 500 * 1000000000 AND COUNT_STAR > 10;\n\n-- Actieve verbindingen\nSELECT count(*) FROM pg_stat_activity WHERE state = 'active';   -- PostgreSQL\nSELECT VARIABLE_VALUE FROM performance_schema.global_status\nWHERE VARIABLE_NAME = 'Threads_running';                         -- MySQL\n\n-- Grootte van de database in MB\nSELECT pg_database_size(current_database()) / 1024 / 1024 AS size_mb;   -- PostgreSQL\nSELECT ROUND(SUM(data_length + index_length) / 1024 / 1024) AS size_mb\nFROM information_schema.TABLES WHERE table_schema = DATABASE();          -- MySQL"
+  },
+  {
+   "h2": "Zo stel je het in DB Editor in",
+   "paragraphs": [
+    "Voeg eerst je verbinding toe, met een sjabloon voor Supabase, Neon, PlanetScale, Railway, AWS RDS of DigitalOcean of door een verbindings-URL zoals postgres://… te plakken. Schrijf en bewaar daarna de query in de SQL-editor en maak er een monitor van:"
+   ],
+   "list": [
+    "Kies de kolom met de waarde, een titel en eventueel een eenheid zoals € of ms.",
+    "Kies een ververs-interval: 15, 30, 60 of 180 minuten.",
+    "Voeg meldingsregels toe, zoals waarde groter dan 5. Je krijgt een melding zodra de waarde aan een regel gaat voldoen, en de regels worden bij elke verversing gecontroleerd.",
+    "Toon de monitor op de Mac in de menubalk; houd op iPhone en iPad je vinger op het beginscherm en voeg de widget van DB Editor toe.",
+    "De gratis versie bevat één querywidget of melding; meer daarvan, plus grafieken en dashboards die meerdere cijfers op één scherm zetten, horen bij DB Editor Pro."
+   ]
+  },
+  {
+   "h2": "Hoe vaak widgets op iOS verversen",
+   "paragraphs": [
+    "Het interval dat je kiest is een verzoek, geen belofte. iOS bepaalt wanneer widgets en achtergrondverversingen echt draaien. Volgens de WidgetKit-documentatie van Apple krijgt een widget waar de gebruiker vaak naar kijkt doorgaans 40 tot 70 verversingen per dag, wat volgens Apple grofweg neerkomt op een herlaadbeurt elke 15 tot 60 minuten. Elke widget toont het tijdstip van de laatste update, en als je de app opent, wordt direct ververst.",
+    "Twee instellingen zijn belangrijk. ‘Ververs op achtergrond’ moet voor DB Editor zijn toegestaan, en het wachtwoord van de verbinding moet op de achtergrond bruikbaar zijn. Bewaar je inloggegevens zo dat bij elk gebruik Face ID nodig is, dan kunnen widgets en meldingen ze niet lezen. Voor echte storingen die je 's nachts wakker moeten maken, gebruik je een speciale alarmeringstool; widgets zijn om trends in de gaten te houden."
+   ]
+  },
+  {
+   "h2": "Veilig verbinden",
+   "paragraphs": [
+    "Gebruik een aparte rol die alleen SELECT mag uitvoeren en geef die een statement_timeout, zoals beschreven in [een productiedatabase veilig bewerken](guide:edit-production-database-safely). Staat de database in een privénetwerk, dan laat de [gids over SSH-tunnels](guide:ssh-tunnel-database) zien hoe je hem via een bastion host bereikt.",
+    "Supabase, per december 2026: de directe host db.<project-ref>.supabase.co op poort 5432 is op de Free- en Pro-abonnementen alleen via IPv6 bereikbaar, tenzij je de IPv4-add-on neemt. Op netwerken zonder IPv6 gebruik je de gedeelde pooler op aws-<index>-<region>.pooler.supabase.com, poort 5432 voor session mode of 6543 voor transaction mode, met de gebruikersnaam postgres.<project-ref>. Kopieer de exacte host uit het Connect-venster en zet sslmode=require; de [Supabase-gids](guide:supabase-on-iphone) heeft de details. Meer SQL-patronen vind je in de [SQL-cheatsheet](guide:sql-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan ik mijn databasecijfers als iPhone-widget zien?",
+   "a": "Ja. Met DB Editor bewaar je een SQL-query die één getal teruggeeft, maak je er een monitor van en zet je de widget op je beginscherm. Het werkt met PostgreSQL, MySQL, MariaDB en SQLite."
+  },
+  {
+   "q": "Hoe vaak ververst een databasewidget?",
+   "a": "Je kunt 15, 30, 60 of 180 minuten kiezen, maar iOS bepaalt het echte moment. Volgens Apple krijgt een widget die vaak bekeken wordt doorgaans 40 tot 70 verversingen per dag. De widget toont altijd wanneer hij voor het laatst is bijgewerkt."
+  },
+  {
+   "q": "Kan ik een pushmelding krijgen als het aantal mislukte betalingen stijgt?",
+   "a": "Ja. Voeg aan de monitor een meldingsregel toe, zoals mislukte betalingen groter dan 5. Je krijgt een melding zodra de waarde aan de regel gaat voldoen; dat wordt bij elke verversing gecontroleerd."
+  },
+  {
+   "q": "Is het veilig om een widget aan mijn productiedatabase te koppelen?",
+   "a": "Gebruik een rol die alleen mag lezen, met een statement-time-out, en een lichte query op een index. Dan kan de widget alleen lezen en de database niet merkbaar vertragen."
+  },
+  {
+   "q": "Hoe vind ik trage query's in PostgreSQL?",
+   "a": "Schakel de extensie pg_stat_statements in en vraag die op, bijvoorbeeld door de statements met een mean_exec_time boven 500 ms te tellen. In MySQL staat dezelfde informatie in performance_schema.events_statements_summary_by_digest, met tijden in picoseconden."
+  },
+  {
+   "q": "Waarom toont mijn widget een oude waarde?",
+   "a": "Ofwel heeft iOS de volgende verversing nog niet toegestaan, ofwel staat ‘Ververs op achtergrond’ uit, ofwel vereisen de inloggegevens van de verbinding bij elk gebruik Face ID en zijn ze op de achtergrond niet leesbaar. Als je de app opent, wordt de waarde meteen ververst."
+  }
+ ]
+}

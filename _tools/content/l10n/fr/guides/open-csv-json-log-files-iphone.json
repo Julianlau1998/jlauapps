@@ -1,0 +1,184 @@
+{
+ "source": "open-csv-json-log-files-iphone",
+ "app": "txt-editor",
+ "slug": "ouvrir-fichier-csv-json-log-iphone",
+ "title": "Ouvrir des fichiers CSV, JSON et log sur iPhone",
+ "description": "Ouvrir, lire et modifier des fichiers CSV, JSON, XML et log sur iPhone et iPad : aperçu dans Fichiers, tableau dans Numbers, modification sur place.",
+ "h1": "Comment ouvrir et modifier des fichiers CSV, JSON et log sur iPhone et iPad",
+ "intro": "Pour consulter un fichier CSV, JSON ou log sur iPhone, touchez-le dans l’app Fichiers : vous obtenez un aperçu rapide en lecture seule. Pour le modifier, ouvrez-le dans un éditeur de texte comme txt Editor, qui modifie les fichiers .csv, .json, .xml, .log et autres fichiers texte là où ils se trouvent, dans iCloud Drive ou Sur mon iPhone. Si vous voulez voir un CSV sous forme de tableau avec des colonnes, ouvrez-le plutôt dans Numbers.\n\nTous ces formats sont du texte brut : pas besoin d’une app spéciale pour chacun. Ce guide explique quelle app convient à quelle tâche, comment ouvrir des fichiers venant d’autres apps et de dossiers en ligne, et les petites erreurs qui cassent un fichier CSV ou JSON quand on le modifie sur un téléphone.",
+ "sections": [
+  {
+   "h2": "CSV, JSON, XML et logs : tout est du texte brut",
+   "paragraphs": [
+    "Un CSV, un fichier JSON et un journal de serveur ont l’air très différents, mais ce sont au fond des fichiers texte avec une structure particulière. N’importe quel éditeur de texte peut les ouvrir, tant que le fichier est vraiment du texte et non une archive compressée ou une base de données. Ce tableau montre ce qu’ils contiennent et quelle app iPhone convient le mieux à chaque format :"
+   ],
+   "table": {
+    "head": [
+     "Format",
+     "Contenu",
+     "Origine typique",
+     "App iPhone adaptée"
+    ],
+    "rows": [
+     [
+      ".csv / .tsv",
+      "Des lignes de valeurs séparées par des virgules, des points-virgules ou des tabulations",
+      "Exports de banque et de boutique, tableurs, listes de fiches",
+      "Numbers pour voir un tableau, un éditeur de texte pour corriger une valeur"
+     ],
+     [
+      ".json",
+      "Des clés et des valeurs imbriquées entre accolades et crochets",
+      "Réglages d’app, réponses d’API, exports de données",
+      "Un éditeur de texte ; un éditeur de code si vous voulez la mise en forme"
+     ],
+     [
+      ".xml / .yaml",
+      "Réglages et données balisés ou indentés",
+      "Fichiers de configuration, flux, exports",
+      "Un éditeur de texte"
+     ],
+     [
+      ".log",
+      "Un événement par ligne, en général avec un horodatage",
+      "Serveurs, box, imprimantes 3D, apps",
+      "Un éditeur de texte avec recherche"
+     ],
+     [
+      ".txt / .md",
+      "Texte libre, Markdown",
+      "Notes, README",
+      "Un éditeur de texte"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Coup d’œil rapide : l’aperçu dans l’app Fichiers",
+   "paragraphs": [
+    "Pour jeter un coup d’œil, l’app Fichiers suffit. Touchez le fichier et iOS en affiche un aperçu ; vous pouvez le faire défiler et le partager, mais pas le modifier. La structure affichée dépend du format et de la version d’iOS : ne vous attendez pas à un tableau triable ni à une arborescence JSON repliable.",
+    "Si un log ou un export arrive en fichier .zip, touchez-le d’abord dans Fichiers. Fichiers décompresse l’archive dans un dossier juste à côté, et les fichiers texte qu’il contient s’ouvrent ensuite comme les autres."
+   ]
+  },
+  {
+   "h2": "Modifier sur place des fichiers CSV, JSON et log avec txt Editor",
+   "paragraphs": [
+    "txt Editor ouvre les fichiers texte depuis iCloud Drive, Sur mon iPhone et les dossiers d’autres apps, et enregistre vos modifications dans le même fichier au lieu de créer une copie. Il gère les fichiers .txt, .md, .csv, .tsv, .json, .xml, .yaml, .log et le code source. Deux façons d’y accéder :"
+   ],
+   "list": [
+    "Depuis txt Editor : touchez Ouvrir (l’icône de dossier), trouvez le fichier et touchez-le.",
+    "Depuis l’app Fichiers : maintenez le doigt sur le fichier, touchez Partager et choisissez txt Editor.",
+    "Modifiez, puis revenez simplement en arrière. Les changements s’enregistrent automatiquement dans le fichier d’origine, et le fichier reste dans votre liste txt Editor pour la prochaine fois.",
+    "Utilisez Rechercher et remplacer pour changer une valeur dans tout un fichier, ou pour chercher un code d’erreur dans un long log."
+   ]
+  },
+  {
+   "h2": "Réglages utiles pour les fichiers de données",
+   "paragraphs": [
+    "Deux réglages de txt Editor facilitent le travail sur les fichiers de données. Dans Réglages > Éditeur, vous pouvez choisir la police à chasse fixe, pour que colonnes, indentations et horodatages s’alignent. Et vous pouvez y désactiver la correction automatique : cela coupe aussi les guillemets et tirets intelligents, qui sinon transforment un \" droit en guillemet courbe pendant la saisie et cassent les fichiers CSV et JSON.",
+    "txt Editor affiche ces fichiers en texte brut. Il ne colore pas la syntaxe, ne met pas en forme le JSON, n’affiche pas de numéros de ligne et ne présente pas un CSV sous forme de tableau. Il conserve aussi l’encodage d’origine d’un fichier à l’enregistrement : un CSV issu d’un ancien programme Windows y reste lisible. Si un fichier affiche Ã© ou � au lieu des accents, le guide pour [corriger l’encodage d’un fichier texte](guide:fix-text-file-encoding) explique pourquoi et que faire."
+   ]
+  },
+  {
+   "h2": "Fichiers CSV : vue tableau dans Numbers",
+   "paragraphs": [
+    "Pour voir un CSV comme un vrai tableau, ouvrez-le dans Numbers, le tableur gratuit d’Apple. Dans Numbers, touchez Parcourir dans le gestionnaire de documents et choisissez le fichier, ou partagez-le depuis l’app Fichiers vers Numbers. Numbers crée à partir de lui une nouvelle feuille de calcul : votre CSV d’origine reste intact.",
+    "Si tout se retrouve dans une seule colonne, c’est le séparateur qui pose problème. Les logiciels français et d’autres pays européens exportent souvent les CSV avec des points-virgules, car la virgule sert aux décimales. Le guide de Numbers d’Apple décrit la solution :"
+   ],
+   "list": [
+    "Étape 1 : touchez n’importe où dans le tableau pour le sélectionner, puis touchez le bouton Format.",
+    "Étape 2 : touchez Tableau, puis Ajuster les réglages.",
+    "Étape 3 : touchez l’onglet Délimité et choisissez le séparateur, par exemple Point-virgule. Vous pouvez aussi y régler l’encodage du texte.",
+    "Étape 4 : touchez Mettre à jour. Faites-le avant de modifier le tableau, car Apple précise que les réglages d’importation ne peuvent plus être changés ensuite."
+   ]
+  },
+  {
+   "h2": "Modifier un CSV en texte sans le casser",
+   "paragraphs": [
+    "Modifier un CSV dans un éditeur de texte est le moyen le plus sûr de corriger une faute ou une valeur, car rien n’est remis en forme. Gardez la structure intacte : chaque ligne est une rangée, et chaque rangée doit avoir le même nombre de séparateurs. Une valeur qui contient elle-même le séparateur doit être entre guillemets droits doubles :"
+   ],
+   "code": "name,city,amount\n\"Martin, Anne\",Lyon,12.50\nLucas,Nantes,8.00",
+   "list": [
+    "N’ajoutez pas d’espaces après les séparateurs si l’original n’en a pas.",
+    "Gardez la première ligne (l’en-tête) telle quelle ; les apps qui importent s’en servent.",
+    "N’utilisez que des guillemets droits. Désactivez la correction automatique dans txt Editor avant de modifier.",
+    "Laissez les dates et les nombres décimaux dans le format que le fichier utilise déjà."
+   ]
+  },
+  {
+   "h2": "Fichiers JSON : lecture et petites modifications",
+   "paragraphs": [
+    "Le JSON est strict. Une virgule manquante, une virgule en trop après le dernier élément ou un guillemet courbe, et tout le fichier devient invalide : l’app qui le lit peut refuser de démarrer ou ignorer vos réglages. Pour de petits changements, comme passer une valeur de false à true ou modifier une URL, un simple éditeur de texte suffit. Ne changez que la valeur entre guillemets et ne touchez ni aux accolades, ni aux crochets, ni aux virgules.",
+    "Si vous devez lire un JSON volumineux ou minifié, où tout tient sur une seule ligne, un éditeur de code aide. Textastic annonce la coloration syntaxique pour plus de 80 langages et un formateur de code pour le JSON, et Runestone propose la coloration syntaxique avec numéros de ligne dans sa mise à niveau payante. Les deux conviennent aux développeurs et à ceux qui modifient souvent des fichiers de configuration ; pour des retouches occasionnelles et des notes, un éditeur simple va plus vite."
+   ]
+  },
+  {
+   "h2": "Fichiers log : trouver la ligne qui compte",
+   "paragraphs": [
+    "Les logs sont longs et répétitifs : la recherche est l’outil principal. Ouvrez le log dans txt Editor, choisissez Rechercher et remplacer dans le menu Plus (…) et cherchez des mots comme error, failed, warning ou un horodatage dont vous vous souvenez. Avec une police à chasse fixe, les colonnes d’un log s’alignent et se parcourent plus facilement.",
+    "Les logs sont souvent destinés au support technique. Utilisez Partager pour envoyer le fichier tel quel, ou copiez seulement les lignes utiles dans un nouveau document et envoyez celui-ci, ce qui évite aussi de transmettre des données personnelles sans rapport. Pour garder vos notes sur ce que vous avez trouvé à côté du log, voyez [créer un fichier .txt sur iPhone](guide:create-txt-file-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Quelle app pour quelle tâche",
+   "paragraphs": [
+    "Il n’existe pas d’app idéale pour tous les fichiers de données. Choisissez selon ce que vous voulez faire ; un comparatif plus large se trouve dans [les meilleurs éditeurs de texte pour iPhone](guide:best-text-editor-apps-iphone)."
+   ],
+   "table": {
+    "head": [
+     "Vous voulez",
+     "Utilisez",
+     "Idéal pour"
+    ],
+    "rows": [
+     [
+      "Simplement regarder un fichier",
+      "Aperçu de l’app Fichiers",
+      "Tout le monde, rien à installer"
+     ],
+     [
+      "Voir et trier un CSV en tableau",
+      "Numbers",
+      "Travail de tableur, totaux, graphiques"
+     ],
+     [
+      "Corriger une valeur ou chercher dans un log",
+      "txt Editor",
+      "Retouches rapides sur place, notes et listes dans la même app"
+     ],
+     [
+      "Mettre en forme du JSON, voir couleurs et numéros de ligne",
+      "Textastic ou Runestone",
+      "Développeurs et modifications fréquentes de configuration"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "L’iPhone peut-il ouvrir des fichiers CSV ?",
+   "a": "Oui. Touchez le fichier dans l’app Fichiers pour un aperçu, ouvrez-le dans Numbers pour obtenir un tableau, ou ouvrez-le dans un éditeur de texte comme txt Editor pour modifier le texte brut et l’enregistrer dans le même fichier."
+  },
+  {
+   "q": "Comment ouvrir un fichier JSON sur iPhone ?",
+   "a": "Touchez-le dans l’app Fichiers pour un aperçu en lecture seule. Pour le modifier, maintenez le doigt sur le fichier, touchez Partager et choisissez un éditeur de texte comme txt Editor. Désactivez les guillemets intelligents (dans txt Editor : correction automatique désactivée) pour que vos modifications ne cassent pas le JSON."
+  },
+  {
+   "q": "Pourquoi mon CSV s’ouvre-t-il dans une seule colonne dans Numbers ?",
+   "a": "Le fichier utilise sans doute des points-virgules ou des tabulations au lieu de virgules. Sélectionnez le tableau, touchez Format > Tableau > Ajuster les réglages, choisissez le bon séparateur dans l’onglet Délimité et touchez Mettre à jour avant de modifier quoi que ce soit."
+  },
+  {
+   "q": "Comment afficher un fichier .log sur iPhone ?",
+   "a": "Un fichier .log est du texte brut. Affichez son aperçu dans l’app Fichiers ou ouvrez-le dans un éditeur de texte et utilisez la recherche pour aller aux erreurs. Si le log est arrivé en .zip, touchez-le d’abord dans Fichiers pour le décompresser."
+  },
+  {
+   "q": "Puis-je modifier un CSV sur iPhone sans Excel ?",
+   "a": "Oui. Numbers est gratuit et modifie les données CSV comme une feuille de calcul, et un éditeur de texte permet de changer une valeur directement dans le fichier. Gardez séparateurs et guillemets intacts pour que les autres programmes puissent toujours le lire."
+  },
+  {
+   "q": "Modifier dans txt Editor change-t-il le fichier d’origine ?",
+   "a": "Oui. Les fichiers ouverts depuis iCloud Drive, Sur mon iPhone ou d’autres apps sont modifiés sur place : vos changements vont dans ce fichier, et son encodage d’origine est conservé. Faites d’abord une copie dans l’app Fichiers si vous voulez une sauvegarde."
+  }
+ ]
+}

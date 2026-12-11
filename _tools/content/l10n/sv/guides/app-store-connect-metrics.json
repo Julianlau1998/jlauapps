@@ -1,0 +1,130 @@
+{
+ "source": "app-store-connect-metrics",
+ "app": "connect-insights",
+ "slug": "app-store-connect-statistik-forklarad",
+ "title": "App Store Connect-statistik: enheter, intäkter, konvertering",
+ "description": "Vad visningar, besök på produktsidan, konvertering, enheter, omnedladdningar, försäljning och intäkter betyder i App Store Connect, och varför siffrorna skiljer sig.",
+ "h1": "Statistiken i App Store Connect förklarad: enheter, intäkter och konvertering",
+ "intro": "App Store Connect sprider ut sina siffror över Sales and Trends, App Analytics, Payments och Financial Reports, och många av dem låter likadant. Kort sagt: visningar (impressions) och besök på produktsidan visar hur ofta din app syntes, konverteringsgraden visar hur många av dem som laddade ner den, enheter (units) räknar förstagångsnedladdningar och köp, och intäkter (proceeds) är det du faktiskt tjänar efter Apples provision.\n\nDen här guiden förklarar varje central siffra i detalj, hur de hänger ihop och varför två vyer i App Store Connect kan visa olika siffror för något som ser ut att vara samma sak.",
+ "sections": [
+  {
+   "h2": "Upptäcktstratten: från visningar till nedladdningar",
+   "paragraphs": [
+    "Visningar (impressions) räknar hur ofta din app syntes i App Store, till exempel i sökresultat, på flikarna Idag, Spel eller Appar eller på din produktsida, när den var synlig i mer än en sekund. App Store Connect visar också unika visningar, som räknar varje enhet en gång per dag.",
+    "Besök på produktsidan (product page views) räknar hur ofta någon öppnade din produktsida. Många nedladdningar sker helt utan besök på produktsidan, direkt från Hämta-knappen i sökresultaten. Därför spelar appikonen, namnet, underrubriken och de första skärmbilderna så stor roll. Hur du använder namn och underrubrik för sökningar går vi igenom i guiden om [nyckelord i App Store](guide:aso-keywords).",
+    "Konverteringsgraden är nedladdningar delat med unika visningar. Apple räknar här med både förstagångsnedladdningar och omnedladdningar. En separat konverteringsgrad för produktsidan jämför nedladdningar som startats på produktsidan med unika besök på produktsidan. Båda beräknas från data i App Analytics."
+   ]
+  },
+  {
+   "h2": "Ett snabbt exempel",
+   "paragraphs": [
+    "Siffrorna nedan är påhittade för att visa uträkningen. Säg att din app under en månad hade 40 000 unika visningar, 5 000 unika besök på produktsidan, 1 500 förstagångsnedladdningar och 300 omnedladdningar, och att 900 nedladdningar startades från produktsidan."
+   ],
+   "table": {
+    "head": [
+     "Mått",
+     "Uträkning",
+     "Resultat"
+    ],
+    "rows": [
+     [
+      "Nedladdningar totalt",
+      "1 500 + 300",
+      "1 800"
+     ],
+     [
+      "Konverteringsgrad",
+      "1 800 ÷ 40 000",
+      "4,5 %"
+     ],
+     [
+      "Konverteringsgrad för produktsidan",
+      "900 ÷ 5 000",
+      "18 %"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Enheter, förstagångsnedladdningar och omnedladdningar",
+   "paragraphs": [
+    "Förstagångsnedladdningar (first-time downloads) är nedladdningar av personer som aldrig tidigare har haft din app på sitt konto. Omnedladdningar (redownloads) är nedladdningar av personer som har haft den tidigare, till exempel efter att ha raderat den, på en ny enhet eller efter att ha återställt en säkerhetskopia. Uppdateringar räknas separat och räknas inte som nedladdningar.",
+    "App units i Sales and Trends räknar förstagångsnedladdningar och köp av din app, inte omnedladdningar eller uppdateringar. Total downloads i App Analytics slår ihop förstagångsnedladdningar och omnedladdningar. Köp inuti appen räknas som egna enheter.",
+    "Om någon frågar hur många nedladdningar din app har haft, bestäm därför först om du menar nya personer (förstagångsnedladdningar) eller alla installationer från App Store (nedladdningar totalt)."
+   ]
+  },
+  {
+   "h2": "Sessioner, aktiva enheter, raderingar och nedladdningskällor",
+   "paragraphs": [
+    "App Analytics visar också vad som händer efter nedladdningen. Sessioner räknar hur ofta din app användes i minst två sekunder. Aktiva enheter räknar enheter med minst en session under den valda perioden. Raderingar räknar hur ofta din app togs bort från en enhet.",
+    "De här användningssiffrorna omfattar bara personer som har gått med på att dela analysdata med apputvecklare, så läs dem som en trend snarare än en exakt siffra. Ditt verkliga antal användare är högre.",
+    "Källtyperna visar var nedladdningarna kom ifrån: sökning i App Store, bläddring i App Store (till exempel fliken Idag, topplistor eller kategorier), hänvisningar från webben, hänvisningar från appar och några till. En stor andel från sökning betyder att dina nyckelord gör jobbet; ett hopp i bläddring betyder ofta att du blev utvald eller klättrade på topplistorna."
+   ]
+  },
+  {
+   "h2": "Försäljning jämfört med intäkter",
+   "paragraphs": [
+    "Försäljning (sales) är beloppet kunderna betalade för din app och för köp inuti appen. Intäkter (proceeds) är det du får efter Apples provision och tillämpliga skatter, och det är den siffran som räknas för din inkomst. Visar din app också annonser kommer de pengarna ovanpå och redovisas i AdMob med egna mått, som [eCPM och RPM](guide:admob-metrics-explained).",
+    "Standardprovisionen är 30 %. Utvecklare i App Store Small Business Program betalar 15 %. För prenumerationer som förnyas automatiskt sjunker provisionen till 15 % när en prenumerant har betalat i ett år. I vissa regioner, som EU, finns alternativa affärsvillkor med andra satser.",
+    "Exempel med ett påhittat nettopris på 49 kr efter moms: med 30 % provision blir dina intäkter cirka 34,30 kr, med 15 % cirka 41,65 kr."
+   ]
+  },
+  {
+   "h2": "Varför siffrorna skiljer sig mellan vyerna",
+   "paragraphs": [
+    "Sales and Trends, App Analytics och Payments har var sin datakälla och tidpunkt, så små skillnader är normala."
+   ],
+   "list": [
+    "Rapporteringsfördröjning: Sales and Trends visar oftast föregående dag, medan App Analytics kan ta en eller två dagar längre.",
+    "Definitioner: units i Sales and Trends utesluter omnedladdningar, total downloads i App Analytics räknar med dem.",
+    "Valuta: intäkter i rapporterna räknas om med andra kurser än din faktiska utbetalning, som använder växelkursen vid utbetalningstillfället.",
+    "Återbetalningar och justeringar dyker upp senare och ändrar tidigare summor i de finansiella rapporterna.",
+    "Utbetalningar följer Apples räkenskapskalender, så en utbetalning motsvarar inte exakt en kalendermånad."
+   ]
+  },
+  {
+   "h2": "Vilket mått svarar på vilken fråga",
+   "paragraphs": [],
+   "list": [
+    "Fungerar min produktsida i App Store? Konverteringsgraden och konverteringsgraden för produktsidan.",
+    "Får jag nya användare? Förstagångsnedladdningar.",
+    "Kommer folk tillbaka efter att ha raderat appen? Omnedladdningar.",
+    "Hur mycket tjänade jag? Intäkter, inte försäljning.",
+    "Kommer pengarna från nya kunder eller befintliga prenumeranter? Intäkter uppdelade på nya prenumerationer och förnyelser."
+   ]
+  },
+  {
+   "h2": "Se allt i en app",
+   "paragraphs": [
+    "Connect Insights samlar de här siffrorna på iPhone, iPad, Mac och Apple Watch. Den kostnadsfria överblicken visar nedladdningar, intäkter, försäljning, aktiva prenumerationer, gratis provperioder och köp, jämförda med föregående period eller år, med de bästa apparna och länderna. I appen betyder nedladdningar förstagångsnedladdningar, omnedladdningar listas separat, och intäkter är det du tjänar efter Apples provision.",
+    "Med Connect Insights Pro får du dessutom App Store-statistik som sessioner, aktiva enheter, raderingar och var dina nedladdningar kommer ifrån, plus prenumerationer live och utbetalningar per månad och valuta. Appen använder din egen API-nyckel för App Store Connect, som stannar i enhetens nyckelring."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Räknas omnedladdningar in i app units?",
+   "a": "Nej. App units i Sales and Trends räknar förstagångsnedladdningar och köp. Omnedladdningar och uppdateringar ingår inte. Total downloads i App Analytics räknar med omnedladdningar."
+  },
+  {
+   "q": "Vad är skillnaden mellan sales och proceeds?",
+   "a": "Sales (försäljning) är vad kunderna betalade. Proceeds (intäkter) är vad du får efter Apples provision och tillämpliga skatter."
+  },
+  {
+   "q": "Hur räknas konverteringsgraden i App Store ut?",
+   "a": "Det är nedladdningar totalt, alltså förstagångsnedladdningar och omnedladdningar, delat med unika visningar. En separat konverteringsgrad för produktsidan använder unika besök på produktsidan."
+  },
+  {
+   "q": "Vad är en bra konverteringsgrad i App Store?",
+   "a": "Det finns ingen enskild bra siffra. Den beror mycket på kategori, pris och trafikkälla, och trafik från sökning konverterar oftast mycket bättre än trafik från bläddring. Jämför din egen siffra över tid och med jämförelsegruppens riktmärken (peer group benchmarks) i App Analytics i stället för att jaga en siffra från ett blogginlägg."
+  },
+  {
+   "q": "När betalar Apple ut intäkterna?",
+   "a": "Apple betalar inom 45 dagar efter slutet av den räkenskapsmånad då försäljningen skedde, förutsatt att dina bank- och skatteuppgifter är kompletta och att dina intäkter har nått lägsta belopp för utbetalning."
+  },
+  {
+   "q": "Varför skiljer sig mina siffror i App Store Connect mellan olika vyer?",
+   "a": "Sales and Trends, App Analytics och Payments använder olika definitioner, datakällor, tidpunkter och växelkurser. Units utesluter omnedladdningar medan total downloads räknar med dem, analysdata kommer senare, och återbetalningar ändrar tidigare summor."
+  }
+ ]
+}

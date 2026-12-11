@@ -1,0 +1,141 @@
+{
+ "source": "python-projects-for-beginners",
+ "app": "python-editor",
+ "slug": "proyectos-python-principiantes",
+ "title": "Proyectos de Python para principiantes: 8 programas",
+ "description": "8 proyectos de Python para principiantes con el código completo: adivina el número, piedra, papel o tijera, calculadora, quiz, generador de contraseñas y más.",
+ "h1": "Proyectos de Python para principiantes: 8 programas pequeños con el código completo",
+ "intro": "Leer sobre bucles y listas solo te lleva hasta cierto punto. Python se aprende escribiendo programas pequeños que hacen algo, rompiéndolos y volviéndolos a arreglar. Cada proyecto de esta lista cabe en una pantalla, usa solo la biblioteca estándar y enseña una o dos ideas nuevas.\n\nTodos funcionan en Python 3 estándar en un ordenador, y también en un iPhone o un iPad con una app como Python Editor, donde input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. Si todavía no lo tienes preparado, empieza por [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone).",
+ "sections": [
+  {
+   "h2": "1. Adivina el número",
+   "paragraphs": [
+    "El primer proyecto clásico: el ordenador elige un número secreto y te dice si tu intento es demasiado alto o demasiado bajo. Es corto, pero ya usa casi todo lo básico."
+   ],
+   "code": "import random\n\nsecret = random.randint(1, 100)\ntries = 0\n\nprint(\"Estoy pensando en un número entre 1 y 100.\")\nwhile True:\n    guess = int(input(\"Tu intento: \"))\n    tries += 1\n    if guess < secret:\n        print(\"Demasiado bajo.\")\n    elif guess > secret:\n        print(\"Demasiado alto.\")\n    else:\n        print(f\"¡Correcto! Has necesitado {tries} intentos.\")\n        break",
+   "list": [
+    "random.randint(1, 100) elige un número entero incluyendo los dos extremos.",
+    "int() convierte en número el texto de input().",
+    "while True con break se repite hasta acertar, y tries += 1 va contando.",
+    "Prueba después: limita los intentos a 7 o captura un ValueError cuando alguien escriba una palabra."
+   ]
+  },
+  {
+   "h2": "2. Piedra, papel o tijera",
+   "paragraphs": [
+    "Este juego introduce listas y diccionarios. El diccionario beats indica qué opción gana a cuál, así que no necesitas una larga cadena de if."
+   ],
+   "code": "import random\n\nchoices = [\"piedra\", \"papel\", \"tijera\"]\nbeats = {\"piedra\": \"tijera\", \"papel\": \"piedra\", \"tijera\": \"papel\"}\nscore = {\"tú\": 0, \"ordenador\": 0}\n\nwhile True:\n    player = input(\"piedra, papel o tijera (vacío para parar): \").strip().lower()\n    if player == \"\":\n        break\n    if player not in choices:\n        print(\"Escribe piedra, papel o tijera.\")\n        continue\n    computer = random.choice(choices)\n    print(\"Ordenador:\", computer)\n    if player == computer:\n        print(\"Empate.\")\n    elif beats[player] == computer:\n        print(\"Ganas esta ronda.\")\n        score[\"tú\"] += 1\n    else:\n        print(\"El ordenador gana esta ronda.\")\n        score[\"ordenador\"] += 1\n\nprint(f\"Resultado final: tú {score['tú']}, ordenador {score['ordenador']}\")",
+   "list": [
+    "random.choice() elige un elemento de una lista.",
+    ".strip().lower() hace que «Piedra » y «piedra» cuenten como la misma respuesta.",
+    "continue se salta el resto del bucle y vuelve a preguntar.",
+    "Prueba después: añade lagarto y Spock, con una lista de a quién gana cada uno."
+   ]
+  },
+  {
+   "h2": "3. Una calculadora sencilla",
+   "paragraphs": [
+    "Aquí escribes tu propia función y gestionas errores. Escribe una operación como 7.5 / 3 con espacios entre las partes. En lugar de bloquearse con una entrada incorrecta, el programa captura el error y explica qué espera. Más sobre lo que significan esos errores en [errores de Python explicados](guide:python-errors-explained)."
+   ],
+   "code": "def calculate(a, op, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    if op == \"/\":\n        return a / b\n    raise ValueError(f\"Operador desconocido: {op}\")\n\nwhile True:\n    line = input(\"Operación como 12 * 4 (vacío para parar): \")\n    if line == \"\":\n        break\n    try:\n        a, op, b = line.split()\n        result = calculate(float(a), op, float(b))\n        print(\"=\", result)\n    except ValueError:\n        print(\"Escribe un número, un operador y otro número, separados por espacios.\")\n    except ZeroDivisionError:\n        print(\"No se puede dividir entre cero.\")",
+   "list": [
+    "def define una función que devuelve un resultado.",
+    "line.split() corta el texto por los espacios; al desempaquetarlo en tres nombres salta un ValueError si no hay exactamente tres partes.",
+    "try y except capturan ValueError y ZeroDivisionError, así que el bucle sigue funcionando.",
+    "Ojo: Python usa el punto como separador decimal, así que escribe 7.5 y no 7,5."
+   ]
+  },
+  {
+   "h2": "4. Quiz de tablas de multiplicar",
+   "paragraphs": [
+    "Diez preguntas de multiplicar al azar y una puntuación al final. Un bucle for es la herramienta adecuada cuando sabes de antemano cuántas veces debe pasar algo."
+   ],
+   "code": "import random\n\nrounds = 10\ncorrect = 0\n\nfor i in range(1, rounds + 1):\n    a = random.randint(2, 10)\n    b = random.randint(2, 10)\n    answer = input(f\"Pregunta {i}: {a} x {b} = \")\n    if answer.strip() == str(a * b):\n        print(\"¡Bien!\")\n        correct += 1\n    else:\n        print(f\"Casi, es {a * b}.\")\n\nprint(f\"Has acertado {correct} de {rounds}.\")",
+   "list": [
+    "range(1, rounds + 1) cuenta de 1 a 10.",
+    "Comparar la respuesta con str(a * b) evita que el programa falle si alguien escribe una palabra.",
+    "Prueba después: mide el tiempo con el módulo time, o vuelve a preguntar al final todas las respuestas falladas."
+   ]
+  },
+  {
+   "h2": "5. Generador de contraseñas",
+   "paragraphs": [
+    "Una herramienta útil en pocas líneas. El módulo string ofrece conjuntos de caracteres ya preparados, y el módulo secrets elige entre ellos de una forma adecuada para contraseñas. random está pensado para juegos, no para seguridad."
+   ],
+   "code": "import secrets\nimport string\n\ndef make_password(length=16, symbols=True):\n    alphabet = string.ascii_letters + string.digits\n    if symbols:\n        alphabet += \"!@#$%&*?-_\"\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\n\nlength = int(input(\"Longitud (vacío para 16): \") or 16)\nfor _ in range(5):\n    print(make_password(length))",
+   "list": [
+    "\"\".join(...) une caracteres sueltos en una sola cadena.",
+    "Un valor por defecto como length=16 hace que un parámetro sea opcional.",
+    "input(...) or 16 usa 16 cuando la entrada se deja vacía."
+   ]
+  },
+  {
+   "h2": "6. Lista de tareas en la consola",
+   "paragraphs": [
+    "Un pequeño programa con menú: añadir tareas, verlas y marcarlas como hechas. Es un buen ejercicio para guardar datos en una lista y comprobar la entrada antes de usarla.",
+    "La lista vive en memoria y desaparece cuando termina el programa. En un ordenador, el siguiente paso sería guardarla en un archivo con json. En Python Editor tu programa puede leer archivos de su carpeta, pero los archivos que escribe no se guardan en la carpeta. Solo existen mientras se ejecuta."
+   ],
+   "code": "todos = []\n\ndef show():\n    if not todos:\n        print(\"No hay nada pendiente.\")\n    for number, task in enumerate(todos, start=1):\n        print(f\"{number}. {task}\")\n\nwhile True:\n    command = input(\"añadir, hecha, lista o salir: \").strip().lower()\n    if command == \"añadir\":\n        todos.append(input(\"Tarea: \"))\n    elif command == \"hecha\":\n        show()\n        number = input(\"Número de la tarea terminada: \")\n        if number.isdigit() and 1 <= int(number) <= len(todos):\n            print(\"Hecha:\", todos.pop(int(number) - 1))\n        else:\n            print(\"No hay ninguna tarea con ese número.\")\n    elif command == \"lista\":\n        show()\n    elif command == \"salir\":\n        break\n    else:\n        print(\"Comando desconocido.\")",
+   "list": [
+    "enumerate(todos, start=1) numera las tareas empezando por 1.",
+    "isdigit() comprueba que la entrada es un número antes de que int() la use.",
+    "pop() quita un elemento y lo devuelve a la vez."
+   ]
+  },
+  {
+   "h2": "7. Simulador de dados con estadísticas",
+   "paragraphs": [
+    "Tira un dado 6000 veces y cuenta cuántas veces sale cada cara. Cada cara debería salir unas 1000 veces, y cuantas más tiradas hagas, más se acercan los porcentajes al 16,7 %."
+   ],
+   "code": "import random\nfrom collections import Counter\n\nrolls = 6000\ncounts = Counter(random.randint(1, 6) for _ in range(rolls))\n\nfor side in range(1, 7):\n    share = counts[side] / rolls * 100\n    bar = \"#\" * round(share)\n    print(f\"{side}: {counts[side]:5} ({share:4.1f} %) {bar}\")",
+   "list": [
+    "Counter, del módulo collections, cuenta cuántas veces aparece cada valor.",
+    "El formato :5 rellena un número hasta cinco posiciones, y :4.1f muestra un decimal.",
+    "\"#\" * 17 repite un carácter, lo que da un gráfico de barras sencillo en texto.",
+    "Prueba después: tira dos dados y cuenta las sumas de 2 a 12. El 7 es el que más sale. Para una gráfica de verdad, mira [matplotlib en el iPhone](guide:matplotlib-on-iphone)."
+   ]
+  },
+  {
+   "h2": "8. Números primos",
+   "paragraphs": [
+    "Un número es primo si solo es divisible entre 1 y entre sí mismo. Solo hace falta probar divisores hasta su raíz cuadrada, y por eso el bucle se detiene en divisor * divisor <= n."
+   ],
+   "code": "def is_prime(n):\n    if n < 2:\n        return False\n    divisor = 2\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return False\n        divisor += 1\n    return True\n\nlimit = int(input(\"Mostrar primos hasta: \"))\nprimes = [n for n in range(2, limit + 1) if is_prime(n)]\nprint(primes)\nprint(f\"{len(primes)} primos hasta {limit}\")",
+   "list": [
+    "Una función que devuelve True o False se lee bien dentro de las condiciones.",
+    "% da el resto; un resto de 0 significa que la división es exacta.",
+    "La comprensión de listas [n for n in ... if ...] crea una lista en una sola línea."
+   ]
+  },
+  {
+   "h2": "Cómo seguir",
+   "paragraphs": [
+    "Cuando te funcionen, cámbialos: reglas nuevas, más preguntas, una puntuación mejor. Después combina lo que has aprendido con datos de archivos. [Leer CSV y JSON en Python](guide:python-read-csv-json) es un buen siguiente paso.",
+    "Python Editor incluye 20 ejemplos en seis temas: lo básico, juegos, números, turtle, datos y gráficas, y archivos y clases. Entre ellos están adivina el número, piedra, papel o tijera y números primos, pero también una espiral de colores con turtle, notas desde un archivo CSV y un quiz desde JSON. Ábrelos con Ejemplos… en el menú Nuevo o con «Ver ejemplos»; cada uno se convierte en un archivo propio que puedes modificar."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuál es un buen primer proyecto de Python?",
+   "a": "Un juego de adivinar el número. Solo necesita unas pocas líneas, pero usa variables, input(), un bucle, condiciones y el módulo random, que es casi todo lo que necesitas para los demás proyectos."
+  },
+  {
+   "q": "¿Estos programas necesitan algún paquete?",
+   "a": "No. Todo lo que hay aquí usa solo la biblioteca estándar de Python, como random, string, secrets y collections, así que funciona en cualquier Python 3."
+  },
+  {
+   "q": "¿Puedo hacer estos proyectos en un iPhone o un iPad?",
+   "a": "Sí. Python Editor ejecuta Python 3 en el dispositivo, también sin conexión, e input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. La barra sobre el teclado tiene Tab, símbolos y bloques como if, for y def."
+  },
+  {
+   "q": "¿Por qué mi programa falla cuando escribo una palabra en lugar de un número?",
+   "a": "int() y float() lanzan un ValueError con un texto que no es un número. Captúralo con try y except, como hace la calculadora, o comprueba antes la entrada con isdigit(). Python Editor muestra una pista breve en palabras sencillas debajo de esos errores."
+  },
+  {
+   "q": "¿Python Editor es gratis?",
+   "a": "Sí. Ejecutar Python, los 20 ejemplos, los proyectos, los notebooks y las pistas de error es gratis. Pro añade cosas como el asistente Python Editor AI, la sincronización con iCloud y sin anuncios, con una suscripción mensual o anual."
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "source": "open-sqlite-file-iphone",
+ "app": "dbeditor",
+ "slug": "ouvrir-fichier-sqlite-iphone",
+ "title": "Ouvrir un fichier SQLite sur iPhone, iPad et Mac (.db)",
+ "description": "Ouvrir, consulter et modifier des fichiers .sqlite et .db sur iPhone, iPad et Mac : app Fichiers, conteneurs Xcode, sauvegardes, fichiers WAL, bases SQLite.",
+ "h1": "Comment ouvrir et modifier un fichier SQLite sur iPhone, iPad et Mac",
+ "intro": "Pour ouvrir un fichier .sqlite ou .db sur un iPhone ou un iPad, enregistrez-le dans l’app Fichiers (iCloud Drive, Sur mon iPhone ou un dossier cloud) et choisissez-le depuis une app SQLite, qui affiche alors ses tables et vous laisse lancer du SQL. Sur Mac, vous pouvez aussi utiliser la commande sqlite3 fournie avec macOS : sqlite3 fichier.db, puis .tables. Si un fichier -wal se trouve à côté, copiez-le aussi, sinon vous risquez de manquer les dernières modifications.\n\nDB Editor: Base de données SQL le fait sur iPhone, iPad et Mac : vous choisissez le fichier, parcourez les tables comme un tableur et modifiez des lignes avec un aperçu du SQL. Ce guide explique d’où viennent les fichiers SQLite, comment récupérer ceux qui se trouvent dans les apps, ce que sont les fichiers WAL et les bases de SQLite à connaître avant de modifier quoi que ce soit.",
+ "sections": [
+  {
+   "h2": "Qu’est-ce qu’un fichier SQLite",
+   "paragraphs": [
+    "SQLite est un moteur de base de données qui stocke une base complète, avec toutes ses tables, index et données, dans un seul fichier ordinaire. Pas de serveur à installer, pas de mot de passe. Qui a le fichier a les données. C’est pourquoi SQLite est partout : les apps iOS et macOS l’utilisent pour leurs données locales, les navigateurs y gardent l’historique, et beaucoup d’outils de bureau enregistrent leurs projets en fichiers SQLite.",
+    "L’extension du fichier n’a aucune importance pour SQLite. Vous verrez .sqlite, .sqlite3, .db, .db3 et parfois aucune extension. Un vrai fichier SQLite commence toujours par les 15 caractères « SQLite format 3 » suivis d’un octet nul, soit 16 octets en tout : un coup d'œil à la première ligne dans un visualiseur hexadécimal vous dit si un fichier mystère en est un."
+   ],
+   "table": {
+    "head": [
+     "Extension ou nom",
+     "Où on le rencontre en général"
+    ],
+    "rows": [
+     [
+      "fichier.sqlite, fichier.sqlite3",
+      "Apps iOS et macOS, stores Core Data"
+     ],
+     [
+      "fichier.db, fichier.db3",
+      "Projets Python et Android, outils de bureau"
+     ],
+     [
+      "fichier.sqlite-wal, fichier.db-wal",
+      "Journal write-ahead avec des modifications pas encore fusionnées"
+     ],
+     [
+      "fichier.sqlite-shm, fichier.db-shm",
+      "Index en mémoire partagée pour le WAL, reconstruit automatiquement"
+     ],
+     [
+      "Manifest.db",
+      "Index d’une sauvegarde d’iPhone faite avec le Finder ou iTunes"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ouvrir un fichier SQLite sur iPhone ou iPad",
+   "paragraphs": [
+    "iOS enferme chaque app dans son propre bac à sable (sandbox) : une app de base de données ne peut ouvrir que les fichiers que vous lui donnez. La porte d’entrée, c’est l’app Fichiers. Dès que le fichier se trouve dans un dossier de Fichiers, toute app dotée d’un sélecteur de fichiers peut l’ouvrir."
+   ],
+   "list": [
+    "Placez le fichier dans Fichiers : enregistrez une pièce jointe d’e-mail avec le bouton de partage, recevez-le par AirDrop, ou déposez-le depuis votre ordinateur dans iCloud Drive, Dropbox, Google Drive ou OneDrive.",
+    "Ouvrez DB Editor, ajoutez une connexion et choisissez SQLite comme type de base.",
+    "Touchez le champ du fichier et choisissez le fichier .sqlite ou .db dans le sélecteur de Fichiers.",
+    "Enregistrez la connexion. Les tables apparaissent dans la barre latérale : vous pouvez ouvrir chacune, trier, filtrer et modifier des lignes.",
+    "Pas de fichier sous la main ? Créez un nouveau fichier SQLite vide depuis le même écran, ou ouvrez la base de démo intégrée pour essayer d’abord."
+   ]
+  },
+  {
+   "h2": "Ouvrir un fichier SQLite sur Mac",
+   "paragraphs": [
+    "Sur Mac, vous avez deux options. DB Editor tourne nativement sur macOS, avec plusieurs fenêtres et des raccourcis clavier, et ouvre le fichier via la fenêtre d’ouverture habituelle. Pour un coup d'œil rapide sans app, utilisez le Terminal : macOS est livré avec l’outil en ligne de commande sqlite3."
+   ],
+   "code": "sqlite3 ~/Downloads/app.sqlite\nsqlite> .tables\nsqlite> .schema users\nsqlite> .mode box\nsqlite> SELECT id, email, created_at FROM users LIMIT 10;\nsqlite> .quit"
+  },
+  {
+   "h2": "Où se trouvent les fichiers SQLite des apps",
+   "paragraphs": [
+    "La plupart des gens qui cherchent un fichier SQLite veulent les données d’une app précise. Pouvoir les récupérer dépend de qui a fait l’app et de l’endroit où elle tourne.",
+    "Pour votre propre app dans le simulateur iOS, les fichiers sont sur votre Mac sous ~/Library/Developer/CoreSimulator/Devices, dans le dossier de l’appareil, puis data/Containers/Data/Application et le dossier de l’app, en général dans Library/Application Support ou Documents. Pour votre propre app sur un vrai appareil, ouvrez Xcode, choisissez Window, Devices and Simulators, sélectionnez l’app et utilisez Download Container. Vous obtenez un paquet .xcappdata : faites un clic droit, choisissez Afficher le contenu du paquet et regardez dans AppData.",
+    "Pour les apps des autres sur votre iPhone, il n’y a pas d’accès direct. Le bac à sable est justement le principe de la sécurité d’iOS. Ce que vous pouvez faire, c’est une sauvegarde non chiffrée avec le Finder sur votre Mac. Elle arrive dans ~/Library/Application Support/MobileSync/Backup, mais les fichiers y sont stockés sous des noms hachés. Le Manifest.db de la sauvegarde, lui-même un fichier SQLite, associe chaque hachage au domaine et au chemin d’origine : vous pouvez donc l’interroger pour trouver le fichier voulu. Les sauvegardes chiffrées ne se lisent pas de cette façon.",
+    "Beaucoup d’apps proposent plutôt un export, et c’est en général la voie la plus propre. Si vous n’avez besoin que des données sous forme de tableau, un export CSV peut suffire ; notre guide pour [ouvrir des fichiers CSV, JSON et journaux sur iPhone](guide:open-csv-json-log-files-iphone) traite ce cas."
+   ]
+  },
+  {
+   "h2": "Les fichiers -wal et -shm : les copier ou faire un checkpoint",
+   "paragraphs": [
+    "Beaucoup d’apps font tourner SQLite en mode WAL (write-ahead logging). Les nouvelles modifications vont d’abord dans le fichier -wal et sont fusionnées plus tard dans le fichier principal, lors d’un checkpoint. Si vous ne copiez que app.sqlite alors que app.sqlite-wal contient encore des modifications, votre copie peut manquer de lignes récentes ou, dans de rares cas, sembler incohérente.",
+    "Copiez les trois fichiers ensemble pendant que l’app qui les écrit est fermée. Ou, si vous avez l’original sous la main, fusionnez d’abord le journal puis copiez seulement le fichier principal :"
+   ],
+   "code": "PRAGMA wal_checkpoint(TRUNCATE);\n-- ou écrire une copie propre et compacte en une étape (SQLite 3.27 et versions ultérieures)\nVACUUM INTO '/path/to/copy.sqlite';"
+  },
+  {
+   "h2": "Les bases de SQLite avant de modifier",
+   "paragraphs": [
+    "SQLite parle un SQL normal, mais certaines choses fonctionnent autrement que dans PostgreSQL ou MySQL. Les connaître vous évite des surprises. Pour la vue d’ensemble des commandes, voyez l'[aide-mémoire SQL](guide:sql-cheat-sheet)."
+   ],
+   "list": [
+    "Types souples : une colonne déclarée INTEGER peut quand même contenir du texte. Les valeurs sont stockées comme NULL, INTEGER, REAL, TEXT ou BLOB. Depuis SQLite 3.37, vous pouvez créer des tables STRICT qui imposent les types.",
+    "Pas de type date : les dates sont stockées en texte ISO comme 2026-12-11 14:30:00, en secondes Unix ou en jours juliens. Core Data utilise les secondes depuis le 1er janvier 2001.",
+    "Les clés étrangères sont désactivées par défaut et doivent être activées pour chaque connexion avec PRAGMA foreign_keys = ON.",
+    "La liste des tables se trouve dans sqlite_schema (ancien nom : sqlite_master), et PRAGMA table_info('users') affiche les colonnes.",
+    "Chaque table ordinaire a un rowid caché. Une colonne déclarée INTEGER PRIMARY KEY en est un alias.",
+    "Un seul écrivain à la fois : pendant qu’une autre app écrit dans le fichier, vos modifications attendent ou échouent avec « database is locked »."
+   ]
+  },
+  {
+   "h2": "Fichiers Core Data : lire librement, modifier avec prudence",
+   "paragraphs": [
+    "Les fichiers des apps iOS et macOS construites avec Core Data ou SwiftData sont du SQLite sous le capot, mais les tables ont un drôle d’aspect : ZUSER, ZORDER, des colonnes comme Z_PK, Z_ENT et Z_OPT, et des tables de métadonnées comme Z_METADATA et Z_PRIMARYKEY. Les lire ne pose aucun problème et aide souvent beaucoup pour déboguer votre propre app.",
+    "Les modifier est plus risqué. Core Data tient sa propre comptabilité, par exemple la plus haute clé utilisée par entité dans Z_PRIMARYKEY. Si vous insérez des lignes à la main sans la mettre à jour, l’app peut plus tard créer des clés en double. Modifiez des valeurs existantes s’il le faut, évitez d’insérer ou de supprimer des lignes, et travaillez toujours d’abord sur une copie. Pour voir comment les tables Z sont reliées entre elles, un [diagramme ER de la base](guide:er-diagram-from-database) aide."
+   ]
+  },
+  {
+   "h2": "Modifier un fichier SQLite sans risque avec DB Editor",
+   "paragraphs": [
+    "DB Editor ouvre le fichier sur place : vos modifications sont écrites dans le fichier d’origine dans Fichiers ou iCloud Drive. C’est pratique, mais une erreur est alors une vraie erreur. Faites d’abord une copie dans Fichiers (appui long, Dupliquer) dès que les données comptent.",
+    "Quand vous modifiez des cellules, ajoutez ou supprimez des lignes, DB Editor regroupe les changements et affiche chacun avec le SQL généré avant d’enregistrer. Tout est écrit dans une seule transaction : si une instruction échoue, rien n’est modifié. Les tables sans clé primaire ne sont pas modifiables dans la grille, car leurs lignes ne peuvent pas être identifiées de façon sûre ; utilisez pour elles un UPDATE dans l’éditeur SQL. L’éditeur SQL offre la coloration syntaxique, des suggestions pour vos noms de tables et de colonnes, plus de 40 snippets intégrés et les plans d’exécution via EXPLAIN QUERY PLAN.",
+    "Les connexions illimitées, l’enregistrement des résultats en fichiers CSV, JSON ou SQL, l’import CSV et la synchronisation iCloud font partie de DB Editor Pro ; ouvrir, parcourir et modifier des fichiers SQLite est gratuit."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Puis-je ouvrir un fichier .db sur mon iPhone sans ordinateur ?",
+   "a": "Oui. Enregistrez le fichier dans l’app Fichiers, par exemple depuis un e-mail, AirDrop ou iCloud Drive, puis ouvrez-le dans une app SQLite comme DB Editor. Ni ordinateur ni serveur ne sont nécessaires, car SQLite tient dans un seul fichier."
+  },
+  {
+   "q": "Tout fichier .db est-il une base SQLite ?",
+   "a": "Non. .db est une extension générique utilisée par plusieurs formats, dont les caches de miniatures de Windows. Un fichier SQLite commence par le texte « SQLite format 3 ». Si une app indique que le fichier n’est pas une base de données, il s’agit probablement d’un autre format ou d’un fichier chiffré."
+  },
+  {
+   "q": "Puis-je lire la base de données d’une autre app sur mon iPhone ?",
+   "a": "Pas directement. iOS isole chaque app dans un bac à sable. Vous pouvez faire une sauvegarde non chiffrée avec le Finder sur votre Mac et retrouver le fichier via le Manifest.db de la sauvegarde, ou utiliser l’export de l’app. Pour vos propres apps, Xcode peut télécharger le conteneur de l’app."
+  },
+  {
+   "q": "Pourquoi mon fichier SQLite copié n’a-t-il pas les données récentes ?",
+   "a": "Les dernières modifications sont probablement encore dans le fichier -wal posé à côté. Copiez les fichiers .sqlite, -wal et -shm ensemble pendant que l’app est fermée, ou lancez PRAGMA wal_checkpoint(TRUNCATE) sur l’original avant de copier."
+  },
+  {
+   "q": "Que signifie « database is locked » ?",
+   "a": "Un autre processus écrit dans le fichier au même moment. SQLite n’autorise qu’un seul écrivain à la fois. Fermez l’autre app ou attendez qu’elle ait fini, puis réessayez."
+  },
+  {
+   "q": "Puis-je ouvrir un fichier SQLite chiffré (SQLCipher) ?",
+   "a": "Pas avec SQLite standard. Les fichiers chiffrés avec SQLCipher ou des extensions similaires nécessitent cette extension et la clé. Ils ressemblent à des octets aléatoires et ne commencent pas par « SQLite format 3 »."
+  }
+ ]
+}

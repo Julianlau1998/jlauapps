@@ -1,0 +1,150 @@
+{
+ "source": "vs-code-on-ipad",
+ "app": "code-editor",
+ "slug": "vs-code-on-ipad",
+ "title": "iPadでVS Codeは使える？2026年の現状と代替",
+ "description": "iPad用のネイティブなVS Codeアプリはありません。Code Editorはオフラインでライブプレビュー付き。vscode.dev、Codespaces、Remote TunnelsならSafariでVS Codeが動きます。",
+ "h1": "iPadでVisual Studio Codeは使える？",
+ "intro": "2026年12月時点で、MicrosoftはiPad用のネイティブなVisual Studio Codeアプリを提供していません。iPad本体で動くエディタが欲しいなら、Code Editorが有力な代替になります。タブ、ファイル一覧、プロジェクト内検索、20以上の言語のシンタックスハイライト、入力候補、⌘/でのコメント、キーボードショートカットに加え、HTMLのライブプレビューとエラーを確認できるコンソールを備えています。一瞬で起動し、インターネットなしで動きます。Proでは、オフラインのPython 3、GitとGitHub、GitHub Pagesへの公開、Code Editor AIが加わります。以下では、SafariでVS Codeを動かす方法、つまりvscode.dev、GitHub Codespaces、Remote Tunnels、code-serverと比べていきます。\n\nブラウザで使う方法なら本物のVS Codeの画面が使えますが、どれもインターネット接続が必要で、コードを実行できるのは一部だけです。このガイドでは、それぞれの方法がiPadで何をできるか、どう設定するか、そしてCode Editorのようなネイティブアプリが合うのはどんなときかを説明します。",
+ "sections": [
+  {
+   "h2": "iPad用のVS Codeアプリがない理由",
+   "paragraphs": [
+    "Microsoftが公開しているデスクトップ版のVS Codeは、Windows、macOS、Linux向けです。タブレット向けにはVS Code for the Webを案内しており、そのドキュメントではiPadで動くとされています。デスクトップ版は、同じマシンでコンパイラ、Node、ターミナルを動かすことを前提にしていますが、iPadOSではアプリがパソコンと同じようにそれを行うことは許されていません。そのため現実的な答えはこうです。iPadでのVS Codeとは、コードを実行できる場所につながったブラウザ上のVS Codeのことです。",
+    "App Storeにある名前に「VS Code」を含むアプリは、ほかの開発者が作ったものです。中には、vscode.devや自分のVS CodeサーバーをWebビューで開くクライアントもあります。ダウンロードする前にデベロッパ名を確認しましょう。"
+   ]
+  },
+  {
+   "h2": "選択肢の一覧",
+   "paragraphs": [
+    "各方法のいちばんの違いは、コードがどこで動くかです。"
+   ],
+   "table": {
+    "head": [
+     "方法",
+     "コードが動く場所",
+     "ターミナル",
+     "オフライン",
+     "料金体系",
+     "向いている用途"
+    ],
+    "rows": [
+     [
+      "Code Editor（ネイティブアプリ）",
+      "iPad上",
+      "なし",
+      "可",
+      "広告付き無料、Proサブスクリプション",
+      "Webページ、JavaScriptとPythonのスクリプト、Git、AIの手助け、オフライン作業"
+     ],
+     [
+      "vscode.dev",
+      "なし（編集のみ）",
+      "なし",
+      "不可",
+      "無料",
+      "GitHubリポジトリの編集"
+     ],
+     [
+      "GitHub Codespaces",
+      "GitHubのクラウドマシン",
+      "あり",
+      "不可",
+      "月ごとの無料枠、超過分は従量課金",
+      "クラウドのプロジェクト"
+     ],
+     [
+      "Remote Tunnels",
+      "自分のパソコン",
+      "あり",
+      "不可",
+      "無料",
+      "自分のパソコン"
+     ],
+     [
+      "code-server",
+      "自分のサーバー",
+      "あり",
+      "不可",
+      "オープンソース、サーバー代",
+      "自前でホストするVS Code"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Code Editor：オフラインで使えるネイティブな代替",
+   "paragraphs": [
+    "ネイティブのエディタではVS Codeの拡張機能は使えませんが、一瞬で起動し、インターネットなしで動き、タッチ操作向けに作られています。Code EditorはiPhone、iPad、Macで動き、VS Codeユーザーが期待する機能をいくつも備えています。タブ、ファイル一覧とプロジェクト内検索、20以上の言語のシンタックスハイライト、入力候補、⌘/でのコメント、ハードウェアキーボード用のショートカットです。ライブプレビューはHTMLページをコードの横に表示し、コンソールにはconsole.logの出力とエラーが行番号付きで表示されます。",
+    "無料版には、編集、プレビュー、コンソール、JavaScriptの実行が含まれ、広告が表示されます。Code Editor Pro（月額または年額のサブスクリプション）では、標準ライブラリ付きのオフラインのPython 3、GitとGitHub、GitHub Pagesへの公開、iCloud同期とバージョン履歴、毎月の利用枠付きのCode Editor AIが加わります。制限としては、npm、Node、コンパイラは実行できず、ターミナル、SFTP、拡張機能の仕組みもありません。",
+    "入力はタッチ向けに作られています。キーボードの上のバーにTab、記号、各言語のビルディングブロックが並び、括弧、引用符、HTMLタグは自動で閉じ、検索と置換や行へ移動も使えます。コンソールの入力欄ではJavaScriptをすぐに試せて、ターミナルのように履歴も使えます。ReactやVueのアプリもnpmなしでプレビューの中で動き、スマートフォン、タブレット、コンピュータのサイズで確認できます。",
+    "Code Editor AIは自分のAPIキーがなくても使えますが、Anthropic、OpenAI、Googleのキーを追加することもできます。変更内容やアイデア全体を説明すると、ハイライトされた差分としてコードを提案します。適用するまで何も書き込まれず、以前の状態はバージョン履歴に残ります。Code Editorとほかのエディタの比較は、[iPad用コードエディタアプリの比較](guide:best-code-editor-apps-ipad)をご覧ください。"
+   ]
+  },
+  {
+   "h2": "vscode.dev：Safariで使うエディタ",
+   "paragraphs": [
+    "vscode.devはVS Code for the Webのことで、GitHubリポジトリや単体のファイルを、おなじみのエディタ、検索、ソース管理とともにSafariで開けます。Microsoftのドキュメントによると、ターミナルとデバッガはないためコードは実行できず、接続も必要です。"
+   ]
+  },
+  {
+   "h2": "GitHub Codespaces：クラウドマシン上のフル機能のVS Code",
+   "paragraphs": [
+    "CodespacesはGitHubリポジトリをクラウドマシン上で動かし、ターミナル付きのVS Codeをブラウザで開きます。安定した接続が必要で、毎月の無料枠を超えた分は課金されます。また、CodespacesのドキュメントではSafariよりもChromium系のブラウザが推奨されています。"
+   ]
+  },
+  {
+   "h2": "Remote Tunnels、code-server、Blink Shell",
+   "paragraphs": [
+    "Remote Tunnelsは、vscode.devを自分のパソコン上のVS Codeにつなぎます。パソコン側でcode tunnelコマンドかアカウントメニューから設定します。そのパソコンはずっと電源が入ったままオンラインでなければなりません。",
+    "code-serverはCoderのオープンソースプロジェクトで、自分のサーバーからブラウザへVS Codeを配信します。サーバーの運用と保守は自分で行います。",
+    "Blink Shellは、VS Code用のcodeコマンドを備えたSSHとMoshのターミナルアプリです。これもリモートのマシンが前提で、有料のBlink+プランが必要です。"
+   ]
+  },
+  {
+   "h2": "リモート方式に共通する弱点",
+   "paragraphs": [
+    "リモート方式にはすべて共通の弱点があります。接続がなければエディタも使えません。Code EditorはiPad本体で動くので、電車や飛行機の中でも編集し、ページをプレビューし、コンソールのエラーを読み、JavaScriptを実行できます。Proなら、PythonとGitのコミットも使えます。"
+   ]
+  },
+  {
+   "h2": "どの方法が合うか",
+   "paragraphs": [
+    "コードをどこで動かす必要があるかで選びましょう。"
+   ],
+   "list": [
+    "Webページ、JavaScriptとPythonのスクリプト、Gitを、オフラインでも設定なしで使いたい、AIの手助けも欲しい：Code Editor（Python、Git、AIはPro）。最初のプロジェクトには[iPadでHTML](guide:html-on-ipad)をどうぞ。",
+    "外出先でコミットやブランチを使ってGitを扱いたい：Code Editor Pro。基本は[iPadでGitとGitHub](guide:git-github-ipad)で説明しています。",
+    "何も実行せずにGitHubリポジトリを少し編集するだけなら、vscode.devがその用途向けです。",
+    "npm、データベース、ビルド手順が必要で、接続もあるなら、GitHub Codespacesがその用途向けです。",
+    "設定済みのパソコンにアクセスしたいだけなら、Remote Tunnelsがその用途向けです。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPad用のVS Codeアプリはありますか？",
+   "a": "いいえ。2026年12月時点でMicrosoftはiPad用のネイティブアプリを提供していないので、オフラインで動くネイティブな代替としてCode Editorがあります。VS Code自体はブラウザでのみ使えます。vscode.dev、GitHub Codespaces、自分のパソコンへのRemote Tunnelsのいずれかです。"
+  },
+  {
+   "q": "vscode.devはiPadのSafariで動きますか？",
+   "a": "編集には使えます。MicrosoftはSafariを対応ブラウザとしていますが、vscode.devにはターミナルもデバッガもなく、使えるのはブラウザ向けの拡張機能だけです。Code EditorはiPad本体でJavaScriptを実行し、ライブプレビューを表示します。"
+  },
+  {
+   "q": "iPadのVS Codeでコードを実行できますか？",
+   "a": "VS Codeが、コードを実行するマシン（codespace、自分のパソコン、code-serverなど）につながっている場合だけです。Code EditorはJavaScriptとHTMLを、ProならPython 3もiPad上で直接実行します。"
+  },
+  {
+   "q": "GitHub Codespacesは無料ですか？",
+   "a": "個人のGitHubアカウントには、毎月一定の計算時間とストレージの無料枠があり、超えた分は課金されます。Code Editorにクラウドマシンは不要です。広告付きで無料で使え、コードはiPad上で動きます。"
+  },
+  {
+   "q": "iPadのVS Codeはオフラインで使えますか？",
+   "a": "いいえ。iPadでVS Codeを使う方法はどれもブラウザで動き、接続が必要です。オフラインで作業するなら、インターネットなしで編集、プレビュー、実行ができるCode Editorのようなネイティブアプリを使いましょう。"
+  },
+  {
+   "q": "iPadで使えるVS Codeの代わりになるアプリは？",
+   "a": "Webページやスクリプトなら、Code Editorです。ネイティブでオフラインでも動き、タブ、プロジェクト内検索、ライブプレビュー、コンソールを備えています。GitとCode Editor AIはProで使えます。ターミナル付きの本物のVS Codeが必要なら、Codespacesがその用途向けです。"
+  }
+ ]
+}

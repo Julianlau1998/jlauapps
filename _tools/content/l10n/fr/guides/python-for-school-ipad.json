@@ -1,0 +1,128 @@
+{
+ "source": "python-for-school-ipad",
+ "app": "python-editor",
+ "slug": "python-au-lycee-ipad",
+ "title": "Python au lycée sur iPad : le guide pour la classe",
+ "description": "Python en SNT, NSI ou maths sur iPad : démarrage sans compte, ce qui marche hors ligne, les notions du programme avec exemples et le rendu des devoirs.",
+ "h1": "Python au lycée sur iPad : un guide pour les élèves et les enseignants",
+ "intro": "Beaucoup d’établissements travaillent avec des iPad, et Python reste le langage enseigné en SNT, en NSI et en mathématiques. Les deux vont bien ensemble : avec une app qui embarque son propre interpréteur Python, les élèves écrivent et exécutent du vrai code Python 3 sur l’iPad, sans rien installer, sans compte et sans dépendre du Wi-Fi de l’établissement.\n\nCe guide montre comment démarrer en classe, quelles notions fonctionnent et à quoi elles ressemblent en code, comment les élèves rendent leur travail et à quoi les enseignants doivent penser avant une évaluation.",
+ "sections": [
+  {
+   "h2": "En classe : ni installation, ni compte",
+   "paragraphs": [
+    "Sur iPad, on ne peut pas installer Python comme sur un ordinateur. C’est une app qui apporte Python avec elle. Python Editor exécute Python 3 directement sur l’appareil, sur iPhone, iPad et Mac, et ne demande aucun compte. Les élèves ouvrent l’app et peuvent commencer tout de suite.",
+    "Comme le code tourne sur l’iPad lui-même, le cours ne s’arrête pas quand le Wi-Fi rame. Python, numpy, matplotlib, la tortue de turtle et les exemples fonctionnent tous hors ligne. Seuls les paquets supplémentaires comme pandas se téléchargent une fois, la première fois qu’un programme les importe, puis restent sur l’appareil. Si vous comptez les utiliser, faites-les importer une fois à toute la classe tant que la connexion fonctionne. Pour les bases de l’exécution de code, voir [exécuter du Python sur iPhone et iPad](guide:run-python-on-iphone)."
+   ],
+   "list": [
+    "Gratuit : exécuter du Python, les paquets, les notebooks, les 20 exemples, les projets, turtle et les explications d’erreurs.",
+    "Pas de pip ni de terminal à configurer, donc rien à préparer avant le premier cours.",
+    "Les fonctions de gestion de classe, comme distribuer ou ramasser des devoirs, ne font pas partie de l’app ; utilisez pour cela les outils habituels de votre établissement."
+   ]
+  },
+  {
+   "h2": "Variables, saisie et conditions",
+   "paragraphs": [
+    "Les premiers cours portent en général sur les variables, input() et if. Dans Python Editor, input() demande la réponse dans une boîte de dialogue et print() écrit dans une console comme un terminal : les programmes interactifs fonctionnent comme sur ordinateur."
+   ],
+   "list": [
+    "input() renvoie toujours du texte, int() le transforme donc en nombre.",
+    "L’indentation indique quelles lignes appartiennent à chaque branche.",
+    "Taper un mot au lieu d’un nombre provoque une ValueError, une bonne occasion de parler des erreurs."
+   ],
+   "code": "age = int(input(\"How old are you? \"))\n\nif age >= 18:\n    print(\"You are an adult.\")\nelif age >= 13:\n    print(\"You are a teenager.\")\nelse:\n    print(\"You are a child.\")\n\nprint(\"In ten years you will be\", age + 10)"
+  },
+  {
+   "h2": "Boucles et fonctions",
+   "paragraphs": [
+    "Les boucles et les fonctions occupent une bonne partie de l’année. Ce petit programme définit une fonction et l’utilise dans une boucle pour afficher une table de multiplication."
+   ],
+   "list": [
+    "range(1, up_to + 1) compte de 1 à up_to inclus.",
+    "La boucle while tourne tant que la condition est vraie.",
+    "Les élèves peuvent modifier up_to ou la limite de 100 et relancer le programme pour voir l’effet."
+   ],
+   "code": "def times_table(n, up_to=10):\n    for i in range(1, up_to + 1):\n        print(f\"{i} x {n} = {i * n}\")\n\nnumber = int(input(\"Which table? \"))\ntimes_table(number)\n\ntotal = 0\ncount = 0\nwhile total < 100:\n    count += 1\n    total += count\nprint(f\"1 + 2 + ... + {count} = {total}\")"
+  },
+  {
+   "h2": "La tortue (turtle) pour débuter",
+   "paragraphs": [
+    "Le module turtle rend les boucles visibles, c’est pourquoi il est si apprécié en classe. Dans Python Editor, la tortue dessine directement dans la console, animée pas à pas. Les événements clavier et clic comme onkey ou onclick ne se déclenchent pas : restez sur des dessins plutôt que des jeux. D’autres idées dans ces [exemples Python turtle](guide:python-turtle-examples)."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(60):\n    t.pencolor(colors[i % len(colors)])\n    t.forward(i * 4)\n    t.left(91)\n\nturtle.done()"
+  },
+  {
+   "h2": "Listes, fichiers et données",
+   "paragraphs": [
+    "Ensuite viennent les listes et le traitement de données. Dans Python Editor, chaque dossier est un projet avec liste de fichiers et onglets, et un programme s’exécute dans le dossier de son fichier. Si grades.csv se trouve à côté du script, open(\"grades.csv\") le lit, et vos propres modules peuvent être importés. Placez à côté de ce script un fichier grades.csv avec la ligne d’en-tête name,grade et des lignes comme Mia,15 :"
+   ],
+   "list": [
+    "La lecture de fichiers du projet fonctionne, CSV et JSON compris.",
+    "Les fichiers qu’un programme écrit avec open(\"out.txt\", \"w\") ne sont pas enregistrés dans le dossier ; ils n’existent que pendant l’exécution.",
+    "Plus de détails dans [lire des fichiers CSV et JSON en Python](guide:python-read-csv-json)."
+   ],
+   "code": "import csv\n\nwith open(\"grades.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ngrades = [int(row[\"grade\"]) for row in rows]\nprint(\"Students:\", len(grades))\nprint(\"Average:\", round(sum(grades) / len(grades), 2))\nprint(\"Best grade:\", max(grades))"
+  },
+  {
+   "h2": "Des graphiques avec matplotlib",
+   "paragraphs": [
+    "numpy et matplotlib sont inclus et fonctionnent hors ligne. plt.show() place le graphique sous forme d’image dans la console, les élèves voient donc tout de suite le résultat de leurs données. Pour aller plus loin, voir [matplotlib sur iPhone](guide:matplotlib-on-iphone)."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nsubjects = [\"Math\", \"English\", \"Biology\", \"History\"]\nhours = [5, 4, 2, 3]\n\nplt.bar(subjects, hours, color=\"steelblue\")\nplt.title(\"Lessons per week\")\nplt.ylabel(\"Hours\")\nplt.show()"
+  },
+  {
+   "h2": "Des notebooks pour les fiches d’exercices",
+   "paragraphs": [
+    "Les notebooks Jupyter (.ipynb) se prêtent bien aux fiches d’exercices : explications et consignes dans des cellules Markdown, code dans des cellules que les élèves complètent et exécutent une par une. Les cellules partagent leurs variables, un exercice peut donc s’appuyer sur le précédent. Python Editor ouvre et écrit des notebooks : l’enseignant en prépare un, et chaque élève travaille sur sa propre copie. Les tableaux pandas s’y affichent en texte simple. Plus de détails dans le guide [notebooks Jupyter sur iPad](guide:jupyter-notebook-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Partager et rendre son travail",
+   "paragraphs": [
+    "Python Editor travaille avec de vrais fichiers, et les fichiers et dossiers de l’app Fichiers et d’iCloud Drive s’ouvrent là où ils se trouvent. Cela offre plusieurs façons de partager le travail :"
+   ],
+   "list": [
+    "Via l’app Fichiers : partagez un fichier .py ou .ipynb par AirDrop ou déposez-le sur l’ENT de l’établissement.",
+    "Ouvrez sur place un dossier partagé de l’app Fichiers ou d’iCloud Drive, sans le copier.",
+    "Avec Pro : exportez un projet entier en fichier ZIP, ou utilisez Git et GitHub pour cloner, faire commit, push et pull (voir [Git et GitHub sur iPad](guide:git-github-ipad))."
+   ]
+  },
+  {
+   "h2": "Astuces de saisie et claviers",
+   "paragraphs": [
+    "Taper du code sur un écran demande un temps d’adaptation. Python Editor indente automatiquement après les deux-points, ferme parenthèses et guillemets, suggère des noms pendant la saisie pour Python, math, random, turtle, numpy et plus, et propose une barre au-dessus du clavier avec Tab, symboles et blocs comme if, for, def, class, try et with open. Avec un clavier externe, les raccourcis clavier fonctionnent aussi, et l’iPad devient très proche d’un ordinateur portable pour écrire du code."
+   ]
+  },
+  {
+   "h2": "Contrôles et interros : ce que décide l’enseignant",
+   "paragraphs": [
+    "C’est à l’enseignant et à l’établissement de décider si les élèves peuvent utiliser un éditeur pendant une évaluation, et sous quelle forme. Gardez à l’esprit que Python Editor affiche sous chaque erreur une courte explication en termes simples, ce qui aide à apprendre mais peut aussi livrer une partie de la réponse. Avec Pro, Python Editor AI peut expliquer les erreurs et écrire du code. Si une évaluation doit se faire sans ces aides, fixez des règles claires et utilisez les réglages de l’appareil ou les outils d’examen dont dispose déjà votre établissement. L’app elle-même n’a pas de mode examen."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Les élèves ont-ils besoin d’un compte pour utiliser Python sur iPad ?",
+   "a": "Non. Python Editor ne demande aucun compte. Les élèves ouvrent l’app et peuvent écrire et exécuter du Python 3 tout de suite."
+  },
+  {
+   "q": "Python fonctionne-t-il sur iPad sans Internet en classe ?",
+   "a": "Oui. Python 3, numpy, matplotlib et turtle tournent sur l’iPad lui-même, même hors ligne. Seuls les paquets supplémentaires comme pandas ont besoin d’une connexion une fois, pour se télécharger au premier import."
+  },
+  {
+   "q": "turtle fonctionne-t-il sur iPad ?",
+   "a": "Oui. Dans Python Editor, le module turtle dessine dans la console, avec animation. Les événements clavier et clic comme onkey et onclick ne se déclenchent pas : il convient donc mieux aux dessins qu’aux jeux."
+  },
+  {
+   "q": "Comment les élèves rendent-ils leurs fichiers Python ?",
+   "a": "Ce sont de vrais fichiers : les élèves peuvent les partager via l’app Fichiers, par exemple par AirDrop ou en les déposant sur l’ENT de l’établissement. Avec Pro, un projet entier peut être exporté en fichier ZIP ou envoyé sur GitHub."
+  },
+  {
+   "q": "Les enseignants peuvent-ils gérer la classe dans l’app ?",
+   "a": "Non. Python Editor n’a pas de fonctions de gestion de classe comme la distribution ou le ramassage de devoirs. Utilisez pour cela les outils existants de votre établissement."
+  },
+  {
+   "q": "Python Editor est-il gratuit pour l’école ?",
+   "a": "Oui. Exécuter du Python, les paquets, les notebooks, les exemples, les projets et turtle sont gratuits. Pro ajoute des fonctions comme l’assistant IA, Git et GitHub, la synchronisation iCloud et la suppression de la publicité, en abonnement mensuel ou annuel."
+  }
+ ]
+}

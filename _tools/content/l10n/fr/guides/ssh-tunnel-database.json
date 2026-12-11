@@ -1,0 +1,155 @@
+{
+ "source": "ssh-tunnel-database",
+ "app": "dbeditor",
+ "slug": "tunnel-ssh-base-de-donnees",
+ "title": "Tunnel SSH vers une base de données : clés et sécurité",
+ "description": "Le tunnel SSH expliqué : joindre un serveur PostgreSQL ou MySQL privé via un bastion, exemple ssh -L, clés Ed25519, known_hosts et conseils de sécurité.",
+ "h1": "Tunnel SSH pour bases de données : fonctionnement et mise en place",
+ "intro": "Un tunnel SSH redirige un port local, via un serveur SSH, vers une base de données qui n’est pas joignable depuis Internet. La commande ssh -N -L 5433:10.0.1.20:5432 deploy@bastion.example.com fait apparaître le serveur PostgreSQL situé en 10.0.1.20 comme localhost:5433 sur votre machine, et tout le trafic circule chiffré dans la connexion SSH. Vous en avez besoin quand la base se trouve dans un réseau privé et que seul un serveur SSH (un bastion ou jump host) est exposé.\n\nDB Editor: Base de données SQL construit ce tunnel pour vous sur iPhone, iPad et Mac : vous saisissez seulement le serveur SSH, votre clé et l’adresse interne de la base. Ce guide explique quand un tunnel a du sens, clés ou mots de passe, ce contre quoi vous protège la vérification de la clé d’hôte, un exemple de configuration complet et les réglages qui gardent le tunnel sûr.",
+ "sections": [
+  {
+   "h2": "Comment fonctionne un tunnel SSH",
+   "paragraphs": [
+    "Votre client de base de données ne parle pas directement à la base. Il se connecte à un port local ; le client SSH prend tout ce qui y arrive, l’envoie par la connexion SSH chiffrée au serveur, et le serveur le transmet à l’hôte et au port de base de données que vous avez indiqués. Les réponses font le même chemin en sens inverse. Pour la base, la connexion vient du serveur SSH, pas de votre téléphone ni de votre ordinateur.",
+    "On parle de redirection de port locale (local port forwarding). La base elle-même n’a besoin d’aucun changement : elle continue d’écouter uniquement sur son adresse privée, et le pare-feu n’a qu’à laisser entrer SSH (port 22) depuis l’extérieur."
+   ],
+   "code": "# port local 5433 -> via le bastion -> 10.0.1.20:5432\nssh -N -L 5433:10.0.1.20:5432 deploy@bastion.example.com\n\n# puis, dans un second terminal\npsql \"host=localhost port=5433 dbname=app user=readonly\""
+  },
+  {
+   "h2": "Quand il faut un tunnel, et quand il n’en faut pas",
+   "paragraphs": [
+    "Un tunnel résout un problème précis : la base n’est pas joignable depuis là où vous êtes, mais un serveur SSH du même réseau l’est. Cas typiques :"
+   ],
+   "list": [
+    "Un PostgreSQL ou MySQL auto-hébergé sur un VPS qui n’écoute que sur 127.0.0.1. Ici, le serveur SSH et la base sont la même machine, et la cible du tunnel est 127.0.0.1:5432 ou 127.0.0.1:3306.",
+    "Une instance AWS RDS ou Aurora dans un sous-réseau privé, joignable via une petite instance EC2 qui sert de bastion.",
+    "Une base dans un réseau d’entreprise ou un réseau Docker où un seul jump host a SSH ouvert.",
+    "Les bases hébergées comme Supabase, Neon, PlanetScale ou Railway sont en général joignables par Internet avec TLS et n’ont pas besoin de tunnel. Leur [URL de connexion](guide:database-connection-string) suffit, tant que le fournisseur autorise les connexions depuis votre IP. Une fois connecté, l'[aide-mémoire SQL](guide:sql-cheat-sheet) vous aide pour les premières requêtes."
+   ]
+  },
+  {
+   "h2": "Clés ou mots de passe ?",
+   "paragraphs": [
+    "SSH peut vous authentifier par mot de passe ou par paire de clés. Utilisez des clés. Un mot de passe peut être deviné ou volé par hameçonnage et est envoyé au serveur à chaque connexion ; une clé privée ne quitte jamais votre appareil, seule une signature prouve que vous la possédez. Beaucoup de serveurs désactivent complètement la connexion par mot de passe avec PasswordAuthentication no dans /etc/ssh/sshd_config.",
+    "Créez une clé Ed25519, le standard moderne : courte, rapide et sûre. Protégez-la par une phrase secrète si elle se trouve sur un ordinateur portable. Ajoutez ensuite la clé publique, la ligne qui commence par ssh-ed25519, au fichier ~/.ssh/authorized_keys de l’utilisateur sur le bastion."
+   ],
+   "code": "ssh-keygen -t ed25519 -C \"db-tunnel\"\n# copier la clé publique sur le serveur\nssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@bastion.example.com"
+  },
+  {
+   "h2": "known_hosts : pourquoi la question de l’empreinte compte",
+   "paragraphs": [
+    "À la première connexion, SSH affiche l’empreinte de la clé d’hôte du serveur et vous demande si vous lui faites confiance. Votre réponse est enregistrée dans ~/.ssh/known_hosts. Ensuite, SSH vérifie la clé à chaque connexion. Si elle change un jour, vous recevez un avertissement très visible, car quelqu’un entre vous et le serveur pourrait se faire passer pour lui (attaque de l’homme du milieu).",
+    "N’acceptez jamais la première empreinte les yeux fermés. Comparez-la avec la vraie, que vous lisez sur le serveur lui-même ou obtenez de votre administrateur ou de la console cloud :"
+   ],
+   "code": "# sur le serveur\nssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub\n# 256 SHA256:3a9F...kQ root@bastion (ED25519)"
+  },
+  {
+   "h2": "Exemple : PostgreSQL privé derrière un bastion",
+   "paragraphs": [
+    "Imaginons un serveur PostgreSQL en 10.0.1.20 dans un réseau privé, et un bastion bastion.example.com avec une IP publique et SSH ouvert. Voici les valeurs dont vous avez besoin, dans un terminal comme dans n’importe quelle app de base de données :"
+   ],
+   "table": {
+    "head": [
+     "Réglage",
+     "Exemple de valeur",
+     "Remarque"
+    ],
+    "rows": [
+     [
+      "Hôte SSH",
+      "bastion.example.com",
+      "Adresse publique du jump host"
+     ],
+     [
+      "Port SSH",
+      "22",
+      "À changer seulement si le serveur utilise un autre port"
+     ],
+     [
+      "Utilisateur SSH",
+      "deploy",
+      "Utilisateur dont authorized_keys contient votre clé"
+     ],
+     [
+      "Authentification",
+      "Clé Ed25519",
+      "Mot de passe seulement en solution de repli"
+     ],
+     [
+      "Hôte de la base",
+      "10.0.1.20",
+      "Vu depuis le bastion, pas depuis vous"
+     ],
+     [
+      "Port de la base",
+      "5432 (PostgreSQL), 3306 (MySQL)",
+      "Port sur le serveur de base de données"
+     ],
+     [
+      "Utilisateur de la base",
+      "readonly",
+      "Un rôle avec seulement les droits nécessaires"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Erreurs fréquentes",
+   "list": [
+    "Saisir le nom d’hôte public comme hôte de la base. L’hôte de la base est résolu par le bastion : utilisez l’IP privée ou le nom DNS interne, ou 127.0.0.1 quand la base tourne sur le serveur SSH lui-même.",
+    "Le groupe de sécurité ou le pare-feu de la base n’autorise pas le bastion. Sur AWS, le groupe de sécurité RDS doit accepter le port 5432 ou 3306 depuis le groupe de sécurité du bastion.",
+    "AllowTcpForwarding no dans sshd_config. La connexion fonctionne alors, mais le tunnel est refusé.",
+    "Mauvais droits sur ~/.ssh (700 attendu) ou authorized_keys (600). SSH ignore les clés dans des fichiers modifiables par d’autres.",
+    "Port local déjà utilisé. Si PostgreSQL tourne sur votre propre machine, redirigez vers 5433 au lieu de 5432."
+   ]
+  },
+  {
+   "h2": "Conseils de sécurité pour les tunnels de base de données",
+   "paragraphs": [
+    "Un tunnel n’est pas plus sûr que le compte SSH derrière lui. Quelques réglages font une grande différence :"
+   ],
+   "list": [
+    "Utilisez un utilisateur SSH dédié aux tunnels, sans droits sudo.",
+    "Restreignez sa clé dans authorized_keys pour qu’elle ne puisse que rediriger vers la base et pas ouvrir de shell, par exemple : restrict,port-forwarding,permitopen=\"10.0.1.20:5432\" ssh-ed25519 AAAA... db-tunnel",
+    "Désactivez la connexion par mot de passe sur le bastion et maintenez-le à jour.",
+    "Connectez-vous à la base avec un rôle en lecture seule, sauf si vous devez écrire. Notre guide pour [modifier une base de production sans risque](guide:edit-production-database-safely) montre comment en créer un.",
+    "Utilisez quand même TLS vers la base si possible, surtout si le trajet du bastion à la base traverse des réseaux que vous ne contrôlez pas.",
+    "Retirez d’authorized_keys les clés des anciens membres de l’équipe et des appareils perdus."
+   ]
+  },
+  {
+   "h2": "Les tunnels SSH dans DB Editor",
+   "paragraphs": [
+    "Dans DB Editor, vous activez le tunnel SSH dans les réglages de la connexion, saisissez l’hôte, le port et l’utilisateur SSH, et choisissez mot de passe ou clé privée. Vous pouvez générer une nouvelle clé Ed25519 dans l’app et copier sa clé publique sur le serveur, ou importer une clé Ed25519 ou ECDSA existante au format OpenSSH, PKCS#8 ou EC, avec sa phrase secrète si elle en a une. Les clés RSA ne sont pas prises en charge dans la version 1.0. La clé privée reste dans le trousseau de votre appareil.",
+    "À la première connexion, DB Editor affiche l’empreinte SHA256 du serveur et vous demande de lui faire confiance, avec la commande ssh-keygen correspondante pour comparer. Si la clé change plus tard, l’app vous avertit clairement avant que quoi que ce soit ne soit envoyé. Une fois connecté, vous parcourez les tables, lancez du SQL et consultez le [diagramme ER](guide:er-diagram-from-database) exactement comme avec une connexion directe.",
+    "Les tunnels SSH font partie de DB Editor Pro, avec les connexions illimitées, davantage de widgets et d’alertes, les tableaux de bord et la synchronisation iCloud ; les connexions directes avec TLS fonctionnent dans la version gratuite."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Un tunnel SSH, est-ce la même chose qu’un VPN ?",
+   "a": "Non. Un VPN relie tout votre appareil à un réseau. Un tunnel SSH redirige un port vers une destination via un serveur SSH. Pour joindre une seule base de données, un tunnel est plus simple et ne demande qu’un compte SSH."
+  },
+  {
+   "q": "Ai-je besoin de TLS si j’utilise un tunnel SSH ?",
+   "a": "La partie entre vous et le serveur SSH est chiffrée par SSH. Le trajet du serveur SSH à la base ne l’est pas, sauf si la base utilise aussi TLS. Si les deux tournent sur la même machine ou dans un même réseau privé, le tunnel seul suffit en général."
+  },
+  {
+   "q": "Qu’est-ce qu’un bastion ou jump host ?",
+   "a": "Un petit serveur avec une adresse publique dont le seul rôle est d’accepter les connexions SSH et de les transmettre dans un réseau privé. Les bases de données elles-mêmes n’ont pas d’adresse publique."
+  },
+  {
+   "q": "Pourquoi SSH avertit-il que la clé d’hôte a changé ?",
+   "a": "Le serveur présente une autre clé que celle enregistrée dans known_hosts. Cela arrive après une réinstallation ou un renouvellement de clé, mais cela peut aussi signifier que quelqu’un intercepte la connexion. Confirmez la nouvelle empreinte auprès de l’administrateur du serveur avant de lui faire confiance."
+  },
+  {
+   "q": "Puis-je utiliser un tunnel SSH vers Supabase ou Neon ?",
+   "a": "En principe, vous n’en avez pas besoin. Ces services acceptent les connexions TLS depuis Internet. Un tunnel est utile quand votre base est dans un réseau privé, comme RDS dans un sous-réseau privé ou une base sur votre propre serveur."
+  },
+  {
+   "q": "Quel type de clé utiliser ?",
+   "a": "Ed25519. C’est le type par défaut actuel d’OpenSSH, court et rapide. ECDSA fonctionne aussi dans DB Editor ; les clés RSA n’y sont pas prises en charge dans la version 1.0."
+  }
+ ]
+}

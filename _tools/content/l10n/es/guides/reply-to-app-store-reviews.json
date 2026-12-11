@@ -1,0 +1,110 @@
+{
+ "source": "reply-to-app-store-reviews",
+ "app": "connect-insights",
+ "slug": "responder-resenas-app-store",
+ "title": "Cómo responder a reseñas del App Store (con ejemplos)",
+ "description": "Cómo responder a reseñas del App Store en App Store Connect: el tono adecuado, qué evitar y plantillas para errores, peticiones de funciones y quejas airadas.",
+ "h1": "Cómo responder a reseñas del App Store (con ejemplos)",
+ "intro": "Las reseñas del App Store se responden en App Store Connect, en Valoraciones y reseñas, o a través de la API. Cada reseña puede tener una respuesta pública del desarrollador, que puedes editar más tarde. Una buena respuesta puede convertir una queja de una estrella en una reseña actualizada y más justa, y demuestra a quien está decidiendo si descarga tu app que hay alguien escuchando.\n\nEsta guía explica cómo funcionan las respuestas, qué tono funciona y te da plantillas para las situaciones más habituales.",
+ "sections": [
+  {
+   "h2": "Cómo funcionan las respuestas",
+   "paragraphs": [
+    "Respondes a las reseñas en App Store Connect, en las valoraciones y reseñas de tu app, o con la API de App Store Connect. Pueden responder los usuarios con el rol adecuado, como Administrador, Gestor de apps o Atención al cliente.",
+    "Ten en cuenta estos datos:"
+   ],
+   "list": [
+    "Tu respuesta es pública. Aparece en el App Store debajo de la reseña y cualquiera puede leerla.",
+    "Cada reseña tiene una respuesta del desarrollador. Puedes editarla después y la versión editada sustituye a la anterior.",
+    "Quien escribió la reseña puede recibir un aviso de tu respuesta y actualizar su reseña después. Las reseñas actualizadas muestran el texto y la puntuación nuevos.",
+    "Tu respuesta puede tardar un poco en aparecer en el App Store.",
+    "Solo puedes responder a reseñas con texto escrito, no a puntuaciones con estrellas sin reseña."
+   ]
+  },
+  {
+   "h2": "Por qué merece la pena responder",
+   "paragraphs": [],
+   "list": [
+    "Quien recibe una respuesta rápida y útil tiene más probabilidades de subir una puntuación baja cuando se arregla el problema.",
+    "Los posibles usuarios también leen las respuestas. Una contestación tranquila a una reseña dura suele darles más confianza que una docena de reseñas de cinco estrellas, y tus valoraciones son uno de los factores que mueven tu [tasa de conversión](guide:app-store-connect-metrics).",
+    "Las reseñas son informes de errores y peticiones de funciones gratis. Responder te permite pedir detalles o señalar una solución, y las palabras que usa la gente son buenas [ideas de palabras clave](guide:aso-keywords) para tu ficha.",
+    "Te mantiene cerca de tus usuarios, sobre todo si eres un equipo pequeño sin un gran departamento de soporte."
+   ]
+  },
+  {
+   "h2": "El tono adecuado",
+   "paragraphs": [
+    "Escribe como una persona, no como una nota de prensa. Da las gracias, responde al punto concreto, di qué vas a hacer o qué has hecho y sé breve. No discutas nunca en público, no reveles nunca datos privados del usuario y no pegues el mismo texto enlatado debajo de cada reseña, porque se nota.",
+    "Evita promesas que no puedas cumplir, como fechas de lanzamiento exactas. «Lo tenemos en la lista» es honesto; «la semana que viene» se convierte en un problema si pasa la semana. Si quieres seguir la conversación en privado, remite a tu correo de soporte o al soporte dentro de la app en lugar de pedir datos personales en público."
+   ]
+  },
+  {
+   "h2": "Plantilla: informe de error",
+   "paragraphs": [
+    "«Gracias por avisarnos y perdona las molestias. En la versión 2.3, que ya está disponible, hemos corregido un cierre inesperado al abrir la fototeca. Si te sigue pasando después de actualizar, escríbenos a support@example.com con tu dispositivo y tu versión de iOS y lo revisamos enseguida.»",
+    "Ajusta los detalles y anuncia solo una solución que ya esté publicada. Si todavía no está arreglado, di que puedes reproducirlo y que estás trabajando en ello."
+   ]
+  },
+  {
+   "h2": "Plantilla: petición de una función",
+   "paragraphs": [
+    "«Gracias por la idea. Exportar a PDF es algo que nos han pedido varias personas y lo tenemos en la lista. Todavía no podemos prometer una fecha, pero leemos todas las peticiones como esta. Mientras tanto, puedes compartir tus datos en CSV desde el menú de exportación.»",
+    "Si la función ya existe, indica amablemente cómo llegar a ella, sin dar a entender que el usuario debería haberla encontrado. Es una señal de que tu interfaz podría ser más clara."
+   ]
+  },
+  {
+   "h2": "Plantilla: reseña enfadada",
+   "paragraphs": [
+    "«Sentimos mucho que haya sido tan frustrante. Tienes razón en que el muro de pago aparecía demasiado pronto en la última versión, y lo hemos cambiado en la actualización de hoy. Si hay algo más que no te funcione, escríbenos a support@example.com y te ayudamos personalmente.»",
+    "Tómate en serio la parte útil de la crítica e ignora los insultos. Si una reseña incumple las normas de Apple, por ejemplo con contenido ofensivo o spam, puedes notificar un problema en App Store Connect en lugar de responder."
+   ]
+  },
+  {
+   "h2": "Crear una rutina",
+   "paragraphs": [
+    "Responde en pocos días, empieza por las puntuaciones bajas y por las reseñas sobre errores, y vuelve a tus respuestas cuando publiques una solución. Editar tu respuesta para decir «esto está arreglado en la versión 2.4» le da a quien escribió la reseña un motivo para actualizar su puntuación.",
+    "Recuerda que las reseñas van por país. Si tu app está disponible en varios idiomas, responde en el idioma de la reseña."
+   ]
+  },
+  {
+   "h2": "Conseguir más valoraciones y reseñas",
+   "paragraphs": [
+    "La mejor respuesta a unas cuantas reseñas duras son más reseñas de usuarios contentos. Dentro de tu app, pide la valoración con el aviso integrado de Apple (SKStoreReviewController, o RequestReviewAction en SwiftUI) en un buen momento, por ejemplo cuando alguien acaba de terminar algo con éxito, no nada más abrir la app ni en mitad de una tarea.",
+    "El sistema decide si el aviso aparece de verdad y lo muestra como máximo tres veces en 365 días. Las directrices de Apple no permiten avisos de valoración propios dentro de la app ni recompensas a cambio de reseñas.",
+    "Cuando publicas una versión nueva, también puedes elegir restablecer tu valoración resumida. Las reseñas escritas siguen visibles, pero la media de estrellas empieza de cero, lo que puede ayudar después de arreglar un problema que provocó muchas puntuaciones bajas."
+   ]
+  },
+  {
+   "h2": "Responder con Connect Insights",
+   "paragraphs": [
+    "Connect Insights reúne las reseñas de todos los países en una lista y muestra las valoraciones por país con su historial. Con Connect Insights Pro puedes responder a las reseñas directamente en la app en iPhone, iPad y Mac, y recibir notificaciones de nuevas reseñas y valoraciones, para ver una reseña crítica el mismo día en que se escribe. La app solo cambia algo en App Store Connect cuando tú lo pides, como al publicar una respuesta."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Las respuestas a reseñas del App Store son públicas?",
+   "a": "Sí. Tu respuesta aparece en el App Store debajo de la reseña y la puede leer cualquiera que la vea."
+  },
+  {
+   "q": "¿Puedo editar mi respuesta a una reseña?",
+   "a": "Sí. Cada reseña tiene una respuesta del desarrollador, que puedes editar después. La versión editada sustituye a la anterior."
+  },
+  {
+   "q": "¿Pueden los usuarios cambiar su reseña después de mi respuesta?",
+   "a": "Sí. Los usuarios pueden actualizar su reseña y su puntuación en cualquier momento, y muchos lo hacen después de una respuesta útil o de una solución."
+  },
+  {
+   "q": "¿Puedo borrar reseñas negativas del App Store?",
+   "a": "No. Los desarrolladores no pueden borrar ni ocultar reseñas. Si una reseña incumple las normas de Apple, por ejemplo con contenido ofensivo o spam, puedes notificar un problema en App Store Connect. Si no, la mejor respuesta es una contestación útil y una solución."
+  },
+  {
+   "q": "¿Quién puede responder a reseñas en App Store Connect?",
+   "a": "Pueden responder los miembros del equipo con el rol de Titular de la cuenta, Administrador, Gestor de apps o Atención al cliente."
+  },
+  {
+   "q": "¿Respondo también a las reseñas positivas?",
+   "a": "Puede quedar bien, sobre todo con un breve agradecimiento o un consejo sobre una función, pero primero van las puntuaciones bajas y los informes de errores, porque ahí una respuesta marca más la diferencia."
+  }
+ ]
+}

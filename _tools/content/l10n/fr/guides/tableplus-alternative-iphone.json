@@ -1,0 +1,138 @@
+{
+ "source": "tableplus-alternative-iphone",
+ "app": "dbeditor",
+ "slug": "alternative-tableplus-iphone",
+ "title": "Alternative à TablePlus pour iPhone et iPad",
+ "description": "Une alternative à TablePlus sur iPhone ? DB Editor se connecte à PostgreSQL, MySQL, MariaDB et SQLite, avec modification sécurisée, diagramme ER et widgets.",
+ "h1": "Une alternative à TablePlus pour votre iPhone, iPad et Mac",
+ "intro": "Si vous utilisez PostgreSQL, MySQL, MariaDB ou SQLite et voulez une app mobile qui protège la production, affiche votre schéma sous forme de diagramme et met un chiffre clé sur votre écran d’accueil, DB Editor: Base de données SQL est une bonne alternative à TablePlus. L’app ouvre les connexions de production en lecture seule par défaut, montre chaque changement et le SQL généré avant d’enregistrer, et fonctionne sur iPhone, iPad et Mac sans compte. La version gratuite couvre la navigation, la modification et l’éditeur SQL pour 2 connexions au maximum.\n\nTablePlus est une app solide avec beaucoup plus de pilotes : elle reste le meilleur choix s’il vous faut SQL Server, Redis ou Cassandra sur votre téléphone. Ce guide compare honnêtement les deux, d’après les fiches App Store de décembre 2026, et montre comment transférer vos connexions.",
+ "sections": [
+  {
+   "h2": "Ce que TablePlus fait bien",
+   "paragraphs": [
+    "D’après sa fiche App Store, l’app iOS de TablePlus gère MySQL, PostgreSQL, SQL Server, Cassandra, CockroachDB, Redis et d’autres, avec tunnels SSH, TLS, filtres avancés, un éditeur de requêtes avec autocomplétion et une relecture du SQL généré avant l’enregistrement des modifications.",
+    "Ceux qui cherchent une alternative le font surtout pour d’autres raisons : une meilleure protection des bases de production, un diagramme ER sur le téléphone, des widgets et alertes pour quelques chiffres, ou une app centrée sur les quatre moteurs qu’ils utilisent vraiment."
+   ]
+  },
+  {
+   "h2": "DB Editor et TablePlus côte à côte",
+   "paragraphs": [
+    "Les informations sur TablePlus reprennent sa fiche App Store. « Pas dans la fiche » signifie que la fiche n’en parle pas."
+   ],
+   "table": {
+    "head": [
+     "",
+     "DB Editor",
+     "TablePlus"
+    ],
+    "rows": [
+     [
+      "Bases de données",
+      "PostgreSQL, MySQL, MariaDB, SQLite",
+      "MySQL, PostgreSQL, SQL Server, Cassandra, CockroachDB, Redis et d’autres"
+     ],
+     [
+      "Coller une URL de connexion",
+      "Oui, plus des modèles pour 6 fournisseurs",
+      "Pas dans la fiche"
+     ],
+     [
+      "Relire le SQL avant d’enregistrer",
+      "Oui, dans une seule transaction",
+      "Oui"
+     ],
+     [
+      "Mode lecture seule pour la production",
+      "Oui, activé par défaut",
+      "Pas dans la fiche"
+     ],
+     [
+      "Diagramme ER",
+      "Oui",
+      "Pas dans la fiche"
+     ],
+     [
+      "Widgets et alertes",
+      "Oui, 1 gratuit",
+      "Pas dans la fiche"
+     ],
+     [
+      "Tunnel SSH",
+      "Oui (Pro)",
+      "Oui"
+     ],
+     [
+      "Mac",
+      "Oui, la même app",
+      "Pas dans la fiche"
+     ],
+     [
+      "Compte requis",
+      "Non",
+      "Pas dans la fiche"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Pourquoi DB Editor est une bonne alternative",
+   "paragraphs": [
+    "La sécurité d’abord. Dans DB Editor, chaque connexion a un environnement : développement, préproduction ou production. La production a un cadre rouge et reste en lecture seule tant que vous ne la désactivez pas : un toucher malencontreux dans le métro ne peut pas modifier une fiche client. Quand vous modifiez vraiment, vous voyez chaque changement et le SQL que DB Editor va exécuter, et tout s’exécute dans une seule transaction. Si une instruction échoue, rien n’est modifié.",
+    "Une configuration rapide. Les modèles pour Supabase, Neon, PlanetScale, Railway, AWS RDS et DigitalOcean règlent le port et le chiffrement et vous indiquent où trouver les identifiants. Vous pouvez aussi coller une URL de connexion complète, y compris JDBC, et DB Editor remplit chaque champ. Les mots de passe vont dans le trousseau.",
+    "Plus qu’un visualiseur de tables. Le diagramme ER montre tables et relations d’un coup d'œil. L’éditeur SQL propose des suggestions pour vos tables et colonnes, plus de 40 snippets, des paramètres comme :client, un historique et les plans d’exécution. Une requête peut tourner en widget sur l’écran d’accueil ou en alerte quand une valeur franchit un seuil.",
+    "Connexions illimitées, tunnels SSH, davantage de widgets et d’alertes, graphiques et tableaux de bord, export du diagramme ER, import CSV, snippets personnels, export des résultats, synchronisation iCloud et absence de publicité font partie de DB Editor Pro, un abonnement."
+   ]
+  },
+  {
+   "h2": "Quand TablePlus est le meilleur choix",
+   "paragraphs": [
+    "S’il vous faut SQL Server, Cassandra, Redis ou un autre moteur en plus de PostgreSQL, MySQL, MariaDB et SQLite, TablePlus est le meilleur choix. C’est aussi le cas si vous utilisez déjà TablePlus et voulez garder un seul outil."
+   ]
+  },
+  {
+   "h2": "Transférer vos connexions vers DB Editor",
+   "paragraphs": [
+    "Il n’y a pas d’import depuis TablePlus, mais transférer une connexion prend une minute :"
+   ],
+   "list": [
+    "Copiez l’URL de connexion. La plupart des hébergeurs en affichent une, par exemple dans la fenêtre Connect de Supabase ou de Neon. Si vous n’avez que des champs séparés, construisez l’URL comme indiqué dans notre [guide de la chaîne de connexion](guide:database-connection-string).",
+    "Dans DB Editor, créez une nouvelle connexion, choisissez « Connexion depuis une URL » et collez-la. Vérifiez l’hôte, le port, l’utilisateur et la base.",
+    "Choisissez le chiffrement : Chiffrer uniquement est la valeur par défaut ; Vérifier le certificat contrôle aussi le certificat du serveur, avec pour certains fournisseurs leur certificat d’AC à coller.",
+    "Réglez l’environnement. Pour votre base en ligne, choisissez production : elle s’ouvrira en lecture seule.",
+    "Touchez Tester la connexion et enregistrez."
+   ]
+  },
+  {
+   "h2": "Si la connexion échoue",
+   "paragraphs": [
+    "La plupart des erreurs viennent du réseau, pas de l’app : un pare-feu qui n’autorise que l’IP de votre bureau, une base qui n’est pas joignable publiquement, ou un hôte Supabase direct qui exige IPv6. Nos guides sur [PostgreSQL sur iPhone](guide:connect-postgresql-iphone) et [MySQL sur iPhone](guide:mysql-client-iphone) listent les messages habituels et leurs solutions. Pour une vue plus large des options, voyez le [comparatif des clients SQL](guide:best-sql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Quelle est une bonne alternative à TablePlus pour iPhone ?",
+   "a": "Pour PostgreSQL, MySQL, MariaDB et SQLite, DB Editor est une bonne alternative, avec un mode lecture seule pour la production, un diagramme ER, des widgets et une version gratuite. S’il vous faut SQL Server ou Redis, TablePlus ou SQLPro Studio couvrent plus de moteurs."
+  },
+  {
+   "q": "Existe-t-il une alternative gratuite à TablePlus ?",
+   "a": "Oui. DB Editor est gratuit avec publicité, avec jusqu’à 2 connexions enregistrées, la navigation dans les tables, la modification avec aperçu du SQL, l’éditeur SQL et le diagramme ER. Pro ajoute les connexions illimitées, les tunnels SSH et plus encore."
+  },
+  {
+   "q": "Puis-je importer mes connexions TablePlus dans DB Editor ?",
+   "a": "Pas directement. Collez chaque URL de connexion dans DB Editor via « Connexion depuis une URL », ou choisissez un modèle de fournisseur et remplissez l’hôte, l’utilisateur et le mot de passe."
+  },
+  {
+   "q": "DB Editor gère-t-il SQL Server ou Redis ?",
+   "a": "Non. DB Editor gère PostgreSQL, MySQL, MariaDB et SQLite. Pour d’autres moteurs, une app avec plus de pilotes comme TablePlus convient mieux."
+  },
+  {
+   "q": "DB Editor fonctionne-t-il aussi sur Mac ?",
+   "a": "Oui, la même app tourne sur iPhone, iPad et Mac, avec plusieurs fenêtres, des raccourcis clavier et des indicateurs dans la barre des menus sur Mac. Avec Pro, les connexions se synchronisent via iCloud."
+  },
+  {
+   "q": "DB Editor est-il sûr pour les bases de production ?",
+   "a": "Les connexions de production sont signalées en rouge et en lecture seule par défaut, les modifications affichent d’abord le SQL généré et s’exécutent dans une seule transaction, et les mots de passe sont stockés dans le trousseau avec un verrouillage Face ID facultatif."
+  }
+ ]
+}

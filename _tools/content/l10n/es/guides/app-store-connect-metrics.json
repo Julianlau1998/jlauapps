@@ -1,0 +1,130 @@
+{
+ "source": "app-store-connect-metrics",
+ "app": "connect-insights",
+ "slug": "metricas-app-store-connect",
+ "title": "Métricas de App Store Connect: unidades y ganancias",
+ "description": "Qué significan impresiones, visitas a la página de producto, conversión, unidades, redescargas, ventas y ganancias en App Store Connect, y por qué no cuadran.",
+ "h1": "Métricas de App Store Connect explicadas: unidades, ganancias y tasa de conversión",
+ "intro": "App Store Connect reparte sus cifras entre Ventas y tendencias, Analíticas de apps, Pagos e informes financieros, y muchas suenan parecido. En resumen: las impresiones y las visitas a la página de producto indican cuántas veces se vio tu app, la tasa de conversión cuántas de esas personas la descargaron, las unidades cuentan primeras descargas y compras, y las ganancias (proceeds) son lo que de verdad cobras después de la comisión de Apple.\n\nEsta guía explica en detalle cada métrica principal, cómo se relacionan entre sí y por qué dos pantallas de App Store Connect pueden mostrar cifras distintas para lo que parece lo mismo.",
+ "sections": [
+  {
+   "h2": "El embudo de descubrimiento: de impresiones a descargas",
+   "paragraphs": [
+    "Las impresiones cuentan cuántas veces se vio tu app en el App Store, por ejemplo en los resultados de búsqueda, en las pestañas Hoy, Juegos o Apps, o en tu página de producto, cuando estuvo visible más de un segundo. App Store Connect también muestra impresiones únicas, que cuentan cada dispositivo una vez al día.",
+    "Las visitas a la página de producto cuentan cuántas veces alguien abrió tu página de producto. Muchas descargas ocurren sin visitar la página de producto, directamente con el botón Obtener de los resultados de búsqueda; por eso importan tanto el icono, el nombre, el subtítulo y las primeras capturas de tu app. Cómo aprovechar el nombre y el subtítulo para la búsqueda lo explica la guía de [palabras clave del App Store](guide:aso-keywords).",
+    "La tasa de conversión es el número de descargas dividido entre las impresiones únicas. Apple cuenta aquí las primeras descargas y las redescargas. Una tasa de conversión de la página de producto aparte compara las descargas iniciadas en la página de producto con las visitas únicas a esa página. Las dos se calculan con los datos de Analíticas de apps."
+   ]
+  },
+  {
+   "h2": "Un ejemplo rápido",
+   "paragraphs": [
+    "Las cifras siguientes son inventadas para mostrar las cuentas. Supón que tu app tuvo en un mes 40.000 impresiones únicas, 5.000 visitas únicas a la página de producto, 1.500 primeras descargas y 300 redescargas, y que 900 descargas se iniciaron desde la página de producto."
+   ],
+   "table": {
+    "head": [
+     "Métrica",
+     "Cálculo",
+     "Resultado"
+    ],
+    "rows": [
+     [
+      "Descargas totales",
+      "1.500 + 300",
+      "1.800"
+     ],
+     [
+      "Tasa de conversión",
+      "1.800 ÷ 40.000",
+      "4,5 %"
+     ],
+     [
+      "Tasa de conversión de la página de producto",
+      "900 ÷ 5.000",
+      "18 %"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Unidades, primeras descargas y redescargas",
+   "paragraphs": [
+    "Las primeras descargas son las de personas que nunca habían tenido tu app en su cuenta. Las redescargas son las de personas que ya la tuvieron, por ejemplo después de borrarla, en un dispositivo nuevo o tras restaurar una copia de seguridad. Las actualizaciones se cuentan aparte y no cuentan como descargas.",
+    "Las unidades de app en Ventas y tendencias cuentan las primeras descargas y las compras de tu app, no las redescargas ni las actualizaciones. Las descargas totales de Analíticas de apps suman primeras descargas y redescargas. Las compras dentro de la app se cuentan como unidades propias.",
+    "Así que, si alguien te pregunta cuántas descargas ha tenido tu app, decide primero si te refieres a gente nueva (primeras descargas) o a todas las instalaciones desde el App Store (descargas totales)."
+   ]
+  },
+  {
+   "h2": "Sesiones, dispositivos activos, eliminaciones y origen de las descargas",
+   "paragraphs": [
+    "Analíticas de apps también muestra lo que pasa después de la descarga. Las sesiones cuentan cuántas veces se usó tu app durante al menos dos segundos. Los dispositivos activos cuentan los dispositivos con al menos una sesión en el periodo elegido. Las eliminaciones cuentan cuántas veces se borró tu app de un dispositivo.",
+    "Estas cifras de uso solo incluyen a las personas que aceptaron compartir datos de analítica con los desarrolladores, así que léelas como una tendencia y no como un recuento exacto. Tu número real de usuarios es mayor.",
+    "Los tipos de origen muestran de dónde vinieron las descargas: búsqueda del App Store, navegación por el App Store (por ejemplo la pestaña Hoy, las listas o las categorías), referencias web, referencias de apps y algunos más. Una parte grande desde la búsqueda significa que tus palabras clave están haciendo su trabajo; un salto en la navegación suele indicar que te han destacado o que has subido en las listas."
+   ]
+  },
+  {
+   "h2": "Ventas frente a ganancias",
+   "paragraphs": [
+    "Las ventas (sales) son lo que pagaron los clientes por tu app y tus compras dentro de la app. Las ganancias (proceeds) son lo que recibes después de la comisión de Apple y los impuestos aplicables, y son la cifra que importa para tus ingresos. Si tu app también muestra anuncios, ese dinero va aparte y se informa en AdMob con sus propias métricas, como el [eCPM y el RPM](guide:admob-metrics-explained).",
+    "La comisión estándar es del 30 %. Los desarrolladores del App Store Small Business Program pagan el 15 %. En las suscripciones de renovación automática, la comisión baja al 15 % cuando un suscriptor ha completado un año de servicio de pago. En algunas regiones, como la UE, hay condiciones comerciales alternativas con otros porcentajes.",
+    "Ejemplo con un precio neto inventado de 4,99 € sin impuestos: con un 30 % de comisión tus ganancias son unos 3,49 €; con un 15 %, unos 4,24 €."
+   ]
+  },
+  {
+   "h2": "Por qué las cifras no cuadran entre pantallas",
+   "paragraphs": [
+    "Ventas y tendencias, Analíticas de apps y Pagos tienen cada uno su propia fuente de datos y sus propios tiempos, así que las pequeñas diferencias son normales."
+   ],
+   "list": [
+    "Retraso en los informes: Ventas y tendencias suele mostrar el día anterior, mientras que Analíticas de apps puede tardar uno o dos días más.",
+    "Definiciones: las unidades de Ventas y tendencias no incluyen las redescargas; las descargas totales de Analíticas de apps sí.",
+    "Moneda: las ganancias de los informes se convierten con tipos de cambio distintos de los de tu pago real, que usa el tipo de cambio del momento del pago.",
+    "Los reembolsos y ajustes aparecen más tarde y cambian los totales pasados en los informes financieros.",
+    "Los pagos siguen el calendario fiscal de Apple, así que un pago no coincide exactamente con un mes natural."
+   ]
+  },
+  {
+   "h2": "Qué métrica responde a qué pregunta",
+   "paragraphs": [],
+   "list": [
+    "¿Funciona mi ficha del App Store? Tasa de conversión y tasa de conversión de la página de producto.",
+    "¿Estoy consiguiendo usuarios nuevos? Primeras descargas.",
+    "¿Vuelve la gente después de borrar la app? Redescargas.",
+    "¿Cuánto he ganado? Ganancias, no ventas.",
+    "¿El dinero viene de clientes nuevos o de suscriptores que ya tenía? Ganancias separadas por nuevas suscripciones y renovaciones."
+   ]
+  },
+  {
+   "h2": "Todo en una sola app",
+   "paragraphs": [
+    "Connect Insights reúne estas cifras en iPhone, iPad, Mac y Apple Watch. El resumen gratuito muestra descargas, ingresos, ventas, suscripciones activas, pruebas gratuitas y compras, comparados con el periodo o el año anterior, con tus apps y países principales. En la app, las descargas son las primeras descargas, las redescargas aparecen por separado y los ingresos son tus ganancias después de la comisión de Apple.",
+    "Con Connect Insights Pro añades la analítica del App Store, como sesiones, dispositivos activos, eliminaciones y de dónde vienen tus descargas, además de suscripciones en directo y pagos por mes y moneda. La app usa tu propia clave de la API de App Store Connect, que se queda en el llavero de tu dispositivo."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Las unidades de app incluyen las redescargas?",
+   "a": "No. Las unidades de app de Ventas y tendencias cuentan primeras descargas y compras. No incluyen redescargas ni actualizaciones. Las descargas totales de Analíticas de apps sí incluyen las redescargas."
+  },
+  {
+   "q": "¿Qué diferencia hay entre ventas y ganancias?",
+   "a": "Las ventas son lo que pagaron los clientes. Las ganancias son lo que recibes después de la comisión de Apple y los impuestos aplicables."
+  },
+  {
+   "q": "¿Cómo se calcula la tasa de conversión del App Store?",
+   "a": "Son las descargas totales, es decir, primeras descargas más redescargas, divididas entre las impresiones únicas. La tasa de conversión de la página de producto, aparte, usa las visitas únicas a la página de producto."
+  },
+  {
+   "q": "¿Cuál es una buena tasa de conversión en el App Store?",
+   "a": "No hay una cifra buena única. Depende mucho de la categoría, el precio y el origen del tráfico, y el tráfico de búsqueda suele convertir mucho mejor que el de navegación. Compara tu propia tasa a lo largo del tiempo y con las referencias de apps similares de Analíticas de apps en lugar de perseguir una cifra de un blog."
+  },
+  {
+   "q": "¿Cuándo paga Apple las ganancias?",
+   "a": "Apple paga en los 45 días siguientes al final del mes fiscal en que se produjeron las ventas, siempre que tus datos bancarios y fiscales estén completos y tus ganancias hayan alcanzado el umbral mínimo de pago."
+  },
+  {
+   "q": "¿Por qué mis cifras de App Store Connect cambian de una pantalla a otra?",
+   "a": "Ventas y tendencias, Analíticas de apps y Pagos usan definiciones, fuentes de datos, tiempos y tipos de cambio distintos. Las unidades no incluyen las redescargas y las descargas totales sí, los datos de analítica llegan más tarde y los reembolsos cambian los totales pasados."
+  }
+ ]
+}

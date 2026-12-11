@@ -1,0 +1,128 @@
+{
+ "source": "python-for-school-ipad",
+ "app": "python-editor",
+ "slug": "python-en-clase-ipad",
+ "title": "Python en clase con el iPad: guía para el aula",
+ "description": "Usa Python en clase de informática con el iPad: sin cuenta ni instalación, qué funciona sin conexión, temas típicos con ejemplos y cómo entregar los trabajos.",
+ "h1": "Python en clase con el iPad: guía para alumnos y profesores",
+ "intro": "Muchos colegios e institutos trabajan con iPads, y en clase de informática se sigue enseñando Python. Las dos cosas encajan bien: con una app que trae su propio intérprete de Python, los alumnos escriben y ejecutan código real de Python 3 en el iPad sin instalar nada, sin cuenta y sin depender del wifi del centro.\n\nEsta guía explica cómo empezar en clase, qué temas funcionan y cómo se ven en código, cómo entregan los alumnos sus trabajos y qué deberían tener en cuenta los profesores antes de un examen.",
+ "sections": [
+  {
+   "h2": "Preparar la clase: sin instalación y sin cuenta",
+   "paragraphs": [
+    "En un iPad no puedes instalar Python como en un ordenador. Lo que haces es usar una app que trae Python consigo. Python Editor ejecuta Python 3 directamente en el dispositivo, en iPhone, iPad y Mac, y no necesita cuenta. Los alumnos abren la app y pueden empezar enseguida.",
+    "Como el código se ejecuta en el propio iPad, la clase no se para cuando el wifi va lento. Ejecutar Python, numpy, matplotlib, los gráficos con turtle y los ejemplos funciona sin conexión. Solo los paquetes adicionales, como pandas, se descargan una vez, la primera vez que un programa los importa, y después se quedan en el dispositivo. Si vas a usarlos, haz que la clase los importe una vez mientras la conexión funciona. Para lo básico sobre ejecutar código, mira [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone)."
+   ],
+   "list": [
+    "Gratis: ejecutar Python, los paquetes, los notebooks, los 20 ejemplos, los proyectos, turtle y las pistas de error.",
+    "Sin pip ni configuración de terminal, así que no hay nada que preparar antes de la primera clase.",
+    "La app no incluye funciones de gestión del aula, como repartir o recoger tareas; para eso usa las herramientas habituales de tu centro."
+   ]
+  },
+  {
+   "h2": "Variables, entrada y condiciones",
+   "paragraphs": [
+    "Las primeras clases suelen tratar variables, input() e if. En Python Editor, input() pide la respuesta en un cuadro de diálogo y print() escribe en una consola como la de un terminal, así que los programas interactivos funcionan igual que en un ordenador."
+   ],
+   "code": "age = int(input(\"¿Cuántos años tienes? \"))\n\nif age >= 18:\n    print(\"Eres mayor de edad.\")\nelif age >= 13:\n    print(\"Eres adolescente.\")\nelse:\n    print(\"Eres un niño.\")\n\nprint(\"Dentro de diez años tendrás\", age + 10)",
+   "list": [
+    "input() siempre devuelve texto, así que int() lo convierte en número.",
+    "La sangría indica qué líneas pertenecen a cada rama.",
+    "Si se escribe una palabra en lugar de un número, salta un ValueError, que es un buen momento para hablar de errores."
+   ]
+  },
+  {
+   "h2": "Bucles y funciones",
+   "paragraphs": [
+    "Los bucles y las funciones son donde más tiempo pasan la mayoría de las clases. Este pequeño programa define una función y la usa en un bucle para imprimir una tabla de multiplicar."
+   ],
+   "code": "def times_table(n, up_to=10):\n    for i in range(1, up_to + 1):\n        print(f\"{i} x {n} = {i * n}\")\n\nnumber = int(input(\"¿Qué tabla? \"))\ntimes_table(number)\n\ntotal = 0\ncount = 0\nwhile total < 100:\n    count += 1\n    total += count\nprint(f\"1 + 2 + ... + {count} = {total}\")",
+   "list": [
+    "range(1, up_to + 1) cuenta de 1 a up_to, incluido este.",
+    "El bucle while se repite mientras la condición sea verdadera.",
+    "Los alumnos pueden cambiar up_to o el límite de 100 y volver a ejecutar el programa para ver el efecto."
+   ]
+  },
+  {
+   "h2": "Gráficos con turtle para principiantes",
+   "paragraphs": [
+    "Los gráficos con turtle hacen visibles los bucles, y por eso son tan populares en clase. En Python Editor, el módulo turtle dibuja directamente en la consola, animado paso a paso. Los eventos de teclado y de clic, como onkey u onclick, no se disparan, así que mejor quédate con dibujos y no con juegos. Tienes más ideas en estos [ejemplos de Python turtle](guide:python-turtle-examples)."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(60):\n    t.pencolor(colors[i % len(colors)])\n    t.forward(i * 4)\n    t.left(91)\n\nturtle.done()"
+  },
+  {
+   "h2": "Listas, archivos y datos",
+   "paragraphs": [
+    "Más adelante, las clases pasan a las listas y al trabajo con datos. En Python Editor cada carpeta es un proyecto con lista de archivos y pestañas, y un programa se ejecuta en la carpeta de su archivo. Así que si notas.csv está junto al script, open(\"notas.csv\") lo lee, y también puedes importar tus propios módulos. Pon junto a este script un archivo notas.csv con la línea de cabecera name,grade y filas como Mia,8:"
+   ],
+   "code": "import csv\n\nwith open(\"notas.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ngrades = [int(row[\"grade\"]) for row in rows]\nprint(\"Alumnos:\", len(grades))\nprint(\"Media:\", round(sum(grades) / len(grades), 2))\nprint(\"Mejor nota:\", max(grades))",
+   "list": [
+    "Leer archivos del proyecto funciona, también CSV y JSON.",
+    "Los archivos que un programa escribe con open(\"out.txt\", \"w\") no se guardan en la carpeta; solo existen mientras se ejecuta el programa.",
+    "Más sobre esto en [leer archivos CSV y JSON en Python](guide:python-read-csv-json)."
+   ]
+  },
+  {
+   "h2": "Gráficas con matplotlib",
+   "paragraphs": [
+    "numpy y matplotlib vienen incluidos y funcionan sin conexión. plt.show() coloca la gráfica como imagen en la consola, así que los alumnos ven al momento el resultado de sus datos. Para más, mira [matplotlib en el iPhone](guide:matplotlib-on-iphone)."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nsubjects = [\"Mates\", \"Lengua\", \"Biología\", \"Historia\"]\nhours = [5, 4, 2, 3]\n\nplt.bar(subjects, hours, color=\"steelblue\")\nplt.title(\"Clases por semana\")\nplt.ylabel(\"Horas\")\nplt.show()"
+  },
+  {
+   "h2": "Notebooks como fichas de ejercicios",
+   "paragraphs": [
+    "Los notebooks de Jupyter (.ipynb) van muy bien como fichas de ejercicios: explicaciones y enunciados en celdas de Markdown, y código en celdas que los alumnos completan y ejecutan una a una. Las celdas comparten sus variables, así que un ejercicio puede apoyarse en el anterior. Python Editor abre y escribe notebooks, de modo que un profesor puede preparar uno y cada alumno trabaja en su propia copia. Las tablas de pandas se ven ahí como texto plano. Más en la guía de [notebooks de Jupyter en el iPad](guide:jupyter-notebook-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Compartir y entregar trabajos",
+   "paragraphs": [
+    "Python Editor trabaja con archivos de verdad, y los archivos y carpetas de la app Archivos y de iCloud Drive se abren justo donde están. Eso da varias formas de compartir el trabajo:"
+   ],
+   "list": [
+    "Desde la app Archivos: comparte un archivo .py o .ipynb por AirDrop o súbelo a la plataforma del centro.",
+    "Abre una carpeta compartida de la app Archivos o de iCloud Drive en su sitio, sin copiarla.",
+    "Con Pro: exporta un proyecto completo como archivo ZIP, o usa Git y GitHub para clonar, hacer commit, push y pull (mira [Git y GitHub en el iPad](guide:git-github-ipad))."
+   ]
+  },
+  {
+   "h2": "Consejos para escribir y teclados",
+   "paragraphs": [
+    "Escribir código sobre el cristal requiere algo de práctica. Python Editor sangra automáticamente después de los dos puntos, cierra paréntesis y comillas, sugiere nombres mientras escribes para Python, math, random, turtle, numpy y más, y tiene una barra sobre el teclado con Tab, símbolos y bloques como if, for, def, class, try y with open. Con un teclado externo también funcionan los atajos de teclado, y el iPad se acerca mucho a un portátil para escribir código."
+   ]
+  },
+  {
+   "h2": "Exámenes y pruebas: lo que decide el profesor",
+   "paragraphs": [
+    "Si los alumnos pueden usar un editor en un examen, y de qué forma, lo deciden el profesor y el centro. Ten en cuenta que Python Editor muestra una pista breve en palabras sencillas debajo de cada error, algo que ayuda a aprender pero que también puede desvelar parte de una respuesta. Con Pro, Python Editor AI puede explicar errores y escribir código. Si un examen debe hacerse sin esa ayuda, deja las normas claras y usa los ajustes del dispositivo o las herramientas de examen que ya tenga tu centro. La app no tiene modo examen."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Los alumnos necesitan una cuenta para usar Python en el iPad?",
+   "a": "No. Python Editor no necesita cuenta. Los alumnos abren la app y pueden escribir y ejecutar Python 3 al momento."
+  },
+  {
+   "q": "¿Python funciona en el iPad sin internet en clase?",
+   "a": "Sí. Python 3, numpy, matplotlib y los gráficos con turtle se ejecutan en el propio iPad, también sin conexión. Solo los paquetes adicionales como pandas necesitan conexión una vez, cuando se descargan con el primer import."
+  },
+  {
+   "q": "¿turtle funciona en el iPad?",
+   "a": "Sí. En Python Editor, el módulo turtle dibuja en la consola, con animación. Los eventos de teclado y de clic, como onkey y onclick, no se disparan, así que va mejor para dibujos que para juegos."
+  },
+  {
+   "q": "¿Cómo entregan los alumnos sus archivos de Python?",
+   "a": "Son archivos de verdad, así que los alumnos pueden compartirlos desde la app Archivos, por ejemplo por AirDrop o subiéndolos a la plataforma del centro. Con Pro, un proyecto completo se puede exportar como archivo ZIP o subir a GitHub."
+  },
+  {
+   "q": "¿Pueden los profesores gestionar la clase desde la app?",
+   "a": "No. Python Editor no tiene funciones de gestión del aula, como repartir o recoger tareas. Para eso usa las herramientas que ya tenga tu centro."
+  },
+  {
+   "q": "¿Python Editor es gratis para clase?",
+   "a": "Sí. Ejecutar Python, los paquetes, los notebooks, los ejemplos, los proyectos y turtle es gratis. Pro añade funciones como el asistente de IA, Git y GitHub, la sincronización con iCloud y sin anuncios, con una suscripción mensual o anual."
+  }
+ ]
+}

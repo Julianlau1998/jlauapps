@@ -1,0 +1,120 @@
+{
+ "source": "git-github-ipad",
+ "app": "code-editor",
+ "slug": "git-github-ipad",
+ "title": "Git på iPad og iPhone: clone, commit og push til GitHub",
+ "description": "Brug Git og GitHub på iPad og iPhone: clone, commit, push og pull, arbejd med branches, og løs merge-konflikter. Forklaret for begyndere, trin for trin.",
+ "h1": "Git og GitHub på iPad og iPhone: clone, commit, push og merge",
+ "intro": "Git holder styr på historikken i din kode: hvert gemt skridt, hvert eksperiment på en sidegren og en kopi på GitHub, som andre enheder og personer kan hente. I lang tid krævede det en terminal på en computer. I dag kan du også klare det daglige Git-arbejde på en iPad eller iPhone.\n\nDenne guide forklarer det grundlæggende i Git med almindelige ord (repository, commit, push og pull, branches, merge og konflikter) og gennemgår et typisk arbejdsforløb på en touchenhed, fra du kloner et repository, til du afslutter en merge.",
+ "sections": [
+  {
+   "h2": "Git på fem minutter: de ord, du har brug for",
+   "paragraphs": [
+    "Git er et versionsstyringssystem. Det gemmer ikke en kopi af din mappe, hver gang du gemmer; det gemmer øjebliksbilleder, som du selv vælger at lave, hver med en kort besked. GitHub er en hjemmeside, der hoster Git-repositories, så din historik ligger et andet sted, og andre kan arbejde med på den.",
+    "Det er de begreber, du møder overalt:"
+   ],
+   "list": [
+    "Repository (repo): en projektmappe, som Git holder øje med, inklusive hele dens historik.",
+    "Commit: et øjebliksbillede af dine ændringer med en besked som »Tilføj kontaktformular«.",
+    "Remote / origin: kopien af repositoriet på en server; origin er det sædvanlige navn på den, du har klonet fra.",
+    "Push: send dine nye commits til remote. Pull: hent de nye commits fra remote, og føj dem til din kopi.",
+    "Branch: en separat arbejdslinje, fx en ny funktion, uden at røre main.",
+    "Merge: før commits fra én branch ind i en anden.",
+    "Konflikt: begge sider har ændret de samme linjer forskelligt, og Git kan ikke afgøre, hvilken version der er den rigtige.",
+    ".gitignore: en liste over filer, Git skal lade være, fx build-output eller systemfiler."
+   ]
+  },
+  {
+   "h2": "Git på iPad og iPhone: hvad kan lade sig gøre",
+   "paragraphs": [
+    "iOS har ingen terminal, så du kan ikke installere kommandolinjeværktøjet git. Det, du har brug for i stedet, er en app med Git indbygget. Code Editor indeholder libgit2, det Git-bibliotek, som mange værktøjer til computeren bruger, så clone, commit, branches, merge, push og pull foregår på selve enheden (Git og GitHub er en del af Code Editor Pro).",
+    "Én begrænsning skal du kende: Code Editor taler kun med GitHub over HTTPS. SSH-nøgler understøttes ikke, så du logger i stedet ind med din GitHub-konto. Offentlige repositories kan klones helt uden at logge ind."
+   ]
+  },
+  {
+   "h2": "Klon et repository fra GitHub",
+   "paragraphs": [
+    "Når du kloner, kopieres et repository med hele sin historik til din enhed. I Code Editor åbner du menuen Open og vælger »Clone from GitHub…«. Indsæt adressen på et repository, fx https://github.com/user/project, eller log ind med GitHub, og vælg et af dine egne repositories på listen.",
+    "Du logger ind på GitHubs egen side, så appen ser aldrig din adgangskode; adgangstokenet gemmes i nøgleringen. Klonen bliver et projekt med filliste, faner og søgning, ligesom enhver anden mappe. Appens brugerflade er på engelsk, så menuer og knapper hedder det samme som i denne guide."
+   ],
+   "list": [
+    "Kloner havner altid i appens lokale mappe Projects, ikke i iCloud Drive.",
+    "Grunden: Git har mange små filer i sin .git-mappe, og når iCloud synkroniserer dem i baggrunden, kan det ødelægge et repository. Git er allerede din synkronisering: push på den ene enhed, pull på den anden.",
+    "Ligger et repository alligevel i iCloud Drive, viser Code Editor en advarsel i Source Control."
+   ]
+  },
+  {
+   "h2": "Den daglige rytme: ændr, commit, push",
+   "paragraphs": [
+    "I et projekt åbner du menuen More og vælger »Source Control« (på Mac er der også en menu Source Control, ⌥⌘C). Den viser alle ændrede filer. Tryk på en for at se dens diff, med fjernede linjer i rødt og tilføjede linjer i grønt. Skriv en commit-besked i feltet nederst, og lav dit commit. Kan du ikke komme på en besked, foreslår ✨-knappen en besked på én linje fra Code Editor AI ud fra dine ændringer.",
+    "Push sender dine commits til GitHub. Før det sker, viser Code Editor en oversigt over de udgående commits og de filer, de ændrer, så du ser præcis, hvad der kommer online. Pile ved siden af branchnavnet fortæller, hvor mange commits du er foran eller bagud i forhold til remote; Pull henter de nye commits fra remote ned.",
+    "En god vane, uanset enhed:"
+   ],
+   "list": [
+    "Lav pull, før du begynder at arbejde, især hvis du også bruger en computer.",
+    "Commit små, sammenhængende ændringer med en besked, der siger, hvad der er ændret og hvorfor.",
+    "Lav push, når et stykke arbejde er færdigt, så de andre enheder kan hente det.",
+    "Tjek historikken i Source Control for at se, hvad der skete og hvornår."
+   ]
+  },
+  {
+   "h2": "Arbejd med branches",
+   "paragraphs": [
+    "En branch lader dig prøve noget af uden at sætte den fungerende version på main på spil. Opret en til en ny funktion, commit dér, og merge den tilbage i main, når den er klar. Holdt idéen ikke, så slet den.",
+    "Code Editors branchmenu i Source Control skifter branch, opretter nye, checker branches ud, der kun findes på GitHub (remote branches), og merger en anden branch ind i den aktuelle. Skifter du med ændringer, der ikke er committet, spørger appen først: kassér ændringerne, eller tag dem med til den anden branch. Almindelig Git tager dem med uden at sige noget, og det overrasker tit folk, når de samme rettelser pludselig dukker op på en anden branch."
+   ]
+  },
+  {
+   "h2": "Løs merge-konflikter",
+   "paragraphs": [
+    "En konflikt opstår, når de samme linjer er ændret forskelligt på begge sider. Du har fx rettet en overskrift på iPad'en, mens computeren også ændrede den, og så lavede du pull. Git markerer stedet i filen sådan her:"
+   ],
+   "code": "<<<<<<< HEAD\n<h1>Velkommen til min side</h1>\n=======\n<h1>Hej og velkommen</h1>\n>>>>>>> origin/main"
+  },
+  {
+   "h2": "Konflikter i Code Editor",
+   "paragraphs": [
+    "Source Control viser filerne med konflikter; tryk på en for at åbne den. I editoren er hver konfliktblok farvet (grøn er denne enheds version, blå er den anden), og en bjælke over koden hopper mellem konflikterne. For konflikten ved markøren vælger du »Keep Yours« (behold din), »Take the Other« (tag den anden) eller »Keep Both« (behold begge), eller du anvender det samme valg på hele filen fra filens menu i Source Control.",
+    "Når begge versioner indeholder noget, der er værd at beholde, giver »Merge with AI« filen til Code Editor AI, som kombinerer dem til én version, som du så tjekker. Når der ikke er flere konflikter, siger Source Control det: lav et commit, og mergen er færdig."
+   ],
+   "list": [
+    "Læs begge versioner, før du vælger. Den nyeste er ikke altid den rigtige.",
+    "Kig på preview, eller kør koden, når du har løst konflikten, før du committer.",
+    "Lav pull tit; små, hyppige merges giver sjældent konflikter."
+   ]
+  },
+  {
+   "h2": "Læg et eksisterende projekt på GitHub",
+   "paragraphs": [
+    "Et projekt, der endnu ikke er et Git-repository, kan komme på GitHub i ét trin. Source Control tilbyder »Publish on GitHub«: det opretter repositoriet på din konto, laver det første commit med en .gitignore og pusher det. Vil du hellere holde alt på enheden indtil videre, så gør projektet til et lokalt repository i stedet. Du kan stadig udgive det senere.",
+    "Dine commits bærer dit GitHub-navn og GitHubs private noreply-adresse, så din rigtige e-mailadresse ikke ender i den offentlige historik. Du kan ændre begge dele under Settings › GitHub. Er dit projekt en hjemmeside? Så kan GitHub Pages lægge den online gratis. Se [udgiv en hjemmeside med GitHub Pages](guide:publish-website-github-pages)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jeg bruge Git på en iPad uden en computer?",
+   "a": "Ja, med en app, der har Git indbygget. iOS har ingen terminal til git-kommandoen, men apps som Code Editor indeholder et Git-bibliotek og klarer clone, commit, branches, merge, push og pull på selve enheden."
+  },
+  {
+   "q": "Skal jeg have en GitHub-konto for at klone et repository?",
+   "a": "Ikke til offentlige repositories: indsæt URL'en, og klon. Til private repositories og til at pushe dine egne commits logger du ind med GitHub."
+  },
+  {
+   "q": "Understøtter Code Editor SSH-nøgler?",
+   "a": "Nej. Den forbinder til GitHub over HTTPS og bruger dit GitHub-login i stedet for SSH-nøgler."
+  },
+  {
+   "q": "Skal jeg have et Git-repository i iCloud Drive?",
+   "a": "Helst ikke. iCloud synkroniserer filer i baggrunden, og det kan efterlade et repositorys .git-mappe i en ødelagt tilstand. Hold repositories på enheden, og brug push og pull til at flytte arbejde mellem enheder."
+  },
+  {
+   "q": "Hvad er forskellen på commit og push?",
+   "a": "Et commit gemmer et øjebliksbillede i dit lokale repository. Push uploader dine nye commits til remote, fx GitHub. Indtil du pusher, ser ingen andre dine commits."
+  },
+  {
+   "q": "Er Git gratis i Code Editor?",
+   "a": "Git og GitHub er en del af Code Editor Pro. Gratisversionen lader dig redigere, se preview og køre kode i projekter uden Git."
+  }
+ ]
+}

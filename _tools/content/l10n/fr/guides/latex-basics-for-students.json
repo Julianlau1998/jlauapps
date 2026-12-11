@@ -1,0 +1,199 @@
+{
+ "source": "latex-basics-for-students",
+ "app": "latex-editor",
+ "slug": "debuter-latex-lycee",
+ "title": "Débuter en LaTeX au lycée : premières formules pas à pas",
+ "description": "Apprenez le LaTeX pour les maths au lycée : formules en ligne et centrées, puissances, fractions, racines, lettres grecques, fonctions et exercices corrigés.",
+ "h1": "LaTeX pour les lycéens : vos premières formules",
+ "intro": "Le LaTeX permet d’écrire des maths au clavier : vous tapez des commandes comme \\frac{1}{2} ou x^2, et un programme les transforme en formules proprement composées. Les bases pour les maths du lycée s’apprennent en un après-midi, et vous n’avez rien à installer : sur iPhone et iPad, Texlet affiche la formule finale pendant que vous tapez, même hors ligne.\n\nApprendre le LaTeX tôt vaut le coup. Vos devoirs, exposés et projets plus longs (le TIPE ou le grand oral, par exemple) gagnent en netteté, c’est la norme à l’université et en prépa, et les chatbots d’IA répondent souvent aux questions de maths en code LaTeX. Une fois que vous savez le lire, ces réponses deviennent bien plus claires.\n\nCe guide avance pas à pas : d’abord où placer les formules, puis puissances, fractions et racines, lettres grecques et fonctions. À la fin, vous trouverez huit exercices avec leurs corrigés.",
+ "sections": [
+  {
+   "h2": "Où taper du LaTeX",
+   "paragraphs": [
+    "Il vous faut un éditeur qui transforme le LaTeX en formule. Sur iPhone et iPad, Texlet est un bon point de départ : son utilisation est gratuite, il ne demande aucun compte et place fractions, racines et lettres grecques dans une barre au-dessus du clavier. Dans le navigateur d’un ordinateur portable, Overleaf est le choix courant ; il demande un compte et une connexion Internet.",
+    "Word pour Microsoft 365 ainsi que Keynote et Pages acceptent aussi le LaTeX dans leurs éditeurs d’équations : ce que vous apprenez ici y fonctionne également. Pour configurer l’iPad, voyez [comment écrire du LaTeX sur iPad et iPhone](guide:latex-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Étape 1 : mode mathématique, barre oblique inversée et accolades",
+   "paragraphs": [
+    "Les formules vivent en mode mathématique. Une formule dans une phrase se place entre deux signes dollar : $a^2 + b^2 = c^2$. Une formule sur sa propre ligne se place entre \\[ et \\]. Dans beaucoup d’éditeurs de formules, vous pouvez aussi taper une formule seule, sans ces marqueurs. Texlet traite un fichier sans $ ni \\[ comme des maths pures, et chaque paragraphe (séparé par une ligne vide) devient une formule centrée ; dès que vous utilisez $ ou \\[, le fichier est considéré comme du texte contenant des formules.",
+    "Les commandes commencent par une barre oblique inversée (backslash), comme \\pi ou \\frac. Les accolades { } regroupent ce qui va ensemble. Les espaces que vous tapez n’apparaissent pas dans le résultat ; LaTeX gère l’espacement lui-même."
+   ],
+   "code": "L'aire d'un disque est $A = \\pi r^2$.\n\n\\[\n  a^2 + b^2 = c^2\n\\]"
+  },
+  {
+   "h2": "Étape 2 : puissances et indices",
+   "paragraphs": [
+    "^ met le caractère suivant en exposant, _ en indice. Si plusieurs caractères doivent monter ou descendre, entourez-les d’accolades. Sans accolades, x^10 affiche x puissance 1, suivi d’un 0. C’est l’erreur de débutant la plus courante.",
+    "Tout ce qui suit % est un commentaire. LaTeX l’ignore, vous pouvez donc l’utiliser pour vos notes dans vos propres fichiers."
+   ],
+   "code": "x^2      % x au carré\nx^{10}   % accolades : tout le 10 monte\na_1      % a indice 1\na_{n+1}  % indice n+1\ne^{-x}   % e puissance moins x\nx_1^2    % indice et puissance ensemble"
+  },
+  {
+   "h2": "Étape 3 : fractions, racines et multiplication",
+   "paragraphs": [
+    "\\frac{numérateur}{dénominateur} crée une fraction, \\sqrt{…} une racine carrée et \\sqrt[n]{…} la racine n-ième. Vous pouvez mettre des fractions dans des racines et des racines dans des fractions.",
+    "Pour la multiplication, utilisez \\cdot (point centré) ou \\times (croix). Un simple * ressemble à un astérisque et n’a pas sa place dans des maths composées. Les parenthèses normales ne grandissent pas avec une fraction haute ; \\left( et \\right) le font."
+   ],
+   "code": "\\frac{3}{4}               % trois quarts\n\\frac{x + 1}{x - 1}       % fraction avec des termes\n\\sqrt{16} = 4             % racine carrée\n\\sqrt[3]{27} = 3          % racine cubique\n\\frac{\\sqrt{2}}{2}        % imbriqué\n3 \\cdot 4 = 12            % point de multiplication\n\\left( \\frac{1}{2} \\right)^2  % parenthèses qui s'adaptent"
+  },
+  {
+   "h2": "Étape 4 : lettres grecques, symboles et unités",
+   "paragraphs": [
+    "Les lettres grecques s’écrivent avec leur nom précédé d’une barre oblique inversée : \\alpha, \\beta, \\pi. Une majuscule initiale donne la lettre grecque majuscule, comme \\Delta pour le delta des variations ou du discriminant. Le tableau liste les symboles les plus utiles au lycée."
+   ],
+   "table": {
+    "head": [
+     "Vous voulez",
+     "Vous tapez"
+    ],
+    "rows": [
+     [
+      "π, α, β, γ",
+      "`\\pi`, `\\alpha`, `\\beta`, `\\gamma`"
+     ],
+     [
+      "Δx (variation de x)",
+      "`\\Delta x`"
+     ],
+     [
+      "≤, ≥, ≠, ≈",
+      "`\\leq`, `\\geq`, `\\neq`, `\\approx`"
+     ],
+     [
+      "± (plus ou moins)",
+      "`\\pm`"
+     ],
+     [
+      "∞ (infini)",
+      "`\\infty`"
+     ],
+     [
+      "90° (degrés)",
+      "`90^\\circ`"
+     ],
+     [
+      "⇒ (implique)",
+      "`\\Rightarrow`"
+     ],
+     [
+      "Des mots dans une formule",
+      "`\\text{si}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Étape 5 : fonctions, dérivées et intégrales",
+   "paragraphs": [
+    "Les noms de fonctions comme sin, cos, tan, log, ln et lim ont leurs propres commandes : \\sin, \\cos, \\ln. Ils sont écrits en romain (droit), comme dans les manuels. Sans la barre oblique inversée, sin ressemblerait au produit de trois variables s, i et n.",
+    "La dérivée s’écrit simplement f'(x). Limites et intégrales prennent leurs bornes avec _ et ^. Le petit espace \\, avant dx est une convention qui le sépare de la fonction. \\quad ajoute un espace plus large, par exemple entre deux formules sur une même ligne."
+   ],
+   "code": "f(x) = 2x^2 - 3x + 1\nf'(x) = 4x - 3\ng(x) = \\sin(x) + \\cos(x)\nh(x) = e^{x} \\quad \\text{et} \\quad \\ln(x)\n\\lim_{x \\to +\\infty} \\frac{1}{x} = 0\n\\int_0^2 x^2 \\, dx = \\frac{8}{3}"
+  },
+  {
+   "h2": "Les formules du lycée en LaTeX",
+   "paragraphs": [
+    "Voici des formules que vous croiserez dans presque tous les cours de maths. Les taper une fois est un bon exercice, et vous les aurez prêtes pour votre prochain exposé."
+   ],
+   "table": {
+    "head": [
+     "Formule",
+     "LaTeX"
+    ],
+    "rows": [
+     [
+      "Théorème de Pythagore",
+      "`a^2 + b^2 = c^2`"
+     ],
+     [
+      "Identité remarquable",
+      "`(a + b)^2 = a^2 + 2ab + b^2`"
+     ],
+     [
+      "Racines d’un trinôme",
+      "`x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}`"
+     ],
+     [
+      "Coefficient directeur d’une droite",
+      "`m = \\frac{y_2 - y_1}{x_2 - x_1}`"
+     ],
+     [
+      "Dérivée d’une puissance",
+      "`(x^n)' = n x^{n-1}`"
+     ],
+     [
+      "Aire d’un disque",
+      "`A = \\pi r^2`"
+     ],
+     [
+      "Somme des n premiers entiers",
+      "`\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Exercices : huit formules à taper vous-même",
+   "paragraphs": [
+    "Essayez d’écrire chaque formule sans regarder le corrigé, puis comparez. Si votre résultat est différent, vérifiez d’abord les accolades."
+   ],
+   "list": [
+    "x² + 2x + 1 = (x + 1)²",
+    "Un demi plus un tiers égale cinq sixièmes, en fractions",
+    "La racine carrée de a² + b²",
+    "Les racines d’un trinôme avec x₁,₂ à gauche",
+    "sin²(α) + cos²(α) = 1",
+    "f(x) = 3x⁴, donc f′(x) = 12x³",
+    "Aire et périmètre d’un cercle sur une ligne, séparés par une virgule",
+    "L’intégrale de 1/x de 1 à e vaut 1"
+   ],
+   "code": "% 1\nx^2 + 2x + 1 = (x + 1)^2\n% 2\n\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}\n% 3\n\\sqrt{a^2 + b^2}\n% 4\nx_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n% 5\n\\sin^2(\\alpha) + \\cos^2(\\alpha) = 1\n% 6\nf(x) = 3x^4 \\quad \\Rightarrow \\quad f'(x) = 12x^3\n% 7\nA = \\pi r^2, \\quad P = 2 \\pi r\n% 8\n\\int_1^e \\frac{1}{x} \\, dx = 1"
+  },
+  {
+   "h2": "Les erreurs typiques des débutants",
+   "list": [
+    "Accolades oubliées : x^10 au lieu de x^{10}, ou \\frac12 alors que vous vouliez \\frac{12}{5}.",
+    "Une accolade ouverte mais jamais fermée. Comptez-les, ou utilisez un éditeur qui ferme les parenthèses automatiquement, comme Texlet.",
+    "sin au lieu de \\sin : le nom de la fonction s’affiche en italique.",
+    "* pour la multiplication au lieu de \\cdot.",
+    "Des mots dans une formule sans \\text{…} : ils deviennent des lettres en italique sans espaces.",
+    "Un signe dollar oublié à la fin : tout le reste du texte passe en mode mathématique."
+   ]
+  },
+  {
+   "h2": "Et ensuite ?",
+   "paragraphs": [
+    "Avec ces cinq étapes, vous pouvez écrire l’essentiel des maths du lycée. Pour des calculs sur plusieurs lignes avec les signes égal alignés, lisez [comment aligner des équations en LaTeX](guide:latex-align-equations). Tous les autres symboles sont dans l’[aide-mémoire LaTeX pour les maths](guide:latex-math-cheat-sheet), et pour un exposé, [transformer une formule LaTeX en image](guide:latex-formula-as-image) montre comment la mettre sur vos diapos.",
+    "S’entraîner sur un téléphone ou une tablette marche bien, car vous voyez le résultat immédiatement. L’aperçu en direct de Texlet montre chaque modification pendant la saisie, et son guide LaTeX intégré propose des exemples à essayer."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Le LaTeX est-il difficile à apprendre pour un lycéen ?",
+   "a": "Non. Pour les maths du lycée, il vous faut environ 20 commandes : ^ et _, \\frac, \\sqrt, quelques lettres grecques et les noms de fonctions. La plupart des élèves écrivent leurs premières formules en moins d’une heure."
+  },
+  {
+   "q": "Faut-il installer quelque chose pour utiliser le LaTeX ?",
+   "a": "Non. Des apps comme Texlet sur iPhone et iPad ou Overleaf dans le navigateur affichent votre formule tout de suite. Une installation TeX complète sur ordinateur n’est nécessaire que pour des documents plus longs."
+  },
+  {
+   "q": "Comment écrire x au carré en LaTeX ?",
+   "a": "Tapez x^2. Pour des exposants plus longs, utilisez des accolades : x^{10} ou e^{-x}."
+  },
+  {
+   "q": "Comment écrire une fraction en LaTeX ?",
+   "a": "Utilisez \\frac{numérateur}{dénominateur}, par exemple \\frac{3}{4}. Les accolades sont obligatoires dès que le numérateur ou le dénominateur a plus d’un caractère."
+  },
+  {
+   "q": "Pourquoi les réponses de ChatGPT affichent-elles du code comme \\frac ?",
+   "a": "Les chatbots d’IA écrivent les maths en LaTeX. Si la fenêtre de discussion ne l’affiche pas, vous voyez le code brut. Collez-le dans un éditeur LaTeX et vous obtenez la formule composée."
+  },
+  {
+   "q": "Peut-on utiliser le LaTeX pour les devoirs et les exposés ?",
+   "a": "Oui. Tapez les formules dans un éditeur LaTeX, puis copiez-les en image ou exportez un PDF pour vos diapos ou vos fiches. Word et Keynote acceptent aussi le LaTeX directement dans leurs éditeurs d’équations."
+  }
+ ]
+}

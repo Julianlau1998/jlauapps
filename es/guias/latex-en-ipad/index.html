@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LaTeX en iPad y iPhone: sin conexión y con vista previa</title>
+<meta name="description" content="Escribe LaTeX en el iPad y el iPhone con vista previa en directo, sin instalar TeX ni internet. Además: estructura básica, modo matemático, exportar y Overleaf.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/latex-en-ipad/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/latex-on-ipad/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/latex-auf-dem-ipad/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/latex-en-ipad/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/latex-sur-ipad/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/latex-on-ipad/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/latex-on-ipad/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LaTeX en iPad y iPhone: sin conexión y con vista previa">
+<meta property="og:description" content="Escribe LaTeX en el iPad y el iPhone con vista previa en directo, sin instalar TeX ni internet. Además: estructura básica, modo matemático, exportar y Overleaf.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/latex-en-ipad/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-latex-on-ipad.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=1621591035">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo escribir LaTeX en el iPad y el iPhone", "description": "Escribe LaTeX en el iPad y el iPhone con vista previa en directo, sin instalar TeX ni internet. Además: estructura básica, modo matemático, exportar y Overleaf.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/es/guias/latex-en-ipad/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/es/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Cómo escribir LaTeX en el iPad y el iPhone", "item": "https://jlauapps.com/es/guias/latex-en-ipad/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo escribir LaTeX sin conexión en un iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Necesitas un editor que componga LaTeX en el propio dispositivo. La vista previa en directo de Texlet funciona sin conexión a internet, así que puedes escribir y comprobar fórmulas en el tren o en el aula sin wifi."}}, {"@type": "Question", "name": "¿Puedo usar Overleaf en un iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Overleaf es una aplicación web, así que puedes abrirla en Safari en un iPad. Necesita conexión a internet, porque tus documentos se compilan en los servidores de Overleaf. Para escribir sin conexión, usa un editor que componga en el dispositivo."}}, {"@type": "Question", "name": "¿Hay un editor de LaTeX gratis para iPad y iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En Texlet, escribir con la vista previa en directo, los bloques sobre el teclado y tus archivos .tex funcionan sin suscripción. Texlet Pro añade, entre otras cosas, exportar a PDF y PNG, copiar fórmulas como imagen y sincronización con iCloud."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre $…$ y \\[…\\]?", "acceptedAnswer": {"@type": "Answer", "text": "$…$ coloca las matemáticas en línea dentro de una frase y las compone de forma compacta. \\[…\\] pone la fórmula en su propia línea centrada, en estilo destacado. Usa el entorno equation si la fórmula debe ir numerada."}}, {"@type": "Question", "name": "¿Necesito \\documentclass para una sola fórmula?", "acceptedAnswer": {"@type": "Answer", "text": "No. Una fórmula suelta se puede escribir tal cual, por ejemplo \\frac{a}{b} o $E = mc^2$. El preámbulo y \\begin{document} importan cuando escribes un documento completo con secciones, título y texto."}}, {"@type": "Question", "name": "¿Puedo escribir el TFG o la tesis en LaTeX en un iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes preparar texto y fórmulas en el iPad. Para la versión final de un trabajo con bibliografía, muchos paquetes o una plantilla de la universidad, lo más seguro es una distribución de TeX completa en un ordenador o un servicio en línea. Los archivos .tex normales facilitan llevar tu trabajo allí."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#f43f6b">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/latex-on-ipad/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/latex-auf-dem-ipad/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/latex-en-ipad/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/latex-sur-ipad/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/latex-on-ipad/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Texlet</p>
+    <h1>Cómo escribir LaTeX en el iPad y el iPhone</h1>
+    <div class="guide-intro"><p>Sí, puedes escribir LaTeX en un iPad o un iPhone. No instalas una distribución de TeX; usas una app de edición que compone mientras escribes. <a class="app-mention" href="/es/latex-editor/">Texlet</a>, por ejemplo, muestra una vista previa en directo de fórmulas y documentos completos, funciona sin conexión y guarda tu trabajo en archivos .tex normales.</p><p>LaTeX es texto plano. Buena noticia si quieres trabajar en un iPad o un iPhone: no necesitas un ordenador para escribirlo, solo un editor y algo que convierta tu código en un resultado compuesto. Una distribución de TeX completa es demasiado grande para un móvil, pero para fórmulas, apuntes de clase y documentos cortos, un buen editor con vista previa en directo te lleva casi hasta el final.</p><p>Esta guía explica la estructura básica de un documento LaTeX, la diferencia entre matemáticas en línea y destacadas, un flujo de trabajo que funciona bien en una pantalla táctil y cómo sacar tu trabajo del dispositivo.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/latex-editor/">Texlet: Editor de LaTeX</a><p>Fórmulas, ecuaciones y mates</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <section><h2>La estructura básica de un documento LaTeX</h2><p>Todo documento LaTeX tiene dos partes. Primero va el preámbulo: declara la clase de documento y carga los paquetes. Todo lo que hay entre \begin{document} y \end{document} es el contenido en sí. Un artículo mínimo tiene este aspecto:</p><pre><code>\documentclass{article}
+\usepackage{amsmath}
+
+\title{Informe de laboratorio}
+\author{Lucía Pérez}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introducción}
+La energía cinética es $E = \frac{1}{2} m v^2$.
+
+\subsection{Método}
+\begin{itemize}
+  \item Medir la masa.
+  \item Medir la velocidad.
+\end{itemize}
+
+\end{document}</code></pre></section><section><h2>Secciones, listas y comentarios</h2><p>La estructura sale de los comandos, no del formato. \section{…}, \subsection{…} y \subsubsection{…} crean títulos numerados; las versiones con asterisco como \section*{…} quitan el número. Las listas con viñetas usan el entorno itemize, las numeradas usan enumerate, y cada elemento empieza con \item.</p><p>El signo de porcentaje inicia un comentario que llega hasta el final de la línea. Eso también significa que algunos caracteres tienen un significado especial y hay que escaparlos si los quieres como texto:</p><ul><li>\% para el signo de porcentaje</li><li>\$ para el signo de dólar</li><li>\&amp; para el ampersand</li><li>\# para la almohadilla</li><li>\_ para el guion bajo</li><li>\{ y \} para las llaves</li><li>\textbackslash para una barra invertida en el texto</li></ul></section><section><h2>Matemáticas en línea y matemáticas destacadas</h2><p>Las matemáticas en línea van dentro de una frase y se escriben entre signos de dólar: $a^2 + b^2 = c^2$. El equivalente \( … \) también funciona. Se componen de forma compacta para no alterar el interlineado, por eso las fracciones y los sumatorios se ven más pequeños. La <a href="/es/guias/chuleta-simbolos-matematicos-latex/">chuleta de matemáticas en LaTeX</a> recoge los comandos para fracciones, sumatorios, letras griegas y más.</p><p>Las matemáticas destacadas tienen su propia línea centrada. Usa \[ … \] para una fórmula sin numerar y el entorno equation para una numerada. La sintaxis de doble dólar $$ … $$ viene de plain TeX; suele funcionar, pero en documentos LaTeX se recomienda \[ … \].</p><pre><code>En línea: las raíces son $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+
+Destacada, sin numerar:
+\[
+  \int_0^1 x^2 \, dx = \frac{1}{3}
+\]
+
+Destacada, numerada:
+\begin{equation}
+  e^{i\pi} + 1 = 0
+\end{equation}</code></pre></section><a class="guide-strip" href="/es/latex-editor/"><img src="/assets/apps/latex-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Texlet</span><b>Más información →</b></a><section><h2>Un flujo de trabajo que funciona en pantalla táctil</h2><p>El ciclo clásico de LaTeX es escribir, compilar, mirar el PDF, corregir y volver a compilar. En una pantalla pequeña ese ciclo se hace pesado. Una vista previa en directo lo acorta: ves el resultado compuesto mientras escribes y detectas una llave que falta al momento, no después de la siguiente compilación.</p><p>Texlet está pensado para eso. La vista previa aparece debajo de tu fórmula en el iPhone y al lado en el iPad, y puedes pasarla a pantalla completa. Funciona sin cuenta y sin conexión a internet. Sobre el teclado hay bloques para fracciones, raíces, superíndices y subíndices, letras griegas, sumatorios, integrales, flechas, paréntesis, <a href="/es/guias/matrices-latex/">matrices</a> y entornos, así que tecleas menos barras invertidas en el teclado de pantalla. Los paréntesis se cierran solos, y pulsar Intro tras \begin{…} añade el \end{…} correspondiente.</p><p>Algunos hábitos ayudan en cualquier dispositivo:</p><ul><li>Escribe una fórmula o una sección cada vez y mira la vista previa antes de seguir.</li><li>Mantén legibles las fórmulas largas con saltos de línea y espacios en el código; LaTeX los ignora en modo matemático. Lo único que no se permite dentro de una fórmula son las líneas en blanco.</li><li>Define una sola vez la notación que repites con \newcommand, por ejemplo \newcommand{\R}{\mathbb{R}}.</li><li>Usa un teclado externo para documentos largos; con uno, el iPad es mucho más cómodo para LaTeX.</li></ul></section><section><h2>Archivos, copiar y exportar</h2><p>Como LaTeX es texto plano, lo más portable que puedes guardar es el propio archivo .tex. Texlet guarda tus fórmulas como archivos .tex normales en la app Archivos, en «En mi iPhone › Texlet», y puede abrir archivos .tex desde iCloud Drive u otras apps y editarlos allí mismo. Copiar el código LaTeX es cuestión de un toque, y la impresión está integrada.</p><p>Si necesitas el resultado compuesto en otro sitio, Texlet Pro añade exportar como PDF (en gráficos vectoriales) y PNG, y te deja copiar una fórmula como imagen que se ve nítida en Keynote, Pages o Notas. Pro también sincroniza tus archivos entre iPhone y iPad a través de iCloud.</p></section><section><h2>Cuándo necesitas una distribución de TeX completa</h2><p>Un TFG o una tesis con bibliografía, muchos paquetes o una plantilla estricta de la universidad se compila mejor con una distribución de TeX completa en un ordenador o con un servicio en línea. Como tu código sigue en archivos .tex normales, nada de lo que escribes en el iPad queda atrapado: puedes preparar fórmulas y secciones sobre la marcha y llevar el texto a la versión final.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/latex-editor/">Texlet: Editor de LaTeX</a></h2>
+        <p>Escribe LaTeX y míralo compuesto al instante: vista previa en directo, bloques sobre el teclado, sin conexión. Con Texlet Pro: fórmulas como imagen, PDF y PNG.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/latex-editor/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Puedo escribir LaTeX sin conexión en un iPad?</summary><p>Sí. Necesitas un editor que componga LaTeX en el propio dispositivo. La vista previa en directo de Texlet funciona sin conexión a internet, así que puedes escribir y comprobar fórmulas en el tren o en el aula sin wifi.</p></details><details><summary>¿Puedo usar Overleaf en un iPad?</summary><p>Overleaf es una aplicación web, así que puedes abrirla en Safari en un iPad. Necesita conexión a internet, porque tus documentos se compilan en los servidores de Overleaf. Para escribir sin conexión, usa un editor que componga en el dispositivo.</p></details><details><summary>¿Hay un editor de LaTeX gratis para iPad y iPhone?</summary><p>Sí. En Texlet, escribir con la vista previa en directo, los bloques sobre el teclado y tus archivos .tex funcionan sin suscripción. Texlet Pro añade, entre otras cosas, exportar a PDF y PNG, copiar fórmulas como imagen y sincronización con iCloud.</p></details><details><summary>¿Qué diferencia hay entre $…$ y \[…\]?</summary><p>$…$ coloca las matemáticas en línea dentro de una frase y las compone de forma compacta. \[…\] pone la fórmula en su propia línea centrada, en estilo destacado. Usa el entorno equation si la fórmula debe ir numerada.</p></details><details><summary>¿Necesito \documentclass para una sola fórmula?</summary><p>No. Una fórmula suelta se puede escribir tal cual, por ejemplo \frac{a}{b} o $E = mc^2$. El preámbulo y \begin{document} importan cuando escribes un documento completo con secciones, título y texto.</p></details><details><summary>¿Puedo escribir el TFG o la tesis en LaTeX en un iPad?</summary><p>Puedes preparar texto y fórmulas en el iPad. Para la versión final de un trabajo con bibliografía, muchos paquetes o una plantilla de la universidad, lo más seguro es una distribución de TeX completa en un ordenador o un servicio en línea. Los archivos .tex normales facilitan llevar tu trabajo allí.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="Texlet">
+    <img src="/assets/apps/latex-editor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/es/latex-editor/">Texlet</a>
+    <p>Fórmulas, ecuaciones y mates</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/chuleta-simbolos-matematicos-latex/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Chuleta de matemáticas en LaTeX: fracciones, raíces, integrales, letras griegas</h3>
+  <p>Chuleta de símbolos matemáticos en LaTeX: fracciones, raíces, sumatorios, integrales, letras griegas, relaciones, flechas y paréntesis en tablas, con amsmath.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/matrices-latex/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Cómo escribir matrices y ecuaciones alineadas en LaTeX</h3>
+  <p>Cómo escribir una matriz en LaTeX: pmatrix, bmatrix y vmatrix, matrices en línea y ampliadas, align, cases y sistemas de ecuaciones, con código para copiar.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/jupyter-notebook-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Jupyter Notebook en el iPad: abrir y ejecutar archivos .ipynb</h3>
+  <p>Sí, puedes usar notebooks de Jupyter en el iPad: abre archivos .ipynb, ejecuta celdas de código y Markdown y crea gráficas con matplotlib, sin conexión.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/mejores-apps-latex-ipad/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>¿Qué app de LaTeX es la mejor para tu iPad?</h3>
+  <p>Texlet escribe LaTeX en el iPad con vista previa en directo, sin conexión y sin cuenta. Comparado con Overleaf en Safari, Texifier y VerbTeX: paquetes y PDF.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id1621591035" rel="noopener">
+  <img src="/assets/apps/latex-editor/icon.png" alt="" width="40" height="40"><span><b>Texlet</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/es/#contact">Contacto</a><a href="/imprint/">Aviso legal</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

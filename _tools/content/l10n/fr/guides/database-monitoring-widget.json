@@ -1,0 +1,131 @@
+{
+ "source": "database-monitoring-widget",
+ "app": "dbeditor",
+ "slug": "widget-surveillance-base-de-donnees",
+ "title": "Métriques de base de données sur iPhone : widgets SQL",
+ "description": "Suivez inscriptions, paiements échoués ou requêtes lentes sur iPhone : requêtes SQL à un seul nombre, widgets d’écran d’accueil, alertes, tableaux de bord.",
+ "h1": "Suivez les métriques de votre base de données sur iPhone avec des widgets et alertes SQL",
+ "intro": "Pour suivre une métrique de base de données sur votre iPhone, écrivez une requête SQL qui renvoie un seul nombre, comme les inscriptions du jour, enregistrez-la comme moniteur dans une app de base de données et ajoutez-la à votre écran d’accueil sous forme de widget avec un seuil d’alerte. Connectez-vous avec un rôle en lecture seule et attendez-vous à ce qu’iOS actualise le widget toutes les 15 à 60 minutes, pas en temps réel.\n\nDB Editor: Base de données SQL fait exactement cela pour PostgreSQL, MySQL, MariaDB et SQLite : toute requête enregistrée devient un widget, une alerte ou, sur Mac, un chiffre dans la barre des menus. Ce guide propose de bonnes requêtes de métriques pour l’activité et la santé de la base, explique comment les configurer et ce qu’il faut attendre des actualisations des widgets.",
+ "sections": [
+  {
+   "h2": "Ce qui fait une bonne requête de métrique",
+   "paragraphs": [
+    "Un widget affiche une seule valeur : la requête doit donc renvoyer une ligne avec un nombre. Comptez, additionnez ou faites la moyenne de quelque chose sur une fenêtre de temps claire, donnez à la colonne un nom lisible avec AS et gardez la requête légère : elle s’exécute encore et encore en arrière-plan, elle doit donc utiliser un index et se terminer en bien moins d’une seconde.",
+    "Attention au fuseau horaire. Dans PostgreSQL, current_date utilise le fuseau de la session, et dans MySQL, CURDATE() celui du serveur. Si votre serveur tourne en UTC, « aujourd’hui » commence à minuit UTC, soit 1 h ou 2 h du matin à Paris selon l’heure d’hiver ou d’été."
+   ],
+   "list": [
+    "Une ligne, un nombre : count(*), sum(…), avg(…) ou une seule colonne.",
+    "Une fenêtre de temps fixe : aujourd’hui, la dernière heure, les 7 derniers jours.",
+    "Des colonnes indexées dans la clause WHERE, par exemple created_at.",
+    "Lecture seule : une métrique n’a jamais besoin d’écrire."
+   ]
+  },
+  {
+   "h2": "Exemples de requêtes pour les métriques d’activité",
+   "paragraphs": [
+    "Ces requêtes supposent des tables classiques comme users, payments et orders. Adaptez les noms de tables et de colonnes à votre schéma. La syntaxe diffère un peu entre PostgreSQL et MySQL, surtout pour les fonctions de date."
+   ],
+   "code": "-- Inscriptions du jour\nSELECT count(*) AS signups FROM users\nWHERE created_at >= current_date;                       -- PostgreSQL\nSELECT COUNT(*) AS signups FROM users\nWHERE created_at >= CURDATE();                          -- MySQL\n\n-- Paiements échoués dans la dernière heure\nSELECT count(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > now() - interval '1 hour';             -- PostgreSQL\nSELECT COUNT(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > DATE_SUB(NOW(), INTERVAL 1 HOUR);    -- MySQL\n\n-- Chiffre d'affaires du jour en euros (montants stockés en centimes)\nSELECT coalesce(sum(amount_cents), 0) / 100.0 AS revenue\nFROM orders WHERE paid_at >= current_date;             -- PostgreSQL"
+  },
+  {
+   "h2": "Des règles d’alerte qui méritent une notification",
+   "paragraphs": [
+    "Un chiffre sur l’écran d’accueil, c’est bien ; une alerte, c’est ce qui vous sauve. Les bonnes alertes sont rares et donnent lieu à une action : si vous en recevez une chaque jour, vous finissez par toutes les ignorer. Commencez par des seuils qui ne se déclenchent que lorsque quelque chose ne va clairement pas, puis resserrez-les."
+   ],
+   "table": {
+    "head": [
+     "Métrique",
+     "Exemple de règle",
+     "Ce qu’elle détecte"
+    ],
+    "rows": [
+     [
+      "Paiements échoués, dernière heure",
+      "> 5",
+      "Problèmes chez le prestataire de paiement ou au checkout"
+     ],
+     [
+      "Inscriptions du jour, vérifiées à midi",
+      "< 3",
+      "Formulaire d’inscription ou vérification d’e-mail en panne"
+     ],
+     [
+      "Commandes non expédiées après 2 jours",
+      "> 0",
+      "Préparation des commandes bloquée"
+     ],
+     [
+      "Instructions à plus de 500 ms en moyenne",
+      "> 0",
+      "Index manquant ou déploiement lent"
+     ],
+     [
+      "Connexions actives",
+      "> 80",
+      "Fuites de connexions avant d’atteindre la limite"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Santé de la base : requêtes lentes, connexions et taille",
+   "paragraphs": [
+    "Les métriques techniques viennent des statistiques de la base elle-même. Dans PostgreSQL, pg_stat_statements enregistre combien de fois chaque instruction s’est exécutée et combien de temps elle a pris ; beaucoup de fournisseurs managés la préchargent, sinon ajoutez-la à shared_preload_libraries et lancez CREATE EXTENSION pg_stat_statements. Pour voir les instructions des autres utilisateurs, accordez à votre rôle de surveillance pg_read_all_stats ou pg_monitor. MySQL conserve des chiffres similaires dans performance_schema, où les durées sont stockées en picosecondes : 500 ms valent donc 500 × 10⁹."
+   ],
+   "code": "-- PostgreSQL : instructions à plus de 500 ms en moyenne\n-- (nécessite l'extension pg_stat_statements, noms de colonnes à partir de PostgreSQL 13)\nSELECT count(*) AS slow_statements FROM pg_stat_statements\nWHERE mean_exec_time > 500 AND calls > 10;\n\n-- MySQL : la même chose avec performance_schema (valeurs de timer en picosecondes)\nSELECT COUNT(*) AS slow_statements\nFROM performance_schema.events_statements_summary_by_digest\nWHERE AVG_TIMER_WAIT > 500 * 1000000000 AND COUNT_STAR > 10;\n\n-- Connexions actives\nSELECT count(*) FROM pg_stat_activity WHERE state = 'active';   -- PostgreSQL\nSELECT VARIABLE_VALUE FROM performance_schema.global_status\nWHERE VARIABLE_NAME = 'Threads_running';                         -- MySQL\n\n-- Taille de la base en Mo\nSELECT pg_database_size(current_database()) / 1024 / 1024 AS size_mb;   -- PostgreSQL\nSELECT ROUND(SUM(data_length + index_length) / 1024 / 1024) AS size_mb\nFROM information_schema.TABLES WHERE table_schema = DATABASE();          -- MySQL"
+  },
+  {
+   "h2": "La configuration dans DB Editor",
+   "paragraphs": [
+    "Ajoutez d’abord votre connexion, soit à partir d’un modèle pour Supabase, Neon, PlanetScale, Railway, AWS RDS ou DigitalOcean, soit en collant une URL de connexion comme postgres://…. Écrivez ensuite la requête dans l’éditeur SQL, enregistrez-la et créez-en un moniteur :"
+   ],
+   "list": [
+    "Choisissez la colonne qui contient la valeur, un titre et éventuellement une unité comme € ou ms.",
+    "Choisissez un intervalle d’actualisation : 15, 30, 60 ou 180 minutes.",
+    "Ajoutez des règles d’alerte, par exemple valeur supérieure à 5. Vous recevez une notification quand la valeur commence à correspondre à une règle, et les alertes sont vérifiées à chaque actualisation.",
+    "Sur Mac, affichez le moniteur dans la barre des menus ; sur iPhone et iPad, faites un appui long sur l’écran d’accueil et ajoutez le widget DB Editor.",
+    "La version gratuite inclut un widget de requête ou une alerte ; davantage de widgets et d’alertes, les graphiques et les tableaux de bord qui réunissent plusieurs chiffres sur un écran font partie de DB Editor Pro."
+   ]
+  },
+  {
+   "h2": "À quelle fréquence les widgets s’actualisent sur iOS",
+   "paragraphs": [
+    "L’intervalle que vous choisissez est une demande, pas une promesse. C’est iOS qui décide quand les widgets et les actualisations en arrière-plan s’exécutent vraiment. D’après la documentation WidgetKit d’Apple, un widget souvent consulté reçoit en général 40 à 70 actualisations par jour, ce qui correspond selon Apple à peu près à un rechargement toutes les 15 à 60 minutes. Chaque widget affiche l’heure de sa dernière mise à jour, et ouvrir l’app actualise immédiatement.",
+    "Deux réglages comptent. L’actualisation en arrière-plan doit être autorisée pour DB Editor, et le mot de passe de la connexion doit être utilisable en arrière-plan. Si vous stockez les identifiants de façon à exiger Face ID à chaque utilisation, les widgets et les alertes ne peuvent pas les lire. Pour les vraies pannes qui doivent vous réveiller la nuit, utilisez un outil d’astreinte dédié ; les widgets servent à garder un œil sur les tendances."
+   ]
+  },
+  {
+   "h2": "Se connecter en toute sécurité",
+   "paragraphs": [
+    "Utilisez un rôle séparé qui ne peut faire que des SELECT et donnez-lui un statement_timeout, comme décrit dans [modifier une base de production sans risque](guide:edit-production-database-safely). Si la base se trouve sur un réseau privé, le [guide du tunnel SSH](guide:ssh-tunnel-database) montre comment la joindre via un hôte bastion.",
+    "Supabase, en décembre 2026 : l’hôte direct db.<project-ref>.supabase.co sur le port 5432 est uniquement en IPv6 sur les offres Free et Pro, sauf si vous ajoutez l’option IPv4. Sur les réseaux sans IPv6, utilisez le pooler partagé aws-<index>-<region>.pooler.supabase.com, port 5432 pour le mode session ou 6543 pour le mode transaction, avec le nom d’utilisateur postgres.<project-ref>. Copiez l’hôte exact depuis la fenêtre Connect et indiquez sslmode=require ; le [guide Supabase](guide:supabase-on-iphone) donne les détails. Pour d’autres modèles SQL, voyez l'[aide-mémoire SQL](guide:sql-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Puis-je voir les métriques de ma base dans un widget iPhone ?",
+   "a": "Oui. Avec DB Editor, vous enregistrez une requête SQL qui renvoie un seul nombre, la transformez en moniteur et ajoutez le widget à votre écran d’accueil. Cela fonctionne avec PostgreSQL, MySQL, MariaDB et SQLite."
+  },
+  {
+   "q": "À quelle fréquence un widget de base de données s’actualise-t-il ?",
+   "a": "Vous pouvez choisir 15, 30, 60 ou 180 minutes, mais c’est iOS qui décide du moment réel. Selon Apple, un widget souvent consulté reçoit en général 40 à 70 actualisations par jour. Le widget indique toujours l’heure de sa dernière mise à jour."
+  },
+  {
+   "q": "Puis-je recevoir une notification quand les paiements échoués augmentent ?",
+   "a": "Oui. Ajoutez au moniteur une règle d’alerte comme paiements échoués supérieurs à 5. Vous recevez une notification quand la valeur commence à correspondre à la règle, vérifiée à chaque actualisation."
+  },
+  {
+   "q": "Est-ce sûr de relier un widget à ma base de production ?",
+   "a": "Utilisez un rôle en lecture seule avec un statement timeout et une requête légère et indexée. Le widget peut alors seulement lire et ne peut pas ralentir la base de façon notable."
+  },
+  {
+   "q": "Comment trouver les requêtes lentes dans PostgreSQL ?",
+   "a": "Activez l’extension pg_stat_statements et interrogez-la, par exemple en comptant les instructions dont mean_exec_time dépasse 500 ms. Dans MySQL, performance_schema.events_statements_summary_by_digest contient les mêmes informations, avec des durées en picosecondes."
+  },
+  {
+   "q": "Pourquoi mon widget affiche-t-il une ancienne valeur ?",
+   "a": "Soit iOS n’a pas encore accordé la prochaine actualisation, soit l’actualisation en arrière-plan est désactivée, soit les identifiants de la connexion exigent Face ID à chaque utilisation et ne peuvent pas être lus en arrière-plan. Ouvrir l’app actualise la valeur immédiatement."
+  }
+ ]
+}

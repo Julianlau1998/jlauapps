@@ -1,0 +1,121 @@
+{
+ "source": "jupyter-notebook-on-ipad",
+ "app": "python-editor",
+ "slug": "jupyter-notebook-ipad",
+ "title": "Jupyter Notebook sur iPad : ouvrir un .ipynb hors ligne",
+ "description": "Oui, Jupyter fonctionne sur iPad : ouvrez des fichiers .ipynb, exécutez cellules de code et Markdown, tracez avec matplotlib, sur l’appareil et hors ligne.",
+ "h1": "Jupyter Notebook sur iPad : ouvrir et exécuter des fichiers .ipynb",
+ "intro": "Oui, vous pouvez utiliser des notebooks Jupyter sur iPad, sans serveur ni connexion Internet. Une app qui exécute Python sur l’appareil, comme Python Editor, ouvre les fichiers .ipynb et exécute les cellules une par une, avec numpy et matplotlib inclus. JupyterLab lui-même nécessite un ordinateur ou un serveur ; sur iPad, vous n’y accéderiez que par le navigateur.\n\nLes notebooks Jupyter mélangent code, texte et résultats dans un seul document. C’est ce qui les rend populaires au lycée, à la fac et en data science : vous expliquez une étape, l’exécutez et montrez le résultat juste en dessous.\n\nCe guide explique comment fonctionnent les notebooks (cellules, état partagé, graphiques et format .ipynb) et ce qu’il faut savoir pour les ouvrir et les écrire sur iPad ou iPhone.",
+ "sections": [
+  {
+   "h2": "Ouvrir et exécuter un notebook sur iPad en 3 étapes",
+   "list": [
+    "Étape 1 : enregistrez le fichier .ipynb dans l’app Fichiers, par exemple dans iCloud Drive ou Sur mon iPad.",
+    "Étape 2 : ouvrez-le dans Python Editor. Vous pouvez ouvrir un dossier de l’app Fichiers ou d’iCloud Drive là où il se trouve.",
+    "Étape 3 : exécutez les cellules de code une par une, de haut en bas. Résultats et graphiques s’affichent sous chaque cellule."
+   ]
+  },
+  {
+   "h2": "Qu’est-ce qu’un notebook",
+   "paragraphs": [
+    "Un script Python classique s’exécute de haut en bas d’une traite. Un notebook, lui, est découpé en cellules. Les cellules de code contiennent du Python et affichent leur résultat juste en dessous. Les cellules Markdown contiennent du texte avec titres, listes et mise en forme pour expliquer ce qui se passe.",
+    "Comme vous exécutez les cellules une par une, vous pouvez explorer pas à pas : charger des données, les regarder, tester un calcul, l’ajuster et relancer uniquement cette cellule."
+   ]
+  },
+  {
+   "h2": "Les cellules partagent leurs variables",
+   "paragraphs": [
+    "Toutes les cellules de code d’un notebook tournent dans la même session Python, appelée noyau (kernel) dans Jupyter. Une variable créée dans une cellule est disponible dans toutes les cellules exécutées ensuite. Voici une petite expérience de lancers de dé répartie sur trois cellules. La première crée 600 lancers aléatoires :"
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nrolls = rng.integers(1, 7, size=600)"
+  },
+  {
+   "h2": "Compter les résultats",
+   "paragraphs": [
+    "La deuxième cellule utilise rolls, défini dans la première. np.bincount compte combien de fois chaque nombre apparaît ; [1:] retire le compte du 0, qu’on ne peut pas obtenir avec un dé."
+   ],
+   "code": "counts = np.bincount(rolls, minlength=7)[1:]\nprint(counts)\nprint(\"Mean:\", rolls.mean())"
+  },
+  {
+   "h2": "Des graphiques avec matplotlib",
+   "paragraphs": [
+    "La troisième cellule transforme les comptes en diagramme en barres. Dans un notebook, le graphique s’affiche juste sous la cellule qui l’a créé : explication, code et image restent ensemble."
+   ],
+   "code": "plt.bar(range(1, 7), counts)\nplt.xlabel(\"Face\")\nplt.ylabel(\"Count\")\nplt.title(\"600 dice rolls\")\nplt.show()"
+  },
+  {
+   "h2": "L’ordre d’exécution compte",
+   "paragraphs": [
+    "Comme les cellules partagent leur état, c’est l’ordre dans lequel vous les exécutez qui compte, pas leur ordre sur la page. Si vous lancez la deuxième cellule avant la première, Python s’arrête avec NameError: name 'rolls' is not defined. Si vous modifiez une variable dans une cellule plus bas puis relancez une cellule plus haut, celle-ci voit la nouvelle valeur.",
+    "C’est la source de confusion la plus fréquente avec les notebooks. Quelques habitudes aident :"
+   ],
+   "list": [
+    "Placez les imports et la configuration dans les premières cellules.",
+    "Exécutez les cellules de haut en bas quand vous ouvrez un notebook.",
+    "Évitez de réutiliser un même nom de variable pour des choses différentes dans plusieurs cellules.",
+    "Avant de partager un notebook, exécutez une fois toutes les cellules dans l’ordre pour vérifier qu’il fonctionne."
+   ]
+  },
+  {
+   "h2": "Bien écrire ses cellules Markdown",
+   "paragraphs": [
+    "Un notebook est fait pour être lu. Un titre court pour chaque étape et une ou deux phrases sur le pourquoi le rendent bien plus facile à suivre, que ce soit pour votre prof, vos collègues ou vous-même dans trois mois. Les cellules utilisent du Markdown standard. L’[aide-mémoire Markdown](guide:markdown-cheat-sheet) couvre tout ce qui va au-delà des bases ci-dessous."
+   ],
+   "list": [
+    "# Titre, ## Sous-titre",
+    "**gras** et *italique*",
+    "- des éléments de liste, chacun sur sa ligne",
+    "`code` pour les noms de variables et de fonctions"
+   ]
+  },
+  {
+   "h2": "Ce que contient un fichier .ipynb",
+   "paragraphs": [
+    "Un fichier .ipynb est un document JSON. Il stocke une liste de cellules, chacune avec son type (code ou markdown), son texte source et, pour les cellules de code, les résultats de la dernière exécution. C’est pourquoi un notebook reçu peut déjà afficher des résultats avant que vous n’exécutiez quoi que ce soit, et pourquoi les notebooks avec beaucoup de grands graphiques peuvent devenir volumineux.",
+    "Comme le format est le même partout, un notebook issu d’un cours ou de JupyterLab sur ordinateur s’ouvre aussi dans d’autres apps de notebooks."
+   ]
+  },
+  {
+   "h2": "Notebook ou script ?",
+   "paragraphs": [
+    "Les notebooks brillent quand vous explorez : analyser des données, tester des formules, documenter une expérience ou rendre un devoir qui mêle explications et résultats. Pour un programme qui doit tourner de la même façon à chaque fois (un jeu, un outil, tout ce qui a un input() dans une boucle), un simple script .py convient généralement mieux. Une méthode courante consiste à expérimenter dans un notebook puis à déplacer le code terminé dans un script une fois qu’il fonctionne. Le guide pour [exécuter du Python sur iPhone et iPad](guide:run-python-on-iphone) traite des scripts, d’input() et des fichiers."
+   ]
+  },
+  {
+   "h2": "Les notebooks sur iPad et iPhone",
+   "paragraphs": [
+    "Python Editor ouvre et écrit des fichiers .ipynb : des cellules de code à exécuter une par une, avec texte et résultats entre elles, et des cellules qui partagent leurs variables, comme dans Jupyter. numpy et matplotlib sont inclus, et Python tourne sur l’appareil, même hors ligne. Les notebooks font partie des fonctions gratuites."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on utiliser Jupyter Notebook sur iPad ?",
+   "a": "Oui. Python Editor ouvre les fichiers .ipynb et exécute les cellules sur l’iPad lui-même, même hors ligne. Pas besoin de JupyterLab ni de serveur pour cela."
+  },
+  {
+   "q": "Comment ouvrir un fichier .ipynb sur iPad ?",
+   "a": "Il vous faut une app qui comprend le format notebook. Dans Python Editor, vous pouvez ouvrir des fichiers .ipynb, y compris depuis un dossier de l’app Fichiers ou d’iCloud Drive."
+  },
+  {
+   "q": "Existe-t-il une app Jupyter gratuite pour iPad ?",
+   "a": "Python Editor ouvre, écrit et exécute gratuitement des notebooks .ipynb. Les notebooks font partie de ses fonctions gratuites, tout comme numpy et matplotlib."
+  },
+  {
+   "q": "Peut-on utiliser JupyterLab sur iPad ?",
+   "a": "JupyterLab tourne sur un ordinateur ou un serveur ; sur iPad, vous ne pouvez l’ouvrir dans le navigateur que si un tel serveur tourne quelque part. Pour travailler hors ligne, utilisez une app qui exécute les notebooks sur l’appareil."
+  },
+  {
+   "q": "Pourquoi ai-je une NameError dans un notebook ?",
+   "a": "Le plus probable : la cellule qui définit la variable n’a pas encore été exécutée dans cette session. Exécutez d’abord les cellules au-dessus, de haut en bas."
+  },
+  {
+   "q": "Les notebooks Jupyter sur iPad ont-ils besoin d’Internet ?",
+   "a": "Pas dans Python Editor : Python, numpy et matplotlib tournent sur l’appareil. Seuls les paquets supplémentaires comme pandas se téléchargent une fois, au premier import."
+  },
+  {
+   "q": "Comment transformer un notebook en script Python ?",
+   "a": "Sur un ordinateur où Jupyter est installé, jupyter nbconvert --to script notebook.ipynb écrit les cellules de code dans un fichier .py. Vous pouvez aussi copier les cellules de code à la main dans un nouveau script."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "source": "latex-align-equations",
+ "app": "latex-editor",
+ "slug": "latex-justera-ekvationer",
+ "title": "Justera ekvationer i LaTeX: align, aligned, cases, gather",
+ "description": "Så justerar du ekvationer i LaTeX med align, align*, aligned, gather och cases: & och \\\\, numrering, \\tag, \\label och vanliga fel, med kod att kopiera.",
+ "h1": "Så justerar du ekvationer över flera rader i LaTeX",
+ "intro": "För att justera ekvationer i LaTeX laddar du amsmath och använder miljön align: sätt & direkt före tecknet du vill justera efter (oftast =) och avsluta varje rad utom den sista med \\\\. align numrerar varje rad, align* ingen, och aligned bygger ett justerat block inne i en befintlig formel. Texlets liveförhandsvisning på iPhone och iPad visar justeringen medan du skriver, så ett felplacerat & syns direkt.\n\nNästan alla miljöer i den här guiden kommer från paketet amsmath. Bara equation och den gamla eqnarray är inbyggda i LaTeX, och eqnarray har problem med mellanrummen, så den kan du gott glömma. I ett fullständigt dokument lägger du till \\usepackage{amsmath} i ingressen.\n\nMatriser och ekvationssystem tas upp i [guiden om matriser](guide:latex-matrix). Den här guiden går djupare in på själva justeringen: numrering och hänvisningar, flera justeringspunkter per rad, kommentarer bredvid stegen, långa ekvationer och de vanligaste felmeddelandena.",
+ "sections": [
+  {
+   "h2": "Vilken miljö för vilket ändamål?",
+   "paragraphs": [
+    "Alla dessa är fristående formelmiljöer (utom aligned, gathered och cases, som placeras inuti en sådan). Stjärnversionerna som align* och gather* fungerar likadant, fast utan nummer."
+   ],
+   "table": {
+    "head": [
+     "Miljö",
+     "Gör",
+     "Numrering",
+     "Kräver amsmath"
+    ],
+    "rows": [
+     [
+      "`equation`",
+      "En ekvation på en rad",
+      "Ja (equation* utan)",
+      "Nej (equation* ja)"
+     ],
+     [
+      "`align`",
+      "Flera rader, justerade vid &",
+      "Varje rad",
+      "Ja"
+     ],
+     [
+      "`align*`",
+      "Som align",
+      "Ingen",
+      "Ja"
+     ],
+     [
+      "`aligned`",
+      "Justerat block inne i equation eller \\[ … \\]",
+      "Ett nummer för blocket",
+      "Ja"
+     ],
+     [
+      "`gather`",
+      "Flera rader, var och en centrerad, ingen justering",
+      "Varje rad",
+      "Ja"
+     ],
+     [
+      "`multline`",
+      "En lång ekvation över flera rader",
+      "Ett nummer",
+      "Ja"
+     ],
+     [
+      "`split`",
+      "Justerade rader inne i equation",
+      "Ett nummer",
+      "Ja"
+     ],
+     [
+      "`alignat`",
+      "Flera kolumner utan extra mellanrum",
+      "Varje rad",
+      "Ja"
+     ],
+     [
+      "`cases`",
+      "Fallindelning med vänsterklammer",
+      "Beror på den yttre miljön",
+      "Ja"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Så fungerar & och \\\\",
+   "paragraphs": [
+    "Två tecken gör allt jobb. \\\\ avslutar en rad. & markerar punkten som ska hamna lodrätt i linje. Sätt & direkt före =, inte efter, eftersom amsmath då ger rätt mellanrum runt likhetstecknet.",
+    "Rader som fortsätter en uträkning börjar oftast med &= och lämnar vänsterledet tomt. Sätt inte \\\\ efter sista raden: det kan ge en tom numrerad rad eller extra mellanrum."
+   ],
+   "code": "\\begin{align}\n  (a + b)^2 &= (a + b)(a + b) \\\\\n            &= a^2 + ab + ba + b^2 \\\\\n            &= a^2 + 2ab + b^2\n\\end{align}"
+  },
+  {
+   "h2": "Numrering, \\label och \\eqref",
+   "paragraphs": [
+    "align numrerar varje rad. För att ta bort ett enskilt nummer sätter du \\nonumber (eller \\notag) i slutet av den raden. För att inte numrera något alls använder du align*. \\tag{…} ersätter numret med en egen etikett, till exempel en stjärna.",
+    "\\label{…} ger en rad ett namn, och \\eqref{…} skriver ut dess nummer inom parentes i din text. \\eqref ingår i amsmath; vanlig \\ref skriver numret utan parentes. I ett fullständigt LaTeX-dokument kan du behöva kompilera två gånger innan hänvisningarna visar rätt nummer."
+   ],
+   "code": "\\begin{align}\n  E &= mc^2 \\label{eq:energy} \\\\\n  p &= mv \\nonumber \\\\\n  F &= ma \\tag{*}\n\\end{align}\nSom \\eqref{eq:energy} visar …"
+  },
+  {
+   "h2": "Flera kolumner och kommentarer bredvid stegen",
+   "paragraphs": [
+    "align tillåter mer än en justeringspunkt per rad. &-tecknen växlar: det första justerar, det andra startar ett nytt kolumnpar, det tredje justerar igen. Så placerar du två ekvationer bredvid varandra.",
+    "Ett dubbelt && skjuter följande text till en egen kolumn längst till höger. Det är praktiskt för korta noteringar som ”utveckla” bredvid varje steg i en härledning. Skriv ord inom \\text{…} så att de får normala mellanrum. Vill du ha kolumner utan det extra mellanrum som align lägger in, använd \\begin{alignat}{2}, där siffran är antalet kolumnpar."
+   ],
+   "code": "\\begin{align}\n  x &= 2y + 1 & y &= 3z    \\\\\n  u &= v - 4  & w &= 5t + 2\n\\end{align}\n\n\\begin{align*}\n  f(x) &= x^2 - 4x + 4 && \\text{utveckla} \\\\\n       &= (x - 2)^2    && \\text{kvadreringsregeln}\n\\end{align*}"
+  },
+  {
+   "h2": "aligned: ett justerat block inne i en annan formel",
+   "paragraphs": [
+    "align kan inte ligga inne i equation eller \\[ … \\], eftersom den redan skapar en egen fristående formel. Inne i en befintlig formel använder du aligned i stället. Hela blocket får ett ekvationsnummer, vilket passar när stegen i en lösning hör ihop.",
+    "aligned fungerar också där bara en formel får plats, till exempel efter en klammer med \\left\\{ … \\right. för ekvationssystem, eller i verktyg som bara tar emot en enda formel."
+   ],
+   "code": "\\begin{equation}\n  \\begin{aligned}\n    3x + 2 &= 11 \\\\\n        3x &= 9  \\\\\n         x &= 3\n  \\end{aligned}\n\\end{equation}"
+  },
+  {
+   "h2": "gather, multline och split",
+   "paragraphs": [
+    "gather centrerar varje rad utan att justera dem. Använd den för en lista med formler som inte hör ihop. multline bryter en enda lång ekvation: första raden vänsterjusteras, sista högerjusteras, och den får ett nummer. split placeras inne i equation och justerar raderna i en ekvation under ett enda nummer.",
+    "Lägg märke till stavningen: multline har inget ”i”. ”Environment multiline undefined” är ett av de vanligaste stavfelen."
+   ],
+   "code": "\\begin{gather}\n  a^2 + b^2 = c^2 \\\\\n  e^{i\\pi} + 1 = 0\n\\end{gather}\n\n\\begin{multline}\n  f(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 \\\\\n  + a_4 x^4 + a_5 x^5 + a_6 x^6\n\\end{multline}\n\n\\begin{equation}\n  \\begin{split}\n    \\sin(2x) &= \\sin(x + x) \\\\\n             &= 2 \\sin x \\cos x\n  \\end{split}\n\\end{equation}"
+  },
+  {
+   "h2": "Fallindelning med cases",
+   "paragraphs": [
+    "cases sätter en vänsterklammer och två kolumner: värdet, sedan &, sedan villkoret. Varje fall avslutas med \\\\, utom det sista. Behöver du bråk i full storlek inne i fallen hjälper dcases från paketet mathtools; för de flesta styckvis definierade funktioner räcker vanliga cases."
+   ],
+   "code": "f(x) = \\begin{cases}\n  x^2       & \\text{om } x \\geq 0 \\\\\n  -x        & \\text{om } x < 0\n\\end{cases}"
+  },
+  {
+   "h2": "Text mellan justerade rader med \\intertext",
+   "paragraphs": [
+    "Ibland vill du ha en mening mellan två rader i en uträkning utan att tappa justeringen. \\intertext{…} lägger in en textrad i full bredd, och raderna efter den justeras fortfarande med raderna före."
+   ],
+   "code": "\\begin{align}\n  2x + 3y &= 12 \\\\\n   x -  y &= 1\n  \\intertext{Multiplicera den andra ekvationen med 3:}\n  3x - 3y &= 3\n\\end{align}"
+  },
+  {
+   "h2": "Vanliga fel och hur du rättar dem",
+   "list": [
+    "”Environment align undefined”: amsmath är inte laddat. Lägg till \\usepackage{amsmath}.",
+    "”Erroneous nesting of equation structures”: align ligger inne i \\[ … \\], $$ … $$ eller equation. amsmath faller då själv tillbaka på aligned; skriv aligned där själv.",
+    "”Misplaced alignment tab character &”: ett & utanför en justeringsmiljö, eller ett och-tecken i text som borde vara \\&.",
+    "”Extra alignment tab has been changed to \\cr”: en rad har fler & än miljön tillåter, till exempel tre kolumner i cases.",
+    "En tom numrerad rad i slutet: det står ett \\\\ efter sista raden.",
+    "”Paragraph ended before \\align was complete”: det finns en tom rad inne i align. Ta bort tomma rader eller börja dem med %."
+   ]
+  },
+  {
+   "h2": "Ett minimalt dokument och att testa på iPad",
+   "paragraphs": [
+    "I ett fullständigt dokument hamnar alla exempel ovan mellan \\begin{document} och \\end{document}, med amsmath i ingressen. Många formelredigerare laddar amsmath automatiskt.",
+    "Att skriva & och \\\\ på ett mobiltangentbord går långsamt. Texlet har miljöer i raden ovanför tangentbordet, lägger till rätt \\end{…} när du trycker på Retur efter \\begin{…} och visar resultatet i liveförhandsvisningen, offline. Förhandsvisningen typsätts med KaTeX och klarar align, align*, aligned, gather, alignat, split, cases och dcases, så du ser direkt om likhetstecknen hamnar i linje. Texlet är dock ingen fullständig TeX-distribution: \\intertext och multline renderas inte i förhandsvisningen, och \\eqref skriver inte ut det slutliga ekvationsnumret, så kontrollera numrering och hänvisningar i Overleaf eller en annan TeX-miljö innan du lämnar in. Behöver du resultatet till bilder i en presentation, läs [så gör du en LaTeX-formel till en bild](guide:latex-formula-as-image). För de enskilda symbolerna kan du ha [fusklappen för LaTeX-matte](guide:latex-math-cheat-sheet) öppen."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n…\n\\end{document}"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Vad är skillnaden mellan align och aligned?",
+   "a": "align är en egen fristående miljö och numrerar varje rad. aligned placeras inne i equation eller \\[ … \\] och ger ett justerat block med högst ett nummer för hela blocket."
+  },
+  {
+   "q": "Hur justerar jag ekvationer utan nummer?",
+   "a": "Använd align* i stället för align. För att ta bort numret från bara en rad sätter du \\nonumber eller \\notag i slutet av den raden."
+  },
+  {
+   "q": "Var sätter jag & i align?",
+   "a": "Direkt före tecknet som ska hamna i linje, oftast likhetstecknet: x &= 2. Sätter du det före = blir mellanrummen runt tecknet rätt."
+  },
+  {
+   "q": "Vilka miljöer kräver amsmath?",
+   "a": "align, align*, aligned, gather, multline, split, alignat och cases kommer alla från amsmath, liksom \\eqref, \\tag och \\intertext. equation och eqnarray ingår i grundversionen av LaTeX."
+  },
+  {
+   "q": "Hur vänsterjusterar jag ekvationer i LaTeX?",
+   "a": "Sätt & i början av varje rad, till exempel &x = 1. För hela dokumentet laddar du amsmath med alternativet fleqn: \\usepackage[fleqn]{amsmath}."
+  },
+  {
+   "q": "Ska jag använda eqnarray?",
+   "a": "Nej. eqnarray lägger för mycket mellanrum runt likhetstecknet och har konstigheter med numreringen. align från amsmath gör samma jobb utan de problemen."
+  }
+ ]
+}

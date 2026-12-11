@@ -1,0 +1,514 @@
+{
+ "source": "latex-math-cheat-sheet",
+ "app": "latex-editor",
+ "slug": "latex-matte-fusklapp",
+ "title": "LaTeX-symboler fusklapp: bråk, grekiska bokstäver, integraler",
+ "description": "Fusklapp för matematiska symboler i LaTeX: bråk, rötter, summor, integraler, grekiska bokstäver, relationer, pilar och parenteser i tabeller, med amsmath.",
+ "h1": "Fusklapp för LaTeX-matte: bråk, rötter, integraler, grekiska bokstäver",
+ "intro": "Den här fusklappen samlar de LaTeX-kommandon för matte som du behöver oftast, sorterade efter ämne. Varje kommando skrivs i matteläge, så omge det med $…$ för en formel i löptext eller \\[…\\] för en fristående formel.\n\nDe flesta kommandon ingår i grundversionen av LaTeX. Vissa kommer från paketen amsmath eller amssymb; de är markerade i tabellerna. I ett fullständigt LaTeX-dokument laddar du dem i ingressen med \\usepackage{amsmath} och \\usepackage{amssymb}. Många formelredigerare och webbrenderare har de här kommandona inbyggda från början.",
+ "sections": [
+  {
+   "h2": "Bråk, rötter, potenser och index",
+   "paragraphs": [
+    "Klamrar grupperar allt som hör ihop. x^2 fungerar för ett enda tecken, men x^{10} kräver klamrar, annars höjs bara ettan. Detsamma gäller nedsänkt text och argumenten till \\frac och \\sqrt."
+   ],
+   "table": {
+    "head": [
+     "Vad",
+     "Kommando",
+     "Exempel / anmärkning"
+    ],
+    "rows": [
+     [
+      "Upphöjt",
+      "`x^{2}`",
+      "x i kvadrat"
+     ],
+     [
+      "Nedsänkt",
+      "`a_{n}`",
+      "a med index n"
+     ],
+     [
+      "Bråk",
+      "`\\frac{a}{b}`",
+      "a delat med b"
+     ],
+     [
+      "Bråk, fristående storlek (amsmath)",
+      "`\\dfrac{a}{b}`",
+      "stort bråk i löptext"
+     ],
+     [
+      "Bråk, textstorlek (amsmath)",
+      "`\\tfrac{1}{2}`",
+      "litet bråk"
+     ],
+     [
+      "Kvadratrot",
+      "`\\sqrt{x}`",
+      "roten ur x"
+     ],
+     [
+      "n:te roten",
+      "`\\sqrt[n]{x}`",
+      "kubikrot: \\sqrt[3]{8}"
+     ],
+     [
+      "Binomialkoefficient (amsmath)",
+      "`\\binom{n}{k}`",
+      "n över k"
+     ],
+     [
+      "Text i en formel (amsmath)",
+      "`\\text{om } x > 0`",
+      "upprätta ord"
+     ],
+     [
+      "Multiplikationspunkt",
+      "`a \\cdot b`",
+      "centrerad punkt"
+     ],
+     [
+      "Gångertecken",
+      "`a \\times b`",
+      "kryss"
+     ],
+     [
+      "Plus/minus",
+      "`\\pm`",
+      "x = \\pm 1"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Grekiska bokstäver",
+   "paragraphs": [
+    "Små grekiska bokstäver skrivs som sitt namn med bakstreck. För versaler skriver du kommandots första bokstav stor, men bara där den grekiska versalen ser annorlunda ut än en latinsk. Stora alfa, beta och de andra är helt enkelt de latinska bokstäverna A, B och så vidare; det finns ingen \\Alpha i standard-LaTeX. Det finns inte heller någon \\omicron; använd ett vanligt o.",
+    "Varianter: \\varepsilon, \\vartheta, \\varphi, \\varrho, \\varsigma och \\varpi. Många föredrar \\varepsilon och \\varphi eftersom de liknar handskrift."
+   ],
+   "table": {
+    "head": [
+     "Bokstav",
+     "Gemen",
+     "Versal"
+    ],
+    "rows": [
+     [
+      "Alfa",
+      "`\\alpha`",
+      "vanligt A"
+     ],
+     [
+      "Beta",
+      "`\\beta`",
+      "vanligt B"
+     ],
+     [
+      "Gamma",
+      "`\\gamma`",
+      "`\\Gamma`"
+     ],
+     [
+      "Delta",
+      "`\\delta`",
+      "`\\Delta`"
+     ],
+     [
+      "Epsilon",
+      "`\\epsilon`",
+      "vanligt E"
+     ],
+     [
+      "Zeta",
+      "`\\zeta`",
+      "vanligt Z"
+     ],
+     [
+      "Eta",
+      "`\\eta`",
+      "vanligt H"
+     ],
+     [
+      "Theta",
+      "`\\theta`",
+      "`\\Theta`"
+     ],
+     [
+      "Jota",
+      "`\\iota`",
+      "vanligt I"
+     ],
+     [
+      "Kappa",
+      "`\\kappa`",
+      "vanligt K"
+     ],
+     [
+      "Lambda",
+      "`\\lambda`",
+      "`\\Lambda`"
+     ],
+     [
+      "My",
+      "`\\mu`",
+      "vanligt M"
+     ],
+     [
+      "Ny",
+      "`\\nu`",
+      "vanligt N"
+     ],
+     [
+      "Xi",
+      "`\\xi`",
+      "`\\Xi`"
+     ],
+     [
+      "Pi",
+      "`\\pi`",
+      "`\\Pi`"
+     ],
+     [
+      "Rho",
+      "`\\rho`",
+      "vanligt P"
+     ],
+     [
+      "Sigma",
+      "`\\sigma`",
+      "`\\Sigma`"
+     ],
+     [
+      "Tau",
+      "`\\tau`",
+      "vanligt T"
+     ],
+     [
+      "Ypsilon",
+      "`\\upsilon`",
+      "`\\Upsilon`"
+     ],
+     [
+      "Fi",
+      "`\\phi`",
+      "`\\Phi`"
+     ],
+     [
+      "Chi",
+      "`\\chi`",
+      "vanligt X"
+     ],
+     [
+      "Psi",
+      "`\\psi`",
+      "`\\Psi`"
+     ],
+     [
+      "Omega",
+      "`\\omega`",
+      "`\\Omega`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Summor, integraler, gränsvärden och funktioner",
+   "paragraphs": [
+    "Gränser för summor, produkter och integraler skrivs som nedsänkt och upphöjt. I fristående formler hamnar de ovanför och under symbolen, i löptext flyttar de åt sidan. Det lilla mellanrummet \\, före dx är en typografisk konvention som skiljer differentialen från integranden."
+   ],
+   "table": {
+    "head": [
+     "Vad",
+     "Kommando",
+     "Exempel / anmärkning"
+    ],
+    "rows": [
+     [
+      "Summa",
+      "`\\sum_{i=1}^{n} a_i`",
+      "summa från i = 1 till n"
+     ],
+     [
+      "Produkt",
+      "`\\prod_{i=1}^{n} a_i`",
+      "produkt"
+     ],
+     [
+      "Integral",
+      "`\\int_{a}^{b} f(x)\\,dx`",
+      "bestämd integral"
+     ],
+     [
+      "Dubbelintegral (amsmath)",
+      "`\\iint_{D} f\\,dA`",
+      "areaintegral"
+     ],
+     [
+      "Trippelintegral (amsmath)",
+      "`\\iiint_{V} f\\,dV`",
+      "volymintegral"
+     ],
+     [
+      "Kurvintegral",
+      "`\\oint_{C} \\vec{F} \\cdot d\\vec{r}`",
+      "sluten kurva"
+     ],
+     [
+      "Gränsvärde",
+      "`\\lim_{x \\to 0} \\frac{\\sin x}{x}`",
+      "gränsvärde"
+     ],
+     [
+      "Oändligheten",
+      "`\\infty`",
+      "\\sum_{n=1}^{\\infty}"
+     ],
+     [
+      "Partiell derivata",
+      "`\\frac{\\partial f}{\\partial x}`",
+      "partiell"
+     ],
+     [
+      "Nabla",
+      "`\\nabla f`",
+      "gradient"
+     ],
+     [
+      "Funktioner",
+      "`\\sin x, \\cos x, \\ln x, \\log x, \\exp x`",
+      "upprätta funktionsnamn"
+     ],
+     [
+      "Egen operator (amsmath)",
+      "`\\operatorname{sgn}(x)`",
+      "upprätt, rätt mellanrum"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Relationer, mängder, logik och pilar",
+   "paragraphs": [
+    "\\le och \\ge är kortformer av \\leq och \\geq, \\ne är en kortform av \\neq. \\iff (inbyggt i LaTeX) och \\implies (amsmath) ger långa pilar med extra mellanrum runt."
+   ],
+   "table": {
+    "head": [
+     "Vad",
+     "Kommando"
+    ],
+    "rows": [
+     [
+      "Mindre än eller lika med",
+      "`\\leq`"
+     ],
+     [
+      "Större än eller lika med",
+      "`\\geq`"
+     ],
+     [
+      "Inte lika med",
+      "`\\neq`"
+     ],
+     [
+      "Ungefär lika med",
+      "`\\approx`"
+     ],
+     [
+      "Identiskt / kongruent",
+      "`\\equiv`"
+     ],
+     [
+      "Proportionell mot",
+      "`\\propto`"
+     ],
+     [
+      "Element i",
+      "`\\in`"
+     ],
+     [
+      "Inte element i",
+      "`\\notin`"
+     ],
+     [
+      "Delmängd",
+      "`\\subset`"
+     ],
+     [
+      "Delmängd eller lika",
+      "`\\subseteq`"
+     ],
+     [
+      "Union / snitt",
+      "`\\cup, \\cap`"
+     ],
+     [
+      "För alla / det finns",
+      "`\\forall, \\exists`"
+     ],
+     [
+      "Tomma mängden",
+      "`\\emptyset`"
+     ],
+     [
+      "Pil (kortform \\to)",
+      "`\\rightarrow`"
+     ],
+     [
+      "Medför",
+      "`\\Rightarrow`"
+     ],
+     [
+      "Om och endast om",
+      "`\\Leftrightarrow`"
+     ],
+     [
+      "Avbildas på",
+      "`\\mapsto`"
+     ],
+     [
+      "Logiskt och / eller / icke",
+      "`\\land, \\lor, \\neg`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Accenter och mattetypsnitt",
+   "paragraphs": [
+    "Accenter gäller nästa tecken eller grupp. För accenter över flera bokstäver använder du de breda formerna \\widehat{…} och \\widetilde{…} eller \\overline{…}."
+   ],
+   "table": {
+    "head": [
+     "Vad",
+     "Kommando"
+    ],
+    "rows": [
+     [
+      "Vektorpil",
+      "`\\vec{v}`"
+     ],
+     [
+      "Hatt",
+      "`\\hat{x}`"
+     ],
+     [
+      "Streck (medelvärde)",
+      "`\\bar{x}`"
+     ],
+     [
+      "Långt streck",
+      "`\\overline{AB}`"
+     ],
+     [
+      "Tilde",
+      "`\\tilde{a}`"
+     ],
+     [
+      "Punkt / dubbelpunkt (derivata)",
+      "`\\dot{x}, \\ddot{x}`"
+     ],
+     [
+      "Fet (upprätt)",
+      "`\\mathbf{v}`"
+     ],
+     [
+      "Fet grekisk (amsmath)",
+      "`\\boldsymbol{\\alpha}`"
+     ],
+     [
+      "Upprätt",
+      "`\\mathrm{d}x`"
+     ],
+     [
+      "Talmängder (amssymb)",
+      "`\\mathbb{R}, \\mathbb{N}, \\mathbb{Z}`"
+     ],
+     [
+      "Kalligrafisk",
+      "`\\mathcal{L}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Parenteser, punkter och mellanrum",
+   "paragraphs": [
+    "Vanliga parenteser behåller sin storlek. \\left och \\right får ett par avgränsare att växa med innehållet mellan dem; de måste alltid komma i par. Behöver du bara en sida använder du en punkt som osynlig partner: \\left. … \\right|. Matriser, justerade ekvationer, ekvationssystem och fallindelningar tas upp i [guiden om matriser i LaTeX](guide:latex-matrix)."
+   ],
+   "table": {
+    "head": [
+     "Vad",
+     "Kommando"
+    ],
+    "rows": [
+     [
+      "Parenteser som växer",
+      "`\\left( \\frac{a}{b} \\right)`"
+     ],
+     [
+      "Klammerparenteser",
+      "`\\{ x \\mid x > 0 \\}`"
+     ],
+     [
+      "Vinkelparenteser",
+      "`\\langle u, v \\rangle`"
+     ],
+     [
+      "Absolutbelopp (amsmath)",
+      "`\\lvert x \\rvert`"
+     ],
+     [
+      "Norm (amsmath)",
+      "`\\lVert v \\rVert`"
+     ],
+     [
+      "Golv / tak",
+      "`\\lfloor x \\rfloor, \\lceil x \\rceil`"
+     ],
+     [
+      "Punkter på baslinjen / centrerade",
+      "`\\ldots, \\cdots`"
+     ],
+     [
+      "Litet / mellan / stort mellanrum",
+      "`\\, \\; \\quad`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Testa kommandona utan installation",
+   "paragraphs": [
+    "Det snabbaste sättet att lära sig kommandona är att skriva dem och se resultatet, på en dator eller, som beskrivs i [så skriver du LaTeX på iPad och iPhone](guide:latex-on-ipad), på surfplattan eller mobilen. Texlet visar en liveförhandsvisning av formeln medan du skriver, fungerar offline och har byggstenar ovanför tangentbordet för bråk, rötter, upphöjt och nedsänkt, grekiska bokstäver, summor, integraler, relationer, pilar och parenteser. Appen har också en LaTeX-guide med exempel, och med Texlet Pro kan du kopiera en färdig formel som bild eller exportera den som PDF eller PNG."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hur skriver jag ett bråk i LaTeX?",
+   "a": "Använd \\frac{täljare}{nämnare}, till exempel \\frac{a}{b}. Med amsmath tvingar \\dfrac{a}{b} fram ett stort bråk och \\tfrac{a}{b} ett litet."
+  },
+  {
+   "q": "Hur skriver jag en kvadratrot eller en n:te rot?",
+   "a": "\\sqrt{x} ger kvadratroten; det valfria argumentet inom hakparentes anger graden, till exempel \\sqrt[3]{x} för kubikroten."
+  },
+  {
+   "q": "Hur skriver jag text inne i en formel?",
+   "a": "Använd \\text{…} från amsmath, till exempel x > 0 \\text{ för alla } x. Mellanslag inne i \\text behålls, så lägg själv till dem i början och slutet där det behövs."
+  },
+  {
+   "q": "Hur skriver jag gradtecknet i LaTeX?",
+   "a": "I matteläge skriver du ^\\circ, till exempel $90^\\circ$. I löptext förstår aktuella LaTeX-versioner också \\textdegree."
+  },
+  {
+   "q": "Hur får jag parenteser att växa med ett bråk?",
+   "a": "Skriv \\left( … \\right) runt innehållet. Avgränsarna skalas till höjden på det som står mellan dem; båda delarna måste alltid komma i par."
+  },
+  {
+   "q": "Varför fungerar inte \\mathbb{R}?",
+   "a": "\\mathbb definieras i paketet amssymb (eller amsfonts). Lägg till \\usepackage{amssymb} i ingressen till ditt dokument. Många formelredigerare laddar det automatiskt."
+  }
+ ]
+}

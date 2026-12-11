@@ -1,0 +1,130 @@
+{
+ "source": "app-store-connect-metrics",
+ "app": "connect-insights",
+ "slug": "indicateurs-app-store-connect",
+ "title": "Indicateurs App Store Connect : unités, produits, conversion",
+ "description": "Impressions, vues de la page produit, taux de conversion, unités, retéléchargements, ventes et produits dans App Store Connect : définitions et écarts.",
+ "h1": "Les indicateurs App Store Connect expliqués : unités, produits, taux de conversion",
+ "intro": "App Store Connect répartit ses chiffres entre Ventes et tendances, App Analytics, Paiements et Rapports financiers, et beaucoup se ressemblent. En bref : les impressions et les vues de la page produit montrent combien de fois votre app a été vue, le taux de conversion indique combien de ces personnes l’ont téléchargée, les unités comptent les premiers téléchargements et les achats, et les produits (proceeds) correspondent à ce que vous gagnez réellement après la commission d’Apple.\n\nCe guide explique en détail chaque indicateur clé, leurs liens, et pourquoi deux écrans d’App Store Connect peuvent afficher des chiffres différents pour ce qui semble être la même chose.",
+ "sections": [
+  {
+   "h2": "L’entonnoir de découverte : des impressions aux téléchargements",
+   "paragraphs": [
+    "Les impressions comptent combien de fois votre app a été vue sur l’App Store, par exemple dans les résultats de recherche, dans les onglets Aujourd’hui, Jeux ou Apps, ou sur votre page produit, lorsqu’elle est restée visible plus d’une seconde. App Store Connect affiche aussi les impressions uniques, qui comptent chaque appareil une fois par jour.",
+    "Les vues de la page produit comptent combien de fois quelqu’un a ouvert votre page produit. Beaucoup de téléchargements se font sans aucune vue de la page produit, directement depuis le bouton Obtenir dans les résultats de recherche. C’est pour cela que l’icône, le nom, le sous-titre et les premières captures d’écran comptent autant. L’usage du nom et du sous-titre pour la recherche est expliqué dans le guide des [mots clés App Store](guide:aso-keywords).",
+    "Le taux de conversion correspond aux téléchargements divisés par les impressions uniques. Apple y compte les premiers téléchargements et les retéléchargements. Un taux de conversion de la page produit, distinct, compare les téléchargements lancés depuis la page produit aux vues uniques de la page produit. Les deux sont calculés à partir des données App Analytics."
+   ]
+  },
+  {
+   "h2": "Un exemple rapide",
+   "paragraphs": [
+    "Les chiffres suivants sont inventés pour illustrer le calcul. Imaginons que votre app ait eu en un mois 40 000 impressions uniques, 5 000 vues uniques de la page produit, 1 500 premiers téléchargements et 300 retéléchargements, et que 900 téléchargements aient été lancés depuis la page produit."
+   ],
+   "table": {
+    "head": [
+     "Indicateur",
+     "Calcul",
+     "Résultat"
+    ],
+    "rows": [
+     [
+      "Total des téléchargements",
+      "1 500 + 300",
+      "1 800"
+     ],
+     [
+      "Taux de conversion",
+      "1 800 ÷ 40 000",
+      "4,5 %"
+     ],
+     [
+      "Taux de conversion de la page produit",
+      "900 ÷ 5 000",
+      "18 %"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Unités, premiers téléchargements et retéléchargements",
+   "paragraphs": [
+    "Les premiers téléchargements sont ceux de personnes qui n’ont jamais eu votre app sur leur compte. Les retéléchargements viennent de personnes qui l’avaient déjà, par exemple après l’avoir supprimée, sur un nouvel appareil ou après la restauration d’une sauvegarde. Les mises à jour sont comptées à part et ne comptent pas comme téléchargements.",
+    "Les unités d’app dans Ventes et tendances comptent les premiers téléchargements et les achats de votre app, pas les retéléchargements ni les mises à jour. Le total des téléchargements dans App Analytics additionne premiers téléchargements et retéléchargements. Les achats intégrés sont comptés comme des unités à part.",
+    "Si quelqu’un vous demande combien de téléchargements votre app a eus, décidez donc d’abord si vous parlez de nouvelles personnes (premiers téléchargements) ou de toutes les installations depuis l’App Store (total des téléchargements)."
+   ]
+  },
+  {
+   "h2": "Sessions, appareils actifs, suppressions et provenance des téléchargements",
+   "paragraphs": [
+    "App Analytics montre aussi ce qui se passe après le téléchargement. Les sessions comptent combien de fois votre app a été utilisée pendant au moins deux secondes. Les appareils actifs comptent les appareils ayant au moins une session sur la période choisie. Les suppressions comptent combien de fois votre app a été retirée d’un appareil.",
+    "Ces chiffres d’utilisation n’incluent que les personnes qui ont accepté de partager les données d’analyse avec les développeurs. Lisez-les comme une tendance plutôt que comme un décompte exact : votre nombre réel d’utilisateurs est plus élevé.",
+    "Les types de source montrent d’où viennent les téléchargements : recherche App Store, navigation App Store (par exemple l’onglet Aujourd’hui, les classements ou les catégories), sites web référents, apps référentes et quelques autres. Une grosse part venant de la recherche signifie que vos mots clés font le travail ; un bond de la navigation veut souvent dire que vous avez été mis en avant ou que vous avez grimpé dans les classements."
+   ]
+  },
+  {
+   "h2": "Ventes ou produits",
+   "paragraphs": [
+    "Les ventes représentent le montant payé par les clients pour votre app et vos achats intégrés. Les produits (proceeds) sont ce que vous recevez après la commission d’Apple et les taxes applicables : c’est le chiffre qui compte pour vos revenus. Si votre app affiche aussi des publicités, ces revenus s’ajoutent et sont présentés dans AdMob avec leurs propres indicateurs, comme l’[eCPM et le RPM](guide:admob-metrics-explained).",
+    "La commission standard est de 30 %. Les développeurs inscrits au App Store Small Business Program paient 15 %. Pour les abonnements à renouvellement automatique, la commission passe à 15 % quand un abonné a accompli un an de service payant. Dans certaines régions, comme l’UE, il existe des conditions commerciales alternatives avec d’autres taux.",
+    "Exemple avec un prix net fictif de 4,99 € hors taxes : avec une commission de 30 %, vos produits sont d’environ 3,49 €, avec 15 % d’environ 4,24 €."
+   ]
+  },
+  {
+   "h2": "Pourquoi les chiffres diffèrent d’un écran à l’autre",
+   "paragraphs": [
+    "Ventes et tendances, App Analytics et Paiements ont chacun leur propre source de données et leur propre calendrier : de petits écarts sont donc normaux."
+   ],
+   "list": [
+    "Délai de publication : Ventes et tendances affiche en général la veille, alors qu’App Analytics peut mettre un ou deux jours de plus.",
+    "Définitions : les unités de Ventes et tendances excluent les retéléchargements, le total des téléchargements d’App Analytics les inclut.",
+    "Devise : les produits des rapports sont convertis à d’autres taux que votre paiement réel, qui utilise le taux de change au moment du versement.",
+    "Les remboursements et ajustements arrivent plus tard et modifient les totaux passés dans les rapports financiers.",
+    "Les paiements suivent le calendrier fiscal d’Apple : un paiement ne correspond donc pas exactement à un mois civil."
+   ]
+  },
+  {
+   "h2": "Quel indicateur répond à quelle question",
+   "paragraphs": [],
+   "list": [
+    "Ma fiche App Store fonctionne-t-elle ? Le taux de conversion et le taux de conversion de la page produit.",
+    "Est-ce que je gagne de nouveaux utilisateurs ? Les premiers téléchargements.",
+    "Les gens reviennent-ils après avoir supprimé l’app ? Les retéléchargements.",
+    "Combien ai-je gagné ? Les produits, pas les ventes.",
+    "L’argent vient-il de nouveaux clients ou d’abonnés existants ? Les produits répartis entre nouveaux abonnements et renouvellements."
+   ]
+  },
+  {
+   "h2": "Tout voir dans une seule app",
+   "paragraphs": [
+    "Connect Insights réunit ces chiffres sur iPhone, iPad, Mac et Apple Watch. La vue d’ensemble gratuite affiche téléchargements, produits, ventes, abonnements actifs, essais gratuits et achats, comparés à la période ou à l’année précédente, avec les meilleures apps et les meilleurs pays. Dans l’app, les téléchargements désignent les premiers téléchargements, les retéléchargements sont listés à part, et les produits sont vos revenus après la commission d’Apple.",
+    "Avec Connect Insights Pro, vous ajoutez les statistiques App Store comme les sessions, les appareils actifs, les suppressions et la provenance des téléchargements, plus les abonnements en direct et les versements par mois et par devise. L’app utilise votre propre clé API App Store Connect, qui reste dans le trousseau de votre appareil."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Les unités d’app incluent-elles les retéléchargements ?",
+   "a": "Non. Les unités d’app dans Ventes et tendances comptent les premiers téléchargements et les achats. Les retéléchargements et les mises à jour n’y figurent pas. Le total des téléchargements dans App Analytics inclut les retéléchargements."
+  },
+  {
+   "q": "Quelle différence entre ventes et produits ?",
+   "a": "Les ventes, c’est ce que les clients ont payé. Les produits, c’est ce que vous recevez après la commission d’Apple et les taxes applicables."
+  },
+  {
+   "q": "Comment se calcule le taux de conversion App Store ?",
+   "a": "C’est le total des téléchargements, c’est-à-dire premiers téléchargements et retéléchargements, divisé par les impressions uniques. Un taux de conversion de la page produit distinct utilise les vues uniques de la page produit."
+  },
+  {
+   "q": "Quel est un bon taux de conversion sur l’App Store ?",
+   "a": "Il n’existe pas de bon chiffre unique. Il dépend fortement de la catégorie, du prix et de la source de trafic, et le trafic de recherche convertit en général bien mieux que celui de la navigation. Comparez votre propre taux dans le temps et avec les repères du groupe de pairs dans App Analytics, plutôt que de viser un chiffre lu sur un blog."
+  },
+  {
+   "q": "Quand Apple verse-t-il les produits ?",
+   "a": "Apple paie dans les 45 jours suivant la fin du mois fiscal pendant lequel les ventes ont eu lieu, à condition que vos informations bancaires et fiscales soient complètes et que vos gains aient atteint le seuil minimal de paiement."
+  },
+  {
+   "q": "Pourquoi mes chiffres App Store Connect varient-ils d’un écran à l’autre ?",
+   "a": "Ventes et tendances, App Analytics et Paiements utilisent des définitions, des sources de données, des délais et des taux de change différents. Les unités excluent les retéléchargements alors que le total des téléchargements les inclut, les données d’analyse arrivent plus tard, et les remboursements modifient les totaux passés."
+  }
+ ]
+}

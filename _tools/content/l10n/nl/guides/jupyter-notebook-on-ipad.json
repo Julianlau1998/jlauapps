@@ -1,0 +1,121 @@
+{
+ "source": "jupyter-notebook-on-ipad",
+ "app": "python-editor",
+ "slug": "jupyter-notebook-op-ipad",
+ "title": "Jupyter Notebook op iPad: .ipynb gratis en offline openen",
+ "description": "Ja, Jupyter-notebooks werken op de iPad: open .ipynb-bestanden, voer code- en Markdown-cellen uit en maak grafieken met matplotlib, offline op je apparaat.",
+ "h1": "Jupyter Notebook op de iPad: .ipynb-bestanden openen en uitvoeren",
+ "intro": "Ja, je kunt Jupyter-notebooks op een iPad gebruiken, zonder server en zonder internet. Een app die Python op het apparaat zelf draait, zoals Python Editor, opent .ipynb-bestanden en voert de cellen een voor een uit, met numpy en matplotlib ingebouwd. JupyterLab zelf heeft een computer of server nodig; op een iPad bereik je dat alleen via de browser.\n\nJupyter-notebooks combineren code, tekst en resultaten in één document. Daarom zijn ze populair op school, op de universiteit en in data science: je legt een stap uit, voert hem uit en toont het resultaat er direct onder.\n\nIn deze gids lees je hoe notebooks werken (cellen, gedeelde variabelen, grafieken en het .ipynb-formaat) en waar je op let als je ze op een iPad of iPhone opent en schrijft.",
+ "sections": [
+  {
+   "h2": "Een notebook openen en uitvoeren op de iPad in 3 stappen",
+   "list": [
+    "Stap 1: Bewaar het .ipynb-bestand in de Bestanden-app, bijvoorbeeld in iCloud Drive of Op mijn iPad.",
+    "Stap 2: Open het in Python Editor. Een map uit de Bestanden-app of iCloud Drive open je direct waar hij staat.",
+    "Stap 3: Voer de codecellen een voor een uit, van boven naar beneden. Uitvoer en grafieken verschijnen onder elke cel."
+   ]
+  },
+  {
+   "h2": "Wat een notebook is",
+   "paragraphs": [
+    "Een gewoon Python-script loopt in één keer van boven naar beneden. Een notebook is opgedeeld in cellen. Codecellen bevatten Python en tonen hun uitvoer direct eronder. Markdown-cellen bevatten tekst met kopjes, lijstjes en nadruk om uit te leggen wat er gebeurt.",
+    "Omdat je cellen los uitvoert, kun je stap voor stap verkennen: gegevens inladen, bekijken, een berekening proberen, aanpassen en alleen die ene cel opnieuw draaien."
+   ]
+  },
+  {
+   "h2": "Cellen delen hun variabelen",
+   "paragraphs": [
+    "Alle codecellen in een notebook draaien in dezelfde Python-sessie. In Jupyter heet dat de kernel. Een variabele die je in de ene cel maakt, is beschikbaar in elke cel die je daarna uitvoert. Hier is een klein dobbelsteenexperiment, verdeeld over drie cellen. De eerste maakt 600 willekeurige worpen:"
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nrolls = rng.integers(1, 7, size=600)"
+  },
+  {
+   "h2": "De uitkomsten tellen",
+   "paragraphs": [
+    "De tweede cel gebruikt rolls uit de eerste. np.bincount telt hoe vaak elk getal voorkomt; [1:] laat de telling voor 0 weg, want die kun je niet gooien."
+   ],
+   "code": "counts = np.bincount(rolls, minlength=7)[1:]\nprint(counts)\nprint(\"Gemiddelde:\", rolls.mean())"
+  },
+  {
+   "h2": "Grafieken met matplotlib",
+   "paragraphs": [
+    "De derde cel maakt van de tellingen een staafdiagram. In een notebook verschijnt de grafiek direct onder de cel die hem maakte, zodat uitleg, code en plaatje bij elkaar blijven."
+   ],
+   "code": "plt.bar(range(1, 7), counts)\nplt.xlabel(\"Ogen\")\nplt.ylabel(\"Aantal\")\nplt.title(\"600 worpen met een dobbelsteen\")\nplt.show()"
+  },
+  {
+   "h2": "De volgorde van uitvoeren telt",
+   "paragraphs": [
+    "Omdat cellen hun toestand delen, telt de volgorde waarin je ze uitvoert, niet de volgorde op de pagina. Voer je de tweede cel uit vóór de eerste, dan stopt Python met NameError: name 'rolls' is not defined. Verander je een variabele in een latere cel en draai je daarna een eerdere cel opnieuw, dan ziet die eerdere cel de nieuwe waarde.",
+    "Dit zorgt in notebooks het vaakst voor verwarring. Een paar gewoontes helpen:"
+   ],
+   "list": [
+    "Zet imports en voorbereiding in de eerste cellen.",
+    "Voer de cellen van boven naar beneden uit als je een notebook opent.",
+    "Gebruik dezelfde variabelenaam niet voor verschillende dingen in verschillende cellen.",
+    "Voer alle cellen één keer op volgorde uit voordat je een notebook deelt, zodat je zeker weet dat het werkt."
+   ]
+  },
+  {
+   "h2": "Goede Markdown-cellen schrijven",
+   "paragraphs": [
+    "Een notebook is bedoeld om gelezen te worden. Een kort kopje per stap en een of twee zinnen over waarom je iets doet maken het veel makkelijker te volgen, voor je docent, je collega’s of jezelf over drie maanden. De cellen gebruiken gewone Markdown. Het [Markdown-spiekbriefje](guide:markdown-cheat-sheet) behandelt alles wat verder gaat dan de basis hieronder."
+   ],
+   "list": [
+    "# Kop, ## Subkop",
+    "**vet** en *cursief*",
+    "- lijstitems op een eigen regel",
+    "`code` voor namen van variabelen en functies"
+   ]
+  },
+  {
+   "h2": "Wat er in een .ipynb-bestand zit",
+   "paragraphs": [
+    "Een .ipynb-bestand is een JSON-document. Het bevat een lijst met cellen, elk met een type (code of markdown), de brontekst en, bij codecellen, de uitvoer van de laatste keer. Daarom kan een notebook dat je ontvangt al resultaten tonen voordat je iets hebt uitgevoerd, en daarom kunnen notebooks met veel grote grafieken flinke bestanden worden.",
+    "Omdat het formaat overal hetzelfde is, kun je een notebook uit een cursus of uit JupyterLab op een computer ook in andere notebook-apps openen."
+   ]
+  },
+  {
+   "h2": "Notebook of script?",
+   "paragraphs": [
+    "Notebooks zijn sterk als je verkent: gegevens analyseren, formules uitproberen, een experiment documenteren of een opdracht inleveren waarin uitleg en resultaten samengaan. Voor programma’s die elke keer op dezelfde manier moeten lopen (een spel, een tool, alles met input() in een lus) past een gewoon .py-script meestal beter. Een veelgebruikte werkwijze: experimenteren in een notebook en de afgeronde code naar een script verplaatsen zodra hij werkt. De gids over [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone) behandelt scripts, input() en bestanden."
+   ]
+  },
+  {
+   "h2": "Notebooks op iPad en iPhone",
+   "paragraphs": [
+    "Python Editor opent en schrijft .ipynb-bestanden: codecellen die je een voor een uitvoert, met tekst en uitvoer ertussen, en cellen die hun variabelen delen, net als in Jupyter. numpy en matplotlib zitten erin, en Python draait op het apparaat, ook offline. Notebooks horen bij de gratis functies."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan ik Jupyter Notebook gebruiken op een iPad?",
+   "a": "Ja. Python Editor opent .ipynb-bestanden en voert de cellen uit op de iPad zelf, ook offline. Je hebt daar geen JupyterLab of server voor nodig."
+  },
+  {
+   "q": "Hoe open ik een .ipynb-bestand op de iPad?",
+   "a": "Je hebt een app nodig die het notebookformaat begrijpt. In Python Editor open je .ipynb-bestanden, ook uit een map in de Bestanden-app of iCloud Drive."
+  },
+  {
+   "q": "Is er een gratis Jupyter-notebookapp voor de iPad?",
+   "a": "Python Editor opent, schrijft en draait .ipynb-notebooks gratis. Notebooks horen bij de gratis functies, net als numpy en matplotlib."
+  },
+  {
+   "q": "Kan ik JupyterLab gebruiken op de iPad?",
+   "a": "JupyterLab draait op een computer of server; op een iPad open je het alleen in de browser terwijl zo’n server ergens draait. Wil je offline werken, gebruik dan een app die notebooks op het apparaat zelf uitvoert."
+  },
+  {
+   "q": "Waarom krijg ik een NameError in een notebook?",
+   "a": "Waarschijnlijk is de cel die de variabele definieert in deze sessie nog niet uitgevoerd. Voer eerst de cellen erboven uit, van boven naar beneden."
+  },
+  {
+   "q": "Hebben Jupyter-notebooks op de iPad internet nodig?",
+   "a": "Niet in Python Editor: Python, numpy en matplotlib draaien op het apparaat. Alleen extra pakketten zoals pandas worden één keer gedownload, de eerste keer dat je ze importeert."
+  },
+  {
+   "q": "Hoe maak ik van een notebook een Python-script?",
+   "a": "Op een computer met Jupyter schrijft jupyter nbconvert --to script notebook.ipynb de codecellen naar een .py-bestand. Je kunt de codecellen ook met de hand naar een nieuw script kopiëren."
+  }
+ ]
+}

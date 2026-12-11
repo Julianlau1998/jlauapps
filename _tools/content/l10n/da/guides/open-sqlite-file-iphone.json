@@ -1,0 +1,138 @@
+{
+ "source": "open-sqlite-file-iphone",
+ "app": "dbeditor",
+ "slug": "aabn-sqlite-fil-iphone",
+ "title": "Åbn en SQLite-fil på iPhone, iPad og Mac (.sqlite, .db)",
+ "description": "Sådan åbner, ser og redigerer du .sqlite- og .db-filer på iPhone, iPad og Mac: Filer, app-containere i Xcode, backups, WAL-filer og SQLite-grundregler.",
+ "h1": "Sådan åbner og redigerer du en SQLite-fil på iPhone, iPad og Mac",
+ "intro": "For at åbne en .sqlite- eller .db-fil på iPhone eller iPad gemmer du den i appen Filer (iCloud Drive, På min iPhone eller en cloudmappe) og vælger den i en SQLite-app, som så viser tabellerne og lader dig køre SQL. På Mac kan du også bruge kommandoen sqlite3, der følger med macOS: sqlite3 fil.db, derefter .tables. Ligger der en -wal-fil ved siden af, så kopiér også den, ellers kan du gå glip af de nyeste ændringer.\n\nDB Editor: SQL Database Client gør det på iPhone, iPad og Mac: du vælger filen, gennemser tabellerne som et regneark og redigerer rækker med forhåndsvisning af SQL’en. Denne guide forklarer, hvor SQLite-filer kommer fra, hvordan du får fat i dem, der ligger inde i apps, hvad WAL-filerne er, og hvilke SQLite-grundregler du skal kende, før du ændrer noget.",
+ "sections": [
+  {
+   "h2": "Hvad en SQLite-fil er",
+   "paragraphs": [
+    "SQLite er en databasemotor, der gemmer en hel database med alle tabeller, indekser og data i én almindelig fil. Der er ingen server at installere og ingen adgangskode. Den, der har filen, har dataene. Derfor er SQLite overalt: apps til iOS og macOS bruger det til deres lokale data, browsere gemmer historik i det, og mange desktopværktøjer gemmer projekter som SQLite-filer.",
+    "Filendelsen er ligegyldig for SQLite. Du ser .sqlite, .sqlite3, .db, .db3 og nogle gange slet ingen endelse. En ægte SQLite-fil starter altid med de 15 tegn »SQLite format 3« efterfulgt af en nulbyte, 16 bytes i alt, så et hurtigt kig på første linje i en hex-viewer afslører, om en ukendt fil er en."
+   ],
+   "table": {
+    "head": [
+     "Endelse eller navn",
+     "Hvor du typisk ser den"
+    ],
+    "rows": [
+     [
+      "fil.sqlite, fil.sqlite3",
+      "Apps til iOS og macOS, Core Data-lagre"
+     ],
+     [
+      "fil.db, fil.db3",
+      "Python- og Android-projekter, desktopværktøjer"
+     ],
+     [
+      "fil.sqlite-wal, fil.db-wal",
+      "Write-ahead-log med ændringer, der endnu ikke er flettet ind"
+     ],
+     [
+      "fil.sqlite-shm, fil.db-shm",
+      "Indeks i delt hukommelse til WAL, genopbygges automatisk"
+     ],
+     [
+      "Manifest.db",
+      "Indeks over en iPhone-backup lavet med Finder eller iTunes"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Åbn en SQLite-fil på iPhone eller iPad",
+   "paragraphs": [
+    "iOS holder hver app i sin egen sandkasse, så en databaseapp kan kun åbne filer, du giver den. Vejen ind går gennem appen Filer. Når filen ligger i en mappe der, kan enhver app med en filvælger åbne den."
+   ],
+   "list": [
+    "Få filen ind i Filer: gem en vedhæftet fil fra en mail med del-knappen, modtag den via AirDrop, eller læg den i iCloud Drive, Dropbox, Google Drive eller OneDrive fra din computer.",
+    "Åbn DB Editor, tilføj en forbindelse, og vælg SQLite som databasetype.",
+    "Tryk på filfeltet, og vælg .sqlite- eller .db-filen i filvælgeren.",
+    "Gem forbindelsen. Tabellerne vises i sidepanelet, og du kan åbne hver af dem, sortere, filtrere og redigere rækker.",
+    "Ingen fil ved hånden? Opret en ny tom SQLite-fil fra samme skærm, eller åbn den indbyggede demodatabase for at prøve tingene af først."
+   ]
+  },
+  {
+   "h2": "Åbn en SQLite-fil på Mac",
+   "paragraphs": [
+    "På Mac har du to muligheder. DB Editor kører direkte på macOS med flere vinduer og tastaturgenveje og åbner filen via den normale åbn-dialog. Til et hurtigt kig uden app bruger du Terminal: macOS leveres med kommandolinjeværktøjet sqlite3."
+   ],
+   "code": "sqlite3 ~/Downloads/app.sqlite\nsqlite> .tables\nsqlite> .schema users\nsqlite> .mode box\nsqlite> SELECT id, email, created_at FROM users LIMIT 10;\nsqlite> .quit"
+  },
+  {
+   "h2": "Hvor apps gemmer deres SQLite-filer",
+   "paragraphs": [
+    "De fleste, der leder efter en SQLite-fil, vil have dataene fra en bestemt app. Om du kan få dem, afhænger af, hvis app det er, og hvor den kører.",
+    "Til din egen app i iOS-simulatoren ligger filerne på din Mac under ~/Library/Developer/CoreSimulator/Devices, i enhedens mappe, så data/Containers/Data/Application og appens mappe, som regel i Library/Application Support eller Documents. Til din egen app på en rigtig enhed åbner du Xcode, vælger Window, Devices and Simulators, markerer appen og bruger Download Container. Du får en .xcappdata-pakke; højreklik på den, vælg Vis pakkeindhold, og kig i AppData.",
+    "Til andres apps på din iPhone er der ingen direkte vej. Sandkassen er selve pointen med sikkerheden i iOS. Det, du kan, er at lave en ukrypteret backup med Finder på din Mac. Den lander i ~/Library/Application Support/MobileSync/Backup, men filerne gemmes under hashede navne. Backuppens egen Manifest.db, som selv er en SQLite-fil, kobler hver hash til det oprindelige domæne og den oprindelige sti, så du kan forespørge på den for at finde den fil, du skal bruge. Krypterede backups kan ikke læses på denne måde.",
+    "Mange apps tilbyder i stedet en eksport, og det er som regel den pæneste vej. Har du kun brug for dataene som tabel, kan en CSV-eksport være nok; vores guide om at [åbne CSV-, JSON- og logfiler på iPhone](guide:open-csv-json-log-files-iphone) dækker det tilfælde."
+   ]
+  },
+  {
+   "h2": "Filerne -wal og -shm: kopiér dem, eller lav et checkpoint",
+   "paragraphs": [
+    "Mange apps kører SQLite i WAL-tilstand (write-ahead logging). Nye ændringer går først i -wal-filen og flettes senere ind i hovedfilen ved et checkpoint. Kopierer du kun app.sqlite, mens app.sqlite-wal stadig indeholder ændringer, kan din kopi mangle de nyeste rækker eller i sjældne tilfælde virke inkonsistent.",
+    "Kopiér alle tre filer samlet, mens den app, der skriver til dem, er lukket. Eller, hvis du har originalen ved hånden, flet loggen ind først, og kopiér så kun hovedfilen:"
+   ],
+   "code": "PRAGMA wal_checkpoint(TRUNCATE);\n-- eller skriv en ren, kompakt kopi i ét trin (SQLite 3.27 og nyere)\nVACUUM INTO '/path/to/copy.sqlite';"
+  },
+  {
+   "h2": "SQLite-grundregler, før du redigerer",
+   "paragraphs": [
+    "SQLite taler almindelig SQL, men nogle ting fungerer anderledes end i PostgreSQL eller MySQL. Kender du dem, slipper du for overraskelser. Den fulde oversigt over kommandoer finder du i [SQL-snydearket](guide:sql-cheat-sheet)."
+   ],
+   "list": [
+    "Fleksible typer: en kolonne erklæret som INTEGER kan stadig indeholde tekst. Værdier gemmes som NULL, INTEGER, REAL, TEXT eller BLOB. Fra SQLite 3.37 kan du oprette STRICT-tabeller, der håndhæver typerne.",
+    "Ingen datotype: datoer gemmes som ISO-tekst som 2026-12-11 14:30:00, som Unix-sekunder eller som julianske dagnumre. Core Data bruger sekunder siden 1. januar 2001.",
+    "Fremmednøgler er slået fra som standard og skal slås til pr. forbindelse med PRAGMA foreign_keys = ON.",
+    "Listen over tabeller ligger i sqlite_schema (ældre navn sqlite_master), og PRAGMA table_info('users') viser kolonnerne.",
+    "Alle almindelige tabeller har et skjult rowid. En kolonne erklæret som INTEGER PRIMARY KEY er et alias for det.",
+    "Kun én skriver ad gangen: mens en anden app skriver til filen, venter dine ændringer eller fejler med »database is locked«."
+   ]
+  },
+  {
+   "h2": "Core Data-filer: læs frit, redigér forsigtigt",
+   "paragraphs": [
+    "Filer fra apps til iOS og macOS bygget med Core Data eller SwiftData er SQLite nedenunder, men tabellerne ser mærkelige ud: ZUSER, ZORDER, kolonner som Z_PK, Z_ENT og Z_OPT og metadatatabeller som Z_METADATA og Z_PRIMARYKEY. Det er fint at læse dem, og det hjælper ofte meget, når du fejlfinder din egen app.",
+    "Redigering er mere risikabelt. Core Data fører sit eget regnskab, fx den højeste brugte nøgle pr. entitet i Z_PRIMARYKEY. Indsætter du rækker i hånden uden at opdatere den, kan appen senere lave dubletnøgler. Ret eksisterende værdier, hvis du skal, undgå at indsætte eller slette rækker, og arbejd altid på en kopi først. Vil du se, hvordan Z-tabellerne hænger sammen, hjælper et [ER-diagram af databasen](guide:er-diagram-from-database)."
+   ]
+  },
+  {
+   "h2": "Redigér en SQLite-fil sikkert med DB Editor",
+   "paragraphs": [
+    "DB Editor åbner filen, hvor den ligger, så dine ændringer skrives til originalfilen i Filer eller iCloud Drive. Det er praktisk, men det betyder også, at en fejl er en rigtig fejl. Lav først en kopi i Filer (hold fingeren på filen, Dupliker), når dataene betyder noget.",
+    "Når du ændrer celler, tilføjer rækker eller sletter dem, samler DB Editor ændringerne og viser hver af dem sammen med den genererede SQL, før der gemmes. Alt skrives i én transaktion: fejler én sætning, ændres intet. Tabeller uden primærnøgle kan ikke redigeres i tabelvisningen, fordi deres rækker ikke kan identificeres sikkert; brug en UPDATE i SQL-editoren til dem. SQL-editoren har syntaksfremhævning, forslag til dine tabel- og kolonnenavne, over 40 indbyggede snippets og forespørgselsplaner via EXPLAIN QUERY PLAN.",
+    "Ubegrænsede forbindelser, at gemme resultater som CSV-, JSON- eller SQL-filer, CSV-import og synkronisering via iCloud er en del af DB Editor Pro; at åbne, gennemse og redigere SQLite-filer er gratis."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jeg åbne en .db-fil på min iPhone uden computer?",
+   "a": "Ja. Gem filen i appen Filer, fx fra en mail, AirDrop eller iCloud Drive, og åbn den i en SQLite-app som DB Editor. Der skal hverken computer eller server til, fordi SQLite er én fil."
+  },
+  {
+   "q": "Er alle .db-filer SQLite-databaser?",
+   "a": "Nej. .db er en generisk endelse, som flere formater bruger, blandt andet Windows’ miniaturebilledcache. En SQLite-fil starter med teksten »SQLite format 3«. Melder en app, at filen ikke er en database, er den sandsynligvis i et andet format eller krypteret."
+  },
+  {
+   "q": "Kan jeg læse en anden apps database på min iPhone?",
+   "a": "Ikke direkte. iOS lægger hver app i en sandkasse. Du kan lave en ukrypteret backup med Finder på din Mac og finde filen via backuppens Manifest.db eller bruge appens egen eksport. Til dine egne apps kan Xcode hente app-containeren."
+  },
+  {
+   "q": "Hvorfor mangler min kopierede SQLite-fil de nyeste data?",
+   "a": "De nyeste ændringer ligger sandsynligvis stadig i -wal-filen ved siden af. Kopiér .sqlite-, -wal- og -shm-filerne samlet, mens appen er lukket, eller kør PRAGMA wal_checkpoint(TRUNCATE) på originalen, før du kopierer."
+  },
+  {
+   "q": "Hvad betyder »database is locked«?",
+   "a": "En anden proces skriver til filen i samme øjeblik. SQLite tillader kun én skriver ad gangen. Luk den anden app, eller vent, til den er færdig, og prøv igen."
+  },
+  {
+   "q": "Kan jeg åbne en krypteret SQLite-fil (SQLCipher)?",
+   "a": "Ikke med standard-SQLite. Filer krypteret med SQLCipher eller lignende udvidelser kræver den udvidelse og nøglen. De ligner tilfældige bytes og starter ikke med »SQLite format 3«."
+  }
+ ]
+}

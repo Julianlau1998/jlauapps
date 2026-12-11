@@ -1,0 +1,128 @@
+{
+ "source": "python-for-school-ipad",
+ "app": "python-editor",
+ "slug": "python-i-skolen-ipad",
+ "title": "Python i skolen på iPad: en guide til undervisningen",
+ "description": "Brug Python i informatik og programmering på iPad: opsætning uden konto, hvad der virker offline, typiske emner med eksempler og aflevering af opgaver. Prøv det nu.",
+ "h1": "Python i skolen på iPad: en guide til elever og lærere",
+ "intro": "Mange skoler og gymnasier arbejder med iPads, og i informatik og programmering undervises der stadig i Python. Det passer godt sammen: Med en app, der har sin egen Python-fortolker med, skriver og kører eleverne rigtig Python 3-kode på iPad'en uden at installere noget, uden konto og uden at være afhængige af skolens wifi.\n\nDenne guide viser, hvordan I kommer i gang i timen, hvilke emner der virker, og hvordan de ser ud i kode, hvordan eleverne afleverer deres arbejde, og hvad lærere bør overveje før prøver.",
+ "sections": [
+  {
+   "h2": "Opsætning i timen: ingen installation, ingen konto",
+   "paragraphs": [
+    "På en iPad kan du ikke installere Python, som du ville gøre på en computer. I stedet har en app Python med. Python Editor kører Python 3 direkte på enheden, på iPhone, iPad og Mac, og kræver ingen konto. Eleverne åbner appen og kan gå i gang med det samme.",
+    "Fordi koden kører på selve iPad'en, stopper timen ikke, når wifi'et er langsomt. Kørsel af Python, numpy, matplotlib, turtle-grafik og eksemplerne virker alt sammen offline. Kun ekstra pakker som pandas hentes én gang, første gang et program importerer dem, og bliver derefter på enheden. Skal I bruge dem, så lad klassen importere dem én gang, mens forbindelsen virker. Det grundlæggende om at køre kode finder du i [sådan kører du Python på iPhone og iPad](guide:run-python-on-iphone)."
+   ],
+   "list": [
+    "Gratis: kørsel af Python, pakker, notebooks, de 20 eksempler, projekter, turtle og fejltippene.",
+    "Ingen pip og ingen opsætning af en terminal, så der er intet at konfigurere før første time.",
+    "Funktioner til klasseadministration som at dele opgaver ud eller samle dem ind er ikke en del af appen; brug skolens sædvanlige værktøjer til det."
+   ]
+  },
+  {
+   "h2": "Variabler, input og valg",
+   "paragraphs": [
+    "De første timer handler som regel om variabler, input() og if. I Python Editor spørger input() efter svaret i en dialog, og print() skriver til en konsol som en terminal, så interaktive programmer virker præcis som på en computer."
+   ],
+   "code": "age = int(input(\"Hvor gammel er du? \"))\n\nif age >= 18:\n    print(\"Du er voksen.\")\nelif age >= 13:\n    print(\"Du er teenager.\")\nelse:\n    print(\"Du er et barn.\")\n\nprint(\"Om ti år er du\", age + 10)",
+   "list": [
+    "input() returnerer altid tekst, så int() laver den om til et tal.",
+    "Indrykningen viser, hvilke linjer der hører til hver gren.",
+    "Skriver man et ord i stedet for et tal, giver det en ValueError, og det er et godt tidspunkt at tale om fejl."
+   ]
+  },
+  {
+   "h2": "Løkker og funktioner",
+   "paragraphs": [
+    "Løkker og funktioner er det, de fleste klasser bruger meget tid på. Dette lille program definerer en funktion og bruger den i en løkke til at udskrive en tabel."
+   ],
+   "code": "def times_table(n, up_to=10):\n    for i in range(1, up_to + 1):\n        print(f\"{i} x {n} = {i * n}\")\n\nnumber = int(input(\"Hvilken tabel? \"))\ntimes_table(number)\n\ntotal = 0\ncount = 0\nwhile total < 100:\n    count += 1\n    total += count\nprint(f\"1 + 2 + ... + {count} = {total}\")",
+   "list": [
+    "range(1, up_to + 1) tæller fra 1 til og med up_to.",
+    "while-løkken kører, så længe betingelsen er sand.",
+    "Eleverne kan ændre up_to eller grænsen på 100 og køre programmet igen for at se effekten."
+   ]
+  },
+  {
+   "h2": "Turtle-grafik for begyndere",
+   "paragraphs": [
+    "Turtle-grafik gør løkker synlige, og derfor er det populært i skolen. I Python Editor tegner turtle-modulet direkte i konsollen, animeret trin for trin. Tastatur- og klikhændelser som onkey eller onclick bliver ikke udløst, så hold jer til tegninger frem for spil. Flere idéer finder du i disse [Python turtle-eksempler](guide:python-turtle-examples)."
+   ],
+   "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(60):\n    t.pencolor(colors[i % len(colors)])\n    t.forward(i * 4)\n    t.left(91)\n\nturtle.done()"
+  },
+  {
+   "h2": "Lister, filer og data",
+   "paragraphs": [
+    "Senere går klasserne videre til lister og arbejde med data. I Python Editor er hver mappe et projekt med filliste og faner, og et program kører i sin fils mappe. Ligger karakterer.csv ved siden af scriptet, læser open(\"karakterer.csv\") den altså, og dine egne moduler kan importeres. Læg en fil karakterer.csv med overskriftslinjen navn,karakter og rækker som Mia,10 ved siden af dette script:"
+   ],
+   "code": "import csv\n\nwith open(\"karakterer.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ngrades = [int(row[\"karakter\"]) for row in rows]\nprint(\"Elever:\", len(grades))\nprint(\"Gennemsnit:\", round(sum(grades) / len(grades), 2))\nprint(\"Bedste karakter:\", max(grades))",
+   "list": [
+    "Det virker at læse filer fra projektet, også CSV og JSON.",
+    "Filer, som et program skriver med open(\"out.txt\", \"w\"), gemmes ikke tilbage i mappen; de findes kun, mens programmet kører.",
+    "Mere om det i [læs CSV- og JSON-filer i Python](guide:python-read-csv-json)."
+   ]
+  },
+  {
+   "h2": "Diagrammer med matplotlib",
+   "paragraphs": [
+    "numpy og matplotlib er indbygget og virker offline. plt.show() sætter diagrammet ind i konsollen som et billede, så eleverne ser resultatet af deres data med det samme. Mere i [matplotlib på iPhone](guide:matplotlib-on-iphone)."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nsubjects = [\"Matematik\", \"Dansk\", \"Engelsk\", \"Biologi\", \"Historie\"]\nhours = [5, 6, 4, 2, 2]\n\nplt.bar(subjects, hours, color=\"steelblue\")\nplt.title(\"Lektioner om ugen\")\nplt.ylabel(\"Lektioner\")\nplt.show()"
+  },
+  {
+   "h2": "Notebooks som opgaveark",
+   "paragraphs": [
+    "Jupyter-notebooks (.ipynb) passer godt til opgaveark: forklaringer og opgaver i Markdown-celler, kode i kodeceller, som eleverne gør færdige og kører én ad gangen. Cellerne deler deres variabler, så en opgave kan bygge videre på den forrige. Python Editor åbner og skriver notebooks, så en lærer kan forberede en, og eleverne arbejder i deres egen kopi. pandas-tabeller vises der som almindelig tekst. Mere i guiden til [Jupyter-notebooks på iPad](guide:jupyter-notebook-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Dele og aflevere opgaver",
+   "paragraphs": [
+    "Python Editor arbejder med rigtige filer, og filer og mapper fra appen Arkiver og iCloud Drive åbner dér, hvor de ligger. Det giver flere måder at dele arbejde på:"
+   ],
+   "list": [
+    "Via Arkiver: Del en .py- eller .ipynb-fil med AirDrop, eller upload den til skolens platform, f.eks. Lectio eller Aula.",
+    "Åbn en delt mappe fra Arkiver eller iCloud Drive, dér hvor den ligger, uden at kopiere den.",
+    "Med Pro: Eksportér et helt projekt som ZIP-fil, eller brug Git og GitHub til clone, commit, push og pull (se [Git og GitHub på iPad](guide:git-github-ipad))."
+   ]
+  },
+  {
+   "h2": "Skrivetips og tastaturer",
+   "paragraphs": [
+    "Det kræver lidt tilvænning at skrive kode på glas. Python Editor rykker automatisk ind efter et kolon, lukker parenteser og anførselstegn, foreslår navne, mens du skriver, til Python, math, random, turtle, numpy og mere og har en bjælke over tastaturet med Tab, tegn og byggeklodser som if, for, def, class, try og with open. Med et eksternt tastatur virker tastaturgenveje også, og iPad'en kommer meget tæt på en bærbar til at skrive kode."
+   ]
+  },
+  {
+   "h2": "Prøver og quizzer: hvad lærerne bestemmer",
+   "paragraphs": [
+    "Om eleverne må bruge en editor til en prøve, og i hvilken form, bestemmer læreren og skolen. Husk, at Python Editor viser et kort tip i almindeligt sprog under en fejl, hvilket hjælper læringen, men også kan afsløre en del af et svar. Med Pro kan Python Editor AI forklare fejl og skrive kode. Skal en prøve laves uden den slags hjælp, så fastsæt klare regler, og brug de enhedsindstillinger eller eksamensværktøjer, jeres skole allerede har. Appen selv har ingen eksamenstilstand."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Skal eleverne have en konto for at bruge Python på iPad?",
+   "a": "Nej. Python Editor kræver ingen konto. Eleverne åbner appen og kan skrive og køre Python 3 med det samme."
+  },
+  {
+   "q": "Virker Python på iPad uden internet i timen?",
+   "a": "Ja. Python 3, numpy, matplotlib og turtle-grafik kører på selve iPad'en, også offline. Kun ekstra pakker som pandas kræver forbindelse én gang, når de hentes ved første import."
+  },
+  {
+   "q": "Virker turtle på iPad?",
+   "a": "Ja. I Python Editor tegner turtle-modulet i konsollen, animeret. Tastatur- og klikhændelser som onkey og onclick bliver ikke udløst, så det egner sig bedre til tegninger end til spil."
+  },
+  {
+   "q": "Hvordan afleverer eleverne deres Python-filer?",
+   "a": "Filerne er rigtige filer, så eleverne kan dele dem via Arkiver, f.eks. med AirDrop eller ved at uploade dem til skolens platform. Med Pro kan et helt projekt eksporteres som ZIP-fil eller pushes til GitHub."
+  },
+  {
+   "q": "Kan lærere administrere klassen i appen?",
+   "a": "Nej. Python Editor har ingen funktioner til klasseadministration som at dele opgaver ud eller samle dem ind. Brug skolens eksisterende værktøjer til det."
+  },
+  {
+   "q": "Er Python Editor gratis til skolebrug?",
+   "a": "Ja. Det er gratis at køre Python, pakker, notebooks, eksemplerne, projekter og turtle. Pro tilføjer funktioner som AI-assistenten, Git og GitHub, iCloud-synk og ingen reklamer, som månedligt eller årligt abonnement."
+  }
+ ]
+}

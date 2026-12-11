@@ -1,0 +1,122 @@
+{
+ "source": "open-html-file-iphone",
+ "app": "code-editor",
+ "slug": "ouvrir-fichier-html-iphone",
+ "title": "Ouvrir un fichier HTML sur iPhone : l’afficher, le modifier",
+ "description": "Ouvrir un fichier HTML sur iPhone ou iPad : où il arrive, pourquoi styles et images manquent, comment voir la page et son code, et le modifier. Mode d’emploi.",
+ "h1": "Comment ouvrir, afficher et modifier un fichier HTML sur iPhone et iPad",
+ "intro": "Quelqu’un vous envoie un fichier HTML, ou vous en téléchargez un dans Safari, et vous voilà bloqué : le toucher affiche une page brute ou rien d’utile, et aucun moyen évident de voir ou de changer le code. L’iPhone et l’iPad savent gérer les fichiers HTML, mais pas comme un ordinateur avec un navigateur et un éditeur de texte.\n\nCe guide montre où arrivent les fichiers HTML, ce que l’app Fichiers peut afficher ou non, pourquoi une page perd souvent ses styles et ses images, et comment voir la page rendue et le code côte à côte, puis les modifier.",
+ "sections": [
+  {
+   "h2": "Où arrivent les fichiers HTML sur iPhone",
+   "paragraphs": [
+    "Un fichier HTML est un simple fichier texte avec l’extension .html ou .htm. Le chemin pour y accéder dépend de sa provenance."
+   ],
+   "list": [
+    "Mail : le fichier est une pièce jointe. Touchez-le longuement, ou ouvrez-le et utilisez le bouton de partage pour l’enregistrer dans l’app Fichiers ou l’envoyer à une autre app.",
+    "Messages et AirDrop : les fichiers reçus par AirDrop vont en général dans le dossier Téléchargements de l’app Fichiers ; dans Messages, enregistrez la pièce jointe comme dans Mail.",
+    "Téléchargements Safari : ils arrivent dans l’app Fichiers, dans le dossier Téléchargements (sur l’iPhone ou dans iCloud Drive, selon vos réglages Safari).",
+    "Un site web complet arrive souvent sous forme de fichier .zip. Touchez-le dans l’app Fichiers et il se décompresse dans un dossier à côté."
+   ]
+  },
+  {
+   "h2": "Un coup d’œil rapide avec l’app Fichiers",
+   "paragraphs": [
+    "Toucher un fichier HTML dans l’app Fichiers ouvre un aperçu (Coup d’œil). Pour les fichiers simples, il montre souvent le texte et la mise en page, ce qui suffit pour lire le contenu.",
+    "Cet aperçu a ses limites : impossible de modifier quoi que ce soit, vous ne voyez pas le code, et les styles, scripts et images venant d’autres fichiers manquent souvent. Safari n’aide pas beaucoup non plus, car il ne peut pas facilement ouvrir un fichier local de l’app Fichiers comme un navigateur de bureau ouvre un fichier sur le disque."
+   ]
+  },
+  {
+   "h2": "Pourquoi les styles et les images disparaissent",
+   "paragraphs": [
+    "La plupart des pages ne tiennent pas en un seul fichier. Le HTML ne fait que pointer vers sa feuille de style, ses scripts et ses images, en général avec des chemins relatifs comme ceux-ci :",
+    "Un navigateur cherche ces fichiers par rapport au fichier HTML. Si vous n’avez que index.html, ou si les fichiers sont dans des dossiers différents, la page s’affiche en texte brut sans images. Pour un site complet, gardez donc le dossier entier : décompressez le .zip et ouvrez le dossier, pas seulement le fichier. Les noms de fichier doivent correspondre exactement, majuscules et minuscules comprises."
+   ],
+   "code": "<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"script.js\"></script>\n<img src=\"images/logo.png\" alt=\"Logo\">"
+  },
+  {
+   "h2": "Ouvrir un fichier HTML seul dans Code Editor",
+   "paragraphs": [
+    "Pour voir le code et la page ensemble, ouvrez le fichier dans un éditeur avec aperçu. Dans Code Editor, utilisez le menu « Ouvrir » de l’écran d’accueil et choisissez « Ouvrir un fichier… » pour sélectionner le fichier dans l’app Fichiers. Depuis Mail ou une autre app, vous pouvez aussi envoyer le fichier à Code Editor via la feuille de partage.",
+    "Le code s’ouvre avec la coloration syntaxique, et le bouton en forme d’œil affiche la page rendue : sous le code sur iPhone, à côté sur iPad et Mac. Aucun compte n’est nécessaire, et tout fonctionne hors ligne."
+   ]
+  },
+  {
+   "h2": "Ouvrir un site complet comme projet",
+   "paragraphs": [
+    "Si la page fait partie d’un dossier avec CSS, JavaScript et images, ouvrez plutôt le dossier. Code Editor charge alors les autres fichiers comme le ferait un serveur web, et les styles et images apparaissent dans l’aperçu."
+   ],
+   "table": {
+    "head": [
+     "Ce que vous avez",
+     "Comment l’ouvrir"
+    ],
+    "rows": [
+     [
+      "Un fichier .html seul",
+      "« Ouvrir un fichier… » (ou la feuille de partage depuis Mail et d’autres apps)"
+     ],
+     [
+      "Un dossier dans Fichiers ou iCloud Drive",
+      "« Ouvrir un dossier… » (modifie l’original là où il se trouve)"
+     ],
+     [
+      "Un dossier à copier dans l’app",
+      "« Importer un dossier… » (Pro)"
+     ],
+     [
+      "Un fichier .zip",
+      "Décompressez-le dans l’app Fichiers et utilisez « Ouvrir un dossier… », ou l’import ZIP (Pro)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Modifier le fichier et voir le résultat",
+   "paragraphs": [
+    "Une fois le fichier ouvert, modifiez-le comme n’importe quel texte. L’aperçu en direct se met à jour pendant la saisie : vous voyez tout de suite si un titre a changé ou si une couleur est la bonne. Les modifications sont enregistrées automatiquement.",
+    "Si quelque chose ne marche pas sur la page, regardez la console : elle affiche la sortie de console.log, les avertissements et les erreurs avec leur numéro de ligne, et toucher une erreur vous amène à cette ligne. Le guide de la [console JavaScript sur iPhone](guide:javascript-console-iphone) explique les messages les plus courants. Pour créer une page de zéro, voyez plutôt [coder en HTML sur iPad](guide:html-on-ipad)."
+   ],
+   "list": [
+    "Vérifiez d’abord le head : sans balise meta viewport, la page est minuscule sur téléphone.",
+    "Regardez les chemins des balises link, script et img si quelque chose ne se charge pas.",
+    "Changez une chose à la fois et regardez l’aperçu."
+   ]
+  },
+  {
+   "h2": "Renvoyer le fichier modifié",
+   "paragraphs": [
+    "Quand vous avez fini, utilisez Partager pour envoyer le fichier par Mail, Messages ou AirDrop, ou pour l’enregistrer dans une autre app. Si quelqu’un n’a besoin que du code, par exemple pour le coller dans un créateur de sites ou un message de forum, « Copier le code » place tout le texte dans le presse-papiers. Pour mettre une page terminée en ligne, le guide pour [publier un site web sur GitHub Pages](guide:publish-website-github-pages) vous accompagne."
+   ]
+  },
+  {
+   "h2": "Voir le code source d’une page web",
+   "paragraphs": [
+    "Ouvrir un fichier HTML que vous avez, ce n’est pas la même chose que regarder le code d’une page sur le web. Safari sur iPhone et iPad n’a pas d’option pour afficher la source. Sur Mac, Safari affiche la source d’une page une fois le menu Développement activé dans ses réglages, et les autres navigateurs de bureau ont une commande « Afficher le code source de la page ».",
+    "Gardez en tête que la source vue de cette façon n’est que le HTML envoyé par le serveur. Beaucoup de sites modernes construisent leur contenu avec JavaScript : la source peut donc sembler presque vide par rapport à la page que vous voyez."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment ouvrir un fichier HTML sur iPhone ?",
+   "a": "Enregistrez-le dans l’app Fichiers et touchez-le pour un aperçu rapide. Pour voir le code et le modifier, ouvrez-le dans une app d’édition comme Code Editor, soit avec son menu « Ouvrir », soit via la feuille de partage."
+  },
+  {
+   "q": "Pourquoi mon fichier HTML s’affiche-t-il sans styles ni images ?",
+   "a": "Le CSS, les scripts et les images sont des fichiers séparés auxquels le HTML renvoie avec des chemins relatifs. S’ils ne sont pas dans la même structure de dossiers, ils ne peuvent pas se charger. Décompressez tout le site et ouvrez le dossier, pas seulement le fichier HTML."
+  },
+  {
+   "q": "Peut-on modifier un fichier HTML sur iPad ?",
+   "a": "Oui. Le HTML est du texte brut, n’importe quel éditeur de code peut donc le modifier. Dans Code Editor, l’aperçu s’affiche à côté du code sur iPad et se met à jour pendant la saisie, et les modifications sont enregistrées automatiquement."
+  },
+  {
+   "q": "Safari sur iPhone peut-il afficher le code source d’une page ?",
+   "a": "Non, Safari sur iPhone et iPad n’a pas de commande pour afficher la source. Sur Mac, vous pouvez afficher la source d’une page dans Safari après avoir activé le menu Développement, ou dans d’autres navigateurs de bureau."
+  },
+  {
+   "q": "Peut-on ouvrir un fichier HTML depuis Mail sans l’enregistrer d’abord ?",
+   "a": "Oui. Ouvrez la pièce jointe, touchez le bouton de partage et choisissez Code Editor. Le fichier s’ouvre alors avec le code et l’aperçu."
+  }
+ ]
+}

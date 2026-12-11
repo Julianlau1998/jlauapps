@@ -1,0 +1,120 @@
+{
+ "source": "git-github-ipad",
+ "app": "code-editor",
+ "slug": "git-github-ipad",
+ "title": "Git op iPad en iPhone: klonen, committen, pushen",
+ "description": "Git en GitHub op iPad en iPhone: klonen, committen, pushen en pullen, werken met branches en samenvoegconflicten oplossen, uitgelegd voor beginners.",
+ "h1": "Git en GitHub op iPad en iPhone: klonen, committen, pushen en mergen",
+ "intro": "Git bewaart de geschiedenis van je code: elke opgeslagen stap, elk experiment op een zijtak en een kopie op GitHub die andere apparaten en mensen kunnen ophalen. Lange tijd betekende dat een terminal op een computer. Tegenwoordig kun je het dagelijkse Git-werk ook op een iPad of iPhone doen.\n\nDeze gids legt de basis van Git in gewone woorden uit (repository, commit, push en pull, branches, mergen en conflicten) en loopt een typische werkwijze op een touchapparaat door, van het klonen van een repository tot het afronden van een merge.",
+ "sections": [
+  {
+   "h2": "Git in vijf minuten: de woorden die je nodig hebt",
+   "paragraphs": [
+    "Git is een versiebeheersysteem. Het bewaart niet elke keer dat je opslaat een kopie van je map, maar momentopnames die je zelf maakt, elk met een kort bericht. GitHub is een website die Git-repository's host, zodat je geschiedenis op een tweede plek staat en anderen met je kunnen meewerken.",
+    "Deze termen kom je overal tegen:"
+   ],
+   "list": [
+    "Repository (repo): een projectmap die Git bijhoudt, inclusief de hele geschiedenis.",
+    "Commit: een momentopname van je wijzigingen met een bericht zoals ‘Contactformulier toevoegen’.",
+    "Remote / origin: de kopie van de repository op een server; origin is de gebruikelijke naam voor de repository waarvan je hebt gekloond.",
+    "Push: je nieuwe commits naar de remote sturen. Pull: de nieuwe commits van de remote ophalen en aan je eigen kopie toevoegen.",
+    "Branch: een aparte lijn van werk, bijvoorbeeld een nieuwe functie, zonder main aan te raken.",
+    "Merge: de commits van de ene branch in een andere samenvoegen.",
+    "Conflict: beide kanten hebben dezelfde regels anders gewijzigd, en Git kan niet bepalen welke versie klopt.",
+    ".gitignore: een lijst met bestanden die Git moet overslaan, zoals build-uitvoer of systeembestanden."
+   ]
+  },
+  {
+   "h2": "Git op iPad en iPhone: wat kan er",
+   "paragraphs": [
+    "iOS heeft geen terminal, dus je kunt het commandoregelprogramma git niet installeren. Wat je in plaats daarvan nodig hebt, is een app waarin Git is ingebouwd. Code Editor bevat libgit2, de Git-bibliotheek die veel desktoptools gebruiken, dus klonen, committen, branches maken, mergen, pushen en pullen gebeuren allemaal op het apparaat (Git en GitHub horen bij Code Editor Pro).",
+    "Eén beperking om te weten: Code Editor praat alleen via HTTPS met GitHub. SSH-sleutels worden niet ondersteund, dus je logt in plaats daarvan in met je GitHub-account. Openbare repository's kun je klonen zonder in te loggen."
+   ]
+  },
+  {
+   "h2": "Een repository van GitHub klonen",
+   "paragraphs": [
+    "Klonen kopieert een repository met de hele geschiedenis naar je apparaat. Open in Code Editor het menu Openen en kies ‘Klonen van GitHub…’. Plak het adres van een repository, bijvoorbeeld https://github.com/user/project, of log in met GitHub en kies een van je eigen repository's uit de lijst.",
+    "Inloggen gebeurt op de eigen pagina van GitHub, dus de app ziet je wachtwoord nooit; het toegangstoken wordt in de sleutelhanger bewaard. De kloon wordt een project met bestandslijst, tabbladen en zoeken, net als elke andere map."
+   ],
+   "list": [
+    "Klonen komen altijd in de lokale map Projecten van de app, niet in iCloud Drive.",
+    "De reden: Git bewaart veel kleine bestanden in de map .git, en als iCloud die op de achtergrond synchroniseert, kan een repository beschadigd raken. Git is al je synchronisatie: push op het ene apparaat, pull op het andere.",
+    "Staat een repository toch in iCloud Drive, dan toont Code Editor een waarschuwing in Versiebeheer."
+   ]
+  },
+  {
+   "h2": "De dagelijkse routine: wijzigen, committen, pushen",
+   "paragraphs": [
+    "Open in een project het menu Meer en kies ‘Versiebeheer’ (op de Mac is er ook een menu Versiebeheer, ⌥⌘C). Daar staat elk gewijzigd bestand. Tik op een bestand om de verschillen te zien, met verwijderde regels in rood en toegevoegde regels in groen. Typ onderaan een commitbericht in het veld en commit. Weet je geen bericht, dan stelt de knop ✨ een bericht van één regel voor van Code Editor AI, op basis van je wijzigingen.",
+    "Push stuurt je commits naar GitHub. Daarvoor toont Code Editor een overzicht van de uitgaande commits en de bestanden die ze wijzigen, zodat je precies ziet wat er online gaat. Pijlen naast de naam van de branch laten zien hoeveel commits je voor of achter loopt op de remote; Pull haalt de nieuwe commits van de remote binnen.",
+    "Een goede gewoonte, op elk apparaat:"
+   ],
+   "list": [
+    "Pull voordat je begint te werken, zeker als je ook een computer gebruikt.",
+    "Commit kleine, samenhangende wijzigingen met een bericht dat zegt wat er veranderde en waarom.",
+    "Push als een stuk werk af is, zodat de andere apparaten het kunnen pullen.",
+    "Bekijk de geschiedenis in Versiebeheer om te zien wat er wanneer gebeurde."
+   ]
+  },
+  {
+   "h2": "Werken met branches",
+   "paragraphs": [
+    "Met een branch kun je iets uitproberen zonder de werkende versie op main in gevaar te brengen. Maak er een aan voor een functie, commit daar en merge hem terug in main als hij klaar is. Werkte het idee niet, verwijder hem dan.",
+    "Met het branchmenu in Versiebeheer wissel je van branch, maak je nieuwe aan, check je branches uit die alleen op GitHub bestaan (remote branches) en merge je een andere branch in de huidige. Wissel je met wijzigingen die nog niet gecommit zijn, dan vraagt de app eerst wat je wilt: de wijzigingen weggooien of meenemen naar de andere branch. Gewone Git neemt ze stilzwijgend mee, wat mensen vaak verrast als dezelfde aanpassingen ineens op een andere branch opduiken."
+   ]
+  },
+  {
+   "h2": "Samenvoegconflicten oplossen",
+   "paragraphs": [
+    "Een conflict ontstaat als dezelfde regels aan beide kanten anders zijn gewijzigd. Je hebt bijvoorbeeld op de iPad een kop aangepast terwijl de computer hem ook veranderde, en daarna heb je gepulld. Git markeert de plek in het bestand zo:"
+   ],
+   "code": "<<<<<<< HEAD\n<h1>Welkom op mijn site</h1>\n=======\n<h1>Hallo en welkom</h1>\n>>>>>>> origin/main"
+  },
+  {
+   "h2": "Conflicten in Code Editor",
+   "paragraphs": [
+    "Versiebeheer toont de bestanden met conflicten; tik op een bestand om het te openen. In de editor is elk conflicterend blok gekleurd (groen is de versie van dit apparaat, blauw de andere), en een balk boven de code springt van conflict naar conflict. Kies voor het conflict bij de cursor ‘Jouw versie houden’, ‘Andere versie nemen’ of ‘Beide houden’, of pas dezelfde keuze toe op het hele bestand via het menu van het bestand in Versiebeheer.",
+    "Staat er in beide versies iets wat je wilt houden, dan geeft ‘Samenvoegen met AI’ het bestand aan Code Editor AI, die ze samenvoegt tot één versie die jij controleert. Zijn er geen conflicten meer, dan meldt Versiebeheer dat: commit, en de merge is klaar."
+   ],
+   "list": [
+    "Lees beide versies voordat je kiest. De nieuwste is niet altijd de juiste.",
+    "Bekijk na het oplossen de preview of voer de code uit voordat je commit.",
+    "Pull vaak; kleine, frequente merges geven zelden conflicten."
+   ]
+  },
+  {
+   "h2": "Een bestaand project op GitHub zetten",
+   "paragraphs": [
+    "Een project dat nog geen Git-repository is, kan in één stap op GitHub. Versiebeheer biedt ‘Publiceren op GitHub’: dat maakt de repository aan op je account, doet de eerste commit met een .gitignore en pusht die. Wil je voorlopig alles op het apparaat houden, maak van het project dan een lokale repository. Publiceren kan later nog altijd.",
+    "Je commits dragen je GitHub-naam en het privé noreply-adres van GitHub, zodat je echte e-mailadres niet in de openbare geschiedenis terechtkomt. Beide kun je wijzigen in Instellingen › GitHub. Is je project een website? Dan kan GitHub Pages hem gratis online zetten. Zie [een website publiceren met GitHub Pages](guide:publish-website-github-pages)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan ik Git op een iPad gebruiken zonder computer?",
+   "a": "Ja, met een app waarin Git is ingebouwd. iOS heeft geen terminal voor het commando git, maar apps zoals Code Editor bevatten een Git-bibliotheek en doen klonen, committen, branches, mergen, pushen en pullen op het apparaat zelf."
+  },
+  {
+   "q": "Heb ik een GitHub-account nodig om een repository te klonen?",
+   "a": "Niet voor openbare repository's: plak de URL en kloon. Voor privérepository's en om je eigen commits te pushen log je in met GitHub."
+  },
+  {
+   "q": "Ondersteunt Code Editor SSH-sleutels?",
+   "a": "Nee. De app verbindt via HTTPS met GitHub en gebruikt je GitHub-login in plaats van SSH-sleutels."
+  },
+  {
+   "q": "Moet ik een Git-repository in iCloud Drive bewaren?",
+   "a": "Liever niet. iCloud synchroniseert bestanden op de achtergrond, en daardoor kan de map .git van een repository kapot raken. Bewaar repository's op het apparaat en gebruik push en pull om werk tussen apparaten te verplaatsen."
+  },
+  {
+   "q": "Wat is het verschil tussen commit en push?",
+   "a": "Een commit bewaart een momentopname in je lokale repository. Push uploadt je nieuwe commits naar de remote, zoals GitHub. Tot je pusht, ziet niemand anders je commits."
+  },
+  {
+   "q": "Is Git gratis in Code Editor?",
+   "a": "Git en GitHub horen bij Code Editor Pro. Met de gratis versie bewerk je code, bekijk je de preview en voer je code uit in projecten zonder Git."
+  }
+ ]
+}

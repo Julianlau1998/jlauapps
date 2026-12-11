@@ -1,0 +1,154 @@
+{
+ "source": "edit-production-database-safely",
+ "app": "dbeditor",
+ "slug": "redigera-produktionsdatabas-sakert",
+ "title": "Redigera en produktionsdatabas säkert: checklista",
+ "description": "Så ändrar du data i en produktionsdatabas utan att något går sönder: backup först, roller med läsbehörighet, WHERE före UPDATE, transaktioner och en checklista.",
+ "h1": "Så redigerar du en produktionsdatabas på ett säkert sätt",
+ "intro": "För att redigera en produktionsdatabas säkert tar du en färsk backup, jobbar med en skrivskyddad anslutning tills du verkligen behöver skriva och kör varje UPDATE eller DELETE först som en SELECT med samma WHERE-villkor. Sedan gör du ändringen i en transaktion, kontrollerar att antalet påverkade rader stämmer och först därefter kör du COMMIT. De här fyra vanorna förhindrar nästan alla ”jag raderade precis alla kunder”-ögonblick.\n\nDB Editor: SQL Database Client har vanorna inbyggda: produktionsanslutningar markeras med rött och öppnas skrivskyddade som standard, och varje ändring visar en förhandsvisning med den genererade SQL-koden innan den körs i en enda transaktion. Den här guiden går igenom varje skyddsåtgärd för PostgreSQL, MySQL, MariaDB och SQLite och avslutas med en checklista du kan ha bredvid tangentbordet.",
+ "sections": [
+  {
+   "h2": "Varför ändringar i produktion går snett",
+   "paragraphs": [
+    "De flesta incidenter är inte särskilt exotiska. Någon kör en UPDATE utan WHERE, markerar bara första raden av en sats eller rättar en rad i fel flik eftersom staging och produktion ser likadana ut. Många klienter kör dessutom i autocommit-läge, så varje sats sparas i samma stund som den är klar och det finns inget att ångra.",
+    "Ett andra, tystare problem är lås. En öppen transaktion som ändrat rader håller dem låsta, och andra skrivningar väntar tills du kör COMMIT eller ROLLBACK. Ett bortglömt BEGIN på en hårt belastad tabell kan göra hela appen långsam. Goda vanor handlar därför om två saker: att aldrig ändra fler rader än du tänkt och att aldrig hålla lås längre än nödvändigt."
+   ]
+  },
+  {
+   "h2": "Steg 1: ta en backup som du faktiskt kan återställa",
+   "paragraphs": [
+    "Gör en kopia som går snabbt att återställa innan du gör någon manuell ändring. På hanterade tjänster som AWS RDS, Supabase eller Neon kontrollerar du att automatiska backuper eller point-in-time recovery är påslagna och hur långt bakåt de räcker. För små rättelser är en kopia av bara de berörda raderna ofta den snabbaste vägen tillbaka."
+   ],
+   "code": "# PostgreSQL: komprimerad dump av hela databasen\npg_dump -Fc -d \"$DATABASE_URL\" -f before-fix.dump\n\n# MySQL / MariaDB: konsekvent dump utan att låsa InnoDB-tabeller\nmysqldump --single-transaction --routines -h db.example.com -u admin -p appdb > before-fix.sql\n\n# SQLite: säker kopia, även när appen har filen öppen\nsqlite3 app.db \".backup before-fix.db\"\nsqlite3 app.db \"VACUUM INTO 'before-fix.db'\"\n\n-- Alla databaser: kopiera bara raderna du ska ändra\nCREATE TABLE orders_backup_20261211 AS\nSELECT * FROM orders WHERE status = 'pending';",
+   "list": [
+    "mysqldump med --single-transaction ger en konsekvent ögonblicksbild av InnoDB-tabeller utan att låsa dem under hela dumpen.",
+    "Kopiera aldrig en aktiv SQLite-fil med cp medan en app skriver till den. Kommandot .backup eller VACUUM INTO ger en konsekvent kopia.",
+    "Namnge backuptabeller med datum så att du hittar och tar bort dem senare."
+   ]
+  },
+  {
+   "h2": "Steg 2: läs med en roll som bara har läsbehörighet",
+   "paragraphs": [
+    "Oftast vill du bara titta. En särskild roll som bara får köra SELECT gör olyckor omöjliga, eftersom databasen själv nekar skrivningar. Använd den för att bläddra, för dashboards och widgetar, och spara det kraftfulla kontot till de sällsynta tillfällen då du ändrar data.",
+    "I PostgreSQL gäller ALTER DEFAULT PRIVILEGES tabeller som rollen som kör kommandot skapar senare. Utan det förblir nya tabeller osynliga för läsrollen. statement_timeout stoppar en skenande fråga efter 30 sekunder."
+   ],
+   "code": "-- PostgreSQL\nCREATE ROLE readonly LOGIN PASSWORD 'choose-a-long-random-password';\nGRANT CONNECT ON DATABASE appdb TO readonly;\nGRANT USAGE ON SCHEMA public TO readonly;\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly;\nALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly;\nALTER ROLE readonly SET statement_timeout = '30s';\n-- PostgreSQL 14 och senare, alla scheman på en gång:\n-- GRANT pg_read_all_data TO readonly;\n\n-- MySQL / MariaDB\nCREATE USER 'readonly'@'%' IDENTIFIED BY 'choose-a-long-random-password';\nGRANT SELECT ON appdb.* TO 'readonly'@'%';",
+   "list": [
+    "SET default_transaction_read_only = on i PostgreSQL gör en session skrivskyddad som standard. Det är ett räcke, inte säkerhet, eftersom sessionen kan stänga av det igen.",
+    "Det verkliga skyddet kommer från behörigheterna: en roll utan rätt till UPDATE och DELETE kan inte ändra data, oavsett vilken klient den använder."
+   ]
+  },
+  {
+   "h2": "Steg 3: skriv WHERE först och kör SELECT innan du ändrar",
+   "paragraphs": [
+    "Gör om varje UPDATE och DELETE till en SELECT först. Returnerar SELECT 42 rader måste även UPDATE rapportera 42 rader. Skiljer sig siffrorna åt kör du ROLLBACK. Att skriva WHERE-villkoret före SET-delen skyddar dig också från att köra en halvskriven sats."
+   ],
+   "code": "-- 1. Titta först: hur många rader matchar?\nSELECT count(*) FROM orders\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- 42\n\n-- 2. Ändra dem i en transaktion\nBEGIN;\nUPDATE orders SET status = 'cancelled'\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- PostgreSQL rapporterar UPDATE 42, MySQL \"42 rows affected\"\n\n-- 3. Samma antal som i steg 1? Behåll det, annars ångra\nCOMMIT;   -- eller: ROLLBACK;",
+   "list": [
+    "Filtrera på primärnyckel när du kan: WHERE id = 1234 är betydligt säkrare än WHERE email LIKE '%gmail%'.",
+    "PostgreSQL och SQLite 3.35 eller senare stöder RETURNING, så UPDATE … RETURNING id, status visar exakt vilka rader som ändrades. MariaDB stöder det för DELETE, för INSERT sedan 10.5 och för UPDATE på en tabell sedan 13.0. MySQL gör det inte.",
+    "I MySQL gör SET SESSION sql_safe_updates = 1 att UPDATE och DELETE utan nyckelkolumn i WHERE eller utan LIMIT nekas. Kommandoradsklienten mysql slår på det med --safe-updates."
+   ]
+  },
+  {
+   "h2": "Steg 4: använd transaktioner och känn till deras gränser",
+   "paragraphs": [
+    "En transaktion grupperar satser så att de lyckas eller misslyckas tillsammans, och den ger dig en sista chans att titta på resultatet före COMMIT. Håll den kort: öppna, ändra, kontrollera, bekräfta. PostgreSQL kan avsluta sådana sessioner åt dig med idle_in_transaction_session_timeout.",
+    "Den stora skillnaden mellan databaserna är schemaändringar. I MySQL och MariaDB gör satser som ALTER TABLE, DROP TABLE eller TRUNCATE en implicit COMMIT av den öppna transaktionen, så ROLLBACK kan inte ångra dem. Tabeller med den gamla motorn MyISAM är inte transaktionella alls."
+   ],
+   "table": {
+    "head": [
+     "",
+     "PostgreSQL",
+     "MySQL / MariaDB",
+     "SQLite"
+    ],
+    "rows": [
+     [
+      "Starta en transaktion",
+      "`BEGIN;`",
+      "`START TRANSACTION;`",
+      "`BEGIN;`"
+     ],
+     [
+      "DDL i en transaktion",
+      "Rullas tillbaka med resten",
+      "Implicit commit, kan inte ångras",
+      "Rullas tillbaka med resten"
+     ],
+     [
+      "RETURNING",
+      "Ja",
+      "Bara MariaDB (delvis)",
+      "3.35.0 och senare"
+     ],
+     [
+      "Inbyggt skydd",
+      "statement_timeout, default_transaction_read_only",
+      "sql_safe_updates",
+      "Backupfil innan du skriver"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Steg 5: förhandsgranska ändringen i DB Editor",
+   "paragraphs": [
+    "I DB Editor får varje anslutning en miljöetikett: utveckling, staging eller produktion. Produktionsanslutningar får en röd ram och öppnas skrivskyddade, så att du kan bläddra, filtrera och köra SELECT-frågor helt utan risk. När du verkligen behöver rätta data stänger du av skrivskyddet i anslutningens inställningar, gör ändringen och slår på det igen.",
+    "Du redigerar celler, lägger till rader eller tar bort rader direkt i tabellvyn. Innan något sparas visar en granskningsvy varje ändring tillsammans med den genererade SQL-koden, och allt körs i en enda transaktion. Misslyckas en sats ändras ingenting. Redigering i tabellvyn kräver en primärnyckel, eftersom appen annars inte kan identifiera en rad säkert. Vyer går inte heller att redigera, så öppna den underliggande tabellen. För massändringar använder du SQL-redigeraren med parametrar som :customer och kontrollerar frågeplanen först.",
+    "SSH-tunnlar till privata servrar, obegränsat antal anslutningar och att spara resultat som CSV-, JSON- eller SQL-filer, vilket ger en snabb före-bild av de berörda raderna, ingår i DB Editor Pro. Går databasen bara att nå via en bastionsvärd kan du läsa [guiden om SSH-tunnlar](guide:ssh-tunnel-database)."
+   ]
+  },
+  {
+   "h2": "Checklistan",
+   "paragraphs": [
+    "Gå igenom de här tio punkterna före varje manuell ändring i produktion:"
+   ],
+   "list": [
+    "Är det rätt anslutning? Kontrollera miljöetiketten och värden.",
+    "Finns det en färsk backup eller en kopia av de berörda raderna?",
+    "Har du testat satsen på staging eller en lokal kopia?",
+    "Använder WHERE-villkoret en primärnyckel eller ett annat precist villkor?",
+    "Gav en SELECT med samma WHERE det förväntade antalet rader?",
+    "Ligger ändringen mellan BEGIN och COMMIT, och undviker den DDL i MySQL?",
+    "Stämmer antalet påverkade rader med din SELECT?",
+    "Är transaktionen kort, så att inga andra skrivningar står och väntar?",
+    "Är anslutningen skrivskyddad igen efteråt?",
+    "Har du skrivit ner vad du ändrade och varför, till exempel i ärendet?"
+   ]
+  },
+  {
+   "h2": "Om något ändå gick fel",
+   "paragraphs": [
+    "Är transaktionen fortfarande öppen räcker det med ROLLBACK. Efter en COMMIT återställer du de berörda raderna från backuptabellen med en UPDATE som joinar på primärnyckeln, eller läser in dumpen i en separat databas och kopierar tillbaka raderna. På hanterade tjänster kan point-in-time recovery ta fram läget från en minut före misstaget, oftast som en ny instans.",
+    "Berätta för teamet tidigt, även om du redan har löst det. Vill du fräscha upp syntaxen som används här, se vår [SQL-fusklapp](guide:sql-cheat-sheet), och för att hålla koll på effekterna efteråt kan du sätta upp en [widget med databasens nyckeltal](guide:database-monitoring-widget)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Vilket är det säkraste sättet att uppdatera en produktionsdatabas?",
+   "a": "Ta en backup först, kör en SELECT med samma WHERE-villkor för att räkna raderna, kör sedan UPDATE i en transaktion och gör COMMIT bara om antalet påverkade rader stämmer. I DB Editor är produktionsanslutningar skrivskyddade som standard och varje ändring visar en förhandsvisning med den genererade SQL-koden."
+  },
+  {
+   "q": "Kan jag ångra en UPDATE utan transaktion?",
+   "a": "Inte direkt. I autocommit-läge sparas ändringen omedelbart. Du behöver en backup, en kopia av de berörda raderna eller point-in-time recovery hos din leverantör. Därför ska du öppna en transaktion före varje manuell ändring."
+  },
+  {
+   "q": "Ångrar ROLLBACK en ALTER TABLE?",
+   "a": "I PostgreSQL och SQLite, ja, eftersom schemaändringar är transaktionella där. I MySQL och MariaDB gör ALTER TABLE, DROP TABLE och liknande satser en implicit commit av transaktionen och kan inte rullas tillbaka."
+  },
+  {
+   "q": "Hur skapar jag en användare med enbart läsbehörighet i PostgreSQL?",
+   "a": "Skapa en roll med inloggning, ge CONNECT på databasen, USAGE på schemat och SELECT på alla tabeller, och lägg till ALTER DEFAULT PRIVILEGES så att framtida tabeller också omfattas. Sedan PostgreSQL 14 kan du också ge den fördefinierade rollen pg_read_all_data."
+  },
+  {
+   "q": "Vad gör sql_safe_updates i MySQL?",
+   "a": "Med SET SESSION sql_safe_updates = 1 nekar MySQL UPDATE- och DELETE-satser som varken har en nyckelkolumn i WHERE eller en LIMIT. Det fångar det klassiska misstaget med bortglömd WHERE."
+  },
+  {
+   "q": "Varför kan jag inte redigera en tabell i DB Editor?",
+   "a": "Antingen är anslutningen skrivskyddad, vilket är standard för produktion, objektet är en vy eller tabellen saknar primärnyckel. Utan primärnyckel kan rader inte identifieras säkert, så appen erbjuder inte redigering i tabellvyn. Du kan fortfarande ändra data med SQL i redigeraren."
+  }
+ ]
+}

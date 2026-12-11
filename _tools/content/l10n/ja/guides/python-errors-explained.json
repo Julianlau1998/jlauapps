@@ -1,0 +1,183 @@
+{
+ "source": "python-errors-explained",
+ "app": "python-editor",
+ "slug": "python-errors-explained",
+ "title": "Pythonのエラーメッセージの意味と対処法",
+ "description": "Pythonのエラーメッセージを初心者向けに解説。トレースバックの読み方と、SyntaxError、NameError、TypeError、KeyErrorなどよくあるエラーの直し方。",
+ "h1": "初心者向け：Pythonのエラーメッセージの読み方と直し方",
+ "intro": "Pythonを書く人は誰でも、毎日エラーメッセージを目にします。初心者はその数が少し多いだけです。読み方さえわかれば、Pythonは何がどこで起きたのかをかなり正確に教えてくれます。\n\nこのガイドでは、まずトレースバックの読み方を説明し、次によく出会うエラーを1つずつ、原因、典型的な例、直し方とともに取り上げます。最後にすべてを表にまとめています。",
+ "sections": [
+  {
+   "h2": "トレースバックの読み方",
+   "paragraphs": [
+    "プログラムがエラーで止まると、Pythonはトレースバックを表示します。下から上へ読みましょう。最後の行にはエラーの種類と短いメッセージがあります。その上の行は、どこで起きたかを示します。ファイル、行番号、そのコード自体です。関数が別の関数を呼んでいる場合は、トレースバックにすべての段階が並び、いちばん下が最終的にエラーが起きた場所です。",
+    "次の小さなプログラムは、リストが空なのでクラッシュします。"
+   ],
+   "code": "def average(values):\n    return sum(values) / len(values)\n\nscores = []\nprint(average(scores))",
+   "list": [
+    "最後の行はZeroDivisionError: division by zeroです。これが「何が」起きたかです。",
+    "そのすぐ上で、average関数の2行目がreturn sum(values) / len(values)を指しています。これが「どこで」です。",
+    "さらに上では、5行目のprint(average(scores))という呼び出しがここにつながったことがわかります。本当の原因（空のリスト）は、クラッシュした行より前の行にあることがよくあります。"
+   ]
+  },
+  {
+   "h2": "SyntaxErrorとIndentationError",
+   "paragraphs": [
+    "この2つは、プログラムが動き出す前に出ます。Pythonがコードを理解できないということです。SyntaxErrorの原因はたいてい、if、for、while、def、classの後のコロンの書き忘れ、閉じていない括弧、対になっていない引用符です。新しいバージョンのPythonは、SyntaxError: expected ':'や'(' was never closedのように、かなりはっきり教えてくれます。行番号が間違いの次の行を指すこともあります。その場合は1行上を見てください。",
+    "IndentationErrorは、ブロック内の行のインデントがそろっていないという意味です。コロンの後なのにインデントがないとexpected an indented block、インデントすべきでない行にあるとunexpected indentになります。1段につきスペース4つを使い、タブとスペースを混ぜないようにしましょう。正しいコードはこうなります。"
+   ],
+   "code": "age = 15\n\nif age >= 13:\n    print(\"Welcome!\")\n    print(\"You can join the club.\")\nelse:\n    print(\"Sorry, you're too young.\")"
+  },
+  {
+   "h2": "NameError：name is not defined",
+   "paragraphs": [
+    "NameError: name 'totl' is not definedは、Pythonがその名前を知らないという意味です。ほとんどの場合、タイプミス、大文字と小文字の違い（Totalとtotalは別の名前です）、値を入れる前に使った変数、importし忘れたモジュール（import mathなしのmath.sqrt）のどれかです。新しいバージョンでは、Did you mean: 'total'?のような候補が添えられることもよくあります。",
+    "もう1つの定番は、実行されなかったifの分岐の中でしか値を入れていない変数です。ifやループの前に初期値を入れておきましょう。"
+   ],
+   "code": "total = 0\nfor price in [2.5, 4.0, 1.25]:\n    total = total + price\n\nprint(total)"
+  },
+  {
+   "h2": "TypeError：操作に合わない型",
+   "paragraphs": [
+    "TypeErrorは、値の型がその操作に合っていないという意味です。初心者にいちばん多いのはcan only concatenate str (not \"int\") to strで、テキストと数値を+でつなごうとしたときに出ます。数値をstr()で変換するか、変換を自動でやってくれるf文字列を使いましょう。",
+    "関数を間違った数の引数で呼んだとき（greet() missing 1 required positional argument: 'name'）、関数でないものを呼んだとき、数値にlen()を使ったときにもTypeErrorが出ます。"
+   ],
+   "code": "name = \"Mia\"\nage = 12\n\n# print(\"Mia is \" + age) raises a TypeError\nprint(name + \" is \" + str(age))\nprint(f\"{name} is {age}\")"
+  },
+  {
+   "h2": "ValueError：型は正しいが値が違う",
+   "paragraphs": [
+    "int(\"abc\")はValueError: invalid literal for int() with base 10: 'abc'で止まります。型は正しい（int()はテキストを受け取れる）のですが、このテキストは数値ではありません。いちばん多いのは、常にテキストを返すinput()との組み合わせです。try/exceptブロックでエラーを受け止めれば、クラッシュせずにもう一度入力を求められます。"
+   ],
+   "code": "while True:\n    text = input(\"How old are you? \")\n    try:\n        age = int(text)\n        break\n    except ValueError:\n        print(f\"'{text}' is not a whole number, try again.\")\n\nprint(f\"Next year you'll be {age + 1}.\")"
+  },
+  {
+   "h2": "IndexError、KeyError、AttributeError",
+   "paragraphs": [
+    "IndexError: list index out of rangeは、リストにない位置を指定したという意味です。3つの要素を持つリストの位置は0、1、2なので、colors[3]は存在しません。len()で長さを確かめるか、最後の要素ならcolors[-1]を使いましょう。",
+    "KeyError: 'age'は、その辞書版です。キーが存在しません。つづりを確認するか、if \"age\" in personで確かめるか、person.get(\"age\")で初期値を指定しましょう。",
+    "AttributeError: 'list' object has no attribute 'push'は、その値にその名前のメソッドや属性がないという意味です。ほかの言語のメソッドを書いてしまったか、変数の中身が思っているものと違うことがよくあります。たとえば、関数でreturnを書き忘れてNoneが入っている場合です。"
+   ],
+   "code": "colors = [\"red\", \"green\", \"blue\"]\nprint(colors[len(colors) - 1])   # last item, same as colors[-1]\n\nperson = {\"name\": \"Ada\", \"points\": 42}\nprint(person.get(\"age\", \"unknown\"))   # no KeyError\n\ncolors.append(\"yellow\")   # lists have append, not push\nprint(colors)"
+  },
+  {
+   "h2": "ZeroDivisionError、RecursionErrorなど実行時のエラー",
+   "paragraphs": [
+    "ZeroDivisionError: division by zeroは、/や%で割る数が0のときに起きます。平均を求めるときのリストが空、というのがよくある原因です。割り算の前に確認しましょう。",
+    "RecursionError: maximum recursion depth exceededは、関数が止まることなく自分自身を呼び続けているという意味です。再帰関数に、自分を呼ばずに返る基本ケースがあるか、そして呼び出しのたびにそこへ近づいているかを確認しましょう。"
+   ],
+   "code": "def average(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([]))\nprint(average([3, 4, 5]))"
+  },
+  {
+   "h2": "ModuleNotFoundErrorとFileNotFoundError",
+   "paragraphs": [
+    "ModuleNotFoundError: No module named 'x'は、Pythonがモジュールを見つけられないという意味です。まずつづりを確認しましょう。自作のモジュールはプログラムと同じフォルダに置く必要があります。Python Editorでは、numpyとmatplotlibは内蔵されていて、pandas、scipy、sympyなどPyodideのパッケージ群に含まれるものは最初のimport時にダウンロードされます。そのときだけインターネット接続が必要です。PyPIのすべてのパッケージがあるわけではないので、端末上ではどうしても動かないimportもあります。",
+    "FileNotFoundError: [Errno 2] No such file or directoryは、プログラムが探す場所にファイルがないという意味です。data.csvのような相対的な名前は、プログラムのフォルダで探されます。名前、拡張子、大文字と小文字を確認しましょう。Python Editorではプログラムは自分のファイルがあるフォルダで実行されるので、ファイルはスクリプトの隣に置きます。プロジェクトフォルダを使うのがいちばん確実です。プログラムがそこに書き出したファイルは実行中にしか存在せず、フォルダには保存されないので、ある実行で書いたファイルは次の実行では見つかりません。詳しくは[PythonでCSVとJSONを読み込む方法](guide:python-read-csv-json)へ。"
+   ]
+  },
+  {
+   "h2": "よくあるエラーの一覧",
+   "paragraphs": [
+    "メッセージに見慣れるまで、この表を手元に置いておきましょう。"
+   ],
+   "table": {
+    "head": [
+     "エラー",
+     "よくある原因",
+     "直し方"
+    ],
+    "rows": [
+     [
+      "SyntaxError",
+      "コロン、括弧、引用符の書き忘れ",
+      "その行と1行上を確認"
+     ],
+     [
+      "IndentationError",
+      "インデントがそろっていない",
+      "1段にスペース4つ、タブを混ぜない"
+     ],
+     [
+      "NameError",
+      "タイプミス、まだ値が入っていない変数",
+      "つづりと大文字小文字を確認、初期値を入れる"
+     ],
+     [
+      "TypeError",
+      "\"Age: \" + 12、引数の間違い",
+      "str()、f文字列、関数の呼び出しを確認"
+     ],
+     [
+      "ValueError",
+      "int(\"abc\")",
+      "入力を確認、try/exceptを使う"
+     ],
+     [
+      "IndexError",
+      "リストの末尾を超えた位置",
+      "len()か[-1]を使う"
+     ],
+     [
+      "KeyError",
+      "辞書にないキー",
+      "inか.get()を使う"
+     ],
+     [
+      "AttributeError",
+      "存在しないメソッド、Noneに対してが多い",
+      "型とメソッド名を確認"
+     ],
+     [
+      "ZeroDivisionError",
+      "0で割っている",
+      "先に割る数を確認"
+     ],
+     [
+      "ModuleNotFoundError",
+      "タイプミス、使えないパッケージ",
+      "名前とフォルダを確認"
+     ],
+     [
+      "FileNotFoundError",
+      "ファイルがプログラムのフォルダにない",
+      "名前、拡張子、場所を確認"
+     ],
+     [
+      "RecursionError",
+      "基本ケースのない再帰",
+      "止まる条件を追加"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "エラーで困ったときは",
+   "paragraphs": [
+    "最後の行を読み、その行番号へ移動し、メッセージの内容とコードを見比べましょう。たいていのエラーはこれで解決します。クラッシュする行の直前で変数の値をprintしてみるのも有効です。リストが空だったり、数値がテキストだったりすることがすぐにわかります。",
+    "Python Editorでは、エラーに行番号が表示され、その下にNameErrorやIndentationErrorなどで何が起きたのかをやさしく説明する短いヒントが出ます。それでも解決しないときは、Python Editor AI（Proの機能、最初のメッセージは無料）がエラーを説明して修正案を出してくれます。変更はすべて、適用前に差分で確認できます。詳しくは[AIコーディングアシスタント](guide:ai-coding-assistant)のガイドへ。練習したいなら、[初心者向けのPythonプロジェクト](guide:python-projects-for-beginners)を試してみましょう。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pythonのトレースバックとは何ですか？",
+   "a": "トレースバックは、プログラムがどこで、なぜ止まったかをPythonが報告するものです。下から読みましょう。最後の行にエラーとメッセージがあり、その上の行にファイル、行番号、そこに至ったコードが表示されます。"
+  },
+  {
+   "q": "PythonのNameErrorはどう直せばいいですか？",
+   "a": "名前のタイプミスと大文字小文字を確認し、変数を使う前に値が入っているか確かめ、使っているモジュールをimportしましょう。NameErrorの原因は、ほぼ必ずこの3つのどれかです。"
+  },
+  {
+   "q": "SyntaxErrorの行番号がおかしく見えるのはなぜですか？",
+   "a": "閉じていない括弧のように、Pythonが次の行になってはじめて気づく間違いがあるからです。表示された行に問題がなさそうなら、1行上を確認しましょう。"
+  },
+  {
+   "q": "TypeErrorとValueErrorの違いは何ですか？",
+   "a": "TypeErrorは、テキストと数値を足すように、型が操作に合っていないという意味です。ValueErrorは、int(\"abc\")のように、型は正しいが値が正しくないという意味です。"
+  },
+  {
+   "q": "Python Editorはエラーを説明してくれますか？",
+   "a": "はい。Python Editorはエラーの下に、わかりやすい言葉で短いヒントを表示します。Proでは、Python Editor AIがエラーを詳しく説明し、修正案を出すこともできます。最初のメッセージは無料です。"
+  }
+ ]
+}

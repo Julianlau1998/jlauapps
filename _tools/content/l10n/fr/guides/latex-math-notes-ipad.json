@@ -1,0 +1,146 @@
+{
+ "source": "latex-math-notes-ipad",
+ "app": "latex-editor",
+ "slug": "prise-de-notes-maths-latex-ipad",
+ "title": "Notes de cours de maths en LaTeX sur iPad : la méthode",
+ "description": "Notes de cours de maths en LaTeX sur iPad : un modèle prêt à l’emploi, des macros qui font gagner du temps, des raccourcis et une routine après le cours.",
+ "h1": "Comment prendre des notes de cours de maths en LaTeX sur iPad",
+ "intro": "Vous pouvez prendre vos notes de cours de maths en LaTeX sur iPad si vous gardez des notations courtes et laissez l’éditeur taper une partie à votre place. Dans Texlet, les formules apparaissent composées dans un aperçu en direct pendant la saisie, hors ligne et sans compte, et une barre au-dessus du clavier insère fractions, racines, lettres grecques et environnements. La plupart des étudiants s’en sortent le mieux avec un mélange : des notes LaTeX courtes pendant le cours, les trous signalés par un commentaire, et une version propre le soir même.\n\nLes notes tapées ont de vrais avantages sur l’écriture manuscrite : on peut les rechercher, les corriger facilement et réutiliser les formules dans les devoirs. Le point faible, c’est la vitesse. Un enseignant qui remplit trois tableaux en dix minutes est difficile à suivre quelle que soit la notation, c’est pourquoi la méthode ci-dessous vise à taper moins.\n\nCe guide vous donne un modèle à copier, une série de macros, les raccourcis utiles sur iPad et une routine pour pendant et après le cours.",
+ "sections": [
+  {
+   "h2": "Le LaTeX est-il assez rapide pour un cours en direct ?",
+   "paragraphs": [
+    "Honnêtement, ça dépend de votre aisance. Sur les forums d’étudiants, le conseil habituel est de commencer par mettre ses notes au propre après le cours, puis de passer aux notes en direct quand des commandes comme \\frac et \\sum viennent sans réfléchir. Deux à trois semaines à taper ses devoirs en LaTeX suffisent généralement.",
+    "Même alors, inutile de tout taper. Écrivez en direct les formules et les énoncés clés, et signalez tout ce que vous avez manqué par un commentaire % TODO. Les schémas et croquis vont plus vite sur papier ou dans une app d’écriture manuscrite ; gardez les formules en LaTeX."
+   ]
+  },
+  {
+   "h2": "Préparez un modèle avant le semestre",
+   "paragraphs": [
+    "Créez dans Texlet un dossier par matière et un fichier .tex par cours. Placez vos macros en haut de chaque fichier pour que la notation soit partout la même. Copiez ce modèle et adaptez les macros à votre matière :"
+   ],
+   "code": "% Macros : à définir une fois en haut du fichier\n\\newcommand{\\R}{\\mathbb{R}}\n\\newcommand{\\N}{\\mathbb{N}}\n\\newcommand{\\eps}{\\varepsilon}\n\\newcommand{\\abs}[1]{\\left| #1 \\right|}\n\\newcommand{\\norm}[1]{\\left\\lVert #1 \\right\\rVert}\n\\newcommand{\\pd}[2]{\\frac{\\partial #1}{\\partial #2}}\n\n\\section{Cours 5 : Suites}\n\n\\textbf{Définition.} Une suite $(a_n)$ converge vers $a$ si pour tout\n$\\eps > 0$ il existe $N \\in \\N$ tel que $\\abs{a_n - a} < \\eps$\npour tout $n \\ge N$.\n\n\\textbf{Exemple.}\n\\begin{itemize}\n  \\item $a_n = \\frac{1}{n}$ converge vers $0$.\n  \\item $b_n = (-1)^n$ ne converge pas.\n\\end{itemize}\n\n\\textbf{Théorème.} Si $a_n \\to a$ et $b_n \\to b$, alors\n\\begin{equation}\n  \\lim_{n \\to \\infty} (a_n + b_n) = a + b.\n\\end{equation}\n\n% TODO : démonstration du tableau, comparer avec le poly p. 34"
+  },
+  {
+   "h2": "Les macros qui font gagner le plus de frappe",
+   "paragraphs": [
+    "Texlet prend en charge vos propres macros \\newcommand dans l’aperçu. Définissez les symboles qui reviennent à chaque tableau ; le gain s’accumule sur un cours d’une heure et demie."
+   ],
+   "table": {
+    "head": [
+     "Macro",
+     "Vous tapez",
+     "Au lieu de"
+    ],
+    "rows": [
+     [
+      "Nombres réels",
+      "`\\R`",
+      "`\\mathbb{R}`"
+     ],
+     [
+      "Entiers naturels",
+      "`\\N`",
+      "`\\mathbb{N}`"
+     ],
+     [
+      "Epsilon",
+      "`\\eps`",
+      "`\\varepsilon`"
+     ],
+     [
+      "Valeur absolue",
+      "`\\abs{x}`",
+      "`\\left| x \\right|`"
+     ],
+     [
+      "Norme",
+      "`\\norm{v}`",
+      "`\\left\\lVert v \\right\\rVert`"
+     ],
+     [
+      "Dérivée partielle",
+      "`\\pd{f}{x}`",
+      "`\\frac{\\partial f}{\\partial x}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les raccourcis utiles sur iPad",
+   "paragraphs": [
+    "Sur le clavier tactile, chaque barre oblique inversée demande des touchers en plus. Ces fonctions et habitudes réduisent l’effort :"
+   ],
+   "list": [
+    "Utilisez la barre au-dessus du clavier pour les fractions, racines, exposants et indices, lettres grecques, sommes, intégrales, matrices et environnements.",
+    "Laissez les parenthèses se fermer toutes seules : tapez l’ouvrante et continuez à écrire à l’intérieur.",
+    "Appuyez sur Retour après \\begin{itemize} ou \\begin{equation} : Texlet ajoute le \\end{…} correspondant.",
+    "Dans une liste, Retour continue avec le \\item suivant.",
+    "Oubliez les espaces dans les formules ; le mode mathématique les ignore, donc x^2+y^2 donne le même rendu que x^2 + y^2.",
+    "Utilisez un clavier externe si possible. Avec lui, l’iPad suit bien mieux le rythme d’un cours.",
+    "Placez l’aperçu à côté de l’éditeur sur iPad pour repérer tout de suite une accolade manquante."
+   ]
+  },
+  {
+   "h2": "Pendant le cours, étape par étape",
+   "paragraphs": [
+    "Une routine fixe vous évite de prendre du retard :"
+   ],
+   "list": [
+    "Ouvrez le fichier du cours quelques minutes avant et ajoutez \\section{Cours n : sujet}.",
+    "Écrivez définitions et théorèmes en entier, en commençant par \\textbf{Définition.} ou \\textbf{Théorème.}",
+    "Pour les démonstrations, ne notez que les étapes clés, une ligne par étape.",
+    "Si l’enseignant va trop vite, tapez % TODO avec un mot-clé et le numéro de diapo ou de page, puis reprenez à la formule suivante.",
+    "Mettez les formules importantes dans un environnement equation pour qu’elles reçoivent un numéro auquel vous référer dans vos notes.",
+    "Jetez un œil à l’aperçu entre deux tableaux, pas après chaque caractère."
+   ]
+  },
+  {
+   "h2": "Après le cours : tout remettre au propre en 15 minutes",
+   "paragraphs": [
+    "Faites le ménage le jour même, tant que vous vous souvenez de ce qu’il y avait au tableau. Utilisez la recherche pour sauter à chaque % TODO, comblez les trous avec le poly ou les notes d’un camarade, et servez-vous de rechercher et remplacer si vous avez utilisé une autre lettre que l’enseignant.",
+    "Pour réviser, vous pouvez imprimer vos notes depuis Texlet. Dans la fenêtre d’impression d’iOS, vous pouvez aussi partager l’aperçu en PDF. Avec Texlet Pro, vous exportez directement un PDF vectoriel et synchronisez vos notes entre iPad et iPhone via iCloud, pour les relire dans le bus."
+   ]
+  },
+  {
+   "h2": "Ce qui n’a pas sa place dans votre fichier de notes",
+   "paragraphs": [
+    "Texlet affiche le LaTeX dans un aperçu ; ce n’est pas une distribution TeX complète. Dessins TikZ, packages, bibliographies et classes de document personnalisées n’y fonctionnent pas. Pour des notes de cours, c’est rarement gênant : esquissez graphes et schémas à la main, et gardez formules et texte en LaTeX.",
+    "Si vous transformez plus tard vos notes en poly composé avec un modèle, les fichiers .tex passent tels quels dans Overleaf ou une autre installation TeX complète. Le [comparatif des apps LaTeX pour iPad](guide:best-latex-apps-ipad) indique quelle app convient à cette étape."
+   ]
+  },
+  {
+   "h2": "Gagner en vitesse au fil du semestre",
+   "paragraphs": [
+    "La vitesse vient de commandes connues sans avoir à les chercher. Gardez l’[aide-mémoire LaTeX pour les maths](guide:latex-math-cheat-sheet) ouvert en Split View les premières semaines, et ajoutez une macro chaque fois que vous tapez deux fois la même longue commande. Pour l’algèbre linéaire, le guide sur les [matrices en LaTeX](guide:latex-matrix) couvre pmatrix, bmatrix et les déterminants.",
+    "Si vous découvrez l’éditeur lui-même, commencez par [écrire du LaTeX sur iPad](guide:latex-on-ipad)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on prendre des notes de maths en LaTeX pendant un cours ?",
+   "a": "Oui, dès que vous connaissez les commandes courantes par cœur. Utilisez des macros, ne notez que les étapes clés et signalez les trous avec % TODO. Beaucoup d’étudiants mettent leurs notes au propre après le cours pendant quelques semaines avant de passer aux notes en direct."
+  },
+  {
+   "q": "Quelle app pour des notes de cours en LaTeX sur iPad ?",
+   "a": "Texlet affiche un aperçu en direct pendant la saisie, fonctionne hors ligne et prend en charge vos macros \\newcommand, les sections, les listes et les équations numérotées. Pour un poly complet avec packages et bibliographie, Overleaf ou Texifier conviennent mieux."
+  },
+  {
+   "q": "Faut-il Internet pour des notes LaTeX sur iPad ?",
+   "a": "Pas avec Texlet. L’aperçu est composé sur l’appareil, le Wi-Fi de l’amphi n’a donc aucune importance."
+  },
+  {
+   "q": "Comment dessiner des graphes ou des schémas dans mes notes ?",
+   "a": "Texlet n’affiche pas TikZ. Esquissez les schémas sur papier ou dans une app d’écriture manuscrite, et gardez formules et texte en LaTeX."
+  },
+  {
+   "q": "Peut-on utiliser \\newcommand dans Texlet ?",
+   "a": "Oui. Vos propres macros \\newcommand fonctionnent dans l’aperçu, par exemple \\newcommand{\\R}{\\mathbb{R}}. Définissez-les en haut de chaque fichier."
+  },
+  {
+   "q": "Comment transformer mes notes en PDF ?",
+   "a": "Imprimez depuis Texlet et partagez l’aperçu en PDF depuis la fenêtre d’impression d’iOS, ou exportez directement un PDF vectoriel avec Texlet Pro."
+  }
+ ]
+}

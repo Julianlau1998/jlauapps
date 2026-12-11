@@ -1,0 +1,154 @@
+{
+ "source": "edit-production-database-safely",
+ "app": "dbeditor",
+ "slug": "edit-production-database-safely",
+ "title": "本番データベースを安全に編集する方法",
+ "description": "本番データベースを壊さずにデータを変更する方法。事前のバックアップ、読み取り専用ロール、UPDATE前のWHERE確認、トランザクション、10項目のチェックリスト。",
+ "h1": "本番データベースを安全に編集する方法",
+ "intro": "本番データベースを安全に編集するには、まず最新のバックアップを取り、本当に書き込みが必要になるまでは読み取り専用の接続で作業し、UPDATEやDELETEの前には同じWHERE句でSELECTを実行します。そのうえでトランザクションの中で変更し、影響を受けた行数が一致することを確かめてから初めてCOMMITします。この4つの習慣で、「顧客データを全部消してしまった」という事態はほぼ防げます。\n\nDB Editor: SQLデータベースには、この習慣が組み込まれています。本番の接続は赤で表示され、標準で読み取り専用で開きます。編集内容は実行前に生成されるSQLとともにプレビューされ、1つのトランザクションで実行されます。このガイドでは、PostgreSQL、MySQL、MariaDB、SQLiteそれぞれの安全策を順に説明し、最後にキーボードの横に置いておけるチェックリストを紹介します。",
+ "sections": [
+  {
+   "h2": "本番の編集で失敗する理由",
+   "paragraphs": [
+    "ほとんどの事故は特別なものではありません。WHERE句のないUPDATEを実行してしまう、ステートメントの1行目だけを選択して実行してしまう、ステージングと本番が同じ見た目なので違うタブで行を修正してしまう、といったものです。また、多くのクライアントは自動コミットモードで動くため、ステートメントは終わった瞬間に保存され、元に戻す手段がありません。",
+    "もう1つの目立たない問題がロックです。行を変更したままの開いたトランザクションはその行をロックし続け、ほかの書き込みはコミットかロールバックされるまで待たされます。よく使われるテーブルでBEGINを閉じ忘れると、アプリ全体が遅くなることもあります。よい習慣が守るべきことは2つ。意図した以上の行を変更しないこと、そして必要以上にロックを保持しないことです。"
+   ]
+  },
+  {
+   "h2": "ステップ1：確実に復元できるバックアップを取る",
+   "paragraphs": [
+    "手作業で変更する前に、すぐに復元できるコピーを作りましょう。AWS RDS、Supabase、Neonなどのマネージドサービスでは、自動バックアップやポイントインタイムリカバリが有効になっているか、どこまでさかのぼれるかを確認します。小さな修正なら、影響を受ける行だけをコピーしておくのが、いちばん早く元に戻せる方法であることも多いです。"
+   ],
+   "code": "# PostgreSQL：データベース全体を圧縮ダンプ\npg_dump -Fc -d \"$DATABASE_URL\" -f before-fix.dump\n\n# MySQL / MariaDB：InnoDBテーブルをロックせずに一貫したダンプを取得\nmysqldump --single-transaction --routines -h db.example.com -u admin -p appdb > before-fix.sql\n\n# SQLite：アプリがファイルを開いていても安全にコピー\nsqlite3 app.db \".backup before-fix.db\"\nsqlite3 app.db \"VACUUM INTO 'before-fix.db'\"\n\n-- どのデータベースでも：これから変更する行だけをコピー\nCREATE TABLE orders_backup_20261211 AS\nSELECT * FROM orders WHERE status = 'pending';",
+   "list": [
+    "mysqldumpに--single-transactionを付けると、ダンプ中ずっとInnoDBテーブルをロックすることなく、一貫したスナップショットが得られます。",
+    "アプリが書き込み中のSQLiteファイルをcpでコピーしてはいけません。.backupコマンドかVACUUM INTOなら一貫したコピーが作れます。",
+    "バックアップ用のテーブル名には日付を入れておくと、あとで見つけて削除しやすくなります。"
+   ]
+  },
+  {
+   "h2": "ステップ2：読み取りには読み取り専用ロールを使う",
+   "paragraphs": [
+    "ほとんどの場合、見たいだけのはずです。SELECTしかできない専用のロールを使えば、データベース自体が書き込みを拒否するので事故は起こりえません。閲覧、ダッシュボード、ウィジェットにはこのロールを使い、権限の強いアカウントはデータを変更するまれな場面のためにとっておきましょう。",
+    "PostgreSQLでは、ALTER DEFAULT PRIVILEGESを使うと、コマンドを実行したロールがあとから作るテーブルも対象になります。これがないと、新しいテーブルは読み取り専用ロールから見えません。statement_timeoutは、暴走したクエリを30秒で止めます。"
+   ],
+   "code": "-- PostgreSQL\nCREATE ROLE readonly LOGIN PASSWORD 'choose-a-long-random-password';\nGRANT CONNECT ON DATABASE appdb TO readonly;\nGRANT USAGE ON SCHEMA public TO readonly;\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly;\nALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly;\nALTER ROLE readonly SET statement_timeout = '30s';\n-- PostgreSQL 14以降なら、すべてのスキーマに一度で：\n-- GRANT pg_read_all_data TO readonly;\n\n-- MySQL / MariaDB\nCREATE USER 'readonly'@'%' IDENTIFIED BY 'choose-a-long-random-password';\nGRANT SELECT ON appdb.* TO 'readonly'@'%';",
+   "list": [
+    "PostgreSQLでSET default_transaction_read_only = onにすると、セッションが標準で読み取り専用になります。ただしセッション側でオフに戻せるので、これはガードレールであってセキュリティではありません。",
+    "本当の防御は権限の付与で決まります。UPDATEとDELETEの権限がないロールは、どのクライアントを使ってもデータを変更できません。"
+   ]
+  },
+  {
+   "h2": "ステップ3：WHERE句を先に書き、変更前にSELECTする",
+   "paragraphs": [
+    "UPDATEやDELETEは、まずSELECTに置き換えて実行しましょう。SELECTが42行を返したなら、UPDATEも42行と報告するはずです。数が違えばロールバックします。SET部分より先にWHERE句を書いておけば、書きかけのステートメントを実行してしまう事故も防げます。"
+   ],
+   "code": "-- 1. まず確認：何行が該当する？\nSELECT count(*) FROM orders\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- 42\n\n-- 2. トランザクションの中で変更する\nBEGIN;\nUPDATE orders SET status = 'cancelled'\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- PostgreSQLは UPDATE 42、MySQLは \"42 rows affected\" と表示\n\n-- 3. ステップ1と同じ数なら確定、違えば取り消す\nCOMMIT;   -- または：ROLLBACK;",
+   "list": [
+    "できるだけ主キーで絞り込みましょう。WHERE id = 1234 は WHERE email LIKE '%gmail%' よりはるかに安全です。",
+    "PostgreSQLとSQLite 3.35以降はRETURNINGに対応しているので、UPDATE … RETURNING id, status で変更された行を正確に確認できます。MariaDBはDELETEで対応し、INSERTは10.5から、単一テーブルのUPDATEは13.0から対応しています。MySQLは対応していません。",
+    "MySQLでは、SET SESSION sql_safe_updates = 1 にすると、WHERE句にキー列もLIMITもないUPDATEとDELETEが拒否されます。mysqlコマンドラインクライアントでは--safe-updatesで有効になります。"
+   ]
+  },
+  {
+   "h2": "ステップ4：トランザクションを使い、その限界を知る",
+   "paragraphs": [
+    "トランザクションは複数のステートメントをまとめ、すべて成功するかすべて失敗するかのどちらかにします。COMMITの前に結果を確認する最後のチャンスにもなります。開く、変更する、確認する、コミットする、と短く済ませましょう。PostgreSQLでは、idle_in_transaction_session_timeoutでそうしたセッションを自動で終了させることもできます。",
+    "データベースごとの大きな違いはスキーマの変更です。MySQLとMariaDBでは、ALTER TABLE、DROP TABLE、TRUNCATEなどのステートメントが開いているトランザクションを暗黙的にコミットするため、ROLLBACKでは元に戻せません。古いMyISAMエンジンのテーブルは、そもそもトランザクションに対応していません。"
+   ],
+   "table": {
+    "head": [
+     "",
+     "PostgreSQL",
+     "MySQL / MariaDB",
+     "SQLite"
+    ],
+    "rows": [
+     [
+      "トランザクションの開始",
+      "`BEGIN;`",
+      "`START TRANSACTION;`",
+      "`BEGIN;`"
+     ],
+     [
+      "トランザクション内のDDL",
+      "ほかと一緒にロールバックされる",
+      "暗黙的にコミットされ、元に戻せない",
+      "ほかと一緒にロールバックされる"
+     ],
+     [
+      "RETURNING",
+      "対応",
+      "MariaDBのみ（一部）",
+      "3.35.0以降"
+     ],
+     [
+      "組み込みの安全策",
+      "statement_timeout、default_transaction_read_only",
+      "sql_safe_updates",
+      "書き込み前のバックアップファイル"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ステップ5：DB Editorで変更をプレビューする",
+   "paragraphs": [
+    "DB Editorでは、接続ごとに開発、ステージング、本番の環境ラベルを付けます。本番の接続は赤い枠で表示されて読み取り専用で開くので、閲覧、絞り込み、SELECTクエリの実行をリスクなしで行えます。どうしてもデータを修正する必要があるときは、接続設定で読み取り専用をオフにして変更し、終わったらオンに戻します。",
+    "セルの編集、行の追加や削除は、テーブルのグリッド上でそのまま行えます。保存する前に、すべての変更と生成されるSQLを一覧にした確認画面が表示され、すべてが1つのトランザクションで実行されます。1つでもステートメントが失敗すれば、何も変更されません。グリッドでの編集には主キーが必要です。主キーがないと、アプリが行を安全に特定できないためです。ビューも編集できないので、元のテーブルを開いてください。一括変更には、:customerのようなパラメータを使えるSQLエディタを使い、先に実行計画を確認しましょう。",
+    "プライベートサーバーへのSSHトンネル、接続数の無制限、結果をCSV、JSON、SQLファイルとして保存する機能（影響を受ける行の変更前スナップショットをすばやく残せます）はDB Editor Proに含まれます。データベースに踏み台サーバー経由でしか接続できない場合は、[SSHトンネルのガイド](guide:ssh-tunnel-database)をご覧ください。"
+   ]
+  },
+  {
+   "h2": "チェックリスト",
+   "paragraphs": [
+    "本番で手作業の変更をする前に、毎回この10項目を確認しましょう。"
+   ],
+   "list": [
+    "正しい接続か？ 環境ラベルとホストを確認する。",
+    "最新のバックアップ、または影響を受ける行のコピーがあるか？",
+    "ステージングやローカルのコピーでステートメントを試したか？",
+    "WHERE句は主キーなど、正確な条件を使っているか？",
+    "同じWHERE句のSELECTが、想定どおりの行数を返したか？",
+    "変更はBEGINとCOMMITで囲まれているか？ MySQLではDDLを避けているか？",
+    "影響を受けた行数がSELECTの結果と一致しているか？",
+    "トランザクションは短く、ほかの書き込みを待たせていないか？",
+    "作業後、接続を読み取り専用に戻したか？",
+    "何をなぜ変更したかを、チケットなどに記録したか？"
+   ]
+  },
+  {
+   "h2": "それでも問題が起きてしまったら",
+   "paragraphs": [
+    "トランザクションがまだ開いていれば、ROLLBACKするだけで済みます。COMMITした後なら、主キーで結合するUPDATEでバックアップテーブルから該当行を復元するか、ダンプを別のデータベースに復元して行をコピーし直します。マネージドサービスでは、ポイントインタイムリカバリで誤操作の1分前の状態に戻せます。通常は新しいインスタンスとして復元されます。",
+    "すでに修正できていても、チームには早めに伝えましょう。ここで使った構文をおさらいするなら[SQLチートシート](guide:sql-cheat-sheet)を、変更後の影響を見守るなら[データベース指標のウィジェット](guide:database-monitoring-widget)を設定してみてください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "本番データベースを更新するいちばん安全な方法は？",
+   "a": "まずバックアップを取り、同じWHERE句のSELECTで行数を数え、トランザクションの中でUPDATEを実行し、影響を受けた行数が一致した場合だけCOMMITします。DB Editorでは本番の接続が標準で読み取り専用になり、編集内容はすべて生成されるSQLとともにプレビューされます。"
+  },
+  {
+   "q": "トランザクションなしで実行したUPDATEを元に戻せますか？",
+   "a": "直接は戻せません。自動コミットモードでは変更はすぐに保存されます。バックアップ、影響を受けた行のコピー、またはサービスのポイントインタイムリカバリが必要です。だからこそ、手作業で変更する前には必ずトランザクションを開きましょう。"
+  },
+  {
+   "q": "ROLLBACKでALTER TABLEを元に戻せますか？",
+   "a": "PostgreSQLとSQLiteでは戻せます。スキーマの変更もトランザクションの対象だからです。MySQLとMariaDBでは、ALTER TABLEやDROP TABLEなどのステートメントがトランザクションを暗黙的にコミットするため、ロールバックできません。"
+  },
+  {
+   "q": "PostgreSQLで読み取り専用ユーザーを作るには？",
+   "a": "ログインできるロールを作成し、データベースへのCONNECT、スキーマへのUSAGE、すべてのテーブルへのSELECTを付与し、今後作られるテーブルも対象になるようALTER DEFAULT PRIVILEGESを追加します。PostgreSQL 14以降なら、定義済みロールのpg_read_all_dataを付与する方法もあります。"
+  },
+  {
+   "q": "MySQLのsql_safe_updatesは何をするものですか？",
+   "a": "SET SESSION sql_safe_updates = 1 にすると、MySQLはWHERE句にキー列もLIMITもないUPDATEとDELETEを拒否します。WHERE句を書き忘れる典型的なミスを防げます。"
+  },
+  {
+   "q": "DB Editorでテーブルを編集できないのはなぜですか？",
+   "a": "接続が読み取り専用になっている（本番では標準の設定です）、対象がビューである、またはテーブルに主キーがない、のいずれかです。主キーがないと行を安全に特定できないため、グリッドでの編集はできません。その場合も、エディタからSQLでデータを変更できます。"
+  }
+ ]
+}

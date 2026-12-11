@@ -1,0 +1,119 @@
+{
+ "source": "publish-website-github-pages",
+ "app": "code-editor",
+ "slug": "publicar-web-github-pages",
+ "title": "Publicar una web desde iPhone o iPad con GitHub Pages",
+ "description": "Publica una web gratis desde iPhone o iPad con GitHub Pages: qué cuesta, tu dirección, enlaces relativos y fallos habituales. Pon tu sitio en línea ya.",
+ "h1": "Cómo publicar una web gratis desde iPhone o iPad con GitHub Pages",
+ "intro": "Tener una página web terminada en el iPhone está bien, pero una web solo cuenta cuando otras personas pueden abrirla. Para un sitio estático (HTML, CSS, JavaScript e imágenes) no necesitas alquilar un servidor: GitHub Pages lo aloja gratis y te da una dirección que puedes compartir.\n\nEsta guía explica cómo funciona GitHub Pages, qué revisar antes de publicar, cómo hacerlo desde un iPhone o iPad sin ordenador y cómo arreglar los problemas más habituales.",
+ "sections": [
+  {
+   "h2": "Qué es GitHub Pages y cuánto cuesta",
+   "paragraphs": [
+    "GitHub es un servicio para guardar código en repositorios, carpetas con historial de versiones. GitHub Pages coge los archivos de un repositorio y los sirve como sitio web. Para un repositorio público es gratis con una cuenta gratuita de GitHub; Pages para repositorios privados requiere un plan de pago de GitHub.",
+    "GitHub Pages solo sirve archivos estáticos. Todo lo que haga tu página tiene que ocurrir en el navegador del visitante: HTML, CSS, JavaScript, imágenes, tipografías. El código de servidor como PHP, o una base de datos, no funciona ahí. Para un portfolio, la web de una asociación, una app pequeña o una landing page, normalmente es todo lo que necesitas."
+   ],
+   "table": {
+    "head": [
+     "Nombre del repositorio",
+     "Dirección de la web"
+    ],
+    "rows": [
+     [
+      "mi-web",
+      "https://<usuario>.github.io/mi-web/"
+     ],
+     [
+      "<usuario>.github.io",
+      "https://<usuario>.github.io/"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Revisa tu proyecto antes de publicar",
+   "paragraphs": [
+    "La mayoría de webs de GitHub Pages que fallan funcionan bien en la vista previa y solo se rompen en línea. Estos puntos lo evitan."
+   ],
+   "list": [
+    "index.html está en el nivel superior del proyecto. Es la página de inicio que sirve GitHub.",
+    "Los enlaces son relativos: style.css, script.js, images/logo.png, no /style.css.",
+    "Los nombres de archivo coinciden exactamente, también en mayúsculas y minúsculas. El servidor web trata Logo.png y logo.png como dos archivos distintos.",
+    "La página tiene la metaetiqueta viewport, para que no se vea diminuta en el móvil.",
+    "No hay nada privado en el proyecto: cualquiera puede leer todo lo que hay en un repositorio público, incluidas contraseñas, claves API y notas."
+   ]
+  },
+  {
+   "h2": "Por qué fallan los enlaces que empiezan por /",
+   "paragraphs": [
+    "Tu web suele estar en una subcarpeta de github.io, por ejemplo https://ana.github.io/mi-web/. Un enlace que empieza por una barra apunta a la raíz del dominio, https://ana.github.io/, donde no están tus archivos. Faltan los estilos, las imágenes no cargan y la vista previa en tu dispositivo no mostraba nada de eso. Los enlaces relativos se resuelven a partir de la página actual y funcionan en los dos sitios."
+   ],
+   "code": "<!-- Falla bajo /mi-web/ -->\n<link rel=\"stylesheet\" href=\"/style.css\">\n<img src=\"/images/logo.png\" alt=\"Logo\">\n\n<!-- Funciona en todas partes -->\n<link rel=\"stylesheet\" href=\"style.css\">\n<img src=\"images/logo.png\" alt=\"Logo\">"
+  },
+  {
+   "h2": "Publicar desde iPhone o iPad con Code Editor",
+   "paragraphs": [
+    "Normalmente publicar significa crear un repositorio, hacer commit de tus archivos con Git, subirlos y activar Pages en los ajustes de GitHub. En Code Editor (Pro) la app hace esos pasos por ti. Abre el proyecto de tu web y toca el menú Más (⋯). Lo primero que aparece es Publicar sitio web."
+   ],
+   "list": [
+    "Inicia sesión con GitHub. Basta con una cuenta gratuita; inicias sesión en la propia página de GitHub, no en un formulario de la app.",
+    "Elige un nombre para el sitio. Será el nombre del repositorio y la última parte de la dirección.",
+    "Toca Publicar. La app crea el repositorio, hace commit de todos los archivos, los sube, activa GitHub Pages y espera a que GitHub haya construido el sitio.",
+    "Cuando termina, ves la dirección. Compartir enlace la envía por mensaje, correo o cualquier otra app."
+   ]
+  },
+  {
+   "h2": "Cuánto tarda",
+   "paragraphs": [
+    "La subida es rápida, pero después GitHub construye y despliega el sitio, lo que lleva entre uno y unos pocos minutos. Code Editor espera a que termine y solo muestra la dirección cuando la web ya está en línea. Si publicas a mano, es normal ver un 404 justo después de activar Pages. Espera un momento y recarga."
+   ]
+  },
+  {
+   "h2": "Actualizar o quitar la web",
+   "paragraphs": [
+    "Después de un cambio, toca Actualizar sitio web en el mismo menú: la app sube lo que ha cambiado y GitHub construye la nueva versión. Si la dirección sigue mostrando la página antigua, puede que el navegador esté enseñando una copia en caché. Recarga la página o espera un minuto.",
+    "Quitar el sitio web vuelve a desactivar GitHub Pages, así que la dirección deja de mostrar la web. Tus archivos se quedan en el repositorio de GitHub; si tampoco los quieres ahí, borra el repositorio en GitHub."
+   ]
+  },
+  {
+   "h2": "Proyectos de React y Vue",
+   "paragraphs": [
+    "Una app de React o Vue con package.json no se puede servir tal cual, porque los archivos JSX y .vue tienen que compilarse antes a JavaScript normal. En un ordenador ejecutarías un comando de compilación. Code Editor compila estos proyectos por su cuenta antes de publicar, así que Publicar sitio web y Actualizar sitio web funcionan igual que con una web en HTML puro. Más sobre esto en la guía de [React y Vue en el iPad](guide:react-vue-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Usar tu propio dominio",
+   "paragraphs": [
+    "Una dirección de github.io está bien para empezar. Si tienes un dominio propio, puedes hacer que apunte a tu web: en los ajustes del repositorio en GitHub, en Pages, introdúcelo como dominio personalizado y configura los registros DNS en tu proveedor de dominios como indica GitHub. Con un dominio personalizado, la web queda en la raíz de ese dominio."
+   ]
+  },
+  {
+   "h2": "¿Ya usas Git?",
+   "paragraphs": [
+    "Publicar sitio web está pensado para quien solo quiere su web en línea. Si trabajas con commits y ramas, Control de versiones en Code Editor muestra cambios, historial, ramas, pull y push, y además tiene una sección Sitio web para repositorios de GitHub. La guía de [Git y GitHub en el iPad](guide:git-github-ipad) te lo explica."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿GitHub Pages es gratis de verdad?",
+   "a": "Sí, para repositorios públicos con una cuenta gratuita de GitHub. Publicar desde un repositorio privado requiere un plan de pago de GitHub."
+  },
+  {
+   "q": "¿Puedo publicar una web desde el iPhone sin ordenador?",
+   "a": "Sí. Con Code Editor Pro, Publicar sitio web en un proyecto web crea el repositorio, sube los archivos y activa GitHub Pages directamente desde el iPhone o el iPad."
+  },
+  {
+   "q": "¿Por qué mi web publicada no tiene estilos ni imágenes?",
+   "a": "Normalmente por enlaces que empiezan por una barra, como /style.css, o porque un nombre de archivo no coincide en mayúsculas y minúsculas. Usa enlaces relativos y revisa cómo está escrito cada nombre de archivo."
+  },
+  {
+   "q": "¿La gente puede ver mi código en GitHub Pages?",
+   "a": "Sí. El repositorio es público, así que cualquiera puede leer todos sus archivos. No pongas nunca contraseñas, claves API ni datos privados en el proyecto."
+  },
+  {
+   "q": "¿Puedo usar PHP o una base de datos en GitHub Pages?",
+   "a": "No. GitHub Pages solo sirve archivos estáticos. Todo lo que necesite un servidor, como PHP, una base de datos o un sistema de inicio de sesión, necesita otro tipo de hosting."
+  }
+ ]
+}

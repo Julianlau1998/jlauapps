@@ -1,0 +1,173 @@
+{
+ "source": "fix-text-file-encoding",
+ "app": "txt-editor",
+ "slug": "codering-tekstbestand-herstellen",
+ "title": "Codering van tekstbestand herstellen: Ã« en BOM uitgelegd",
+ "description": "Toont je tekstbestand Ã« of � in plaats van ë? Lees wat UTF-8, ANSI en een BOM zijn en hoe je de codering herstelt op iPhone, Mac (Teksteditor) en Windows.",
+ "h1": "Zo herstel je verminkte accenten en speciale tekens in een tekstbestand",
+ "intro": "Toont een tekstbestand Ã« in plaats van ë, dan is een UTF-8-bestand gelezen als Windows-1252 (de codering die Windows Kladblok ANSI noemt). Een � of een leeg vakje betekent het omgekeerde: een ouder Windows-bestand is gelezen als UTF-8. De oplossing is het bestand openen met de juiste codering en het als UTF-8 bewaren; txt Editor op iPhone en iPad herkent de gangbare coderingen vanzelf, en op een computer laten Teksteditor, Kladblok en VS Code je de codering zelf kiezen.\n\nDeze gids laat zien hoe je de symptomen leest, wat UTF-8, ANSI en een BOM eigenlijk zijn, hoe je het stap voor stap oplost op iPhone, Mac en Windows, wat je doet met CSV-bestanden in Excel, en hoe je tekst repareert die al in kapotte vorm is bewaard.",
+ "sections": [
+  {
+   "h2": "Wat de verminkte tekens je vertellen",
+   "paragraphs": [
+    "Kapotte tekens volgen een patroon, en dat patroon vertelt je welke verwarring er is ontstaan. Zoek je symptoom in de tabel:"
+   ],
+   "table": {
+    "head": [
+     "Je ziet",
+     "Het moet zijn",
+     "Wat er gebeurde"
+    ],
+    "rows": [
+     [
+      "Ã«, Ã¯, Ã¼",
+      "ë, ï, ü",
+      "Een UTF-8-bestand is geopend als Windows-1252 (ANSI)"
+     ],
+     [
+      "Ã©, Ã¨",
+      "é, è",
+      "Hetzelfde: UTF-8 gelezen als Windows-1252"
+     ],
+     [
+      "â‚¬",
+      "€",
+      "Hetzelfde: UTF-8 gelezen als Windows-1252"
+     ],
+     [
+      "â€™, â€œ",
+      "’, “ (gekrulde aanhalingstekens)",
+      "Hetzelfde: UTF-8 gelezen als Windows-1252"
+     ],
+     [
+      "� of een vakje",
+      "elk speciaal teken",
+      "Een Windows-1252-bestand is geopend als UTF-8"
+     ],
+     [
+      "ï»¿ helemaal aan het begin",
+      "niets",
+      "Een UTF-8-BOM is gelezen als Windows-1252"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "UTF-8, ANSI en Windows-1252 in gewone taal",
+   "paragraphs": [
+    "Een tekstbestand bewaart bytes, geen letters. De codering is de tabel die zegt welke byte welk teken betekent. Voor de 128 basistekens (A tot Z, cijfers, gewone leestekens) zijn bijna alle coderingen het eens, en daarom gaat Engelse tekst zelden mis. De problemen beginnen bij accenten, trema’s, het euroteken en gekrulde aanhalingstekens.",
+    "UTF-8 is de huidige standaard. Het dekt elke taal en emoji en bewaart een ë als twee bytes. Windows-1252 is een oudere West-Europese codering die ë als één byte bewaart. Windows Kladblok noemt dat ‘ANSI’, en op een West-Europees Windows-systeem betekent dat meestal Windows-1252. ISO Latin-1 (ISO-8859-1) is een naast familielid, en oude Mac-bestanden gebruiken soms Mac Roman.",
+    "Leest een app de twee UTF-8-bytes van ë als Windows-1252, dan krijg je twee tekens: Ã en «. Leest hij de ene Windows-1252-byte als UTF-8, dan is die byte op zichzelf ongeldig en krijg je het vervangingsteken �. In beide gevallen gaat er niets verloren zolang niemand de verkeerde versie bewaart; opnieuw openen met de juiste codering brengt de tekst terug."
+   ]
+  },
+  {
+   "h2": "Wat een BOM is en wanneer het ertoe doet",
+   "paragraphs": [
+    "Een BOM (byte order mark) is een onzichtbare markering aan het begin van een bestand. Bij UTF-16 is die verplicht om de bytevolgorde aan te geven. Bij UTF-8 is hij optioneel en zegt hij alleen ‘dit bestand is UTF-8’. De meeste apps op Mac, iPhone en het web verwachten UTF-8 zonder BOM, en sommige scripts en configuratieparsers struikelen erover.",
+    "De belangrijkste uitzondering is Microsoft Excel: volgens Microsoft opent een UTF-8-CSV normaal als hij met een BOM is bewaard; zonder BOM importeer je hem in plaats daarvan. De praktische regel is dus UTF-8 zonder BOM voor bijna alles, en UTF-8 met BOM voor CSV-bestanden die mensen met een dubbelklik in Excel openen."
+   ]
+  },
+  {
+   "h2": "Oplossen op iPhone en iPad",
+   "paragraphs": [
+    "De voorvertoning in de Bestanden-app kan niet veranderen hoe een bestand gelezen wordt. Open het bestand daarom in een teksteditor. txt Editor controleert elk bestand dat het opent: eerst wordt een BOM gevolgd, daarna wordt het bestand als UTF-8 gelezen, en als dat mislukt, probeert het de oudere coderingen die je in de praktijk tegenkomt, namelijk Windows-1252, ISO Latin-1 en Mac Roman. Een Kladblok-bestand in ANSI toont zijn accenten dus meestal goed zonder dat je iets hoeft te doen.",
+    "Bewerk je zo’n bestand, dan bewaart txt Editor het in de oorspronkelijke codering, zodat de pc waar het vandaan kwam het nog steeds kan lezen. Typ je een teken dat de oude codering niet kan opslaan, bijvoorbeeld een emoji, dan wordt het bestand in plaats daarvan als UTF-8 bewaard. Een UTF-8-bestand met BOM wordt bewaard als UTF-8 zonder BOM. Er is geen menu om zelf een codering te kiezen; heb je dat nodig op de iPhone, dan noemt de App Store-pagina van Textastic ondersteuning voor coderingen zoals UTF-8, UTF-16 en ISO-8859-1.",
+    "Zo zet je met txt Editor een oud bestand om naar UTF-8:"
+   ],
+   "list": [
+    "Stap 1: Tik in txt Editor op ‘Open’ en kies het bestand uit iCloud Drive of ‘Op mijn iPhone’. Controleer of de accenten er goed uitzien.",
+    "Stap 2: Selecteer alle tekst en kopieer hem.",
+    "Stap 3: Tik op ‘Nieuw document’ en plak. Nieuwe documenten worden altijd als UTF-8 bewaard.",
+    "Stap 4: Hernoem het nieuwe bestand als je wilt, en deel of verplaats het naar waar het moet staan. De basis van bestanden en mappen vind je in [een .txt-bestand maken op je iPhone](guide:create-txt-file-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Oplossen op een Mac met Teksteditor",
+   "paragraphs": [
+    "Teksteditor raadt de codering automatisch. Raadt hij verkeerd, dan beschrijft de handleiding van Apple hoe je hem zelf kiest:"
+   ],
+   "list": [
+    "Stap 1: Kies Archief > Open en selecteer het bestand, maar open het nog niet.",
+    "Stap 2: Klik linksonder op ‘Toon opties’.",
+    "Stap 3: Kies in het menu voor de codering van platte tekst de juiste codering, bijvoorbeeld Unicode (UTF-8) of West-Europees (Windows Latin 1). Staat hij er niet bij, kies dan de optie om de lijst met coderingen aan te passen en voeg hem toe.",
+    "Stap 4: Klik op ‘Open’, controleer de tekst en bewaar. Om een standaard voor alle bestanden in te stellen, ga je naar Teksteditor > Instellingen > Open en bewaar en kies je de codering bij het openen van bestanden onder de codering voor platte tekst."
+   ]
+  },
+  {
+   "h2": "Oplossen onder Windows met Kladblok",
+   "paragraphs": [
+    "De huidige versies van Kladblok in Windows 10 en 11 lezen UTF-8- en ANSI-bestanden en laten je de codering kiezen bij het opslaan. Wil je dezelfde eenvoudige app op je telefoon, zie dan [Kladblok voor iPhone](guide:notepad-for-iphone). Zo zet je een bestand om naar UTF-8:"
+   ],
+   "list": [
+    "Stap 1: Open het bestand in Kladblok en controleer of de speciale tekens er goed uitzien.",
+    "Stap 2: Kies Bestand > Opslaan als.",
+    "Stap 3: Open naast de knop Opslaan het menu Codering en kies UTF-8. Kies UTF-8 met BOM alleen voor CSV-bestanden die voor Excel bedoeld zijn.",
+    "Stap 4: Sla op en vervang het oude bestand als daarom gevraagd wordt."
+   ]
+  },
+  {
+   "h2": "Oplossen in VS Code",
+   "paragraphs": [
+    "In Visual Studio Code staat de huidige codering onderaan in de statusbalk, bijvoorbeeld ‘UTF-8’. Klik erop en je krijgt twee opdrachten. ‘Reopen with Encoding’ verandert alleen hoe VS Code het bestand op het scherm leest; gebruik dat om de codering te vinden waarbij de tekst er goed uitziet. ‘Save with Encoding’ schrijft het bestand daarna in de codering die je kiest, meestal UTF-8.",
+    "Werk je met veel oudere bestanden, dan laat de instelling files.autoGuessEncoding VS Code de codering raden bij het openen van een bestand. Die staat standaard uit."
+   ]
+  },
+  {
+   "h2": "CSV-bestanden met kapotte accenten in Excel",
+   "paragraphs": [
+    "Een CSV kan er in een teksteditor prima uitzien en in Excel toch Ã« laten zien. Dat komt doordat Excel een CSV die je dubbelklikt in de oude systeemcodering kan openen als het bestand niet met een UTF-8-BOM begint. Je hebt twee opties:"
+   ],
+   "list": [
+    "Bewaar de CSV als UTF-8 met BOM (het menu Opslaan als in Kladblok of ‘Save with Encoding’ in VS Code kan dat) en dubbelklik er daarna op.",
+    "Of laat het bestand zoals het is en importeer het in Excel via het tabblad Gegevens met ‘Van tekst/CSV’, en zet de bestandsoorsprong op 65001: Unicode (UTF-8) als de voorvertoning er verkeerd uitziet."
+   ]
+  },
+  {
+   "h2": "Tekst repareren die al kapot is bewaard",
+   "paragraphs": [
+    "Soms is de verkeerde versie bewaard, en dan staat er in het bestand echt Ã« als twee tekens. Opnieuw openen met een andere codering helpt dan niet meer, want het bestand is weer geldige UTF-8, alleen met de verkeerde tekst erin.",
+    "Voor een paar plekken volstaat zoeken en vervangen. Open in txt Editor ‘Zoeken en vervangen’ en vervang Ã« door ë, Ã© door é, Ã¯ door ï, Ã¨ door è en Ã¼ door ü, en daarna de hoofdletters, bijvoorbeeld Ã‰ door É en Ã‹ door Ë. Voor hele bestanden op een computer draait een kort Python-script de fout terug door de tekst weer in de oorspronkelijke bytes om te zetten en die correct te lezen. Het stopt met een foutmelding als het bestand kapotte en correcte tekst door elkaar bevat, of tekens die Windows-1252 niet kent; in dat geval is de opensourcebibliotheek ftfy een goede volgende stap."
+   ],
+   "code": "# Python 3: tekst repareren die als Windows-1252 is gelezen en opnieuw is bewaard\nwith open(\"broken.txt\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nfixed = text.encode(\"cp1252\").decode(\"utf-8\")\n\nwith open(\"fixed.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(fixed)"
+  },
+  {
+   "h2": "Zo voorkom je problemen met codering",
+   "paragraphs": [
+    "De meeste problemen met codering komen van oude bestanden of van tools met oude standaardinstellingen. Een paar gewoontes voorkomen ze:"
+   ],
+   "list": [
+    "Bewaar nieuwe tekstbestanden als UTF-8 zonder BOM. Dat is de standaard in txt Editor, Teksteditor, VS Code en het huidige Kladblok.",
+    "Stuur je een CSV naar mensen die Excel gebruiken, bewaar hem dan als UTF-8 met BOM of vraag ze het importvenster te gebruiken.",
+    "Bewaar een bestand niet terwijl de tekens er kapot uitzien. Zolang je niet bewaart, brengt opnieuw openen met de juiste codering alles terug.",
+    "Bewaar notities die lang mee moeten als gewone UTF-8-bestanden. Waarom dat formaat zo goed houdbaar is, lees je in [notities als platte tekst](guide:plain-text-notes).",
+    "Voor gegevens- en logbestanden uit andere systemen, zie [CSV-, JSON- en logbestanden openen op je iPhone](guide:open-csv-json-log-files-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Waarom verschijnt ë als Ã«?",
+   "a": "Het bestand is UTF-8, dat ë als twee bytes bewaart, maar de app las het als Windows-1252, waarin elk van die bytes een apart teken is: Ã en «. Open het bestand met UTF-8 als codering en de accenten komen terug."
+  },
+  {
+   "q": "Wat betekent het symbool �?",
+   "a": "Dat is het Unicode-vervangingsteken. Een app toont het als bytes niet geldig zijn in de codering die hij verwacht, meestal als een Windows-1252-bestand (ANSI) als UTF-8 wordt gelezen. Open het bestand opnieuw als Windows-1252 of West-Europees (Windows Latin 1) en bewaar het als UTF-8."
+  },
+  {
+   "q": "Wat betekent ANSI in Kladblok?",
+   "a": "ANSI is de Windows-naam voor de oude codetabel van het systeem. Op West-Europese en Amerikaanse systemen is dat Windows-1252. Het kan accenten en trema’s opslaan, maar de meeste andere schriften en emoji niet, en daarom is UTF-8 tegenwoordig de betere keuze."
+  },
+  {
+   "q": "Moet ik als UTF-8 met of zonder BOM bewaren?",
+   "a": "Zonder BOM voor bijna alles: notities, code, configuratiebestanden en webcontent. Met BOM vooral voor CSV-bestanden die met een dubbelklik in Excel worden geopend, omdat Excel de BOM gebruikt om UTF-8 te herkennen."
+  },
+  {
+   "q": "Kan ik de codering van een tekstbestand op de iPhone veranderen?",
+   "a": "txt Editor herkent bij het openen UTF-8, UTF-16 met BOM, Windows-1252, ISO Latin-1 en Mac Roman en houdt de codering van het bestand aan bij het bewaren. Om een bestand naar UTF-8 om te zetten, kopieer je de tekst naar een nieuw document in txt Editor. Apps zoals Textastic laten je ook met specifieke coderingen werken."
+  },
+  {
+   "q": "Waarom zien accenten er op mijn Mac goed uit, maar onder Windows kapot?",
+   "a": "Apps op Mac en iPhone bewaren standaard als UTF-8, terwijl sommige Windows-programma’s, vooral Excel en oudere tools, van ANSI uitgaan. Bewaar het bestand voor Excel als UTF-8 met BOM, of open het onder Windows met een editor waarin je UTF-8 kunt kiezen."
+  }
+ ]
+}

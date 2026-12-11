@@ -1,0 +1,134 @@
+{
+ "source": "er-diagram-from-database",
+ "app": "dbeditor",
+ "slug": "er-diagram-from-database",
+ "title": "データベースからER図を作成する方法と読み方",
+ "description": "ER図でわかること（テーブル、キー、リレーション、カーディナリティ）、PostgreSQL・MySQL・SQLiteから自動生成する方法、正しい読み方を解説します。",
+ "h1": "ER図：既存のデータベースから作成し、正しく読み解く",
+ "intro": "ER図（エンティティ関連図）は、データベースのテーブルを箱で、主キーと外部キーを含む列をその中に、テーブル同士のリレーションを線で表した図です。線の端の記号はカーディナリティを表し、たとえば「1人の顧客は0件以上の注文を持つ」といった関係がわかります。既存のデータベースなら自分で描く必要はありません。ツールがスキーマから外部キーを読み取り、図を自動でレイアウトしてくれます。\n\nDB Editor: SQLデータベースは、iPhone、iPad、MacでPostgreSQL、MySQL、MariaDB、SQLiteのER図を表示できます。このガイドでは、表記法、各データベースからSQLでリレーションを取り出す方法、推測に頼らずに図を読む方法を説明します。",
+ "sections": [
+  {
+   "h2": "ER図でわかること",
+   "paragraphs": [
+    "ER図はデータモデリングから生まれたもので、エンティティ（顧客や商品などのもの）、その属性、エンティティ同士の関連を表します。リレーショナルデータベースではそのまま対応し、エンティティはテーブル、属性は列になります。"
+   ],
+   "list": [
+    "テーブル：テーブルごとに1つの箱。見出しはテーブル名です。",
+    "列：箱の中に一覧で表示され、データ型が添えられることも多くあります。",
+    "主キー（PK）：行を特定する列（1つまたは複数）で、通常はid。DB Editorでは鍵のマークで示されます。",
+    "外部キー（FK）：ほかのテーブルの主キーを参照する列。たとえばorders.customer_id。",
+    "リレーション：テーブル間の線で、外部キーごとに描かれます。",
+    "カーディナリティ：線の端の記号で、それぞれの側で何行が結び付くかを表します。"
+   ]
+  },
+  {
+   "h2": "カーディナリティとIE記法（鳥の足記法）",
+   "paragraphs": [
+    "データベースの図で最もよく使われるのが、クロウズフット（鳥の足）とも呼ばれるIE記法です。線の端には2つの記号が付き、内側が最小、外側が最大を表します。縦線は1、丸は0、三つ又の鳥の足は多を意味します。丸と鳥の足の組み合わせなら「0以上」と読みます。",
+    "ある側が任意かどうかは外部キーの列で決まります。NULLを許可していれば相手がいなくても行が存在できるので、そのリレーションは任意です。"
+   ],
+   "table": {
+    "head": [
+     "リレーション",
+     "例",
+     "作り方"
+    ],
+    "rows": [
+     [
+      "1対1（1:1）",
+      "userとuser_profile",
+      "UNIQUE制約付きの外部キー、または主キーが外部キーを兼ねる"
+     ],
+     [
+      "1対多（1:n）",
+      "customerとorders",
+      "多の側に外部キー：orders.customer_id"
+     ],
+     [
+      "多対多（n:m）",
+      "ordersとproducts",
+      "2つの外部キーを持つ中間テーブルorder_items"
+     ],
+     [
+      "任意",
+      "担当者のいない注文",
+      "外部キー列がNULLを許可"
+     ],
+     [
+      "必須",
+      "注文のない注文明細はありえない",
+      "外部キー列がNOT NULL"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Mermaidで書く小さな例",
+   "paragraphs": [
+    "READMEや設計の議論のために図を手で描きたいなら、Mermaidが便利です。GitHubや多くのMarkdownエディタが図として表示してくれるテキスト形式です。この例では、顧客は0件以上の注文をし、注文には少なくとも1つの明細があり、商品は0件以上の注文明細に登場します。中間テーブルorder_itemsが、注文と商品の多対多の関係を解消しています。"
+   ],
+   "code": "erDiagram\n    CUSTOMERS ||--o{ ORDERS : places\n    ORDERS ||--|{ ORDER_ITEMS : contains\n    PRODUCTS ||--o{ ORDER_ITEMS : \"appears in\"\n    CUSTOMERS {\n        int id PK\n        text email\n    }\n    ORDERS {\n        int id PK\n        int customer_id FK\n        numeric total\n    }"
+  },
+  {
+   "h2": "ER図の読み方",
+   "paragraphs": [
+    "テーブルが40個もある図は、最初は圧倒されそうに見えます。決まった順番で読むと楽になります。"
+   ],
+   "list": [
+    "中心となるテーブルから始めます。たいていはusers、customers、ordersのように線が最も多いテーブルです。",
+    "線を1本ずつたどり、両方向から読みます。1人の顧客は多くの注文を持ち、各注文はちょうど1人の顧客に属します。",
+    "内側の記号を確認します。丸は任意を意味するので、NULL値がありうると考え、その関係をまたいでクエリするときはLEFT JOINを使いましょう。",
+    "中間テーブルを見つけます。外部キーが2つあるだけの小さなテーブルは、多対多の関係を表しています。",
+    "線のないテーブルを探します。参照用のテーブル、ログ、またはリレーションが外部キーとして宣言されていないテーブルのいずれかです。"
+   ]
+  },
+  {
+   "h2": "既存のデータベースから図を生成する",
+   "paragraphs": [
+    "DB Editorを含むどの作図ツールも、スキーマの外部キー制約から線を描きます。次のクエリで外部キーを自分で一覧にすることもでき、ツールが何を描くかを確かめるのにも役立ちます。PostgreSQLのクエリでシステムカタログを使っているのは、information_schemaには自分のロールが所有するか、SELECT以外の権限を持つテーブルの制約しか表示されないためです。"
+   ],
+   "code": "-- PostgreSQL：すべての外部キーとその定義\nSELECT conrelid::regclass  AS table_name,\n       confrelid::regclass AS referenced_table,\n       pg_get_constraintdef(oid) AS definition\nFROM pg_constraint\nWHERE contype = 'f'\nORDER BY 1;\n\n-- MySQLとMariaDB：現在のデータベースの外部キー\nSELECT table_name, column_name,\n       referenced_table_name, referenced_column_name\nFROM information_schema.key_column_usage\nWHERE table_schema = DATABASE()\n  AND referenced_table_name IS NOT NULL\nORDER BY table_name;\n\n-- SQLite 3.16以降：すべてのテーブルの外部キー\nSELECT m.name AS table_name,\n       f.\"from\" AS column_name,\n       f.\"table\" AS referenced_table,\n       f.\"to\" AS referenced_column\nFROM sqlite_master AS m\nJOIN pragma_foreign_key_list(m.name) AS f\nWHERE m.type = 'table';"
+  },
+  {
+   "h2": "リレーションが表示されないとき",
+   "paragraphs": [
+    "図に線のない箱しかない場合、データベースに外部キー制約がない可能性が高いです。ORMやフレームワークの中にはリレーションをアプリのコードの中だけで管理するものがあり、古いMyISAMエンジンのMySQLテーブルは外部キーを保存できず、あえて外部キーを使わないチームもあります。SQLiteでは制約は保存されて図にも描かれますが、接続でPRAGMA foreign_keys = ONを実行したときにしか強制されないため、データに壊れた参照が残っていることがあります。",
+    "線を表示するには、足りない制約を追加します。先に孤立した行を探しておかないと、ALTER TABLEが失敗します。SQLiteではALTER TABLEで既存のテーブルに外部キーを追加できないため、制約付きの新しいテーブルを作り、データをコピーしてテーブルを入れ替えます。こうしたスキーマ変更はトランザクションの中で行い、まずコピーで試しましょう。詳しくは[本番データベースを安全に編集する](guide:edit-production-database-safely)ガイドをご覧ください。"
+   ],
+   "code": "-- 1. 孤立した行を探す：顧客が存在しない注文\nSELECT o.id, o.customer_id\nFROM orders AS o\nLEFT JOIN customers AS c ON c.id = o.customer_id\nWHERE o.customer_id IS NOT NULL\n  AND c.id IS NULL;\n\n-- 2. 制約を追加する（PostgreSQL、MySQL、MariaDB）\nALTER TABLE orders\n  ADD CONSTRAINT orders_customer_fk\n  FOREIGN KEY (customer_id) REFERENCES customers (id);"
+  },
+  {
+   "h2": "DB EditorのER図",
+   "paragraphs": [
+    "DB Editorでは、接続を開いてER図に切り替えます。アプリがスキーマを読み取り、すべてのテーブルを自動で配置し、外部キーをIE記法の線で描きます。NULLを許可する外部キーは任意として表示されます。2本指でズームし、テーブルをドラッグして見やすい位置に動かせます（配置は記憶されます）。テーブルをタップするとそのリレーションが強調表示され、フォーカスモードでは1つのテーブルとその隣のテーブルだけを表示できます。スキーマのフィルタを使えば、大きなデータベースも見やすく保てます。",
+    "図の表示は無料です。ドキュメントやプルリクエスト用にPNGやPDFで書き出す機能はDB Editor Proに含まれます。テーブルのつながりがわかれば、[SQLチートシート](guide:sql-cheat-sheet)にあるJOINもずっと書きやすくなります。まずローカルのファイルで試したいなら、[iPhoneでSQLiteファイルを開く方法](guide:open-sqlite-file-iphone)をご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "ER図とは何ですか？",
+   "a": "エンティティ関連図は、データモデルを図にしたものです。データベースでは、テーブルを列とキーを含む箱で、テーブル間のリレーションを線で表し、それぞれの側で何行が結び付くかを記号で示します。"
+  },
+  {
+   "q": "既存のデータベースからER図を作るには？",
+   "a": "iPhone、iPad、MacのDB Editorのように、スキーマを読み取るツールで接続し、ER図の画面を開きます。外部キー制約から線が描かれます。SQLで外部キーを一覧にし、Mermaidのようなテキスト形式で書き起こすこともできます。"
+  },
+  {
+   "q": "鳥の足の記号はどういう意味ですか？",
+   "a": "三つ又の鳥の足は「多」を意味します。縦線は1、丸は0です。テーブルに近い側の記号が最大、内側の記号が最小を表すので、丸と鳥の足の組み合わせは「0以上」と読みます。"
+  },
+  {
+   "q": "ER図にリレーションが表示されないのはなぜですか？",
+   "a": "データベースに外部キー制約がないためです。作図ツールはスキーマで宣言されたリレーションしか描けません。孤立した行を整理してから制約を追加しないと、リレーションは見えないままです。"
+  },
+  {
+   "q": "多対多の関係はどう表しますか？",
+   "a": "2つの外部キーを持つ中間テーブルを使います。たとえばorder_idとproduct_idを持つorder_itemsです。図では、中間テーブルで出会う2つの1対多の関係として表示されます。"
+  },
+  {
+   "q": "ER図とデータベーススキーマの違いは？",
+   "a": "スキーマはデータベース内の実際の定義で、テーブル、列、型、キー、制約を含みます。ER図はそれを視覚的に表したもので、テーブルとそのリレーションに焦点を当てているため、構造をひと目で理解しやすくなります。"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "source": "python-read-csv-json",
+ "app": "python-editor",
+ "slug": "lire-fichier-csv-json-python",
+ "title": "Lire un fichier CSV ou JSON en Python (iPhone et iPad)",
+ "description": "Lire des fichiers CSV et JSON en Python : csv.reader, DictReader, json.load, CSV d’Excel avec points-virgules, moyennes et pandas. Marche aussi sur iPhone.",
+ "h1": "Comment lire des fichiers CSV et JSON en Python",
+ "intro": "La plupart des petits programmes deviennent intéressants quand ils travaillent sur de vraies données : une liste de notes, un budget, des questions de quiz. CSV et JSON sont les deux formats que vous croiserez le plus, et la bibliothèque standard de Python lit les deux sans aucun paquet supplémentaire.\n\nCe guide montre où placer vos fichiers de données, comment fonctionnent csv.reader, csv.DictReader et json.load, comment gérer les fichiers CSV d’un Excel français avec points-virgules et virgules décimales, quand pandas est le meilleur choix, et à quoi faire attention quand on écrit des fichiers.",
+ "sections": [
+  {
+   "h2": "Où doit se trouver votre fichier de données",
+   "paragraphs": [
+    "open(\"data.csv\") utilise un chemin relatif : Python cherche le fichier dans le dossier où s’exécute le programme. Si le fichier est ailleurs, vous obtenez une FileNotFoundError.",
+    "Dans Python Editor, chaque dossier est un projet, et un programme s’exécute dans le dossier de son propre fichier. Placez donc data.csv à côté de main.py dans le même projet, et open(\"data.csv\") le trouve. Vous pouvez créer et modifier des fichiers CSV et JSON directement dans l’app, avec coloration syntaxique, ou ouvrir un dossier de l’app Fichiers ou d’iCloud Drive là où il se trouve. Si vous débutez avec Python sur téléphone, commencez par [exécuter du Python sur iPhone et iPad](guide:run-python-on-iphone)."
+   ],
+   "list": [
+    "Ouvrez toujours les fichiers avec un bloc with. Il ferme le fichier pour vous, même après une erreur.",
+    "Indiquez encoding=\"utf-8\" pour que les accents se lisent de la même façon sur tous les appareils.",
+    "Pour les fichiers CSV, indiquez aussi newline=\"\", car le module csv gère lui-même les fins de ligne."
+   ]
+  },
+  {
+   "h2": "Lire un fichier CSV avec csv.reader",
+   "paragraphs": [
+    "Imaginons que data.csv commence par une ligne d’en-tête name,points suivie d’une ligne par personne, comme Ada,42. csv.reader vous donne chaque ligne sous forme de liste de chaînes. next(reader) retire d’abord la ligne d’en-tête."
+   ],
+   "list": [
+    "Toutes les valeurs d’un fichier CSV sont du texte : convertissez les nombres avec int() ou float().",
+    "csv.reader gère les valeurs entre guillemets qui contiennent des virgules, comme \"Lovelace, Ada\", qu’un simple split(\",\") casserait."
+   ],
+   "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    for row in reader:\n        name = row[0]\n        points = int(row[1])\n        print(f\"{name}: {points} points\")"
+  },
+  {
+   "h2": "csv.DictReader et calcul d’une moyenne",
+   "paragraphs": [
+    "Avec csv.DictReader, chaque ligne devient un dictionnaire dont les clés viennent de la ligne d’en-tête. C’est plus lisible que row[1], et votre code continue de fonctionner si quelqu’un ajoute une colonne. Ce script lit toutes les lignes, calcule la moyenne et trouve la meilleure entrée."
+   ],
+   "list": [
+    "list(...) lit tout tant que le fichier est ouvert, vous pouvez donc utiliser rows après le bloc with.",
+    "Les clés reprennent l’en-tête exactement tel qu’il est écrit : une espace dans \"points \" fait échouer row[\"points\"] avec une KeyError.",
+    "Les exemples intégrés de Python Editor incluent des notes tirées d’un fichier CSV. Ouvrez-les avec Exemples… ou Parcourir les exemples et transformez-les à votre façon."
+   ],
+   "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    rows = list(csv.DictReader(f))\n\npoints = [float(row[\"points\"]) for row in rows]\naverage = sum(points) / len(points)\nbest = max(rows, key=lambda row: float(row[\"points\"]))\n\nprint(f\"{len(rows)} entries, average {average:.1f}\")\nprint(\"Best:\", best[\"name\"])"
+  },
+  {
+   "h2": "Fichiers CSV d’un Excel français : points-virgules et virgules décimales",
+   "paragraphs": [
+    "En français, la virgule sert de séparateur décimal : un Excel français sépare donc les colonnes par des points-virgules et écrit les nombres comme 1 234,56, avec une espace (souvent insécable) pour les milliers. Lu avec les réglages par défaut, chaque ligne devient une seule colonne. Indiquez delimiter=\";\" et convertissez les nombres vous-même.",
+    "Le format « CSV UTF-8 » d’Excel place aussi un marqueur invisible (un BOM) au début du fichier. Avec encoding=\"utf-8\", il se retrouve dans le nom de la première colonne, et row[\"Date\"] échoue avec une KeyError. encoding=\"utf-8-sig\" le supprime. Les anciennes versions d’Excel enregistrent dans l’encodage Windows. Si les accents s’affichent mal, essayez encoding=\"cp1252\"."
+   ],
+   "code": "import csv\n\ndef to_number(text):\n    for space in (\" \", \"\\u00a0\", \"\\u202f\"):\n        text = text.replace(space, \"\")\n    return float(text.replace(\",\", \".\"))\n\nwith open(\"ventes.csv\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    rows = list(csv.DictReader(f, delimiter=\";\"))\n\ntotal = sum(to_number(row[\"Montant\"]) for row in rows)\nprint(f\"{len(rows)} bookings, total {total:.2f} EUR\")"
+  },
+  {
+   "h2": "Lire du JSON avec json.load et json.loads",
+   "paragraphs": [
+    "JSON se transpose directement en Python : les objets deviennent des dictionnaires, les tableaux des listes, true/false/null deviennent True/False/None. json.load lit depuis un fichier ouvert. Ici, quiz.json contient une liste d’objets comme {\"question\": \"Capitale de la France ?\", \"answer\": \"Paris\"}, et le programme en fait un petit quiz. Les exemples intégrés contiennent aussi un quiz en JSON."
+   ],
+   "code": "import json\n\nwith open(\"quiz.json\", encoding=\"utf-8\") as f:\n    questions = json.load(f)\n\nscore = 0\nfor item in questions:\n    reply = input(item[\"question\"] + \" \")\n    if reply.strip().lower() == item[\"answer\"].lower():\n        score += 1\n\nprint(f\"{score} of {len(questions)} correct\")"
+  },
+  {
+   "h2": "json.loads pour un texte que vous avez déjà",
+   "paragraphs": [
+    "json.loads (avec un s, pour string) analyse du JSON déjà présent dans une variable, par exemple un texte collé dans votre programme. Utilisez .get() pour les clés qui peuvent manquer, afin que votre programme ne s’arrête pas sur une KeyError."
+   ],
+   "list": [
+    "JSON exige des guillemets doubles. {'name': 'Ada'} est un dictionnaire Python, pas du JSON valide, et lève une JSONDecodeError.",
+    "Une virgule après le dernier élément rend aussi le JSON invalide. Le message d’erreur indique la ligne et la colonne."
+   ],
+   "code": "import json\n\ntext = '{\"name\": \"Ada\", \"scores\": [42, 37, 50]}'\ndata = json.loads(text)\n\nprint(data[\"name\"], \"best score:\", max(data[\"scores\"]))\nprint(\"Class:\", data.get(\"class\", \"unknown\"))"
+  },
+  {
+   "h2": "pandas.read_csv comme alternative",
+   "paragraphs": [
+    "Pour les tableaux plus gros, les regroupements ou les statistiques, pandas économise beaucoup de code. read_csv gère le format français avec sep=\";\" et decimal=\",\" ; si vos montants contiennent des espaces pour les milliers, retirez-les d’abord ou exportez sans séparateur de milliers. Dans Python Editor, pandas se télécharge automatiquement au premier import, puis reste sur l’appareil. Cette première fois, il vous faut une connexion Internet. Plus de détails dans le guide [pandas sur iPad](guide:pandas-on-ipad)."
+   ],
+   "list": [
+    "pd.read_json lit du JSON dans un tableau de la même façon.",
+    "Pour quelques dizaines de lignes, le module csv suffit largement et ne demande aucun téléchargement."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"ventes.csv\", sep=\";\", decimal=\",\", encoding=\"utf-8-sig\")\n\nprint(df.head())\nprint(\"Average:\", round(df[\"Montant\"].mean(), 2))"
+  },
+  {
+   "h2": "Écrire des fichiers CSV et JSON",
+   "paragraphs": [
+    "L’écriture fonctionne dans l’autre sens : json.dump écrit des données dans un fichier ouvert, csv.writer écrit des lignes. Avec Python standard sur ordinateur, cela crée le fichier dans le dossier du programme.",
+    "Une limite à connaître : dans Python Editor, les fichiers écrits par votre programme ne sont pas enregistrés dans le dossier de votre projet. Ils n’existent qu’en mémoire pendant l’exécution. Pour garder un résultat, affichez-le et copiez le texte dans un fichier de votre projet. json.dumps et io.StringIO produisent le même texte que celui que vous écririez sinon dans un fichier :"
+   ],
+   "list": [
+    "ensure_ascii=False garde les accents lisibles au lieu d’écrire \\u00e9.",
+    "Pour un Excel français, écrivez avec csv.writer(f, delimiter=\";\")."
+   ],
+   "code": "import csv\nimport io\nimport json\n\nresult = {\"entries\": 3, \"average\": 43.0}\n\n# Sur un ordinateur : écrit result.json dans le dossier\n# with open(\"result.json\", \"w\", encoding=\"utf-8\") as f:\n#     json.dump(result, f, indent=2, ensure_ascii=False)\n\nprint(json.dumps(result, indent=2, ensure_ascii=False))\n\nbuffer = io.StringIO()\nwriter = csv.writer(buffer)\nwriter.writerow([\"name\", \"points\"])\nwriter.writerow([\"Ada\", 42])\nprint(buffer.getvalue())"
+  },
+  {
+   "h2": "Erreurs fréquentes à la lecture de fichiers",
+   "paragraphs": [
+    "Python Editor affiche chaque erreur avec son numéro de ligne et, en dessous, une courte explication en termes simples. Voici celles que vous verrez le plus avec des fichiers de données. Il y en a d’autres dans [les messages d’erreur Python expliqués](guide:python-errors-explained). Pour des idées de programmes à construire avec vos données, voir ces [projets Python pour débutants](guide:python-projects-for-beginners)."
+   ],
+   "table": {
+    "head": [
+     "Erreur",
+     "Signifie généralement"
+    ],
+    "rows": [
+     [
+      "FileNotFoundError",
+      "Le fichier n’est pas dans le dossier du programme, ou le nom diffère (data.CSV, data.csv.txt)"
+     ],
+     [
+      "KeyError",
+      "Un nom de colonne avec une faute de frappe, une espace en trop ou un BOM devant"
+     ],
+     [
+      "ValueError",
+      "float(\"1,5\") : une virgule décimale non convertie"
+     ],
+     [
+      "UnicodeDecodeError",
+      "Le fichier n’est pas en UTF-8, essayez encoding=\"cp1252\""
+     ],
+     [
+      "json.JSONDecodeError",
+      "Guillemets simples, virgule finale ou crochet manquant dans le JSON"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment lire un fichier CSV en Python ?",
+   "a": "Utilisez le module csv de la bibliothèque standard : ouvrez le fichier avec open(\"data.csv\", newline=\"\", encoding=\"utf-8\") dans un bloc with et passez-le à csv.reader pour obtenir des listes, ou à csv.DictReader pour des dictionnaires dont les clés viennent de l’en-tête."
+  },
+  {
+   "q": "Comment lire un fichier CSV avec des points-virgules ?",
+   "a": "Passez delimiter=\";\" à csv.reader ou csv.DictReader, ou sep=\";\" à pandas.read_csv. Les nombres au format français comme 1 234,56 doivent être convertis : retirez les espaces, remplacez la virgule par un point, puis utilisez float(), ou laissez pandas gérer la virgule avec decimal=\",\"."
+  },
+  {
+   "q": "Peut-on lire des fichiers CSV en Python sur iPhone ?",
+   "a": "Oui. Dans Python Editor, placez le fichier CSV à côté de votre script dans le même projet, et open(\"data.csv\") le lit, directement sur l’appareil et même hors ligne. Les modules csv et json font partie de la bibliothèque standard."
+  },
+  {
+   "q": "Quelle différence entre json.load et json.loads ?",
+   "a": "json.load lit du JSON depuis un fichier ouvert, json.loads analyse du JSON depuis une chaîne. Même chose pour json.dump (vers un fichier) et json.dumps (vers une chaîne)."
+  },
+  {
+   "q": "Mon programme peut-il enregistrer des fichiers dans Python Editor ?",
+   "a": "L’écriture fonctionne pendant l’exécution, mais les fichiers ne sont pas enregistrés dans le dossier de votre projet. Pour garder un résultat, affichez-le et copiez le texte dans un fichier de votre projet."
+  }
+ ]
+}

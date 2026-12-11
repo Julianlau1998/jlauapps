@@ -1,0 +1,187 @@
+{
+ "source": "calculate-vat",
+ "app": "mwst-rechner",
+ "slug": "calcular-iva",
+ "title": "Cómo calcular el IVA: sumar y quitar el IVA (fórmulas)",
+ "description": "Suma o quita el IVA con la fórmula correcta: bruto ÷ 1,21 para el 21 %, ÷ 1,10 para el 10 %. Ejemplos resueltos y el error típico de restar el 21 %.",
+ "h1": "Calcular el IVA: cómo sumarlo, cómo quitarlo y el error que casi todos cometen",
+ "intro": "Para sumar el IVA, multiplica el precio neto por 1 + el tipo: 100 € × 1,21 = 121 € con el tipo general del 21 %. Para quitar el IVA de un precio con IVA incluido, divide por el mismo factor: 121 € ÷ 1,21 = 100 € de base imponible, y la cuota de IVA es 21 €. No restes nunca el 21 % al precio final: te saldrían 95,59 € y eso está mal.\n\nLa Calculadora IVA para iPhone y iPad hace todo esto mientras escribes, para 32 países. En esta guía tienes las fórmulas para los tipos españoles del 21 %, 10 % y 4 %, ejemplos resueltos y los errores más frecuentes.",
+ "sections": [
+  {
+   "h2": "Las dos fórmulas que necesitas",
+   "paragraphs": [
+    "El neto (o base imponible) es el precio sin IVA; el bruto es el precio con IVA incluido. El tipo se escribe en decimal: el 21 % es 0,21, el 10 % es 0,10 y el 4 % es 0,04."
+   ],
+   "code": "Sumar IVA:   bruto = neto × (1 + tipo)\nQuitar IVA:  neto  = bruto ÷ (1 + tipo)\nCuota IVA:   IVA   = bruto × tipo ÷ (1 + tipo)",
+   "list": [
+    "21 %: bruto = neto × 1,21; neto = bruto ÷ 1,21; IVA = bruto × 21 ÷ 121",
+    "10 %: bruto = neto × 1,10; neto = bruto ÷ 1,10; IVA = bruto ÷ 11",
+    "4 %: bruto = neto × 1,04; neto = bruto ÷ 1,04; IVA = bruto ÷ 26"
+   ]
+  },
+  {
+   "h2": "Sumar el IVA: ejemplos",
+   "paragraphs": [
+    "Sumar el IVA es la dirección fácil: multiplicas el neto por 1 más el tipo, o calculas primero la cuota y se la sumas."
+   ],
+   "table": {
+    "head": [
+     "Precio neto",
+     "Tipo",
+     "Cuota de IVA",
+     "Precio con IVA"
+    ],
+    "rows": [
+     [
+      "100,00 €",
+      "21 %",
+      "21,00 €",
+      "121,00 €"
+     ],
+     [
+      "49,99 €",
+      "21 %",
+      "10,50 €",
+      "60,49 €"
+     ],
+     [
+      "60,00 €",
+      "10 %",
+      "6,00 €",
+      "66,00 €"
+     ],
+     [
+      "250,00 €",
+      "4 %",
+      "10,00 €",
+      "260,00 €"
+     ],
+     [
+      "40,00 €",
+      "10 %",
+      "4,00 €",
+      "44,00 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Quitar el IVA: ejemplos",
+   "paragraphs": [
+    "Si solo tienes el precio con IVA, por ejemplo el de un tique, divides. Redondea el neto al céntimo y calcula después la cuota como bruto menos neto: así las tres cifras siempre cuadran."
+   ],
+   "table": {
+    "head": [
+     "Precio con IVA",
+     "Tipo",
+     "Neto (bruto ÷ factor)",
+     "Cuota de IVA"
+    ],
+    "rows": [
+     [
+      "121,00 €",
+      "21 %",
+      "100,00 €",
+      "21,00 €"
+     ],
+     [
+      "50,00 €",
+      "21 %",
+      "41,32 €",
+      "8,68 €"
+     ],
+     [
+      "1.000,00 €",
+      "21 %",
+      "826,45 €",
+      "173,55 €"
+     ],
+     [
+      "66,00 €",
+      "10 %",
+      "60,00 €",
+      "6,00 €"
+     ],
+     [
+      "1.000,00 €",
+      "10 %",
+      "909,09 €",
+      "90,91 €"
+     ],
+     [
+      "25,00 €",
+      "4 %",
+      "24,04 €",
+      "0,96 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "El error típico: restar el porcentaje",
+   "paragraphs": [
+    "Mucha gente quita el IVA restando un 21 % al precio final. Está mal, porque el 21 % se calculó sobre el neto, no sobre el bruto. Con 121 € obtendrías 95,59 € de neto y 25,41 € de IVA, cuando lo correcto es 100 € y 21 €. La parte de IVA dentro de un precio final siempre es menor que el tipo: un 17,36 % al 21 %, un 9,09 % al 10 % y un 3,85 % al 4 %.",
+    "El error crece con el importe. En una factura de 1.000 € con IVA, restar el 21 % da 790 € de neto en lugar de 826,45 €: declararías 36,45 € menos de ingresos o te deducirías más IVA del que te corresponde."
+   ]
+  },
+  {
+   "h2": "Más errores que conviene evitar",
+   "paragraphs": [
+    "Estos son los fallos que aparecen una y otra vez en facturas y hojas de cálculo:"
+   ],
+   "list": [
+    "Usar el tipo equivocado. El pan, la leche, los huevos, la fruta, la verdura, el aceite de oliva y los libros van al 4 %; la carne, el pescado, el agua y la hostelería, al 10 %; los refrescos azucarados y la mayoría de productos y servicios, al 21 %.",
+    "Redondear cada línea por separado y luego sumar. El total puede desviarse unos céntimos; calcula el IVA de cada tipo sobre el total.",
+    "Mezclar precios netos y brutos en una misma factura. Pasa todo primero a neto y después suma el IVA de cada tipo.",
+    "Olvidar que los precios para consumidores llevan el IVA incluido, mientras que las tarifas entre empresas suelen ir sin IVA."
+   ]
+  },
+  {
+   "h2": "Averiguar el tipo a partir del neto y el bruto",
+   "paragraphs": [
+    "A veces conoces los dos precios y quieres comprobar qué tipo se aplicó. Divide el bruto entre el neto, resta 1 y multiplica por 100: 66 € ÷ 60 € = 1,10, así que el tipo es el 10 %. 260 € ÷ 250 € = 1,04, así que el 4 %. Si no sale un tipo redondo, probablemente uno de los precios está redondeado o lleva un descuento."
+   ]
+  },
+  {
+   "h2": "¿Qué tipo se aplica?",
+   "paragraphs": [
+    "A diciembre de 2026, España aplica el 21 % (general), el 10 % (reducido) y el 4 % (superreducido); algunas operaciones, como la mayoría de servicios sanitarios y educativos, están exentas. En Canarias no hay IVA sino IGIC, y en Ceuta y Melilla se aplica el IPSI. En la UE, los tipos generales van del 17 % de Luxemburgo al 27 % de Hungría; consulta nuestra tabla de [tipos de IVA en Europa](guide:vat-rates-europe). Si una factura tiene artículos con tipos distintos, mira cómo [desglosar una factura por tipo de IVA](guide:invoice-multiple-vat-rates).",
+    "En Estados Unidos no hay IVA: el impuesto sobre ventas (sales tax) se suma en caja y lo fijan estados y ciudades, pero la cuenta para sumarlo o quitarlo es la misma."
+   ]
+  },
+  {
+   "h2": "Calcula el IVA con la Calculadora IVA",
+   "paragraphs": [
+    "En la Calculadora IVA escribes un importe, neto, bruto, cuota de IVA o tipo, y todo lo demás aparece al instante. Los tipos de España, con el 21 %, 10 % y 4 %, y los de otros 31 países están a un toque, y puedes añadir tus propios tipos rápidos. La app redondea como una factura, así que neto más IVA da siempre exactamente el bruto.",
+    "Incluye herramientas útiles: averiguar el tipo a partir del neto y el bruto, calcular descuentos y descuentos por pronto pago, sumar facturas con varios tipos de IVA y guardar cálculos con notas. Tus números se quedan en tu dispositivo. Si vendes con PayPal, nuestra guía de [comisiones de PayPal](guide:paypal-fees-calculator) te ayuda con el resto del precio. El escaneo de tiques, el resumen de IVA por mes, trimestre y año, la exportación en PDF y CSV, los artículos ilimitados, los colores a tu gusto y la ausencia de anuncios forman parte de Calculadora IVA Pro.",
+    "Esta guía es información general, no asesoramiento fiscal."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo quito el 21 % de IVA a un precio?",
+   "a": "Divide el precio con IVA entre 1,21. Con 121 €, son 100 € de neto y 21 € de IVA. Al 21 %, la cuota es el 17,36 % del precio final."
+  },
+  {
+   "q": "¿Cómo sumo el 21 % de IVA?",
+   "a": "Multiplica el precio neto por 1,21. 100 € netos son 121 € con IVA, y la cuota es de 21 €."
+  },
+  {
+   "q": "¿Por qué está mal restar el 21 % al precio final?",
+   "a": "Porque el 21 % se refiere al neto. Restar un 21 % a 121 € da 95,59 €, pero el neto correcto es 100 €. Dentro de un precio con IVA al 21 %, el impuesto es el 17,36 %."
+  },
+  {
+   "q": "¿Cómo quito el IVA del 10 % o del 4 %?",
+   "a": "Divide el precio con IVA entre 1,10 o entre 1,04. 110 € al 10 % son 100 € de neto y 10 € de IVA. Para la cuota sola, divide el bruto entre 11 (al 10 %) o entre 26 (al 4 %)."
+  },
+  {
+   "q": "¿Cómo averiguo el tipo de IVA a partir de dos precios?",
+   "a": "Divide el bruto entre el neto, resta 1 y multiplica por 100. 66 € ÷ 60 € = 1,10, así que el tipo es el 10 %."
+  },
+  {
+   "q": "¿Qué app calcula el IVA rápido?",
+   "a": "La Calculadora IVA para iPhone y iPad suma o quita el IVA mientras escribes, con tipos para 32 países, facturas con varios tipos y una herramienta para averiguar el tipo. La calculadora es gratis."
+  }
+ ]
+}

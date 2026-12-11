@@ -1,0 +1,178 @@
+{
+ "source": "connect-postgresql-iphone",
+ "app": "dbeditor",
+ "slug": "connect-postgresql-iphone",
+ "title": "iPhoneからPostgreSQLに接続する方法",
+ "description": "iPhone・iPadからPostgreSQLに接続する方法。URLの形式、sslmode、Neon・AWS RDS・自前サーバーのファイアウォール設定、よくあるエラーを解説します。",
+ "h1": "iPhoneからPostgreSQLデータベースに接続する方法",
+ "intro": "iPhoneからPostgreSQLに接続するには、Postgresクライアントアプリと5つの値が必要です。ホスト、ポート（通常は5432）、データベース名、ユーザー名、パスワードで、postgresql://user:password@host:5432/database?sslmode=require のように1つのURLにまとめられていることもよくあります。サーバーはインターネットから到達できる必要があるため、ファイアウォールや許可リストでスマートフォンからの接続を許可し、接続にはTLSを使いましょう。\n\nDB Editor: SQLデータベースなら、URLをまるごと貼り付けるだけで接続でき、Neon、AWS RDS、Supabase、PlanetScale、Railway、DigitalOcean用のテンプレートもあります。このガイドでは、URLの構成、sslmodeの値、Neon・RDS・自前サーバーでファイアウォールに何を開けるか、よくあるエラーメッセージの意味を説明します（2026年12月時点）。",
+ "sections": [
+  {
+   "h2": "PostgreSQLの接続URL",
+   "paragraphs": [
+    "PostgreSQLのクライアントライブラリでは、URLを postgresql://[user[:password]@][host][:port][/dbname][?param=value&…] と定義しています。postgres:// でも構いません。パスワードに @、:、/ などの文字が含まれる場合はパーセントエンコードが必要です。方法は[データベースの接続文字列](guide:database-connection-string)のガイドで紹介しています。代表的な例は次のとおりです。"
+   ],
+   "code": "postgresql://user:password@host:5432/database?sslmode=require\n\n# Neon（プーリングあり）\npostgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require\n\n# AWS RDS\npostgresql://postgres:secret@mydb.abc123xyz.eu-central-1.rds.amazonaws.com:5432/postgres?sslmode=require\n\n# 自前のサーバー\npostgresql://app:secret@db.example.com:5432/shop?sslmode=require"
+  },
+  {
+   "h2": "sslmode：どの値を使うか",
+   "paragraphs": [
+    "sslmodeは、接続を暗号化するか、サーバー証明書を検証するかを決めます。libpqの既定値はpreferで、TLSを試しますが、使えなければ何も知らせずに暗号化なしの接続に切り替わります。インターネット経由ではrequire以上を使いましょう。"
+   ],
+   "table": {
+    "head": [
+     "sslmode",
+     "暗号化",
+     "証明書の検証",
+     "用途"
+    ],
+    "rows": [
+     [
+      "`disable`",
+      "なし",
+      "なし",
+      "ローカルでのテストのみ"
+     ],
+     [
+      "`prefer`",
+      "サーバーが対応していれば",
+      "なし",
+      "インターネット経由では避ける"
+     ],
+     [
+      "`require`",
+      "あり",
+      "なし",
+      "一般的な最低ライン"
+     ],
+     [
+      "`verify-ca`",
+      "あり",
+      "発行元のみ",
+      "ホスト名が一致しない場合"
+     ],
+     [
+      "`verify-full`",
+      "あり",
+      "発行元とホスト名",
+      "最も安全"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "verify-fullに必要な証明書",
+   "paragraphs": [
+    "検証するには、サーバー証明書に署名した認証局（CA）の証明書がクライアント側に必要です。Neonは一般に信頼された証明書を使っています。AWS RDSとSupabaseは独自のCAを使っているため、RDSではAWSからグローバル証明書バンドルを、Supabaseではプロジェクトのデータベース設定から証明書をダウンロードします。DB Editorでは、sslmode=requireのURLを貼り付けると「暗号化のみ」、verify-caまたはverify-fullなら「証明書を検証」が選ばれます。独自CAを使うサービス向けに、PEM形式のルート証明書を貼り付けることもできます。"
+   ]
+  },
+  {
+   "h2": "Neon",
+   "paragraphs": [
+    "Neonのコンソールで「Connect」をクリックし、ブランチ、データベース、ロールを選んで接続文字列をコピーします。ホストはep-で始まり、コネクションプーリングが有効なら-poolerが含まれます。クライアントアプリではそのままで問題ありません。Neonはすべての接続でTLSを必須としており、接続文字列にはsslmode=requireとchannel_binding=requireが含まれているので、そのまま貼り付けてください。既定では（無料プランでは常に）、コンピュートは5分間操作がないと休止し、次のクエリで数百ミリ秒以内に再開します。そのため、しばらく間が空いた後の最初の接続は少し時間がかかることがあります。"
+   ]
+  },
+  {
+   "h2": "AWS RDS",
+   "paragraphs": [
+    "エンドポイントとポートはインスタンスの「接続とセキュリティ」タブに、マスターユーザー名は「設定」にあります。スマートフォンから接続するには2つの条件が必要です。インスタンスが「パブリックアクセス可能」に設定されていること、そしてセキュリティグループにあなたのIPアドレスからポート5432へのインバウンドルールがあることです。スマートフォンのアドレスはWi-Fiとモバイル回線で変わるため、1つのIPに対するルールはすぐに使えなくなります。VPC内のサーバーを経由するSSHトンネルのほうが安定します。RDS for PostgreSQL 15以降ではrds.force_sslが既定でオンになっているため、暗号化されていない接続は拒否されます。"
+   ]
+  },
+  {
+   "h2": "自前のサーバー",
+   "paragraphs": [
+    "PostgreSQLをインストールした直後は、たいていlocalhostでしか待ち受けていません。接続できるかどうかは3か所で決まります。postgresql.confのlisten_addresses、pg_hba.confの該当する行、そしてポート5432を許可する必要があるファイアウォールです。listen_addressesやsslを変更したらPostgreSQLを再起動します。pg_hba.confの変更ならリロードで十分です。"
+   ],
+   "code": "# postgresql.conf\nlisten_addresses = '*'\nssl = on\n\n# pg_hba.conf: TLSのみ、このアドレスのみ、パスワードはSCRAM\n# TYPE    DATABASE  USER  ADDRESS          METHOD\nhostssl   shop      app   203.0.113.7/32   scram-sha-256",
+   "list": [
+    "アドレスはできるだけ狭く指定しましょう。0.0.0.0/0にするとポートがインターネット全体に開きます。",
+    "さらに安全なのは、Postgresはlocalhostのままにして[SSHトンネル](guide:ssh-tunnel-database)経由で接続する方法です。開けるのはポート22だけで済みます。"
+   ]
+  },
+  {
+   "h2": "よくあるエラーとその意味",
+   "table": {
+    "head": [
+     "メッセージ",
+     "よくある原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "could not translate host name",
+      "ホスト名の入力ミス、またはDNSが使えない",
+      "ホスト名をもう一度コピーし、ネットワークを確認する"
+     ],
+     [
+      "Connection refused",
+      "そのポートで何も待ち受けていない",
+      "ポート、listen_addresses、サーバーが起動しているかを確認する"
+     ],
+     [
+      "timeout",
+      "ファイアウォールやセキュリティグループが通信を破棄している",
+      "自分のIPを許可するか、SSHトンネルを使う"
+     ],
+     [
+      "no pg_hba.conf entry for host … SSL off",
+      "TLSがオフだが、サーバーはTLSを必須にしている",
+      "sslmode=requireを設定する"
+     ],
+     [
+      "no pg_hba.conf entry for host …",
+      "IP、ユーザー、データベースのいずれかが許可されていない",
+      "hostsslの行を追加してリロードする"
+     ],
+     [
+      "password authentication failed for user",
+      "ユーザー名かパスワードが違う",
+      "両方を確認し、特殊文字はパーセントエンコードする"
+     ],
+     [
+      "database … does not exist",
+      "データベース名が違う",
+      "サービスが示す名前を使う（例：neondb、postgres）"
+     ],
+     [
+      "too many clients already",
+      "接続数の上限に達している",
+      "サービスのプーラーを使う"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "DB Editorで接続する",
+   "paragraphs": [
+    "新しい接続を作成し、クラウドのテンプレートを選ぶか「URLから接続」を選んで接続文字列を貼り付けます。DB Editorがホスト、ポート、ユーザー、パスワード、データベース、sslmodeを読み取り、パスワードはキーチェーンに保存されます。保存先はiCloudキーチェーン、このデバイスのみ、接続のたびにFace IDの中から選べます。本番データベースには環境として「本番」を設定すると、DB Editorが赤い枠付きの読み取り専用で開きます。「接続をテスト」をタップすれば、問題があるときにわかりやすいメッセージが表示されます。",
+    "接続できたら、テーブルの閲覧、入力候補と実行計画付きのSQL実行、生成されるSQLをプレビューしながらの行の編集、ER図の確認ができます。鍵認証のSSHトンネル、接続数の無制限、グラフとダッシュボード、結果の書き出し、iCloud同期はDB Editor Proに含まれます。Supabaseをお使いなら、プーラーの詳細は[Supabaseのガイド](guide:supabase-on-iphone)をご覧ください。アプリを比べたいときは[SQLクライアントの比較](guide:best-sql-client-iphone)へどうぞ。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneからPostgreSQLに接続するには？",
+   "a": "DB EditorのようなPostgresクライアントをインストールし、接続URL（postgresql://user:password@host:5432/database?sslmode=require）を貼り付けるか各項目を入力します。サーバーのファイアウォールがスマートフォンからの接続を許可していることも確認してください。"
+  },
+  {
+   "q": "PostgreSQLの標準ポートは？",
+   "a": "5432です。DigitalOceanの25060やRailwayの独自のプロキシポートのように別のポートを使うサービスもあるので、ポートはサービスの画面からコピーしましょう。"
+  },
+  {
+   "q": "sslmodeはどれを使えばいいですか？",
+   "a": "最低でもrequireを使い、接続を暗号化しましょう。verify-fullは証明書とホスト名も検証します。AWS RDSやSupabaseでは、そのためにそれぞれのCA証明書が必要です。"
+  },
+  {
+   "q": "接続がタイムアウトするのはなぜですか？",
+   "a": "タイムアウトは、ほとんどの場合ファイアウォールやセキュリティグループが通信を破棄していることが原因です。現在のIPアドレスを許可するか、SSHトンネル経由で接続してください。"
+  },
+  {
+   "q": "「no pg_hba.conf entry for host」とはどういう意味ですか？",
+   "a": "あなたのアドレス、ユーザー、データベースの組み合わせを許可するルールがサーバーにないという意味です。メッセージの最後が「SSL off」なら、サーバーはTLSを必須にしているので、sslmode=requireを設定します。そうでなければ、pg_hba.confに該当するhostsslの行を追加してください。"
+  },
+  {
+   "q": "iPhoneからNeonを使えますか？",
+   "a": "使えます。Neonの「Connect」ダイアログから接続文字列をコピーし、DB Editorに貼り付けます。数分間アイドル状態が続くとコンピュートが休止するため、最初のクエリは少し時間がかかることがあります。"
+  }
+ ]
+}

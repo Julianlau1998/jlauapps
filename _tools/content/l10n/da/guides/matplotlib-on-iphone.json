@@ -1,0 +1,154 @@
+{
+ "source": "matplotlib-on-iphone",
+ "app": "python-editor",
+ "slug": "matplotlib-pa-iphone",
+ "title": "matplotlib på iPhone og iPad: Python-diagrammer offline",
+ "description": "Lav matplotlib-diagrammer på iPhone og iPad: linje, søjle, punkt, histogram, lagkage og subplots med labels, forklaringer og farver, også offline. Prøv eksemplerne.",
+ "h1": "matplotlib på iPhone og iPad: lav diagrammer med Python",
+ "intro": "matplotlib er det bibliotek, de fleste Python-diagrammer laves med, fra en hurtig kurve over målinger til et gitter af plots til en skoleopgave. Du behøver ikke en computer til det: Med en app, der kører Python på enheden, virker den samme kode på en iPhone eller iPad, også uden wifi.\n\nDenne guide gennemgår de diagramtyper, du bruger mest (linje, søjle, punkt, histogram og lagkage), viser, hvordan du tilføjer titler, aksetekster, forklaringer og farver, samler flere diagrammer i én figur og forklarer, hvorfor plt.show() er måden at se dit resultat på.",
+ "sections": [
+  {
+   "h2": "Sådan virker matplotlib på en iPhone",
+   "paragraphs": [
+    "matplotlib åbner normalt et vindue eller skriver en billedfil. På en telefon er der intet skrivebordsvindue, så en app må vise diagrammet for dig.",
+    "I Python Editor er numpy og matplotlib indbygget og virker offline. Når dit program kalder plt.show(), vises diagrammet som et billede direkte i konsollen, mellem de linjer, dit program udskriver. Diagrammer, du har lavet, men ikke vist eksplicit, vises til sidst i kørslen. Er du ny i at køre Python på telefonen, så start med [sådan kører du Python på iPhone og iPad](guide:run-python-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Et linjediagram med aksetekster og forklaring",
+   "paragraphs": [
+    "Et linjediagram er klassikeren til værdier, der ændrer sig over tid. Dette sammenligner middeltemperaturen i to byer over seks måneder."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nmonths = [\"jan\", \"feb\", \"mar\", \"apr\", \"maj\", \"jun\"]\nkobenhavn = [1, 1, 3, 7, 12, 15]\nrom = [8, 9, 12, 15, 19, 23]\n\nplt.plot(months, kobenhavn, marker=\"o\", color=\"tab:blue\", label=\"København\")\nplt.plot(months, rom, marker=\"o\", color=\"tab:orange\", linestyle=\"--\", label=\"Rom\")\nplt.title(\"Middeltemperatur\")\nplt.xlabel(\"Måned\")\nplt.ylabel(\"°C\")\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.show()",
+   "list": [
+    "label= giver en linje et navn, plt.legend() viser navnene i en boks.",
+    "color= tager navne som \"tab:blue\" eller \"red\" og hex-værdier som \"#C44E52\".",
+    "marker=\"o\" tegner en prik ved hver værdi, linestyle=\"--\" en stiplet linje.",
+    "alpha=0.3 gør gitterlinjerne lyse, så de ikke konkurrerer med data."
+   ]
+  },
+  {
+   "h2": "Søjlediagrammer til kategorier",
+   "paragraphs": [
+    "Når du sammenligner separate ting i stedet for en udvikling over tid, er søjler lettere at læse. plt.bar_label() skriver hver værdi oven på sin søjle. Til lange navne tegner plt.barh() søjlerne vandret."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nfruits = [\"Æbler\", \"Bananer\", \"Kirsebær\", \"Dadler\"]\nsold = [34, 27, 12, 8]\ncolors = [\"#4C72B0\", \"#DD8452\", \"#C44E52\", \"#8C613C\"]\n\nbars = plt.bar(fruits, sold, color=colors)\nplt.bar_label(bars)\nplt.title(\"Solgt frugt i denne uge\")\nplt.ylabel(\"Stk.\")\nplt.show()"
+  },
+  {
+   "h2": "Punktdiagrammer og en tendenslinje med numpy",
+   "paragraphs": [
+    "Et punktdiagram (scatter plot) viser, om to værdier hænger sammen. numpy laver her eksempeldata: 50 elever, hvor mange timer de har læst, og deres testresultat med lidt tilfældig variation. np.polyfit() lægger en ret linje gennem punkterne."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nhours = rng.uniform(0, 10, 50)\nscore = 40 + 5 * hours + rng.normal(0, 6, 50)\n\nplt.scatter(hours, score, c=score, cmap=\"viridis\", s=40)\nplt.colorbar(label=\"Point\")\n\nm, b = np.polyfit(hours, score, 1)\nx = np.linspace(0, 10, 100)\nplt.plot(x, m * x + b, color=\"black\", label=f\"Tendens: {m:.1f} point pr. time\")\n\nplt.xlabel(\"Timers læsning\")\nplt.ylabel(\"Testresultat\")\nplt.legend()\nplt.show()",
+   "list": [
+    "c=score farver hvert punkt efter dets værdi, cmap vælger farveskalaen.",
+    "s=40 sætter punkternes størrelse.",
+    "Det faste seed 42 giver dig de samme »tilfældige« data ved hver kørsel."
+   ]
+  },
+  {
+   "h2": "Histogrammer: hvordan værdier fordeler sig",
+   "paragraphs": [
+    "Et histogram tæller, hvor mange værdier der falder i hvert interval. bins bestemmer, hvor mange intervaller der er; prøv 10 og 40 for at se forskellen. Den stiplede linje markerer gennemsnittet."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\nheights = rng.normal(172, 8, 500)\n\nplt.hist(heights, bins=20, color=\"tab:green\", edgecolor=\"white\")\nplt.axvline(heights.mean(), color=\"black\", linestyle=\"--\",\n            label=f\"Gennemsnit: {heights.mean():.1f} cm\")\nplt.xlabel(\"Højde (cm)\")\nplt.ylabel(\"Antal personer\")\nplt.legend()\nplt.show()"
+  },
+  {
+   "h2": "Lagkagediagrammer",
+   "paragraphs": [
+    "Lagkagediagrammer viser dele af en helhed. De virker bedst med få stykker; med mere end fem eller seks er et søjlediagram som regel tydeligere. autopct skriver procenten ind i hvert stykke."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nlabels = [\"Husleje\", \"Mad\", \"Transport\", \"Fornøjelser\", \"Opsparing\"]\namounts = [6500, 3000, 1200, 1500, 2000]\n\nplt.pie(amounts, labels=labels, autopct=\"%1.0f%%\", startangle=90)\nplt.title(\"Månedsbudget (kr.)\")\nplt.axis(\"equal\")\nplt.show()"
+  },
+  {
+   "h2": "Flere diagrammer i én figur med subplots",
+   "paragraphs": [
+    "plt.subplots() laver et gitter af diagrammer. Hvert er et axes-objekt, du tegner på med de samme funktioner; titler og aksetekster bruger så set_title(), set_xlabel() og set_ylabel(). fig.tight_layout() sørger for, at teksterne ikke overlapper."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(7)\nx = np.linspace(0, 10, 200)\nfig, axes = plt.subplots(2, 2, figsize=(8, 6))\n\naxes[0, 0].plot(x, np.sin(x))\naxes[0, 0].set_title(\"Linje\")\n\naxes[0, 1].bar([\"A\", \"B\", \"C\"], [3, 7, 5], color=\"tab:purple\")\naxes[0, 1].set_title(\"Søjle\")\n\naxes[1, 0].scatter(x, np.cos(x) + rng.normal(0, 0.1, x.size), s=8)\naxes[1, 0].set_title(\"Punkter\")\n\naxes[1, 1].hist(rng.normal(size=1000), bins=30)\naxes[1, 1].set_title(\"Histogram\")\n\nfig.tight_layout()\nplt.show()"
+  },
+  {
+   "h2": "Vis i stedet for at gemme",
+   "paragraphs": [
+    "På en computer slutter mange vejledninger med plt.savefig(\"chart.png\"). I Python Editor bliver filer, som et program skriver, i hukommelsen under kørslen og gemmes ikke tilbage i din mappe. Så plt.savefig() efterlader ikke et billede, du kan finde bagefter. Brug plt.show() i stedet: Diagrammet vises i konsollen.",
+    "Indlæsning af data virker den anden vej: Dit program kører i sin fils mappe, så det kan åbne en CSV- eller JSON-fil ved siden af og plotte indholdet. Hvordan du læser de filer, står i [læs CSV- og JSON-filer i Python](guide:python-read-csv-json), og til større tabeller er der [pandas på iPad](guide:pandas-on-ipad). Det her er de funktioner, du bruger mest:"
+   ],
+   "table": {
+    "head": [
+     "Funktion",
+     "Hvad den gør"
+    ],
+    "rows": [
+     [
+      "plt.plot(x, y)",
+      "Linjediagram"
+     ],
+     [
+      "plt.bar(names, values) / plt.barh(...)",
+      "Lodrette / vandrette søjler"
+     ],
+     [
+      "plt.scatter(x, y)",
+      "Punktdiagram"
+     ],
+     [
+      "plt.hist(values, bins=20)",
+      "Histogram"
+     ],
+     [
+      "plt.pie(values, labels=...)",
+      "Lagkagediagram"
+     ],
+     [
+      "plt.title(), plt.xlabel(), plt.ylabel()",
+      "Titel og aksetekster"
+     ],
+     [
+      "plt.legend()",
+      "Boks med navnene fra label="
+     ],
+     [
+      "plt.subplots(rows, cols)",
+      "Flere diagrammer i én figur"
+     ],
+     [
+      "plt.show()",
+      "Viser diagrammet i konsollen"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tips til at plotte på en touchskærm",
+   "paragraphs": [
+    "Python Editor foreslår navne, mens du skriver, også til numpy og matplotlib, og lukker parenteser og anførselstegn for dig. Det hjælper med alle nøgleordsargumenterne i et plot-kald. Vil du forklare dine diagrammer trin for trin, kan du med en [Jupyter-notebook på iPad](guide:jupyter-notebook-on-ipad) køre én celle ad gangen og holde hvert diagram ved siden af sin kode. De indbyggede eksempler har også et med data og plots, du kan starte fra: menuen New › Examples… eller Browse Examples."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Virker matplotlib på iPhone?",
+   "a": "Ja. I Python Editor er matplotlib og numpy indbygget. plt.show() sætter diagrammet ind i konsollen som et billede."
+  },
+  {
+   "q": "Skal jeg have internetforbindelse for at lave diagrammer?",
+   "a": "Nej. numpy og matplotlib virker offline i Python Editor. Kun andre pakker som pandas hentes én gang, første gang du importerer dem."
+  },
+  {
+   "q": "Hvorfor laver plt.savefig() ikke en fil?",
+   "a": "I Python Editor bliver filer, som et program skriver, i hukommelsen under kørslen og gemmes ikke i din mappe. Brug plt.show() for at se diagrammet i konsollen."
+  },
+  {
+   "q": "Hvad hvis jeg glemmer plt.show()?",
+   "a": "Diagrammer, du har lavet, men ikke vist, vises alligevel til sidst i kørslen. Kalder du selv plt.show(), bestemmer du, hvor i outputtet et diagram vises."
+  },
+  {
+   "q": "Kan jeg lave flere diagrammer på én gang?",
+   "a": "Ja. Brug plt.subplots() til et gitter i én figur, eller kald plt.show() efter hvert diagram for at få flere billeder efter hinanden."
+  },
+  {
+   "q": "Er det gratis?",
+   "a": "Ja. Det er gratis at køre Python, numpy, matplotlib, andre pakker og notebooks i Python Editor. Pro tilføjer bekvemmeligheder som en AI-assistent, iCloud-synk og ingen reklamer, som månedligt eller årligt abonnement."
+  }
+ ]
+}

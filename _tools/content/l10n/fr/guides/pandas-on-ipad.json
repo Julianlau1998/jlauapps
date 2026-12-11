@@ -1,0 +1,139 @@
+{
+ "source": "pandas-on-ipad",
+ "app": "python-editor",
+ "slug": "pandas-ipad-iphone",
+ "title": "pandas sur iPad et iPhone : analyse de données en Python",
+ "description": "Utilisez pandas et numpy sur iPad et iPhone : lire un CSV, l’examiner avec head et describe, filtrer, grouper, trier et tracer avec matplotlib. À vous de jouer.",
+ "h1": "pandas sur iPad et iPhone : analyser des données avec Python",
+ "intro": "pandas est la bibliothèque que la plupart des gens utilisent pour analyser des données en Python : tableaux, filtres, sommes par groupe et graphiques rapides. Vous ne pouvez pas l’installer avec pip sur iPad, mais vous pouvez l’utiliser dans une app qui exécute Python sur l’appareil et charge pandas pour vous.\n\nCe guide montre comment pandas arrive sur votre iPad ou iPhone, puis déroule une petite analyse d’un fichier de dépenses : le lire, l’examiner, filtrer, grouper, trier et tracer un graphique.",
+ "sections": [
+  {
+   "h2": "Pourquoi il n’y a pas de pip sur iPad, et comment pandas y arrive quand même",
+   "paragraphs": [
+    "iOS et iPadOS ne permettent pas aux apps d’installer des programmes comme pip le fait sur ordinateur. Les apps qui exécutent Python embarquent donc leur propre interpréteur et une collection fixe de paquets compilés pour lui.",
+    "Python Editor exécute Python 3 sur l’appareil grâce à Pyodide. numpy et matplotlib sont inclus et fonctionnent hors ligne. pandas, scipy, sympy et les autres paquets de la collection Pyodide se téléchargent automatiquement la première fois qu’un programme les importe, puis restent sur l’appareil. Il vous faut donc une connexion une seule fois, ensuite pandas fonctionne aussi hors ligne. Tous les paquets de PyPI ne sont pas dans cette collection, et il n’y a pas de pip pour en ajouter d’autres."
+   ]
+  },
+  {
+   "h2": "Placez un fichier CSV à côté de votre script",
+   "paragraphs": [
+    "Dans Python Editor, chaque dossier est un projet, et un programme s’exécute dans le dossier de son fichier. Créez un projet avec deux fichiers : analysis.py pour le code et expenses.csv avec le contenu ci-dessous. Vous pouvez aussi ouvrir un dossier de l’app Fichiers ou d’iCloud Drive là où il se trouve."
+   ],
+   "code": "date,category,amount\n2026-11-02,Groceries,54.20\n2026-11-03,Transport,12.50\n2026-11-05,Eating out,28.90\n2026-11-08,Groceries,61.75\n2026-11-12,Books,19.99\n2026-11-15,Transport,12.50\n2026-11-18,Groceries,47.30\n2026-11-21,Eating out,35.40\n2026-11-25,Books,24.00\n2026-11-28,Groceries,58.10"
+  },
+  {
+   "h2": "Lire et examiner les données",
+   "paragraphs": [
+    "read_csv transforme le fichier en DataFrame, le tableau de pandas. parse_dates fait de la colonne date de vraies dates plutôt que du texte. Avant toute analyse, jetez un œil : head() affiche les premières lignes, info() les colonnes et leurs types, describe() des statistiques rapides sur les nombres."
+   ],
+   "list": [
+    "Au premier lancement avec pandas, l’app indique que le paquet se charge ; les fois suivantes, tout démarre immédiatement.",
+    "info() affiche son résultat elle-même, pas besoin de print().",
+    "describe() donne le nombre, la moyenne, l’écart type, le minimum, les quartiles et le maximum de la colonne amount."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\nprint(df.head())\nprint()\ndf.info()\nprint()\nprint(df.describe())"
+  },
+  {
+   "h2": "Filtrer et trier",
+   "paragraphs": [
+    "Une condition entre crochets ne garde que les lignes où elle est vraie. Combinez les conditions avec & (et) ou | (ou), chacune entre parenthèses. sort_values trie selon une colonne."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ngroceries = df[df[\"category\"] == \"Groceries\"]\nprint(groceries)\n\nbig = df[(df[\"amount\"] > 30) & (df[\"date\"].dt.day > 15)]\nprint(big)\n\nprint(df.sort_values(\"amount\", ascending=False).head(3))"
+  },
+  {
+   "h2": "Grouper et résumer",
+   "paragraphs": [
+    "C’est avec groupby que pandas fait gagner le plus de temps : une ligne suffit pour obtenir le total, la moyenne ou le nombre par catégorie. agg calcule plusieurs valeurs d’un coup."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values(ascending=False)\nprint(totals)\n\nsummary = df.groupby(\"category\")[\"amount\"].agg([\"count\", \"mean\", \"max\"])\nprint(summary.round(2))\n\nprint(\"Total:\", round(df[\"amount\"].sum(), 2))\nprint(\"Share of groceries:\", f\"{totals['Groceries'] / totals.sum():.0%}\")"
+  },
+  {
+   "h2": "Tracer un graphique avec matplotlib",
+   "paragraphs": [
+    "pandas dessine avec matplotlib, inclus dans Python Editor. plt.show() place le graphique sous forme d’image dans la console, et les graphiques non affichés explicitement apparaissent à la fin de l’exécution. D’autres types de graphiques sont présentés dans le guide [matplotlib sur iPhone](guide:matplotlib-on-iphone)."
+   ],
+   "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Expenses in November\")\nplt.xlabel(\"Euro\")\nplt.tight_layout()\nplt.show()"
+  },
+  {
+   "h2": "Enregistrer les résultats",
+   "paragraphs": [
+    "Sur ordinateur, vous écririez le résultat avec df.to_csv(\"result.csv\"). Dans Python Editor, cela fonctionne sans erreur, mais le fichier n’existe qu’en mémoire pendant l’exécution du programme. Il n’est pas enregistré dans le dossier de votre projet. Pour conserver un résultat, affichez-le au format CSV et copiez-le depuis la console dans un nouveau fichier :"
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\")\ntotals = df.groupby(\"category\", as_index=False)[\"amount\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
+  },
+  {
+   "h2": "pandas dans un notebook Jupyter",
+   "paragraphs": [
+    "L’analyse de données se fait souvent pas à pas : on charge une fois, puis on teste une question après l’autre. Dans un notebook, les cellules s’exécutent une par une et partagent leurs variables, les données restent donc chargées entre elles. Python Editor ouvre et écrit des fichiers .ipynb ; les DataFrames s’y affichent en tableaux de texte simples, pas en tableaux HTML mis en forme comme dans Jupyter sur ordinateur. Plus de détails dans le guide [notebooks Jupyter sur iPad](guide:jupyter-notebook-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Les commandes les plus utiles",
+   "paragraphs": [
+    "Un petit récapitulatif à garder sous la main. Pour lire d’autres formats comme JSON, voir [lire des fichiers CSV et JSON en Python](guide:python-read-csv-json)."
+   ],
+   "table": {
+    "head": [
+     "Commande",
+     "Ce qu’elle fait"
+    ],
+    "rows": [
+     [
+      "pd.read_csv(\"file.csv\")",
+      "Lit un fichier CSV dans un DataFrame"
+     ],
+     [
+      "df.head(n)",
+      "Affiche les n premières lignes (5 par défaut)"
+     ],
+     [
+      "df.info()",
+      "Liste les colonnes, les types et les valeurs manquantes"
+     ],
+     [
+      "df.describe()",
+      "Statistiques sur les colonnes numériques"
+     ],
+     [
+      "df[df[\"col\"] > 10]",
+      "Ne garde que les lignes correspondantes"
+     ],
+     [
+      "df.sort_values(\"col\")",
+      "Trie selon une colonne"
+     ],
+     [
+      "df.groupby(\"col\")[\"x\"].sum()",
+      "Total de x pour chaque valeur de col"
+     ],
+     [
+      "df[\"col\"].value_counts()",
+      "Nombre d’occurrences de chaque valeur"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on utiliser pandas sur iPad ?",
+   "a": "Oui. Dans Python Editor, pandas se télécharge la première fois que votre programme l’importe, puis reste sur l’appareil. Ensuite, vous l’utilisez comme sur ordinateur, même hors ligne."
+  },
+  {
+   "q": "Peut-on installer des paquets avec pip sur iPad ou iPhone ?",
+   "a": "Non. Les apps iPadOS ne peuvent pas exécuter pip. Python Editor charge à la place les paquets de la collection Pyodide (par exemple pandas, scipy et sympy) automatiquement au premier import. Les paquets hors de cette collection ne sont pas disponibles."
+  },
+  {
+   "q": "Faut-il Internet pour pandas ?",
+   "a": "Une seule fois, quand pandas se télécharge au premier import. numpy et matplotlib sont inclus et fonctionnent hors ligne dès le départ."
+  },
+  {
+   "q": "Pourquoi le fichier créé avec df.to_csv n’est-il pas dans le projet ?",
+   "a": "Dans Python Editor, les fichiers qu’un programme écrit restent en mémoire pendant l’exécution et ne sont pas enregistrés dans le dossier. Affichez plutôt le résultat avec print(df.to_csv(index=False)) et copiez-le dans un fichier."
+  },
+  {
+   "q": "pandas est-il gratuit dans Python Editor ?",
+   "a": "Oui. Exécuter du Python, les paquets comme pandas, les notebooks et les projets sont gratuits. Pro est un abonnement pour des extras comme l’assistant IA, la synchronisation iCloud et la suppression de la publicité."
+  }
+ ]
+}

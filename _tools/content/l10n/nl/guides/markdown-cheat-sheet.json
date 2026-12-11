@@ -1,0 +1,205 @@
+{
+ "source": "markdown-cheat-sheet",
+ "app": "markdown-editor",
+ "slug": "markdown-cheatsheet",
+ "title": "Markdown-cheatsheet: alle syntax in één overzicht",
+ "description": "Markdown-cheatsheet: koppen, vet, cursief, links, afbeeldingen, lijsten, code en citaten, plus GFM-tabellen, takenlijsten en doorhalen. Handig om te bewaren.",
+ "h1": "Markdown-cheatsheet: alle syntax in één overzicht",
+ "intro": "Met Markdown maak je van platte tekst een opgemaakt document, met maar een handvol tekens. Deze cheatsheet zet de syntax in twee groepen: de kern die elke CommonMark-compatibele renderer begrijpt, en de uitbreidingen uit GitHub Flavored Markdown (GFM) die de meeste moderne editors ook ondersteunen.\n\nWordt een stukje syntax in jouw app niet weergegeven? Kijk dan eerst bij welke groep het hoort. Tabellen, takenlijsten en doorhalen horen niet bij CommonMark zelf.",
+ "sections": [
+  {
+   "h2": "CommonMark: de kernsyntax",
+   "paragraphs": [
+    "Koppen hebben een spatie na de hekjes nodig: # Titel is een kop, #Titel niet. Gebruik sterretjes voor nadruk midden in een woord: ont*zettend*leuk is in het midden cursief, terwijl underscores in woorden zoals snake_case_naam met rust worden gelaten."
+   ],
+   "table": {
+    "head": [
+     "Element",
+     "Syntax",
+     "Alternatief"
+    ],
+    "rows": [
+     [
+      "Kop 1 t/m 6",
+      "`# Kop`",
+      "`###### Kop`"
+     ],
+     [
+      "Vet",
+      "`**vet**`",
+      "`__vet__`"
+     ],
+     [
+      "Cursief",
+      "`*cursief*`",
+      "`_cursief_`"
+     ],
+     [
+      "Vet en cursief",
+      "`***vet cursief***`",
+      "`___vet cursief___`"
+     ],
+     [
+      "Inline code",
+      "`code` (één backtick aan elke kant)",
+      "gebruik twee backticks als de code er zelf een bevat"
+     ],
+     [
+      "Link",
+      "`[tekst](https://example.com)`",
+      "`[tekst](https://example.com \"Titel\")`"
+     ],
+     [
+      "Referentielink",
+      "`[tekst][1]`",
+      "`[1]: https://example.com`"
+     ],
+     [
+      "Afbeelding",
+      "`![Alt-tekst](afbeelding.png)`",
+      "`![Alt-tekst](afbeelding.png \"Titel\")`"
+     ],
+     [
+      "Autolink",
+      "`<https://example.com>`",
+      "geen"
+     ],
+     [
+      "Citaat",
+      "`> Citaat`",
+      "`>> genest citaat`"
+     ],
+     [
+      "Opsomming",
+      "`- Item`",
+      "`* Item`"
+     ],
+     [
+      "Genummerde lijst",
+      "`1. Item`",
+      "`1) Item`"
+     ],
+     [
+      "Horizontale lijn",
+      "`---`",
+      "`***`"
+     ],
+     [
+      "Harde regelafbreking",
+      "twee spaties aan het eind van de regel",
+      "een backslash aan het eind van de regel"
+     ],
+     [
+      "Teken escapen",
+      "`\\*niet cursief\\*`",
+      "werkt voor alle ASCII-leestekens"
+     ],
+     [
+      "Ingesprongen codeblok",
+      "elke regel vier spaties laten inspringen",
+      "liever omheinde codeblokken gebruiken"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Uitbreidingen van GitHub Flavored Markdown",
+   "paragraphs": [
+    "GFM is een uitbreiding van CommonMark. GitHub, veel statische sitegenerators en de meeste Markdown-editors ondersteunen deze extra’s. Voetnoten werken op GitHub en in veel editors, maar staan niet in de GFM-specificatie, dus de ondersteuning verschilt. Voor tabellen gelden meer regels dan in één rij passen. Uitlijning, | escapen en regeleinden lees je in [tabellen maken in Markdown](guide:markdown-tables)."
+   ],
+   "table": {
+    "head": [
+     "Element",
+     "Syntax",
+     "Opmerking"
+    ],
+    "rows": [
+     [
+      "Tabel",
+      "`| A | B |`",
+      "kopregel, dan een regel als | --- | --- |"
+     ],
+     [
+      "Takenlijst",
+      "`- [ ] open`",
+      "`- [x] klaar`"
+     ],
+     [
+      "Doorhalen",
+      "`~~tekst~~`",
+      "GFM accepteert ook één tilde"
+     ],
+     [
+      "Autolink voor kale URL",
+      "`www.example.com`",
+      "`https://example.com`"
+     ],
+     [
+      "Voetnoot (GitHub, niet in de GFM-spec)",
+      "`Tekst[^1]`",
+      "`[^1]: De noot.`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Codeblokken",
+   "paragraphs": [
+    "Voor code over meerdere regels zet je drie backticks op een eigen regel vóór en na de code. Het woord na de openende backticks is de taal; veel renderers gebruiken dat voor syntax highlighting. Drie tildes (~~~) werken hetzelfde."
+   ],
+   "code": "```python\ndef groet(naam):\n    return f\"Hallo, {naam}\"\n```"
+  },
+  {
+   "h2": "Geneste lijsten en takenlijsten",
+   "paragraphs": [
+    "Een genest item moet inspringen tot waar de tekst van het bovenliggende item begint: twee spaties onder - Item, drie onder 1. Item. De nummers in een genummerde lijst hoeven niet op te lopen; de renderer telt vanaf het eerste nummer."
+   ],
+   "code": "- Fruit\n  - Appel\n  - Peer\n1. Eerste stap\n   1. Tussenstap\n\n- [x] Concept schrijven\n- [ ] Nalezen"
+  },
+  {
+   "h2": "Alternatieve koppen",
+   "paragraphs": [
+    "CommonMark accepteert ook ‘setext’-koppen, onderstreept met isgelijktekens of streepjes. Die bestaan alleen voor niveau 1 en 2."
+   ],
+   "code": "Kop 1\n=====\n\nKop 2\n-----"
+  },
+  {
+   "h2": "Veelgemaakte fouten",
+   "list": [
+    "--- direct onder een regel tekst maakt van die regel een kop. Laat een lege regel boven een horizontale lijn.",
+    "Een enkele regelafbreking binnen een alinea wordt als spatie weergegeven. Eindig de regel met twee spaties of een backslash, of laat een lege regel voor een nieuwe alinea.",
+    "Laat een lege regel tussen blokken zoals alinea’s, lijsten, tabellen en codeblokken. Dat is altijd geldig en voorkomt verrassingen in strengere renderers.",
+    "CommonMark staat ruwe HTML toe, maar veel apps en sites filteren die om veiligheidsredenen.",
+    "Wil je een letterlijke *, _, # of [ tonen, zet er dan een backslash voor."
+   ]
+  },
+  {
+   "h2": "Het resultaat zien terwijl je schrijft",
+   "paragraphs": [
+    "Markdown Editor markeert koppen, vet, cursief, code, links, lijsten en citaten terwijl je typt, en de opmaakbalk boven het toetsenbord voegt met één tik koppen, lijsten, checklists, links, code, citaten, tabellen en afbeeldingen in. Een tik op het oog opent de preview met tabellen, checklists, geneste lijsten, codeblokken en afbeeldingen; op de iPad staan tekst en preview naast elkaar (meer in [Markdown schrijven op iPhone en iPad](guide:markdown-on-iphone)). Met Markdown Editor Pro exporteer je een document als opgemaakte PDF of HTML."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hoe maak ik tekst vet en cursief in Markdown?",
+   "a": "Gebruik **vet** voor vet, *cursief* voor cursief en ***tekst*** voor allebei. Underscores (__vet__, _cursief_) werken ook, maar niet midden in woorden."
+  },
+  {
+   "q": "Wat is het verschil tussen CommonMark en GitHub Flavored Markdown?",
+   "a": "CommonMark is een precieze specificatie van de kernsyntax van Markdown. GitHub Flavored Markdown bouwt daarop voort en voegt tabellen, takenlijsten, doorhalen en autolinks voor kale URL’s toe."
+  },
+  {
+   "q": "Hoe begin ik een nieuwe regel zonder nieuwe alinea?",
+   "a": "Eindig de regel met twee spaties of met een backslash. Een gewone regelafbreking wordt als spatie weergegeven en een lege regel begint een nieuwe alinea."
+  },
+  {
+   "q": "Hoe onderstreep ik tekst in Markdown?",
+   "a": "Markdown heeft geen syntax voor onderstrepen; _tekst_ is cursief, niet onderstreept. Waar HTML is toegestaan, werkt <u>tekst</u>. Onderstreepte tekst wordt bovendien snel voor een link aangezien, dus vet is meestal de betere keuze."
+  },
+  {
+   "q": "Hoe schrijf ik een opmerking in Markdown?",
+   "a": "Markdown heeft geen eigen syntax voor opmerkingen. Waar HTML is toegestaan, verbergt <!-- opmerking --> de tekst in de uitvoer. Een gangbare omweg zonder HTML is een ongebruikte linkreferentie zoals [//]: # (opmerking)."
+  }
+ ]
+}

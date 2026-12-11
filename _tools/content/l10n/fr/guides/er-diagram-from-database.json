@@ -1,0 +1,134 @@
+{
+ "source": "er-diagram-from-database",
+ "app": "dbeditor",
+ "slug": "diagramme-er-base-de-donnees",
+ "title": "Diagramme ER d’une base de données : le créer et le lire",
+ "description": "Ce que montre un diagramme ER (tables, clés, relations, cardinalités), comment le générer depuis PostgreSQL, MySQL ou SQLite et comment bien le lire.",
+ "h1": "Diagramme ER : le générer depuis votre base existante et bien le lire",
+ "intro": "Un diagramme ER (diagramme entité-association, ou entité-relation) représente les tables d’une base de données sous forme de boîtes, leurs colonnes avec clés primaires et étrangères, et des traits pour les relations entre elles. Les extrémités des traits indiquent la cardinalité, par exemple un client a zéro ou plusieurs commandes. Pour une base existante, inutile de le dessiner : un outil lit les clés étrangères dans le schéma et met le diagramme en page pour vous.\n\nDB Editor: Base de données SQL le fait sur iPhone, iPad et Mac pour PostgreSQL, MySQL, MariaDB et SQLite. Ce guide explique la notation, montre comment extraire les relations de chaque base en SQL et comment lire le résultat sans deviner.",
+ "sections": [
+  {
+   "h2": "Ce que montre un diagramme ER",
+   "paragraphs": [
+    "Les diagrammes ER viennent de la modélisation des données, où ils décrivent des entités (des choses comme des clients ou des produits), leurs attributs et les relations entre elles. Pour une base relationnelle, la correspondance est directe : chaque entité est une table, chaque attribut une colonne. En France, on les connaît aussi sous le nom de MCD, issu de la méthode Merise."
+   ],
+   "list": [
+    "Tables : une boîte par table, avec le nom de la table en en-tête.",
+    "Colonnes : listées dans la boîte, souvent avec leur type de données.",
+    "Clé primaire (PK) : la ou les colonnes qui identifient une ligne, en général id. DB Editor les marque d’un symbole de clé.",
+    "Clé étrangère (FK) : une colonne qui pointe vers la clé primaire d’une autre table, comme orders.customer_id.",
+    "Relations : des traits entre les tables, tracés à partir de chaque clé étrangère.",
+    "Cardinalité : des symboles aux extrémités des traits qui indiquent combien de lignes de chaque côté peuvent être reliées."
+   ]
+  },
+  {
+   "h2": "Cardinalités et notation « patte de corbeau »",
+   "paragraphs": [
+    "La notation la plus courante pour les diagrammes de bases de données est la patte de corbeau (crow’s foot). Chaque extrémité de trait porte deux marques : celle de l’intérieur donne le minimum, celle de l’extérieur le maximum. Une barre signifie un, un cercle zéro, et la patte à trois branches plusieurs. Un cercle suivi d’une patte de corbeau se lit donc zéro ou plusieurs.",
+    "Le caractère facultatif d’un côté dépend de la colonne de clé étrangère : si elle accepte NULL, une ligne peut exister sans partenaire, et la relation est facultative."
+   ],
+   "table": {
+    "head": [
+     "Relation",
+     "Exemple",
+     "Comment elle est construite"
+    ],
+    "rows": [
+     [
+      "Un à un (1:1)",
+      "user et user_profile",
+      "Clé étrangère avec contrainte UNIQUE, ou clé primaire qui est aussi clé étrangère"
+     ],
+     [
+      "Un à plusieurs (1:n)",
+      "customer et orders",
+      "Clé étrangère du côté « plusieurs » : orders.customer_id"
+     ],
+     [
+      "Plusieurs à plusieurs (n:m)",
+      "orders et products",
+      "Table de liaison order_items avec deux clés étrangères"
+     ],
+     [
+      "Facultative",
+      "commande sans commercial",
+      "La colonne de clé étrangère accepte NULL"
+     ],
+     [
+      "Obligatoire",
+      "une ligne de commande sans commande est impossible",
+      "La colonne de clé étrangère est NOT NULL"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Un petit exemple en Mermaid",
+   "paragraphs": [
+    "Si vous voulez esquisser un diagramme à la main, pour un README ou une discussion de conception, Mermaid est un format texte pratique que GitHub et de nombreux éditeurs Markdown affichent sous forme de diagramme. Ici, un client passe zéro ou plusieurs commandes, chaque commande a au moins une ligne, et un produit peut apparaître dans zéro ou plusieurs lignes de commande. La table de liaison order_items résout la relation plusieurs à plusieurs entre commandes et produits."
+   ],
+   "code": "erDiagram\n    CUSTOMERS ||--o{ ORDERS : passe\n    ORDERS ||--|{ ORDER_ITEMS : contient\n    PRODUCTS ||--o{ ORDER_ITEMS : \"apparaît dans\"\n    CUSTOMERS {\n        int id PK\n        text email\n    }\n    ORDERS {\n        int id PK\n        int customer_id FK\n        numeric total\n    }"
+  },
+  {
+   "h2": "Comment lire un diagramme ER",
+   "paragraphs": [
+    "Un diagramme de 40 tables impressionne au premier abord. Le lire dans un ordre fixe aide :"
+   ],
+   "list": [
+    "Commencez par la table centrale, en général celle qui a le plus de traits, comme users, customers ou orders.",
+    "Suivez un trait à la fois et lisez-le dans les deux sens : un client a plusieurs commandes, chaque commande appartient à exactement un client.",
+    "Regardez la marque intérieure : un cercle signifie facultatif, attendez-vous donc à des valeurs NULL et utilisez un LEFT JOIN quand vous interrogez à travers cette relation.",
+    "Repérez les tables de liaison : de petites tables avec deux clés étrangères et presque rien d’autre représentent une relation plusieurs à plusieurs.",
+    "Cherchez les tables sans traits. Ce sont soit des tables de référence, soit des journaux, soit des tables dont les relations n’ont jamais été déclarées comme clés étrangères."
+   ]
+  },
+  {
+   "h2": "Générer le diagramme depuis une base existante",
+   "paragraphs": [
+    "Tous les outils de diagramme, DB Editor compris, construisent les traits à partir des contraintes de clés étrangères du schéma. Vous pouvez les lister vous-même avec ces requêtes, ce qui permet aussi de vérifier ce qu’un outil va dessiner. La requête PostgreSQL passe par le catalogue système, car information_schema ne montre que les contraintes des tables dont votre rôle est propriétaire ou sur lesquelles il a un autre droit que SELECT."
+   ],
+   "code": "-- PostgreSQL : toutes les clés étrangères avec leur définition\nSELECT conrelid::regclass  AS table_name,\n       confrelid::regclass AS referenced_table,\n       pg_get_constraintdef(oid) AS definition\nFROM pg_constraint\nWHERE contype = 'f'\nORDER BY 1;\n\n-- MySQL et MariaDB : clés étrangères de la base courante\nSELECT table_name, column_name,\n       referenced_table_name, referenced_column_name\nFROM information_schema.key_column_usage\nWHERE table_schema = DATABASE()\n  AND referenced_table_name IS NOT NULL\nORDER BY table_name;\n\n-- SQLite 3.16+ : clés étrangères de chaque table\nSELECT m.name AS table_name,\n       f.\"from\" AS column_name,\n       f.\"table\" AS referenced_table,\n       f.\"to\" AS referenced_column\nFROM sqlite_master AS m\nJOIN pragma_foreign_key_list(m.name) AS f\nWHERE m.type = 'table';"
+  },
+  {
+   "h2": "Quand les relations manquent",
+   "paragraphs": [
+    "Si le diagramme montre des boîtes sans traits, la base n’a probablement aucune contrainte de clé étrangère. Certains ORM et frameworks ne gardent les relations que dans le code de l’application, les tables MySQL sous l’ancien moteur MyISAM ne peuvent pas stocker de clés étrangères, et certaines équipes s’en passent volontairement. Dans SQLite, les contraintes sont stockées et dessinées, mais elles ne sont appliquées que si une connexion exécute PRAGMA foreign_keys = ON : les données peuvent donc contenir des références cassées.",
+    "Pour obtenir les traits, ajoutez les contraintes manquantes. Cherchez d’abord les lignes orphelines, sinon l’ALTER TABLE échoue. SQLite ne peut pas ajouter de clé étrangère à une table existante avec ALTER TABLE : il faut créer une nouvelle table avec la contrainte, copier les données et échanger les tables. Faites ce genre de changement de schéma dans une transaction et testez-le d’abord sur une copie, comme expliqué dans [modifier une base de production sans risque](guide:edit-production-database-safely)."
+   ],
+   "code": "-- 1. Trouver les orphelins : commandes dont le client n'existe pas\nSELECT o.id, o.customer_id\nFROM orders AS o\nLEFT JOIN customers AS c ON c.id = o.customer_id\nWHERE o.customer_id IS NOT NULL\n  AND c.id IS NULL;\n\n-- 2. Ajouter la contrainte (PostgreSQL, MySQL, MariaDB)\nALTER TABLE orders\n  ADD CONSTRAINT orders_customer_fk\n  FOREIGN KEY (customer_id) REFERENCES customers (id);"
+  },
+  {
+   "h2": "Le diagramme ER dans DB Editor",
+   "paragraphs": [
+    "Dans DB Editor, vous ouvrez une connexion et passez au diagramme ER. L’app lit le schéma, dispose automatiquement toutes les tables et dessine chaque clé étrangère avec des extrémités en patte de corbeau ; les clés étrangères qui acceptent NULL sont dessinées comme facultatives. Vous zoomez à deux doigts, déplacez les tables à un meilleur endroit (la disposition est mémorisée), touchez une table pour mettre ses relations en évidence et utilisez le mode focus pour n’afficher qu’une table et ses voisines. Un filtre de schéma garde les grandes bases lisibles.",
+    "Consulter le diagramme est gratuit. L’exporter en PNG ou PDF, pour une documentation ou une pull request, fait partie de DB Editor Pro. Une fois que vous savez comment les tables sont reliées, les JOIN de notre [aide-mémoire SQL](guide:sql-cheat-sheet) deviennent bien plus faciles à écrire. Pour essayer d’abord sur un fichier local, voyez [comment ouvrir un fichier SQLite sur iPhone](guide:open-sqlite-file-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Qu’est-ce qu’un diagramme ER ?",
+   "a": "Un diagramme entité-association est une représentation visuelle d’un modèle de données. Pour une base de données, il montre les tables sous forme de boîtes avec leurs colonnes et leurs clés, et les relations entre tables sous forme de traits, avec des symboles qui indiquent combien de lignes de chaque côté peuvent être reliées."
+  },
+  {
+   "q": "Comment créer un diagramme ER à partir d’une base existante ?",
+   "a": "Connectez un outil qui lit le schéma, comme DB Editor sur iPhone, iPad ou Mac, et ouvrez sa vue diagramme ER. Il construit les traits à partir des contraintes de clés étrangères. Vous pouvez aussi lister les clés étrangères en SQL et les noter dans un format texte comme Mermaid."
+  },
+  {
+   "q": "Que signifie le symbole patte de corbeau ?",
+   "a": "La patte de corbeau à trois branches signifie plusieurs. Une barre signifie un et un cercle zéro. La marque la plus proche de la table indique le maximum, celle de l’intérieur le minimum : un cercle avec une patte de corbeau se lit donc zéro ou plusieurs."
+  },
+  {
+   "q": "Pourquoi mon diagramme ER n’affiche-t-il aucune relation ?",
+   "a": "Parce que la base n’a pas de contraintes de clés étrangères. Les outils de diagramme ne peuvent dessiner que les relations déclarées dans le schéma. Ajoutez les contraintes après avoir nettoyé les lignes orphelines, sinon les relations restent invisibles."
+  },
+  {
+   "q": "Comment représenter une relation plusieurs à plusieurs ?",
+   "a": "Avec une table de liaison qui contient deux clés étrangères, par exemple order_items avec order_id et product_id. Dans le diagramme, elle apparaît comme deux relations un à plusieurs qui se rejoignent dans la table de liaison."
+  },
+  {
+   "q": "Quelle est la différence entre un diagramme ER et un schéma de base de données ?",
+   "a": "Le schéma est la définition réelle dans la base : tables, colonnes, types, clés et contraintes. Le diagramme ER en est une vue visuelle centrée sur les tables et leurs relations, qui rend la structure plus facile à comprendre d’un coup d'œil."
+  }
+ ]
+}

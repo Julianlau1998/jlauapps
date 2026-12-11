@@ -1,0 +1,135 @@
+{
+ "source": "markdown-tables",
+ "app": "markdown-editor",
+ "slug": "tablas-markdown",
+ "title": "Tablas en Markdown: crearlas, alinearlas y darles formato",
+ "description": "Tablas en Markdown: barras y fila de encabezado, alinear columnas con dos puntos, escapar |, formato y saltos de línea en celdas, y sus límites. Con ejemplos.",
+ "h1": "Cómo hacer tablas en Markdown",
+ "intro": "Las tablas no forman parte del Markdown original ni de CommonMark. Vienen de GitHub Flavored Markdown (GFM) y, como GitHub las popularizó, casi todos los editores de Markdown y generadores de sitios modernos admiten la misma sintaxis con barras verticales.\n\nEsta guía explica la estructura básica, la alineación de columnas, cómo escapar caracteres y dar formato dentro de las celdas, y los límites con los que te toparás tarde o temprano.",
+ "sections": [
+  {
+   "h2": "La estructura básica",
+   "paragraphs": [
+    "Una tabla de Markdown tiene tres partes: una fila de encabezado, una fila separadora y tantas filas de contenido como quieras. Las barras verticales (|) separan las celdas. La fila separadora está formada por guiones, un grupo por columna, e indica al renderizador que las líneas de arriba y de abajo forman una tabla."
+   ],
+   "code": "| Fruta    | Precio | En stock |\n| -------- | -----: | :------: |\n| Manzana  |   1,20 |    sí    |\n| Pera     |   0,90 |    no    |\n| Plátano  |   0,35 |    sí    |"
+  },
+  {
+   "h2": "Las reglas que importan",
+   "list": [
+    "La fila de encabezado es obligatoria. GFM no tiene tablas sin encabezado.",
+    "La fila separadora debe tener exactamente tantas celdas como la fila de encabezado; si no, el bloque no se reconoce como tabla.",
+    "Cada celda separadora necesita al menos un guion. Tres es la convención habitual y se entiende en todas partes.",
+    "Las filas de contenido con menos celdas se completan con celdas vacías; las celdas de más se ignoran.",
+    "Las barras al principio y al final son opcionales, pero hacen el código más legible. En una tabla de una sola columna, mantenlas.",
+    "Las columnas no tienen que estar alineadas en el código. Los espacios alrededor del contenido de cada celda se recortan.",
+    "La tabla termina en la primera línea en blanco o al empezar otro bloque, como un título o una lista. Deja también una línea en blanco antes de la tabla."
+   ],
+   "paragraphs": [
+    "La forma válida más corta funciona, pero cuesta más leerla:"
+   ],
+   "code": "Nombre | Rol\n--- | ---\nAda | Admin\nLinus | Editor"
+  },
+  {
+   "h2": "Alinear columnas",
+   "paragraphs": [
+    "Los dos puntos en la fila separadora fijan la alineación de toda la columna, encabezado incluido. Alinear a la derecha es útil para números, para que los decimales queden en fila."
+   ],
+   "table": {
+    "head": [
+     "Celda separadora",
+     "Alineación"
+    ],
+    "rows": [
+     [
+      "`| --- |`",
+      "Por defecto (normalmente a la izquierda)"
+     ],
+     [
+      "`| :--- |`",
+      "Izquierda"
+     ],
+     [
+      "`| :---: |`",
+      "Centrada"
+     ],
+     [
+      "`| ---: |`",
+      "Derecha"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Formato dentro de las celdas",
+   "paragraphs": [
+    "Las celdas pueden contener Markdown en línea (mira la [chuleta de Markdown](guide:markdown-cheat-sheet)): negrita, cursiva, código, enlaces, imágenes y tachado. Los elementos de bloque no son posibles: ni listas, ni títulos, ni bloques de código, ni párrafos dentro de una celda."
+   ],
+   "code": "| Comando      | Descripción                         |\n| ------------ | ----------------------------------- |\n| `git status` | Muestra los archivos **cambiados**  |\n| `git log`    | Mira la [documentación](https://git-scm.com/docs) |"
+  },
+  {
+   "h2": "Escapar la barra vertical",
+   "paragraphs": [
+    "Una barra vertical dentro de una celda abriría una columna nueva. Escribe \\| en su lugar. En GFM esto también vale dentro del código en línea de una tabla: `a \\| b` se muestra como a | b con formato de código."
+   ],
+   "code": "| Operador | Significado    |\n| -------- | -------------- |\n| `a \\| b` | a o b          |\n| \\|x\\|    | valor absoluto |"
+  },
+  {
+   "h2": "Lo que no pueden hacer las tablas de Markdown",
+   "paragraphs": [
+    "La sintaxis con barras es sencilla a propósito. Si necesitas algo de lo siguiente, tienes que recurrir a una tabla HTML, y solo donde tu renderizador permita HTML:"
+   ],
+   "list": [
+    "Celdas combinadas (sin colspan ni rowspan)",
+    "Varios párrafos o listas dentro de una celda",
+    "Leyendas o títulos de tabla",
+    "Anchos de columna fijos",
+    "Tablas sin fila de encabezado"
+   ]
+  },
+  {
+   "h2": "Saltos de línea en las celdas",
+   "paragraphs": [
+    "Una celda tiene que caber en una línea del código. Muchos renderizadores, GitHub incluido, aceptan la etiqueta HTML <br> dentro de una celda para forzar un salto de línea. Que funcione en otros sitios depende de si el renderizador deja pasar HTML."
+   ]
+  },
+  {
+   "h2": "Convertir una hoja de cálculo en una tabla de Markdown",
+   "paragraphs": [
+    "Si copias celdas de Excel, Numbers o Google Sheets y las pegas en un editor de texto, normalmente obtienes los valores separados por tabuladores, no una tabla de Markdown. Sustituye los tabuladores por barras verticales, añade una fila separadora con un --- por columna debajo de la primera línea y tendrás una tabla válida. Para tablas grandes, un conversor o un script ahorra tiempo; revisa el resultado una vez, porque las celdas combinadas y los saltos de línea de la hoja de cálculo no tienen equivalente en Markdown."
+   ]
+  },
+  {
+   "h2": "Escribir tablas en el iPhone y el iPad",
+   "paragraphs": [
+    "Teclear barras y guiones en el teclado del móvil es engorroso. En Markdown Editor, la barra de formato sobre el teclado inserta una tabla con un toque, y la vista previa la muestra como una tabla de verdad; en el iPad ves el código y la vista previa en directo uno al lado del otro, así que una barra que falta salta a la vista. Tus documentos siguen siendo archivos .md normales en la app Archivos. Con Markdown Editor Pro puedes exportarlos como PDF o HTML con formato. Más consejos para el teclado táctil: [escribir Markdown en el iPhone y el iPad](guide:markdown-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo alineo una columna en una tabla de Markdown?",
+   "a": "Pon dos puntos en la fila separadora: :--- para la izquierda, :---: para centrar y ---: para la derecha. La alineación se aplica a toda la columna."
+  },
+  {
+   "q": "¿Puedo hacer una tabla de Markdown sin fila de encabezado?",
+   "a": "No. GFM exige una fila de encabezado y la fila separadora debajo. Un truco habitual es un encabezado con celdas vacías, pero muchos renderizadores lo siguen dibujando como una línea vacía."
+  },
+  {
+   "q": "¿Puedo combinar celdas en una tabla de Markdown?",
+   "a": "No. Las tablas de Markdown no tienen colspan ni rowspan. Si necesitas celdas combinadas, usa una tabla HTML en un renderizador que permita HTML."
+  },
+  {
+   "q": "¿Cómo pongo un | dentro de una celda?",
+   "a": "Escápalo con una barra invertida: \\|. En GitHub Flavored Markdown también funciona dentro del código en línea de la tabla."
+  },
+  {
+   "q": "¿Cómo añado un salto de línea dentro de una celda?",
+   "a": "Cada fila tiene que estar en una sola línea del código. Donde se permite HTML, como en GitHub, escribe <br> en el punto donde debe saltar la línea."
+  },
+  {
+   "q": "¿Las tablas de Markdown funcionan en todas partes?",
+   "a": "No en todas. Las tablas vienen de GitHub Flavored Markdown, así que funcionan en GitHub y en la mayoría de editores y generadores de sitios modernos, pero no en renderizadores que solo admiten CommonMark estricto o el Markdown original."
+  }
+ ]
+}

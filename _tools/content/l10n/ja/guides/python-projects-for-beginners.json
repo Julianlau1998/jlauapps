@@ -1,0 +1,140 @@
+{
+ "source": "python-projects-for-beginners",
+ "app": "python-editor",
+ "slug": "python-projects-for-beginners",
+ "title": "Python初心者向けプロジェクト：8つの小さなプログラム",
+ "description": "Python初心者向けの8つのプロジェクトを全コード付きで紹介。数当てゲーム、じゃんけん、電卓、クイズ、パスワード生成など。さっそく書いてみましょう。",
+ "h1": "Python初心者向けプロジェクト：全コード付きの8つの小さなプログラム",
+ "intro": "ループやリストについて読むだけでは、できるようになることに限りがあります。Pythonは、何かをする小さなプログラムを書き、壊して、また直すことで身につきます。以下のプロジェクトはどれも1画面に収まり、標準ライブラリだけを使い、1つか2つの新しい考え方を教えてくれます。\n\nどれもパソコンの普通のPython 3で動きますし、Python EditorのようなアプリがあればiPhoneやiPadでも動きます。その場合、input()は小さなダイアログで答えを求め、コンソールに表示します。まだ準備していないなら、[iPhoneとiPadでPythonを実行する方法](guide:run-python-on-iphone)から始めましょう。",
+ "sections": [
+  {
+   "h2": "1. 数当てゲーム",
+   "paragraphs": [
+    "定番の最初のプロジェクトです。コンピュータが秘密の数を選び、あなたの予想が大きすぎるか小さすぎるかを教えてくれます。短いですが、基本のほとんどがすでに詰まっています。"
+   ],
+   "code": "import random\n\nsecret = random.randint(1, 100)\ntries = 0\n\nprint(\"I'm thinking of a number between 1 and 100.\")\nwhile True:\n    guess = int(input(\"Your guess: \"))\n    tries += 1\n    if guess < secret:\n        print(\"Too low.\")\n    elif guess > secret:\n        print(\"Too high.\")\n    else:\n        print(f\"Correct! You needed {tries} tries.\")\n        break",
+   "list": [
+    "random.randint(1, 100)は、両端を含む整数を1つ選びます。",
+    "int()はinput()のテキストを数値に変換します。",
+    "while Trueとbreakで正解するまで繰り返し、tries += 1で回数を数えます。",
+    "次に試すこと：予想の回数を7回までにする、または単語が入力されたときのValueErrorを受け止める。"
+   ]
+  },
+  {
+   "h2": "2. じゃんけん",
+   "paragraphs": [
+    "このゲームではリストと辞書を学びます。辞書beatsが、どの手がどの手に勝つかを表しているので、ifを長々と並べる必要がありません。コード内の手は英語（rock＝グー、paper＝パー、scissors＝チョキ）です。"
+   ],
+   "code": "import random\n\nchoices = [\"rock\", \"paper\", \"scissors\"]\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}\nscore = {\"you\": 0, \"computer\": 0}\n\nwhile True:\n    player = input(\"rock, paper or scissors (empty to stop): \").strip().lower()\n    if player == \"\":\n        break\n    if player not in choices:\n        print(\"Please type rock, paper or scissors.\")\n        continue\n    computer = random.choice(choices)\n    print(\"Computer:\", computer)\n    if player == computer:\n        print(\"Draw.\")\n    elif beats[player] == computer:\n        print(\"You win this round.\")\n        score[\"you\"] += 1\n    else:\n        print(\"The computer wins this round.\")\n        score[\"computer\"] += 1\n\nprint(f\"Final score: you {score['you']}, computer {score['computer']}\")",
+   "list": [
+    "random.choice()はリストから1つを選びます。",
+    ".strip().lower()で、\"Rock \"と\"rock\"を同じ答えとして扱います。",
+    "continueはループの残りを飛ばして、もう一度入力を求めます。",
+    "次に試すこと：トカゲとスポックを加え、それぞれが何に勝つかをリストにする。"
+   ]
+  },
+  {
+   "h2": "3. シンプルな電卓",
+   "paragraphs": [
+    "ここでは自分で関数を書き、エラーを処理します。7.5 / 3のように、各部分の間にスペースを入れて計算式を入力します。不正な入力でクラッシュする代わりに、プログラムはエラーを受け止め、何を入力すればいいかを説明します。エラーの意味については[Pythonのエラーメッセージの解説](guide:python-errors-explained)をご覧ください。"
+   ],
+   "code": "def calculate(a, op, b):\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    if op == \"/\":\n        return a / b\n    raise ValueError(f\"Unknown operator: {op}\")\n\nwhile True:\n    line = input(\"Calculation like 12 * 4 (empty to stop): \")\n    if line == \"\":\n        break\n    try:\n        a, op, b = line.split()\n        result = calculate(float(a), op, float(b))\n        print(\"=\", result)\n    except ValueError:\n        print(\"Please type a number, an operator and a number, separated by spaces.\")\n    except ZeroDivisionError:\n        print(\"You can't divide by zero.\")",
+   "list": [
+    "defは結果を返す関数を定義します。",
+    "line.split()はテキストをスペースで区切ります。3つの名前に分けて代入するので、ちょうど3つでなければValueErrorになります。",
+    "tryとexceptでValueErrorとZeroDivisionErrorを受け止めるので、ループは止まりません。"
+   ]
+  },
+  {
+   "h2": "4. 掛け算クイズ",
+   "paragraphs": [
+    "ランダムな掛け算の問題を10問出し、最後に得点を表示します。何回繰り返すかが最初から決まっているなら、forループが向いています。"
+   ],
+   "code": "import random\n\nrounds = 10\ncorrect = 0\n\nfor i in range(1, rounds + 1):\n    a = random.randint(2, 10)\n    b = random.randint(2, 10)\n    answer = input(f\"Question {i}: {a} x {b} = \")\n    if answer.strip() == str(a * b):\n        print(\"Right!\")\n        correct += 1\n    else:\n        print(f\"Not quite, it's {a * b}.\")\n\nprint(f\"You got {correct} of {rounds} right.\")",
+   "list": [
+    "range(1, rounds + 1)は1から10まで数えます。",
+    "答えをstr(a * b)と比べることで、単語が入力されてもクラッシュしません。",
+    "次に試すこと：timeモジュールで時間を計る、または間違えた問題を最後にもう一度出す。"
+   ]
+  },
+  {
+   "h2": "5. パスワード生成",
+   "paragraphs": [
+    "数行で作れる便利なツールです。stringモジュールには文字の集合が用意されていて、secretsモジュールはそこからパスワードに適した方法で文字を選びます。randomはゲーム向けで、セキュリティ向けではありません。"
+   ],
+   "code": "import secrets\nimport string\n\ndef make_password(length=16, symbols=True):\n    alphabet = string.ascii_letters + string.digits\n    if symbols:\n        alphabet += \"!@#$%&*?-_\"\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))\n\nlength = int(input(\"Length (empty for 16): \") or 16)\nfor _ in range(5):\n    print(make_password(length))",
+   "list": [
+    "\"\".join(...)は1文字ずつを1つの文字列につなげます。",
+    "length=16のような初期値を付けると、引数を省略できるようになります。",
+    "input(...) or 16は、何も入力されなかったときに16を使います。"
+   ]
+  },
+  {
+   "h2": "6. コンソールのToDoリスト",
+   "paragraphs": [
+    "メニュー付きの小さなプログラムです。タスクを追加し、一覧を表示し、完了にします。データをリストで管理し、使う前に入力を確認する良い練習になります。",
+    "リストはメモリ上にあり、プログラムが終わると消えます。パソコンなら、次のステップはjsonでファイルに保存することでしょう。Python Editorでは、プログラムはフォルダ内のファイルを読み込めますが、書き出したファイルはフォルダには保存されず、実行中にだけ存在します。"
+   ],
+   "code": "todos = []\n\ndef show():\n    if not todos:\n        print(\"Nothing to do.\")\n    for number, task in enumerate(todos, start=1):\n        print(f\"{number}. {task}\")\n\nwhile True:\n    command = input(\"add, done, list or quit: \").strip().lower()\n    if command == \"add\":\n        todos.append(input(\"Task: \"))\n    elif command == \"done\":\n        show()\n        number = input(\"Number of the finished task: \")\n        if number.isdigit() and 1 <= int(number) <= len(todos):\n            print(\"Done:\", todos.pop(int(number) - 1))\n        else:\n            print(\"There's no task with that number.\")\n    elif command == \"list\":\n        show()\n    elif command == \"quit\":\n        break\n    else:\n        print(\"Unknown command.\")",
+   "list": [
+    "enumerate(todos, start=1)は、タスクに1から番号を振ります。",
+    "isdigit()で、int()を使う前に入力が数字かどうかを確かめます。",
+    "pop()は要素を取り除き、同時にその要素を返します。"
+   ]
+  },
+  {
+   "h2": "7. 統計付きのサイコロシミュレーター",
+   "paragraphs": [
+    "サイコロを6000回振り、それぞれの目が何回出たかを数えます。どの目もだいたい1000回ずつ出るはずで、振る回数が多いほど割合は16.7%に近づきます。"
+   ],
+   "code": "import random\nfrom collections import Counter\n\nrolls = 6000\ncounts = Counter(random.randint(1, 6) for _ in range(rolls))\n\nfor side in range(1, 7):\n    share = counts[side] / rolls * 100\n    bar = \"#\" * round(share)\n    print(f\"{side}: {counts[side]:5} ({share:4.1f} %) {bar}\")",
+   "list": [
+    "collectionsのCounterは、各値が何回出たかを数えます。",
+    "書式:5は数値を5桁分にそろえ、:4.1fは小数点以下1桁を表示します。",
+    "\"#\" * 17は文字を繰り返し、テキストで簡単な棒グラフを作ります。",
+    "次に試すこと：サイコロを2つ振り、2から12までの合計を数える。いちばん多く出るのは7です。本格的なグラフは[iPhoneでmatplotlibを使う方法](guide:matplotlib-on-iphone)へ。"
+   ]
+  },
+  {
+   "h2": "8. 素数",
+   "paragraphs": [
+    "1とその数自身でしか割り切れない数が素数です。割る数はその数の平方根まで調べれば十分なので、ループはdivisor * divisor <= nで止まります。"
+   ],
+   "code": "def is_prime(n):\n    if n < 2:\n        return False\n    divisor = 2\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return False\n        divisor += 1\n    return True\n\nlimit = int(input(\"Show primes up to: \"))\nprimes = [n for n in range(2, limit + 1) if is_prime(n)]\nprint(primes)\nprint(f\"{len(primes)} primes up to {limit}\")",
+   "list": [
+    "TrueかFalseを返す関数は、条件の中で読みやすくなります。",
+    "%は余りを返します。余りが0なら割り切れるということです。",
+    "リスト内包表記[n for n in ... if ...]で、リストを1行で作れます。"
+   ]
+  },
+  {
+   "h2": "次のステップ",
+   "paragraphs": [
+    "動くようになったら、手を加えてみましょう。新しいルール、問題の追加、得点の改良などです。その次は、学んだことをファイルのデータと組み合わせます。[PythonでCSVとJSONを読み込む方法](guide:python-read-csv-json)が次のステップにおすすめです。",
+    "Python Editorには、基本、ゲーム、数、turtle、データとグラフ、ファイルとクラスの6つのテーマで、20のサンプルが入っています。数当てゲーム、じゃんけん、素数のほか、カラフルなturtleのらせん、CSVファイルの成績、JSONのクイズもあります。「新規」メニューの「サンプル…」か「サンプルを見る」から開けて、どれも自分のファイルとして書き換えられます。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "最初のPythonプロジェクトには何がおすすめですか？",
+   "a": "数当てゲームです。数行で書けますが、変数、input()、ループ、条件、randomモジュールを使うので、ほかのプロジェクトに必要なことのほとんどが含まれています。"
+  },
+  {
+   "q": "これらのプログラムにパッケージは必要ですか？",
+   "a": "いいえ。ここで紹介したものはすべて、random、string、secrets、collectionsなどPythonの標準ライブラリだけを使っているので、どのPython 3でも動きます。"
+  },
+  {
+   "q": "これらのプロジェクトはiPhoneやiPadでもできますか？",
+   "a": "はい。Python EditorはPython 3を端末上で、オフラインでも実行し、input()は小さなダイアログで答えを求めてコンソールに表示します。キーボードの上のバーにはTab、記号、if、for、defなどのビルディングブロックがあります。"
+  },
+  {
+   "q": "数字の代わりに単語を入力するとプログラムがクラッシュするのはなぜですか？",
+   "a": "int()やfloat()は、数値でないテキストに対してValueErrorを出します。電卓の例のようにtryとexceptで受け止めるか、先にisdigit()で入力を確認しましょう。Python Editorは、こうしたエラーの下にわかりやすい短いヒントを表示します。"
+  },
+  {
+   "q": "Python Editorは無料ですか？",
+   "a": "はい。Pythonの実行、20のサンプル、プロジェクト、ノートブック、エラーのヒントは無料です。Proでは、Python Editor AIアシスタント、iCloud同期、広告なしなどが、月額または年額のサブスクリプションで加わります。"
+  }
+ ]
+}

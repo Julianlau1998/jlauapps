@@ -1,0 +1,136 @@
+{
+ "source": "admob-metrics-explained",
+ "app": "adnumbers",
+ "slug": "metriques-admob-ecpm-rpm",
+ "title": "Métriques AdMob : eCPM, RPM, taux de remplissage expliqués",
+ "description": "Ce que signifient eCPM, RPM, taux de correspondance, d’affichage et de remplissage dans AdMob et AdSense : formules, exemple chiffré et ce qui les fait bouger.",
+ "h1": "Métriques AdMob expliquées : eCPM, RPM, taux de remplissage, taux de correspondance",
+ "intro": "Les rapports AdMob et AdSense regorgent de ratios : eCPM, RPM des impressions, taux de correspondance, taux d’affichage, taux de remplissage, CTR. En bref, l’eCPM correspond à ce que 1 000 annonces affichées ont rapporté, le taux de correspondance à la part des demandes d’annonces qui ont reçu une annonce, et le taux d’affichage à la part de ces annonces réellement affichées. Les confondre mène à de mauvaises conclusions, par exemple accuser des prix trop bas alors que le vrai problème est que la moitié de vos demandes ne reçoit jamais d’annonce.\n\nCe guide définit chaque métrique avec sa formule, déroule un exemple chiffré et explique ce qui fait habituellement varier les chiffres. Il évite volontairement de citer des valeurs « normales », car elles dépendent tellement de votre audience, du format et du pays qu’une référence tirée de l’app de quelqu’un d’autre ne vous apprend pas grand-chose.",
+ "sections": [
+  {
+   "h2": "L’entonnoir derrière chaque annonce",
+   "paragraphs": [
+    "Chaque annonce passe par les mêmes étapes. Votre app ou votre site envoie une demande d’annonce. Si une annonce d’un annonceur est disponible pour cette demande, la demande est mise en correspondance. Si l’annonce correspondante est réellement affichée, elle compte comme une impression. Certaines impressions donnent lieu à des clics, et les revenus découlent de l’ensemble.",
+    "Presque tous les ratios d’AdMob et d’AdSense comparent deux étapes de cet entonnoir : une fois les étapes connues, les formules coulent de source."
+   ],
+   "list": [
+    "Demandes d’annonces : combien de fois votre app ou votre site a demandé une annonce",
+    "Demandes correspondantes : les demandes qui ont reçu une annonce en réponse",
+    "Impressions : les annonces réellement affichées",
+    "Clics : les impressions qui ont été touchées ou cliquées",
+    "Revenus estimés : ce que le réseau prévoit de vous verser, avant les ajustements finaux"
+   ]
+  },
+  {
+   "h2": "eCPM et RPM : revenus pour 1 000 impressions",
+   "paragraphs": [
+    "L’eCPM (coût effectif pour mille) correspond à vos revenus divisés par les impressions, multipliés par 1 000. Il indique ce que 1 000 annonces affichées vous ont rapporté en moyenne. Formule : eCPM = revenus ÷ impressions × 1 000.",
+    "Le RPM (revenu pour mille) est la même idée vue du côté de l’éditeur, et c’est le terme que Google utilise dans AdSense. Le RPM des impressions se calcule exactement comme l’eCPM. Le RPM de la page divise les revenus par les pages vues au lieu des impressions, il intègre donc le nombre d’annonces affichées par page. Formule : RPM de la page = revenus ÷ pages vues × 1 000.",
+    "Quand vous comparez des chiffres entre rapports ou outils, vérifiez le dénominateur utilisé. Sur un même site, le RPM de la page est souvent plus élevé que le RPM des impressions, tout simplement parce qu’une page vue peut porter plusieurs impressions."
+   ]
+  },
+  {
+   "h2": "Taux de correspondance, taux d’affichage et taux de remplissage",
+   "paragraphs": [
+    "Le taux de correspondance correspond aux demandes correspondantes divisées par les demandes d’annonces. Il montre à quelle fréquence une annonce était disponible. Dans AdSense, l’équivalent s’appelle la couverture.",
+    "Le taux d’affichage correspond aux impressions divisées par les demandes correspondantes. Il montre combien des annonces reçues ont réellement été affichées. Un taux d’affichage faible vient souvent de l’intégration : interstitiels ou annonces avec récompense chargés mais jamais affichés, bannières demandées puis retirées, ou utilisateurs qui partent avant que l’annonce n’apparaisse.",
+    "Le taux de remplissage est le terme plus ancien et général du secteur pour la part des demandes qui ont reçu une annonce. AdMob utilise désormais le taux de correspondance, et les outils de médiation et réseaux définissent le taux de remplissage chacun un peu différemment : lisez la définition avant de comparer deux sources. Un bon contrôle croisé est le nombre d’impressions par demande (taux de correspondance × taux d’affichage), car c’est lui qui transforme finalement les demandes en argent."
+   ]
+  },
+  {
+   "h2": "Un exemple chiffré",
+   "paragraphs": [
+    "Les chiffres ci-dessous sont inventés pour illustrer les formules ; ce ne sont pas des références. Imaginez une app avec 200 000 demandes d’annonces sur un mois, 176 000 demandes correspondantes, 149 600 impressions, 1 870 clics et 523,60 € de revenus estimés."
+   ],
+   "table": {
+    "head": [
+     "Métrique",
+     "Formule",
+     "Résultat"
+    ],
+    "rows": [
+     [
+      "Taux de correspondance",
+      "176 000 ÷ 200 000",
+      "88 %"
+     ],
+     [
+      "Taux d’affichage",
+      "149 600 ÷ 176 000",
+      "85 %"
+     ],
+     [
+      "Impressions par demande",
+      "149 600 ÷ 200 000",
+      "74,8 %"
+     ],
+     [
+      "eCPM / RPM des impressions",
+      "523,60 ÷ 149 600 × 1 000",
+      "3,50 €"
+     ],
+     [
+      "CTR",
+      "1 870 ÷ 149 600",
+      "1,25 %"
+     ],
+     [
+      "Revenus pour 1 000 demandes",
+      "523,60 ÷ 200 000 × 1 000",
+      "2,62 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Lire l’exemple",
+   "paragraphs": [
+    "Les revenus se décomposent en quatre facteurs : demandes × taux de correspondance × taux d’affichage × eCPM ÷ 1 000. Dans l’exemple, 200 000 × 0,88 × 0,85 × 3,50 ÷ 1 000 donne les mêmes 523,60 €. Cette décomposition est le meilleur moyen d’expliquer une variation. Si les revenus baissent d’un tiers, cherchez quel facteur a bougé : moins de demandes signifie moins de trafic ou moins d’emplacements publicitaires, un taux de correspondance plus bas signifie moins de demande des annonceurs, un taux d’affichage plus bas pointe vers votre app, et un eCPM plus bas signifie que les annonceurs ont payé moins cher.",
+    "Le CTR mérite d’être suivi, mais pas optimisé directement. Encourager les clics accidentels enfreint les règles de Google et peut entraîner des déductions pour trafic incorrect, voire pire."
+   ]
+  },
+  {
+   "h2": "Ce qui fait bouger les chiffres",
+   "paragraphs": [
+    "Plusieurs facteurs modifient ces métriques sans que vous touchiez à une ligne de code."
+   ],
+   "list": [
+    "Le pays : les annonceurs n’enchérissent pas du tout pareil selon le marché, donc un changement dans la provenance de vos utilisateurs modifie l’eCPM même si rien d’autre ne change.",
+    "Le format : les annonces avec récompense et les interstitiels rapportent généralement plus par impression que les bannières, mais vous en affichez beaucoup moins. Comparez les formats par eCPM et par revenu par utilisateur, pas par eCPM seul.",
+    "La saison : les budgets publicitaires suivent le calendrier. Beaucoup d’éditeurs voient les prix monter vers la fin de l’année et baisser au début de la suivante.",
+    "La médiation et les prix planchers : des prix planchers plus élevés peuvent augmenter l’eCPM tout en baissant le taux de correspondance, donc les revenus totaux peuvent évoluer dans un sens comme dans l’autre.",
+    "La confidentialité et le consentement : les utilisateurs qui refusent les annonces personnalisées ou le suivi reçoivent en général des annonces moins rémunératrices, ce qui pèse sur l’eCPM.",
+    "Estimation ou montant final : le jour et le mois en cours sont des estimations ; Google finalise les revenus plus tard et peut déduire le trafic incorrect (plus de détails sur [les estimations, la finalisation et les paiements](guide:check-adsense-earnings-iphone))."
+   ]
+  },
+  {
+   "h2": "Tout l’entonnoir au même endroit",
+   "paragraphs": [
+    "AdNumbers affiche revenus, impressions, eCPM, clics, CTR, demandes, taux de correspondance et taux d’affichage pour AdMob et AdSense, ventilés par apps, sites, blocs d’annonces, pays, formats et plateformes. L’app calcule l’eCPM en revenus pour 1 000 impressions, le taux de correspondance en demandes correspondantes par demande et le taux d’affichage en impressions par demande correspondante, exactement comme décrit plus haut : vous pouvez donc comparer ses chiffres avec ce guide.",
+    "Le graphique d’évolution de l’eCPM fait partie des statistiques, incluses dans AdNumbers Pro, tout comme la ventilation de chaque app et bloc d’annonces. La vue d’ensemble, les pays, les formats et les plateformes sont gratuits."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment calcule-t-on l’eCPM ?",
+   "a": "eCPM = revenus estimés ÷ impressions × 1 000. Par exemple, 523,60 € pour 149 600 impressions donnent un eCPM de 3,50 €."
+  },
+  {
+   "q": "L’eCPM est-il la même chose que le RPM ?",
+   "a": "Le RPM des impressions et l’eCPM utilisent la même formule : revenus divisés par impressions, multipliés par 1 000. Le RPM de la page est différent, car il divise par les pages vues au lieu des impressions."
+  },
+  {
+   "q": "Quelle différence entre taux de correspondance et taux de remplissage ?",
+   "a": "Dans AdMob, le taux de correspondance correspond aux demandes correspondantes divisées par les demandes d’annonces. Le taux de remplissage est l’ancien terme du secteur pour une idée proche, mais chaque réseau le définit un peu différemment : vérifiez la définition avant de comparer."
+  },
+  {
+   "q": "Qu’est-ce qu’un bon eCPM sur AdMob ?",
+   "a": "Il n’existe pas de valeur universelle. L’eCPM dépend fortement du pays, du format, de l’audience et de la saison : la comparaison la plus utile reste votre propre eCPM dans le temps, par pays et par format."
+  },
+  {
+   "q": "Pourquoi mon eCPM a-t-il baissé alors que mon trafic a augmenté ?",
+   "a": "Souvent parce que le nouveau trafic vient de pays ou de formats moins bien payés. Regardez la ventilation par pays et par format avant de modifier votre configuration publicitaire."
+  }
+ ]
+}

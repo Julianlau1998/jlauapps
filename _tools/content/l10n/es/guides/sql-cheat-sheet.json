@@ -1,0 +1,271 @@
+{
+ "source": "sql-cheat-sheet",
+ "app": "dbeditor",
+ "slug": "chuleta-sql",
+ "title": "Chuleta de SQL: comandos de PostgreSQL, MySQL y SQLite",
+ "description": "Chuleta de SQL con ejemplos: SELECT, WHERE, JOIN, GROUP BY, INSERT, UPDATE, DELETE y transacciones, con las diferencias entre PostgreSQL, MySQL y SQLite.",
+ "h1": "Chuleta de SQL: los comandos que necesitas y las diferencias entre PostgreSQL, MySQL y SQLite",
+ "intro": "Casi todo el trabajo diario con SQL se resuelve con una docena de comandos: SELECT … FROM … WHERE … ORDER BY … LIMIT para leer datos, JOIN para combinar tablas, GROUP BY con COUNT o SUM para resumir, e INSERT, UPDATE y DELETE dentro de una transacción (BEGIN … COMMIT) para cambiar datos. La sintaxis básica es la misma en PostgreSQL, MySQL y SQLite; las diferencias aparecen en los upserts, las funciones de texto, las fechas y algunos tipos de JOIN.\n\nPuedes probar todos los ejemplos en tu móvil con DB Editor: Base de datos SQL, que se conecta a PostgreSQL, MySQL, MariaDB y SQLite e incluye una base de datos de demostración. Esta chuleta usa dos tablas de ejemplo, customers (id, name, email, country, created_at) y orders (id, customer_id, total, status, created_at, shipped_at).",
+ "sections": [
+  {
+   "h2": "SELECT, WHERE, ORDER BY y LIMIT",
+   "paragraphs": [
+    "Una consulta lee de una o varias tablas, filtra filas con WHERE, las ordena con ORDER BY y recorta el resultado con LIMIT. Los valores de texto van entre comillas simples. LIMIT … OFFSET … funciona igual en las tres bases de datos."
+   ],
+   "code": "-- Todas las columnas, todas las filas (solo para tablas pequeñas)\nSELECT * FROM customers;\n\n-- Elegir columnas, filtrar, ordenar, limitar\nSELECT id, name, email\nFROM customers\nWHERE country = 'ES'\n  AND created_at >= '2026-01-01'\nORDER BY created_at DESC\nLIMIT 20 OFFSET 40;  -- filas 41 a 60\n\n-- Valores distintos y un alias\nSELECT DISTINCT country AS pais FROM customers;",
+   "table": {
+    "head": [
+     "Operador",
+     "Ejemplo",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "=, <>, <, >=",
+      "`total >= 100`",
+      "Comparar valores (<> significa distinto de)"
+     ],
+     [
+      "AND, OR, NOT",
+      "`country = 'ES' AND total > 50`",
+      "Combinar condiciones; usa paréntesis si mezclas AND y OR"
+     ],
+     [
+      "IN",
+      "`status IN ('paid', 'shipped')`",
+      "El valor está en una lista"
+     ],
+     [
+      "BETWEEN",
+      "`total BETWEEN 10 AND 20`",
+      "Rango, ambos extremos incluidos"
+     ],
+     [
+      "LIKE",
+      "`email LIKE '%@gmail.com'`",
+      "Patrón: % es cualquier texto, _ es un carácter"
+     ],
+     [
+      "IS NULL",
+      "`shipped_at IS NULL`",
+      "Valor vacío; = NULL nunca coincide"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tipos de JOIN de un vistazo",
+   "paragraphs": [
+    "Un JOIN combina filas de dos tablas mediante una condición, normalmente una clave foránea como orders.customer_id que apunta a customers.id. Si prefieres ver antes estas relaciones en un dibujo, lee [cómo crear un diagrama ER a partir de una base de datos](guide:er-diagram-from-database)."
+   ],
+   "code": "-- Pedidos con el nombre del cliente (solo pedidos que tienen cliente)\nSELECT o.id, o.total, c.name\nFROM orders AS o\nINNER JOIN customers AS c ON c.id = o.customer_id;\n\n-- Todos los clientes, con o sin pedidos\nSELECT c.name, o.id AS order_id\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id;\n\n-- Clientes que nunca han hecho un pedido\nSELECT c.name\nFROM customers AS c\nLEFT JOIN orders AS o ON o.customer_id = c.id\nWHERE o.id IS NULL;",
+   "table": {
+    "head": [
+     "JOIN",
+     "Devuelve",
+     "Soporte"
+    ],
+    "rows": [
+     [
+      "INNER JOIN",
+      "Solo las filas con coincidencia en ambas tablas",
+      "Las tres"
+     ],
+     [
+      "LEFT JOIN",
+      "Todas las filas de la tabla izquierda, con NULL donde la derecha no tiene coincidencia",
+      "Las tres"
+     ],
+     [
+      "RIGHT JOIN",
+      "Todas las filas de la tabla derecha",
+      "PostgreSQL, MySQL, SQLite 3.39.0+"
+     ],
+     [
+      "FULL OUTER JOIN",
+      "Todas las filas de ambas tablas",
+      "PostgreSQL, SQLite 3.39.0+; no en MySQL (combina un LEFT y un RIGHT JOIN con UNION)"
+     ],
+     [
+      "CROSS JOIN",
+      "Todas las combinaciones de filas",
+      "Las tres"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "GROUP BY, HAVING y funciones de agregado",
+   "paragraphs": [
+    "GROUP BY agrupa las filas que comparten un valor en una fila por grupo. WHERE filtra filas antes de agrupar y HAVING filtra los grupos después. Cada columna del SELECT tiene que aparecer en el GROUP BY o estar dentro de una función de agregado. PostgreSQL lo exige de forma estricta, MySQL también con su modo por defecto ONLY_FULL_GROUP_BY, mientras que SQLite elige sin avisar un valor de alguna fila del grupo."
+   ],
+   "code": "SELECT country,\n       COUNT(*)        AS customers,\n       MIN(created_at) AS first_signup\nFROM customers\nGROUP BY country\nHAVING COUNT(*) >= 10\nORDER BY customers DESC;\n\n-- Ingresos por estado, solo pedidos pagados y reembolsados\nSELECT status, COUNT(*) AS orders, SUM(total) AS revenue\nFROM orders\nWHERE status IN ('paid', 'refunded')\nGROUP BY status;",
+   "list": [
+    "COUNT(*) cuenta filas, COUNT(columna) cuenta los valores que no son NULL",
+    "SUM, AVG, MIN y MAX ignoran los valores NULL",
+    "COUNT(DISTINCT customer_id) cuenta valores únicos",
+    "El orden lógico es FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT. Por eso un alias del SELECT se puede usar en ORDER BY pero no en WHERE."
+   ]
+  },
+  {
+   "h2": "INSERT y upsert",
+   "paragraphs": [
+    "Un INSERT normal es idéntico en todas partes. Con el upsert (insertar o, si la clave ya existe, actualizar) los dialectos se separan. PostgreSQL y SQLite usan ON CONFLICT y MySQL usa ON DUPLICATE KEY UPDATE. Desde MySQL 8.0.20, referirse a los valores nuevos con VALUES() está obsoleto; el manual de MySQL recomienda usar un alias de fila. MariaDB no admite ese alias y sigue usando VALUES(name)."
+   ],
+   "code": "-- Una fila (funciona en todas)\nINSERT INTO customers (name, email, country)\nVALUES ('Ada', 'ada@example.com', 'GB');\n\n-- Varias filas a la vez\nINSERT INTO customers (name, email, country)\nVALUES ('Linus', 'linus@example.com', 'FI'),\n       ('Grace', 'grace@example.com', 'US');\n\n-- Upsert: PostgreSQL y SQLite 3.24+\nINSERT INTO customers (id, name, email)\nVALUES (42, 'Ada', 'ada@example.com')\nON CONFLICT (id) DO UPDATE SET name = excluded.name;\n\n-- Upsert: MySQL 8.0.19+ (alias de fila en lugar del obsoleto VALUES())\nINSERT INTO customers (id, name, email)\nVALUES (42, 'Ada', 'ada@example.com') AS new\nON DUPLICATE KEY UPDATE name = new.name;"
+  },
+  {
+   "h2": "UPDATE y DELETE",
+   "paragraphs": [
+    "UPDATE y DELETE sin cláusula WHERE modifican todas las filas de la tabla. Escribe primero el WHERE, ejecútalo como SELECT para ver las filas y cuántas son, y después conviértelo en el UPDATE o el DELETE. En un sistema en producción, hazlo dentro de una transacción, como explicamos en nuestra guía para [editar una base de datos de producción con seguridad](guide:edit-production-database-safely)."
+   ],
+   "code": "-- Comprueba primero qué filas tocarías\nSELECT id, status FROM orders WHERE id = 1001;\n\n-- Luego cambia exactamente esas filas\nUPDATE orders\nSET status = 'shipped', shipped_at = CURRENT_TIMESTAMP\nWHERE id = 1001;\n\nDELETE FROM orders\nWHERE status = 'cancelled'\n  AND created_at < '2025-01-01';",
+   "list": [
+    "MySQL permite LIMIT en UPDATE y DELETE; PostgreSQL no, y SQLite solo si se ha compilado con una opción especial.",
+    "El modo de actualizaciones seguras de MySQL (sql_safe_updates) rechaza las sentencias UPDATE y DELETE sin una clave en el WHERE ni un LIMIT.",
+    "RETURNING muestra al momento las filas modificadas: lo tiene PostgreSQL, SQLite desde la 3.35.0, MariaDB en DELETE, en INSERT desde la 10.5 y en UPDATE de una sola tabla desde la 13.0, y MySQL no lo tiene."
+   ]
+  },
+  {
+   "h2": "Transacciones: BEGIN, COMMIT, ROLLBACK",
+   "paragraphs": [
+    "Una transacción agrupa varias sentencias para que o se apliquen todas o no se aplique ninguna. Hasta que haces COMMIT, las demás sesiones no ven tus cambios, y ROLLBACK los deshace. SAVEPOINT nombre y ROLLBACK TO nombre te permiten deshacer parte de una transacción; las tres bases de datos admiten savepoints."
+   ],
+   "code": "BEGIN;  -- MySQL también acepta START TRANSACTION;\n\nUPDATE orders SET status = 'refunded' WHERE id = 1001;\nINSERT INTO refunds (order_id, amount) VALUES (1001, 49.90);\n\n-- ¿Todo correcto?\nCOMMIT;\n-- ¿Algo ha ido mal? Usa ROLLBACK; en lugar de COMMIT;",
+   "list": [
+    "PostgreSQL y SQLite pueden deshacer cambios de esquema como CREATE TABLE o ALTER TABLE.",
+    "MySQL hace un commit implícito antes y después de la mayoría de las sentencias DDL, así que un ROLLBACK no puede deshacer un ALTER TABLE.",
+    "Mantén las transacciones cortas. Las transacciones abiertas mantienen bloqueos y pueden frenar a otros usuarios."
+   ]
+  },
+  {
+   "h2": "Diferencias entre PostgreSQL, MySQL y SQLite",
+   "paragraphs": [
+    "La mayor parte del SQL portable funciona sin cambios en las tres. Estos son los puntos en los que las consultas copiadas de una base de datos suelen fallar en otra. MariaDB se comporta aquí como MySQL salvo que se indique lo contrario."
+   ],
+   "table": {
+    "head": [
+     "Tarea",
+     "PostgreSQL",
+     "MySQL",
+     "SQLite"
+    ],
+    "rows": [
+     [
+      "Unir texto",
+      "`first || ' ' || last`",
+      "`CONCAT(first, ' ', last)`",
+      "`first || ' ' || last`"
+     ],
+     [
+      "Búsqueda sin distinguir mayúsculas",
+      "`name ILIKE 'ada%'`",
+      "LIKE, sin distinguir mayúsculas con la collation por defecto",
+      "LIKE, sin distinguir mayúsculas en letras ASCII"
+     ],
+     [
+      "Hora actual",
+      "`now()`",
+      "`NOW()`",
+      "`datetime('now')` (UTC)"
+     ],
+     [
+      "Hoy",
+      "`current_date`",
+      "`CURDATE()`",
+      "`date('now')` (UTC)"
+     ],
+     [
+      "ID autoincremental",
+      "`GENERATED ALWAYS AS IDENTITY` o serial",
+      "`AUTO_INCREMENT`",
+      "`INTEGER PRIMARY KEY`"
+     ],
+     [
+      "Entrecomillar identificadores",
+      "Comillas dobles",
+      "Acentos graves (comillas dobles con ANSI_QUOTES)",
+      "Comillas dobles"
+     ],
+     [
+      "Upsert",
+      "`ON CONFLICT … DO UPDATE`",
+      "`ON DUPLICATE KEY UPDATE`",
+      "`ON CONFLICT … DO UPDATE` (3.24+)"
+     ],
+     [
+      "RETURNING",
+      "Sí",
+      "No (MariaDB: DELETE, INSERT 10.5+, UPDATE 13.0+)",
+      "Sí (3.35+)"
+     ],
+     [
+      "FULL OUTER JOIN",
+      "Sí",
+      "No",
+      "Sí (3.39+)"
+     ],
+     [
+      "Cambios de esquema en una transacción",
+      "Sí",
+      "No, commit implícito",
+      "Sí"
+     ],
+     [
+      "División entera 7 / 2",
+      "3",
+      "3.5000",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Errores frecuentes",
+   "paragraphs": [
+    "Estos errores provocan la mayoría de los momentos de «¿por qué sale mal el resultado?», sobre todo cuando cambias de una base de datos a otra."
+   ],
+   "list": [
+    "Comparar con = NULL. Nunca es verdadero; usa IS NULL o IS NOT NULL.",
+    "NOT IN con una subconsulta que devuelve un NULL. Entonces la condición entera no coincide con nada; NOT EXISTS es más seguro.",
+    "Comillas dobles para texto. PostgreSQL interpreta \"paid\" como nombre de columna, así que escribe siempre 'paid'.",
+    "Filtrar en el WHERE la tabla derecha de un LEFT JOIN. Sin darte cuenta lo conviertes en un INNER JOIN; pon la condición en el ON.",
+    "Comparar fechas guardadas como texto en SQLite. Solo se ordenan bien en formato ISO AAAA-MM-DD.",
+    "Olvidar ORDER BY junto con LIMIT. Sin él, la base de datos puede devolver cualquier fila y el orden puede cambiar de una ejecución a otra."
+   ]
+  },
+  {
+   "h2": "Ejecutar SQL en iPhone, iPad y Mac",
+   "paragraphs": [
+    "En DB Editor abres una conexión y cambias al editor SQL. Resalta la sintaxis, sugiere nombres de tablas y columnas mientras escribes e incluye más de 40 snippets para consultas como las de arriba. Los parámetros como :cliente te permiten reutilizar una consulta con valores distintos, el historial guarda lo que has ejecutado y el plan de ejecución muestra cómo ejecuta la base de datos una sentencia. Los cambios que haces en la tabla se muestran como SQL generado antes de guardar nada, una buena forma de aprender la sintaxis de UPDATE y DELETE.",
+    "Para practicar sin servidor, usa la base de datos de demostración incluida o abre un archivo como se explica en [cómo abrir un archivo SQLite en el iPhone](guide:open-sqlite-file-iphone). Tus propios snippets, guardar resultados como archivos CSV, JSON o SQL y los gráficos a partir de resultados forman parte de DB Editor Pro."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuáles son los comandos SQL más importantes?",
+   "a": "SELECT para leer datos, con WHERE, ORDER BY, LIMIT y GROUP BY; JOIN para combinar tablas; INSERT, UPDATE y DELETE para cambiar datos; y BEGIN, COMMIT y ROLLBACK para meter los cambios en una transacción. Con eso resuelves la mayoría de las tareas del día a día."
+  },
+  {
+   "q": "¿El SQL es igual en PostgreSQL, MySQL y SQLite?",
+   "a": "La base es la misma: SELECT, JOIN, GROUP BY, INSERT, UPDATE y DELETE funcionan casi igual. Las diferencias aparecen en los upserts, la concatenación de texto, las funciones de fecha, el entrecomillado de identificadores, RETURNING y FULL OUTER JOIN, como recoge la tabla de arriba."
+  },
+  {
+   "q": "¿Qué diferencia hay entre WHERE y HAVING?",
+   "a": "WHERE filtra filas individuales antes de agruparlas. HAVING filtra grupos después del GROUP BY, así que puede usar agregados como COUNT(*) > 10. Filtra todo lo que puedas en el WHERE, porque así reduces el trabajo de la agrupación."
+  },
+  {
+   "q": "¿Qué diferencia hay entre INNER JOIN y LEFT JOIN?",
+   "a": "INNER JOIN solo devuelve las filas que tienen coincidencia en ambas tablas. LEFT JOIN devuelve todas las filas de la tabla izquierda y rellena con NULL las columnas de la derecha donde no hay coincidencia; así encuentras, por ejemplo, los clientes sin pedidos."
+  },
+  {
+   "q": "¿Cómo deshago un UPDATE o un DELETE?",
+   "a": "Solo si lo ejecutaste dentro de una transacción que aún no has confirmado: entonces ROLLBACK lo restaura todo. Después del COMMIT, o en modo autocommit, el cambio es definitivo y solo una copia de seguridad te devuelve los datos. Por eso conviene ejecutar antes el WHERE como SELECT."
+  },
+  {
+   "q": "¿Puedo practicar SQL en el iPhone?",
+   "a": "Sí. DB Editor ejecuta SQL contra PostgreSQL, MySQL, MariaDB y SQLite en iPhone, iPad y Mac, y su base de datos de demostración te permite probar todas las consultas de esta chuleta sin montar un servidor."
+  }
+ ]
+}

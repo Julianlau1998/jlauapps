@@ -1,0 +1,139 @@
+{
+ "source": "calculate-gas-cost-trip",
+ "app": "gas-cost-calculator",
+ "slug": "beregn-benzinudgift-tur",
+ "title": "Beregn benzinudgift for en tur: formel og eksempler",
+ "description": "Sådan beregner du, hvad en tur koster i benzin: km ÷ km/l × literpris eller med L/100 km, tur-retur, regneeksempler og de fejl, der gør overslaget for lavt.",
+ "h1": "Sådan beregner du, hvad en tur koster i benzin",
+ "intro": "Du beregner benzinudgiften for en tur ved at dividere afstanden med bilens forbrug i km/l og gange med literprisen: km ÷ km/l × pris pr. liter. En tur på 220 km i en bil, der kører 18 km/l, med benzin til 14,00 kr. pr. liter koster 220 ÷ 18 × 14,00 = 171,11 kr., eller 342,22 kr. tur-retur. Angiver du forbruget i L/100 km, regner du km ÷ 100 × L/100 km × literpris.\n\nDet kan du klare på papir på et minut, eller du kan taste de tre tal ind i Gas Cost Calculator på din iPhone og samtidig se prisen pr. km og hvad hver passager skal betale. Nedenfor finder du formlen for begge måder at angive forbrug på, regneeksempler, en version til elbiler og de fejl, der gør de fleste overslag for lave.",
+ "sections": [
+  {
+   "h2": "Formlen med km/l",
+   "paragraphs": [
+    "I Danmark taler de fleste om, hvor mange kilometer bilen kører på literen. Afstanden divideret med km/l giver de liter, turen bruger. Gang dem med literprisen, så har du udgiften.",
+    "Vil du kende prisen pr. km, dividerer du literprisen med km/l: 14,00 kr. ÷ 18 km/l = ca. 0,78 kr. pr. km. Det tal er praktisk, når du sammenligner biler eller hurtigt vil regne en afstand ud i hovedet."
+   ],
+   "code": "liter = km ÷ km/l\npris  = liter × pris pr. liter\npris pr. km = pris pr. liter ÷ km/l"
+  },
+  {
+   "h2": "Formlen med L/100 km",
+   "paragraphs": [
+    "Bilproducenter og de fleste lande i Europa angiver forbruget i liter pr. 100 km, hvor et lavere tal betyder en mere økonomisk bil. Del afstanden med 100, gang med forbruget og derefter med literprisen. En tur på 350 km med 6,5 L/100 km og 14,00 kr. pr. liter bruger 22,75 liter og koster 318,50 kr.",
+    "Du skifter mellem de to enheder med 100 ÷ tallet: 18 km/l svarer til 5,56 L/100 km, og 6,5 L/100 km svarer til 15,4 km/l. Bland dem aldrig i samme beregning. Kører du i USA eller Storbritannien, møder du mpg, og her er en amerikansk gallon 3,785 liter og en britisk 4,546 liter."
+   ],
+   "code": "liter = km ÷ 100 × L/100 km\npris  = liter × pris pr. liter"
+  },
+  {
+   "h2": "Regneeksempler",
+   "paragraphs": [
+    "Brændstofpriserne nedenfor er runde eksempelværdier, ikke aktuelle priser. Brug det, du betaler på din tankstation."
+   ],
+   "table": {
+    "head": [
+     "Tur",
+     "Forbrug",
+     "Literpris",
+     "Liter",
+     "Pris"
+    ],
+    "rows": [
+     [
+      "Pendling 25 km (én vej)",
+      "16 km/l",
+      "14,00 kr.",
+      "1,56",
+      "21,88 kr."
+     ],
+     [
+      "Dagstur 160 km",
+      "20 km/l",
+      "14,00 kr.",
+      "8,00",
+      "112,00 kr."
+     ],
+     [
+      "Weekendtur 480 km",
+      "18 km/l",
+      "14,50 kr.",
+      "26,67",
+      "386,67 kr."
+     ],
+     [
+      "Bilferie 1.600 km",
+      "14 km/l",
+      "14,50 kr.",
+      "114,29",
+      "1.657,14 kr."
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tur-retur, passagerer og ekstra udgifter",
+   "paragraphs": [
+    "Til en tur frem og tilbage fordobler du afstanden, før du regner, eller du fordobler resultatet. Det lyder indlysende, men mange turbudgetter tæller kun turen ud.",
+    "Brændstoffet er sjældent den eneste udgift. Læg bropenge for Storebælt eller Øresund, parkering og færgebilletter oven i. Kører vennerne med, deler I det samlede beløb med antallet af personer, eller læs vores guide om at [dele benzinpengene retfærdigt](guide:split-gas-money) for andre måder at dele på."
+   ]
+  },
+  {
+   "h2": "Elbiler",
+   "paragraphs": [
+    "Samme logik gælder for en elbil. I stedet for km/l bruger du forbruget i kWh pr. 100 km, og i stedet for literprisen prisen pr. kWh. En tur på 300 km med 17 kWh/100 km og strøm til 2,50 kr. pr. kWh bruger 51 kWh og koster 127,50 kr. Lynladere langs motorvejen koster som regel mere pr. kWh end opladning hjemme, så brug den pris, du faktisk betaler på turen. Priserne er eksempler."
+   ],
+   "code": "pris = km ÷ 100 × kWh/100 km × pris pr. kWh"
+  },
+  {
+   "h2": "Typiske fejl, der gør overslaget for lavt",
+   "paragraphs": [
+    "De fleste overslag over en turs pris ender lavere end den rigtige regning. Det er de sædvanlige grunde:"
+   ],
+   "list": [
+    "Du bruger bilens officielle WLTP-tal i stedet for dit reelle forbrug. Dit eget tal fra et par tankninger er mere præcist; se [hvordan du beregner brændstofforbruget](guide:calculate-fuel-consumption).",
+    "Du blander km/l og L/100 km, eller mpg og liter, i samme beregning.",
+    "Du glemmer hjemturen, omveje eller den kørsel, du laver på destinationen.",
+    "Du ser bort fra forholdene: høj fart på motorvejen, tagboks, fuld bil, kulde og aircondition hæver alle forbruget.",
+    "Du udelader bro, færge og parkering, som på korte ture i byen kan koste mere end benzinen."
+   ]
+  },
+  {
+   "h2": "Beregn det med Gas Cost Calculator",
+   "paragraphs": [
+    "Gas Cost Calculator regner, mens du skriver: afstand, forbrug (L/100 km eller mpg) og brændstofpris giver dig den samlede pris, prisen pr. km og prisen pr. person. Slå tur-retur til, læg vejafgifter og parkering til, og angiv antallet af passagerer. Kender du ikke afstanden, indtaster du start og mål, og Apple Kort finder ruterne, så du kan sammenligne dem efter afstand, rejsetid, vejafgifter og pris.",
+    "Appen virker også til diesel, autogas og elbiler, og en budgettilstand viser, hvor langt du kommer for et bestemt beløb. Logger du dine tankninger, måler appen bilens reelle forbrug fra én fuld tank til den næste, og du bruger tallet i beregneren med ét tryk. Til den daglige kørsel viser pendlervisningen, hvad turen til arbejde koster pr. dag, uge, måned og år.",
+    "Ingen reklamer, roadtrips med flere etaper, den samlede pris pr. km inklusive dæk, forsikring og værditab samt CSV-eksport er en del af Gas Cost Calculator Pro."
+   ]
+  },
+  {
+   "h2": "Kort fortalt",
+   "paragraphs": [
+    "Turens pris = km ÷ km/l × literpris, eller km ÷ 100 × L/100 km × literpris. Brug dit reelle forbrug, husk hjemturen, og læg bro og parkering til, så kommer dit overslag tæt på det, du rent faktisk betaler. Kører du på arbejde hver dag, løber det hurtigt op; har du langt til arbejde, kan en del af udgiften komme tilbage via kørselsfradraget."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvordan beregner jeg, hvad en tur koster i benzin?",
+   "a": "Divider afstanden med bilens km/l for at få antal liter, og gang med literprisen. 220 km ÷ 18 km/l × 14,00 kr. = 171,11 kr. Gas Cost Calculator regner det ud, mens du skriver, og lægger vejafgifter, parkering og prisen pr. person til."
+  },
+  {
+   "q": "Hvordan beregner jeg prisen pr. km?",
+   "a": "Divider literprisen med bilens km/l. Ved 14,00 kr. pr. liter og 18 km/l koster benzinen ca. 0,78 kr. pr. km. Det dækker kun brændstoffet, ikke forsikring, dæk eller værditab."
+  },
+  {
+   "q": "Hvordan regner jeg med L/100 km?",
+   "a": "Gang afstanden i km med forbruget, og divider med 100 for at få antal liter. Gang derefter med literprisen. 350 km med 6,5 L/100 km og 14,00 kr. pr. liter koster 318,50 kr."
+  },
+  {
+   "q": "Skal jeg bruge WLTP-tallet eller mit eget forbrug?",
+   "a": "Dit eget, hvis du har det. WLTP-tallet måles under standardiserede testforhold og er ofte bedre end det, du opnår på en hurtig motorvejstur eller om vinteren. Mål det over et par tankninger med fuld tank."
+  },
+  {
+   "q": "Hvordan beregner jeg, hvad det koster at lade en elbil til en tur?",
+   "a": "Gang afstanden med forbruget i kWh pr. km og med prisen pr. kWh. 300 km med 17 kWh pr. 100 km er 51 kWh; ved 2,50 kr. pr. kWh er det 127,50 kr."
+  },
+  {
+   "q": "Skal jeg fordoble afstanden ved tur-retur?",
+   "a": "Ja. Formlen giver prisen for den afstand, du indtaster, så frem og tilbage fordobler du enten kilometerne eller resultatet. I Gas Cost Calculator slår du i stedet tur-retur til."
+  }
+ ]
+}

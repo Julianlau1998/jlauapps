@@ -1,0 +1,154 @@
+{
+ "source": "matplotlib-on-iphone",
+ "app": "python-editor",
+ "slug": "matplotlib-op-iphone",
+ "title": "matplotlib op iPhone en iPad: Python-grafieken offline",
+ "description": "Maak matplotlib-grafieken op iPhone en iPad: lijn, staaf, spreiding, histogram, taart en subplots met labels, legenda en kleuren, ook offline. Met voorbeelden.",
+ "h1": "matplotlib op iPhone en iPad: grafieken maken met Python",
+ "intro": "matplotlib is de bibliotheek waarmee de meeste Python-grafieken worden gemaakt, van een snelle lijn met meetwaarden tot een raster van grafieken voor een werkstuk. Je hebt er geen computer voor nodig: met een app die Python op het apparaat draait, werkt dezelfde code op een iPhone of iPad, ook zonder wifi.\n\nIn deze gids doorloop je de grafiektypen die je het meest gebruikt (lijn, staaf, spreiding, histogram en taart), voeg je titels, labels, legenda’s en kleuren toe, zet je meerdere grafieken in één figuur en lees je waarom plt.show() de manier is om je resultaat te zien.",
+ "sections": [
+  {
+   "h2": "Zo werkt matplotlib op een iPhone",
+   "paragraphs": [
+    "matplotlib opent normaal een venster of schrijft een afbeeldingsbestand. Op een telefoon is er geen desktopvenster, dus moet een app de grafiek voor je tonen.",
+    "In Python Editor zitten numpy en matplotlib ingebouwd en werken ze offline. Roept je programma plt.show() aan, dan verschijnt de grafiek als afbeelding direct in de console, tussen de regels die je programma print. Grafieken die je wel maakte maar niet expliciet toonde, verschijnen aan het eind van de run. Ben je nieuw met Python op je telefoon, begin dan met [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Een lijngrafiek met labels en legenda",
+   "paragraphs": [
+    "Een lijngrafiek is de klassieker voor waarden die in de tijd veranderen. Deze vergelijkt de gemiddelde temperatuur van twee steden over zes maanden."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nmaanden = [\"jan\", \"feb\", \"mrt\", \"apr\", \"mei\", \"jun\"]\namsterdam = [4, 4, 7, 10, 13, 16]\nrome = [8, 9, 12, 15, 19, 23]\n\nplt.plot(maanden, amsterdam, marker=\"o\", color=\"tab:blue\", label=\"Amsterdam\")\nplt.plot(maanden, rome, marker=\"o\", color=\"tab:orange\", linestyle=\"--\", label=\"Rome\")\nplt.title(\"Gemiddelde temperatuur\")\nplt.xlabel(\"Maand\")\nplt.ylabel(\"°C\")\nplt.legend()\nplt.grid(True, alpha=0.3)\nplt.show()",
+   "list": [
+    "label= geeft een lijn een naam, plt.legend() toont die namen in een kader.",
+    "color= accepteert namen zoals \"tab:blue\" of \"red\" en hexwaarden zoals \"#C44E52\".",
+    "marker=\"o\" tekent een stip bij elke waarde, linestyle=\"--\" een gestippelde lijn.",
+    "alpha=0.3 maakt de rasterlijnen licht, zodat ze niet met de gegevens concurreren."
+   ]
+  },
+  {
+   "h2": "Staafdiagrammen voor categorieën",
+   "paragraphs": [
+    "Vergelijk je losse dingen in plaats van een ontwikkeling in de tijd, dan lezen staven makkelijker. plt.bar_label() zet elke waarde boven zijn staaf. Bij lange namen tekent plt.barh() de staven horizontaal."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nfruit = [\"Appels\", \"Bananen\", \"Kersen\", \"Dadels\"]\nverkocht = [34, 27, 12, 8]\nkleuren = [\"#4C72B0\", \"#DD8452\", \"#C44E52\", \"#8C613C\"]\n\nstaven = plt.bar(fruit, verkocht, color=kleuren)\nplt.bar_label(staven)\nplt.title(\"Fruit verkocht deze week\")\nplt.ylabel(\"Stuks\")\nplt.show()"
+  },
+  {
+   "h2": "Spreidingsdiagrammen en een trendlijn met numpy",
+   "paragraphs": [
+    "Een spreidingsdiagram laat zien of twee waarden samenhangen. numpy maakt hier voorbeeldgegevens: 50 leerlingen, de uren die ze leerden en hun toetsscore met wat willekeurige variatie. np.polyfit() trekt een rechte lijn door de punten."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nuren = rng.uniform(0, 10, 50)\nscore = 40 + 5 * uren + rng.normal(0, 6, 50)\n\nplt.scatter(uren, score, c=score, cmap=\"viridis\", s=40)\nplt.colorbar(label=\"Score\")\n\nm, b = np.polyfit(uren, score, 1)\nx = np.linspace(0, 10, 100)\nplt.plot(x, m * x + b, color=\"black\", label=f\"Trend: {m:.1f} punten per uur\")\n\nplt.xlabel(\"Uren geleerd\")\nplt.ylabel(\"Toetsscore\")\nplt.legend()\nplt.show()",
+   "list": [
+    "c=score kleurt elk punt naar zijn waarde, cmap kiest de kleurenschaal.",
+    "s=40 bepaalt de grootte van de punten.",
+    "Door de vaste seed 42 krijg je bij elke run dezelfde ‘willekeurige’ gegevens."
+   ]
+  },
+  {
+   "h2": "Histogrammen: hoe waarden verdeeld zijn",
+   "paragraphs": [
+    "Een histogram telt hoeveel waarden in elk bereik vallen. bins bepaalt hoeveel bereiken er zijn; probeer 10 en 40 om het verschil te zien. De gestippelde lijn markeert het gemiddelde."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(1)\nlengtes = rng.normal(176, 9, 500)\n\nplt.hist(lengtes, bins=20, color=\"tab:green\", edgecolor=\"white\")\nplt.axvline(lengtes.mean(), color=\"black\", linestyle=\"--\",\n            label=f\"Gemiddelde: {lengtes.mean():.1f} cm\")\nplt.xlabel(\"Lengte (cm)\")\nplt.ylabel(\"Aantal mensen\")\nplt.legend()\nplt.show()"
+  },
+  {
+   "h2": "Taartdiagrammen",
+   "paragraphs": [
+    "Taartdiagrammen tonen delen van een geheel. Ze werken het best met weinig stukken; bij meer dan vijf of zes is een staafdiagram meestal duidelijker. autopct zet het percentage in elk stuk."
+   ],
+   "code": "import matplotlib.pyplot as plt\n\nposten = [\"Huur\", \"Eten\", \"Vervoer\", \"Uitjes\", \"Sparen\"]\nbedragen = [650, 300, 120, 150, 200]\n\nplt.pie(bedragen, labels=posten, autopct=\"%1.0f%%\", startangle=90)\nplt.title(\"Maandbudget\")\nplt.axis(\"equal\")\nplt.show()"
+  },
+  {
+   "h2": "Meerdere grafieken in één figuur met subplots",
+   "paragraphs": [
+    "plt.subplots() maakt een raster van grafieken. Elke grafiek is een axes-object waarop je met dezelfde functies tekent; titels en labels gaan dan via set_title(), set_xlabel() en set_ylabel(). fig.tight_layout() voorkomt dat de labels overlappen."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(7)\nx = np.linspace(0, 10, 200)\nfig, axes = plt.subplots(2, 2, figsize=(8, 6))\n\naxes[0, 0].plot(x, np.sin(x))\naxes[0, 0].set_title(\"Lijn\")\n\naxes[0, 1].bar([\"A\", \"B\", \"C\"], [3, 7, 5], color=\"tab:purple\")\naxes[0, 1].set_title(\"Staaf\")\n\naxes[1, 0].scatter(x, np.cos(x) + rng.normal(0, 0.1, x.size), s=8)\naxes[1, 0].set_title(\"Spreiding\")\n\naxes[1, 1].hist(rng.normal(size=1000), bins=30)\naxes[1, 1].set_title(\"Histogram\")\n\nfig.tight_layout()\nplt.show()"
+  },
+  {
+   "h2": "Tonen in plaats van opslaan",
+   "paragraphs": [
+    "Op een computer eindigen veel tutorials met plt.savefig(\"grafiek.png\"). In Python Editor blijven bestanden die een programma schrijft tijdens de run in het geheugen en worden ze niet in je map opgeslagen. plt.savefig() laat dus geen afbeelding achter die je later terugvindt. Gebruik in plaats daarvan plt.show(): de grafiek verschijnt in de console.",
+    "Gegevens lezen werkt juist wel: je programma draait in de map van zijn bestand, dus het kan een CSV- of JSON-bestand ernaast openen en de inhoud plotten. Hoe je die bestanden leest, staat in [CSV- en JSON-bestanden lezen in Python](guide:python-read-csv-json), en voor grotere tabellen is er [pandas op de iPad](guide:pandas-on-ipad). Dit zijn de functies die je het meest gebruikt:"
+   ],
+   "table": {
+    "head": [
+     "Functie",
+     "Wat het doet"
+    ],
+    "rows": [
+     [
+      "plt.plot(x, y)",
+      "Lijngrafiek"
+     ],
+     [
+      "plt.bar(namen, waarden) / plt.barh(...)",
+      "Verticale / horizontale staven"
+     ],
+     [
+      "plt.scatter(x, y)",
+      "Spreidingsdiagram"
+     ],
+     [
+      "plt.hist(waarden, bins=20)",
+      "Histogram"
+     ],
+     [
+      "plt.pie(waarden, labels=...)",
+      "Taartdiagram"
+     ],
+     [
+      "plt.title(), plt.xlabel(), plt.ylabel()",
+      "Titel en aslabels"
+     ],
+     [
+      "plt.legend()",
+      "Kader met de namen uit label="
+     ],
+     [
+      "plt.subplots(rijen, kolommen)",
+      "Meerdere grafieken in één figuur"
+     ],
+     [
+      "plt.show()",
+      "Toont de grafiek in de console"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tips voor grafieken op een touchscreen",
+   "paragraphs": [
+    "Python Editor stelt namen voor terwijl je typt, ook voor numpy en matplotlib, en sluit haakjes en aanhalingstekens voor je. Dat helpt bij alle keyword-argumenten van een plotaanroep. Wil je je grafieken stap voor stap uitleggen, dan kun je in een [Jupyter-notebook op de iPad](guide:jupyter-notebook-on-ipad) één cel tegelijk uitvoeren en elke grafiek naast zijn code houden. Bij de ingebouwde voorbeelden zit er een met gegevens en grafieken om mee te beginnen; je vindt ze bij de voorbeelden in het menu voor nieuwe bestanden."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Werkt matplotlib op de iPhone?",
+   "a": "Ja. In Python Editor zitten matplotlib en numpy ingebouwd. plt.show() zet de grafiek als afbeelding in de console."
+  },
+  {
+   "q": "Heb ik een internetverbinding nodig om grafieken te maken?",
+   "a": "Nee. numpy en matplotlib werken offline in Python Editor. Alleen andere pakketten, zoals pandas, worden één keer gedownload als je ze voor het eerst importeert."
+  },
+  {
+   "q": "Waarom maakt plt.savefig() geen bestand?",
+   "a": "In Python Editor blijven bestanden die een programma schrijft tijdens de run in het geheugen en worden ze niet in je map opgeslagen. Gebruik plt.show() om de grafiek in de console te zien."
+  },
+  {
+   "q": "Wat als ik plt.show() vergeet?",
+   "a": "Grafieken die je maakte maar niet toonde, verschijnen toch aan het eind van de run. Met plt.show() bepaal je zelf waar in de uitvoer een grafiek komt."
+  },
+  {
+   "q": "Kan ik meerdere grafieken tegelijk maken?",
+   "a": "Ja. Gebruik plt.subplots() voor een raster in één figuur, of roep plt.show() aan na elke grafiek om meerdere afbeeldingen na elkaar te krijgen."
+  },
+  {
+   "q": "Is het gratis?",
+   "a": "Ja. Python uitvoeren, numpy, matplotlib, andere pakketten en notebooks zijn gratis in Python Editor. Pro voegt extra’s toe zoals een AI-assistent, iCloud-synchronisatie en geen advertenties, als maand- of jaarabonnement."
+  }
+ ]
+}

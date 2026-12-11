@@ -1,0 +1,121 @@
+{
+ "source": "spaced-repetition",
+ "app": "cardfox",
+ "slug": "repetition-espacee",
+ "title": "Répétition espacée : apprendre du vocabulaire avec FSRS",
+ "description": "Comment marche la répétition espacée : courbe de l’oubli, rappel actif, boutons Encore, Difficile, Bien, Facile et planification FSRS. Et une routine à tester.",
+ "h1": "Apprendre du vocabulaire avec la répétition espacée : comment ça marche (FSRS expliqué)",
+ "intro": "La répétition espacée consiste à revoir chaque mot juste avant de l’oublier, avec des écarts entre les révisions qui s’allongent à chaque fois que vous vous en souvenez : un jour, quelques jours, une semaine, puis des semaines et des mois. Combinée au fait de vous interroger au lieu de relire, c’est la méthode la plus fiable pour retenir du vocabulaire sur le long terme.\n\nLa plupart des gens apprennent à l’inverse : relire la liste plusieurs fois la veille du contrôle, réussir le contrôle, puis oublier la moitié des mots une semaine plus tard. Ce n’est pas un manque de talent. C’est ainsi que fonctionne la mémoire quand on révise aux mauvais moments. Ce guide explique la courbe de l’oubli, pourquoi s’interroger vaut mieux que relire, ce que signifient les boutons d’évaluation des apps de flashcards et ce qu’apporte l’algorithme FSRS.",
+ "sections": [
+  {
+   "h2": "La courbe de l’oubli : pourquoi les nouveaux mots disparaissent",
+   "paragraphs": [
+    "Dans les années 1880, le psychologue allemand Hermann Ebbinghaus a appris par cœur des listes de syllabes sans signification et mesuré ce qu’il en savait encore après différents délais. Le résultat est connu sous le nom de courbe de l’oubli : la mémoire chute vite dans les heures et les jours qui suivent l’apprentissage, puis le déclin ralentit.",
+    "La partie la plus utile de ses travaux, c’est ce qui se passe quand on révise. Chaque fois que vous vous rappelez quelque chose avec succès, la courbe s’aplatit, et la révision suivante peut attendre plus longtemps. Un mot que vous avez rappelé plusieurs fois à des intervalles croissants peut rester en mémoire pendant des mois entre deux révisions. C’est tout le principe de la répétition espacée."
+   ]
+  },
+  {
+   "h2": "Répétition espacée et rappel actif",
+   "paragraphs": [
+    "La répétition espacée répond à la question « quand réviser ? ». Le rappel actif répond à « comment réviser ? ». Relire une liste donne une impression d’efficacité parce que les mots paraissent familiers, mais reconnaître un mot est bien plus facile que le produire soi-même. Les recherches sur l’effet de test montrent de façon constante que récupérer une réponse en mémoire la renforce davantage que la regarder à nouveau.",
+    "Les flashcards combinent les deux idées : vous voyez un côté, essayez de vous rappeler l’autre, et seulement ensuite vous vérifiez. Un planificateur décide alors quand cette carte reviendra."
+   ],
+   "list": [
+    "Regardez le recto et dites ou tapez la réponse avant de retourner la carte.",
+    "Soyez honnête avec vous-même : la connaissiez-vous vraiment ?",
+    "Laissez le planning décider quelles cartes sont à réviser au lieu de tout revoir chaque jour.",
+    "Révisez dans les deux sens les mots que vous devez produire, pas seulement reconnaître."
+   ]
+  },
+  {
+   "h2": "Encore, Difficile, Bien, Facile : ce que signifient les boutons",
+   "paragraphs": [
+    "Beaucoup d’apps de flashcards vous demandent d’évaluer chaque réponse avec quatre boutons. Cette évaluation n’est pas une note pour vous. C’est une information que le planificateur utilise pour prévoir la révision suivante."
+   ],
+   "table": {
+    "head": [
+     "Bouton",
+     "À utiliser quand",
+     "Ce qui se passe en général"
+    ],
+    "rows": [
+     [
+      "Encore",
+      "Vous ne vous en souveniez pas, ou vous vous êtes trompé",
+      "La carte revient vite, souvent dans la même séance"
+     ],
+     [
+      "Difficile",
+      "Vous l’avez trouvée, mais avec un vrai effort",
+      "Un intervalle plus court qu’avec Bien"
+     ],
+     [
+      "Bien",
+      "Vous vous en êtes souvenu après un temps de réflexion normal",
+      "L’intervalle suivant standard, qui s’allonge avec le temps"
+     ],
+     [
+      "Facile",
+      "Vous la saviez instantanément",
+      "Un intervalle nettement plus long"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ce qu’est FSRS",
+   "paragraphs": [
+    "FSRS signifie Free Spaced Repetition Scheduler. C’est un algorithme de planification open source développé au sein de la communauté de la répétition espacée, et Anki l’a ajouté en option en 2023. Les anciens planificateurs, comme la famille SM-2 que beaucoup d’apps utilisent depuis des décennies, multiplient surtout un intervalle par un facteur fixe. FSRS, lui, tient un petit modèle de votre mémoire pour chaque carte.",
+    "Ce modèle suit la difficulté d’une carte pour vous, la stabilité du souvenir (en gros, combien de temps il tient avant que vous risquiez de l’oublier) et la probabilité actuelle que vous puissiez encore vous la rappeler. Après chaque réponse, ces valeurs sont mises à jour, et la révision suivante est prévue au moment où votre probabilité de rappel devrait tomber à un niveau cible, souvent autour de 90 %. Les paramètres du modèle peuvent être ajustés sur de vrais historiques de révision : c’est pourquoi il s’adapte à votre façon réelle de mémoriser plutôt qu’à une formule unique pour tous.",
+    "En pratique, cela signifie moins de révisions inutiles des mots que vous savez déjà, et un retour plus rapide de ceux qui vous échappent. Cardfox planifie chaque carte avec FSRS : vos réponses « Encore », « Difficile », « Bien » ou « Facile » (ou un balayage) alimentent directement ce modèle."
+   ]
+  },
+  {
+   "h2": "Une routine quotidienne qui marche",
+   "paragraphs": [
+    "La répétition espacée ne paie que si vous êtes régulier. De courtes séances quotidiennes valent mieux que de longues séances hebdomadaires, car le planning est construit autour de jours précis."
+   ],
+   "list": [
+    "Révisez d’abord vos cartes dues, chaque jour. C’est ce qui garde les anciens mots en vie.",
+    "Ajoutez les nouveaux mots par petits lots, par exemple une unité du manuel à la fois, plutôt que des centaines d’un coup.",
+    "N’évitez pas « Encore » par fierté. Marquer honnêtement un mot oublié, c’est ce qui rend le planning précis.",
+    "Si un mot échoue sans cesse, modifiez la carte : ajoutez une phrase d’exemple, une image ou une astuce mémo.",
+    "Attendez-vous à plus de révisions dans les premières semaines après avoir ajouté beaucoup de nouvelles cartes. La charge s’équilibre à mesure que les intervalles s’allongent."
+   ]
+  },
+  {
+   "h2": "Examens et échéances",
+   "paragraphs": [
+    "La répétition espacée pure ne sait rien de votre contrôle de vendredi. Si vous avez une date fixe, commencez assez tôt pour que chaque mot ait plusieurs révisions avant, et continuez d’ajouter de nouvelles unités à un rythme régulier. Dans Cardfox, vous pouvez fixer une date d’examen pour un paquet, et l’app en tient compte pour que tout soit bien ancré d’ici là."
+   ]
+  },
+  {
+   "h2": "Bien démarrer avec Cardfox",
+   "paragraphs": [
+    "Cardfox est une app de fiches de vocabulaire pour iPhone et iPad qui utilise FSRS pour la planification. Vous pouvez [scanner une page de manuel](guide:scan-vocabulary-from-textbook) pour créer des cartes, ajouter les vôtres ou [les importer depuis un fichier CSV ou Anki](guide:import-anki-csv), puis réviser en retournant les cartes ou en tapant la réponse, dans les deux sens. Un rappel n’apparaît que les jours où des cartes sont à réviser. Si vous voulez essayer la méthode décrite ici sans rien configurer à la main, c’est un point de départ simple."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Combien de nouveaux mots ajouter par jour ?",
+   "a": "Il n’y a pas de chiffre universel. Commencez petit, par exemple 10 à 20 nouveaux mots par jour, et observez combien de révisions reviennent la semaine suivante. Si les révisions quotidiennes prennent plus de temps que vous ne pouvez en consacrer, ajoutez moins de nouveaux mots."
+  },
+  {
+   "q": "Quelle est la durée des intervalles en répétition espacée ?",
+   "a": "Il n’y a pas de calendrier fixe. Un nouveau mot revient en général après un jour, puis après quelques jours, une semaine, et plus tard des semaines ou des mois. Les plans fixes comme jour 1, 3, 7 et 14 sont une approximation simple ; des algorithmes comme FSRS ajustent chaque intervalle à votre connaissance de la carte."
+  },
+  {
+   "q": "FSRS est-il meilleur que l’ancien algorithme SM-2 ?",
+   "a": "FSRS a été conçu pour planifier les révisions plus précisément en modélisant la difficulté et la stabilité du souvenir de chaque carte, ce qui signifie en général moins de révisions pour la même rétention. La méthode suppose toujours que vous révisiez régulièrement et évaluiez honnêtement."
+  },
+  {
+   "q": "Peut-on faire de la répétition espacée avec des fiches papier ?",
+   "a": "Oui. La méthode classique est la boîte de Leitner, décrite par Sebastian Leitner dans les années 1970 : une carte passe au compartiment suivant quand vous la connaissez et revient au premier quand vous ne la connaissez pas, et les derniers compartiments sont révisés moins souvent. Une app se charge simplement de la planification."
+  },
+  {
+   "q": "Que se passe-t-il si je saute quelques jours ?",
+   "a": "Les cartes dues s’accumulent, mais rien n’est perdu. Rattrapez le retard sur quelques jours, en révisant les cartes dues avant d’en ajouter de nouvelles. Certains mots demanderont un « Encore », c’est normal."
+  }
+ ]
+}

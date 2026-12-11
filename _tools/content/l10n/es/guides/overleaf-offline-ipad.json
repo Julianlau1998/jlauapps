@@ -1,0 +1,147 @@
+{
+ "source": "overleaf-offline-ipad",
+ "app": "latex-editor",
+ "slug": "overleaf-sin-conexion-ipad",
+ "title": "Overleaf sin conexión en el iPad: qué funciona y qué no",
+ "description": "Overleaf solo deja editar unos minutos sin conexión y no compila. Qué funciona en el iPad: descargar el código, Dropbox o Git y apps de LaTeX sin conexión.",
+ "h1": "¿Se puede usar Overleaf sin conexión en un iPad?",
+ "intro": "Solo durante unos minutos. Overleaf es una aplicación web que compila tu proyecto en sus servidores, y no existe app de Overleaf para iPad. Cuando se cae la conexión, puedes seguir escribiendo hasta 2 minutos con el plan gratuito o 10 minutos con los planes premium, pero no puedes compilar ni cambiar de archivo. Para seguir escribiendo más tiempo sin internet, descarga antes el código fuente del proyecto y edita los archivos .tex en una app como Texlet (vista previa en directo, funciona sin conexión), o compila el proyecto entero en el iPad con Texifier.\n\nEsto importa sobre todo en el tren, en el avión y en aulas con un wifi flojo. El truco es planificar antes de perder la conexión: pasa tus archivos al iPad, edítalos en local y lleva los cambios de vuelta a Overleaf cuando vuelvas a estar en línea.\n\nA continuación tienes cinco formas de hacerlo, desde la vía manual gratuita hasta la sincronización premium, y algunos hábitos para no sobrescribir tu propio trabajo.",
+ "sections": [
+  {
+   "h2": "Por qué Overleaf necesita conexión",
+   "paragraphs": [
+    "Overleaf funciona en Safari. Tus archivos se guardan en los servidores de Overleaf, y cada compilación se hace allí con una distribución de TeX completa. El iPad solo muestra el editor y el PDF terminado.",
+    "La página de ayuda de Overleaf sobre tablets dice que la web se puede usar en el navegador de un iPad, con algunas funciones limitadas. Su soporte sin conexión es básico: tras caerse la conexión puedes editar hasta 2 minutos (plan gratuito) o 10 minutos (planes premium), pero no puedes compilar, cambiar de archivo ni añadir comentarios. No hay una app de Overleaf en el App Store, y añadir la web a tu pantalla de inicio te da un acceso directo, no una app sin conexión."
+   ]
+  },
+  {
+   "h2": "Opción 1: descarga el código fuente antes de salir (gratis)",
+   "paragraphs": [
+    "Funciona con cualquier plan de Overleaf y no necesita ningún servicio extra. Es la vía más fiable para unas horas sin conexión."
+   ],
+   "list": [
+    "Mientras aún tienes conexión, abre el proyecto en Safari y toca el menú Archivo (File) arriba a la izquierda del editor.",
+    "Elige Descargar › Descargar como código fuente (.zip). Overleaf guarda el proyecto como archivo .zip.",
+    "Abre la app Archivos, busca el .zip en Descargas y tócalo una vez. Archivos lo descomprime en una carpeta.",
+    "Abre el archivo .tex en el que quieres trabajar en una app de edición, por ejemplo Texlet, que abre archivos .tex desde iCloud Drive u otras ubicaciones y los edita allí mismo.",
+    "Escribe sin conexión y apunta qué archivos has cambiado.",
+    "Con conexión de nuevo, abre el proyecto en Overleaf y sube los archivos cambiados a la carpeta correcta. Overleaf pregunta antes de sustituir un archivo con el mismo nombre.",
+    "Vuelve a compilar y revisa el PDF."
+   ]
+  },
+  {
+   "h2": "Opción 2: sincronización con Dropbox (Overleaf premium)",
+   "paragraphs": [
+    "Overleaf puede sincronizar proyectos con Dropbox. Según la documentación de Overleaf es una función premium, y los archivos siempre van a la carpeta Aplicaciones › Overleaf de tu Dropbox; no puedes elegir otra.",
+    "En el iPad, marca esa carpeta como disponible sin conexión en la app de Dropbox. Si la app de Dropbox ofrece una ubicación en la app Archivos, puedes abrir los archivos .tex desde allí en un editor de LaTeX. Cuando vuelves a estar en línea, Dropbox sube los cambios y Overleaf los recoge.",
+    "Dos cosas a tener en cuenta: los coautores solo sincronizan en local si también tienen premium, y el PDF compilado puede causar conflictos en Dropbox. La documentación de Overleaf recomienda dejar los archivos generados fuera de la sincronización."
+   ]
+  },
+  {
+   "h2": "Opción 3: Git (Overleaf premium)",
+   "paragraphs": [
+    "La integración con Git y la sincronización con GitHub también son funciones premium en Overleaf. Con un cliente de Git en el iPad, como Working Copy, clonas el proyecto mientras tienes conexión, editas los archivos sin conexión, haces commit de tus cambios y los subes con push cuando vuelves a tener conexión.",
+    "Es la vía más limpia si ya usas Git, porque ves exactamente qué ha cambiado y los conflictos se resuelven de la forma habitual. Para un viaje en tren puntual es más preparación de la que necesitas."
+   ]
+  },
+  {
+   "h2": "Opción 4: compila el proyecto entero en el iPad",
+   "paragraphs": [
+    "Si necesitas el PDF sin conexión, y no solo el texto, necesitas una app con su propio motor TeX. Texifier (antes Texpad) compone en el iPad con su motor TexpadTeX integrado e incluye BibTeX. VerbTeX compila en su Local Mode con pdfLaTeX, XeLaTeX o LuaLaTeX y maneja BibTeX o Biber.",
+    "Antes de confiar en esto, prueba una vez tu proyecto de Overleaf en la app mientras aún tienes conexión. Las plantillas de la universidad a veces cargan paquetes que un motor sin conexión en una tablet no tiene. La [comparativa de apps de LaTeX para iPad](guide:best-latex-apps-ipad) explica ambas apps con más detalle."
+   ]
+  },
+  {
+   "h2": "Opción 5: escribe fórmulas y texto sin conexión en Texlet",
+   "paragraphs": [
+    "Muchas veces no necesitas el TFG compilado en el tren, sino sacar adelante una deducción o una sección. Texlet muestra una vista previa en directo de tu LaTeX mientras escribes, funciona sin conexión y no necesita cuenta. Las fórmulas, los títulos con \\section, las listas, las tablas, las ecuaciones numeradas y tus propias macros con \\newcommand aparecen en la vista previa.",
+    "Cuando vuelves a tener conexión, copia el código LaTeX con un toque y pégalo en el proyecto de Overleaf, o sube el archivo .tex. Texlet no es una distribución de TeX: los paquetes, BibTeX y la clase de documento de tu universidad se quedan en Overleaf, por eso esto funciona mejor para partes de un documento. [Cómo escribir LaTeX en el iPad](guide:latex-on-ipad) explica el editor en sí, y [apuntes de matemáticas en el iPad](guide:latex-math-notes-ipad) muestra una configuración rápida para deducciones."
+   ]
+  },
+  {
+   "h2": "Las opciones, comparadas",
+   "paragraphs": [
+    "Elige la opción más ligera que cubra lo que necesitas sin conexión."
+   ],
+   "table": {
+    "head": [
+     "Opción",
+     "Necesita Overleaf premium",
+     "PDF sin conexión",
+     "Esfuerzo"
+    ],
+    "rows": [
+     [
+      "Descargar el código, subirlo después",
+      "No",
+      "Solo con una app de TeX sin conexión",
+      "Bajo, manual"
+     ],
+     [
+      "Sincronización con Dropbox",
+      "Sí",
+      "Solo con una app de TeX sin conexión",
+      "Se configura una vez, luego automático"
+     ],
+     [
+      "Git con un cliente como Working Copy",
+      "Sí",
+      "Solo con una app de TeX sin conexión",
+      "Medio, ideal si usas Git"
+     ],
+     [
+      "Texifier o VerbTeX",
+      "No",
+      "Sí",
+      "Prueba antes tu plantilla"
+     ],
+     [
+      "Texlet para fórmulas y secciones",
+      "No",
+      "Vista previa en directo, sin compilación completa",
+      "Bajo"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo no sobrescribir tu propio trabajo",
+   "paragraphs": [
+    "Casi todos los problemas al editar sin conexión vienen de cambiar el mismo archivo en dos sitios. Unos pocos hábitos lo evitan:"
+   ],
+   "list": [
+    "Divide el TFG o la tesis en archivos por capítulo con \\input, para llevarte sin conexión solo el capítulo en el que trabajas.",
+    "No edites ese archivo en Overleaf mientras trabajas en la copia sin conexión, y avisa a tus coautores de qué archivo tienes tú.",
+    "Lleva una lista corta de archivos cambiados, o añade arriba un comentario como % editado sin conexión 8 dic.",
+    "Después de subirlos, mira el historial de Overleaf para confirmar que la versión nueva es la que esperas.",
+    "Compila una vez justo después de subirlos, para que una llave que falta aparezca mientras aún recuerdas el cambio."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Overleaf tiene app para iPad?",
+   "a": "No. Overleaf funciona en Safari en el iPad. Su página de ayuda dice que se puede usar en el navegador de una tablet, con algunas funciones limitadas."
+  },
+  {
+   "q": "¿Overleaf funciona sin internet?",
+   "a": "Solo unos minutos. Si se cae la conexión, Overleaf te deja seguir editando hasta 2 minutos con el plan gratuito o 10 minutos con los planes premium, pero no puedes compilar. Para trabajar más tiempo sin conexión necesitas copias de tus archivos en otra app, sincronización con Dropbox o Git."
+  },
+  {
+   "q": "¿La sincronización con Dropbox de Overleaf es gratis?",
+   "a": "No. Overleaf incluye la sincronización con Dropbox y la integración con Git y GitHub entre sus funciones premium. Descargar el código fuente del proyecto como .zip funciona con el plan gratuito."
+  },
+  {
+   "q": "¿Puedo compilar mi proyecto de Overleaf sin conexión en un iPad?",
+   "a": "Sí, con una app que tenga su propio motor TeX, como Texifier o VerbTeX en Local Mode. Prueba tu plantilla antes, porque puede que no todos los paquetes estén disponibles sin conexión."
+  },
+  {
+   "q": "¿Cuál es la forma más rápida de seguir escribiendo sin conexión?",
+   "a": "Descarga el código fuente como .zip, abre el archivo .tex en un editor sin conexión como Texlet y sube el archivo cambiado cuando vuelvas a tener conexión."
+  },
+  {
+   "q": "¿Puedo ejecutar Overleaf sin conexión por mi cuenta?",
+   "a": "La Community Edition de código abierto de Overleaf se puede instalar en tu propio servidor u ordenador, pero no en un iPad. Para quien usa iPad, las vías prácticas son las copias locales, la sincronización o una app de LaTeX sin conexión."
+  }
+ ]
+}

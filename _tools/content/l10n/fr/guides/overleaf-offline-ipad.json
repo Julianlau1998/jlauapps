@@ -1,0 +1,147 @@
+{
+ "source": "overleaf-offline-ipad",
+ "app": "latex-editor",
+ "slug": "overleaf-hors-ligne-ipad",
+ "title": "Overleaf hors ligne sur iPad : ce qui marche, ce qui bloque",
+ "description": "Hors ligne, Overleaf ne laisse modifier que quelques minutes et ne compile pas. Les solutions sur iPad : source en .zip, Dropbox, Git ou app LaTeX hors ligne.",
+ "h1": "Peut-on utiliser Overleaf hors ligne sur un iPad ?",
+ "intro": "Seulement quelques minutes. Overleaf est une application web qui compile votre projet sur ses serveurs, et il n’existe pas d’app Overleaf pour iPad. Quand la connexion tombe, vous pouvez continuer à taper jusqu’à 2 minutes avec l’offre gratuite ou 10 minutes avec les offres premium, mais vous ne pouvez ni compiler ni changer de fichier. Pour écrire plus longtemps sans Internet, téléchargez la source du projet à l’avance et modifiez les fichiers .tex dans une app comme Texlet (aperçu en direct, fonctionne hors ligne), ou compilez tout le projet sur l’iPad avec Texifier.\n\nC’est surtout utile dans le train, en avion et dans les amphis où le Wi-Fi est faible. L’astuce consiste à s’organiser avant de perdre la connexion : mettre vos fichiers sur l’iPad, les modifier en local, puis rapatrier les changements dans Overleaf une fois de retour en ligne.\n\nVoici cinq façons de le faire, de la méthode manuelle gratuite à la synchronisation premium, plus quelques habitudes qui vous évitent d’écraser votre propre travail.",
+ "sections": [
+  {
+   "h2": "Pourquoi Overleaf a besoin d’une connexion",
+   "paragraphs": [
+    "Overleaf tourne dans Safari. Vos fichiers sont stockés sur les serveurs d’Overleaf, et chaque compilation s’y exécute avec une distribution TeX complète. L’iPad n’affiche que l’éditeur et le PDF final.",
+    "La page d’aide d’Overleaf consacrée aux tablettes indique que le site peut être utilisé dans le navigateur d’un iPad, avec certaines fonctions limitées. Le mode hors ligne reste basique : après une coupure, vous pouvez modifier jusqu’à 2 minutes (offre gratuite) ou 10 minutes (offres premium), mais impossible de compiler, de changer de fichier ou d’ajouter des commentaires. Il n’existe pas d’app Overleaf séparée dans l’App Store, et ajouter le site à l’écran d’accueil crée un raccourci, pas une app hors ligne."
+   ]
+  },
+  {
+   "h2": "Option 1 : télécharger la source avant de partir (gratuit)",
+   "paragraphs": [
+    "Cette méthode marche avec toutes les offres Overleaf et ne demande aucun service supplémentaire. C’est la voie la plus fiable pour quelques heures hors ligne."
+   ],
+   "list": [
+    "Tant que vous êtes en ligne, ouvrez le projet dans Safari et touchez le menu Fichier (File) en haut à gauche de l’éditeur.",
+    "Choisissez Télécharger › Télécharger la source (.zip), en anglais Download › Download as source. Overleaf enregistre le projet sous forme de fichier .zip.",
+    "Ouvrez l’app Fichiers, trouvez le .zip dans Téléchargements et touchez-le une fois. Fichiers le décompresse dans un dossier.",
+    "Ouvrez le fichier .tex sur lequel vous voulez travailler dans une app d’édition, par exemple Texlet, qui ouvre les fichiers .tex depuis iCloud Drive ou d’autres emplacements et les modifie là où ils se trouvent.",
+    "Écrivez hors ligne et notez les fichiers que vous avez modifiés.",
+    "De retour en ligne, ouvrez le projet dans Overleaf et importez les fichiers modifiés dans le bon dossier. Overleaf demande confirmation avant de remplacer un fichier du même nom.",
+    "Recompilez et vérifiez le PDF."
+   ]
+  },
+  {
+   "h2": "Option 2 : synchronisation Dropbox (Overleaf premium)",
+   "paragraphs": [
+    "Overleaf peut synchroniser les projets avec Dropbox. D’après la documentation d’Overleaf, c’est une fonction premium, et les fichiers vont toujours dans le dossier Applications › Overleaf de votre Dropbox ; impossible de choisir un autre dossier.",
+    "Sur l’iPad, rendez ce dossier disponible hors ligne dans l’app Dropbox. Si l’app Dropbox apparaît comme emplacement dans l’app Fichiers, vous pouvez ouvrir les fichiers .tex depuis là dans un éditeur LaTeX. Une fois de nouveau en ligne, Dropbox envoie les modifications et Overleaf les récupère.",
+    "Deux points à savoir : les collaborateurs ne synchronisent en local que s’ils ont aussi un compte premium, et le PDF compilé peut provoquer des conflits dans Dropbox. La documentation d’Overleaf conseille de laisser les fichiers générés hors de la synchronisation."
+   ]
+  },
+  {
+   "h2": "Option 3 : Git (Overleaf premium)",
+   "paragraphs": [
+    "L’intégration Git et la synchronisation GitHub sont elles aussi des fonctions premium chez Overleaf. Avec un client Git sur l’iPad, comme Working Copy, vous clonez le projet en ligne, modifiez les fichiers hors ligne, faites un commit de vos changements et les poussez (push) dès que vous retrouvez une connexion.",
+    "C’est la voie la plus propre si vous utilisez déjà Git, car vous voyez exactement ce qui a changé et les conflits de fusion se règlent comme d’habitude. Pour un seul trajet en train, c’est plus de configuration que nécessaire."
+   ]
+  },
+  {
+   "h2": "Option 4 : compiler tout le projet sur l’iPad",
+   "paragraphs": [
+    "Si vous avez besoin du PDF hors ligne, et pas seulement du texte, il vous faut une app avec son propre moteur TeX. Texifier (anciennement Texpad) compose sur l’iPad avec son moteur intégré TexpadTeX et inclut BibTeX. VerbTeX compile dans son Local Mode avec pdfLaTeX, XeLaTeX ou LuaLaTeX et gère BibTeX ou Biber.",
+    "Avant de compter dessus, testez une fois votre projet Overleaf dans l’app tant que vous êtes encore en ligne. Les modèles d’université chargent parfois des packages qu’un moteur hors ligne sur tablette ne possède pas. Le [comparatif des apps LaTeX pour iPad](guide:best-latex-apps-ipad) présente les deux apps plus en détail."
+   ]
+  },
+  {
+   "h2": "Option 5 : écrire formules et texte hors ligne dans Texlet",
+   "paragraphs": [
+    "Souvent, vous n’avez pas besoin d’un mémoire compilé dans le train : vous voulez juste rédiger une démonstration ou une section. Texlet affiche un aperçu en direct de votre LaTeX pendant la saisie, fonctionne hors ligne et ne demande aucun compte. Formules, titres \\section, listes, tableaux, équations numérotées et vos propres macros \\newcommand apparaissent tous dans l’aperçu.",
+    "De retour en ligne, copiez le code LaTeX d’un toucher et collez-le dans le projet Overleaf, ou importez le fichier .tex. Texlet n’est pas une distribution TeX : les packages, BibTeX et la classe de document de votre université restent dans Overleaf, c’est pourquoi cette méthode convient surtout à des parties de document. [Écrire du LaTeX sur iPad](guide:latex-on-ipad) présente l’éditeur lui-même, et [notes de cours de maths sur iPad](guide:latex-math-notes-ipad) montre une configuration rapide pour les démonstrations."
+   ]
+  },
+  {
+   "h2": "Les options côte à côte",
+   "paragraphs": [
+    "Choisissez l’option la plus légère qui couvre ce dont vous avez besoin hors ligne."
+   ],
+   "table": {
+    "head": [
+     "Option",
+     "Overleaf premium requis",
+     "PDF hors ligne",
+     "Effort"
+    ],
+    "rows": [
+     [
+      "Télécharger la source, importer plus tard",
+      "Non",
+      "Seulement avec une app TeX hors ligne",
+      "Faible, manuel"
+     ],
+     [
+      "Synchronisation Dropbox",
+      "Oui",
+      "Seulement avec une app TeX hors ligne",
+      "Configuration unique, puis automatique"
+     ],
+     [
+      "Git avec un client comme Working Copy",
+      "Oui",
+      "Seulement avec une app TeX hors ligne",
+      "Moyen, idéal pour les habitués de Git"
+     ],
+     [
+      "Texifier ou VerbTeX",
+      "Non",
+      "Oui",
+      "Testez d’abord votre modèle"
+     ],
+     [
+      "Texlet pour formules et sections",
+      "Non",
+      "Aperçu en direct, pas de compilation complète",
+      "Faible"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Comment éviter d’écraser votre propre travail",
+   "paragraphs": [
+    "La plupart des problèmes d’édition hors ligne viennent d’un même fichier modifié à deux endroits. Quelques habitudes suffisent à les éviter :"
+   ],
+   "list": [
+    "Découpez le mémoire en fichiers de chapitres avec \\input, pour n’emporter hors ligne que le chapitre en cours.",
+    "Ne modifiez pas ce fichier dans Overleaf pendant que vous travaillez sur la copie hors ligne, et dites à vos coauteurs quel fichier vous avez.",
+    "Tenez une courte liste des fichiers modifiés, ou ajoutez en haut un commentaire comme % modifié hors ligne le 8 déc.",
+    "Après l’import, consultez l’historique d’Overleaf pour vérifier que la nouvelle version est bien celle attendue.",
+    "Compilez une fois juste après l’import, pour qu’une accolade manquante apparaisse tant que vous vous souvenez encore du changement."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Overleaf a-t-il une app iPad ?",
+   "a": "Non. Overleaf tourne dans Safari sur l’iPad. La page d’aide d’Overleaf indique qu’une utilisation sur tablette est possible dans le navigateur, avec certaines fonctions limitées."
+  },
+  {
+   "q": "Overleaf fonctionne-t-il sans Internet ?",
+   "a": "Seulement quelques minutes. Si la connexion tombe, Overleaf vous laisse modifier jusqu’à 2 minutes avec l’offre gratuite ou 10 minutes avec les offres premium, mais sans compiler. Pour travailler plus longtemps hors ligne, il vous faut des copies de vos fichiers dans une autre app, la synchronisation Dropbox ou Git."
+  },
+  {
+   "q": "La synchronisation Dropbox d’Overleaf est-elle gratuite ?",
+   "a": "Non. Overleaf classe la synchronisation Dropbox ainsi que l’intégration Git et GitHub parmi les fonctions premium. Télécharger la source du projet en .zip fonctionne avec l’offre gratuite."
+  },
+  {
+   "q": "Peut-on compiler un projet Overleaf hors ligne sur iPad ?",
+   "a": "Oui, avec une app qui a son propre moteur TeX, comme Texifier ou VerbTeX en Local Mode. Testez votre modèle à l’avance, car tous les packages ne sont pas forcément disponibles hors ligne."
+  },
+  {
+   "q": "Quel est le moyen le plus rapide de continuer à écrire hors ligne ?",
+   "a": "Téléchargez la source en .zip, ouvrez le fichier .tex dans un éditeur hors ligne comme Texlet et importez le fichier modifié une fois de retour en ligne."
+  },
+  {
+   "q": "Peut-on faire tourner Overleaf lui-même hors ligne ?",
+   "a": "La Community Edition open source d’Overleaf peut être installée sur votre propre serveur ou ordinateur, mais pas sur un iPad. Pour les utilisateurs d’iPad, les solutions pratiques restent les copies locales, la synchronisation ou une app LaTeX hors ligne."
+  }
+ ]
+}

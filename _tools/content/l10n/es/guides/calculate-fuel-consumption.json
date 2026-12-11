@@ -1,0 +1,204 @@
+{
+ "source": "calculate-fuel-consumption",
+ "app": "gas-cost-calculator",
+ "slug": "calcular-consumo-real-coche",
+ "title": "Cómo calcular el consumo real de tu coche (L/100 km)",
+ "description": "Calcula el consumo real de tu coche con el método del depósito lleno: litros ÷ km × 100. Cómo pasarlo a km/l o mpg y por qué el ordenador de a bordo no cuadra.",
+ "h1": "Calcula el consumo real de tu coche en L/100 km",
+ "intro": "Para calcular el consumo real de tu coche, llena el depósito hasta que salte el surtidor, pon a cero el cuentakilómetros parcial, conduce con normalidad y vuelve a llenar de la misma forma. Después divide los litros que acabas de echar entre los kilómetros recorridos y multiplica por 100: 41,6 L ÷ 640 km × 100 = 6,5 L/100 km. Si prefieres kilómetros por litro, divide 100 entre ese resultado.\n\nCuanto más tiempo lleves el registro, más exacta será la cifra. Coste Gasolina tiene un registro de repostajes que hace este cálculo de depósito lleno a depósito lleno. A continuación tienes el método paso a paso, un registro de ejemplo, una tabla de conversión y los motivos por los que el ordenador de a bordo suele marcar menos que el surtidor.",
+ "sections": [
+  {
+   "h2": "El método del depósito lleno paso a paso",
+   "paragraphs": [
+    "Es la forma más fiable de medir el consumo sin equipo especial. Funciona porque el segundo repostaje repone exactamente el combustible que has gastado desde el primero."
+   ],
+   "list": [
+    "Llena el depósito hasta que el surtidor salte por primera vez. No apures más.",
+    "Apunta los kilómetros del cuentakilómetros o pon a cero el parcial.",
+    "Conduce como siempre hasta que necesites repostar.",
+    "Llena de la misma forma, a ser posible en el mismo surtidor, y apunta los litros y los kilómetros desde el último repostaje.",
+    "L/100 km = litros repostados ÷ kilómetros recorridos × 100."
+   ]
+  },
+  {
+   "h2": "Ejemplo: un registro de tres repostajes",
+   "paragraphs": [
+    "Un solo repostaje puede desviarse porque los surtidores saltan a niveles ligeramente distintos. Con varios repostajes esas diferencias se compensan. No hagas la media de los consumos; suma todos los litros y todos los kilómetros y divide los totales. El primer repostaje solo marca el punto de partida y no cuenta. Los precios son valores de ejemplo redondos."
+   ],
+   "table": {
+    "head": [
+     "Repostaje",
+     "Km desde el anterior",
+     "Litros",
+     "Precio/L",
+     "Importe",
+     "L/100 km"
+    ],
+    "rows": [
+     [
+      "1 (inicio)",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "2",
+      "640",
+      "41,6",
+      "1,55 €",
+      "64,48 €",
+      "6,50"
+     ],
+     [
+      "3",
+      "560",
+      "38,1",
+      "1,59 €",
+      "60,58 €",
+      "6,80"
+     ],
+     [
+      "4",
+      "600",
+      "39,0",
+      "1,52 €",
+      "59,28 €",
+      "6,50"
+     ],
+     [
+      "Total",
+      "1.800",
+      "118,7",
+      "",
+      "184,34 €",
+      "6,59"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Lo que te dice el registro",
+   "paragraphs": [
+    "Tu consumo real en 1.800 km es 118,7 ÷ 1.800 × 100 = 6,59 L/100 km. Tu coste de combustible por kilómetro es 184,34 € ÷ 1.800 = unos 10,2 céntimos. Con esa cifra puedes [calcular el coste en gasolina de cualquier viaje](guide:calculate-gas-cost-trip) o [repartir la gasolina con tus acompañantes](guide:split-gas-money) según lo que gasta realmente tu coche."
+   ]
+  },
+  {
+   "h2": "Pasar de L/100 km a km/l y mpg",
+   "paragraphs": [
+    "En España el consumo se expresa en litros a los 100 km (cuanto menos, mejor), pero mucha gente piensa en kilómetros por litro (cuanto más, mejor). Como uno es el inverso del otro, se divide una constante entre el valor. Si lees pruebas de coches del Reino Unido o de Estados Unidos, verás millas por galón (mpg); ojo, porque el galón británico tiene 4,546 litros y el estadounidense 3,785, así que el mismo coche tiene más mpg en el Reino Unido."
+   ],
+   "code": "km/l = 100 ÷ L/100 km          L/100 km = 100 ÷ km/l\nL/100 km = 235,21 ÷ mpg (EE. UU.)\nL/100 km = 282,48 ÷ mpg (R. Unido)"
+  },
+  {
+   "h2": "Tabla de conversión",
+   "paragraphs": [],
+   "table": {
+    "head": [
+     "L/100 km",
+     "km/l",
+     "mpg (EE. UU.)",
+     "mpg (R. Unido)"
+    ],
+    "rows": [
+     [
+      "4",
+      "25,0",
+      "58,8",
+      "70,6"
+     ],
+     [
+      "5",
+      "20,0",
+      "47,0",
+      "56,5"
+     ],
+     [
+      "6",
+      "16,7",
+      "39,2",
+      "47,1"
+     ],
+     [
+      "7",
+      "14,3",
+      "33,6",
+      "40,4"
+     ],
+     [
+      "8",
+      "12,5",
+      "29,4",
+      "35,3"
+     ],
+     [
+      "10",
+      "10,0",
+      "23,5",
+      "28,2"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Por qué el ordenador de a bordo marca otra cifra",
+   "paragraphs": [
+    "Muchos conductores se dan cuenta de que el ordenador de a bordo indica un consumo más bajo que su propio cálculo. Una diferencia de un pequeño porcentaje es normal. Hay varios motivos:"
+   ],
+   "list": [
+    "El ordenador de a bordo no mide el combustible en el surtidor. Estima el consumo según el tiempo que están abiertos los inyectores, que tiene sus propias tolerancias.",
+    "Los surtidores saltan a niveles ligeramente distintos, así que un solo repostaje puede desviarse. Varios repostajes lo compensan.",
+    "El cuentakilómetros puede ir algo desviado, por ejemplo con otra medida de neumáticos o con neumáticos gastados.",
+    "Algunos coches ponen a cero la media automáticamente o solo muestran los últimos trayectos.",
+    "El consumo homologado WLTP se mide en condiciones de laboratorio y es una tercera cifra. La velocidad en autovía, el frío, los trayectos cortos y las bacas suben el consumo real."
+   ]
+  },
+  {
+   "h2": "Formas sencillas de gastar menos",
+   "paragraphs": [
+    "Cuando conoces tu cifra real, puedes ver qué funciona. Las palancas típicas:"
+   ],
+   "list": [
+    "Revisa la presión de los neumáticos con regularidad; con poca presión se gasta más.",
+    "Ve un poco más despacio por autovía. La resistencia del aire crece rápido con la velocidad.",
+    "Quita la baca y el cofre de techo cuando no los necesites.",
+    "Agrupa los trayectos cortos; un motor frío gasta más.",
+    "Compara tu registro antes y después de cada cambio, para ver lo que aporta de verdad. Si vas en coche al trabajo, un coste por kilómetro más bajo se nota a final de año."
+   ]
+  },
+  {
+   "h2": "Registra tus repostajes en Coste Gasolina",
+   "paragraphs": [
+    "Coste Gasolina tiene un garaje y un registro de repostajes. Guarda tu coche o elige uno de los más de 70 modelos populares con su consumo típico y registra cada repostaje. La app mide tu consumo real de depósito lleno a depósito lleno y muestra tu coste por kilómetro, tu gasto mensual y el precio medio por litro. Con un toque usas el consumo medido en la calculadora de viajes, así que cada estimación se basa en tu coche y no en un folleto. Puedes elegir kilómetros y L/100 km o millas y mpg.",
+    "Quitar los anuncios, los gráficos del registro de repostajes con el widget de gráfico, los vehículos ilimitados y la exportación CSV de tus repostajes forman parte de Coste Gasolina Pro."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo calculo el consumo de mi coche?",
+   "a": "Llena el depósito hasta que salte el surtidor, pon a cero el parcial, conduce y vuelve a llenar igual. Divide los litros del segundo repostaje entre los kilómetros y multiplica por 100. El registro de repostajes de Coste Gasolina lo hace automáticamente de depósito lleno a depósito lleno."
+  },
+  {
+   "q": "¿Cómo paso de L/100 km a km/l?",
+   "a": "Divide 100 entre el consumo. 6,5 L/100 km son 15,4 km/l, y 20 km/l son 5 L/100 km. Para pasar a mpg estadounidenses, divide 235,21 entre los L/100 km."
+  },
+  {
+   "q": "¿Por qué el ordenador de a bordo marca menos consumo que mi cálculo?",
+   "a": "El ordenador de a bordo estima el consumo a partir de los inyectores y no ve lo que entra en el depósito. Una diferencia de varios puntos porcentuales es habitual. El método del depósito lleno durante varios repostajes es la cifra más fiable."
+  },
+  {
+   "q": "¿Cuántos repostajes necesito para una cifra exacta?",
+   "a": "Uno da un valor aproximado. Tres o más repostajes, dividiendo el total de litros entre el total de kilómetros, dan una cifra mucho más estable."
+  },
+  {
+   "q": "¿Hago la media de los consumos de cada repostaje?",
+   "a": "No. Suma todos los litros y todos los kilómetros y divide los totales. Si haces la media de los valores sueltos, los depósitos cortos pesan lo mismo que los largos."
+  },
+  {
+   "q": "¿Qué consumo es bueno?",
+   "a": "Depende del coche. Compara tu cifra con el consumo homologado de tu modelo y con tus propios valores anteriores; una subida repentina puede indicar poca presión en los neumáticos o un problema técnico."
+  }
+ ]
+}

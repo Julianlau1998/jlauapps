@@ -1,0 +1,168 @@
+{
+ "source": "mysql-client-iphone",
+ "app": "dbeditor",
+ "slug": "mysql-klient-iphone",
+ "title": "MySQL-klient til iPhone: PlanetScale, RDS, DigitalOcean",
+ "description": "Brug MySQL eller MariaDB på iPhone og iPad: forbind til PlanetScale, AWS RDS og DigitalOcean, slå TLS til med ssl-mode, og ret de typiske fejl.",
+ "h1": "MySQL og MariaDB på din iPhone: forbind, kryptér og ret fejl",
+ "intro": "For at bruge MySQL eller MariaDB på en iPhone skal du bruge en MySQL-klient og host, port (som regel 3306), bruger, adgangskode og database, eller én URL som mysql://user:password@host:3306/database. Din telefon skal kunne komme gennem serverens firewall, brugeren skal have lov til at logge ind fra din adresse, og forbindelsen bør bruge TLS (ssl-mode=REQUIRED eller strengere).\n\nDB Editor: SQL Database Client forbinder til MySQL og MariaDB med skabeloner til PlanetScale, AWS RDS, DigitalOcean og Railway, tager mysql://-, mariadb://- og JDBC-URL’er med én indsættelse og gemmer adgangskoder i nøgleringen. Denne guide gennemgår opsætningen hos hver udbyder, TLS og de fejlmeddelelser, du med størst sandsynlighed møder, pr. december 2026.",
+ "sections": [
+  {
+   "h2": "Forbindelses-URL’en til MySQL",
+   "paragraphs": [
+    "MySQL Shell og mange drivere accepterer formen mysql://user:password@host:port/database?option=value. Specialtegn i adgangskoden skal procentkodes, @ bliver fx til %40; detaljerne står i vores guide om [forbindelsesstrengen til databasen](guide:database-connection-string). Eksempler:"
+   ],
+   "code": "mysql://user:password@host:3306/database?ssl-mode=REQUIRED\n\n# PlanetScale (host fra siden Connect)\nmysql://abc123xyz:pscale_pw_…@aws.connect.psdb.cloud:3306/shop?ssl-mode=VERIFY_IDENTITY\n\n# DigitalOcean Managed MySQL\nmysql://doadmin:secret@db-mysql-fra1-12345-do-user-123-0.b.db.ondigitalocean.com:25060/defaultdb?ssl-mode=REQUIRED\n\n# MariaDB på din egen server\nmariadb://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED"
+  },
+  {
+   "h2": "TLS med ssl-mode",
+   "paragraphs": [
+    "MySQL kalder sin TLS-indstilling ssl-mode. MySQL-manualen skriver selv, at VERIFY_CA og VERIFY_IDENTITY er bedre valg end standarden PREFERRED, fordi de beskytter mod nogen, der sidder imellem."
+   ],
+   "table": {
+    "head": [
+     "ssl-mode",
+     "Krypteret",
+     "Certifikat tjekkes"
+    ],
+    "rows": [
+     [
+      "`DISABLED`",
+      "Nej",
+      "Nej"
+     ],
+     [
+      "`PREFERRED`",
+      "Hvis serveren tilbyder det",
+      "Nej"
+     ],
+     [
+      "`REQUIRED`",
+      "Ja",
+      "Nej"
+     ],
+     [
+      "`VERIFY_CA`",
+      "Ja",
+      "Kun udsteder"
+     ],
+     [
+      "`VERIFY_IDENTITY`",
+      "Ja",
+      "Udsteder og hostnavn"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "PlanetScale",
+   "paragraphs": [
+    "I din PlanetScale-database klikker du Connect og opretter en adgangskode til branchen. Brugernavn og adgangskode vises kun én gang, så kopiér dem med det samme; PlanetScale gemmer dem ikke i klartekst. Hosten, fx aws.connect.psdb.cloud, står på samme side, porten er 3306, og PlanetScale beder klienter bruge TLS med VERIFY_IDENTITY; certifikaterne er signeret af en CA, som almindelige systemer allerede stoler på. Opret en separat adgangskode kun til din telefon: du kan slette den senere uden at røre din app, og du kan begrænse den til bestemte IP-intervaller. PlanetScale tilbyder også Postgres-databaser; DB Editor har en skabelon til begge."
+   ]
+  },
+  {
+   "h2": "AWS RDS for MySQL og MariaDB",
+   "paragraphs": [
+    "Endpoint og port står på fanen Connectivity & security, master-brugeren (som standard admin) under Configuration. Instansen skal være Publicly accessible, og dens security group skal have en indgående regel for port 3306 fra din IP. Da din telefons IP skifter mellem wi-fi og mobildata, er en SSH-tunnel gennem en server i VPC’en ofte den mere stabile vej. Til certifikattjek henter du RDS-CA-pakken fra AWS og indsætter den som rodcertifikat."
+   ]
+  },
+  {
+   "h2": "DigitalOcean Managed MySQL",
+   "paragraphs": [
+    "Åbn dit databasecluster, og se under Connection Details med Public network valgt. DigitalOcean bruger port 25060, brugeren doadmin og databasen defaultdb. Før du forbinder, tilføjer du din IP under Trusted Sources, ellers bliver forbindelsen afvist. Til VERIFY_IDENTITY henter du CA-certifikatet fra Connection Details og indsætter det i din klient."
+   ]
+  },
+  {
+   "h2": "Din egen MySQL- eller MariaDB-server",
+   "paragraphs": [
+    "Mange Linux-pakker binder MySQL og MariaDB til 127.0.0.1, så de ignorerer forbindelser udefra. Sæt bind-address i serverens konfiguration, åbn port 3306 i firewallen kun for din adresse, og genstart serveren. MySQL-brugere har en host-del: en bruger app@localhost kan ikke logge ind fra din telefon. En dedikeret bruger med kun læseadgang er en god idé til hurtige kig:"
+   ],
+   "code": "-- En bruger, der kun må læse databasen shop, og kun over TLS\nCREATE USER 'phone'@'%' IDENTIFIED BY 'choose-a-long-password' REQUIRE SSL;\nGRANT SELECT ON shop.* TO 'phone'@'%';",
+   "list": [
+    "Erstat % med din IP, hvis du har en fast; % tillader alle adresser.",
+    "For at kræve TLS for alle sætter du require_secure_transport=ON i serverens konfiguration.",
+    "Helt uden offentlig port når du serveren gennem en [SSH-tunnel](guide:ssh-tunnel-database) og lader MySQL blive på 127.0.0.1."
+   ]
+  },
+  {
+   "h2": "Typiske fejl og løsninger",
+   "table": {
+    "head": [
+     "Meddelelse",
+     "Typisk årsag",
+     "Løsning"
+    ],
+    "rows": [
+     [
+      "`ERROR 2003: Can't connect to MySQL server on 'host:3306'`",
+      "Firewall, bind-address, eller serveren kører ikke",
+      "Åbn port 3306 for din IP, tjek bind-address"
+     ],
+     [
+      "`ERROR 2005: Unknown MySQL server host`",
+      "Tastefejl i hosten eller ingen DNS",
+      "Kopiér hosten igen"
+     ],
+     [
+      "`ERROR 1130: Host '…' is not allowed to connect`",
+      "Brugeren findes kun til localhost",
+      "Opret brugeren til din IP eller %"
+     ],
+     [
+      "`ERROR 1045: Access denied for user (using password: YES)`",
+      "Forkert adgangskode, eller brugeren er ikke tilladt fra din adresse",
+      "Tjek adgangskoden og brugerens host-del"
+     ],
+     [
+      "`ERROR 3159: Connections using insecure transport are prohibited`",
+      "Serveren kræver TLS, klienten sendte intet",
+      "Slå TLS til (ssl-mode=REQUIRED)"
+     ],
+     [
+      "`ERROR 1049: Unknown database`",
+      "Forkert databasenavn",
+      "Brug navnet fra din udbyder, fx defaultdb"
+     ],
+     [
+      "`ERROR 1040: Too many connections`",
+      "Grænsen for forbindelser er nået",
+      "Luk ubrugte forbindelser, eller hæv max_connections"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "MySQL i DB Editor",
+   "paragraphs": [
+    "Opret en ny forbindelse, og vælg en skabelon (PlanetScale, AWS RDS, DigitalOcean eller Railway), eller vælg »Forbindelse fra URL«, og indsæt din streng. DB Editor læser ssl-mode: REQUIRED bliver til »Kun kryptering«, VERIFY_CA og VERIFY_IDENTITY bliver til »Verificér certifikat«. Mærk din rigtige database som produktion, så åbner DB Editor den skrivebeskyttet med en rød ramme. Når du redigerer andre steder, ser du først hver ændring og den genererede SQL, og alt kører i én transaktion.",
+    "Tabeller åbner som et regneark med sortering, filtre og en JSON-visning. SQL-editoren foreslår tabeller og kolonner og har over 40 snippets, historik og forespørgselsplaner. SSH-tunneler, ubegrænsede forbindelser, grafer og dashboards, eksport af resultater, synkronisering via iCloud og ingen reklamer er en del af DB Editor Pro. Arbejder du også med Postgres? Se [forbind til PostgreSQL](guide:connect-postgresql-iphone), eller sammenlign apps i [sammenligningen af SQL-klienter](guide:best-sql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Findes der en MySQL-klient til iPhone?",
+   "a": "Ja. DB Editor forbinder til MySQL og MariaDB på iPhone, iPad og Mac med skabeloner til PlanetScale, AWS RDS, DigitalOcean og Railway. Den er gratis med reklamer til op til 2 forbindelser."
+  },
+  {
+   "q": "Hvilken port bruger MySQL?",
+   "a": "3306 som standard. DigitalOceans hostede MySQL bruger 25060, og Railway bruger sin egen proxyport, så kopiér porten fra din udbyder."
+  },
+  {
+   "q": "Virker MariaDB med en MySQL-klient?",
+   "a": "Ja, MariaDB taler MySQL-protokollen. I DB Editor kan du indsætte en mariadb://- eller mysql://-URL."
+  },
+  {
+   "q": "Hvordan løser jeg »Host is not allowed to connect to this MySQL server«?",
+   "a": "Brugeren findes kun til en anden host, som regel localhost. Opret brugeren til din IP eller til jokertegnet %, og giv den de rettigheder, den skal bruge."
+  },
+  {
+   "q": "Hvilken ssl-mode skal jeg bruge?",
+   "a": "Mindst REQUIRED, som krypterer forbindelsen. VERIFY_IDENTITY tjekker også certifikat og hostnavn og er den sikreste mulighed."
+  },
+  {
+   "q": "Kan jeg forbinde til PlanetScale fra min telefon?",
+   "a": "Ja. Opret en adgangskode på siden Connect, kopiér host, bruger og adgangskode med det samme, og indsæt dem i DB Editor. Brug TLS, helst »Verificér certifikat«."
+  }
+ ]
+}

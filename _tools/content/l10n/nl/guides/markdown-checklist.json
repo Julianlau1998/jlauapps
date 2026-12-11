@@ -1,0 +1,146 @@
+{
+ "source": "markdown-checklist",
+ "app": "markdown-editor",
+ "slug": "markdown-checklist",
+ "title": "Markdown-checklist: takenlijst met - [ ] en - [x]",
+ "description": "Een checklist maken in Markdown: de syntax voor takenlijsten, geneste taken, codeblokken in taken en waar je de vakjes kunt aanvinken of alleen ziet staan.",
+ "h1": "Checklists en takenlijsten in Markdown uitgelegd",
+ "intro": "Een Markdown-checklist is een lijstitem met vierkante haken na het streepje: - [ ] voor een open taak en - [x] voor een afgeronde. De syntax komt uit GitHub Flavored Markdown (GFM) en werkt op GitHub en in de meeste Markdown-apps. Op iPhone en iPad voegt Markdown Editor met één tik via de opmaakbalk een checklist-item in en toont de vakjes in de preview.\n\nWat veel mensen in de war brengt, is het tweede deel: op sommige plekken kun je de vakjes aanklikken, op andere worden ze alleen getekend. Dat hangt af van de app die het bestand toont, niet van de Markdown.\n\nIn deze gids: de precieze syntax, de fouten waardoor een checklist niet wordt weergegeven, geneste taken, codeblokken in een taak en waar je vakjes kunt aanvinken.",
+ "sections": [
+  {
+   "h2": "De syntax",
+   "paragraphs": [
+    "Begin een gewoon lijstitem en zet daarna [ ] met een spatie ertussen voor een open taak, of [x] voor een afgeronde. Na het sluitende haakje komt een spatie en dan de tekst. De GFM-spec staat streepjes, sterretjes, plustekens en genummerde lijsten toe. Niet elke app tekent vakjes in genummerde lijsten; Markdown Editor toont ze bijvoorbeeld alleen bij items met -, * en +."
+   ],
+   "code": "- [ ] Open taak\n- [x] Afgeronde taak\n- [X] Ook klaar (hoofdletter X werkt)\n\n1. [ ] Genummerde lijsten werken ook\n2. [x] Tweede stap klaar"
+  },
+  {
+   "h2": "Is een checklist standaard-Markdown?",
+   "paragraphs": [
+    "Strikt genomen niet. Takenlijsten horen niet bij de oorspronkelijke Markdown of bij CommonMark. Ze zijn een uitbreiding in de GFM-specificatie, die ook tabellen en doorhalen toevoegde. Omdat GitHub ze populair maakte, ondersteunen de meeste editors en statische sitegenerators ze tegenwoordig. In een renderer zonder GFM verschijnt - [ ] Taak als gewoon opsommingsteken met de haakjes als tekst.",
+    "De overige basis (lijsten, nadruk, code) vind je in de [Markdown-cheatsheet](guide:markdown-cheat-sheet)."
+   ]
+  },
+  {
+   "h2": "Waarom een checklist niet wordt weergegeven: veelgemaakte fouten",
+   "list": [
+    "Geen spatie tussen de haken: - [] Taak blijft tekst. Het moet - [ ] Taak zijn.",
+    "Spaties rond de x: - [ x ] is niet geldig. Gebruik [x] of [X].",
+    "Geen spatie na het haakje: - [ ]Taak wordt door veel renderers niet herkend.",
+    "Geen lijstteken: [ ] Taak op een eigen regel is gewone tekst. Het streepje (of nummer) is verplicht.",
+    "Unicode-vakjes zoals ☐ en ☑ zijn gewoon tekens, geen checkboxen.",
+    "Andere markeringen zoals [-] of [?] horen niet bij GFM. Sommige apps ondersteunen ze, de meeste tonen ze als tekst."
+   ]
+  },
+  {
+   "h2": "Geneste taken",
+   "paragraphs": [
+    "Laat een subtaak zo inspringen dat hij gelijk staat met de tekst van het bovenliggende item: twee spaties onder - [ ], drie onder 1. [ ]. Subtaken zijn onafhankelijk. Vink je alle subtaken af, dan wordt de hoofdtaak niet vanzelf afgevinkt; dat doe je zelf.",
+    "Je kunt op elk niveau checkboxen en gewone lijstitems door elkaar gebruiken."
+   ],
+   "code": "- [ ] Reis plannen\n  - [x] Trein boeken\n  - [ ] Hotel reserveren\n    - [ ] Prijzen vergelijken\n- [ ] Inpakken\n  - Notities kunnen ertussen staan als gewone lijstitems"
+  },
+  {
+   "h2": "Codeblokken en doorhalen in een checklist",
+   "paragraphs": [
+    "Wil je een codeblok onder een taak zetten, laat dan een lege regel en laat de omheining inspringen tot het niveau van de taaktekst. Anders sluit het codeblok de lijst af en begint de volgende taak een nieuwe lijst. Doorhalen met ~~ is ook GFM en werkt goed voor taken die je hebt geschrapt in plaats van afgerond."
+   ],
+   "code": "## Release-checklist\n\n- [x] Versienummer bijwerken\n- [ ] Dependencies installeren\n\n  ```bash\n  npm install\n  ```\n\n- [ ] Tests draaien\n\n  ```bash\n  npm test\n  ```\n\n- [ ] ~~Blogpost schrijven~~ (verschoven naar volgende week)"
+  },
+  {
+   "h2": "Waar je vakjes kunt aanklikken en waar niet",
+   "paragraphs": [
+    "De GFM-specificatie zegt alleen dat [ ] en [x] checkboxen worden. Of je ze kunt aanklikken, laat ze open, dus elke app beslist dat zelf. Is een vakje klikbaar, dan herschrijft de app gewoon [ ] naar [x] in de tekst."
+   ],
+   "table": {
+    "head": [
+     "Waar",
+     "Als checkbox getoond",
+     "Klikbaar"
+    ],
+    "rows": [
+     [
+      "GitHub-issues, pull requests en reacties",
+      "Ja",
+      "Ja, als je de tekst mag bewerken"
+     ],
+     [
+      "GitHub: README en andere .md-bestanden in een repository",
+      "Ja",
+      "Nee, alleen weergave"
+     ],
+     [
+      "Obsidian",
+      "Ja",
+      "Ja, in leesweergave en live preview"
+     ],
+     [
+      "Geëxporteerde HTML uit de meeste converters",
+      "Ja",
+      "Meestal niet (uitgeschakelde checkbox)"
+     ],
+     [
+      "Renderers zonder GFM",
+      "Nee, platte tekst",
+      "Nee"
+     ],
+     [
+      "Markdown Editor (iPhone, iPad)",
+      "Ja, in de preview",
+      "Nee, alleen weergave: typ een x tussen de haken"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Checklists in Markdown Editor op iPhone en iPad",
+   "paragraphs": [
+    "De opmaakbalk boven het toetsenbord heeft een checklistknop, dus je hoeft niet op het symbolentoetsenbord naar haakjes te zoeken. Druk je op Return aan het eind van een checklist-item, dan begint de volgende regel met een nieuwe, lege - [ ]; Return op een leeg item beëindigt de lijst. Een tik op het oog toont de checklist met vakjes, inclusief geneste lijsten en codeblokken. Op de iPad zie je tekst en live preview naast elkaar, dus het vinkje verschijnt zodra je de x typt.",
+    "Je checklists zijn gewone .md-bestanden in de Bestanden-app, dus dezelfde lijst opent ook op GitHub, in VS Code of in Obsidian. Met zoeken in al je documenten vind je een open taak snel terug. Met Markdown Editor Pro exporteer je een checklist als opgemaakte PDF, bijvoorbeeld om een paklijst te printen. Meer over de app in [Markdown op iPhone en iPad](guide:markdown-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Toepassingen",
+   "list": [
+    "Studieplanningen en tentamenvoorbereiding, met één kop per week.",
+    "Notulen met actiepunten aan het eind.",
+    "Pak- en boodschappenlijsten die als bestand synchroniseren.",
+    "Een roadmap of to-do-sectie in een README van een project.",
+    "Release-checklists met de commando’s direct onder elke stap."
+   ],
+   "code": "# Studieplanning: tentamen statistiek\n\n## Week 1\n- [x] Collegeaantekeningen 1 t/m 3\n- [ ] Oefenopgaven 2\n\n## Week 2\n- [ ] Proeftentamen\n- [ ] Vragen voor de werkgroep"
+  },
+  {
+   "h2": "Tip: houd lange checklists overzichtelijk",
+   "paragraphs": [
+    "Groepeer taken onder koppen in plaats van één eindeloze lijst, en verplaats afgeronde delen naar het eind van het bestand of naar een apart document. Groeit je lijst uit tot rijen met datums en verantwoordelijken, dan is een [Markdown-tabel](guide:markdown-tables) misschien de betere vorm."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hoe maak ik een checkbox in Markdown?",
+   "a": "Schrijf een lijstitem met haken: - [ ] Taak voor een leeg vakje en - [x] Taak voor een aangevinkt vakje. De spatie tussen de lege haken en de spatie erna zijn verplicht."
+  },
+  {
+   "q": "Waarom toont mijn Markdown-checklist [ ] in plaats van een vakje?",
+   "a": "Ofwel ondersteunt de renderer geen GitHub Flavored Markdown, ofwel klopt de syntax net niet, bijvoorbeeld - [] zonder spatie, [ x ] met extra spaties of een ontbrekend streepje."
+  },
+  {
+   "q": "Kan ik vakjes aanvinken in een README op GitHub?",
+   "a": "Nee. In .md-bestanden die je in een repository bekijkt, toont GitHub de vakjes, maar je kunt ze niet aanklikken. Je verandert [ ] in [x] in het bestand. In issues, pull requests en reacties zijn de vakjes wel klikbaar."
+  },
+  {
+   "q": "Hoe nest ik taken in Markdown?",
+   "a": "Laat de subtaak inspringen tot de tekst van de bovenliggende taak, meestal twee spaties onder - [ ]. Hoofd- en subtaken vink je onafhankelijk van elkaar af."
+  },
+  {
+   "q": "Is X of x goed voor een afgeronde taak?",
+   "a": "Allebei. GFM accepteert een kleine of hoofdletter x tussen de haken. De meeste mensen gebruiken een kleine letter."
+  },
+  {
+   "q": "Kan ik checklists maken op de iPhone?",
+   "a": "Ja. In Markdown Editor voegt de opmaakbalk met één tik een checklist-item in en de preview toont de vakjes. De lijst blijft een gewoon .md-bestand in de Bestanden-app."
+  }
+ ]
+}

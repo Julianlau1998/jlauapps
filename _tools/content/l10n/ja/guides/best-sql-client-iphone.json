@@ -1,0 +1,190 @@
+{
+ "source": "best-sql-client-iphone",
+ "app": "dbeditor",
+ "slug": "best-sql-client-iphone",
+ "title": "iPhone・iPad向けSQLクライアントアプリ比較【2026】",
+ "description": "iPhone・iPadで使えるSQLクライアントアプリ8本を比較。DB Editor、TablePlus、SQLPro Studioなど、対応データベース、SSH、無料版の範囲をまとめました。",
+ "h1": "iPhoneに合うSQLクライアントはどれ？ 8つのアプリを比較",
+ "intro": "iPhoneからPostgreSQL、MySQL、MariaDB、SQLiteの中身を確認したい、本番のテーブルを安全にチェックしたい、いくつかの数値を見守りたい。そんなときに向いているのがDB Editor: SQLデータベースです。Supabase、Neon、AWSの接続URLを貼り付けるだけで接続でき、テーブルはスプレッドシートのように閲覧、SQLは入力候補付きで実行できます。行を編集すると、保存前にすべての変更と生成されるSQLを確認できます。本番データベースは赤で表示され、標準で読み取り専用。iPhone、iPad、Macでアカウント登録なしで使えます。\n\nほかのアプリは別のニーズに応えるもので、対応するデータベースエンジンがずっと多いものや、特定のサービス専用のものもあります。この比較は2026年12月時点の各アプリのApp Storeの説明をもとにしています。実際に使うデータベースに合うアプリを選んでください。",
+ "sections": [
+  {
+   "h2": "8つのアプリの比較表",
+   "paragraphs": [
+    "大きな違いは、どのデータベースエンジンに接続できるか、SSHでプライベートなサーバーに届くか、無料版で何ができるかです。他社アプリの内容はApp Storeの説明に書かれていることを反映しています。「リストに記載なし」は説明に記載がないという意味で、機能がないという意味ではありません。"
+   ],
+   "table": {
+    "head": [
+     "アプリ",
+     "データベース",
+     "SSHトンネル",
+     "ER図",
+     "ウィジェット・アラート",
+     "無料版"
+    ],
+    "rows": [
+     [
+      "DB Editor",
+      "PostgreSQL、MySQL、MariaDB、SQLite",
+      "あり（Pro）",
+      "あり",
+      "あり、1つ無料",
+      "あり、接続2件まで、広告あり"
+     ],
+     [
+      "TablePlus",
+      "MySQL、PostgreSQL、SQL Server、Redisなど",
+      "あり",
+      "リストに記載なし",
+      "リストに記載なし",
+      "リストに記載なし"
+     ],
+     [
+      "SQLPro Studio",
+      "MySQL、MariaDB、PostgreSQL、SQL Server、Oracleなど",
+      "あり",
+      "リストに記載なし",
+      "リストに記載なし",
+      "結果の操作にはPremiumが必要"
+     ],
+     [
+      "Supanator",
+      "Supabaseプロジェクト",
+      "リストに記載なし",
+      "あり",
+      "あり",
+      "あり、行の編集はPro"
+     ],
+     [
+      "SQL Client: Database & SSH",
+      "PostgreSQL、MySQL、SQLite、アップグレードでさらに追加",
+      "アップグレードで対応",
+      "リストに記載なし",
+      "リストに記載なし",
+      "あり"
+     ],
+     [
+      "MobileDB",
+      "PostgreSQL",
+      "あり",
+      "あり",
+      "あり",
+      "リストに記載なし"
+     ],
+     [
+      "DBKit",
+      "MySQL、PostgreSQL、SQLite",
+      "リストに記載なし",
+      "リストに記載なし",
+      "リストに記載なし",
+      "1日3回まで実行可能"
+     ],
+     [
+      "MagicSQL",
+      "MySQL、MariaDB、PostgreSQL、SQL Server、SQLite",
+      "あり",
+      "リストに記載なし",
+      "リストに記載なし",
+      "リストに記載なし"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "DB Editor：iPhone、iPad、Macで安全に編集",
+   "paragraphs": [
+    "DB Editorは、デスクを離れているときにデータベースを確認したい場面のために作られています。PostgreSQL、MySQL、MariaDB、SQLiteファイルに接続でき、Supabase、Neon、PlanetScale、Railway、AWS RDS、DigitalOcean用のテンプレートがポートと暗号化の設定を自動で入力します。各項目を手入力する代わりに、postgres://…のような接続URLをまるごと貼り付けることもできます。URLの形式になじみがなければ、[データベースの接続文字列](guide:database-connection-string)のガイドで各部分を説明しています。",
+    "テーブルはスプレッドシートのように開きます。数百万行もページ送りで閲覧でき、列をタップして並べ替え、数回のタップで絞り込み、ピンチで縮小できます。長いテキストやJSONは専用のビューで開きます。セルを変更したり行を追加・削除したりすると、保存前にすべての変更と生成されるSQLが表示され、処理はすべて1つのトランザクションで実行されます。途中で失敗しても何も変更されません。",
+    "接続ごとに開発、ステージング、本番のラベルを付けられます。本番の接続は赤い枠で表示され、標準で読み取り専用になるので、小さな画面で本番データベースを開くときも安心です。SQLエディタにはシンタックスハイライト、テーブルと列の入力候補、40以上の組み込みスニペット、:customerのようなパラメータ、履歴、実行計画があります。ER図ではすべてのテーブルとリレーションを確認でき、クエリをホーム画面のウィジェットやアラートとして動かすこともできます（例：決済の失敗が5件を超えたとき）。",
+    "接続はTLSで暗号化され、パスワードはキーチェーンに保存、Face IDでアプリをロックできます。アカウントは不要で、接続情報はお使いのデバイスに残ります。デモデータベースで、自分のサーバーがなくてもすべて試せます。Macでは複数のウインドウ、キーボードショートカット、メニューバーでの指標表示に対応しています。",
+    "接続数の無制限、SSHトンネル、ウィジェットとアラートの追加、グラフとダッシュボード、ER図の書き出し、CSVの読み込み、独自のスニペット、結果の書き出し、iCloud同期、広告の非表示は、サブスクリプションのDB Editor Proに含まれます。",
+    "制限：DB EditorはSQL Server、Oracle、MongoDB、Redisには対応しておらず、無料版で保存できる接続は2件までです。"
+   ]
+  },
+  {
+   "h2": "TablePlus",
+   "paragraphs": [
+    "TablePlusは、MySQL、PostgreSQL、SQL Server、Cassandra、Redisなど多くのドライバーに対応したデータベースクライアントで、SSHトンネルや、変更を保存する前に生成されたSQLを確認する機能があります。説明にはER図、ウィジェット、本番用の読み取り専用モードについての記載はありません。詳しくは[TablePlusの代わりになるアプリ](guide:tableplus-alternative-iphone)のガイドをご覧ください。"
+   ]
+  },
+  {
+   "h2": "SQLPro Studio",
+   "paragraphs": [
+    "SQLPro Studioは、MySQL、MariaDB、PostgreSQL、SQL Server、Snowflake、SQLite、MongoDB、Oracleに接続でき、自動補完、iPadでのタブ、SSHトンネルに対応しています。説明によると、結果セットを操作するにはPremiumへのアップグレードが必要です。"
+   ]
+  },
+  {
+   "h2": "Supanator",
+   "paragraphs": [
+    "Supanatorは、Supabaseプロジェクト用のクライアントで、ストレージ、認証、Edge Functions、プッシュ通知付きのモニタリングにも対応しています。説明では、テーブルの作成と行の編集はPro機能とされており、MySQLについての記載はありません。"
+   ]
+  },
+  {
+   "h2": "SQL Client: Database & SSH",
+   "paragraphs": [
+    "SQL Client: Database & SSH（説明ではSQL CodePadとも表記）は、PostgreSQL、MySQL、SQLiteに無料で接続でき、Developerアップグレードを購入するとRedis、MongoDB、MariaDB、CockroachDB、ClickHouse、SSHトンネルが加わります。説明にはER図や本番用の読み取り専用モードについての記載はありません。"
+   ]
+  },
+  {
+   "h2": "MobileDB",
+   "paragraphs": [
+    "MobileDBは、iPhoneとApple Watch向けのPostgreSQLクライアントで、TLS、SSHトンネル、スキーママップ、ダッシュボード、ウィジェット、本番接続用のラベルに対応しています。説明はPostgreSQLのみを対象としており、MySQLやSQLiteは含まれていません。"
+   ]
+  },
+  {
+   "h2": "DBKit",
+   "paragraphs": [
+    "DBKitは、MySQLとPostgreSQLに接続でき、ローカルのSQLiteファイルも開けます。SQLエディタ、スキーマブラウザ、スニペット、書き出しを備えています。説明によると、無料版では自分のデータベースに対して1日3回まで実行できます。"
+   ]
+  },
+  {
+   "h2": "MagicSQL",
+   "paragraphs": [
+    "MagicSQLは、MySQL、MariaDB、PostgreSQL、SQL Server、SQLiteに対応し、SSHトンネル、タブ、ビジュアルなテーブルデザイナーを備えています。説明にはER図、ウィジェット、本番用の読み取り専用モードについての記載はありません。"
+   ]
+  },
+  {
+   "h2": "あなたに合うアプリは？",
+   "paragraphs": [
+    "使っているデータベースと、スマートフォンで何をしたいかで選びましょう。"
+   ],
+   "list": [
+    "PostgreSQL、MySQL、MariaDB、SQLiteを使っていて、うっかりミスの心配なく本番を確認したい。ウィジェットやER図も欲しい：DB Editor。",
+    "SQL Server、Oracle、MongoDB、Redisも必要：TablePlusやSQLPro Studioなど、ドライバーの多いアプリ。",
+    "ストレージや認証を含めてSupabaseプロジェクト全体を管理したい：Supanator。データベース部分については[iPhoneでSupabaseを使う](guide:supabase-on-iphone)ガイドをご覧ください。",
+    "PostgreSQLだけを使っていて、Postgres専用のアプリが欲しい：MobileDB。"
+   ]
+  },
+  {
+   "h2": "選ぶ前に確認すること",
+   "paragraphs": [
+    "まず、データベースにインターネットから接続できるかを確認しましょう。Supabase、Neon、PlanetScaleのようなホスティング型のデータベースはたいてい接続できますが、プライベートネットワーク内のサーバーにはSSHトンネルかVPNが必要です。次に、アプリがTLSをどう扱うか、パスワードをどこに保存するか、本番環境をうっかり変更しないよう防げるかを確認します。ファイアウォールやよくあるエラーメッセージについては、[PostgreSQLへの接続](guide:connect-postgresql-iphone)と[iPhoneでMySQLを使う](guide:mysql-client-iphone)のガイドで説明しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneでいちばんおすすめのSQLクライアントは？",
+   "a": "使うデータベースによります。PostgreSQL、MySQL、MariaDB、SQLiteを安全に編集したい、本番用の赤い読み取り専用モード、ER図、ウィジェットも欲しいなら、iPhone、iPad、Macで使えるDB Editorが向いています。SQL ServerやOracleも必要なら、TablePlusやSQLPro Studioのようにドライバーの多いアプリのほうが合っています。"
+  },
+  {
+   "q": "iPhoneで使える無料のSQLクライアントはありますか？",
+   "a": "あります。DB Editorは広告付きで無料で使え、PostgreSQL、MySQL、MariaDB、SQLiteに対応、保存できる接続は2件まで、テーブルの閲覧、編集、SQLエディタが使えます。説明によると、SQL Client: Database & SSHもPostgreSQL、MySQL、SQLiteなら無料です。"
+  },
+  {
+   "q": "iPhoneからSupabaseに接続できますか？",
+   "a": "できます。DB EditorでSupabaseのテンプレートを選ぶか、プロジェクトの「Connect」ダイアログから接続文字列を貼り付けます。IPv6が使えないネットワークでは、ダイレクト接続ではなくセッションプーラーを使ってください。"
+  },
+  {
+   "q": "SSHトンネルに対応したiPhoneのSQLアプリは？",
+   "a": "DB EditorはPro機能として鍵認証のSSHトンネルに対応しています。各アプリの説明によると、TablePlus、SQLPro Studio、MobileDB、MagicSQLもSSHトンネルに対応し、SQL Client: Database & SSHはアップグレードで対応します。"
+  },
+  {
+   "q": "スマートフォンで本番データベースを安全に編集できますか？",
+   "a": "DB Editorは本番の接続を赤で表示し、標準で読み取り専用で開きます。編集する場合も、保存前にすべての変更と生成されるSQLを確認でき、処理はすべて1つのトランザクションで実行されます。読み取り専用のデータベースユーザーを使えば、さらに安全です。"
+  },
+  {
+   "q": "DB EditorはMacでも使えますか？",
+   "a": "使えます。DB EditorはiPhone、iPad、Macで動作し、Macでは複数のウインドウ、キーボードショートカット、メニューバーでの指標表示に対応しています。Proでは接続情報がiCloudで同期されます。"
+  }
+ ]
+}

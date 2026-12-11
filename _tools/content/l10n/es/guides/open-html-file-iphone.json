@@ -1,0 +1,122 @@
+{
+ "source": "open-html-file-iphone",
+ "app": "code-editor",
+ "slug": "abrir-archivo-html-iphone",
+ "title": "Abrir un archivo HTML en iPhone: verlo y editarlo",
+ "description": "Abre un archivo HTML en iPhone o iPad: dónde se guarda, por qué faltan estilos e imágenes y cómo ver la página y su código y editarlo. Abre tu archivo ya.",
+ "h1": "Cómo abrir, ver y editar un archivo HTML en iPhone y iPad",
+ "intro": "Alguien te manda un archivo HTML, o te descargas uno en Safari, y te quedas atascado: al tocarlo ves una página sin formato o nada útil, y no hay una forma clara de ver o cambiar el código. El iPhone y el iPad pueden con los archivos HTML, pero no como un ordenador con navegador y editor de texto.\n\nEsta guía te enseña dónde acaban los archivos HTML, qué puede y qué no puede mostrar la app Archivos, por qué una página pierde a menudo sus estilos e imágenes y cómo ver la página y el código uno al lado del otro y editarlo.",
+ "sections": [
+  {
+   "h2": "Dónde acaban los archivos HTML en el iPhone",
+   "paragraphs": [
+    "Un archivo HTML es un archivo de texto plano con la extensión .html o .htm. Cómo llegar a él depende de dónde venga."
+   ],
+   "list": [
+    "Mail: el archivo es un adjunto. Mantenlo pulsado, o ábrelo y usa el botón de compartir para guardarlo en Archivos o enviarlo a otra app.",
+    "Mensajes y AirDrop: los archivos que llegan por AirDrop suelen ir a la carpeta Descargas de Archivos; en Mensajes guardas el adjunto igual que en Mail.",
+    "Descargas de Safari: van a la app Archivos, a la carpeta Descargas (en el iPhone o en iCloud Drive, según tus ajustes de Safari).",
+    "Una web entera suele llegar como archivo .zip. Tócalo en Archivos y se descomprime en una carpeta a su lado."
+   ]
+  },
+  {
+   "h2": "Un vistazo rápido con la app Archivos",
+   "paragraphs": [
+    "Al tocar un archivo HTML en Archivos se abre una previsualización (Vista rápida). Con archivos sencillos suele mostrar el texto y la disposición de la página, suficiente para leer lo que contiene.",
+    "Pero la previsualización tiene límites: no puedes editar nada, no ves el código y a menudo faltan los estilos, los scripts y las imágenes que están en otros archivos. Safari tampoco ayuda mucho, porque no abre fácilmente un archivo local de Archivos como un navegador de escritorio abre un archivo del disco."
+   ]
+  },
+  {
+   "h2": "Por qué faltan los estilos y las imágenes",
+   "paragraphs": [
+    "La mayoría de páginas no son un único archivo. El HTML solo apunta a su hoja de estilos, sus scripts y sus imágenes, normalmente con rutas relativas como estas:",
+    "Un navegador busca esos archivos en relación con el archivo HTML. Si solo tienes index.html, o los archivos están en carpetas distintas, la página aparece como texto sin estilo y sin imágenes. Así que, con una web entera, mantén la carpeta junta: descomprime el .zip y abre la carpeta, no solo el archivo suelto. Los nombres de archivo deben coincidir exactamente, también en mayúsculas y minúsculas."
+   ],
+   "code": "<link rel=\"stylesheet\" href=\"style.css\">\n<script src=\"script.js\"></script>\n<img src=\"images/logo.png\" alt=\"Logo\">"
+  },
+  {
+   "h2": "Abrir un archivo HTML suelto en Code Editor",
+   "paragraphs": [
+    "Para ver el código y la página a la vez, abre el archivo en un editor con vista previa. En Code Editor usas el menú Abrir de la pantalla de inicio y eliges Abrir archivo… para escoger el archivo en Archivos. Desde Mail u otra app también puedes enviar el archivo a Code Editor con el menú de compartir.",
+    "El código se abre con resaltado de sintaxis, y el botón del ojo muestra la página renderizada: debajo del código en el iPhone, al lado en el iPad y el Mac. No hace falta cuenta y funciona sin conexión."
+   ]
+  },
+  {
+   "h2": "Abrir una web entera como proyecto",
+   "paragraphs": [
+    "Si la página forma parte de una carpeta con CSS, JavaScript e imágenes, abre la carpeta. Code Editor carga entonces los demás archivos como lo haría un servidor web, así que los estilos y las imágenes aparecen en la vista previa."
+   ],
+   "table": {
+    "head": [
+     "Lo que tienes",
+     "Cómo abrirlo"
+    ],
+    "rows": [
+     [
+      "Un archivo .html suelto",
+      "Abrir archivo… (o el menú de compartir desde Mail y otras apps)"
+     ],
+     [
+      "Una carpeta en Archivos o iCloud Drive",
+      "Abrir carpeta… (edita el original donde está)"
+     ],
+     [
+      "Una carpeta que quieres copiar dentro de la app",
+      "Importar carpeta… (Pro)"
+     ],
+     [
+      "Un archivo .zip",
+      "Descomprímelo en Archivos y usa Abrir carpeta…, o la importación de ZIP (Pro)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Edita el archivo y mira el resultado",
+   "paragraphs": [
+    "Con el archivo abierto, edítalo como cualquier texto. La vista previa en directo se actualiza mientras escribes, así que ves al momento si un título ha cambiado o si un color queda bien. Los cambios se guardan solos.",
+    "Si algo de la página no funciona, mira la consola: muestra la salida de console.log, los avisos y los errores con su número de línea, y al tocar un error saltas a esa línea. La guía sobre la [consola de JavaScript en el iPhone](guide:javascript-console-iphone) explica los mensajes más habituales. Si prefieres crear una página desde cero, mira [HTML en el iPad](guide:html-on-ipad)."
+   ],
+   "list": [
+    "Revisa primero el head: si falta la metaetiqueta viewport, la página se ve diminuta en el móvil.",
+    "Mira las rutas de las etiquetas link, script e img si algo no carga.",
+    "Cambia una cosa cada vez y mira la vista previa."
+   ]
+  },
+  {
+   "h2": "Devolver el archivo editado",
+   "paragraphs": [
+    "Cuando termines, usa Compartir para enviar el archivo por Mail, Mensajes o AirDrop, o para guardarlo en otra app. Si alguien solo necesita el código, por ejemplo para pegarlo en un creador de webs o en un foro, Copiar código pone todo el texto en el portapapeles. Para poner en línea una página terminada, la guía para [publicar una web en GitHub Pages](guide:publish-website-github-pages) te lleva paso a paso."
+   ]
+  },
+  {
+   "h2": "Ver el código fuente de una página web",
+   "paragraphs": [
+    "Abrir un archivo HTML que tienes no es lo mismo que ver el código de una página de internet. Safari en el iPhone y el iPad no tiene opción para ver el código fuente. En un Mac, Safari muestra el código fuente de una página cuando activas el menú Desarrollo en sus ajustes, y otros navegadores de escritorio tienen un comando para ver el código fuente.",
+    "Ten en cuenta que el código que ves así es solo el HTML que envía el servidor. Muchas webs modernas montan su contenido con JavaScript, así que el código fuente puede parecer casi vacío comparado con la página que ves."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo abro un archivo HTML en el iPhone?",
+   "a": "Guárdalo en la app Archivos y tócalo para una previsualización rápida. Para ver el código y editarlo, ábrelo en una app de editor como Code Editor, con su menú Abrir o con el menú de compartir."
+  },
+  {
+   "q": "¿Por qué mi archivo HTML aparece sin estilos ni imágenes?",
+   "a": "El CSS, los scripts y las imágenes son archivos aparte a los que el HTML se refiere con rutas relativas. Si no están en la misma estructura de carpetas, no pueden cargar. Descomprime la web entera y abre la carpeta, no solo el archivo HTML."
+  },
+  {
+   "q": "¿Puedo editar un archivo HTML en el iPad?",
+   "a": "Sí. HTML es texto plano, así que cualquier editor de código puede cambiarlo. En Code Editor la vista previa está junto al código en el iPad y se actualiza mientras escribes, y los cambios se guardan solos."
+  },
+  {
+   "q": "¿Safari en el iPhone puede mostrar el código fuente de una página?",
+   "a": "No, Safari en el iPhone y el iPad no tiene un comando para ver el código fuente. En un Mac puedes ver el código fuente de una página en Safari después de activar el menú Desarrollo, o en otros navegadores de escritorio."
+  },
+  {
+   "q": "¿Puedo abrir un archivo HTML desde Mail sin guardarlo antes?",
+   "a": "Sí. Abre el adjunto, toca el botón de compartir y elige Code Editor. El archivo se abre entonces con el código y la vista previa."
+  }
+ ]
+}

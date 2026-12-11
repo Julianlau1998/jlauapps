@@ -1,0 +1,139 @@
+{
+ "source": "pandas-on-ipad",
+ "app": "python-editor",
+ "slug": "pandas-op-ipad",
+ "title": "pandas op iPad en iPhone: data-analyse met Python",
+ "description": "pandas en numpy op iPad en iPhone: lees een CSV in, bekijk hem met head en describe, filter, groepeer, sorteer en teken met matplotlib. Je eerste analyse.",
+ "h1": "pandas op iPad en iPhone: data-analyse met Python",
+ "intro": "pandas is de bibliotheek die de meeste mensen gebruiken om gegevens te analyseren in Python: tabellen, filters, totalen per groep en snelle grafieken. Op een iPad kun je het niet met pip installeren, maar je kunt het wel gebruiken in een app die Python op het apparaat draait en pandas voor je laadt.\n\nIn deze gids zie je hoe pandas op je iPad of iPhone komt. Daarna doorloop je een kleine analyse van een bestand met uitgaven: inlezen, bekijken, filteren, groeperen, sorteren en een grafiek tekenen.",
+ "sections": [
+  {
+   "h2": "Waarom er geen pip op de iPad is, en hoe pandas er toch komt",
+   "paragraphs": [
+    "iOS en iPadOS laten apps geen programma’s installeren zoals pip dat op een computer doet. Apps die Python draaien, brengen daarom hun eigen interpreter mee en een vaste verzameling pakketten die daarvoor gebouwd zijn.",
+    "Python Editor draait Python 3 op het apparaat met Pyodide. numpy en matplotlib zitten erin en werken offline. pandas, scipy, sympy en de andere pakketten uit de verzameling van Pyodide worden automatisch gedownload als een programma ze voor het eerst importeert en blijven daarna op het apparaat. Je hebt dus één keer een internetverbinding nodig, daarna werkt pandas ook offline. Niet elk pakket van PyPI zit in die verzameling, en er is geen pip om andere toe te voegen."
+   ]
+  },
+  {
+   "h2": "Zet een CSV-bestand naast je script",
+   "paragraphs": [
+    "In Python Editor is elke map een project, en een programma draait in de map van zijn bestand. Maak een project met twee bestanden: analyse.py voor de code en uitgaven.csv met deze inhoud. Je kunt ook een map openen uit de Bestanden-app of iCloud Drive, waar hij al staat."
+   ],
+   "code": "datum,categorie,bedrag\n2026-11-02,Boodschappen,54.20\n2026-11-03,Vervoer,12.50\n2026-11-05,Uit eten,28.90\n2026-11-08,Boodschappen,61.75\n2026-11-12,Boeken,19.99\n2026-11-15,Vervoer,12.50\n2026-11-18,Boodschappen,47.30\n2026-11-21,Uit eten,35.40\n2026-11-25,Boeken,24.00\n2026-11-28,Boodschappen,58.10"
+  },
+  {
+   "h2": "Gegevens inlezen en bekijken",
+   "paragraphs": [
+    "read_csv maakt van het bestand een DataFrame, de tabel van pandas. parse_dates maakt van de kolom datum echte datums in plaats van tekst. Kijk eerst even voordat je iets analyseert: head() toont de eerste rijen, info() de kolommen en hun types, describe() snelle statistieken voor de getallen. Let op: in de CSV staat een punt als decimaalteken, zoals Python verwacht."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"uitgaven.csv\", parse_dates=[\"datum\"])\n\nprint(df.head())\nprint()\ndf.info()\nprint()\nprint(df.describe())",
+   "list": [
+    "Bij de eerste keer met pandas zie je dat het pakket wordt geladen; daarna start het meteen.",
+    "info() print zelf, dus print() is niet nodig.",
+    "describe() toont aantal, gemiddelde, standaardafwijking, minimum, kwartielen en maximum van de kolom bedrag."
+   ]
+  },
+  {
+   "h2": "Filteren en sorteren",
+   "paragraphs": [
+    "Een voorwaarde tussen vierkante haken houdt alleen de rijen over waarvoor die waar is. Combineer voorwaarden met & (en) of | (of), elk tussen haakjes. sort_values sorteert op een kolom."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"uitgaven.csv\", parse_dates=[\"datum\"])\n\nboodschappen = df[df[\"categorie\"] == \"Boodschappen\"]\nprint(boodschappen)\n\ngroot = df[(df[\"bedrag\"] > 30) & (df[\"datum\"].dt.day > 15)]\nprint(groot)\n\nprint(df.sort_values(\"bedrag\", ascending=False).head(3))"
+  },
+  {
+   "h2": "Groeperen en samenvatten",
+   "paragraphs": [
+    "Met groupby bespaart pandas je het meeste werk: één regel geeft het totaal, het gemiddelde of het aantal per categorie. agg berekent meerdere waarden tegelijk."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"uitgaven.csv\", parse_dates=[\"datum\"])\n\ntotalen = df.groupby(\"categorie\")[\"bedrag\"].sum().sort_values(ascending=False)\nprint(totalen)\n\noverzicht = df.groupby(\"categorie\")[\"bedrag\"].agg([\"count\", \"mean\", \"max\"])\nprint(overzicht.round(2))\n\nprint(\"Totaal:\", round(df[\"bedrag\"].sum(), 2))\nprint(\"Aandeel boodschappen:\", f\"{totalen['Boodschappen'] / totalen.sum():.0%}\")"
+  },
+  {
+   "h2": "Een grafiek tekenen met matplotlib",
+   "paragraphs": [
+    "pandas tekent met matplotlib, dat in Python Editor ingebouwd is. plt.show() zet de grafiek als afbeelding in de console, en grafieken die je niet expliciet toont, verschijnen aan het eind van de run. Meer grafiektypen vind je in de gids over [matplotlib op de iPhone](guide:matplotlib-on-iphone)."
+   ],
+   "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"uitgaven.csv\", parse_dates=[\"datum\"])\ntotalen = df.groupby(\"categorie\")[\"bedrag\"].sum().sort_values()\n\ntotalen.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Uitgaven in november\")\nplt.xlabel(\"Euro\")\nplt.tight_layout()\nplt.show()"
+  },
+  {
+   "h2": "Resultaten bewaren",
+   "paragraphs": [
+    "Op een computer schrijf je het resultaat weg met df.to_csv(\"resultaat.csv\"). In Python Editor geeft dat geen fout, maar het bestand bestaat alleen in het geheugen zolang het programma draait. Het wordt niet in je projectmap opgeslagen. Wil je een resultaat bewaren, print het dan als CSV en kopieer het uit de console naar een nieuw bestand:"
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"uitgaven.csv\")\ntotalen = df.groupby(\"categorie\", as_index=False)[\"bedrag\"].sum().round(2)\n\nprint(totalen.to_csv(index=False))"
+  },
+  {
+   "h2": "pandas in een Jupyter-notebook",
+   "paragraphs": [
+    "Data-analyse gaat vaak stap voor stap: één keer inladen, dan de ene vraag na de andere proberen. In een notebook draaien cellen los en delen ze hun variabelen, dus de gegevens blijven tussendoor geladen. Python Editor opent en schrijft .ipynb-bestanden; DataFrames verschijnen daar als gewone teksttabellen, niet als opgemaakte HTML-tabellen zoals in Jupyter op een computer. Meer in de gids over [Jupyter-notebooks op de iPad](guide:jupyter-notebook-on-ipad)."
+   ]
+  },
+  {
+   "h2": "De commando’s die je het meest gebruikt",
+   "paragraphs": [
+    "Een kort overzicht om bij de hand te houden. Voor andere formaten zoals JSON, zie [CSV- en JSON-bestanden lezen in Python](guide:python-read-csv-json)."
+   ],
+   "table": {
+    "head": [
+     "Commando",
+     "Wat het doet"
+    ],
+    "rows": [
+     [
+      "pd.read_csv(\"bestand.csv\")",
+      "Leest een CSV-bestand in als DataFrame"
+     ],
+     [
+      "df.head(n)",
+      "Toont de eerste n rijen (standaard 5)"
+     ],
+     [
+      "df.info()",
+      "Toont kolommen, types en ontbrekende waarden"
+     ],
+     [
+      "df.describe()",
+      "Statistieken voor de kolommen met getallen"
+     ],
+     [
+      "df[df[\"kolom\"] > 10]",
+      "Houdt alleen de rijen die voldoen"
+     ],
+     [
+      "df.sort_values(\"kolom\")",
+      "Sorteert op een kolom"
+     ],
+     [
+      "df.groupby(\"kolom\")[\"x\"].sum()",
+      "Totaal van x per waarde van kolom"
+     ],
+     [
+      "df[\"kolom\"].value_counts()",
+      "Hoe vaak elke waarde voorkomt"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan ik pandas gebruiken op de iPad?",
+   "a": "Ja. In Python Editor wordt pandas gedownload zodra je programma het voor het eerst importeert en blijft het daarna op het apparaat. Vanaf dan gebruik je het zoals op een computer, ook offline."
+  },
+  {
+   "q": "Kan ik pakketten installeren met pip op iPad of iPhone?",
+   "a": "Nee. Apps op iPadOS kunnen pip niet draaien. Python Editor laadt in plaats daarvan pakketten uit de verzameling van Pyodide (bijvoorbeeld pandas, scipy en sympy) automatisch bij de eerste import. Pakketten buiten die verzameling zijn niet beschikbaar."
+  },
+  {
+   "q": "Heb ik internet nodig voor pandas?",
+   "a": "Maar één keer, als pandas bij de eerste import wordt gedownload. numpy en matplotlib zitten erin en werken vanaf het begin offline."
+  },
+  {
+   "q": "Waarom staat mijn bestand van df.to_csv niet in het project?",
+   "a": "Bestanden die een programma in Python Editor schrijft, blijven tijdens de run in het geheugen en worden niet in de map opgeslagen. Print het resultaat met print(df.to_csv(index=False)) en kopieer het naar een bestand."
+  },
+  {
+   "q": "Is pandas gratis in Python Editor?",
+   "a": "Ja. Python uitvoeren, pakketten zoals pandas, notebooks en projecten zijn gratis. Pro is een abonnement voor extra’s zoals de AI-assistent, iCloud-synchronisatie en geen advertenties."
+  }
+ ]
+}

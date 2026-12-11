@@ -1,0 +1,168 @@
+{
+ "source": "mysql-client-iphone",
+ "app": "dbeditor",
+ "slug": "cliente-mysql-iphone",
+ "title": "Cliente MySQL para iPhone: PlanetScale, RDS, DigitalOcean",
+ "description": "Usa MySQL o MariaDB en tu iPhone o iPad: conéctate a PlanetScale, AWS RDS y DigitalOcean, activa TLS con ssl-mode y resuelve los errores más comunes.",
+ "h1": "MySQL y MariaDB en tu iPhone: conectar, cifrar y resolver errores",
+ "intro": "Para usar MySQL o MariaDB en un iPhone necesitas una app cliente de MySQL y el host, el puerto (normalmente 3306), el usuario, la contraseña y la base de datos, o una URL como mysql://usuario:contraseña@host:3306/basededatos. El cortafuegos del servidor tiene que dejar pasar a tu móvil, el usuario tiene que tener permiso desde tu dirección y la conexión debería usar TLS (ssl-mode=REQUIRED o algo más estricto).\n\nDB Editor: Base de datos SQL se conecta a MySQL y MariaDB con plantillas para PlanetScale, AWS RDS, DigitalOcean y Railway, acepta URL mysql://, mariadb:// y JDBC de un solo pegado y guarda las contraseñas en el Llavero. Esta guía explica la configuración de cada proveedor, el TLS y los mensajes de error que más vas a ver, a diciembre de 2026.",
+ "sections": [
+  {
+   "h2": "La URL de conexión de MySQL",
+   "paragraphs": [
+    "MySQL Shell y muchos drivers aceptan la forma mysql://usuario:contraseña@host:puerto/basededatos?opción=valor. Los caracteres especiales de la contraseña se tienen que codificar con porcentaje; la @, por ejemplo, pasa a ser %40. Tienes los detalles en nuestra guía sobre la [cadena de conexión a base de datos](guide:database-connection-string). Ejemplos:"
+   ],
+   "code": "mysql://user:password@host:3306/database?ssl-mode=REQUIRED\n\n# PlanetScale (host de la página Connect)\nmysql://abc123xyz:pscale_pw_…@aws.connect.psdb.cloud:3306/shop?ssl-mode=VERIFY_IDENTITY\n\n# DigitalOcean Managed MySQL\nmysql://doadmin:secret@db-mysql-fra1-12345-do-user-123-0.b.db.ondigitalocean.com:25060/defaultdb?ssl-mode=REQUIRED\n\n# MariaDB en tu propio servidor\nmariadb://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED"
+  },
+  {
+   "h2": "TLS con ssl-mode",
+   "paragraphs": [
+    "MySQL llama ssl-mode a su opción de TLS. El propio manual de MySQL dice que VERIFY_CA y VERIFY_IDENTITY son mejores opciones que el valor por defecto, PREFERRED, porque protegen frente a ataques de intermediario."
+   ],
+   "table": {
+    "head": [
+     "ssl-mode",
+     "Cifrado",
+     "Certificado comprobado"
+    ],
+    "rows": [
+     [
+      "`DISABLED`",
+      "No",
+      "No"
+     ],
+     [
+      "`PREFERRED`",
+      "Si el servidor lo ofrece",
+      "No"
+     ],
+     [
+      "`REQUIRED`",
+      "Sí",
+      "No"
+     ],
+     [
+      "`VERIFY_CA`",
+      "Sí",
+      "Solo el emisor"
+     ],
+     [
+      "`VERIFY_IDENTITY`",
+      "Sí",
+      "Emisor y nombre de host"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "PlanetScale",
+   "paragraphs": [
+    "En tu base de datos de PlanetScale, haz clic en Connect y crea una contraseña para la rama. El usuario y la contraseña solo se muestran una vez, así que cópialos en el momento; PlanetScale no los guarda en texto plano. El host, por ejemplo aws.connect.psdb.cloud, sale de la misma página, el puerto es el 3306 y PlanetScale pide a los clientes que usen TLS con VERIFY_IDENTITY; sus certificados los firma una CA en la que los sistemas habituales ya confían. Crea una contraseña aparte solo para tu móvil: podrás borrarla más adelante sin tocar tu app y puedes limitarla a rangos de IP. PlanetScale también ofrece bases de datos Postgres; DB Editor tiene plantilla para ambas."
+   ]
+  },
+  {
+   "h2": "AWS RDS para MySQL y MariaDB",
+   "paragraphs": [
+    "El endpoint y el puerto están en la pestaña Connectivity & security, y el usuario maestro (admin por defecto) en Configuration. La instancia tiene que estar en Publicly accessible y su grupo de seguridad necesita una regla de entrada para el puerto 3306 desde tu IP. Como la IP de tu móvil cambia entre wifi y datos móviles, un túnel SSH a través de un servidor de la VPC suele ser la vía más estable. Para comprobar el certificado, descarga el paquete de CA de RDS desde AWS y pégalo como certificado raíz."
+   ]
+  },
+  {
+   "h2": "DigitalOcean Managed MySQL",
+   "paragraphs": [
+    "Abre tu clúster de base de datos y mira Connection Details con Public network seleccionado. DigitalOcean usa el puerto 25060, el usuario doadmin y la base de datos defaultdb. Antes de conectarte, añade tu IP en Trusted Sources; si no, se rechazará la conexión. Para VERIFY_IDENTITY, descarga el certificado de la CA desde Connection Details y pégalo en tu cliente."
+   ]
+  },
+  {
+   "h2": "Tu propio servidor MySQL o MariaDB",
+   "paragraphs": [
+    "Muchos paquetes de Linux vinculan MySQL y MariaDB a 127.0.0.1, así que ignoran las conexiones de fuera. Configura bind-address en la configuración del servidor, abre el puerto 3306 en el cortafuegos solo para tu dirección y reinicia el servidor. Los usuarios de MySQL tienen una parte de host: un usuario app@localhost no puede iniciar sesión desde tu móvil. Para echar vistazos rápidos conviene un usuario dedicado de solo lectura:"
+   ],
+   "code": "-- Un usuario que solo puede leer la base de datos shop, y solo por TLS\nCREATE USER 'phone'@'%' IDENTIFIED BY 'choose-a-long-password' REQUIRE SSL;\nGRANT SELECT ON shop.* TO 'phone'@'%';",
+   "list": [
+    "Sustituye % por tu IP si tienes una fija; % permite cualquier dirección.",
+    "Para obligar a todos a usar TLS, pon require_secure_transport=ON en la configuración del servidor.",
+    "Si no quieres ningún puerto público, llega al servidor mediante un [túnel SSH](guide:ssh-tunnel-database) y deja MySQL en 127.0.0.1."
+   ]
+  },
+  {
+   "h2": "Errores comunes y soluciones",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Causa habitual",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "`ERROR 2003: Can't connect to MySQL server on 'host:3306'`",
+      "Cortafuegos, bind-address o servidor parado",
+      "Abre el puerto 3306 para tu IP y revisa bind-address"
+     ],
+     [
+      "`ERROR 2005: Unknown MySQL server host`",
+      "Errata en el host o sin DNS",
+      "Vuelve a copiar el host"
+     ],
+     [
+      "`ERROR 1130: Host '…' is not allowed to connect`",
+      "El usuario solo existe para localhost",
+      "Crea el usuario para tu IP o para %"
+     ],
+     [
+      "`ERROR 1045: Access denied for user (using password: YES)`",
+      "Contraseña incorrecta o usuario sin permiso desde tu dirección",
+      "Revisa la contraseña y la parte de host del usuario"
+     ],
+     [
+      "`ERROR 3159: Connections using insecure transport are prohibited`",
+      "El servidor exige TLS y el cliente no lo usa",
+      "Activa TLS (ssl-mode=REQUIRED)"
+     ],
+     [
+      "`ERROR 1049: Unknown database`",
+      "Nombre de base de datos incorrecto",
+      "Usa el nombre que da tu proveedor, p. ej. defaultdb"
+     ],
+     [
+      "`ERROR 1040: Too many connections`",
+      "Límite de conexiones alcanzado",
+      "Cierra conexiones inactivas o sube max_connections"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "MySQL en DB Editor",
+   "paragraphs": [
+    "Crea una conexión nueva y elige una plantilla (PlanetScale, AWS RDS, DigitalOcean o Railway), o elige «Conexión desde URL» y pega tu cadena. DB Editor interpreta ssl-mode: REQUIRED se convierte en «Solo cifrar», y VERIFY_CA y VERIFY_IDENTITY en «Verificar certificado». Marca tu base de datos real como producción y DB Editor la abrirá en solo lectura con un marco rojo. Cuando editas en otras conexiones, ves antes cada cambio y el SQL generado, y todo se ejecuta en una sola transacción.",
+    "Las tablas se abren como una hoja de cálculo, con ordenación, filtros y vista de JSON. El editor SQL sugiere tablas y columnas y tiene más de 40 snippets, historial de consultas y planes de ejecución. Los túneles SSH, las conexiones ilimitadas, los gráficos y paneles, la exportación de resultados, la sincronización con iCloud y la ausencia de anuncios forman parte de DB Editor Pro. ¿También trabajas con Postgres? Mira cómo [conectarte a PostgreSQL](guide:connect-postgresql-iphone), o compara apps en la [comparativa de clientes SQL](guide:best-sql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Hay algún cliente MySQL para iPhone?",
+   "a": "Sí. DB Editor se conecta a MySQL y MariaDB en iPhone, iPad y Mac, con plantillas para PlanetScale, AWS RDS, DigitalOcean y Railway. Es gratis con anuncios para un máximo de 2 conexiones."
+  },
+  {
+   "q": "¿Qué puerto usa MySQL?",
+   "a": "El 3306 por defecto. El MySQL gestionado de DigitalOcean usa el 25060 y Railway usa su propio puerto de proxy, así que copia el puerto de tu proveedor."
+  },
+  {
+   "q": "¿MariaDB funciona con un cliente MySQL?",
+   "a": "Sí, MariaDB habla el protocolo de MySQL. En DB Editor puedes pegar una URL mariadb:// o mysql://."
+  },
+  {
+   "q": "¿Cómo soluciono «Host is not allowed to connect to this MySQL server»?",
+   "a": "El usuario solo existe para otro host, normalmente localhost. Crea el usuario para tu IP o para el comodín % y concédele los permisos que necesite."
+  },
+  {
+   "q": "¿Qué ssl-mode debo usar?",
+   "a": "Como mínimo REQUIRED, que cifra la conexión. VERIFY_IDENTITY comprueba además el certificado y el nombre de host, y es la opción más segura."
+  },
+  {
+   "q": "¿Puedo conectarme a PlanetScale desde el móvil?",
+   "a": "Sí. Crea una contraseña en la página Connect, copia enseguida el host, el usuario y la contraseña y pégalos en DB Editor. Usa TLS, a ser posible con «Verificar certificado»."
+  }
+ ]
+}

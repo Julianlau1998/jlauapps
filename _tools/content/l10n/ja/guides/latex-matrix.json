@@ -1,0 +1,139 @@
+{
+ "source": "latex-matrix",
+ "app": "latex-editor",
+ "slug": "latex-matrix",
+ "title": "LaTeXで行列を書く：pmatrix・bmatrix",
+ "description": "LaTeXで行列を書く方法。pmatrix、bmatrix、vmatrix、インラインの行列と拡大係数行列、align、cases、連立方程式まで、コピーして使えるコード付きで解説します。",
+ "h1": "LaTeXで行列と揃えた数式を書く方法",
+ "intro": "LaTeXで行列を書くには、amsmathパッケージを読み込み、丸括弧ならpmatrix、角括弧ならbmatrixを使います。たとえば\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}です。&で列を区切り、\\\\で行を終えます。\n\n行列、複数行の式変形、連立方程式は、LaTeXではどれも同じ考え方です。環境が内容を行と列に並べ、&で列を区切り、\\\\で行を終えます。これがわかれば、pmatrix、align、casesは簡単です。\n\nLaTeXに組み込まれているarrayを除き、このガイドの環境はすべてamsmathパッケージのものです。文書全体を書くときは、プリアンブルに\\usepackage{amsmath}を追加しましょう。ないと「Environment pmatrix undefined」のようなエラーになります。",
+ "sections": [
+  {
+   "h2": "行列の環境",
+   "paragraphs": [
+    "amsmathには括弧の種類ごとに行列の環境があります。中身の書き方はいつも同じで、変わるのは括弧だけです。どれも数式モードの中、たとえば\\[ … \\]の中で使います。"
+   ],
+   "table": {
+    "head": [
+     "括弧",
+     "環境"
+    ],
+    "rows": [
+     [
+      "括弧なし",
+      "`matrix`"
+     ],
+     [
+      "丸括弧 ( )",
+      "`pmatrix`"
+     ],
+     [
+      "角括弧 [ ]",
+      "`bmatrix`"
+     ],
+     [
+      "波括弧 { }",
+      "`Bmatrix`"
+     ],
+     [
+      "縦棒 | |（行列式）",
+      "`vmatrix`"
+     ],
+     [
+      "二重縦棒 ‖ ‖（ノルム）",
+      "`Vmatrix`"
+     ],
+     [
+      "小さい行列（文中の数式用）",
+      "`smallmatrix`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "pmatrix、bmatrix、vmatrixの使い方",
+   "paragraphs": [
+    "成分を1行ずつ書きます。列は&で区切り、最後の行以外は\\\\で終えます。行列式はvmatrixで書くのが一般的です。"
+   ],
+   "code": "\\begin{pmatrix}\n  a & b \\\\\n  c & d\n\\end{pmatrix}\n\n\\begin{bmatrix}\n  1 & 0 & 0 \\\\\n  0 & 1 & 0 \\\\\n  0 & 0 & 1\n\\end{bmatrix}\n\n\\det(A) = \\begin{vmatrix}\n  a & b \\\\\n  c & d\n\\end{vmatrix} = ad - bc"
+  },
+  {
+   "h2": "点を使った大きな行列",
+   "paragraphs": [
+    "一般のm × n行列では、\\cdotsで中央の高さの横の点、\\vdotsで縦の点、\\ddotsで斜めの点を書きます。amsmathの行列は標準で10列までです。それ以上ならプリアンブルで\\setcounter{MaxMatrixCols}{20}を設定します。ギリシャ文字、分数、添字など成分に使うコマンドは[LaTeX数式チートシート](guide:latex-math-cheat-sheet)にまとめています。"
+   ],
+   "code": "A = \\begin{pmatrix}\n  a_{11} & a_{12} & \\cdots & a_{1n} \\\\\n  a_{21} & a_{22} & \\cdots & a_{2n} \\\\\n  \\vdots & \\vdots & \\ddots & \\vdots \\\\\n  a_{m1} & a_{m2} & \\cdots & a_{mn}\n\\end{pmatrix}"
+  },
+  {
+   "h2": "拡大係数行列と文中の小さな行列",
+   "paragraphs": [
+    "行列の環境では縦線を引けません。拡大係数行列には、{cc|c}のような列指定をしたarray環境を使い、\\left( … \\right)で囲みます。各文字が中央揃えの列を表し、|が線を引きます。",
+    "文章の中では、普通のpmatrixは高すぎます。smallmatrixを使って括弧を自分で付けましょう。たとえば$\\bigl(\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\bigr)$です。"
+   ],
+   "code": "\\left(\\begin{array}{cc|c}\n  1 & 2 & 5 \\\\\n  3 & 4 & 6\n\\end{array}\\right)"
+  },
+  {
+   "h2": "alignで数式を揃える",
+   "paragraphs": [
+    "alignは複数の式を縦に並べ、&の位置で揃えます。&はふつう等号の直前に置きます。各行に番号が付きます。align*なら番号なし、\\notagで1行だけ番号を外せます。",
+    "alignはそれ自体が独立した数式環境です。\\[ … \\]やequationの中に入れるとエラーになります。既存の数式の中で揃えたブロックが必要なら、alignedを使いましょう。"
+   ],
+   "code": "\\begin{align}\n  f(x) &= (x + 1)^2 \\\\\n       &= x^2 + 2x + 1\n\\end{align}\n\n\\begin{align*}\n  a &= b + c \\\\\n  d &= e - f\n\\end{align*}\n\n\\[\n  \\begin{aligned}\n    (a + b)^2 &= (a + b)(a + b) \\\\\n              &= a^2 + 2ab + b^2\n  \\end{aligned}\n\\]"
+  },
+  {
+   "h2": "casesで場合分け",
+   "paragraphs": [
+    "casesは左に波括弧を付け、値と条件の2列を&で区切って並べます。\\text{…}を使うと、文字が立体のまま普通の間隔で表示されます。"
+   ],
+   "code": "|x| = \\begin{cases}\n  x  & \\text{if } x \\geq 0 \\\\\n  -x & \\text{if } x < 0\n\\end{cases}"
+  },
+  {
+   "h2": "連立方程式",
+   "paragraphs": [
+    "連立一次方程式は、alignedと左の波括弧を組み合わせて書きます。\\right.は\\left\\{に必要な、目に見えない相方です。&のおかげで等号がきれいに揃います。行列の形が好みなら、上で紹介した拡大係数行列として書きましょう。"
+   ],
+   "code": "\\left\\{\n\\begin{aligned}\n  2x + 3y &= 7 \\\\\n   x -  y &= 1\n\\end{aligned}\n\\right."
+  },
+  {
+   "h2": "よくあるエラー",
+   "list": [
+    "「Misplaced alignment tab character &」：matrix、align、cases、arrayの環境の外（普通のequationの中など）に&がある、または文章中の&を\\&と書いていない。",
+    "「Environment pmatrix undefined」：amsmathが読み込まれていない。",
+    "\\begin{…}には、まったく同じ名前の\\end{…}が必要です。",
+    "最後の行の後に\\\\は付けません。空の行や余分なスペースができることがあります。",
+    "\\left\\{の後の\\right.を忘れると、数式が表示されません。"
+   ]
+  },
+  {
+   "h2": "iPhoneとiPadで行列を書く",
+   "paragraphs": [
+    "ソフトウェアキーボードで&や\\\\を打つのは面倒です。Texletにはキーボードの上に行列や環境のパーツがあり、\\begin{…}の後で改行すると対応する\\end{…}が追加されるので、上の一覧でいちばん多いエラーを防げます。ライブプレビューは入力中の行列や場合分けをオフラインでも組版するので、行の成分が欠けていればすぐにわかります。Texlet Proなら、結果をPDFやPNGで書き出したり、画像としてコピーしたりできます。タッチ画面でのコツは[iPadとiPhoneでLaTeXを書く方法](guide:latex-on-ipad)をご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "pmatrixとbmatrixの違いは？",
+   "a": "括弧だけです。pmatrixは丸括弧、bmatrixは角括弧を使います。vmatrixは行列式で使う縦棒です。3つともamsmathに含まれています。"
+  },
+  {
+   "q": "LaTeXで列ベクトルを書くには？",
+   "a": "1列の行列を使い、最後以外の成分を\\\\で終えます。たとえば\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}です。"
+  },
+  {
+   "q": "転置行列はどう書く？",
+   "a": "A^Tと書くか、組版としてよりきれいなA^\\topを使います。amssymbがあればA^\\intercalも使えます。"
+  },
+  {
+   "q": "\\[ … \\]の中にalignを入れるとエラーになるのはなぜ？",
+   "a": "alignはそれ自体で独立した数式を作るからです。\\[ … \\]やequationの中では、既存の数式内に揃えたブロックを作るalignedを使いましょう。"
+  },
+  {
+   "q": "LaTeXで連立方程式を書くには？",
+   "a": "\\left\\{ \\begin{aligned} … \\end{aligned} \\right.を使い、各等号の前に&を置きます。区分的に定義された関数にはcases環境を使います。"
+  },
+  {
+   "q": "10列を超える行列を作るには？",
+   "a": "amsmathの行列は標準で10列までです。プリアンブルに\\setcounter{MaxMatrixCols}{20}（またはもっと大きな数）を追加するか、array環境を使います。"
+  }
+ ]
+}

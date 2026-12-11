@@ -1,0 +1,180 @@
+{
+ "source": "latex-align-equations",
+ "app": "latex-editor",
+ "slug": "latex-align-equations",
+ "title": "LaTeXで数式を揃える：align・aligned・cases",
+ "description": "LaTeXで複数行の数式を揃える方法。align、align*、aligned、gather、casesの使い方、&と\\\\、番号付け、\\tag、\\label、よくあるエラーをコード付きで解説します。",
+ "h1": "LaTeXで複数行の数式を揃える方法",
+ "intro": "LaTeXで数式を揃えるには、amsmathを読み込んでalign環境を使います。揃えたい記号（ふつうは=）の直前に&を置き、最後以外の各行を\\\\で終えます。alignはすべての行に番号を付け、align*は番号を付けず、alignedは既存の数式の中に揃えたブロックを作ります。iPhoneとiPadのTexletでは、ライブプレビューが入力中に揃え方を表示するので、&の位置の間違いにもすぐ気づけます。\n\nこのガイドの環境は、ほぼすべてamsmathパッケージのものです。LaTeX本体に含まれるのはequationと古いeqnarrayだけで、eqnarrayは間隔に問題があるので忘れてかまいません。文書全体を書くときは、プリアンブルに\\usepackage{amsmath}を追加します。\n\n行列と連立方程式は[行列のガイド](guide:latex-matrix)で解説しています。このガイドでは揃え方そのものを掘り下げます。番号付けと参照、1行に複数の揃え位置、各ステップ横の注釈、長い数式、そしてよくあるエラーメッセージです。",
+ "sections": [
+  {
+   "h2": "どの環境を何に使う？",
+   "paragraphs": [
+    "これらはすべて別行立ての数式環境です（aligned、gathered、casesは除きます。これらは数式の中に入れて使います）。align*やgather*のような星付きの形は、番号なしで同じように動きます。"
+   ],
+   "table": {
+    "head": [
+     "環境",
+     "役割",
+     "番号",
+     "amsmathが必要"
+    ],
+    "rows": [
+     [
+      "`equation`",
+      "1つの数式を1行で",
+      "あり（equation*はなし）",
+      "不要（equation*は必要）"
+     ],
+     [
+      "`align`",
+      "複数行を&で揃える",
+      "各行",
+      "必要"
+     ],
+     [
+      "`align*`",
+      "alignと同じ",
+      "なし",
+      "必要"
+     ],
+     [
+      "`aligned`",
+      "equationや\\[ … \\]の中の揃えたブロック",
+      "ブロックに1つ",
+      "必要"
+     ],
+     [
+      "`gather`",
+      "複数行をそれぞれ中央に、揃えなし",
+      "各行",
+      "必要"
+     ],
+     [
+      "`multline`",
+      "1つの長い数式を複数行に",
+      "1つ",
+      "必要"
+     ],
+     [
+      "`split`",
+      "equationの中で行を揃える",
+      "1つ",
+      "必要"
+     ],
+     [
+      "`alignat`",
+      "余分な間隔なしの複数列",
+      "各行",
+      "必要"
+     ],
+     [
+      "`cases`",
+      "左波括弧による場合分け",
+      "外側の環境による",
+      "必要"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "&と\\\\の働き",
+   "paragraphs": [
+    "仕事をするのは2つの文字だけです。\\\\で行を終え、&で縦に揃える位置を示します。&は=の後ではなく直前に置きましょう。そうするとamsmathが等号の前後に正しい間隔を入れてくれます。",
+    "計算の続きの行は、ふつう左辺を空にして&=から始めます。最後の行の後には\\\\を付けないでください。番号付きの空行や余分なスペースができることがあります。"
+   ],
+   "code": "\\begin{align}\n  (a + b)^2 &= (a + b)(a + b) \\\\\n            &= a^2 + ab + ba + b^2 \\\\\n            &= a^2 + 2ab + b^2\n\\end{align}"
+  },
+  {
+   "h2": "番号付け、\\label、\\eqref",
+   "paragraphs": [
+    "alignはすべての行に番号を付けます。1行だけ番号を外すには、その行の末尾に\\nonumber（または\\notag）を置きます。番号を一切付けないならalign*を使います。\\tag{…}は番号を、たとえば星印のような独自のラベルに置き換えます。",
+    "\\label{…}で行に名前を付けると、\\eqref{…}で本文中にその番号を括弧付きで表示できます。\\eqrefはamsmathの機能で、普通の\\refは括弧なしで番号を表示します。LaTeX文書全体では、参照に正しい番号が表示されるまで2回コンパイルが必要なことがあります。"
+   ],
+   "code": "\\begin{align}\n  E &= mc^2 \\label{eq:energy} \\\\\n  p &= mv \\nonumber \\\\\n  F &= ma \\tag{*}\n\\end{align}\n\\eqref{eq:energy} が示すように、…"
+  },
+  {
+   "h2": "複数の列と各ステップ横の注釈",
+   "paragraphs": [
+    "alignでは1行に複数の揃え位置を置けます。&は交互に働きます。1つ目で揃え、2つ目で新しい列の組を始め、3つ目でまた揃えます。こうして2つの数式を横に並べられます。",
+    "&&と2つ重ねると、続くテキストが右側の独立した列に送られます。式変形の各ステップの横に「展開」のような短い注釈を入れるのに便利です。言葉は\\text{…}で囲めば普通の間隔のままです。alignが列の間に入れる余分な間隔が要らないなら、\\begin{alignat}{2}を使います。数字は列の組の数です。"
+   ],
+   "code": "\\begin{align}\n  x &= 2y + 1 & y &= 3z    \\\\\n  u &= v - 4  & w &= 5t + 2\n\\end{align}\n\n\\begin{align*}\n  f(x) &= x^2 - 4x + 4 && \\text{expand} \\\\\n       &= (x - 2)^2    && \\text{binomial formula}\n\\end{align*}"
+  },
+  {
+   "h2": "aligned：別の数式の中の揃えたブロック",
+   "paragraphs": [
+    "alignはそれ自体で独立した数式を作るので、equationや\\[ … \\]の中には入れられません。既存の数式の中ではalignedを使います。ブロック全体に番号が1つ付くので、1つの解答のステップをまとめたいときに便利です。",
+    "alignedは、数式を1つしか置けない場所でも使えます。たとえば連立方程式の\\left\\{ … \\right.の中や、数式を1つだけ受け付けるツールです。"
+   ],
+   "code": "\\begin{equation}\n  \\begin{aligned}\n    3x + 2 &= 11 \\\\\n        3x &= 9  \\\\\n         x &= 3\n  \\end{aligned}\n\\end{equation}"
+  },
+  {
+   "h2": "gather、multline、split",
+   "paragraphs": [
+    "gatherは各行を揃えずに中央に置きます。互いに関係のない数式を並べるときに使います。multlineは1つの長い数式を改行します。最初の行は左寄せ、最後の行は右寄せで、番号は1つです。splitはequationの中で使い、1つの数式の各行を1つの番号のもとで揃えます。",
+    "綴りに注意しましょう。multlineには「i」がありません。「Environment multiline undefined」はいちばん多いタイプミスの1つです。"
+   ],
+   "code": "\\begin{gather}\n  a^2 + b^2 = c^2 \\\\\n  e^{i\\pi} + 1 = 0\n\\end{gather}\n\n\\begin{multline}\n  f(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 \\\\\n  + a_4 x^4 + a_5 x^5 + a_6 x^6\n\\end{multline}\n\n\\begin{equation}\n  \\begin{split}\n    \\sin(2x) &= \\sin(x + x) \\\\\n             &= 2 \\sin x \\cos x\n  \\end{split}\n\\end{equation}"
+  },
+  {
+   "h2": "casesで場合分け",
+   "paragraphs": [
+    "casesは左に波括弧を付け、値、&、条件の2列を並べます。最後以外の各場合は\\\\で終えます。場合分けの中で大きな分数を使いたいならmathtoolsパッケージのdcasesが便利ですが、たいていの区分的な関数は普通のcasesで足ります。"
+   ],
+   "code": "f(x) = \\begin{cases}\n  x^2       & \\text{if } x \\geq 0 \\\\\n  -x        & \\text{if } x < 0\n\\end{cases}"
+  },
+  {
+   "h2": "\\intertextで揃えた行の間に文章を入れる",
+   "paragraphs": [
+    "計算の2行の間に、揃えを崩さずに文章を入れたいことがあります。\\intertext{…}は全幅の文章の行を挿入し、その後の行も前の行と揃ったままになります。"
+   ],
+   "code": "\\begin{align}\n  2x + 3y &= 12 \\\\\n   x -  y &= 1\n  \\intertext{2つ目の式を3倍すると：}\n  3x - 3y &= 3\n\\end{align}"
+  },
+  {
+   "h2": "よくあるエラーと直し方",
+   "list": [
+    "「Environment align undefined」：amsmathが読み込まれていません。\\usepackage{amsmath}を追加します。",
+    "「Erroneous nesting of equation structures」：alignが\\[ … \\]、$$ … $$、equationの中にあります。amsmathはその場合自動でalignedとして扱いますが、そこには自分でalignedと書きましょう。",
+    "「Misplaced alignment tab character &」：揃えの環境の外に&がある、または文章中のアンパサンドを\\&と書いていません。",
+    "「Extra alignment tab has been changed to \\cr」：環境で許される数より多い&が1行にあります。たとえばcasesで3列にしている場合です。",
+    "末尾に番号付きの空行がある：最後の行の後に\\\\があります。",
+    "「Paragraph ended before \\align was complete」：alignの中に空行があります。空行を削除するか、%で始めます。"
+   ]
+  },
+  {
+   "h2": "最小限の文書と、iPadで試す方法",
+   "paragraphs": [
+    "文書全体では、上の例はどれもプリアンブルでamsmathを読み込んだうえで、\\begin{document}と\\end{document}の間に書きます。多くの数式エディタはamsmathを自動で読み込みます。",
+    "スマホのキーボードで&や\\\\を打つのは時間がかかります。Texletはキーボード上のバーに環境があり、\\begin{…}の後で改行すると対応する\\end{…}を追加し、結果をオフラインでもライブプレビューに表示します。プレビューはKaTeXで組版され、align、align*、aligned、gather、alignat、split、cases、dcasesに対応しているので、等号が揃っているかすぐにわかります。ただしTexletは完全なTeXディストリビューションではありません。\\intertextとmultlineはプレビューで表示されず、\\eqrefは最終的な式番号を表示しないので、提出前に番号と参照をOverleafなどのTeX環境で確認してください。結果をスライドで使うなら[LaTeXの数式を画像にする方法](guide:latex-formula-as-image)をご覧ください。個々の記号は[LaTeX数式チートシート](guide:latex-math-cheat-sheet)を開いておくと便利です。"
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n…\n\\end{document}"
+  }
+ ],
+ "faq": [
+  {
+   "q": "alignとalignedの違いは？",
+   "a": "alignはそれ自体が独立した数式環境で、すべての行に番号を付けます。alignedはequationや\\[ … \\]の中で使い、揃えたブロックを1つ作ります。番号はブロック全体で最大1つです。"
+  },
+  {
+   "q": "番号なしで数式を揃えるには？",
+   "a": "alignの代わりにalign*を使います。1行だけ番号を外すなら、その行の末尾に\\nonumberか\\notagを置きます。"
+  },
+  {
+   "q": "alignの&はどこに置く？",
+   "a": "揃えたい文字の直前、ふつうは等号の前です：x &= 2。=の前に置くと、記号の前後に正しい間隔が入ります。"
+  },
+  {
+   "q": "amsmathが必要な環境は？",
+   "a": "align、align*、aligned、gather、multline、split、alignat、casesはすべてamsmathのもので、\\eqref、\\tag、\\intertextも同じです。equationとeqnarrayはLaTeX本体に含まれています。"
+  },
+  {
+   "q": "LaTeXで数式を左揃えにするには？",
+   "a": "各行の先頭に&を置きます。たとえば&x = 1です。文書全体なら、amsmathをfleqnオプション付きで読み込みます：\\usepackage[fleqn]{amsmath}。"
+  },
+  {
+   "q": "eqnarrayは使うべき？",
+   "a": "使わないほうがよいです。eqnarrayは等号の前後に間隔が空きすぎ、番号付けにも癖があります。amsmathのalignなら、そうした問題なしに同じことができます。"
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "source": "javascript-console-iphone",
+ "app": "code-editor",
+ "slug": "javascript-console-iphone",
+ "title": "iPhoneのJavaScriptコンソール：logとエラー",
+ "description": "iPhoneやiPadでconsole.logやJavaScriptのエラーを見る方法。SafariのWebインスペクタ、内蔵コンソール、よくあるエラーメッセージと直し方を解説します。",
+ "h1": "iPhoneでJavaScriptをデバッグする：コンソールの使い方",
+ "intro": "パソコンならキーを押すだけでブラウザの開発者ツールが開きます。iPhoneにはページの横にそうしたパネルがないので、ボタンが反応しない理由を当て推量で探すことになりがちです。コンソールを使う方法は2つあります。iPhoneをMacにつないでSafariのWebインスペクタを使うか、コンソールを内蔵したエディタアプリを使うかです。\n\nこのガイドでは両方の方法に加え、毎日使うコンソールのメソッド、Appleのデバイスでよく見るエラーメッセージとその読み方を説明します。",
+ "sections": [
+  {
+   "h2": "iPhoneでコンソールが必要な理由",
+   "paragraphs": [
+    "JavaScriptはエラーに当たるとそのコードの実行を止め、ページは固まったように見えるだけです。そのエラーが発生した行とともに報告される場所がコンソールです。コンソールがなければ症状しか見えず、原因はわかりません。",
+    "Code Editorにはコンソールが内蔵されています。console.logの出力、警告、エラーが行番号付きでライブプレビューのすぐ下に表示され、エラーをタップするとその行へジャンプします。Webページづくりが初めてなら、[iPadでHTML、CSS、JavaScriptを書く](guide:html-on-ipad)ガイドで一通りの例を紹介しています。"
+   ]
+  },
+  {
+   "h2": "MacとSafariのWebインスペクタ",
+   "paragraphs": [
+    "Macがあれば、iPhoneやiPadで開いているページのコンソールをSafariで表示できます。iPhoneの「設定」のSafari「詳細」で「Webインスペクタ」をオンにし、MacのSafariの「詳細」設定でWeb開発者向け機能をオンにします。iPhoneをつないで、MacのSafariの「開発」メニューでiPhoneを選びます。",
+    "公開中のWebサイトをテストするにはこれで十分ですが、机から離れられません。iPhoneだけで書いてデバッグするには、コンソールを備えたアプリが必要です。"
+   ]
+  },
+  {
+   "h2": "console.log、console.warn、console.error",
+   "paragraphs": [
+    "デバッグのほとんどはこの3つのメソッドでまかなえます。どれもカンマ区切りで複数の値を受け取れるので、出力にラベルを付けられます。"
+   ],
+   "code": "const items = [\"apple\", \"pear\"];\n\nconsole.log(\"Items:\", items);\nconsole.warn(\"Only\", items.length, \"items\");\nconsole.error(\"Could not load prices\");",
+   "list": [
+    "console.log：日常的な出力に。値、チェックポイント、「ここまで来た」というメッセージ",
+    "console.warn：致命的ではないが予想外のことに。たとえば空のリスト",
+    "console.error：何かが失敗したときに。たとえばリクエストの失敗"
+   ]
+  },
+  {
+   "h2": "シンプルなデバッグの手順",
+   "paragraphs": [
+    "ほとんどのバグは、自分の思い込みを1つずつ確かめれば見つかります。おかしな動きをする行の直前で値をログに出し、予想と比べましょう。",
+    "よくある例が、合計が数値ではなく文字列になってしまうケースです。結果をログに出すと8ではなく\"053\"と表示されます。価格の1つが文字列の\"5\"で、+演算子が足し算ではなく文字列の連結をしているからです。Number(price)で変換すれば直ります。行き詰まったら、[AIコーディングアシスタント](guide:ai-coding-assistant)にエラーメッセージを行番号付きで貼り付けて説明してもらうこともできます。"
+   ],
+   "code": "function total(prices) {\n  let sum = 0;\n  for (const price of prices) {\n    sum += price;\n  }\n  return sum;\n}\n\nconsole.log(total([\"5\", 3])); // \"053\" instead of 8"
+  },
+  {
+   "h2": "iPhoneとiPadでよく見るエラーメッセージ",
+   "paragraphs": [
+    "iPhoneとiPadのSafariや、ほぼすべてのブラウザはAppleのJavaScriptエンジンを使っていて、そのメッセージはChrome向けのチュートリアルとは書き方が違います。よく出会うメッセージと、その多くの場合の意味をまとめました。"
+   ],
+   "table": {
+    "head": [
+     "メッセージ",
+     "よくある原因"
+    ],
+    "rows": [
+     [
+      "ReferenceError: Can't find variable: totl",
+      "変数名の打ち間違い、または変数が別の場所で宣言されている"
+     ],
+     [
+      "TypeError: null is not an object (evaluating 'button.addEventListener')",
+      "getElementByIdやquerySelectorで何も見つからなかった：idが違う、または要素ができる前にスクリプトが実行された"
+     ],
+     [
+      "TypeError: undefined is not an object (evaluating 'user.name')",
+      "変数やプロパティにまだ値が入っていない"
+     ],
+     [
+      "TypeError: … is not a function",
+      "メソッド名のつづり間違い。たとえばfilterをfliterと書いた"
+     ],
+     [
+      "SyntaxError: Unexpected end of script",
+      "閉じ波かっこや閉じかっこがない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "エラーメッセージの読み方",
+   "paragraphs": [
+    "エラーメッセージには役に立つ部分が3つあります。種類（ReferenceError、TypeError、SyntaxError）は分類を示します。本文は何が悪かったかを説明し、かっこ内に問題の式がそのまま引用されていることもよくあります。そして行番号が、どこを見ればいいかを教えてくれます。",
+    "ただし、エラーが出た行がミスのある行とは限りません。12行目でbuttonがnullなら、本当の問題はHTMLのidの間違いかもしれませんし、bodyができる前のheadにscriptタグを置いたせいかもしれません。報告された行から始めて、その値がどこから来たのかをさかのぼりましょう。"
+   ],
+   "list": [
+    "SyntaxError：コードを読むことすらできなかった。その行の周りのかっこ、引用符、カンマを確認する。",
+    "ReferenceError：その名前が存在しない。つづりと宣言場所を確認する。",
+    "TypeError：値の型が違う。その行の直前で値をログに出す。"
+   ]
+  },
+  {
+   "h2": "コンソールの入力欄で試してみる",
+   "paragraphs": [
+    "式が何を返すかだけ知りたいときがあります。\"5\" + 3は何になる？配列のメソッドはどう動く？Code Editorでは、コンソールの入力欄にJavaScriptを入力するとすぐに結果が表示され、ターミナルのように履歴も使えます。ファイルを編集して再読み込みするより速いことがよくあります。"
+   ]
+  },
+  {
+   "h2": "公開前に後片付けを",
+   "paragraphs": [
+    "デバッグ用の出力は自分のためのものです。公開する前に、内部の値を出力するconsole.logの行は削除し、console.errorは本当の失敗のために残しておきます。そして訪問者と同じようにページを使ってみて、コンソールにエラーが出ていないことを確かめましょう。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneでconsole.logの出力を見られますか？",
+   "a": "Safariだけでは見られません。iPhoneにつないだMacのSafariのWebインスペクタか、コンソールを内蔵したアプリが必要です。Code Editorでは、コンソール出力、警告、エラーがページのプレビューのすぐ下に表示されます。"
+  },
+  {
+   "q": "iPhoneのSafariでコンソールを開くには？",
+   "a": "iPhoneのSafariには独自のコンソールがありません。iPhoneの「設定」のSafari「詳細」で「Webインスペクタ」をオンにし、iPhoneをMacにつないで、MacのSafariの「開発」メニューで選びます。"
+  },
+  {
+   "q": "エラーメッセージがチュートリアルと違うのはなぜ？",
+   "a": "多くのチュートリアルはChromeのメッセージを載せています。iPhoneやiPadのブラウザは通常AppleのJavaScriptエンジンを使っていて、同じエラーでも書き方が違います。たとえば「x is not defined」ではなく「Can't find variable: x」となります。"
+  },
+  {
+   "q": "要素がnullになるのはなぜ？",
+   "a": "たいていは、getElementByIdのidがHTMLと完全には一致していないか、要素ができる前にスクリプトが実行されています。scriptタグをbodyの最後に置くか、DOMContentLoadedイベントを待ちましょう。"
+  },
+  {
+   "q": "パソコンでは動くJavaScriptがiPhoneで動かないのはなぜ？",
+   "a": "よくある原因は、iPhoneのブラウザエンジンがまだ対応していない機能、大文字と小文字が一致しないファイル名、タップではなくホバーなどマウスのイベントに頼ったコードです。どの行で失敗しているかは、たいていコンソールでわかります。"
+  },
+  {
+   "q": "iPhoneで直接JavaScriptを実行できますか？",
+   "a": "はい。iPhoneのブラウザはWebページ内のJavaScriptを実行しますし、Code Editorではコンソールの入力欄にJavaScriptを入力してすぐに結果を見ることもできます。"
+  }
+ ]
+}

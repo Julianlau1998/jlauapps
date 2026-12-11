@@ -22,11 +22,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from apps import APPS, DOCS, ETF_TEXTS, EXTERNAL, GROUPS  # noqa: E402
+import l10n  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://jlauapps.com"
 ICONS = "/tmp/site-icons"  # 1024 px icons, collected beforehand (App Store artwork or the projects)
-LANGS = ("en", "de")
+LANGS = ["en", "de"]  # plus every language of l10n.NEW whose texts are complete (see load_languages)
 SHOTS_PER_APP = 6
 CONTACT_EMAIL = "jlauapps@gmail.com"
 DEVELOPER_URL = "https://apps.apple.com/developer/julian-lau/id1603050262"
@@ -76,7 +77,7 @@ UI = {
         guides_for="Guides for {name}", all_guides="All guides", read_guide="Read guide", more_guides="More guides",
         guide_app="The app for this", screenshot="screenshot",
         guide_label="Guide", try_in="Do it with {name}", get_short="Get", free_store="Free on the App Store",
-        coming_soon="Coming soon to the App Store",
+        coming_soon="Coming soon to the App Store", mail_subject="new message",
     ),
     "de": dict(
         site_title="JL Apps – Apps für iPhone, iPad & Mac von Julian Lau",
@@ -108,7 +109,7 @@ UI = {
         guides_for="Ratgeber zu {name}", all_guides="Alle Ratgeber", read_guide="Zum Ratgeber", more_guides="Weitere Ratgeber",
         guide_app="Die passende App", screenshot="Screenshot",
         guide_label="Ratgeber", try_in="Mit {name} geht's einfacher", get_short="Laden", free_store="Gratis im App Store",
-        coming_soon="Bald im App Store",
+        coming_soon="Bald im App Store", mail_subject="neue Nachricht",
     ),
 }
 
@@ -211,6 +212,71 @@ def app_texts(app):
     # uses a timeless line instead where one is given.
     for lang, promo in app.get("promo", {}).items():
         texts[lang]["promo"] = promo
+    return texts
+
+
+def app_sections(app, lang, texts):
+    """Intro and feature sections: parsed from the store description (English, German), or the
+    translated ones (other languages), which follow the English sections one to one."""
+    if "sections" not in texts:
+        return parse_description(texts["description"])
+    english = parse_description(app_texts_cache[app["slug"]]["en"]["description"])[1]
+    sections = []
+    for index, source in enumerate(texts["sections"]):
+        blocks = [(kind, value) for kind, value in source["blocks"]]
+        title = source["title"] if lang == "ja" else source["title"].upper()
+        sections.append(dict(title=title, blocks=blocks, items=[v for k, v in blocks if k == "li"],
+                             text=[v for k, v in blocks if k == "p"],
+                             pro=re.search(r"\bPRO\b|PREMIUM|PLUS\b", english[index]["title"]) is not None))
+    return texts["intro"], sections
+
+
+app_texts_cache = {}
+
+
+def load_languages():
+    """Adds every language of l10n.NEW whose site.json covers all apps: its interface strings,
+    group and genre names, app texts, FAQ and guides. Returns the app texts per app and language."""
+    texts = {app["slug"]: app_texts(app) for app in APPS}
+    app_texts_cache.update(texts)
+    english_sections = {slug: len(parse_description(t["en"]["description"])[1]) for slug, t in texts.items()}
+    by_slug = {g["slug"]["en"]: g for g in GUIDES}
+    for lang in l10n.PUBLISHED:
+        data = l10n.site(lang)
+        if not data:
+            continue
+        missing = [a["slug"] for a in APPS if a["slug"] not in data.get("apps", {})]
+        missing_ui = [k for k in UI["en"] if k not in data.get("ui", {})]
+        if missing or missing_ui:
+            print(f"{lang}: not built yet, missing apps {missing} / strings {missing_ui}")
+            continue
+        wrong = [slug for slug, n in english_sections.items() if len(data["apps"][slug]["sections"]) != n]
+        if wrong:
+            raise SystemExit(f"{lang}: section count differs from English for {wrong}")
+        ui = dict(data["ui"])
+        ui["stats"] = tuple(ui["stats"])
+        UI[lang] = ui
+        for key, names in GROUPS.items():
+            names[lang] = data["groups"][key]
+        for app in APPS:
+            app["genre"][lang] = data["genres"][app["slug"]]
+            t = data["apps"][app["slug"]]
+            texts[app["slug"]][lang] = dict(name=t["name"], subtitle=t["subtitle"], promo=t["promo"], keywords=t.get("keywords", ""),
+                                            description="", intro=t["intro"], sections=t["sections"])
+            if t.get("faq"):
+                FAQ.setdefault(app["slug"], {})[lang] = t["faq"]
+        for item in EXTERNAL:
+            for field in ("name", "subtitle", "blurb"):
+                item[field][lang] = data["external"][item["slug"]].get(field, item[field]["en"])
+        for guide in l10n.guides(lang):
+            entry = by_slug.get(guide["source"]) if guide.get("source") else None
+            if entry is None:  # a topic of this country only
+                entry = dict(app=guide["app"], slug={})
+                GUIDES.append(entry)
+            entry["slug"][lang] = guide["slug"]
+            entry[lang] = {k: guide[k] for k in ("title", "description", "h1", "intro", "sections", "faq") if k in guide}
+        LANGS.append(lang)
+    LANGS.sort(key=l10n.LANGS.index)
     return texts
 
 
@@ -359,13 +425,18 @@ def iphone(url, attrs, cls=""):
 
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-        {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": x["a"]}} for x in items]}
+        {"@type": "Question", "name": x["q"], "acceptedAnswer": {"@type": "Answer", "text": TOKEN_LINK.sub(r"\1", x["a"])}}
+        for x in items]}
 
 
-def faq_section(items, title):
+def faq_section(items, title, lang=None):
+    """Answers may hold guide:/app: link tokens (translated guides); they become links when lang is given."""
     if not items:
         return ""
-    entries = "".join(f'<details><summary>{e(x["q"])}</summary><p>{e(x["a"])}</p></details>' for x in items)
+    def answer(text):
+        html = e(text)
+        return TOKEN_LINK.sub(lambda m: token_link(m, lang), html) if lang else TOKEN_LINK.sub(r"\1", html)
+    entries = "".join(f'<details><summary>{e(x["q"])}</summary><p>{answer(x["a"])}</p></details>' for x in items)
     return f'<section class="faq"><h2>{e(title)}</h2><div class="faq-list">{entries}</div></section>'
 
 
@@ -385,7 +456,18 @@ def large_icon(app):
 
 
 # Also the SEO guides, which moved to ranktutor.app.
-GUIDE_LINK = re.compile(r"\[([^\]]+)\]\(((?:/guides/|/de/ratgeber/|https://ranktutor\.app/(?:guides|de/ratgeber)/)[a-z0-9-]+/)\)")
+GUIDE_LINK = re.compile(r"\[([^\]]+)\]\(((?:/guides/|/[a-z]{2}/[a-z]+/|https://ranktutor\.app/(?:[a-z]{2}/)?[a-z]+/)[a-z0-9-]+/)\)")
+
+
+TOKEN_LINK = re.compile(r"\[([^\]]+)\]\((guide|app):([a-z0-9-]+)\)")
+
+
+def token_link(m, lang):
+    label, kind, slug = m.groups()
+    if kind == "app":
+        return f'<a href="{path_for(lang, slug)}">{label}</a>' if any(a["slug"] == slug for a in APPS) else label
+    target = next((g for g in GUIDES if g["slug"].get("en") == slug and lang in g["slug"]), None)
+    return f'<a href="{guide_path(lang, target["slug"][lang])}">{label}</a>' if target else label
 
 
 def guide_card(guide, lang, data):
@@ -400,7 +482,7 @@ def guide_card(guide, lang, data):
 
 
 def path_for(lang, slug=""):
-    base = "/" if lang == "en" else "/de/"
+    base = "/" if lang == "en" else f"/{lang}/"
     return base + (f"{slug}/" if slug else "")
 
 
@@ -426,7 +508,7 @@ def head(lang, title, description, canonical_path, alternates, extra="", image=N
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(description)}">',
         f'<meta property="og:url" content="{SITE}{canonical_path}">',
-        f'<meta property="og:locale" content="{"de_DE" if lang == "de" else "en_US"}">',
+        f'<meta property="og:locale" content="{l10n.LOCALE[lang]}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     image = image or "/icon.png"  # pages without their own picture share the JL Apps icon
@@ -437,25 +519,43 @@ def head(lang, title, description, canonical_path, alternates, extra="", image=N
     return "<head>\n" + "\n".join(tags) + ("\n" + extra if extra else "") + "\n</head>"
 
 
-def header(lang, alternate_path):
+GLOBE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>'
+         '<path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>')
+
+
+def header(lang, alternates):
+    """`alternates`: [(lang, path)] of this page; languages without it link to their home page."""
     t = UI[lang]
     home = path_for(lang)
-    other = "de" if lang == "en" else "en"
+    alt = dict(alternates)
+    current = ' aria-current="true"'
+    items = "".join(
+        f'<li><a href="{alt.get(code, path_for(code))}" hreflang="{code}" lang="{code}"'
+        f'{current if code == lang else ""}>{l10n.NAMES[code]}</a></li>' for code in LANGS)
+    menu = (f'<details class="lang-menu"><summary aria-label="{l10n.MENU_LABEL[lang]}: {l10n.NAMES[lang]}">{GLOBE}'
+            f'<span class="lang-name">{l10n.NAMES[lang]}</span></summary><ul>{items}</ul></details>')
     return f"""<header class="topbar">
   <a class="brand" href="{home}" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
   <nav>
     <a href="{home}#apps">{t["apps"]}</a>
     <a href="{guide_path(lang)}">{t["guides"]}</a>
     <a href="{home}#contact">{t["contact"]}</a>
-    <a class="lang" href="{alternate_path}" hreflang="{other}" lang="{other}">{t["lang_switch"]}</a>
+    {menu}
   </nav>
 </header>"""
+
+
+def lang_alternates(paths):
+    """hreflang list from {lang: path}, in LANGS order, plus x-default (English, else German)."""
+    out = [(code, paths[code]) for code in LANGS if code in paths]
+    default = paths.get("en") or paths.get("de")
+    return out + ([("x-default", default)] if default else [])
 
 
 def footer(lang, privacy_path=None):
     t = UI[lang]
     year = datetime.date.today().year
-    imprint = "/imprint/" if lang == "en" else "/de/impressum/"
+    imprint = "/de/impressum/" if lang == "de" else "/imprint/"
     privacy = f'<a href="{privacy_path}">{t["privacy"]}</a>' if privacy_path else ""
     return f"""<footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© {year} Julian Lau</span></div>
@@ -464,7 +564,7 @@ def footer(lang, privacy_path=None):
 
 
 def store_url(app, lang):
-    return f"https://apps.apple.com/{'de' if lang == 'de' else 'us'}/app/id{app['id']}"
+    return f"https://apps.apple.com/{l10n.STORE_CC[lang]}/app/id{app['id']}"
 
 
 def card_peek(url):
@@ -502,7 +602,7 @@ def external_card(item, lang, icon):
             resize(src, os.path.join(ROOT, url.lstrip("/")), 760)
         if os.path.exists(os.path.join(ROOT, url.lstrip("/"))):
             peek = card_peek(url)
-    return f"""<a class="app-card{" has-peek" if peek else ""}" href="{item["url"]}" style="--accent:{item["accent"]}">
+    return f"""<a class="app-card{" has-peek" if peek else ""}" href="{item["url"]}{f"{lang}/" if lang != "en" else ""}" style="--accent:{item["accent"]}">
   {peek}
   <img class="app-icon" src="{icon}" alt="{e(item["name"][lang])} app icon" width="88" height="88" loading="lazy">
   <div>
@@ -533,7 +633,7 @@ def upcoming_card(app, lang):
 
 def short_name(name):
     """"Cardfox: Vocabulary Cards" → "Cardfox"; names without a colon stay."""
-    for sep in (":", " - ", " – "):
+    for sep in (":", "：", " - ", " – "):
         if sep in name:
             return name.split(sep)[0].strip()
     return name
@@ -557,7 +657,7 @@ def contact_form(lang):
   <form action="https://formsubmit.co/{CONTACT_EMAIL}" method="POST">
     <input type="hidden" name="_captcha" value="false">
     <input type="hidden" name="_next" value="{next_url}">
-    <input type="hidden" name="_subject" value="JL Apps – {"new message" if lang == "en" else "neue Nachricht"}">
+    <input type="hidden" name="_subject" value="JL Apps – {t["mail_subject"]}">
     <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>{t["email_label"]}<input type="email" name="email" required autocomplete="email"></label>
     <label>{t["message_label"]}<textarea name="Email Text" rows="6" required></textarea></label>
@@ -605,7 +705,7 @@ def home(lang, data, external_icons, external_shots):
     screens = [(f"{DOCS}/StoreScreenshots/raw", "yarnspace", "project"),
                (f"{DOCS}/StoreScreenshots Cardfox/raw", "cardfox", "home"),
                (f"{DOCS}/StoreScreenshots ETF Calculator/raw", "etf-calculator", "calculator")]
-    numbers = (len(APPS) + len(EXTERNAL), len(GUIDES), 4, 0)
+    numbers = (len(APPS) + len(EXTERNAL), len(guides_in(lang)), 4, 0)
     stats = "".join(f"<li><strong>{n}</strong><span>{label}</span></li>" for n, label in zip(numbers, t["stats"]))
     showcase = ""
     for folder, slug, name in screens:
@@ -626,8 +726,8 @@ def home(lang, data, external_icons, external_shots):
         {"@context": "https://schema.org", "@type": "ItemList", "name": t["apps"], "itemListElement": items},
     ]
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    alternates = [("en", "/"), ("de", "/de/"), ("x-default", "/")]
-    body = f"""{header(lang, path_for("de" if lang == "en" else "en"))}
+    alternates = lang_alternates({code: path_for(code) for code in LANGS})
+    body = f"""{header(lang, alternates)}
 <main>
   <section class="hero home-hero">
     <div class="hero-text">
@@ -640,7 +740,7 @@ def home(lang, data, external_icons, external_shots):
     <div class="showcase" aria-hidden="true">{showcase}</div>
   </section>
   <div id="apps" class="apps">{groups}</div>
-  <section class="guides-block home-guides"><h2>{t["guides"]}</h2><div class="guide-grid">{"".join(guide_card(g, lang, data) for g in home_guides())}</div>
+  <section class="guides-block home-guides"><h2>{t["guides"]}</h2><div class="guide-grid">{"".join(guide_card(g, lang, data) for g in home_guides(lang))}</div>
     <p><a class="text-link" href="{guide_path(lang)}">{t["all_guides"]} →</a></p></section>
   {contact_form(lang)}
 </main>
@@ -653,11 +753,14 @@ def feature_screen(app, lang, index):
     """The plain app screen (without the store caption) shown with a feature, from the app's raw
     captures; None when there's none for this feature in this language."""
     name = app.get("feature_screens", {}).get(index)
-    src = os.path.join(os.path.dirname(app["shots"]), "raw", f"{lang}-iphone-{name}.png")
-    if not name or not os.path.exists(src):
+    if not name:
         return None
-    resize(src, os.path.join(ROOT, "assets", "apps", app["slug"], f"screen-{lang}-{name}.jpg"), 1520)
-    return f"/assets/apps/{app['slug']}/screen-{lang}-{name}.jpg"
+    for code in (lang, "en"):
+        src = os.path.join(os.path.dirname(app["shots"]), "raw", f"{code}-iphone-{name}.png")
+        if os.path.exists(src):
+            resize(src, os.path.join(ROOT, "assets", "apps", app["slug"], f"screen-{code}-{name}.jpg"), 1520)
+            return f"/assets/apps/{app['slug']}/screen-{code}-{name}.jpg"
+    return None
 
 
 def pack_features(features, columns=3):
@@ -706,8 +809,8 @@ def app_page(app, lang, data):
     texts = d["texts"][lang]
     name = texts["name"]
     short = short_name(name)
-    intro, sections = parse_description(texts["description"])
-    plats = platforms(texts["description"], lang)
+    intro, sections = app_sections(app, lang, texts)
+    plats = platforms(d["texts"]["en"]["description"], lang)
     # Name and subtitle, like in the App Store – short enough for search results (~60 characters).
     title = f"{name} – {texts['subtitle']}"
     if len(title) > 60:
@@ -715,8 +818,7 @@ def app_page(app, lang, data):
     description = texts["promo"] or first_sentence(texts["description"])
     description = description if len(description) <= 160 else description[:157].rsplit(" ", 1)[0] + "…"
     privacy = app.get("privacy", f"/{app['slug']}/privacy/")
-    other = "de" if lang == "en" else "en"
-    alternates = [("en", path_for("en", app["slug"])), ("de", path_for("de", app["slug"])), ("x-default", path_for("en", app["slug"]))]
+    alternates = lang_alternates({code: path_for(code, app["slug"]) for code in LANGS})
 
     ld = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": short,
@@ -725,7 +827,7 @@ def app_page(app, lang, data):
         "url": f"{SITE}{path_for(lang, app['slug'])}", "downloadUrl": store_url(app, lang),
         "image": f"{SITE}/assets/apps/{app['slug']}/icon-512.png", "screenshot": [f"{SITE}{u}" for u in d["shots"][lang]],
         "inLanguage": lang, "author": {"@type": "Person", "name": "Julian Lau", "url": SITE + "/", "sameAs": SAME_AS},
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR" if lang == "de" else "USD"},
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": l10n.CURRENCY[lang]},
     }
     if app.get("website"):
         ld["sameAs"] = [app["website"]]
@@ -733,7 +835,7 @@ def app_page(app, lang, data):
     extra = (f'<meta name="apple-itunes-app" content="app-id={app["id"]}">\n'
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
              + (f'\n<script type="application/ld+json">{json.dumps(faq_ld(faq), ensure_ascii=False)}</script>' if faq else ""))
-    guides = [g for g in GUIDES if g["app"] == app["slug"]]
+    guides = [g for g in guides_in(lang) if g["app"] == app["slug"]]
     guide_cards = "".join(guide_card(g, lang, data) for g in guides)
 
     # Tiles read row by row in the store's order (in columns they read top to bottom and looked
@@ -743,7 +845,7 @@ def app_page(app, lang, data):
     # download follows right after it, in the closing card).
     features, pro_card = [], ""
     for index, section in enumerate(sections):
-        is_pro = re.search(r"\bPRO\b|PREMIUM|PLUS\b", section["title"]) is not None
+        is_pro = section.get("pro", re.search(r"\bPRO\b|PREMIUM|PLUS\b", section["title"]) is not None)
         body, bullets, foot = "", [], ""
         for kind, value in section["blocks"] + [("end", "")]:
             if kind == "li":
@@ -830,7 +932,7 @@ def app_page(app, lang, data):
     chips = "".join(f'<span class="chip">{e(p)}</span>' for p in plats) + f'<span class="chip">{t["free_short"]}</span>'
     others = "".join(app_card(a, lang, data[a["slug"]]) for a in APPS if a["slug"] != app["slug"])
 
-    body = f"""{header(lang, path_for(other, app["slug"]))}
+    body = f"""{header(lang, alternates)}
 <main>
   <section class="hero app-hero">
     <div class="hero-text">
@@ -841,7 +943,7 @@ def app_page(app, lang, data):
       {intro_html}
       <div class="actions">
         <a class="store-badge" href="{store_url(app, lang)}" rel="noopener">{store_badge(lang, t["download"])}</a>
-        {f'<a class="text-link" href="{app["website"]}{"de/" if lang == "de" else ""}">{t["visit_site"]} ↗</a>' if app.get("website") else ""}
+        {f'<a class="text-link" href="{app["website"]}{f"{lang}/" if lang in app.get("website_langs", ("de",)) else ""}">{t["visit_site"]} ↗</a>' if app.get("website") else ""}
       </div>
       <div class="chips" aria-label="{t["on"]}">{chips}</div>
     </div>
@@ -995,10 +1097,16 @@ def cell(text):
     return e(text)
 
 
-def home_guides(count=6):
+def home_guides(lang, count=6):
     """The first guide of each app, in the apps' order, for the home page."""
-    firsts = [next(g for g in GUIDES if g["app"] == app["slug"]) for app in APPS + UPCOMING if any(g["app"] == app["slug"] for g in GUIDES)]
+    pool = guides_in(lang)
+    firsts = [next(g for g in pool if g["app"] == app["slug"]) for app in APPS + UPCOMING if any(g["app"] == app["slug"] for g in pool)]
     return firsts[:count]
+
+
+def guides_in(lang):
+    """The guides that exist in this language (English and German have all of them)."""
+    return [g for g in GUIDES if lang in g]
 
 
 SNAP = os.path.expanduser("~/Documents/StoreScreenshots HowlNight/tools/snap")  # WKWebView → PNG, 2× scale
@@ -1007,7 +1115,7 @@ SNAP = os.path.expanduser("~/Documents/StoreScreenshots HowlNight/tools/snap")  
 def guide_screen(guide, lang, app):
     """The app screen for a guide's share image: the one named in the guide's slug, else the app's first."""
     screens = list(app.get("feature_screens", {}).values())
-    named = [n for n in screens if n.split("-")[0] in guide["slug"]["en"]] + screens
+    named = [n for n in screens if n.split("-")[0] in guide["slug"].get("en", guide["slug"][lang])] + screens
     for name in named:
         url = f"/assets/apps/{app['slug']}/screen-{lang}-{name}.jpg"
         if os.path.exists(os.path.join(ROOT, url.lstrip("/"))):
@@ -1019,6 +1127,8 @@ def og_image(guide, lang, data):
     """A 1200 × 630 share image: the title on the left, the app screen in a phone frame on the right
     (title only for apps without a screen). Rendered once and again only when its content changes."""
     app = guide_app(guide)
+    if lang in l10n.NEW and "en" in guide:
+        return og_image(guide, "en", data)
     # "Markdown Editor and Reader" is too long for the label line.
     short = re.split(r" and | und ", short_name(data[app["slug"]]["texts"][lang]["name"]))[0]
     screen = guide_screen(guide, lang, app)
@@ -1066,15 +1176,13 @@ h1 {{ margin: 16px 0 0; font-size: {34 if screen else 40}px; line-height: 1.08; 
 def guide_page(guide, lang, data):
     t = UI[lang]
     g = guide[lang]
-    other = "de" if lang == "en" else "en"
     app = guide_app(guide)
     upcoming = app in UPCOMING
     d = data[app["slug"]]
     texts = d["texts"][lang]
     short = short_name(texts["name"])
     path = guide_path(lang, guide["slug"][lang])
-    alternates = [("en", guide_path("en", guide["slug"]["en"])), ("de", guide_path("de", guide["slug"]["de"])),
-                  ("x-default", guide_path("en", guide["slug"]["en"]))]
+    alternates = lang_alternates({code: guide_path(code, guide["slug"][code]) for code in LANGS if code in guide["slug"]})
 
     app_url = path_for(lang, app["slug"])
     linked = False
@@ -1085,12 +1193,16 @@ def guide_page(guide, lang, data):
         out = e(value)
         if not linked:
             # "Markdown Editor and Reader" is written as "Markdown Editor" in the articles.
-            for mention in (short, re.split(r" and | und ", short)[0]):
+            words = short.split()
+            # Also shorter forms ("Coste Gasolina y Consumo" is written as "Coste Gasolina").
+            for mention in (short, re.split(r" and | und ", short)[0], *[" ".join(words[:n]) for n in range(len(words) - 1, 1, -1)]):
                 if e(mention) in out:
                     out = out.replace(e(mention), f'<a class="app-mention" href="{app_url}">{e(mention)}</a>', 1)
                     linked = True
                     break
-        # [label](/guides/<slug>/) links to another guide.
+        # [label](/guides/<slug>/) links to another guide; translations write [label](guide:<English slug>)
+        # and [label](app:<app slug>), resolved here (plain text where that guide isn't in this language).
+        out = TOKEN_LINK.sub(lambda m: token_link(m, lang), out)
         return GUIDE_LINK.sub(r'<a href="\2">\1</a>', out)
 
     intro = "".join(f"<p>{text(p)}</p>" for p in g["intro"].split("\n\n") if p.strip())
@@ -1124,9 +1236,10 @@ def guide_page(guide, lang, data):
         sections += f'<section><h2>{e(section["h2"])}</h2>{body}</section>'
     # Same app first, then others, four in all.
     # A guide can name its closest ones ("related": English slugs) to come first.
-    related = [x for slug in guide.get("related", []) for x in GUIDES if x["slug"]["en"] == slug]
-    related += [x for x in GUIDES if x is not guide and x["app"] == guide["app"] and x not in related]
-    related += [x for x in GUIDES if x is not guide and x["app"] != guide["app"]][:4 - len(related)] if len(related) < 4 else []
+    pool = guides_in(lang)
+    related = [x for slug in guide.get("related", []) for x in pool if x["slug"].get("en") == slug]
+    related += [x for x in pool if x is not guide and x["app"] == guide["app"] and x not in related]
+    related += [x for x in pool if x is not guide and x["app"] != guide["app"]][:4 - len(related)] if len(related) < 4 else []
     others = "".join(guide_card(x, lang, data) for x in related[:4])
 
     ld = [
@@ -1148,7 +1261,7 @@ def guide_page(guide, lang, data):
     bar_url, bar_note, bar_action = ((app_url, t["coming_soon"], t["learn_more"]) if upcoming
                                      else (store_url(app, lang), t["free_store"], t["get_short"]))
 
-    body = f"""{header(lang, alternates[1 if lang == "en" else 0][1])}
+    body = f"""{header(lang, alternates)}
 <main class="guide">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="{path_for(lang)}">JL Apps</a> › <a href="{guide_path(lang)}">{t["guides"]}</a></nav>
   <div class="guide-layout">
@@ -1168,7 +1281,7 @@ def guide_page(guide, lang, data):
         <a class="text-link" href="{app_url}">{t["learn_more"]} →</a>
       </div>
     </aside>
-    {faq_section(g.get("faq", []), t["faq"])}
+    {faq_section(g.get("faq", []), t["faq"], lang)}
   </article>
   <aside class="guide-side" aria-label="{e(short)}">
     <img src="{d["icon"]}" alt="" width="64" height="64">
@@ -1191,19 +1304,18 @@ def guide_page(guide, lang, data):
 
 def guides_index(lang, data):
     t = UI[lang]
-    other = "de" if lang == "en" else "en"
     path = guide_path(lang)
-    alternates = [("en", guide_path("en")), ("de", guide_path("de")), ("x-default", guide_path("en"))]
+    alternates = lang_alternates({code: guide_path(code) for code in LANGS})
     groups, chips = "", ""
     for app in APPS + UPCOMING:
-        own = [g for g in GUIDES if g["app"] == app["slug"]]
+        own = [g for g in guides_in(lang) if g["app"] == app["slug"]]
         if own:
             name = short_name(data[app["slug"]]["texts"][lang]["name"])
             chips += (f'<a class="guide-chip" href="#{app["slug"]}" style="--accent:{app["accent"]}">'
                       f'<img src="{data[app["slug"]]["icon"]}" alt="" width="22" height="22">{e(name)}<span>{len(own)}</span></a>')
             groups += (f'<section class="guides-block" id="{app["slug"]}" style="--accent:{app["accent"]}"><h2>{e(t["guides_for"].format(name=name))}</h2>'
                        f'<div class="guide-grid">{"".join(guide_card(g, lang, data) for g in own)}</div></section>')
-    body = f"""{header(lang, guide_path(other))}
+    body = f"""{header(lang, alternates)}
 <main>
   <section class="legal guides-head"><h1>{t["guides"]}</h1><p class="lead">{t["guides_text"]}</p></section>
   <nav class="guide-chips" aria-label="{t["apps"]}">{chips}</nav>
@@ -1212,7 +1324,7 @@ def guides_index(lang, data):
 {footer(lang)}"""
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": t["guides"], "description": t["guides_description"],
            "url": f"{SITE}{path}", "inLanguage": lang,
-           "hasPart": [{"@type": "Article", "headline": g[lang]["h1"], "url": f"{SITE}{guide_path(lang, g['slug'][lang])}"} for g in GUIDES]},
+           "hasPart": [{"@type": "Article", "headline": g[lang]["h1"], "url": f"{SITE}{guide_path(lang, g['slug'][lang])}"} for g in guides_in(lang)]},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "JL Apps", "item": f"{SITE}{path_for(lang)}"},
               {"@type": "ListItem", "position": 2, "name": t["guides"], "item": f"{SITE}{path}"}]}]
@@ -1257,7 +1369,7 @@ def imprint(lang):
     path = "/imprint/" if lang == "en" else "/de/impressum/"
     other = "/de/impressum/" if lang == "en" else "/imprint/"
     sections = "\n".join(f"  <h2>{e(h)}</h2>\n  <p>{e(p)}</p>" for h, p in i["sections"])
-    body = f"""{header(lang, other)}
+    body = f"""{header(lang, [("en", "/imprint/"), ("de", "/de/impressum/")])}
 <main class="legal">
   <h1>{title}</h1>
   <h2>{i["info"]}</h2>
@@ -1279,7 +1391,7 @@ def imprint(lang):
 def not_found(data):
     t = UI["en"]
     cards = "".join(app_card(app, "en", data[app["slug"]]) for app in APPS)
-    body = f"""{header("en", "/de/")}
+    body = f"""{header("en", [])}
 <main>
   <section class="legal"><h1>{t["not_found_title"]}</h1><p>{t["not_found_text"]}</p>
   <p><a class="button" href="/">{t["back_home"]}</a></p></section>
@@ -1293,11 +1405,11 @@ def not_found(data):
 
 def sitemap():
     today = datetime.date.today().isoformat()
-    urls = ["/", "/de/", "/imprint/", "/de/impressum/", guide_path("en"), guide_path("de")]
+    urls = [path_for(lang) for lang in LANGS] + ["/imprint/", "/de/impressum/"] + [guide_path(lang) for lang in LANGS]
     for guide in GUIDES:
-        urls += [guide_path("en", guide["slug"]["en"]), guide_path("de", guide["slug"]["de"])]
+        urls += [guide_path(lang, guide["slug"][lang]) for lang in LANGS if lang in guide["slug"]]
     for app in APPS:
-        urls += [path_for("en", app["slug"]), path_for("de", app["slug"])]
+        urls += [path_for(lang, app["slug"]) for lang in LANGS]
         if os.path.exists(os.path.join(ROOT, app["slug"], "privacy", "index.html")):
             urls.append(f"/{app['slug']}/privacy/")
     for app in UPCOMING:  # their hand-written pages
@@ -1330,7 +1442,7 @@ def llms_txt(data):
     """/llms.txt: a plain map of the site for AI assistants (llmstxt.org format)."""
     out = ["# JL Apps", "",
            "> Independent iPhone, iPad and Mac apps by Julian Lau (Bonn, Germany), plus free how-to guides "
-           "in English and German. Every app is free to download; some features need an optional Pro upgrade.", "",
+           "in English, German and more languages. Every app is free to download; some features need an optional Pro upgrade.", "",
            "Each app page lists features, platforms and a FAQ. German versions live under /de/.", ""]
     for key, names in GROUPS.items():
         apps = [a for a in APPS if a["group"] == key]
@@ -1345,11 +1457,12 @@ def llms_txt(data):
             out.append(line)
         out.append("")
     out += ["## Guides", ""]
-    for guide in GUIDES:
+    for guide in guides_in("en"):
         g = guide["en"]
         out.append(f"- [{g['title']}]({SITE}{guide_path('en', guide['slug']['en'])}): {g['description']}")
     out += ["", "## Optional", "",
             f"- [Guides in German]({SITE}{guide_path('de')})",
+            *[f"- [{l10n.NAMES[lang]}]({SITE}{path_for(lang)})" for lang in LANGS if lang not in ("en", "de")],
             f"- [Sitemap]({SITE}/sitemap.xml)", ""]
     with open(os.path.join(ROOT, "llms.txt"), "w") as f:
         f.write("\n".join(out))
@@ -1357,8 +1470,9 @@ def llms_txt(data):
 
 def main():
     data = {}
+    all_texts = load_languages()
     for app in APPS:
-        texts = app_texts(app)
+        texts = all_texts[app["slug"]]
         missing = [lang for lang in LANGS if lang not in texts or not texts[lang]["name"]]
         if missing:
             raise SystemExit(f"{app['slug']}: no texts for {missing}")
@@ -1372,14 +1486,15 @@ def main():
         home(lang, data, external_icons, external_shots)
         for app in APPS:
             app_page(app, lang, data)
-        imprint(lang)
+        if lang in ("en", "de"):
+            imprint(lang)
         guides_index(lang, data)
-        for guide in GUIDES:
+        for guide in guides_in(lang):
             guide_page(guide, lang, data)
     not_found(data)
     sitemap()
     llms_txt(data)
-    print("built", len(APPS) * 2 + 6 + len(GUIDES) * 2, "pages")
+    print("built", len(LANGS), "languages:", ", ".join(LANGS), "/", sum(len(APPS) + 2 + len(guides_in(lang)) for lang in LANGS) + 2, "pages")
 
 
 if __name__ == "__main__":

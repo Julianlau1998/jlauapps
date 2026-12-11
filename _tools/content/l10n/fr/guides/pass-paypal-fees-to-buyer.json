@@ -1,0 +1,161 @@
+{
+ "source": "pass-paypal-fees-to-buyer",
+ "app": "paypal-fee-calculator",
+ "slug": "repercuter-frais-paypal-acheteur",
+ "title": "Répercuter les frais PayPal sur l’acheteur : la formule",
+ "description": "Combien demander pour recevoir le montant exact après les frais PayPal : la formule inversée, des exemples en euros et pourquoi ajouter 2,90 % ne suffit pas.",
+ "h1": "Combien demander pour recevoir le montant complet après les frais PayPal",
+ "intro": "Pour recevoir un montant précis après les frais PayPal, il faut diviser, pas additionner : prix = (montant voulu + frais fixes) ÷ (1 − pourcentage). En France (2,90 % + 0,35 €), vous demandez 103,35 € pour garder 100 €. Ajouter simplement le pourcentage donne toujours un peu trop peu, car PayPal prélève aussi des frais sur les frais.\n\nFee Calculator For Paypal Fees le fait dans son mode Recevoir : saisissez ce que vous voulez garder et l’app affiche combien demander. Vous trouverez ci-dessous la formule, un tableau de valeurs prêtes à l’emploi et les erreurs qui coûtent de l’argent aux vendeurs.",
+ "sections": [
+  {
+   "h2": "La formule inversée",
+   "paragraphs": [
+    "PayPal prélève son pourcentage sur la totalité du paiement, y compris la part que vous avez ajoutée pour couvrir les frais. C’est pourquoi il faut partir du montant que vous voulez garder et remonter :"
+   ],
+   "code": "prix = (montant voulu + frais fixes) / (1 − taux)\n\nFrance : prix = (montant voulu + 0,35) / 0,971",
+   "list": [
+    "Écrivez le taux en décimal : 2,90 % donne 0,029.",
+    "1 − 0,029 = 0,971.",
+    "Arrondissez le résultat au centime supérieur, pour ne jamais perdre un centime."
+   ]
+  },
+  {
+   "h2": "Pourquoi « montant + pourcentage » est faux",
+   "paragraphs": [
+    "Imaginons que vous vouliez 100 € et que vous ajoutiez 2,90 % + 0,35 € : vous demandez 103,25 €. PayPal prélève 2,90 % + 0,35 € sur 103,25 €, soit 3,34 €, et vous recevez 99,91 €. Les 9 centimes manquants sont les frais sur les frais.",
+    "Sur les petits montants, l’écart est de quelques centimes ; sur les gros montants, il grandit :"
+   ],
+   "table": {
+    "head": [
+     "Vous voulez",
+     "Frais ajoutés",
+     "Vous recevez alors",
+     "Formule inversée",
+     "Vous recevez alors"
+    ],
+    "rows": [
+     [
+      "100 €",
+      "103,25 €",
+      "99,91 €",
+      "103,35 €",
+      "100,00 €"
+     ],
+     [
+      "500 €",
+      "514,85 €",
+      "499,57 €",
+      "515,30 €",
+      "500,01 €"
+     ],
+     [
+      "1 000 €",
+      "1 029,35 €",
+      "999,15 €",
+      "1 030,23 €",
+      "1 000,00 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Valeurs toutes prêtes pour les montants courants",
+   "paragraphs": [
+    "Paiements nationaux de biens et services, tarifs de décembre 2026, arrondis au centime supérieur. Un écart d’un centime reste possible selon la façon dont PayPal arrondit."
+   ],
+   "table": {
+    "head": [
+     "Vous voulez recevoir",
+     "À demander (2,90 % + 0,35 €)",
+     "Dont frais PayPal"
+    ],
+    "rows": [
+     [
+      "20 €",
+      "20,96 €",
+      "0,96 €"
+     ],
+     [
+      "50 €",
+      "51,86 €",
+      "1,85 €"
+     ],
+     [
+      "100 €",
+      "103,35 €",
+      "3,35 €"
+     ],
+     [
+      "250 €",
+      "257,83 €",
+      "7,83 €"
+     ],
+     [
+      "500 €",
+      "515,30 €",
+      "15,29 €"
+     ],
+     [
+      "1 000 €",
+      "1 030,23 €",
+      "30,23 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les acheteurs étrangers demandent un autre calcul",
+   "paragraphs": [
+    "Si l’acheteur vit hors de l’EEE, le taux est plus élevé, et la formule inversée doit en tenir compte. Pour un vendeur en France et un acheteur au Royaume-Uni, le taux est de 4,19 % + 0,35 € : pour garder 100 €, demandez 104,74 €. Pour un acheteur aux États-Unis, au Canada ou en Suisse, le taux est de 4,89 % + 0,35 € : demandez 105,51 €.",
+    "Si le paiement doit en plus être converti dans votre devise, le taux de change de PayPal comprend une marge d’environ 3 %, que la formule ci-dessus ne couvre pas. Fixer le prix dans la devise de l’acheteur ou garder le solde dans cette devise évite la mauvaise surprise. La liste complète des suppléments se trouve dans notre [guide des frais PayPal](guide:paypal-fees-calculator)."
+   ]
+  },
+  {
+   "h2": "A-t-on le droit de répercuter les frais ?",
+   "paragraphs": [
+    "Entre particuliers, cela fait simplement partie du prix que vous convenez. Dites-le clairement, par exemple « 51,86 € par PayPal en biens et services, ou 50 € par virement », pour que l’acheteur puisse choisir.",
+    "Pour les professionnels, cela dépend du pays. Dans l’UE, les surcoûts sur les virements, les prélèvements et les cartes bancaires grand public sont interdits. PayPal est un cas particulier, que les pays traitent de façon différente, et les conditions d’utilisation de PayPal fixent aussi leurs propres règles. En France comme ailleurs, tout frais doit de toute façon être annoncé clairement avant le paiement. La plupart des boutiques évitent la question et intègrent les frais de paiement dans leurs prix."
+   ]
+  },
+  {
+   "h2": "Ne passez pas par « Pour vos proches » pour économiser les frais",
+   "paragraphs": [
+    "Certains acheteurs proposent d’envoyer l’argent avec l’option « Pour vos proches » parce que c’est gratuit. Pour un achat, cela supprime la protection des achats de PayPal, et les règles de PayPal précisent que les paiements personnels ne servent pas à acheter quelque chose. Si vous êtes l’acheteur, le risque est pour vous ; si vous êtes le vendeur, l’acheteur peut plus tard contester le paiement auprès de sa banque. Notre guide [Entre proches ou Biens et services](guide:paypal-friends-and-family-vs-goods-and-services) explique la différence."
+   ]
+  },
+  {
+   "h2": "Trouver le bon prix avec Fee Calculator",
+   "paragraphs": [
+    "Dans Fee Calculator, passez en mode Recevoir, saisissez le montant voulu et l’app affiche combien demander, avec le détail en pourcentage, frais fixes et conversion de devises. Choisissez votre marché et le pays de l’acheteur, et le supplément international est inclus. Un toucher suffit pour partager le résultat, par exemple comme demande de paiement à l’acheteur.",
+    "Pour les vendeurs qui veulent bien fixer leurs prix, le calculateur de bénéfice affiche le bénéfice, la marge et le prix minimum pour votre objectif après le coût de l’article, les frais de port et les frais PayPal. Si vous vendez en tant que professionnel, pensez aussi à [intégrer la TVA dans vos prix](guide:calculate-vat). Le calculateur de bénéfice, l’export CSV, l’absence de publicité et la couleur de thème au choix font partie de Fee Calculator Pro.",
+    "Ni ce guide ni l’app ne sont affiliés à PayPal. Tarifs issus des pages tarifaires publiées par PayPal France, en décembre 2026."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Combien demander pour recevoir 100 € après les frais PayPal ?",
+   "a": "Demandez 103,35 €. PayPal prélève 2,90 % + 0,35 € (3,35 €) et 100 € arrivent. La formule est (100 € + 0,35 €) ÷ 0,971, arrondie au centime supérieur."
+  },
+  {
+   "q": "Combien demander pour recevoir 50 € ?",
+   "a": "Demandez 51,86 €. Les frais PayPal sont de 1,85 € et 50,01 € arrivent."
+  },
+  {
+   "q": "Pourquoi ne puis-je pas simplement ajouter 2,90 % à mon prix ?",
+   "a": "Parce que PayPal prélève son pourcentage sur la totalité du paiement, y compris ce que vous avez ajouté. Ajouter 2,90 % + 0,35 € à 100 € donne 103,25 €, et seulement 99,91 € arrivent."
+  },
+  {
+   "q": "Quelle est la formule pour couvrir les frais PayPal ?",
+   "a": "Prix = (montant voulu + frais fixes) ÷ (1 − pourcentage en décimal). En France, cela donne (montant voulu + 0,35) ÷ 0,971."
+  },
+  {
+   "q": "Une boutique peut-elle facturer un supplément pour un paiement PayPal ?",
+   "a": "Cela dépend du pays et des conditions de PayPal. Les surcoûts sur les virements, les prélèvements et les cartes bancaires grand public sont interdits dans toute l’UE ; c’est pourquoi la plupart des boutiques intègrent les frais de paiement dans leurs prix."
+  },
+  {
+   "q": "Existe-t-il une app qui calcule combien demander ?",
+   "a": "Oui. Dans Fee Calculator For Paypal Fees, pour iPhone et iPad, vous saisissez le montant que vous voulez recevoir et l’app affiche combien demander, suppléments internationaux compris."
+  }
+ ]
+}

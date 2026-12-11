@@ -1,0 +1,135 @@
+{
+ "source": "markdown-tables",
+ "app": "markdown-editor",
+ "slug": "tableau-markdown",
+ "title": "Tableau Markdown : créer, aligner et mettre en forme",
+ "description": "Les tableaux Markdown simplement : barres verticales et ligne d’en-tête, alignement avec deux-points, échapper |, mise en forme et retours à la ligne, limites.",
+ "h1": "Comment faire des tableaux en Markdown",
+ "intro": "Les tableaux ne font partie ni du Markdown d’origine ni de CommonMark. Ils viennent de GitHub Flavored Markdown (GFM), et comme GitHub les a popularisés, presque tous les éditeurs Markdown et générateurs de sites modernes gèrent la même syntaxe à barres verticales.\n\nCe guide présente la structure de base, l’alignement des colonnes, l’échappement et la mise en forme dans les cellules, et les limites que vous rencontrerez tôt ou tard.",
+ "sections": [
+  {
+   "h2": "La structure de base",
+   "paragraphs": [
+    "Un tableau Markdown a trois parties : une ligne d’en-tête, une ligne de séparation et autant de lignes de contenu que vous voulez. Les barres verticales (|) séparent les cellules. La ligne de séparation se compose de traits d’union, un groupe par colonne, et indique au moteur de rendu que les lignes au-dessus et en dessous forment un tableau."
+   ],
+   "code": "| Fruit  |  Prix | En stock |\n| ------ | ----: | :------: |\n| Pomme  |  1,20 |   oui    |\n| Poire  |  0,90 |   non    |\n| Banane |  0,35 |   oui    |"
+  },
+  {
+   "h2": "Les règles qui comptent",
+   "list": [
+    "La ligne d’en-tête est obligatoire. GFM ne connaît pas de tableau sans en-tête.",
+    "La ligne de séparation doit avoir exactement autant de cellules que la ligne d’en-tête, sinon le bloc n’est pas reconnu comme tableau.",
+    "Chaque cellule de séparation demande au moins un trait d’union. Trois est la convention courante, comprise partout.",
+    "Les lignes de contenu avec moins de cellules sont complétées par des cellules vides ; les cellules en trop sont ignorées.",
+    "Les barres verticales en début et en fin de ligne sont facultatives, mais elles rendent la source plus lisible. Pour un tableau d’une seule colonne, gardez-les.",
+    "Les colonnes n’ont pas besoin d’être alignées dans la source. Les espaces autour du contenu des cellules sont supprimés.",
+    "Le tableau se termine à la première ligne vide ou au début d’un autre bloc comme un titre ou une liste. Laissez aussi une ligne vide avant le tableau."
+   ],
+   "paragraphs": [
+    "La forme valide la plus courte fonctionne, mais elle est moins lisible :"
+   ],
+   "code": "Nom | Rôle\n--- | ---\nAda | Admin\nLinus | Éditeur"
+  },
+  {
+   "h2": "Aligner les colonnes",
+   "paragraphs": [
+    "Des deux-points dans la ligne de séparation fixent l’alignement de toute une colonne, en-tête compris. L’alignement à droite est utile pour les nombres, pour que les décimales s’alignent."
+   ],
+   "table": {
+    "head": [
+     "Cellule de séparation",
+     "Alignement"
+    ],
+    "rows": [
+     [
+      "`| --- |`",
+      "Par défaut (généralement à gauche)"
+     ],
+     [
+      "`| :--- |`",
+      "À gauche"
+     ],
+     [
+      "`| :---: |`",
+      "Centré"
+     ],
+     [
+      "`| ---: |`",
+      "À droite"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Mise en forme dans les cellules",
+   "paragraphs": [
+    "Les cellules peuvent contenir du Markdown en ligne (voir l’[aide-mémoire Markdown](guide:markdown-cheat-sheet)) : gras, italique, code, liens, images et texte barré. Les éléments de bloc sont impossibles : pas de listes, pas de titres, pas de blocs de code et pas de paragraphes dans une cellule."
+   ],
+   "code": "| Commande     | Description                  |\n| ------------ | ---------------------------- |\n| `git status` | Affiche les fichiers **modifiés** |\n| `git log`    | Voir la [doc](https://git-scm.com/docs) |"
+  },
+  {
+   "h2": "Échapper la barre verticale",
+   "paragraphs": [
+    "Une barre verticale dans une cellule ouvrirait une nouvelle colonne. Écrivez \\| à la place. Dans GFM, cela vaut aussi pour le code en ligne dans un tableau : `a \\| b` s’affiche a | b en police de code."
+   ],
+   "code": "| Opérateur | Signification  |\n| --------- | -------------- |\n| `a \\| b`  | a ou b         |\n| \\|x\\|     | valeur absolue |"
+  },
+  {
+   "h2": "Ce que les tableaux Markdown ne savent pas faire",
+   "paragraphs": [
+    "La syntaxe à barres verticales est volontairement simple. Si vous avez besoin de l’un des éléments suivants, il faut passer à un tableau HTML, et seulement là où votre moteur de rendu autorise le HTML :"
+   ],
+   "list": [
+    "Cellules fusionnées (pas de colspan ni de rowspan)",
+    "Plusieurs paragraphes ou des listes dans une cellule",
+    "Légendes",
+    "Largeurs de colonnes fixes",
+    "Tableaux sans ligne d’en-tête"
+   ]
+  },
+  {
+   "h2": "Retours à la ligne dans les cellules",
+   "paragraphs": [
+    "Une cellule doit tenir sur une ligne de source. Beaucoup de moteurs de rendu, dont GitHub, acceptent la balise HTML <br> dans une cellule pour forcer un retour à la ligne. Que cela fonctionne ailleurs dépend de l’autorisation du HTML par le moteur de rendu."
+   ]
+  },
+  {
+   "h2": "Transformer un tableur en tableau Markdown",
+   "paragraphs": [
+    "Si vous copiez des cellules depuis Excel, Numbers ou Google Sheets et les collez dans un éditeur de texte, vous obtenez généralement des valeurs séparées par des tabulations, pas un tableau Markdown. Remplacez les tabulations par des barres verticales, ajoutez sous la première ligne une ligne de séparation avec un --- par colonne, et le résultat est un tableau valide. Pour les grands tableaux, un outil de conversion ou un script fait gagner du temps ; vérifiez le résultat une fois, car les cellules fusionnées et les retours à la ligne du tableur n’ont pas d’équivalent en Markdown."
+   ]
+  },
+  {
+   "h2": "Écrire des tableaux sur iPhone et iPad",
+   "paragraphs": [
+    "Taper barres verticales et traits d’union sur un clavier de téléphone est laborieux. Dans Markdown Editor, la barre de mise en forme au-dessus du clavier insère un tableau d’un toucher, et l’aperçu l’affiche comme un vrai tableau ; sur iPad, vous voyez la source et l’aperçu en direct côte à côte, et une barre verticale manquante saute tout de suite aux yeux. Vos documents restent de simples fichiers .md dans l’app Fichiers. Avec Markdown Editor Pro, vous pouvez les exporter en PDF ou HTML mis en forme. D’autres conseils pour le clavier tactile : [écrire en Markdown sur iPhone et iPad](guide:markdown-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment aligner une colonne dans un tableau Markdown ?",
+   "a": "Placez des deux-points dans la ligne de séparation : :--- pour la gauche, :---: pour le centre et ---: pour la droite. L’alignement s’applique à toute la colonne."
+  },
+  {
+   "q": "Peut-on faire un tableau Markdown sans ligne d’en-tête ?",
+   "a": "Non. GFM exige une ligne d’en-tête et la ligne de séparation en dessous. Une astuce courante consiste à laisser les cellules d’en-tête vides, mais beaucoup de moteurs de rendu l’affichent quand même comme une ligne vide."
+  },
+  {
+   "q": "Peut-on fusionner des cellules dans un tableau Markdown ?",
+   "a": "Non. Les tableaux Markdown n’ont ni colspan ni rowspan. Si vous avez besoin de cellules fusionnées, utilisez un tableau HTML dans un moteur de rendu qui autorise le HTML."
+  },
+  {
+   "q": "Comment mettre un | dans une cellule ?",
+   "a": "Échappez-le avec une barre oblique inversée : \\|. Dans GitHub Flavored Markdown, cela fonctionne aussi dans le code en ligne à l’intérieur du tableau."
+  },
+  {
+   "q": "Comment ajouter un retour à la ligne dans une cellule ?",
+   "a": "Chaque ligne du tableau doit tenir sur une ligne de source. Là où le HTML est autorisé, comme sur GitHub, écrivez <br> à l’endroit où la ligne doit se couper."
+  },
+  {
+   "q": "Les tableaux Markdown fonctionnent-ils partout ?",
+   "a": "Pas partout. Les tableaux viennent de GitHub Flavored Markdown : ils fonctionnent sur GitHub et dans la plupart des éditeurs et générateurs de sites modernes, mais pas dans les moteurs de rendu limités au CommonMark strict ou au Markdown d’origine."
+  }
+ ]
+}

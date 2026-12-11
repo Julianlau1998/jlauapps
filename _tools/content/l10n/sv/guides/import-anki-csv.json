@@ -1,0 +1,184 @@
+{
+ "source": "import-anki-csv",
+ "app": "cardfox",
+ "slug": "importera-csv-till-anki",
+ "title": "Importera CSV till Anki: filformat, UTF-8-fel och export",
+ "description": "Importera en CSV till Anki och exportera kortlekar som text: ett filformat att kopiera, rätt avgränsare och hur du fixar UTF-8-felet och trasiga å, ä och ö.",
+ "h1": "Import och export av CSV i Anki: flytta flashcards mellan appar",
+ "intro": "För att importera en CSV till Anki sparar du den som UTF-8 med ett kort per rad och framsida och baksida åtskilda med tabb, semikolon eller komma. Välj sedan Arkiv > Importera i Anki på datorn och kontrollera förhandsvisningen. Om importen stoppar med ett fel om UTF-8, spara om filen som UTF-8 och försök igen.\n\nFlashcards som du har skrivit in eller samlat på dig i månader är värda att behålla, även om du byter app eller enhet. Det säkraste sättet att flytta dem är en vanlig textfil där varje rad är ett kort: framsida och baksida åtskilda med tabb eller semikolon, sparad som UTF-8. Anki exporterar precis det med Arkiv > Exportera och formatet ”Notes in Plain Text” och läser in det igen med Arkiv > Importera. (Kör du Anki på engelska heter menyerna File > Export och File > Import.)\n\nDen här guiden förklarar hur CSV- och tabbseparerade filer för flashcards är uppbyggda, hur du får ut dina anteckningar ur Anki och en CSV in i det, och vilka små detaljer (avgränsare, citattecken, teckenkodning) som ligger bakom de flesta misslyckade importer.",
+ "sections": [
+  {
+   "h2": "Så ser en fil med flashcards ut",
+   "paragraphs": [
+    "En export av flashcards är bara en tabell sparad som text. Varje rad är ett kort, och ett avgränsningstecken delar raden i kolumner: framsida, baksida och ibland taggar.",
+    "CSV står för comma-separated values, kommaseparerade värden, men i praktiken använder ”CSV-filer” också semikolon eller tabb. En tabbseparerad fil kallas ofta TSV och slutar ofta på .txt eller .tsv. Ett minimalt exempel med semikolon som avgränsare ser ut som raderna nedan. Den första raden är en valfri rubrikrad. Många appar känner igen vanliga kolumnnamn som Front och Back och hoppar över raden i stället för att göra ett kort av den."
+   ],
+   "list": [
+    "Front;Back",
+    "the dog;hunden",
+    "to run;springa",
+    "It’s raining.;Det regnar."
+   ]
+  },
+  {
+   "h2": "Avgränsare, citattecken och radbrytningar",
+   "paragraphs": [
+    "Problemen börjar när själva innehållet innehåller avgränsaren. ”to take, took, taken” har två kommatecken, så i en kommaseparerad fil skulle det delas upp i tre kolumner. Standardlösningen är citattecken: omge fältet med raka dubbla citattecken, och skriv ett citattecken inuti ett sådant fält som två citattecken."
+   ],
+   "table": {
+    "head": [
+     "Innehåll",
+     "Så skrivs det i en kommaseparerad fil"
+    ],
+    "rows": [
+     [
+      "to take, took, taken",
+      "\"to take, took, taken\""
+     ],
+     [
+      "He said \"hi\"",
+      "\"He said \"\"hi\"\"\""
+     ],
+     [
+      "Ett fält med en radbrytning",
+      "Hela fältet inom dubbla citattecken, radbrytningen inräknad"
+     ]
+    ]
+   },
+   "list": [
+    "Tabb är den säkraste avgränsaren för glosor, eftersom den nästan aldrig förekommer i ett ord eller en mening.",
+    "Semikolon är ett bra andrahandsval för språkkort. Kommatecken är det tecken som oftast dyker upp i själva innehållet.",
+    "Håll dig till ett kort per rad, om inte fältet har korrekta citattecken."
+   ]
+  },
+  {
+   "h2": "Teckenkodning: därför blir å, ä och ö konstiga tecken",
+   "paragraphs": [
+    "[Textfiler](guide:create-txt-file-on-iphone) lagrar tecken som byte, och teckenkodningen avgör hur. Dagens standard är UTF-8, som täcker alla språk, från å, ä och ñ till japanska och arabiska. Om en fil sparades i en äldre kodning som Windows-1252 och öppnas som UTF-8 (eller tvärtom) kan ”räksmörgås” bli ungefär ”rÃ¤ksmÃ¶rgÃ¥s”.",
+    "När du skapar en CSV i ett kalkylprogram, välj alternativet med UTF-8 om det finns. Nyare versioner av Excel erbjuder ”CSV UTF-8 (kommaavgränsad)” som ett eget format, skilt från vanlig ”CSV”. Tänk också på att Excel med svenska nationella inställningar använder semikolon i stället för kommatecken i CSV-filer. Det fungerar bra så länge appen som importerar känner igen avgränsaren."
+   ]
+  },
+  {
+   "h2": "Så fixar du UTF-8-felet i Anki",
+   "paragraphs": [
+    "Anki förväntar sig textfiler i UTF-8. Om en fil sparades i en annan kodning, till exempel Windows-1252 från ett äldre Excel eller ANSI från ett äldre Anteckningar (Notepad), kan importen stoppa med ett felmeddelande som nämner UTF-8. Det handlar om filens kodning, inte om något fel i din Anki-installation.",
+    "Lösningen är att spara filen som UTF-8 och importera den igen:"
+   ],
+   "list": [
+    "Excel: Arkiv > Spara som och välj ”CSV UTF-8 (kommaavgränsad)”.",
+    "Google Kalkylark: Arkiv > Ladda ned > Kommaavgränsade värden (.csv). Nedladdningen är redan UTF-8.",
+    "LibreOffice Calc: Arkiv > Spara som, välj Text CSV, kryssa i ”Redigera filterinställningar” och ställ in teckenuppsättningen på Unicode (UTF-8).",
+    "Anteckningar (Notepad) i Windows: Arkiv > Spara som, välj sedan UTF-8 under Kodning.",
+    "Textredigerare på Mac: med dokumentet som ren text, spara det och ställ in kodningen för ren text på Unicode (UTF-8)."
+   ]
+  },
+  {
+   "h2": "Exportera vanlig text från Anki",
+   "paragraphs": [
+    "Anki kan exportera anteckningar som en tabbseparerad textfil. I datorversionen går du till Arkiv > Exportera, väljer kortleken du vill ha och väljer ”Notes in Plain Text” som format. Beroende på version ser du alternativ som att ta med HTML och mediareferenser eller att ta med taggar.",
+    "Det här är bra att veta om formatet:"
+   ],
+   "list": [
+    "Det exporterar anteckningarnas fält som text. Bilder och ljudfiler följer inte med, du får högst referenser till dem, som [sound:word.mp3].",
+    "Repetitionshistorik och schemaläggning ingår inte i en export som vanlig text. I den nya appen börjar korten som nya.",
+    "Om dina anteckningar har fler än två fält (till exempel ord, översättning, exempelmening) blir varje fält en egen kolumn.",
+    "Om du bockar ur alternativet för HTML blir texten renare när dina kort innehåller formatering."
+   ]
+  },
+  {
+   "h2": "Importera en CSV-fil till Anki",
+   "paragraphs": [
+    "I Anki på datorn väljer du Arkiv > Importera och markerar din .csv- eller .txt-fil. Importfönstret visar en förhandsvisning och låter dig ställa in fältavgränsare, anteckningstyp, vilken kortlek korten hamnar i och vilken kolumn som hör till vilket fält. Kontrollera förhandsvisningen innan du bekräftar: om allt hamnar i ett enda fält är avgränsaren fel.",
+    "Nyare versioner av Anki läser också valfria rubrikrader högst upp i filen, som #separator:tab eller #deck:Spanska, som förinställer de alternativen. Om ett kort redan finns kan du i importalternativen välja om Anki ska uppdatera det, behålla den befintliga anteckningen eller lägga till en dubblett."
+   ]
+  },
+  {
+   "h2": "Vanliga fallgropar och hur du löser dem",
+   "paragraphs": [
+    "De flesta misslyckade importer beror på ett fåtal orsaker. Om resultatet ser fel ut, kolla de här först."
+   ],
+   "table": {
+    "head": [
+     "Symptom",
+     "Trolig orsak",
+     "Lösning"
+    ],
+    "rows": [
+     [
+      "Allt hamnar på framsidan",
+      "Avgränsaren känns inte igen",
+      "Spara som tabb- eller semikolonseparerad, eller kolla inställningen för avgränsare"
+     ],
+     [
+      "Korten delas på konstiga ställen",
+      "Kommatecken eller semikolon i innehållet",
+      "Sätt citattecken runt de fälten eller byt till tabb"
+     ],
+     [
+      "Importen stoppar med ett fel om UTF-8",
+      "Filen är sparad i en annan kodning",
+      "Spara om som UTF-8 och importera igen"
+     ],
+     [
+      "Å, ä, ö eller accenter ser trasiga ut",
+      "Filen är inte UTF-8",
+      "Spara om som UTF-8"
+     ],
+     [
+      "Taggar som <b> eller &nbsp; syns på korten",
+      "HTML i de exporterade fälten",
+      "Exportera utan HTML eller rensa texten först"
+     ],
+     [
+      "Rubrikraden dyker upp som ett kort",
+      "Kolumnnamnen känns inte igen",
+      "Ta bort första raden innan du importerar"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Importera och exportera med Cardfox",
+   "paragraphs": [
+    "Cardfox, en app med flashcards för glosor till iPhone och iPad, kan importera och exportera kort som CSV- eller Anki-textfiler. Det betyder att du kan ta in en lista som du har förberett i ett kalkylprogram eller exporterat från Anki, och när som helst ta med dig dina kort som en vanlig fil.",
+    "Efter importen schemalägger Cardfox korten med [FSRS, en modern algoritm för spaced repetition](guide:spaced-repetition), så att de kommer tillbaka precis innan du skulle glömma dem. Eftersom vanliga textfiler inte innehåller någon repetitionshistorik börjar importerade kort om från början där, precis som i vilken annan app som helst."
+   ]
+  },
+  {
+   "h2": "Sammanfattning",
+   "paragraphs": [
+    "Två kolumner, tabb eller semikolon som avgränsare, UTF-8 som kodning och citattecken runt allt knepigt: det formatet går att flytta mellan nästan alla verktyg för flashcards. Spara en export av dina kortlekar då och då, så hänger ditt arbete aldrig på en enda app. Om du letar efter ett ställe att plugga korten med spaced repetition läser Cardfox precis de här filerna."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hur gör jag om en .apkg-fil till CSV?",
+   "a": "Importera .apkg-filen i Anki på datorn med Arkiv > Importera och exportera sedan kortleken med Arkiv > Exportera och ”Notes in Plain Text”. Du får en tabbseparerad textfil som kalkylprogram och andra flashcard-appar kan läsa."
+  },
+  {
+   "q": "Hur importerar jag en CSV-fil till Anki?",
+   "a": "I Anki på datorn går du till Arkiv > Importera och väljer filen. Kontrollera avgränsare, anteckningstyp, kortlek och vilken kolumn som hamnar i vilket fält i förhandsvisningen, och importera sedan. Spara filen som UTF-8 först så att å, ä, ö och accenter kommer med."
+  },
+  {
+   "q": "Varför visar Anki ett UTF-8-fel när jag importerar en CSV?",
+   "a": "Filen är inte sparad som UTF-8. Spara om den som UTF-8, till exempel i Excel med ”CSV UTF-8 (kommaavgränsad)”, och importera den igen."
+  },
+  {
+   "q": "Kan jag behålla min repetitionshistorik från Anki när jag byter app?",
+   "a": "Inte med en export som vanlig text. ”Notes in Plain Text” innehåller kortens innehåll (och om du vill taggar), inte schemaläggningsdata, så importerade kort börjar som nya."
+  },
+  {
+   "q": "Ska jag använda kommatecken, semikolon eller tabb?",
+   "a": "Tabb är minst troligt att krocka med ditt innehåll. Semikolon fungerar bra för de flesta språkkort. Kommatecken går bra om fälten som innehåller kommatecken står inom dubbla citattecken."
+  },
+  {
+   "q": "Kan jag öppna en Anki-export i Excel eller Google Kalkylark?",
+   "a": "Ja. Exporten som vanlig text är tabbseparerad, så kalkylprogram kan öppna eller importera den som en tabell med en kolumn per fält. Välj tabb som avgränsare och UTF-8 som kodning."
+  },
+  {
+   "q": "Varför använder min CSV från Excel semikolon?",
+   "a": "Excel använder listavgränsaren från dina nationella inställningar. I Sverige och många andra europeiska länder är det semikolon, eftersom kommatecknet används som decimaltecken."
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "source": "latex-basics-for-students",
+ "app": "latex-editor",
+ "slug": "latex-grunder-for-elever",
+ "title": "LaTeX för nybörjare: dina första formler steg för steg",
+ "description": "Lär dig LaTeX för skolmatten: formler i text och på egen rad, potenser, bråk, rötter, grekiska bokstäver och funktioner, plus övningar med lösningar.",
+ "h1": "LaTeX för elever: dina första formler",
+ "intro": "LaTeX är ett sätt att skriva matte med tangentbordet: du skriver kommandon som \\frac{1}{2} eller x^2, och ett program gör om dem till snyggt typsatta formler. Grunderna för skolmatten lär du dig på en eftermiddag, och du behöver inte installera något: på iPhone och iPad visar Texlet den färdiga formeln medan du skriver, även offline.\n\nDet lönar sig att lära sig LaTeX tidigt. Läxor, presentationer och större skolarbeten som gymnasiearbetet blir prydliga, det är standard på universitetet, och AI-chattbottar svarar ofta på mattefrågor med LaTeX-kod. När du kan läsa den blir svaren mycket lättare att förstå.\n\nDen här guiden går steg för steg: först var formlerna hamnar, sedan potenser, bråk och rötter, grekiska bokstäver och funktioner. I slutet hittar du åtta övningsexempel med lösningar.",
+ "sections": [
+  {
+   "h2": "Var du kan skriva LaTeX",
+   "paragraphs": [
+    "Du behöver en redigerare som gör om LaTeX till en formel. På iPhone och iPad är Texlet en bra start: den är gratis att använda, kräver inget konto och har bråk, rötter och grekiska bokstäver i en rad ovanför tangentbordet. I webbläsaren på en dator är Overleaf det vanliga valet; där behöver du ett konto och internetuppkoppling.",
+    "Word i Microsoft 365 samt Keynote och Pages tar också emot LaTeX i sina formelredigerare, så det du lär dig här fungerar där också. Mer om att komma igång på iPad finns i [så skriver du LaTeX på iPad och iPhone](guide:latex-on-ipad)."
+   ]
+  },
+  {
+   "h2": "Steg 1: Matteläge, bakstreck och klamrar",
+   "paragraphs": [
+    "Formler skrivs i matteläge. En formel mitt i en mening står mellan två dollartecken: $a^2 + b^2 = c^2$. En formel på egen rad står mellan \\[ och \\]. I många formelredigerare kan du också skriva en formel helt utan de här markeringarna. Texlet behandlar en fil utan $ eller \\[ som ren matte, och varje stycke (avgränsat med en tom rad) blir en egen formel; så fort du använder $ eller \\[ räknas filen som text med formler i.",
+    "Kommandon börjar med ett bakstreck (backslash), till exempel \\pi eller \\frac. Klamrar { } grupperar det som hör ihop. Mellanslag som du skriver syns inte i resultatet; LaTeX sätter avstånden själv."
+   ],
+   "code": "Arean av en cirkel är $A = \\pi r^2$.\n\n\\[\n  a^2 + b^2 = c^2\n\\]"
+  },
+  {
+   "h2": "Steg 2: Potenser och index",
+   "paragraphs": [
+    "^ höjer nästa tecken, _ sänker det. Ska mer än ett tecken upp eller ner sätter du klamrar runt dem. Utan klamrar visar x^10 x upphöjt till 1, följt av en 0:a. Det är nybörjarens vanligaste misstag.",
+    "Allt efter % är en kommentar. LaTeX ignorerar den, så du kan använda den för egna anteckningar i dina filer."
+   ],
+   "code": "x^2      % x i kvadrat\nx^{10}   % klamrar: hela 10 hamnar uppe\na_1      % a med index 1\na_{n+1}  % index n+1\ne^{-x}   % e upphöjt till minus x\nx_1^2    % index och exponent samtidigt"
+  },
+  {
+   "h2": "Steg 3: Bråk, rötter och multiplikation",
+   "paragraphs": [
+    "\\frac{täljare}{nämnare} ger ett bråk, \\sqrt{…} en kvadratrot och \\sqrt[n]{…} den n:te roten. Du kan sätta bråk inuti rötter och rötter inuti bråk.",
+    "För multiplikation använder du \\cdot (en centrerad punkt) eller \\times (ett kryss). En vanlig * ser ut som en asterisk och hör inte hemma i typsatt matte. Vanliga parenteser växer inte med ett högt bråk; det gör \\left( och \\right)."
+   ],
+   "code": "\\frac{3}{4}               % tre fjärdedelar\n\\frac{x + 1}{x - 1}       % bråk med uttryck\n\\sqrt{16} = 4             % kvadratrot\n\\sqrt[3]{27} = 3          % kubikrot\n\\frac{\\sqrt{2}}{2}        % nästlat\n3 \\cdot 4 = 12            % multiplikationspunkt\n\\left( \\frac{1}{2} \\right)^2  % parenteser som växer"
+  },
+  {
+   "h2": "Steg 4: Grekiska bokstäver, symboler och enheter",
+   "paragraphs": [
+    "Grekiska bokstäver skrivs som sitt namn med bakstreck: \\alpha, \\beta, \\pi. Stor första bokstav ger den stora grekiska bokstaven, som \\Delta för triangeln du använder för förändringar. Tabellen visar de symboler du behöver mest i skolan."
+   ],
+   "table": {
+    "head": [
+     "Du vill ha",
+     "Du skriver"
+    ],
+    "rows": [
+     [
+      "π, α, β, γ",
+      "`\\pi`, `\\alpha`, `\\beta`, `\\gamma`"
+     ],
+     [
+      "Δx (förändring i x)",
+      "`\\Delta x`"
+     ],
+     [
+      "≤, ≥, ≠, ≈",
+      "`\\leq`, `\\geq`, `\\neq`, `\\approx`"
+     ],
+     [
+      "± (plus minus)",
+      "`\\pm`"
+     ],
+     [
+      "∞ (oändligheten)",
+      "`\\infty`"
+     ],
+     [
+      "90° (grader)",
+      "`90^\\circ`"
+     ],
+     [
+      "⇒ (medför)",
+      "`\\Rightarrow`"
+     ],
+     [
+      "Ord inne i en formel",
+      "`\\text{om}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Steg 5: Funktioner, derivator och integraler",
+   "paragraphs": [
+    "Funktionsnamn som sin, cos, tan, log, ln och lim har egna kommandon: \\sin, \\cos, \\ln. De sätts upprätt, precis som i läroböckerna. Utan bakstreck skulle sin se ut som produkten av de tre variablerna s, i och n.",
+    "Derivatan skrivs helt enkelt f'(x). Gränsvärden och integraler får sina gränser med _ och ^. Det lilla mellanrummet \\, före dx är en konvention som skiljer det från funktionen. \\quad ger ett bredare mellanrum, till exempel mellan två formler på samma rad."
+   ],
+   "code": "f(x) = 2x^2 - 3x + 1\nf'(x) = 4x - 3\ng(x) = \\sin(x) + \\cos(x)\nh(x) = e^{x} \\quad \\text{och} \\quad \\ln(x)\n\\lim_{x \\to \\infty} \\frac{1}{x} = 0\n\\int_0^2 x^2 \\, dx = \\frac{8}{3}"
+  },
+  {
+   "h2": "Skolformler i LaTeX",
+   "paragraphs": [
+    "Det här är formler du stöter på i nästan varje mattekurs. Att skriva av dem en gång är bra träning, och då har du dem redo till nästa redovisning."
+   ],
+   "table": {
+    "head": [
+     "Formel",
+     "LaTeX"
+    ],
+    "rows": [
+     [
+      "Pythagoras sats",
+      "`a^2 + b^2 = c^2`"
+     ],
+     [
+      "Kvadreringsregeln",
+      "`(a + b)^2 = a^2 + 2ab + b^2`"
+     ],
+     [
+      "pq-formeln",
+      "`x = -\\frac{p}{2} \\pm \\sqrt{\\left(\\frac{p}{2}\\right)^2 - q}`"
+     ],
+     [
+      "abc-formeln",
+      "`x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}`"
+     ],
+     [
+      "En linjes lutning",
+      "`k = \\frac{y_2 - y_1}{x_2 - x_1}`"
+     ],
+     [
+      "Deriveringsregel för potenser",
+      "`(x^n)' = n x^{n-1}`"
+     ],
+     [
+      "Cirkelns area",
+      "`A = \\pi r^2`"
+     ],
+     [
+      "Summan av de n första talen",
+      "`\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Övning: åtta formler att skriva själv",
+   "paragraphs": [
+    "Försök skriva varje formel utan att titta på lösningen och jämför sedan. Ser ditt resultat annorlunda ut, kontrollera klamrarna först."
+   ],
+   "list": [
+    "x² + 2x + 1 = (x + 1)²",
+    "En halv plus en tredjedel är lika med fem sjättedelar, som bråk",
+    "Kvadratroten ur a² + b²",
+    "abc-formeln med x₁,₂ till vänster",
+    "sin²(α) + cos²(α) = 1",
+    "f(x) = 3x⁴, alltså f′(x) = 12x³",
+    "Cirkelns area och omkrets på samma rad, åtskilda med ett kommatecken",
+    "Integralen av 1/x från 1 till e är lika med 1"
+   ],
+   "code": "% 1\nx^2 + 2x + 1 = (x + 1)^2\n% 2\n\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}\n% 3\n\\sqrt{a^2 + b^2}\n% 4\nx_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n% 5\n\\sin^2(\\alpha) + \\cos^2(\\alpha) = 1\n% 6\nf(x) = 3x^4 \\quad \\Rightarrow \\quad f'(x) = 12x^3\n% 7\nA = \\pi r^2, \\quad O = 2 \\pi r\n% 8\n\\int_1^e \\frac{1}{x} \\, dx = 1"
+  },
+  {
+   "h2": "Typiska nybörjarmisstag",
+   "list": [
+    "Klamrar saknas: x^10 i stället för x^{10}, eller \\frac12 när du menade \\frac{12}{5}.",
+    "En klammer som öppnas men aldrig stängs. Räkna dem, eller använd en redigerare som stänger parenteser automatiskt, som Texlet.",
+    "sin i stället för \\sin, så att funktionsnamnet blir kursivt.",
+    "* för multiplikation i stället för \\cdot.",
+    "Ord i en formel utan \\text{…}: de blir kursiva bokstäver utan mellanslag.",
+    "Ett glömt dollartecken i slutet, så att resten av texten blir matte."
+   ]
+  },
+  {
+   "h2": "Vad som kommer sedan",
+   "paragraphs": [
+    "Med de här fem stegen kan du skriva det mesta som dyker upp i skolmatten. För uträkningar över flera rader med likhetstecknen i linje, läs [så justerar du ekvationer i LaTeX](guide:latex-align-equations). Alla andra symboler finns i [fusklappen för LaTeX-matte](guide:latex-math-cheat-sheet), och inför en redovisning visar [så gör du en LaTeX-formel till en bild](guide:latex-formula-as-image) hur du får in den i dina presentationsbilder.",
+    "Att öva på mobilen eller surfplattan fungerar bra eftersom du ser resultatet direkt. Texlets liveförhandsvisning visar varje ändring medan du skriver, och den inbyggda LaTeX-guiden har exempel att testa."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Är LaTeX svårt att lära sig för elever?",
+   "a": "Nej. För skolmatten behöver du ett tjugotal kommandon: ^ och _, \\frac, \\sqrt, några grekiska bokstäver och funktionsnamnen. De flesta elever kan skriva sina första formler inom en timme."
+  },
+  {
+   "q": "Måste jag installera något för att använda LaTeX?",
+   "a": "Nej. Appar som Texlet på iPhone och iPad eller Overleaf i webbläsaren visar formeln direkt. En fullständig TeX-installation på en dator behövs bara för större dokument."
+  },
+  {
+   "q": "Hur skriver jag x i kvadrat i LaTeX?",
+   "a": "Skriv x^2. För längre exponenter använder du klamrar: x^{10} eller e^{-x}."
+  },
+  {
+   "q": "Hur skriver jag ett bråk i LaTeX?",
+   "a": "Använd \\frac{täljare}{nämnare}, till exempel \\frac{3}{4}. Klamrarna krävs så fort täljaren eller nämnaren har mer än ett tecken."
+  },
+  {
+   "q": "Varför visar ChatGPT-svar kod som \\frac?",
+   "a": "AI-chattbottar skriver matte i LaTeX. Om chattfönstret inte renderar den ser du den råa koden. Klistra in den i en LaTeX-redigerare så får du den typsatta formeln."
+  },
+  {
+   "q": "Kan jag använda LaTeX till läxor och redovisningar?",
+   "a": "Ja. Skriv formlerna i en LaTeX-redigerare och kopiera dem sedan som bilder eller exportera en PDF till dina presentationsbilder eller arbetsblad. Word och Keynote tar också emot LaTeX direkt i sina formelredigerare."
+  }
+ ]
+}

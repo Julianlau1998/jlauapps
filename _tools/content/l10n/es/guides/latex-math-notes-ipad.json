@@ -1,0 +1,146 @@
+{
+ "source": "latex-math-notes-ipad",
+ "app": "latex-editor",
+ "slug": "apuntes-matematicas-latex-ipad",
+ "title": "Apuntes de matemáticas en LaTeX con el iPad",
+ "description": "Toma apuntes de matemáticas en clase con LaTeX en el iPad: plantilla lista, macros que ahorran tecleo, atajos útiles y un método para rellenar huecos.",
+ "h1": "Cómo tomar apuntes de matemáticas en clase con LaTeX en el iPad",
+ "intro": "Puedes tomar apuntes de matemáticas en LaTeX en un iPad si mantienes la notación corta y dejas que el editor escriba parte por ti. En Texlet, las fórmulas aparecen compuestas en una vista previa en directo mientras escribes, sin conexión y sin cuenta, y una barra sobre el teclado inserta fracciones, raíces, letras griegas y entornos. A la mayoría de estudiantes les funciona una mezcla: apuntes cortos en LaTeX durante la clase, huecos marcados con un comentario y una versión limpia esa misma tarde.\n\nLos apuntes tecleados tienen ventajas reales frente a escribir a mano: se pueden buscar, se corrigen fácilmente y puedes reutilizar fórmulas en los ejercicios. La pega es la velocidad. A un profesor que llena tres pizarras en diez minutos cuesta seguirlo con cualquier notación, así que el método de abajo está pensado para teclear menos.\n\nEsta guía te da una plantilla para copiar, un conjunto de macros, los atajos que importan en el iPad y una rutina para durante y después de clase.",
+ "sections": [
+  {
+   "h2": "¿LaTeX es lo bastante rápido para una clase en directo?",
+   "paragraphs": [
+    "Sinceramente, depende de la soltura que tengas. En los foros de estudiantes, el consejo habitual es empezar pasando los apuntes a limpio después de clase y cambiar a apuntes en directo cuando comandos como \\frac y \\sum te salgan sin pensar. Dos o tres semanas haciendo los ejercicios en LaTeX suelen bastar para llegar ahí.",
+    "Aun así, no tienes que teclearlo todo. Escribe en directo las fórmulas y los enunciados clave, y marca todo lo que se te escape con un comentario % TODO. Los diagramas y esbozos son más rápidos en papel o en una app de escritura a mano; deja las fórmulas en LaTeX."
+   ]
+  },
+  {
+   "h2": "Prepara una plantilla antes del cuatrimestre",
+   "paragraphs": [
+    "Crea en Texlet una carpeta por asignatura y un archivo .tex por clase. Pon tus macros al principio de cada archivo para que la notación sea la misma en todas partes. Copia esta plantilla y adapta las macros a tu materia:"
+   ],
+   "code": "% Macros: se definen una vez al principio del archivo\n\\newcommand{\\R}{\\mathbb{R}}\n\\newcommand{\\N}{\\mathbb{N}}\n\\newcommand{\\eps}{\\varepsilon}\n\\newcommand{\\abs}[1]{\\left| #1 \\right|}\n\\newcommand{\\norm}[1]{\\left\\lVert #1 \\right\\rVert}\n\\newcommand{\\pd}[2]{\\frac{\\partial #1}{\\partial #2}}\n\n\\section{Clase 5: Sucesiones}\n\n\\textbf{Definición.} Una sucesión $(a_n)$ converge a $a$ si para todo\n$\\eps > 0$ existe un $N \\in \\N$ con $\\abs{a_n - a} < \\eps$\npara todo $n \\ge N$.\n\n\\textbf{Ejemplo.}\n\\begin{itemize}\n  \\item $a_n = \\frac{1}{n}$ converge a $0$.\n  \\item $b_n = (-1)^n$ no converge.\n\\end{itemize}\n\n\\textbf{Teorema.} Si $a_n \\to a$ y $b_n \\to b$, entonces\n\\begin{equation}\n  \\lim_{n \\to \\infty} (a_n + b_n) = a + b.\n\\end{equation}\n\n% TODO: demostración de la pizarra, comparar con los apuntes p. 34"
+  },
+  {
+   "h2": "Las macros que más tecleo ahorran",
+   "paragraphs": [
+    "Texlet admite tus propias macros con \\newcommand en la vista previa. Define los símbolos que aparecen en cada pizarra; el ahorro se nota a lo largo de una clase de 90 minutos."
+   ],
+   "table": {
+    "head": [
+     "Macro",
+     "Escribes",
+     "En lugar de"
+    ],
+    "rows": [
+     [
+      "Números reales",
+      "`\\R`",
+      "`\\mathbb{R}`"
+     ],
+     [
+      "Números naturales",
+      "`\\N`",
+      "`\\mathbb{N}`"
+     ],
+     [
+      "Épsilon",
+      "`\\eps`",
+      "`\\varepsilon`"
+     ],
+     [
+      "Valor absoluto",
+      "`\\abs{x}`",
+      "`\\left| x \\right|`"
+     ],
+     [
+      "Norma",
+      "`\\norm{v}`",
+      "`\\left\\lVert v \\right\\rVert`"
+     ],
+     [
+      "Derivada parcial",
+      "`\\pd{f}{x}`",
+      "`\\frac{\\partial f}{\\partial x}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Atajos que ayudan en el iPad",
+   "paragraphs": [
+    "En el teclado de pantalla cada barra invertida cuesta toques de más. Estas funciones y hábitos lo reducen:"
+   ],
+   "list": [
+    "Usa la barra sobre el teclado para fracciones, raíces, superíndices y subíndices, letras griegas, sumatorios, integrales, matrices y entornos.",
+    "Deja que los paréntesis se cierren solos: escribe el de apertura y sigue escribiendo dentro.",
+    "Pulsa Intro después de \\begin{itemize} o \\begin{equation}: Texlet añade por ti el \\end{…} correspondiente.",
+    "En una lista, Intro sigue con el próximo \\item.",
+    "Sáltate los espacios en las fórmulas; el modo matemático los ignora, así que x^2+y^2 se compone igual que x^2 + y^2.",
+    "Usa un teclado externo si puedes. Con uno, el iPad sigue el ritmo de la clase mucho mejor.",
+    "Pon la vista previa junto al editor en el iPad para ver al momento una llave que falta."
+   ]
+  },
+  {
+   "h2": "Durante la clase, paso a paso",
+   "paragraphs": [
+    "Una rutina fija evita que te quedes atrás:"
+   ],
+   "list": [
+    "Abre el archivo de la clase unos minutos antes y añade \\section{Clase n: tema}.",
+    "Escribe completas las definiciones y los teoremas, empezando con \\textbf{Definición.} o \\textbf{Teorema.}",
+    "En las demostraciones, escribe solo los pasos clave, una línea por paso.",
+    "Si el profesor va demasiado rápido, escribe % TODO con una palabra clave y el número de diapositiva o página, y engánchate en la siguiente fórmula.",
+    "Pon las fórmulas importantes en un entorno equation para que tengan un número al que referirte en tus apuntes.",
+    "Echa un vistazo a la vista previa entre pizarra y pizarra, no después de cada carácter."
+   ]
+  },
+  {
+   "h2": "Después de clase: pasar a limpio en 15 minutos",
+   "paragraphs": [
+    "Pasa los apuntes a limpio el mismo día, mientras aún recuerdas lo que había en la pizarra. Usa la búsqueda para saltar a cada % TODO, rellena los huecos con los apuntes del profesor o de un compañero, y usa buscar y reemplazar si usaste una letra distinta a la del profesor.",
+    "Para repasar puedes imprimir los apuntes desde Texlet. En el diálogo de impresión de iOS también puedes compartir la vista previa como PDF. Con Texlet Pro exportas directamente un PDF vectorial y sincronizas tus apuntes entre iPad y iPhone por iCloud, para leerlos en el autobús."
+   ]
+  },
+  {
+   "h2": "Lo que no va en tu archivo de apuntes",
+   "paragraphs": [
+    "Texlet compone LaTeX en una vista previa; no es una distribución de TeX completa. Los dibujos con TikZ, los paquetes, las bibliografías y las clases de documento propias no funcionan ahí. Para apuntes de clase rara vez importa: dibuja gráficas y diagramas a mano, y deja fórmulas y texto en LaTeX.",
+    "Si más adelante conviertes tus apuntes en unos apuntes maquetados con una plantilla, los archivos .tex pasan sin problema a Overleaf u otra instalación de TeX completa. La [comparativa de apps de LaTeX para iPad](guide:best-latex-apps-ipad) muestra qué app encaja en ese paso."
+   ]
+  },
+  {
+   "h2": "Ganar velocidad a lo largo del cuatrimestre",
+   "paragraphs": [
+    "La velocidad llega cuando sabes los comandos sin buscarlos. Ten abierta la [chuleta de matemáticas en LaTeX](guide:latex-math-cheat-sheet) en Split View las primeras semanas, y añade una macro cada vez que te pilles escribiendo dos veces el mismo comando largo. Para álgebra lineal, la guía de [matrices en LaTeX](guide:latex-matrix) explica pmatrix, bmatrix y determinantes.",
+    "Si el editor en sí es nuevo para ti, empieza por [cómo escribir LaTeX en el iPad](guide:latex-on-ipad)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Puedo tomar apuntes de matemáticas en LaTeX durante la clase?",
+   "a": "Sí, cuando te sepas de memoria los comandos habituales. Usa macros, escribe solo los pasos clave y marca los huecos con % TODO. Muchos estudiantes pasan los apuntes a limpio después de clase durante unas semanas antes de cambiar a apuntes en directo."
+  },
+  {
+   "q": "¿Qué app va bien para apuntes en LaTeX en el iPad?",
+   "a": "Texlet muestra una vista previa en directo mientras escribes, funciona sin conexión y admite tus propias macros con \\newcommand, secciones, listas y ecuaciones numeradas. Para unos apuntes completos con paquetes y bibliografía encajan mejor Overleaf o Texifier."
+  },
+  {
+   "q": "¿Necesito internet para tomar apuntes en LaTeX en el iPad?",
+   "a": "Con Texlet no. La vista previa se compone en el dispositivo, así que da igual cómo vaya el wifi del aula."
+  },
+  {
+   "q": "¿Cómo dibujo gráficas o diagramas en mis apuntes?",
+   "a": "Texlet no muestra TikZ. Haz los diagramas en papel o en una app de escritura a mano y deja fórmulas y texto en LaTeX."
+  },
+  {
+   "q": "¿Puedo usar \\newcommand en Texlet?",
+   "a": "Sí. Tus propias macros con \\newcommand funcionan en la vista previa, por ejemplo \\newcommand{\\R}{\\mathbb{R}}. Defínelas al principio de cada archivo."
+  },
+  {
+   "q": "¿Cómo convierto mis apuntes en PDF?",
+   "a": "Imprime desde Texlet y comparte la vista previa como PDF desde el diálogo de impresión de iOS, o exporta directamente un PDF vectorial con Texlet Pro."
+  }
+ ]
+}

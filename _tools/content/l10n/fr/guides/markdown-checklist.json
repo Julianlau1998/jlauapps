@@ -1,0 +1,146 @@
+{
+ "source": "markdown-checklist",
+ "app": "markdown-editor",
+ "slug": "liste-de-taches-markdown",
+ "title": "Checklist Markdown : cases à cocher avec - [ ] et - [x]",
+ "description": "Faire une checklist en Markdown : syntaxe des listes de tâches, tâches imbriquées, code dans une tâche, et où les cases sont cliquables ou juste affichées.",
+ "h1": "Checklists et listes de tâches en Markdown, expliquées",
+ "intro": "Une checklist Markdown est un élément de liste avec des crochets après le tiret : - [ ] pour une tâche à faire et - [x] pour une tâche terminée. Cette syntaxe vient de GitHub Flavored Markdown (GFM) et fonctionne sur GitHub et dans la plupart des apps Markdown. Sur iPhone et iPad, Markdown Editor insère une case à cocher d’un toucher depuis sa barre de mise en forme et affiche les cases dans l’aperçu.\n\nCe qui déroute beaucoup de gens, c’est la seconde moitié : à certains endroits, on peut cliquer sur les cases, ailleurs elles sont seulement dessinées. Cela dépend de l’app qui affiche le fichier, pas du Markdown.\n\nCe guide présente la syntaxe exacte, les erreurs qui empêchent une checklist de s’afficher, les tâches imbriquées, les blocs de code dans une tâche et les endroits où l’on peut cocher les cases.",
+ "sections": [
+  {
+   "h2": "La syntaxe",
+   "paragraphs": [
+    "Commencez un élément de liste normal, puis ajoutez [ ] avec une espace à l’intérieur pour une tâche à faire, ou [x] pour une tâche faite. Après le crochet fermant viennent une espace et le texte. La spécification GFM accepte tirets, astérisques, signes plus et listes numérotées. Toutes les apps n’affichent cependant pas de cases dans les listes numérotées ; Markdown Editor, par exemple, ne les montre que pour les éléments -, * et +."
+   ],
+   "code": "- [ ] Tâche à faire\n- [x] Tâche terminée\n- [X] Terminée aussi (le X majuscule marche)\n\n1. [ ] Les listes numérotées marchent aussi\n2. [x] Deuxième étape faite"
+  },
+  {
+   "h2": "Une checklist, est-ce du Markdown standard ?",
+   "paragraphs": [
+    "Pas au sens strict. Les listes de tâches ne font partie ni du Markdown d’origine ni de CommonMark. C’est une extension de la spécification GFM, qui a aussi ajouté les tableaux et le texte barré. Comme GitHub les a popularisées, la plupart des éditeurs et des générateurs de sites statiques les gèrent aujourd’hui. Dans un moteur de rendu sans GFM, - [ ] Tâche s’affiche comme une puce normale avec les crochets en texte.",
+    "Les autres bases (listes, mise en valeur, code) sont dans l’[aide-mémoire Markdown](guide:markdown-cheat-sheet)."
+   ]
+  },
+  {
+   "h2": "Pourquoi une checklist ne s’affiche pas : les erreurs courantes",
+   "list": [
+    "Pas d’espace entre les crochets : - [] Tâche reste du texte. Il faut - [ ] Tâche.",
+    "Des espaces autour du x : - [ x ] n’est pas valide. Utilisez [x] ou [X].",
+    "Pas d’espace après le crochet : - [ ]Tâche n’est pas reconnu par beaucoup de moteurs de rendu.",
+    "Pas de marqueur de liste : [ ] Tâche seul sur sa ligne est du texte brut. Le tiret (ou le numéro) est obligatoire.",
+    "Les cases Unicode comme ☐ et ☑ sont de simples caractères, pas des cases à cocher.",
+    "D’autres marqueurs comme [-] ou [?] ne font pas partie de GFM. Certaines apps les gèrent, la plupart les affichent en texte."
+   ]
+  },
+  {
+   "h2": "Tâches imbriquées",
+   "paragraphs": [
+    "Indentez une sous-tâche pour qu’elle s’aligne sur le texte de l’élément parent : deux espaces sous - [ ], trois sous 1. [ ]. Les sous-tâches sont indépendantes. Cocher toutes les sous-tâches ne coche pas le parent ; c’est à vous de le faire.",
+    "Vous pouvez mélanger cases à cocher et éléments de liste simples à tous les niveaux."
+   ],
+   "code": "- [ ] Préparer le voyage\n  - [x] Réserver le train\n  - [ ] Réserver l'hôtel\n    - [ ] Comparer les prix\n- [ ] Faire la valise\n  - Des notes peuvent s'intercaler en éléments de liste normaux"
+  },
+  {
+   "h2": "Blocs de code et texte barré dans une checklist",
+   "paragraphs": [
+    "Pour placer un bloc de code sous une tâche, laissez une ligne vide et indentez la délimitation au même niveau que le texte de la tâche. Sinon, le bloc de code termine la liste et la tâche suivante en commence une nouvelle. Le texte barré avec ~~ fait aussi partie de GFM et convient bien aux tâches abandonnées plutôt que terminées."
+   ],
+   "code": "## Checklist de release\n\n- [x] Mettre à jour le numéro de version\n- [ ] Installer les dépendances\n\n  ```bash\n  npm install\n  ```\n\n- [ ] Lancer les tests\n\n  ```bash\n  npm test\n  ```\n\n- [ ] ~~Écrire l'article de blog~~ (reporté à la semaine prochaine)"
+  },
+  {
+   "h2": "Où les cases sont cliquables, et où elles ne le sont pas",
+   "paragraphs": [
+    "La spécification GFM dit seulement que [ ] et [x] deviennent des cases à cocher. Elle ne dit pas si on peut cliquer dessus, chaque app décide donc pour elle-même. Quand une case est cliquable, l’app remplace simplement [ ] par [x] dans le texte."
+   ],
+   "table": {
+    "head": [
+     "Où",
+     "Affiché comme case",
+     "Cliquable"
+    ],
+    "rows": [
+     [
+      "Issues, pull requests et commentaires GitHub",
+      "Oui",
+      "Oui, si vous pouvez modifier le texte"
+     ],
+     [
+      "GitHub : README et autres fichiers .md d’un dépôt",
+      "Oui",
+      "Non, affichage seulement"
+     ],
+     [
+      "Obsidian",
+      "Oui",
+      "Oui, en mode lecture et en aperçu en direct"
+     ],
+     [
+      "HTML exporté par la plupart des convertisseurs",
+      "Oui",
+      "Généralement non (case désactivée)"
+     ],
+     [
+      "Moteurs de rendu sans GFM",
+      "Non, texte brut",
+      "Non"
+     ],
+     [
+      "Markdown Editor (iPhone, iPad)",
+      "Oui, dans l’aperçu",
+      "Non, affichage seulement : tapez un x entre les crochets"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les checklists dans Markdown Editor sur iPhone et iPad",
+   "paragraphs": [
+    "La barre de mise en forme au-dessus du clavier a un bouton case à cocher : inutile de chercher les crochets sur le clavier des symboles. Appuyez sur Retour à la fin d’un élément et la ligne suivante commence par un nouveau - [ ] vide ; Retour sur un élément vide termine la liste. Un toucher sur l’œil affiche la checklist avec ses cases, listes imbriquées et blocs de code compris ; sur iPad, texte et aperçu en direct sont côte à côte, et la coche apparaît dès que vous tapez le x.",
+    "Vos checklists sont de simples fichiers .md dans l’app Fichiers : la même liste s’ouvre sur GitHub, dans VS Code ou dans Obsidian. La recherche plein texte dans tous vos documents vous aide à retrouver une tâche en cours. Avec Markdown Editor Pro, vous pouvez exporter une checklist en PDF mis en forme, par exemple pour imprimer une liste de bagages. Plus d’informations sur l’app dans [Markdown sur iPhone et iPad](guide:markdown-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Exemples d’usage",
+   "list": [
+    "Plannings de révision et préparation d’examens, un titre par semaine.",
+    "Comptes rendus de réunion avec les actions à mener à la fin.",
+    "Listes de bagages et de courses qui se synchronisent comme des fichiers.",
+    "Une feuille de route ou une section à faire dans le README d’un projet.",
+    "Checklists de release avec les commandes juste sous chaque étape."
+   ],
+   "code": "# Planning de révision : partiel de statistiques\n\n## Semaine 1\n- [x] Cours 1 à 3\n- [ ] TD 2\n\n## Semaine 2\n- [ ] Partiel blanc\n- [ ] Questions pour le TD"
+  },
+  {
+   "h2": "Astuce : garder les longues checklists lisibles",
+   "paragraphs": [
+    "Regroupez les tâches sous des titres plutôt qu’en une liste sans fin, et déplacez les sections terminées en fin de fichier ou dans un document séparé. Si votre liste se transforme en lignes avec dates et responsables, un [tableau Markdown](guide:markdown-tables) sera peut-être une meilleure structure."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment faire une case à cocher en Markdown ?",
+   "a": "Écrivez un élément de liste avec des crochets : - [ ] Tâche pour une case vide et - [x] Tâche pour une case cochée. L’espace dans les crochets vides et l’espace après eux sont obligatoires."
+  },
+  {
+   "q": "Pourquoi ma checklist Markdown affiche-t-elle [ ] au lieu d’une case ?",
+   "a": "Soit le moteur de rendu ne gère pas GitHub Flavored Markdown, soit la syntaxe est légèrement fausse, par exemple - [] sans espace, [ x ] avec des espaces en trop, ou un tiret manquant."
+  },
+  {
+   "q": "Peut-on cocher les cases dans un README GitHub ?",
+   "a": "Non. Dans les fichiers .md affichés dans un dépôt, GitHub montre les cases mais on ne peut pas cliquer dessus. Vous remplacez [ ] par [x] dans le fichier. Dans les issues, pull requests et commentaires, les cases sont cliquables."
+  },
+  {
+   "q": "Comment imbriquer des tâches en Markdown ?",
+   "a": "Indentez la sous-tâche pour qu’elle s’aligne sur le texte du parent, généralement deux espaces sous - [ ]. Parent et sous-tâches se cochent indépendamment."
+  },
+  {
+   "q": "X ou x pour une tâche terminée ?",
+   "a": "Les deux. GFM accepte un x minuscule ou majuscule entre les crochets. La plupart des gens utilisent la minuscule."
+  },
+  {
+   "q": "Peut-on faire des checklists sur iPhone ?",
+   "a": "Oui. Dans Markdown Editor, la barre de mise en forme insère une case à cocher d’un toucher, et l’aperçu affiche les cases. La liste reste un fichier .md normal dans l’app Fichiers."
+  }
+ ]
+}

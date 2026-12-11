@@ -1,0 +1,139 @@
+{
+ "source": "pandas-on-ipad",
+ "app": "python-editor",
+ "slug": "pandas-on-ipad",
+ "title": "iPad・iPhoneでpandas：Pythonでデータ分析",
+ "description": "iPadとiPhoneでpandasとnumpyを使う方法。CSVを読み込み、headとdescribeで確認し、絞り込み、集計、並べ替え、matplotlibでグラフ化まで。",
+ "h1": "iPadとiPhoneでpandas：Pythonでデータ分析",
+ "intro": "pandasは、Pythonでデータを分析するときに多くの人が使うライブラリです。表の操作、絞り込み、グループごとの合計、手早いグラフ作成ができます。iPadではpipでインストールできませんが、端末上でPythonを実行し、pandasを読み込んでくれるアプリなら使えます。\n\nこのガイドでは、pandasがどうやってiPadやiPhoneに入るのかを説明した後、支出ファイルを例に小さな分析を進めます。読み込み、確認、絞り込み、グループ化、並べ替え、グラフ作成までです。",
+ "sections": [
+  {
+   "h2": "iPadにpipがない理由と、それでもpandasが使える仕組み",
+   "paragraphs": [
+    "iOSとiPadOSでは、パソコンのpipのようにアプリがプログラムをインストールすることはできません。そのため、Pythonを実行するアプリは独自のインタプリタと、それ向けにビルドされた決まったパッケージ群を持っています。",
+    "Python Editorは、Pyodideを使ってPython 3を端末上で実行します。numpyとmatplotlibは内蔵されていてオフラインで動きます。pandas、scipy、sympyなどPyodideのパッケージ群に含まれるものは、プログラムが最初にimportしたときに自動でダウンロードされ、その後は端末に保存されます。つまりインターネット接続が必要なのは一度だけで、それ以降はpandasもオフラインで使えます。PyPIのすべてのパッケージがこのパッケージ群にあるわけではなく、ほかのものを追加するpipもありません。"
+   ]
+  },
+  {
+   "h2": "スクリプトの隣にCSVファイルを置く",
+   "paragraphs": [
+    "Python Editorではフォルダがそれぞれ1つのプロジェクトになり、プログラムは自分のファイルがあるフォルダで実行されます。2つのファイルを含むプロジェクトを作りましょう。コード用のanalysis.pyと、次の内容のexpenses.csvです。「ファイル」AppやiCloud Driveにあるフォルダを、その場所のまま開くこともできます。"
+   ],
+   "code": "date,category,amount\n2026-11-02,Groceries,54.20\n2026-11-03,Transport,12.50\n2026-11-05,Eating out,28.90\n2026-11-08,Groceries,61.75\n2026-11-12,Books,19.99\n2026-11-15,Transport,12.50\n2026-11-18,Groceries,47.30\n2026-11-21,Eating out,35.40\n2026-11-25,Books,24.00\n2026-11-28,Groceries,58.10"
+  },
+  {
+   "h2": "データを読み込んで確認する",
+   "paragraphs": [
+    "read_csvはファイルをpandasの表であるDataFrameに変換します。parse_datesを指定すると、date列がテキストではなく本物の日付になります。分析を始める前に中身を見ておきましょう。head()は最初の数行、info()は列とその型、describe()は数値の簡単な統計を表示します。"
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\nprint(df.head())\nprint()\ndf.info()\nprint()\nprint(df.describe())",
+   "list": [
+    "pandasを使う最初の実行では、パッケージを読み込み中であることが表示されます。2回目以降はすぐに始まります。",
+    "info()は自分で出力するので、print()は不要です。",
+    "describe()は、amount列の件数、平均、標準偏差、最小値、四分位数、最大値を表示します。"
+   ]
+  },
+  {
+   "h2": "絞り込みと並べ替え",
+   "paragraphs": [
+    "角括弧の中に条件を書くと、その条件を満たす行だけが残ります。条件を組み合わせるには&（かつ）や|（または）を使い、それぞれを丸括弧で囲みます。sort_valuesは列で並べ替えます。"
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ngroceries = df[df[\"category\"] == \"Groceries\"]\nprint(groceries)\n\nbig = df[(df[\"amount\"] > 30) & (df[\"date\"].dt.day > 15)]\nprint(big)\n\nprint(df.sort_values(\"amount\", ascending=False).head(3))"
+  },
+  {
+   "h2": "グループ化して集計する",
+   "paragraphs": [
+    "pandasがいちばん手間を省いてくれるのがgroupbyです。1行でカテゴリごとの合計、平均、件数がわかります。aggを使えば複数の値を一度に計算できます。"
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\n\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values(ascending=False)\nprint(totals)\n\nsummary = df.groupby(\"category\")[\"amount\"].agg([\"count\", \"mean\", \"max\"])\nprint(summary.round(2))\n\nprint(\"Total:\", round(df[\"amount\"].sum(), 2))\nprint(\"Share of groceries:\", f\"{totals['Groceries'] / totals.sum():.0%}\")"
+  },
+  {
+   "h2": "matplotlibでグラフを描く",
+   "paragraphs": [
+    "pandasはmatplotlibでグラフを描きます。matplotlibはPython Editorに内蔵されています。plt.show()でグラフが画像としてコンソールに表示され、明示的に表示しなかったグラフは実行の最後に表示されます。ほかのグラフの種類は[iPhoneでmatplotlibを使う方法](guide:matplotlib-on-iphone)で紹介しています。"
+   ],
+   "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Expenses in November\")\nplt.xlabel(\"Euro\")\nplt.tight_layout()\nplt.show()"
+  },
+  {
+   "h2": "結果を保存する",
+   "paragraphs": [
+    "パソコンならdf.to_csv(\"result.csv\")で結果を書き出します。Python Editorでもエラーにはなりませんが、ファイルはプログラムの実行中にメモリ上にあるだけで、プロジェクトのフォルダには保存されません。結果を残すには、CSV形式で出力し、コンソールから新しいファイルにコピーしましょう。"
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\")\ntotals = df.groupby(\"category\", as_index=False)[\"amount\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
+  },
+  {
+   "h2": "Jupyterノートブックでpandasを使う",
+   "paragraphs": [
+    "データ分析は少しずつ進めることが多いものです。データを一度読み込み、質問を1つずつ試していきます。ノートブックではセルを1つずつ実行でき、セル同士で変数を共有するので、データは読み込んだままになります。Python Editorは.ipynbファイルを開いて書けます。DataFrameはパソコンのJupyterのような整形されたHTMLの表ではなく、プレーンテキストの表として表示されます。詳しくは[iPadでJupyterノートブックを使う方法](guide:jupyter-notebook-on-ipad)へ。"
+   ]
+  },
+  {
+   "h2": "よく使うコマンド",
+   "paragraphs": [
+    "手元に置いておける簡単な一覧です。JSONなどほかの形式の読み込みは[PythonでCSVとJSONを読み込む方法](guide:python-read-csv-json)をご覧ください。"
+   ],
+   "table": {
+    "head": [
+     "コマンド",
+     "できること"
+    ],
+    "rows": [
+     [
+      "pd.read_csv(\"file.csv\")",
+      "CSVファイルをDataFrameに読み込む"
+     ],
+     [
+      "df.head(n)",
+      "最初のn行を表示（初期値は5）"
+     ],
+     [
+      "df.info()",
+      "列、型、欠損値を一覧表示"
+     ],
+     [
+      "df.describe()",
+      "数値の列の統計"
+     ],
+     [
+      "df[df[\"col\"] > 10]",
+      "条件に合う行だけを残す"
+     ],
+     [
+      "df.sort_values(\"col\")",
+      "列で並べ替える"
+     ],
+     [
+      "df.groupby(\"col\")[\"x\"].sum()",
+      "colの値ごとのxの合計"
+     ],
+     [
+      "df[\"col\"].value_counts()",
+      "各値が何回出てくるか"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPadでpandasは使えますか？",
+   "a": "はい。Python Editorでは、プログラムが最初にimportしたときにpandasがダウンロードされ、端末に保存されます。その後はパソコンと同じように、オフラインでも使えます。"
+  },
+  {
+   "q": "iPadやiPhoneでpipを使ってパッケージをインストールできますか？",
+   "a": "いいえ。iPadOSのアプリではpipを実行できません。その代わりPython Editorは、Pyodideのパッケージ群（pandas、scipy、sympyなど）を最初のimport時に自動で読み込みます。パッケージ群に含まれないものは使えません。"
+  },
+  {
+   "q": "pandasにインターネットは必要ですか？",
+   "a": "最初のimportでpandasをダウンロードするときの一度だけです。numpyとmatplotlibは内蔵されていて、最初からオフラインで使えます。"
+  },
+  {
+   "q": "df.to_csvで書き出したファイルがプロジェクトにないのはなぜですか？",
+   "a": "Python Editorでプログラムが書き出したファイルは、実行中のメモリにだけ残り、フォルダには保存されません。代わりにprint(df.to_csv(index=False))で結果を出力し、ファイルにコピーしましょう。"
+  },
+  {
+   "q": "Python Editorのpandasは無料ですか？",
+   "a": "はい。Pythonの実行、pandasなどのパッケージ、ノートブック、プロジェクトは無料です。Proは、AIアシスタント、iCloud同期、広告なしなどの追加機能のためのサブスクリプションです。"
+  }
+ ]
+}

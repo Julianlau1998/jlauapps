@@ -1,0 +1,184 @@
+{
+ "source": "import-anki-csv",
+ "app": "cardfox",
+ "slug": "importer-csv-anki",
+ "title": "Importer un CSV dans Anki : format, erreur UTF-8 et export",
+ "description": "Importer un CSV dans Anki et exporter vos paquets en texte : un format à copier, le bon séparateur, et comment corriger l’erreur UTF-8 et les accents cassés.",
+ "h1": "Import et export CSV dans Anki : transférer vos fiches d’une app à l’autre",
+ "intro": "Pour importer un CSV dans Anki, enregistrez-le en UTF-8 avec une carte par ligne, recto et verso séparés par une tabulation, un point-virgule ou une virgule, puis choisissez Fichier > Importer dans Anki sur ordinateur et vérifiez l’aperçu. Si l’import s’arrête avec une erreur qui parle d’UTF-8, réenregistrez le fichier en UTF-8 et recommencez.\n\nLes fiches que vous avez tapées ou rassemblées pendant des mois méritent d’être conservées, même si vous changez d’app ou d’appareil. Le moyen le plus fiable de les déplacer est un fichier texte où chaque ligne est une carte : recto et verso séparés par une tabulation ou un point-virgule, enregistré en UTF-8. Anki exporte exactement ce format avec Fichier > Exporter > « Notes en texte brut » et le relit avec Fichier > Importer.\n\nCe guide explique comment sont construits les fichiers CSV et séparés par des tabulations pour les fiches, comment sortir vos notes d’Anki et y faire entrer un CSV, et quels petits détails (séparateurs, guillemets, encodage) sont à l’origine de la plupart des imports ratés.",
+ "sections": [
+  {
+   "h2": "À quoi ressemble un fichier de fiches",
+   "paragraphs": [
+    "Un export de fiches n’est qu’un tableau enregistré en texte. Chaque ligne est une carte, et un caractère séparateur découpe la ligne en colonnes : recto, verso et parfois des étiquettes.",
+    "CSV signifie « comma-separated values » (valeurs séparées par des virgules), mais en pratique, les fichiers « CSV » utilisent aussi des points-virgules ou des tabulations. Un fichier séparé par des tabulations s’appelle souvent TSV et se termine souvent en .txt ou .tsv. Un exemple minimal avec le point-virgule comme séparateur ressemble aux lignes ci-dessous. La première ligne est un en-tête facultatif ; beaucoup d’apps reconnaissent des noms de colonnes courants comme Front et Back et ignorent cette ligne au lieu d’en faire une carte."
+   ],
+   "list": [
+    "Front;Back",
+    "the dog;le chien",
+    "to run;courir",
+    "It’s raining.;Il pleut."
+   ]
+  },
+  {
+   "h2": "Séparateurs, guillemets et retours à la ligne",
+   "paragraphs": [
+    "Les problèmes commencent quand le contenu lui-même contient le séparateur. « to take, took, taken » contient deux virgules : dans un fichier séparé par des virgules, il serait coupé en trois colonnes. La solution standard, ce sont les guillemets : entourez le champ de guillemets droits doubles, et écrivez un guillemet à l’intérieur d’un champ entre guillemets sous forme de deux guillemets."
+   ],
+   "table": {
+    "head": [
+     "Contenu",
+     "Écrit dans un fichier séparé par des virgules"
+    ],
+    "rows": [
+     [
+      "to take, took, taken",
+      "\"to take, took, taken\""
+     ],
+     [
+      "Il a dit \"salut\"",
+      "\"Il a dit \"\"salut\"\"\""
+     ],
+     [
+      "Un champ avec un retour à la ligne",
+      "Tout le champ entre guillemets doubles, retour à la ligne compris"
+     ]
+    ]
+   },
+   "list": [
+    "La tabulation est le séparateur le plus sûr pour le vocabulaire, car elle n’apparaît presque jamais dans un mot ou une phrase.",
+    "Le point-virgule est un bon deuxième choix pour les cartes de langue ; la virgule est celle qui risque le plus d’apparaître dans le contenu.",
+    "Gardez une carte par ligne, sauf si le champ est correctement entre guillemets."
+   ]
+  },
+  {
+   "h2": "Encodage : pourquoi les accents deviennent des caractères bizarres",
+   "paragraphs": [
+    "Les [fichiers texte](guide:create-txt-file-on-iphone) stockent les caractères sous forme d’octets, et l’encodage définit comment. La norme actuelle est l’UTF-8, qui couvre toutes les langues, de é et ñ au japonais et à l’arabe. Si un fichier a été enregistré dans un ancien encodage comme Windows-1252 et ouvert en UTF-8 (ou l’inverse), « élève » peut devenir quelque chose comme « Ã©lÃ¨ve ».",
+    "Quand vous créez un CSV dans un tableur, choisissez l’option UTF-8 s’il y en a une. Les versions récentes d’Excel proposent « CSV UTF-8 (délimité par des virgules) » comme format distinct du « CSV » simple. Notez aussi qu’Excel en paramètres régionaux français utilise des points-virgules au lieu de virgules dans les fichiers CSV, ce qui ne pose pas de problème tant que l’app qui importe reconnaît le séparateur."
+   ]
+  },
+  {
+   "h2": "Corriger l’erreur UTF-8 dans Anki",
+   "paragraphs": [
+    "Anki attend des fichiers texte en UTF-8. Si un fichier a été enregistré dans un autre encodage, par exemple en Windows-1252 depuis un ancien Excel ou en ANSI depuis un ancien Bloc-notes, l’import peut s’arrêter avec un message d’erreur qui mentionne UTF-8. Il désigne l’encodage du fichier, pas un problème de votre installation d’Anki.",
+    "La solution : enregistrer le fichier en UTF-8 et l’importer à nouveau :"
+   ],
+   "list": [
+    "Excel : Fichier > Enregistrer sous, puis choisissez « CSV UTF-8 (délimité par des virgules) ».",
+    "Google Sheets : Fichier > Télécharger > Valeurs séparées par des virgules (.csv). Le fichier téléchargé est déjà en UTF-8.",
+    "LibreOffice Calc : Fichier > Enregistrer sous, choisissez Texte CSV, cochez « Éditer les paramètres du filtre » et réglez le jeu de caractères sur Unicode (UTF-8).",
+    "Bloc-notes sous Windows : Fichier > Enregistrer sous, puis choisissez UTF-8 sous Encodage.",
+    "TextEdit sur Mac : avec le document en texte brut, enregistrez-le et réglez Codage du texte brut sur Unicode (UTF-8)."
+   ]
+  },
+  {
+   "h2": "Exporter du texte brut depuis Anki",
+   "paragraphs": [
+    "Anki peut exporter les notes dans un fichier texte séparé par des tabulations. Dans la version ordinateur, allez dans Fichier > Exporter, choisissez le paquet voulu et sélectionnez « Notes en texte brut » comme format. Selon votre version, vous verrez des options comme inclure le HTML et les références aux médias, ou inclure les étiquettes.",
+    "Quelques points à connaître sur ce format :"
+   ],
+   "list": [
+    "Il exporte les champs des notes en texte. Les images et fichiers audio ne sont pas inclus ; au mieux, vous obtenez des références comme [sound:mot.mp3].",
+    "L’historique de révision et la planification ne font pas partie d’un export texte. Dans la nouvelle app, les cartes repartent comme nouvelles.",
+    "Si vos notes ont plus de deux champs (par exemple mot, traduction, phrase d’exemple), chaque champ devient une colonne.",
+    "Décocher l’option HTML donne un texte plus propre si vos cartes contiennent de la mise en forme."
+   ]
+  },
+  {
+   "h2": "Importer un fichier CSV dans Anki",
+   "paragraphs": [
+    "Dans Anki sur ordinateur, choisissez Fichier > Importer et sélectionnez votre fichier .csv ou .txt. L’écran d’import affiche un aperçu et vous permet de régler le séparateur de champs, le type de note, le paquet de destination et la correspondance entre colonnes et champs. Vérifiez l’aperçu avant de valider : si tout se retrouve dans un seul champ, le séparateur est mauvais.",
+    "Les versions récentes d’Anki lisent aussi des lignes d’en-tête facultatives en haut du fichier, comme #separator:tab ou #deck:Anglais, qui prérèglent ces options. Si une carte existe déjà, les options d’import vous laissent choisir si Anki la met à jour, garde la note existante ou ajoute un doublon."
+   ]
+  },
+  {
+   "h2": "Pièges courants et solutions",
+   "paragraphs": [
+    "La plupart des imports ratés tiennent à une poignée de causes. Si le résultat semble faux, vérifiez d’abord celles-ci."
+   ],
+   "table": {
+    "head": [
+     "Symptôme",
+     "Cause probable",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "Tout se retrouve au recto",
+      "Séparateur non reconnu",
+      "Enregistrer avec tabulations ou points-virgules, ou vérifier le réglage du séparateur"
+     ],
+     [
+      "Les cartes sont coupées à des endroits bizarres",
+      "Virgules ou points-virgules dans le contenu",
+      "Mettre ces champs entre guillemets ou passer aux tabulations"
+     ],
+     [
+      "L’import s’arrête avec une erreur sur UTF-8",
+      "Fichier enregistré dans un autre encodage",
+      "Réenregistrer en UTF-8 et importer à nouveau"
+     ],
+     [
+      "Les accents s’affichent mal",
+      "Le fichier n’est pas en UTF-8",
+      "Réenregistrer en UTF-8"
+     ],
+     [
+      "Des balises comme <b> ou &nbsp; apparaissent sur les cartes",
+      "HTML dans les champs exportés",
+      "Exporter sans HTML, ou nettoyer le texte avant"
+     ],
+     [
+      "La ligne d’en-tête devient une carte",
+      "Noms de colonnes non reconnus",
+      "Supprimer la première ligne avant l’import"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Importer et exporter avec Cardfox",
+   "paragraphs": [
+    "Cardfox, une app de fiches de vocabulaire pour iPhone et iPad, sait importer et exporter des cartes en CSV ou en fichier texte Anki. Vous pouvez donc y faire entrer une liste préparée dans un tableur ou exportée d’Anki, et emporter vos cartes sous forme de simple fichier à tout moment.",
+    "Après l’import, Cardfox planifie les cartes avec [FSRS, un algorithme moderne de répétition espacée](guide:spaced-repetition) : elles reviennent juste avant que vous les oubliiez. Comme les fichiers texte ne contiennent pas d’historique de révision, les cartes importées y repartent de zéro, comme dans n’importe quelle autre app."
+   ]
+  },
+  {
+   "h2": "En résumé",
+   "paragraphs": [
+    "Deux colonnes, une tabulation ou un point-virgule comme séparateur, l’encodage UTF-8 et des guillemets autour de tout ce qui est délicat : ce format passe entre presque tous les outils de fiches. Exportez vos paquets de temps en temps, et votre travail ne dépendra jamais d’une seule app. Si vous cherchez où réviser ces cartes avec la répétition espacée, Cardfox lit exactement ces fichiers."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment convertir un fichier .apkg en CSV ?",
+   "a": "Importez le .apkg dans Anki sur ordinateur avec Fichier > Importer, puis exportez le paquet avec Fichier > Exporter et « Notes en texte brut ». Vous obtenez un fichier texte séparé par des tabulations que les tableurs et les autres apps de fiches savent lire."
+  },
+  {
+   "q": "Comment importer un fichier CSV dans Anki ?",
+   "a": "Dans Anki sur ordinateur, allez dans Fichier > Importer et choisissez le fichier. Dans l’aperçu, vérifiez le séparateur, le type de note, le paquet et la correspondance entre colonnes et champs, puis importez. Enregistrez d’abord le fichier en UTF-8 pour que les accents passent."
+  },
+  {
+   "q": "Pourquoi Anki affiche-t-il une erreur UTF-8 quand j’importe un CSV ?",
+   "a": "Le fichier n’est pas enregistré en UTF-8. Réenregistrez-le en UTF-8, par exemple dans Excel avec « CSV UTF-8 (délimité par des virgules) », et importez-le à nouveau."
+  },
+  {
+   "q": "Puis-je garder mon historique de révision Anki en changeant d’app ?",
+   "a": "Pas avec un export texte. « Notes en texte brut » contient le contenu des cartes (et éventuellement les étiquettes), pas les données de planification : les cartes importées repartent comme nouvelles."
+  },
+  {
+   "q": "Faut-il utiliser des virgules, des points-virgules ou des tabulations ?",
+   "a": "Les tabulations sont celles qui risquent le moins d’entrer en conflit avec votre contenu. Les points-virgules conviennent à la plupart des cartes de langue. Les virgules vont bien si les champs qui contiennent des virgules sont entre guillemets doubles."
+  },
+  {
+   "q": "Puis-je ouvrir un export Anki dans Excel ou Google Sheets ?",
+   "a": "Oui. L’export texte est séparé par des tabulations : les tableurs peuvent l’ouvrir ou l’importer comme un tableau avec une colonne par champ. Choisissez la tabulation comme séparateur et UTF-8 comme encodage."
+  },
+  {
+   "q": "Pourquoi mon CSV exporté d’Excel utilise-t-il des points-virgules ?",
+   "a": "Excel utilise le séparateur de liste de vos paramètres régionaux. Dans beaucoup de pays européens, dont la France, c’est le point-virgule, car la virgule sert de séparateur décimal."
+  }
+ ]
+}

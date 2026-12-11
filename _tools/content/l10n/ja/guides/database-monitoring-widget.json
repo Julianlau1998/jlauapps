@@ -1,0 +1,131 @@
+{
+ "source": "database-monitoring-widget",
+ "app": "dbeditor",
+ "slug": "database-monitoring-widget",
+ "title": "iPhoneでDBの数値を監視：SQLウィジェット",
+ "description": "新規登録数、決済の失敗、遅いクエリをiPhoneで監視。1つの数値を返すSQL、ホーム画面ウィジェット、アラート、ダッシュボードの設定方法を解説します。",
+ "h1": "SQLウィジェットとアラートで、データベースの指標をiPhoneで見守る",
+ "intro": "iPhoneでデータベースの指標を見守るには、今日の新規登録数のように1つの数値を返すSQLクエリを書き、データベースアプリでモニタとして保存し、しきい値付きのアラートを設定したウィジェットとしてホーム画面に追加します。接続には読み取り専用のロールを使いましょう。また、iOSによるウィジェットの更新はリアルタイムではなく、15〜60分ごとが目安です。\n\nDB Editor: SQLデータベースは、PostgreSQL、MySQL、MariaDB、SQLiteでまさにこれができます。保存したクエリはどれでも、ウィジェット、アラート、Macではメニューバーの数値になります。このガイドでは、ビジネスとデータベースの健全性を測るのに適したクエリ、設定方法、ウィジェットの更新頻度の目安を紹介します。",
+ "sections": [
+  {
+   "h2": "指標用クエリのポイント",
+   "paragraphs": [
+    "ウィジェットに表示できる値は1つなので、クエリは1行1列の数値を返すようにします。はっきりした期間で件数、合計、平均を求め、ASで列にわかりやすい名前を付けましょう。クエリはバックグラウンドで何度も実行されるので、インデックスを使って1秒よりずっと短い時間で終わる軽いものにします。",
+    "タイムゾーンにも注意が必要です。PostgreSQLのcurrent_dateはセッションのタイムゾーン、MySQLのCURDATE()はサーバーのタイムゾーンを使います。サーバーがUTCで動いていると「今日」はUTCの午前0時から始まり、日本時間では午前9時からになります。"
+   ],
+   "list": [
+    "1行1つの数値：count(*)、sum(…)、avg(…)、または1つの列。",
+    "決まった期間：今日、直近1時間、直近7日間。",
+    "WHERE句にはインデックスのある列を使う（例：created_at）。",
+    "読み取り専用：指標の取得に書き込みは不要です。"
+   ]
+  },
+  {
+   "h2": "ビジネス指標のクエリ例",
+   "paragraphs": [
+    "以下のクエリは、users、payments、ordersといった一般的なテーブルを想定しています。テーブル名と列名はご自分のスキーマに合わせてください。PostgreSQLとMySQLでは、主に日付関数の書き方が少し異なります。"
+   ],
+   "code": "-- 今日の新規登録数\nSELECT count(*) AS signups FROM users\nWHERE created_at >= current_date;                       -- PostgreSQL\nSELECT COUNT(*) AS signups FROM users\nWHERE created_at >= CURDATE();                          -- MySQL\n\n-- 直近1時間の決済失敗数\nSELECT count(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > now() - interval '1 hour';             -- PostgreSQL\nSELECT COUNT(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > DATE_SUB(NOW(), INTERVAL 1 HOUR);    -- MySQL\n\n-- 今日の売上（ドルやユーロをセント単位で保存している場合）\nSELECT coalesce(sum(amount_cents), 0) / 100.0 AS revenue\nFROM orders WHERE paid_at >= current_date;             -- PostgreSQL"
+  },
+  {
+   "h2": "通知する価値のあるアラートルール",
+   "paragraphs": [
+    "ホーム画面の数値は便利ですが、本当に助けてくれるのはアラートです。よいアラートは、めったに鳴らず、鳴ったらすぐ対応できるものです。毎日届くようになると、どれも無視するようになってしまいます。最初は明らかに異常なときだけ鳴るしきい値にして、あとから厳しくしていきましょう。"
+   ],
+   "table": {
+    "head": [
+     "指標",
+     "ルールの例",
+     "気づけること"
+    ],
+    "rows": [
+     [
+      "直近1時間の決済失敗数",
+      "> 5",
+      "決済サービスや購入手続きの問題"
+     ],
+     [
+      "今日の新規登録数（正午にチェック）",
+      "< 3",
+      "登録フォームやメール認証の不具合"
+     ],
+     [
+      "2日以上未発送の注文",
+      "> 0",
+      "出荷処理の停滞"
+     ],
+     [
+      "平均500 msを超えるステートメント",
+      "> 0",
+      "インデックスの不足や遅いデプロイ"
+     ],
+     [
+      "アクティブな接続数",
+      "> 80",
+      "上限に達する前の接続リーク"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "データベースの健全性：遅いクエリ、接続数、サイズ",
+   "paragraphs": [
+    "技術的な指標はデータベース自身の統計情報から取得します。PostgreSQLでは、pg_stat_statementsが各ステートメントの実行回数と所要時間を記録しています。多くのマネージドサービスではあらかじめ読み込まれていますが、そうでなければshared_preload_librariesに追加してCREATE EXTENSION pg_stat_statementsを実行します。ほかのユーザーのステートメントも見るには、監視用のロールにpg_read_all_statsまたはpg_monitorを付与します。MySQLはperformance_schemaに同様の数値を持っていますが、時間はピコ秒単位で保存されるため、500 msは500 × 10⁹になります。"
+   ],
+   "code": "-- PostgreSQL：平均500 msを超えるステートメント\n-- （pg_stat_statements拡張が必要。列名はPostgreSQL 13以降）\nSELECT count(*) AS slow_statements FROM pg_stat_statements\nWHERE mean_exec_time > 500 AND calls > 10;\n\n-- MySQL：performance_schemaで同じことを行う（タイマー値はピコ秒）\nSELECT COUNT(*) AS slow_statements\nFROM performance_schema.events_statements_summary_by_digest\nWHERE AVG_TIMER_WAIT > 500 * 1000000000 AND COUNT_STAR > 10;\n\n-- アクティブな接続数\nSELECT count(*) FROM pg_stat_activity WHERE state = 'active';   -- PostgreSQL\nSELECT VARIABLE_VALUE FROM performance_schema.global_status\nWHERE VARIABLE_NAME = 'Threads_running';                         -- MySQL\n\n-- データベースのサイズ（MB）\nSELECT pg_database_size(current_database()) / 1024 / 1024 AS size_mb;   -- PostgreSQL\nSELECT ROUND(SUM(data_length + index_length) / 1024 / 1024) AS size_mb\nFROM information_schema.TABLES WHERE table_schema = DATABASE();          -- MySQL"
+  },
+  {
+   "h2": "DB Editorでの設定方法",
+   "paragraphs": [
+    "まず接続を追加します。Supabase、Neon、PlanetScale、Railway、AWS RDS、DigitalOcean用のテンプレートを使うか、postgres://…のような接続URLを貼り付けます。次にSQLエディタでクエリを書いて保存し、そこからモニタを作成します。"
+   ],
+   "list": [
+    "値の入った列、タイトル、必要なら円やmsなどの単位を指定します。",
+    "更新間隔を15分、30分、60分、180分から選びます。",
+    "「値が5より大きい」のようなアラートルールを追加します。値がルールに当てはまるようになった時点で通知が届き、アラートは更新のたびにチェックされます。",
+    "Macではモニタをメニューバーに表示できます。iPhoneとiPadでは、ホーム画面を長押ししてDB Editorのウィジェットを追加します。",
+    "無料版ではクエリのウィジェットまたはアラートを1つ使えます。それ以上の数、グラフ、複数の数値を1画面にまとめるダッシュボードはDB Editor Proに含まれます。"
+   ]
+  },
+  {
+   "h2": "iOSでウィジェットが更新される頻度",
+   "paragraphs": [
+    "選んだ間隔はあくまで希望で、保証ではありません。ウィジェットやバックグラウンド更新を実際にいつ実行するかはiOSが決めます。AppleのWidgetKitのドキュメントによると、ユーザーがよく見るウィジェットは通常1日に40〜70回更新され、Appleはこれをおおよそ15〜60分ごとの再読み込みにあたると説明しています。どのウィジェットにも最終更新時刻が表示され、アプリを開くとすぐに更新されます。",
+    "大事な設定が2つあります。DB Editorの「Appのバックグラウンド更新」を許可すること、そして接続のパスワードをバックグラウンドで使える状態にしておくことです。使うたびにFace IDが必要な設定で認証情報を保存していると、ウィジェットやアラートはそれを読み取れません。夜中でも起こしてほしい本格的な障害には専用の通知ツールを使いましょう。ウィジェットは傾向を見守るためのものです。"
+   ]
+  },
+  {
+   "h2": "安全に接続する",
+   "paragraphs": [
+    "SELECTしかできない専用のロールを使い、statement_timeoutを設定しましょう。方法は[本番データベースを安全に編集する](guide:edit-production-database-safely)ガイドで説明しています。データベースがプライベートネットワーク内にある場合は、[SSHトンネルのガイド](guide:ssh-tunnel-database)で踏み台サーバー経由の接続方法を紹介しています。",
+    "Supabaseの場合（2026年12月時点）：ダイレクト接続のホスト db.<project-ref>.supabase.co（ポート5432）は、IPv4アドオンを追加しない限り、FreeプランとProプランではIPv6専用です。IPv6が使えないネットワークでは、共有プーラー aws-<index>-<region>.pooler.supabase.com を使い、セッションモードならポート5432、トランザクションモードなら6543、ユーザー名は postgres.<project-ref> にします。正確なホスト名は「Connect」ダイアログからコピーし、sslmode=requireを設定してください。詳しくは[Supabaseのガイド](guide:supabase-on-iphone)をご覧ください。ほかのSQLの書き方は[SQLチートシート](guide:sql-cheat-sheet)にまとめています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "データベースの指標をiPhoneのウィジェットで見られますか？",
+   "a": "見られます。DB Editorで1つの数値を返すSQLクエリを保存してモニタにし、ウィジェットをホーム画面に追加します。PostgreSQL、MySQL、MariaDB、SQLiteに対応しています。"
+  },
+  {
+   "q": "データベースのウィジェットはどのくらいの頻度で更新されますか？",
+   "a": "15分、30分、60分、180分から選べますが、実際のタイミングはiOSが決めます。Appleによると、よく見るウィジェットは通常1日に40〜70回更新されます。ウィジェットには常に最終更新時刻が表示されます。"
+  },
+  {
+   "q": "決済の失敗が増えたらプッシュ通知を受け取れますか？",
+   "a": "受け取れます。モニタに「決済の失敗が5件より多い」のようなアラートルールを追加します。値がルールに当てはまるようになると通知が届き、チェックは更新のたびに行われます。"
+  },
+  {
+   "q": "ウィジェットを本番データベースにつないでも安全ですか？",
+   "a": "statement_timeoutを設定した読み取り専用ロールと、インデックスを使う軽いクエリを使いましょう。そうすればウィジェットは読み取りしかできず、データベースの動作を目に見えて遅くすることもありません。"
+  },
+  {
+   "q": "PostgreSQLで遅いクエリを見つけるには？",
+   "a": "pg_stat_statements拡張を有効にしてクエリします。たとえばmean_exec_timeが500 msを超えるステートメントの数を数えます。MySQLでは、performance_schema.events_statements_summary_by_digestに同じ情報がピコ秒単位で入っています。"
+  },
+  {
+   "q": "ウィジェットに古い値が表示されるのはなぜですか？",
+   "a": "iOSがまだ次の更新を許可していない、「Appのバックグラウンド更新」がオフになっている、または接続の認証情報が使うたびにFace IDを必要とする設定でバックグラウンドから読み取れない、のいずれかです。アプリを開くとすぐに値が更新されます。"
+  }
+ ]
+}

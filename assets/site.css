@@ -106,6 +106,25 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 }
 .topbar nav .lang:hover { background: rgba(255, 255, 255, 0.12); }
 
+/* language menu (a <details>, no script) */
+.lang-menu { position: relative; margin-left: 6px; }
+.lang-menu summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  color: var(--text); font-size: 0.95rem; font-weight: 600; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.2s ease;
+}
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary:hover, .lang-menu[open] summary { background: rgba(255, 255, 255, 0.12); }
+.lang-menu summary svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+.lang-menu ul {
+  position: absolute; right: 0; top: calc(100% + 12px); z-index: 30; margin: 0; padding: 6px; list-style: none;
+  min-width: 170px; border-radius: 18px; border: 1px solid var(--line);
+  background: rgba(22, 19, 44, 0.96); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.topbar nav .lang-menu a { display: block; padding: 8px 12px; border-radius: 12px; }
+.topbar nav .lang-menu a[aria-current] { color: var(--text); background: rgba(255, 255, 255, 0.08); }
+
 /* ---------- buttons ---------- */
 
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -657,7 +676,9 @@ picture { display: contents; }
   .guide td:first-child { white-space: normal; }
   body { font-size: 16px; }
   main { padding: 0 18px; }
-  .topbar nav a:not(.lang) { display: none; }
+  .topbar nav > a { display: none; }
+  .lang-menu .lang-name { display: none; }
+  .lang-menu summary { padding: 9px 10px; }
   .grid { grid-template-columns: 1fr; }
   .app-icon { width: 68px; height: 68px; border-radius: 16px; }
   .showcase { height: 400px; }

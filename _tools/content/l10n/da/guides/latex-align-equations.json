@@ -1,0 +1,180 @@
+{
+ "source": "latex-align-equations",
+ "app": "latex-editor",
+ "slug": "latex-juster-ligninger",
+ "title": "Justér ligninger i LaTeX: align, aligned, cases, gather",
+ "description": "Sådan justerer du ligninger i LaTeX med align, align*, aligned, gather og cases: & og \\\\, nummerering, \\tag, \\label og typiske fejl, med kode til at kopiere.",
+ "h1": "Sådan justerer du ligninger over flere linjer i LaTeX",
+ "intro": "For at justere ligninger i LaTeX indlæser du amsmath og bruger miljøet align: sæt & lige før det tegn, du vil justere efter (som regel =), og afslut hver linje undtagen den sidste med \\\\. align nummererer hver linje, align* ingen, og aligned bygger en justeret blok inde i en eksisterende formel. Texlets live-preview på iPhone og iPad viser justeringen, mens du skriver, så et & på det forkerte sted er let at få øje på.\n\nNæsten alle miljøer i denne guide kommer fra pakken amsmath. Kun equation og det gamle eqnarray er indbygget i LaTeX, og eqnarray har problemer med mellemrummene, så det kan du roligt glemme. I et fuldt dokument tilføjer du \\usepackage{amsmath} i præamblen.\n\nMatricer og ligningssystemer gennemgås i [guiden om matricer](guide:latex-matrix). Denne guide går dybere ned i selve justeringen: nummerering og henvisninger, flere justeringspunkter pr. linje, kommentarer ved siden af trinene, lange ligninger og de mest almindelige fejlmeddelelser.",
+ "sections": [
+  {
+   "h2": "Hvilket miljø til hvilken opgave?",
+   "paragraphs": [
+    "Alle disse er display-miljøer (undtagen aligned, gathered og cases, som skal stå inde i et). Versionerne med stjerne som align* og gather* virker på samme måde, bare uden numre."
+   ],
+   "table": {
+    "head": [
+     "Miljø",
+     "Gør",
+     "Nummerering",
+     "Kræver amsmath"
+    ],
+    "rows": [
+     [
+      "`equation`",
+      "Én ligning på én linje",
+      "Ja (equation* uden)",
+      "Nej (equation* ja)"
+     ],
+     [
+      "`align`",
+      "Flere linjer, justeret ved &",
+      "Hver linje",
+      "Ja"
+     ],
+     [
+      "`align*`",
+      "Som align",
+      "Ingen",
+      "Ja"
+     ],
+     [
+      "`aligned`",
+      "Justeret blok inde i equation eller \\[ … \\]",
+      "Ét nummer for blokken",
+      "Ja"
+     ],
+     [
+      "`gather`",
+      "Flere linjer, hver centreret, ingen justering",
+      "Hver linje",
+      "Ja"
+     ],
+     [
+      "`multline`",
+      "Én lang ligning over flere linjer",
+      "Ét nummer",
+      "Ja"
+     ],
+     [
+      "`split`",
+      "Justerede linjer inde i equation",
+      "Ét nummer",
+      "Ja"
+     ],
+     [
+      "`alignat`",
+      "Flere kolonner uden ekstra mellemrum",
+      "Hver linje",
+      "Ja"
+     ],
+     [
+      "`cases`",
+      "Gaffelforskrift med venstre tuborgparentes",
+      "Afhænger af det ydre miljø",
+      "Ja"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Sådan virker & og \\\\",
+   "paragraphs": [
+    "To tegn klarer hele arbejdet. \\\\ afslutter en linje. & markerer det punkt, der skal stå lodret ud for hinanden. Sæt & direkte før =, ikke efter, for så sætter amsmath de rigtige mellemrum omkring lighedstegnet.",
+    "Linjer, der fortsætter en udregning, begynder som regel med &= og lader venstre side stå tom. Sæt ikke \\\\ efter sidste linje: det kan give en tom nummereret linje eller ekstra luft."
+   ],
+   "code": "\\begin{align}\n  (a + b)^2 &= (a + b)(a + b) \\\\\n            &= a^2 + ab + ba + b^2 \\\\\n            &= a^2 + 2ab + b^2\n\\end{align}"
+  },
+  {
+   "h2": "Nummerering, \\label og \\eqref",
+   "paragraphs": [
+    "align nummererer hver linje. Vil du udelade et enkelt nummer, sætter du \\nonumber (eller \\notag) i slutningen af linjen. Vil du ikke have numre, bruger du align*. \\tag{…} erstatter nummeret med din egen mærkat, fx en stjerne.",
+    "\\label{…} giver en linje et navn, og \\eqref{…} skriver dens nummer i parentes i din tekst. \\eqref hører til amsmath; almindelig \\ref skriver nummeret uden parentes. I et fuldt LaTeX-dokument skal du måske kompilere to gange, før henvisningerne viser de rigtige numre."
+   ],
+   "code": "\\begin{align}\n  E &= mc^2 \\label{eq:energy} \\\\\n  p &= mv \\nonumber \\\\\n  F &= ma \\tag{*}\n\\end{align}\nSom \\eqref{eq:energy} viser, …"
+  },
+  {
+   "h2": "Flere kolonner og kommentarer ved siden af trinene",
+   "paragraphs": [
+    "align tillader mere end ét justeringspunkt pr. linje. &-tegnene skifter: det første justerer, det andet starter et nyt kolonnepar, det tredje justerer igen. Sådan placerer du to ligninger side om side.",
+    "Et dobbelt && skubber den efterfølgende tekst ud i sin egen kolonne til højre. Det er praktisk til korte noter som »gang ud« ved siden af hvert trin i en udledning. Pak ord ind i \\text{…}, så de beholder normale mellemrum. Vil du have kolonner uden det ekstra mellemrum, som align sætter ind, bruger du \\begin{alignat}{2}, hvor tallet er antallet af kolonnepar."
+   ],
+   "code": "\\begin{align}\n  x &= 2y + 1 & y &= 3z    \\\\\n  u &= v - 4  & w &= 5t + 2\n\\end{align}\n\n\\begin{align*}\n  f(x) &= x^2 - 4x + 4 && \\text{gang ud} \\\\\n       &= (x - 2)^2    && \\text{kvadratsætning}\n\\end{align*}"
+  },
+  {
+   "h2": "aligned: en justeret blok inde i en anden formel",
+   "paragraphs": [
+    "align kan ikke stå inde i equation eller \\[ … \\], fordi det allerede laver sit eget display. Inde i en eksisterende formel bruger du i stedet aligned. Hele blokken får ét ligningsnummer, hvilket er nyttigt, når trinene i én løsning hører sammen.",
+    "aligned virker også steder, hvor der kun er plads til én formel, fx efter en tuborgparentes med \\left\\{ … \\right. til ligningssystemer, eller i værktøjer, der kun tager imod en enkelt formel."
+   ],
+   "code": "\\begin{equation}\n  \\begin{aligned}\n    3x + 2 &= 11 \\\\\n        3x &= 9  \\\\\n         x &= 3\n  \\end{aligned}\n\\end{equation}"
+  },
+  {
+   "h2": "gather, multline og split",
+   "paragraphs": [
+    "gather centrerer hver linje uden at justere dem. Brug det til en liste med formler, der ikke hænger sammen. multline bryder én lang ligning: første linje venstrestilles, sidste højrestilles, og den får ét nummer. split står inde i equation og justerer linjerne i én ligning under ét nummer.",
+    "Læg mærke til stavemåden: multline har intet »i«. »Environment multiline undefined« er en af de mest almindelige tastefejl."
+   ],
+   "code": "\\begin{gather}\n  a^2 + b^2 = c^2 \\\\\n  e^{i\\pi} + 1 = 0\n\\end{gather}\n\n\\begin{multline}\n  f(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 \\\\\n  + a_4 x^4 + a_5 x^5 + a_6 x^6\n\\end{multline}\n\n\\begin{equation}\n  \\begin{split}\n    \\sin(2x) &= \\sin(x + x) \\\\\n             &= 2 \\sin x \\cos x\n  \\end{split}\n\\end{equation}"
+  },
+  {
+   "h2": "Gaffelforskrifter med cases",
+   "paragraphs": [
+    "cases sætter en venstre tuborgparentes og to kolonner: værdien, så &, så betingelsen. Hvert tilfælde slutter med \\\\, undtagen det sidste. Har du brug for brøker i fuld størrelse i tilfældene, hjælper dcases fra pakken mathtools; til de fleste stykkevis definerede funktioner er almindelig cases nok."
+   ],
+   "code": "f(x) = \\begin{cases}\n  x^2       & \\text{hvis } x \\geq 0 \\\\\n  -x        & \\text{hvis } x < 0\n\\end{cases}"
+  },
+  {
+   "h2": "Tekst mellem justerede linjer med \\intertext",
+   "paragraphs": [
+    "Nogle gange vil du have en sætning mellem to linjer i en udregning uden at miste justeringen. \\intertext{…} indsætter en tekstlinje i fuld bredde, og linjerne efter den justeres stadig med linjerne før."
+   ],
+   "code": "\\begin{align}\n  2x + 3y &= 12 \\\\\n   x -  y &= 1\n  \\intertext{Gang den anden ligning med 3:}\n  3x - 3y &= 3\n\\end{align}"
+  },
+  {
+   "h2": "Typiske fejl og hvordan du retter dem",
+   "list": [
+    "»Environment align undefined«: amsmath er ikke indlæst. Tilføj \\usepackage{amsmath}.",
+    "»Erroneous nesting of equation structures«: align står inde i \\[ … \\], $$ … $$ eller equation. amsmath falder så selv tilbage til aligned; skriv aligned dér selv.",
+    "»Misplaced alignment tab character &«: et & uden for et justeringsmiljø eller et bogstaveligt og-tegn i tekst, der skulle have været \\&.",
+    "»Extra alignment tab has been changed to \\cr«: en linje har flere & end miljøet tillader, fx tre kolonner i cases.",
+    "En tom nummereret linje til sidst: der står et \\\\ efter sidste linje.",
+    "»Paragraph ended before \\align was complete«: der er en tom linje inde i align. Fjern tomme linjer, eller begynd dem med %."
+   ]
+  },
+  {
+   "h2": "Et minimalt dokument og afprøvning på iPad",
+   "paragraphs": [
+    "I et fuldt dokument står alle eksemplerne ovenfor mellem \\begin{document} og \\end{document} med amsmath i præamblen. Mange formeleditorer indlæser amsmath automatisk.",
+    "Det går langsomt at taste & og \\\\ på et telefontastatur. Texlet har miljøer i bjælken over tastaturet, tilføjer det passende \\end{…}, når du trykker på Retur efter \\begin{…}, og viser resultatet i sin live-preview, offline. Preview sættes med KaTeX og kan håndtere align, align*, aligned, gather, alignat, split, cases og dcases, så du straks ser, om lighedstegnene står ud for hinanden. Texlet er dog ikke en fuld TeX-distribution: \\intertext og multline vises ikke i preview, og \\eqref skriver ikke det endelige ligningsnummer, så tjek nummerering og henvisninger i Overleaf eller en anden TeX-opsætning, før du afleverer. Skal resultatet bruges på slides, kan du se [hvordan du gør en LaTeX-formel til et billede](guide:latex-formula-as-image). Hav [LaTeX-snydearket til matematik](guide:latex-math-cheat-sheet) åbent for de enkelte symboler."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n…\n\\end{document}"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvad er forskellen på align og aligned?",
+   "a": "align er et selvstændigt display-miljø og nummererer hver linje. aligned står inde i equation eller \\[ … \\] og giver én justeret blok med højst ét nummer for hele blokken."
+  },
+  {
+   "q": "Hvordan justerer jeg ligninger uden numre?",
+   "a": "Brug align* i stedet for align. Vil du kun fjerne nummeret fra én linje, sætter du \\nonumber eller \\notag i slutningen af den linje."
+  },
+  {
+   "q": "Hvor skal & stå i align?",
+   "a": "Direkte før det tegn, du vil have på linje, som regel lighedstegnet: x &= 2. Står det før =, bliver mellemrummene omkring tegnet korrekte."
+  },
+  {
+   "q": "Hvilke miljøer kræver amsmath?",
+   "a": "align, align*, aligned, gather, multline, split, alignat og cases kommer alle fra amsmath, ligesom \\eqref, \\tag og \\intertext. equation og eqnarray er en del af selve LaTeX."
+  },
+  {
+   "q": "Hvordan venstrestiller jeg ligninger i LaTeX?",
+   "a": "Sæt & i starten af hver linje, fx &x = 1. For hele dokumentet indlæser du amsmath med indstillingen fleqn: \\usepackage[fleqn]{amsmath}."
+  },
+  {
+   "q": "Skal jeg bruge eqnarray?",
+   "a": "Nej. eqnarray sætter for meget luft omkring lighedstegnet og har særheder i nummereringen. align fra amsmath klarer samme opgave uden de problemer."
+  }
+ ]
+}

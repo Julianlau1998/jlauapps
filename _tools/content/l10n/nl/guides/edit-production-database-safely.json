@@ -1,0 +1,154 @@
+{
+ "source": "edit-production-database-safely",
+ "app": "dbeditor",
+ "slug": "productiedatabase-veilig-bewerken",
+ "title": "Productiedatabase veilig bewerken: checklist",
+ "description": "Zo wijzig je gegevens in een productiedatabase zonder iets kapot te maken: eerst een back-up, leesrollen, WHERE vóór UPDATE, transacties en een checklist.",
+ "h1": "Zo bewerk je een productiedatabase veilig",
+ "intro": "Om een productiedatabase veilig te bewerken, maak je eerst een verse back-up, werk je met een alleen-lezenverbinding tot je echt moet schrijven en voer je elke UPDATE of DELETE eerst uit als SELECT met dezelfde WHERE-clausule. Daarna doe je de wijziging binnen een transactie, controleer je of het aantal geraakte rijen klopt, en pas dan volgt COMMIT. Deze vier gewoontes voorkomen bijna elk “ik heb net alle klanten verwijderd”-moment.\n\nDB Editor: SQL-databaseclient heeft deze gewoontes ingebouwd: productieverbindingen zijn rood gemarkeerd en openen standaard alleen-lezen, en elke bewerking toont een voorbeeld met de gegenereerde SQL voordat hij in één transactie wordt uitgevoerd. Deze gids loopt elke beveiliging langs voor PostgreSQL, MySQL, MariaDB en SQLite en eindigt met een checklist die je naast je toetsenbord kunt leggen.",
+ "sections": [
+  {
+   "h2": "Waarom wijzigingen in productie misgaan",
+   "paragraphs": [
+    "De meeste incidenten zijn niet bijzonder. Iemand voert een UPDATE uit zonder WHERE-clausule, selecteert alleen de eerste regel van een statement, of past een rij aan in het verkeerde tabblad omdat staging en productie er hetzelfde uitzien. Veel clients draaien bovendien in autocommit-modus: elk statement wordt opgeslagen zodra het klaar is, en er valt niets ongedaan te maken.",
+    "Een tweede, stiller probleem is locking. Een open transactie die rijen heeft gewijzigd, houdt die vergrendeld, en andere schrijfacties wachten tot je commit of terugdraait. Een vergeten BEGIN op een drukke tabel kan je hele app vertragen. Goede gewoontes dekken daarom twee dingen af: nooit meer rijen wijzigen dan je bedoelde, en nooit langer locks vasthouden dan nodig."
+   ]
+  },
+  {
+   "h2": "Stap 1: maak een back-up die je echt kunt terugzetten",
+   "paragraphs": [
+    "Maak vóór elke handmatige wijziging een kopie die snel terug te zetten is. Controleer bij managed diensten als AWS RDS, Supabase of Neon of automatische back-ups of point-in-time recovery aanstaan en hoe ver die teruggaan. Voor kleine correcties is een kopie van alleen de betrokken rijen vaak de snelste weg terug."
+   ],
+   "code": "# PostgreSQL: gecomprimeerde dump van de hele database\npg_dump -Fc -d \"$DATABASE_URL\" -f before-fix.dump\n\n# MySQL / MariaDB: consistente dump zonder InnoDB-tabellen te locken\nmysqldump --single-transaction --routines -h db.example.com -u admin -p appdb > before-fix.sql\n\n# SQLite: veilige kopie, ook als de app het bestand open heeft\nsqlite3 app.db \".backup before-fix.db\"\nsqlite3 app.db \"VACUUM INTO 'before-fix.db'\"\n\n-- Elke database: kopieer alleen de rijen die je gaat aanpassen\nCREATE TABLE orders_backup_20261211 AS\nSELECT * FROM orders WHERE status = 'pending';",
+   "list": [
+    "mysqldump met --single-transaction geeft een consistente momentopname van InnoDB-tabellen zonder ze de hele dump lang te locken.",
+    "Kopieer een live SQLite-bestand nooit met cp terwijl een app erin schrijft. Het commando .backup of VACUUM INTO maakt een consistente kopie.",
+    "Geef back-uptabellen de datum in hun naam, zodat je ze later terugvindt en kunt verwijderen."
+   ]
+  },
+  {
+   "h2": "Stap 2: lees met een rol die alleen mag lezen",
+   "paragraphs": [
+    "Meestal wil je alleen kijken. Een aparte rol die alleen SELECT mag uitvoeren, maakt ongelukken onmogelijk, want de database weigert zelf alle schrijfacties. Gebruik die voor bladeren, dashboards en widgets, en houd het krachtige account voor de zeldzame momenten waarop je gegevens wijzigt.",
+    "In PostgreSQL geldt ALTER DEFAULT PRIVILEGES voor tabellen die de rol die het commando uitvoert later aanmaakt. Zonder dit blijven nieuwe tabellen onzichtbaar voor de leesrol. De statement_timeout stopt een op hol geslagen query na 30 seconden."
+   ],
+   "code": "-- PostgreSQL\nCREATE ROLE readonly LOGIN PASSWORD 'choose-a-long-random-password';\nGRANT CONNECT ON DATABASE appdb TO readonly;\nGRANT USAGE ON SCHEMA public TO readonly;\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly;\nALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly;\nALTER ROLE readonly SET statement_timeout = '30s';\n-- PostgreSQL 14 en nieuwer, alle schema's tegelijk:\n-- GRANT pg_read_all_data TO readonly;\n\n-- MySQL / MariaDB\nCREATE USER 'readonly'@'%' IDENTIFIED BY 'choose-a-long-random-password';\nGRANT SELECT ON appdb.* TO 'readonly'@'%';",
+   "list": [
+    "SET default_transaction_read_only = on maakt in PostgreSQL een sessie standaard alleen-lezen. Dat is een vangrail, geen beveiliging, want de sessie kan het weer uitzetten.",
+    "Echte bescherming komt van de rechten: een rol zonder UPDATE- en DELETE-rechten kan geen gegevens wijzigen, met welke client dan ook."
+   ]
+  },
+  {
+   "h2": "Stap 3: schrijf eerst de WHERE-clausule en doe een SELECT vóór je wijzigt",
+   "paragraphs": [
+    "Maak van elke UPDATE en DELETE eerst een SELECT. Geeft de SELECT 42 rijen terug, dan moet de UPDATE ook 42 rijen melden. Wijken de aantallen af, draai dan terug. Door de WHERE-clausule vóór het SET-deel te schrijven, voorkom je ook dat je een half getypt statement uitvoert."
+   ],
+   "code": "-- 1. Eerst kijken: hoeveel rijen voldoen?\nSELECT count(*) FROM orders\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- 42\n\n-- 2. Wijzig ze binnen een transactie\nBEGIN;\nUPDATE orders SET status = 'cancelled'\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- PostgreSQL meldt UPDATE 42, MySQL \"42 rows affected\"\n\n-- 3. Hetzelfde aantal als in stap 1? Dan bewaren, anders terugdraaien\nCOMMIT;   -- of: ROLLBACK;",
+   "list": [
+    "Filter waar mogelijk op de primaire sleutel: WHERE id = 1234 is veel veiliger dan WHERE email LIKE '%gmail%'.",
+    "PostgreSQL en SQLite 3.35 of nieuwer ondersteunen RETURNING, dus UPDATE … RETURNING id, status laat precies zien welke rijen zijn gewijzigd. MariaDB ondersteunt het voor DELETE, voor INSERT sinds 10.5 en voor UPDATE op één tabel sinds 13.0; MySQL niet.",
+    "In MySQL weigert SET SESSION sql_safe_updates = 1 UPDATE- en DELETE-statements zonder sleutelkolom in de WHERE-clausule of LIMIT. De mysql-commandlineclient zet dit aan met --safe-updates."
+   ]
+  },
+  {
+   "h2": "Stap 4: gebruik transacties en ken hun grenzen",
+   "paragraphs": [
+    "Een transactie bundelt statements, zodat ze samen slagen of samen mislukken, en geeft je een laatste kans om het resultaat te bekijken vóór COMMIT. Houd hem kort: openen, wijzigen, controleren, committen. PostgreSQL kan zulke sessies voor je beëindigen met idle_in_transaction_session_timeout.",
+    "Het grote verschil tussen databases zit in schemawijzigingen. In MySQL en MariaDB committen statements als ALTER TABLE, DROP TABLE of TRUNCATE de open transactie impliciet, dus ROLLBACK kan ze niet ongedaan maken. Tabellen met de oude MyISAM-engine zijn helemaal niet transactioneel."
+   ],
+   "table": {
+    "head": [
+     "",
+     "PostgreSQL",
+     "MySQL / MariaDB",
+     "SQLite"
+    ],
+    "rows": [
+     [
+      "Transactie starten",
+      "`BEGIN;`",
+      "`START TRANSACTION;`",
+      "`BEGIN;`"
+     ],
+     [
+      "DDL binnen een transactie",
+      "Wordt mee teruggedraaid",
+      "Impliciete commit, niet terug te draaien",
+      "Wordt mee teruggedraaid"
+     ],
+     [
+      "RETURNING",
+      "Ja",
+      "Alleen MariaDB (deels)",
+      "3.35.0 en nieuwer"
+     ],
+     [
+      "Ingebouwde vangrail",
+      "statement_timeout, default_transaction_read_only",
+      "sql_safe_updates",
+      "Back-upbestand vóór het schrijven"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Stap 5: bekijk de wijziging vooraf in DB Editor",
+   "paragraphs": [
+    "In DB Editor krijgt elke verbinding een omgevingslabel: Ontwikkeling, Staging of Productie. Productieverbindingen krijgen een rode rand en openen alleen-lezen, zodat je zonder risico kunt bladeren, filteren en SELECT-query's kunt uitvoeren. Moet je echt gegevens corrigeren, zet dan alleen-lezen uit in de verbindingsinstellingen, voer de wijziging door en zet het daarna weer aan.",
+    "Je bewerkt cellen, voegt rijen toe of verwijdert rijen direct in de tabel. Voordat er iets wordt opgeslagen, toont een overzicht elke wijziging samen met de gegenereerde SQL, en alles draait in één transactie. Mislukt één statement, dan verandert er niets. Bewerken in de tabel vereist een primaire sleutel, want zonder kan de app een rij niet veilig identificeren; views kun je ook niet bewerken, open dan de onderliggende tabel. Voor bulkwijzigingen gebruik je de SQL-editor met parameters zoals :klant, en bekijk je eerst het queryplan.",
+    "SSH-tunnels naar privéservers, onbeperkt verbindingen en resultaten bewaren als CSV-, JSON- of SQL-bestand (handig voor een snelle momentopname vooraf van de betrokken rijen) horen bij DB Editor Pro. Is je database alleen via een bastion host bereikbaar, lees dan de [gids over SSH-tunnels](guide:ssh-tunnel-database)."
+   ]
+  },
+  {
+   "h2": "De checklist",
+   "paragraphs": [
+    "Loop deze tien punten na vóór elke handmatige wijziging in productie:"
+   ],
+   "list": [
+    "Is dit de juiste verbinding? Controleer het omgevingslabel en de host.",
+    "Is er een verse back-up of een kopie van de betrokken rijen?",
+    "Heb je het statement getest op staging of een lokale kopie?",
+    "Gebruikt de WHERE-clausule een primaire sleutel of een andere precieze voorwaarde?",
+    "Gaf een SELECT met dezelfde WHERE het verwachte aantal rijen?",
+    "Staat de wijziging tussen BEGIN en COMMIT, en vermijdt ze DDL op MySQL?",
+    "Komt het aantal geraakte rijen overeen met de SELECT?",
+    "Is de transactie kort, zodat er geen andere schrijfacties blijven wachten?",
+    "Staat de verbinding daarna weer op alleen-lezen?",
+    "Heb je genoteerd wat je hebt gewijzigd en waarom, bijvoorbeeld in het ticket?"
+   ]
+  },
+  {
+   "h2": "Als het toch misging",
+   "paragraphs": [
+    "Staat de transactie nog open, dan is ROLLBACK genoeg. Na een COMMIT zet je de betrokken rijen terug uit je back-uptabel met een UPDATE die op de primaire sleutel joint, of zet je de dump terug in een aparte database en kopieer je de rijen terug. Bij managed diensten kan point-in-time recovery de toestand van een minuut vóór de fout terughalen, meestal als nieuwe instance.",
+    "Laat het je team vroeg weten, ook als je het al hebt opgelost. Wil je de gebruikte syntaxis opfrissen, kijk dan in de [SQL-cheatsheet](guide:sql-cheat-sheet), en om de gevolgen daarna in de gaten te houden, stel je een [widget met databasecijfers](guide:database-monitoring-widget) in."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wat is de veiligste manier om een productiedatabase bij te werken?",
+   "a": "Maak eerst een back-up, tel de rijen met een SELECT met dezelfde WHERE-clausule, voer dan de UPDATE uit binnen een transactie en COMMIT alleen als het aantal geraakte rijen klopt. In DB Editor zijn productieverbindingen standaard alleen-lezen en toont elke bewerking een voorbeeld met de gegenereerde SQL."
+  },
+  {
+   "q": "Kan ik een UPDATE zonder transactie ongedaan maken?",
+   "a": "Niet direct. In autocommit-modus wordt de wijziging meteen opgeslagen. Je hebt dan een back-up nodig, een kopie van de betrokken rijen of point-in-time recovery van je provider. Daarom open je vóór elke handmatige wijziging een transactie."
+  },
+  {
+   "q": "Draait ROLLBACK een ALTER TABLE terug?",
+   "a": "In PostgreSQL en SQLite wel, omdat schemawijzigingen daar transactioneel zijn. In MySQL en MariaDB committen ALTER TABLE, DROP TABLE en vergelijkbare statements de transactie impliciet en zijn ze niet terug te draaien."
+  },
+  {
+   "q": "Hoe maak ik een gebruiker met alleen leesrechten in PostgreSQL?",
+   "a": "Maak een loginrol, geef CONNECT op de database, USAGE op het schema en SELECT op alle tabellen, en voeg ALTER DEFAULT PRIVILEGES toe zodat ook toekomstige tabellen meetellen. Sinds PostgreSQL 14 kun je ook de vooraf gedefinieerde rol pg_read_all_data toekennen."
+  },
+  {
+   "q": "Wat doet sql_safe_updates in MySQL?",
+   "a": "Met SET SESSION sql_safe_updates = 1 weigert MySQL UPDATE- en DELETE-statements die geen sleutelkolom in de WHERE-clausule en geen LIMIT hebben. Zo vang je de klassieke vergeten WHERE af."
+  },
+  {
+   "q": "Waarom kan ik een tabel in DB Editor niet bewerken?",
+   "a": "Ofwel is de verbinding alleen-lezen (de standaard voor productie), ofwel is het object een view, ofwel heeft de tabel geen primaire sleutel. Zonder primaire sleutel zijn rijen niet veilig te identificeren, dus biedt de app geen bewerking in de tabel aan. Je kunt gegevens nog wel met SQL in de editor wijzigen."
+  }
+ ]
+}

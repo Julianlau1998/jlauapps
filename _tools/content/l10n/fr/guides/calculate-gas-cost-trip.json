@@ -1,0 +1,138 @@
+{
+ "source": "calculate-gas-cost-trip",
+ "app": "gas-cost-calculator",
+ "slug": "calculer-cout-carburant-trajet",
+ "title": "Coût en carburant d’un trajet : formule et exemples",
+ "description": "Comment calculer le coût en carburant d’un trajet : km ÷ 100 × L/100 km × prix du litre, aller-retour, exemples chiffrés et erreurs qui faussent l’estimation.",
+ "h1": "Comment calculer le coût en carburant d’un trajet",
+ "intro": "Pour calculer le coût en carburant d’un trajet, divisez la distance par 100, multipliez par la consommation de votre voiture en L/100 km, puis par le prix du litre : km ÷ 100 × L/100 km × prix du litre. Un Paris-Lyon de 465 km dans une voiture qui consomme 6,5 L/100 km, avec un carburant à 1,90 € le litre, coûte 465 ÷ 100 × 6,5 × 1,90 = 57,43 €, soit 114,86 € aller-retour.\n\nVous pouvez le faire sur papier en une minute, ou saisir les trois chiffres dans Calcul Coût Carburant & Trajet sur votre iPhone et voir aussi le coût au kilomètre et ce que paie chaque passager. Voici la formule, des exemples chiffrés, une version pour voiture électrique et les erreurs qui rendent la plupart des estimations trop basses.",
+ "sections": [
+  {
+   "h2": "La formule en L/100 km",
+   "paragraphs": [
+    "En France, la consommation s’exprime en litres aux 100 kilomètres : plus le chiffre est bas, plus la voiture est sobre. La distance divisée par 100 et multipliée par la consommation vous donne les litres nécessaires. Multipliez par le prix du litre et vous avez le coût.",
+    "Pour le coût au kilomètre, multipliez le prix du litre par la consommation et divisez par 100 : 1,90 € × 6,5 ÷ 100 = environ 12 centimes par kilomètre. Ce chiffre est pratique pour comparer des voitures ou estimer de tête n’importe quelle distance."
+   ],
+   "code": "litres = km ÷ 100 × L/100 km\ncoût   = litres × prix du litre\ncoût au km = prix du litre × L/100 km ÷ 100"
+  },
+  {
+   "h2": "Avec des miles et des mpg",
+   "paragraphs": [
+    "Si vous roulez avec une voiture de location aux États-Unis ou au Royaume-Uni, la consommation est donnée en miles par gallon (mpg). Divisez les miles par les mpg pour obtenir les gallons, puis multipliez par le prix du gallon. Attention : un gallon américain fait 3,785 litres, un gallon britannique 4,546 litres, et au Royaume-Uni le carburant est vendu au litre. Pour convertir, L/100 km = 235,21 ÷ mpg US."
+   ],
+   "code": "gallons = miles ÷ mpg\ncoût    = gallons × prix du gallon"
+  },
+  {
+   "h2": "Exemples chiffrés",
+   "paragraphs": [
+    "Les prix ci-dessous sont des valeurs d’exemple arrondies, proches des prix moyens à la pompe en France fin 2026. Mettez le prix que vous payez à votre station."
+   ],
+   "table": {
+    "head": [
+     "Trajet",
+     "Consommation",
+     "Prix du litre",
+     "Litres",
+     "Coût"
+    ],
+    "rows": [
+     [
+      "Domicile-travail de 25 km (aller)",
+      "6 L/100 km",
+      "1,90 €",
+      "1,5",
+      "2,85 €"
+     ],
+     [
+      "Sortie de 160 km",
+      "5,5 L/100 km",
+      "1,90 €",
+      "8,8",
+      "16,72 €"
+     ],
+     [
+      "Week-end de 500 km",
+      "6,5 L/100 km",
+      "1,95 €",
+      "32,5",
+      "63,38 €"
+     ],
+     [
+      "Road trip de 1 600 km",
+      "8 L/100 km",
+      "1,95 €",
+      "128",
+      "249,60 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Aller-retour, passagers et frais en plus",
+   "paragraphs": [
+    "Pour un aller-retour, doublez la distance avant le calcul, ou doublez le résultat. Ça paraît évident, mais beaucoup de budgets de voyage ne comptent que l’aller.",
+    "Le carburant est rarement le seul coût d’un trajet. Ajoutez les péages, le stationnement et les traversées en ferry au total. Si des amis vous accompagnent, divisez le total par le nombre de personnes, ou lisez notre guide pour [partager équitablement les frais d’essence](guide:split-gas-money) pour d’autres façons de répartir."
+   ]
+  },
+  {
+   "h2": "Voitures électriques",
+   "paragraphs": [
+    "La même logique vaut pour une voiture électrique. À la place des L/100 km, vous utilisez la consommation en kWh aux 100 km, et à la place du prix du litre, le prix du kWh. Un trajet de 400 km à 18 kWh/100 km avec une électricité à 0,20 € le kWh (valeur d’exemple) consomme 72 kWh et coûte 14,40 €. Les bornes de recharge rapide sur autoroute coûtent en général plus cher au kWh que la recharge à domicile : prenez le prix que vous payez réellement pendant le trajet."
+   ],
+   "code": "coût = km ÷ 100 × kWh/100 km × prix du kWh"
+  },
+  {
+   "h2": "Les erreurs qui rendent l’estimation trop basse",
+   "paragraphs": [
+    "La plupart des estimations de coût de trajet sont inférieures à la facture réelle. Les raisons habituelles :"
+   ],
+   "list": [
+    "Utiliser la consommation officielle WLTP au lieu de votre consommation réelle. Votre propre chiffre mesuré sur quelques pleins est plus précis ; voyez [comment calculer sa consommation de carburant](guide:calculate-fuel-consumption).",
+    "Mélanger des L/100 km et des mpg, ou des gallons américains et britanniques, dans le même calcul.",
+    "Oublier le retour, les détours ou les kilomètres faits sur place.",
+    "Ignorer les conditions : 130 km/h sur autoroute, un coffre de toit, une voiture chargée, le froid et la climatisation augmentent la consommation.",
+    "Oublier les péages et le stationnement, qui peuvent coûter plus que le carburant sur les petits trajets en ville."
+   ]
+  },
+  {
+   "h2": "Le calcul avec Calcul Coût Carburant & Trajet",
+   "paragraphs": [
+    "Calcul Coût Carburant & Trajet calcule pendant que vous tapez : distance, consommation (en L/100 km ou en mpg) et prix du carburant donnent le total, le coût au kilomètre et la part de chacun. Activez l’aller-retour, ajoutez péages et stationnement, et indiquez le nombre de passagers. Si vous ne connaissez pas la distance, saisissez le départ et l’arrivée : Apple Plans trouve les itinéraires, que vous comparez par distance, durée, péages et coût.",
+    "L’app fonctionne aussi pour le diesel, le GPL et les voitures électriques (kWh/100 km), et le mode Budget montre jusqu’où vous allez avec une somme donnée, par exemple 50 €. Si vous notez vos pleins, l’app mesure votre consommation réelle d’un plein complet à l’autre, et vous l’utilisez dans le calculateur en un geste. Pour les trajets quotidiens, la vue domicile-travail montre ce que coûte votre trajet par jour, semaine, mois et année.",
+    "L’absence de publicité, les voyages par étapes, le coût total au km avec pneus, assurance et décote, et l’export CSV font partie de Coût Carburant Pro."
+   ]
+  },
+  {
+   "h2": "En résumé",
+   "paragraphs": [
+    "Coût du trajet = km ÷ 100 × L/100 km × prix du litre. Utilisez votre consommation réelle, comptez le retour, ajoutez péages et stationnement, et votre estimation sera proche de ce que vous paierez vraiment. Si vous allez au travail en voiture chaque jour, le coût grimpe vite ; si vous optez pour les frais réels dans votre déclaration de revenus, le barème kilométrique fiscal en reprend une partie."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment calculer le coût en carburant d’un trajet ?",
+   "a": "Divisez la distance par 100, multipliez par la consommation en L/100 km pour obtenir les litres, puis par le prix du litre. 465 km ÷ 100 × 6,5 × 1,90 € = 57,43 €. Calcul Coût Carburant & Trajet le calcule pendant que vous tapez et ajoute péages, stationnement et coût par personne."
+  },
+  {
+   "q": "Comment calculer le coût au kilomètre ?",
+   "a": "Multipliez le prix du litre par la consommation et divisez par 100. À 1,90 € le litre et 6,5 L/100 km, le carburant coûte environ 12 centimes par kilomètre. Ce chiffre ne comprend que le carburant, pas l’assurance, les pneus ni la décote."
+  },
+  {
+   "q": "Comment calculer avec des miles et des mpg ?",
+   "a": "Divisez les miles par les mpg pour obtenir les gallons, puis multipliez par le prix du gallon. Pour convertir des mpg américains en L/100 km, divisez 235,21 par la valeur."
+  },
+  {
+   "q": "Faut-il utiliser la consommation officielle ou la mienne ?",
+   "a": "La vôtre, si vous l’avez. La consommation WLTP est mesurée en conditions de test standard et est souvent plus basse que ce que vous obtenez sur autoroute ou en hiver. Mesurez-la sur quelques pleins complets."
+  },
+  {
+   "q": "Comment calculer le coût de recharge d’une voiture électrique pour un trajet ?",
+   "a": "Multipliez la distance par la consommation en kWh aux 100 km, divisez par 100 et multipliez par le prix du kWh. 400 km à 18 kWh/100 km font 72 kWh ; à 0,20 € le kWh, cela fait 14,40 €."
+  },
+  {
+   "q": "Faut-il doubler la distance pour un aller-retour ?",
+   "a": "Oui. La formule donne le coût de la distance saisie : pour l’aller et le retour, doublez les kilomètres ou le résultat. Dans Calcul Coût Carburant & Trajet, vous activez simplement l’aller-retour."
+  }
+ ]
+}

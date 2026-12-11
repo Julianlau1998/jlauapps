@@ -1,0 +1,146 @@
+{
+ "source": "run-python-on-iphone",
+ "app": "python-editor",
+ "slug": "ejecutar-python-iphone",
+ "title": "Ejecutar Python en iPhone y iPad (gratis y sin conexión)",
+ "description": "Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.",
+ "h1": "Cómo ejecutar Python en iPhone y iPad (sin conexión)",
+ "intro": "Para ejecutar Python en un iPhone o un iPad, usa una app que traiga su propio intérprete de Python, como Python Editor. Escribe un script, ejecútalo con un toque y la salida aparece en una consola. Funciona sin conexión y no cuesta nada. Lo que no puedes es instalar Python en todo el sistema de iOS como harías en un ordenador.\n\nCon una app así puedes escribir y ejecutar código real de Python 3 en un iPhone o un iPad, en el tren, en clase o en cualquier sitio sin wifi.\n\nEsta guía te explica cómo funciona, recorre un primer script con input(), lee datos de un archivo y dibuja una gráfica con numpy y matplotlib.",
+ "sections": [
+  {
+   "h2": "Ejecuta tu primer script de Python en 3 pasos",
+   "list": [
+    "Paso 1: instala Python Editor. Ejecutar Python es gratis y no necesita cuenta.",
+    "Paso 2: crea un archivo nuevo, o abre uno de los 20 ejemplos incluidos, y escribe print(\"Hola\").",
+    "Paso 3: ejecútalo con un toque. La salida aparece en la consola; si hay un error, ves el número de línea y una pista."
+   ]
+  },
+  {
+   "h2": "Cómo se ejecuta Python en un iPhone",
+   "paragraphs": [
+    "Las apps pueden traer su propio intérprete de Python. Cuando se ejecuta en el propio dispositivo, tu código no necesita ningún servidor y tampoco necesitas conexión para ejecutarlo.",
+    "Python Editor funciona así: Python 3 se ejecuta directamente en la app, también sin conexión y sin cuenta. print() e input() funcionan en una consola como la de un terminal, y los errores vienen con su número de línea y una pista en palabras sencillas sobre qué salió mal."
+   ]
+  },
+  {
+   "h2": "Tu primer script con input()",
+   "paragraphs": [
+    "Los programas interactivos son la mejor forma de empezar. Este te pide tu nombre y unas cuantas notas e imprime la media. Deja la entrada vacía para terminar. Escribe los decimales con punto (7.5), porque float() no entiende la coma."
+   ],
+   "code": "name = input(\"Tu nombre: \")\nscores = []\n\nwhile True:\n    entry = input(\"Nota (vacío para terminar): \")\n    if entry == \"\":\n        break\n    scores.append(float(entry))\n\nif scores:\n    average = sum(scores) / len(scores)\n    print(f\"{name}, tu media es {average:.1f}\")\nelse:\n    print(\"No has introducido ninguna nota.\")",
+   "list": [
+    "input() siempre devuelve texto, así que float(entry) lo convierte en número.",
+    "El bucle while True se repite hasta llegar a break.",
+    "El f-string con :.1f imprime un decimal."
+   ]
+  },
+  {
+   "h2": "Leer archivos de tu proyecto",
+   "paragraphs": [
+    "Los programas reales suelen trabajar con datos. Pon un archivo llamado data.csv junto a tu script, con una línea de cabecera name,points seguida de una fila por persona, como Ada,42. El módulo csv de la biblioteca estándar lo lee en diccionarios."
+   ],
+   "code": "import csv\n\nwith open(\"data.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\nfor row in rows:\n    print(row[\"name\"], row[\"points\"])\n\nbest = max(rows, key=lambda row: int(row[\"points\"]))\nprint(\"Mejor puntuación:\", best[\"name\"])",
+   "list": [
+    "En Python Editor, cada carpeta es un proyecto con lista de archivos y pestañas.",
+    "Tu programa lee archivos como data.csv de su propia carpeta y puede importar tus propios módulos.",
+    "Puedes abrir carpetas de la app Archivos y de iCloud Drive justo donde están."
+   ]
+  },
+  {
+   "h2": "Qué bibliotecas hay disponibles",
+   "paragraphs": [
+    "Tienes toda la biblioteca estándar: math, random, csv, json, datetime, collections, re y el resto. Además, Python Editor incluye numpy y matplotlib, así que puedes calcular con arrays y dibujar gráficas sin conexión. Otros paquetes como pandas, scipy o sympy se descargan la primera vez que los importas. Esa vez necesitas conexión a internet.",
+    "No todos los paquetes de PyPI funcionan en un móvil. Las bibliotecas que necesitan una ventana de escritorio, acceso al hardware o un servidor en marcha no suelen ser una opción."
+   ]
+  },
+  {
+   "h2": "numpy y matplotlib en el iPad",
+   "paragraphs": [
+    "Este script calcula el seno y el coseno de 200 puntos y dibuja las dos curvas. En Python Editor, la gráfica aparece directamente en la consola. Si quieres explicar cada paso junto a su gráfica, prueba un [notebook de Jupyter en el iPad](guide:jupyter-notebook-on-ipad)."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2 * np.pi, 200)\nplt.plot(x, np.sin(x), label=\"sin(x)\")\nplt.plot(x, np.cos(x), label=\"cos(x)\")\nplt.legend()\nplt.title(\"Seno y coseno\")\nplt.show()"
+  },
+  {
+   "h2": "Entender los mensajes de error",
+   "paragraphs": [
+    "Cuando algo falla, Python imprime un traceback. Léelo desde abajo: la última línea indica el tipo de error y qué ha pasado, y las de encima muestran dónde. Estos son los que más vas a ver al empezar:"
+   ],
+   "table": {
+    "head": [
+     "Error",
+     "Suele significar"
+    ],
+    "rows": [
+     [
+      "SyntaxError",
+      "Faltan dos puntos, un paréntesis o unas comillas"
+     ],
+     [
+      "IndentationError",
+      "Las líneas de un bloque no tienen una sangría coherente"
+     ],
+     [
+      "NameError",
+      "Una errata en un nombre o una variable usada antes de darle valor"
+     ],
+     [
+      "ValueError",
+      "Por ejemplo float(\"abc\"), un texto que no es un número"
+     ],
+     [
+      "FileNotFoundError",
+      "El archivo no está en la carpeta donde crees"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Consejos para escribir Python en una pantalla táctil",
+   "paragraphs": [
+    "La sangría forma parte de la sintaxis de Python, y por eso un buen editor es importante en un móvil. Python Editor sangra automáticamente después de los dos puntos, cierra paréntesis y comillas, y tiene una barra sobre el teclado con Tab, símbolos y bloques como if, for, def y class. Con un teclado físico en el iPad también funcionan los atajos de teclado. Si un error te atasca, la guía de [errores de Python explicados](guide:python-errors-explained) te ayuda a leerlo."
+   ]
+  },
+  {
+   "h2": "Pequeños proyectos para practicar",
+   "paragraphs": [
+    "La forma más rápida de aprender es crear programas pequeños que de verdad quieras usar. Las sesiones cortas en el móvil van muy bien para eso: escribe unas líneas, ejecútalas, arregla el siguiente error. Python Editor trae 20 ejemplos para empezar, entre ellos adivina el número, piedra, papel o tijera, números primos y un quiz desde JSON. Cada uno se convierte en un archivo propio que puedes modificar. Si te gusta dibujar, empieza con estos [ejemplos de Python turtle](guide:python-turtle-examples). Algunas ideas más:"
+   ],
+   "list": [
+    "Una calculadora para dividir la cuenta del restaurante que pida el total y el número de personas",
+    "Un entrenador de vocabulario que elija palabras al azar con el módulo random",
+    "Una cuenta atrás para tus próximas vacaciones con el módulo datetime",
+    "Un pequeño script de estadísticas para tus propios datos en CSV"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo ejecuto un script de Python en mi iPhone?",
+   "a": "Instala una app con su propio intérprete de Python, como Python Editor, abre o escribe un archivo .py y ejecútalo con un toque. La salida aparece en una consola, también sin conexión."
+  },
+  {
+   "q": "¿Puedo ejecutar Python en el iPhone sin internet?",
+   "a": "Sí. Python Editor ejecuta Python 3 en el propio dispositivo, con la biblioteca estándar, numpy y matplotlib. Solo los paquetes adicionales como pandas necesitan conexión una vez, cuando se descargan con el primer import."
+  },
+  {
+   "q": "¿Puedo instalar Python en el iPhone?",
+   "a": "No como un programa para todo el sistema como en un ordenador, porque iOS no lo permite. En su lugar, las apps traen su propio intérprete. Python Editor incluye Python 3 con su biblioteca estándar, numpy y matplotlib."
+  },
+  {
+   "q": "¿Puedo usar pandas en el iPad?",
+   "a": "En Python Editor, pandas se descarga la primera vez que tu programa lo importa. A partir de ahí puedes usarlo como en un ordenador."
+  },
+  {
+   "q": "¿Necesito pip para instalar paquetes?",
+   "a": "No. En Python Editor, paquetes como pandas, scipy o sympy se descargan automáticamente la primera vez que tu programa los importa. No todos los paquetes de PyPI están disponibles, sobre todo los que necesitan una ventana de escritorio o acceso al hardware."
+  },
+  {
+   "q": "¿input() funciona en el iPhone?",
+   "a": "Sí. En Python Editor, input() te pide la respuesta en la consola, igual que en un terminal en un ordenador."
+  },
+  {
+   "q": "¿Python Editor es gratis?",
+   "a": "Sí. Ejecutar Python, los paquetes, los notebooks, los ejemplos y todo lo necesario para aprender es gratis. Pro añade funciones de comodidad como un asistente de IA, sincronización con iCloud y sin anuncios, con una suscripción mensual o anual."
+  }
+ ]
+}

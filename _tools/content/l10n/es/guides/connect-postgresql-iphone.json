@@ -1,0 +1,178 @@
+{
+ "source": "connect-postgresql-iphone",
+ "app": "dbeditor",
+ "slug": "conectar-postgresql-iphone",
+ "title": "Conectar a PostgreSQL desde el iPhone: Neon, RDS, servidor",
+ "description": "Conéctate a PostgreSQL desde iPhone o iPad: formato de la URL, sslmode, cortafuegos y listas de IP para Neon, AWS RDS y tu propio servidor, y errores típicos.",
+ "h1": "Cómo conectarte a una base de datos PostgreSQL desde tu iPhone",
+ "intro": "Para conectarte a PostgreSQL desde un iPhone necesitas una app cliente de Postgres y cinco datos: host, puerto (normalmente 5432), base de datos, usuario y contraseña, que a menudo van juntos en una URL como postgresql://usuario:contraseña@host:5432/basededatos?sslmode=require. El servidor tiene que ser accesible desde internet, así que su cortafuegos o lista de IP permitidas debe dejar pasar a tu móvil, y la conexión debería usar TLS.\n\nDB Editor: Base de datos SQL acepta la URL completa de un solo pegado y tiene plantillas para Neon, AWS RDS, Supabase, PlanetScale, Railway y DigitalOcean. Esta guía explica la URL, los valores de sslmode, qué abrir en el cortafuegos para Neon, RDS y tu propio servidor, y qué significan los mensajes de error habituales, a diciembre de 2026.",
+ "sections": [
+  {
+   "h2": "La URL de conexión de PostgreSQL",
+   "paragraphs": [
+    "La propia biblioteca cliente de PostgreSQL define la URL como postgresql://[usuario[:contraseña]@][host][:puerto][/basededatos][?parámetro=valor&…]. postgres:// también vale. Si la contraseña contiene caracteres como @, : o /, hay que codificarlos con porcentaje; nuestra guía sobre la [cadena de conexión a base de datos](guide:database-connection-string) explica cómo. Ejemplos típicos:"
+   ],
+   "code": "postgresql://user:password@host:5432/database?sslmode=require\n\n# Neon (con pooling)\npostgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require\n\n# AWS RDS\npostgresql://postgres:secret@mydb.abc123xyz.eu-central-1.rds.amazonaws.com:5432/postgres?sslmode=require\n\n# Tu propio servidor\npostgresql://app:secret@db.example.com:5432/shop?sslmode=require"
+  },
+  {
+   "h2": "sslmode: qué valor usar",
+   "paragraphs": [
+    "sslmode decide si la conexión va cifrada y si se comprueba el certificado del servidor. El valor por defecto en libpq es prefer, que intenta usar TLS pero, si no puede, pasa sin avisar a una conexión sin cifrar. A través de internet, usa require o algo más estricto."
+   ],
+   "table": {
+    "head": [
+     "sslmode",
+     "Cifrado",
+     "Certificado comprobado",
+     "Úsalo para"
+    ],
+    "rows": [
+     [
+      "`disable`",
+      "No",
+      "No",
+      "Solo pruebas en local"
+     ],
+     [
+      "`prefer`",
+      "Si el servidor lo ofrece",
+      "No",
+      "Evítalo en internet"
+     ],
+     [
+      "`require`",
+      "Sí",
+      "No",
+      "El mínimo habitual"
+     ],
+     [
+      "`verify-ca`",
+      "Sí",
+      "Solo el emisor",
+      "Cuando el nombre de host no coincide"
+     ],
+     [
+      "`verify-full`",
+      "Sí",
+      "Emisor y nombre de host",
+      "La opción más segura"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Certificados para verify-full",
+   "paragraphs": [
+    "Para verificar, el cliente necesita la autoridad de certificación que firmó el certificado del servidor. Neon usa certificados de confianza pública. AWS RDS y Supabase usan sus propias CA: para RDS, descarga el paquete global de certificados de AWS; para Supabase, el certificado de los ajustes de base de datos de tu proyecto. En DB Editor, al pegar una URL con sslmode=require se elige «Solo cifrar», con verify-ca o verify-full se elige «Verificar certificado», y puedes pegar un certificado raíz en formato PEM para los proveedores con CA propia."
+   ]
+  },
+  {
+   "h2": "Neon",
+   "paragraphs": [
+    "En la consola de Neon, haz clic en Connect, elige rama, base de datos y rol, y copia la cadena. El host empieza por ep-; con el connection pooling activado contiene -pooler, lo cual está bien para una app cliente. Neon exige TLS en todas las conexiones y sus cadenas incluyen sslmode=require y channel_binding=require; pega la URL tal cual. Por defecto, y siempre en el plan gratuito, el compute se suspende tras 5 minutos sin actividad y se reactiva en unos cientos de milisegundos con la siguiente consulta, así que la primera conexión después de una pausa puede tardar un poco más."
+   ]
+  },
+  {
+   "h2": "AWS RDS",
+   "paragraphs": [
+    "El endpoint y el puerto están en la pestaña Connectivity & security de tu instancia, y el nombre del usuario maestro en Configuration. Antes de que un móvil pueda conectarse se tienen que cumplir dos cosas: la instancia está configurada como Publicly accessible y su grupo de seguridad tiene una regla de entrada para el puerto 5432 desde tu dirección IP. La dirección de tu móvil cambia entre wifi y datos móviles, así que una regla para una sola IP deja de funcionar enseguida; un túnel SSH a través de un servidor dentro de la VPC es la vía más estable. En RDS for PostgreSQL 15 y posteriores, rds.force_ssl está activado por defecto, así que se rechazan las conexiones sin cifrar."
+   ]
+  },
+  {
+   "h2": "Tu propio servidor",
+   "paragraphs": [
+    "Una instalación nueva de PostgreSQL suele escuchar solo en localhost. Tres sitios deciden si entras o no: listen_addresses en postgresql.conf, una línea que encaje en pg_hba.conf y tu cortafuegos, que debe permitir el puerto 5432. Reinicia PostgreSQL después de cambiar listen_addresses o ssl; para pg_hba.conf basta con recargar."
+   ],
+   "code": "# postgresql.conf\nlisten_addresses = '*'\nssl = on\n\n# pg_hba.conf: solo TLS, solo esta dirección, contraseña con SCRAM\n# TYPE    DATABASE  USER  ADDRESS          METHOD\nhostssl   shop      app   203.0.113.7/32   scram-sha-256",
+   "list": [
+    "Limita la dirección todo lo que puedas. 0.0.0.0/0 abre el puerto a todo internet.",
+    "Más seguro todavía: deja Postgres en localhost y accede a él mediante un [túnel SSH](guide:ssh-tunnel-database), así solo queda abierto el puerto 22."
+   ]
+  },
+  {
+   "h2": "Errores comunes y qué significan",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Causa habitual",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "could not translate host name",
+      "Errata en el host o sin DNS",
+      "Vuelve a copiar el host; revisa la red"
+     ],
+     [
+      "Connection refused",
+      "Nada escucha en ese puerto",
+      "Revisa el puerto, listen_addresses y que el servidor esté en marcha"
+     ],
+     [
+      "timeout",
+      "El cortafuegos o el grupo de seguridad descarta el tráfico",
+      "Permite tu IP o usa un túnel SSH"
+     ],
+     [
+      "no pg_hba.conf entry for host … SSL off",
+      "TLS está desactivado, pero el servidor lo exige",
+      "Pon sslmode=require"
+     ],
+     [
+      "no pg_hba.conf entry for host …",
+      "Tu IP, usuario o base de datos no están permitidos",
+      "Añade una línea hostssl y recarga"
+     ],
+     [
+      "password authentication failed for user",
+      "Usuario o contraseña incorrectos",
+      "Revisa ambos; codifica con porcentaje los caracteres especiales"
+     ],
+     [
+      "database … does not exist",
+      "Nombre de base de datos incorrecto",
+      "Usa el nombre que da el proveedor, p. ej. neondb o postgres"
+     ],
+     [
+      "too many clients already",
+      "Límite de conexiones alcanzado",
+      "Usa el pooler del proveedor"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Conectarte en DB Editor",
+   "paragraphs": [
+    "Crea una conexión nueva, elige una plantilla de la nube o «Conexión desde URL» y pega tu cadena. DB Editor lee host, puerto, usuario, contraseña, base de datos y sslmode, guarda la contraseña en el Llavero y te deja elegir dónde se guarda: Llavero de iCloud, solo en este dispositivo o Face ID en cada conexión. Pon el entorno en producción para tu base de datos real y DB Editor la abrirá en solo lectura con un marco rojo. Toca «Probar conexión» para ver un mensaje claro si algo falla.",
+    "Una vez conectado, recorres las tablas, ejecutas SQL con sugerencias y planes de ejecución, editas filas viendo antes el SQL generado y consultas el diagrama ER. Los túneles SSH con claves, las conexiones ilimitadas, los gráficos y paneles, la exportación de resultados y la sincronización con iCloud forman parte de DB Editor Pro. ¿Usas Supabase? Lee nuestra [guía de Supabase](guide:supabase-on-iphone) para los detalles del pooler. ¿Estás comparando apps? Mira la [comparativa de clientes SQL](guide:best-sql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo me conecto a PostgreSQL desde el iPhone?",
+   "a": "Instala un cliente de Postgres como DB Editor, pega tu URL de conexión (postgresql://usuario:contraseña@host:5432/basededatos?sslmode=require) o rellena los campos, y asegúrate de que el cortafuegos del servidor deja pasar a tu móvil."
+  },
+  {
+   "q": "¿Cuál es el puerto por defecto de PostgreSQL?",
+   "a": "El 5432. Algunos proveedores usan otros puertos, como el 25060 en DigitalOcean o un puerto de proxy propio en Railway, así que copia el puerto de tu proveedor."
+  },
+  {
+   "q": "¿Qué sslmode debo usar?",
+   "a": "Como mínimo require, que cifra la conexión. verify-full comprueba además el certificado y el nombre de host; para AWS RDS o Supabase necesitas su certificado de CA."
+  },
+  {
+   "q": "¿Por qué se agota el tiempo de mi conexión?",
+   "a": "Un timeout casi siempre significa que un cortafuegos o un grupo de seguridad descarta el tráfico. Permite tu dirección IP actual o conéctate a través de un túnel SSH."
+  },
+  {
+   "q": "¿Qué significa «no pg_hba.conf entry for host»?",
+   "a": "El servidor no tiene ninguna regla que permita tu dirección, usuario y base de datos. Si el mensaje termina en «SSL off», el servidor exige TLS: pon sslmode=require. Si no, añade una línea hostssl que encaje en pg_hba.conf."
+  },
+  {
+   "q": "¿Puedo usar Neon desde el iPhone?",
+   "a": "Sí. Copia la cadena del diálogo Connect de Neon y pégala en DB Editor. Tras unos minutos sin actividad el compute se suspende, así que la primera consulta puede tardar un poco más."
+  }
+ ]
+}

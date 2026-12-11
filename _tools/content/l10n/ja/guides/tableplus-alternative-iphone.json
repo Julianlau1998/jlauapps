@@ -1,0 +1,138 @@
+{
+ "source": "tableplus-alternative-iphone",
+ "app": "dbeditor",
+ "slug": "tableplus-alternative-iphone",
+ "title": "iPhone・iPadで使えるTablePlusの代替アプリ",
+ "description": "iPhoneでTablePlusの代わりを探しているなら。DB EditorはPostgreSQL、MySQL、MariaDB、SQLiteに接続でき、安全な編集、ER図、ウィジェットに対応しています。",
+ "h1": "iPhone、iPad、Macで使えるTablePlusの代替アプリ",
+ "intro": "PostgreSQL、MySQL、MariaDB、SQLiteを使っていて、本番環境を守り、スキーマを図で表示し、大事な数値をホーム画面に表示できるスマートフォンアプリが欲しいなら、DB Editor: SQLデータベースはTablePlusの代わりとして有力です。本番の接続は標準で読み取り専用で開き、保存前にすべての変更と生成されるSQLを表示し、iPhone、iPad、Macでアカウント登録なしで動きます。無料版では、接続2件まで閲覧、編集、SQLエディタが使えます。\n\nTablePlusは対応ドライバーがずっと多い優れたアプリなので、スマートフォンでSQL Server、Redis、Cassandraが必要ならTablePlusのほうが適しています。このガイドでは、2026年12月時点のApp Storeの説明をもとに両者を公平に比較し、接続の移行方法を紹介します。",
+ "sections": [
+  {
+   "h2": "TablePlusの得意なこと",
+   "paragraphs": [
+    "App Storeの説明によると、TablePlusのiOSアプリはMySQL、PostgreSQL、SQL Server、Cassandra、CockroachDB、Redisなどに対応し、SSHトンネル、TLS、高度なフィルタ、自動補完付きのクエリエディタ、変更を保存する前に生成されたSQLを確認する機能を備えています。",
+    "代わりを探す理由はたいてい別のところにあります。本番データベースをもっとしっかり守りたい、スマートフォンでER図を見たい、いくつかの数値をウィジェットやアラートで見守りたい、実際に使う4つのエンジンに絞ったアプリが欲しい、といったものです。"
+   ]
+  },
+  {
+   "h2": "DB EditorとTablePlusの比較",
+   "paragraphs": [
+    "TablePlusの内容はApp Storeの説明に基づいています。「リストに記載なし」は説明に記載がないという意味です。"
+   ],
+   "table": {
+    "head": [
+     "",
+     "DB Editor",
+     "TablePlus"
+    ],
+    "rows": [
+     [
+      "データベース",
+      "PostgreSQL、MySQL、MariaDB、SQLite",
+      "MySQL、PostgreSQL、SQL Server、Cassandra、CockroachDB、Redisなど"
+     ],
+     [
+      "接続URLの貼り付け",
+      "対応、6つのサービス用テンプレートあり",
+      "リストに記載なし"
+     ],
+     [
+      "保存前のSQL確認",
+      "対応、1つのトランザクションで実行",
+      "対応"
+     ],
+     [
+      "本番用の読み取り専用モード",
+      "対応、標準でオン",
+      "リストに記載なし"
+     ],
+     [
+      "ER図",
+      "対応",
+      "リストに記載なし"
+     ],
+     [
+      "ウィジェットとアラート",
+      "対応、1つ無料",
+      "リストに記載なし"
+     ],
+     [
+      "SSHトンネル",
+      "対応（Pro）",
+      "対応"
+     ],
+     [
+      "Mac",
+      "対応、同じアプリ",
+      "リストに記載なし"
+     ],
+     [
+      "アカウント",
+      "不要",
+      "リストに記載なし"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "DB Editorが代わりとしておすすめな理由",
+   "paragraphs": [
+    "まずは安全性。DB Editorでは、接続ごとに開発、ステージング、本番の環境があります。本番は赤い枠で表示され、オフにするまで読み取り専用なので、電車の中でうっかりタップしても顧客データが変わることはありません。編集するときは、すべての変更とDB Editorが実行するSQLを確認でき、すべてが1つのトランザクションで実行されます。1つでもステートメントが失敗すれば、何も変更されません。",
+    "すばやい設定。Supabase、Neon、PlanetScale、Railway、AWS RDS、DigitalOcean用のテンプレートがポートと暗号化を設定し、認証情報がどこにあるかを案内します。JDBCのURLを含め、接続URLをまるごと貼り付けることもでき、DB Editorがすべての項目を入力します。パスワードはキーチェーンに保存されます。",
+    "テーブルビューア以上の機能。ER図でテーブルとリレーションをひと目で把握できます。SQLエディタには、テーブルと列の入力候補、40以上のスニペット、:customerのようなパラメータ、履歴、実行計画があります。クエリをホーム画面のウィジェットとして、または値がしきい値を超えたときのアラートとして動かせます。",
+    "接続数の無制限、SSHトンネル、ウィジェットとアラートの追加、グラフとダッシュボード、ER図の書き出し、CSVの読み込み、独自のスニペット、結果の書き出し、iCloud同期、広告の非表示は、サブスクリプションのDB Editor Proに含まれます。"
+   ]
+  },
+  {
+   "h2": "TablePlusのほうが向いている場合",
+   "paragraphs": [
+    "PostgreSQL、MySQL、MariaDB、SQLite以外に、SQL Server、Cassandra、Redisなどのエンジンが必要なら、TablePlusのほうが適しています。すでにTablePlusを使っていて、ツールを1つにまとめたい場合も同様です。"
+   ]
+  },
+  {
+   "h2": "DB Editorに接続を移す",
+   "paragraphs": [
+    "TablePlusからの読み込み機能はありませんが、接続の移行は1分ほどで終わります。"
+   ],
+   "list": [
+    "接続URLをコピーします。SupabaseやNeonの「Connect」ダイアログのように、たいていのサービスで表示されます。個別の項目しかない場合は、[接続文字列のガイド](guide:database-connection-string)のとおりにURLを組み立てます。",
+    "DB Editorで新しい接続を作成し、「URLから接続」を選んで貼り付けます。ホスト、ポート、ユーザー、データベースを確認します。",
+    "暗号化を選びます。標準は「暗号化のみ」です。「証明書を検証」はサーバー証明書も検証し、サービスによってはCA証明書の貼り付けが必要です。",
+    "環境を設定します。本番データベースには「本番」を選び、読み取り専用で開くようにします。",
+    "「接続をテスト」をタップして保存します。"
+   ]
+  },
+  {
+   "h2": "接続できないときは",
+   "paragraphs": [
+    "エラーのほとんどはアプリではなくネットワークが原因です。オフィスのIPしか許可していないファイアウォール、外部から接続できないデータベース、IPv6が必要なSupabaseのダイレクト接続のホストなどです。よくあるメッセージと対処法は[iPhoneでPostgreSQLを使う](guide:connect-postgresql-iphone)と[iPhoneでMySQLを使う](guide:mysql-client-iphone)のガイドにまとめています。ほかの選択肢も見たいなら、[SQLクライアントの比較](guide:best-sql-client-iphone)をご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneで使えるTablePlusの代わりになるアプリは？",
+   "a": "PostgreSQL、MySQL、MariaDB、SQLiteなら、本番用の読み取り専用モード、ER図、ウィジェット、無料版を備えたDB Editorがおすすめです。SQL ServerやRedisが必要なら、TablePlusやSQLPro Studioのほうが多くのエンジンに対応しています。"
+  },
+  {
+   "q": "無料で使えるTablePlusの代替アプリはありますか？",
+   "a": "あります。DB Editorは広告付きで無料で使え、保存できる接続は2件まで、テーブルの閲覧、SQLプレビュー付きの編集、SQLエディタ、ER図が使えます。Proでは接続数の無制限、SSHトンネルなどが加わります。"
+  },
+  {
+   "q": "TablePlusの接続をDB Editorに読み込めますか？",
+   "a": "直接は読み込めません。各接続のURLを「URLから接続」でDB Editorに貼り付けるか、サービスのテンプレートを選んでホスト、ユーザー、パスワードを入力してください。"
+  },
+  {
+   "q": "DB EditorはSQL ServerやRedisに対応していますか？",
+   "a": "対応していません。DB EditorはPostgreSQL、MySQL、MariaDB、SQLiteに対応しています。ほかのエンジンには、TablePlusのようにドライバーの多いアプリが向いています。"
+  },
+  {
+   "q": "DB EditorはMacでも使えますか？",
+   "a": "使えます。同じアプリがiPhone、iPad、Macで動き、Macでは複数のウインドウ、キーボードショートカット、メニューバーでの指標表示に対応しています。Proでは接続情報がiCloudで同期されます。"
+  },
+  {
+   "q": "DB Editorは本番データベースに使っても安全ですか？",
+   "a": "本番の接続は赤で表示され標準で読み取り専用、編集は生成されるSQLを先に表示して1つのトランザクションで実行し、パスワードはキーチェーンに保存され、Face IDによるロックも使えます。"
+  }
+ ]
+}

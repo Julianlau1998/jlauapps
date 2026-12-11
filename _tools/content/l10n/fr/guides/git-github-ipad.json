@@ -1,0 +1,120 @@
+{
+ "source": "git-github-ipad",
+ "app": "code-editor",
+ "slug": "git-github-ipad-iphone",
+ "title": "Git sur iPad et iPhone : cloner, commit, push sur GitHub",
+ "description": "Utilisez Git et GitHub sur iPad et iPhone : cloner, commit, push et pull, branches et conflits de fusion, expliqués pour les débutants. Lancez-vous maintenant.",
+ "h1": "Git et GitHub sur iPad et iPhone : cloner, commit, push et fusionner",
+ "intro": "Git garde l’historique de votre code : chaque étape enregistrée, chaque essai sur une branche à part, et une copie sur GitHub que d’autres appareils et d’autres personnes peuvent récupérer. Pendant longtemps, il fallait pour cela un terminal sur un ordinateur. Aujourd’hui, le travail Git de tous les jours se fait aussi sur iPad ou iPhone.\n\nCe guide explique les bases de Git avec des mots simples (dépôt, commit, push et pull, branches, fusion et conflits) et déroule un flux de travail typique sur un appareil tactile, du clonage d’un dépôt à la fin d’une fusion.",
+ "sections": [
+  {
+   "h2": "Git en cinq minutes : le vocabulaire utile",
+   "paragraphs": [
+    "Git est un système de gestion de versions. Il ne stocke pas une copie de votre dossier à chaque enregistrement ; il stocke des instantanés que vous choisissez de créer, chacun avec un court message. GitHub est un site web qui héberge des dépôts Git : votre historique existe ainsi à un deuxième endroit, et d’autres personnes peuvent y travailler avec vous.",
+    "Voici les termes que vous croiserez partout :"
+   ],
+   "list": [
+    "Dépôt (repository, repo) : un dossier de projet suivi par Git, avec tout son historique.",
+    "Commit : un instantané de vos modifications avec un message comme « Ajoute le formulaire de contact ».",
+    "Remote / origin : la copie du dépôt sur un serveur ; origin est le nom habituel de celle depuis laquelle vous avez cloné.",
+    "Push (pousser) : envoyer vos nouveaux commits vers le dépôt distant. Pull (tirer) : récupérer les nouveaux commits du dépôt distant et les ajouter à votre copie.",
+    "Branche : une ligne de travail séparée, par exemple pour une nouvelle fonctionnalité, sans toucher à main.",
+    "Fusion (merge) : intégrer les commits d’une branche dans une autre.",
+    "Conflit : les deux côtés ont modifié les mêmes lignes différemment, et Git ne peut pas décider quelle version est la bonne.",
+    ".gitignore : une liste de fichiers que Git doit ignorer, comme les résultats de build ou les fichiers système."
+   ]
+  },
+  {
+   "h2": "Git sur iPad et iPhone : ce qui est possible",
+   "paragraphs": [
+    "iOS n’a pas de terminal : impossible d’installer l’outil en ligne de commande git. Il vous faut plutôt une app avec Git intégré. Code Editor inclut libgit2, la bibliothèque Git utilisée par de nombreux outils de bureau : cloner, faire des commits, créer des branches, fusionner, pousser et tirer, tout se passe sur l’appareil (Git et GitHub font partie de Code Editor Pro).",
+    "Une limite à connaître : Code Editor communique avec GitHub uniquement en HTTPS. Les clés SSH ne sont pas prises en charge : vous vous connectez avec votre compte GitHub à la place. Les dépôts publics peuvent être clonés sans connexion."
+   ]
+  },
+  {
+   "h2": "Cloner un dépôt depuis GitHub",
+   "paragraphs": [
+    "Cloner copie un dépôt avec tout son historique sur votre appareil. Dans Code Editor, ouvrez le menu « Ouvrir » et choisissez « Cloner depuis GitHub… ». Collez l’adresse d’un dépôt, par exemple https://github.com/user/project, ou connectez-vous à GitHub et choisissez l’un de vos dépôts dans la liste.",
+    "La connexion se fait sur la page de GitHub elle-même : l’app ne voit jamais votre mot de passe, et le jeton d’accès est stocké dans le trousseau. Le clone devient un projet avec liste de fichiers, onglets et recherche, comme n’importe quel autre dossier."
+   ],
+   "list": [
+    "Les clones vont toujours dans le dossier Projets local de l’app, pas dans iCloud Drive.",
+    "La raison : Git garde de nombreux petits fichiers dans son dossier .git, et la synchronisation d’iCloud en arrière-plan peut abîmer un dépôt. Git est déjà votre synchronisation : poussez sur un appareil, tirez sur l’autre.",
+    "Si un dépôt se trouve quand même dans iCloud Drive, Code Editor affiche un avertissement dans « Contrôle de version »."
+   ]
+  },
+  {
+   "h2": "La boucle quotidienne : modifier, commit, push",
+   "paragraphs": [
+    "Dans un projet, ouvrez le menu « Plus » et choisissez « Contrôle de version » (sur Mac, il existe aussi un menu Contrôle de version, ⌥⌘C). Il liste chaque fichier modifié. Touchez-en un pour voir ses différences, avec les lignes supprimées en rouge et les lignes ajoutées en vert. Tapez un message de commit dans le champ du bas et validez. Si vous ne trouvez pas de message, le bouton ✨ en propose un d’une ligne, rédigé par Code Editor AI à partir de vos modifications.",
+    "« Pousser » envoie vos commits sur GitHub. Avant cela, Code Editor affiche un récapitulatif des commits sortants et des fichiers qu’ils modifient : vous voyez exactement ce qui part en ligne. Les flèches à côté du nom de la branche indiquent combien de commits vous avez d’avance ou de retard sur le dépôt distant ; « Tirer » récupère les nouveaux commits du dépôt distant.",
+    "Une bonne habitude, sur n’importe quel appareil :"
+   ],
+   "list": [
+    "Tirez avant de commencer à travailler, surtout si vous utilisez aussi un ordinateur.",
+    "Faites des commits de petites modifications liées, avec un message qui dit ce qui a changé et pourquoi.",
+    "Poussez quand un morceau de travail est terminé, pour que les autres appareils puissent le tirer.",
+    "Consultez l’historique dans « Contrôle de version » pour voir ce qui s’est passé et quand."
+   ]
+  },
+  {
+   "h2": "Travailler avec des branches",
+   "paragraphs": [
+    "Une branche permet d’essayer quelque chose sans risquer la version qui fonctionne sur main. Créez-en une pour une fonctionnalité, faites vos commits dessus, et fusionnez-la dans main quand elle est prête. Si l’idée n’a rien donné, supprimez-la.",
+    "Le menu des branches de Code Editor, dans « Contrôle de version », permet de changer de branche, d’en créer, d’extraire des branches qui n’existent que sur GitHub (branches distantes) et de fusionner une autre branche dans la branche actuelle. Si vous changez de branche avec des modifications non validées, l’app vous demande d’abord : abandonner les modifications, ou les emporter sur l’autre branche. Git seul les emporte sans rien dire, ce qui surprend souvent quand les mêmes modifications apparaissent soudain sur une autre branche."
+   ]
+  },
+  {
+   "h2": "Résoudre les conflits de fusion",
+   "paragraphs": [
+    "Un conflit survient quand les mêmes lignes ont été modifiées différemment des deux côtés. Par exemple, vous avez modifié un titre sur l’iPad pendant que l’ordinateur le changeait aussi, puis vous avez tiré. Git marque l’endroit dans le fichier comme ceci :"
+   ],
+   "code": "<<<<<<< HEAD\n<h1>Bienvenue sur mon site</h1>\n=======\n<h1>Bonjour et bienvenue</h1>\n>>>>>>> origin/main"
+  },
+  {
+   "h2": "Les conflits dans Code Editor",
+   "paragraphs": [
+    "« Contrôle de version » liste les fichiers en conflit ; touchez-en un pour l’ouvrir. Dans l’éditeur, chaque bloc en conflit est coloré (vert pour la version de cet appareil, bleu pour l’autre), et une barre au-dessus du code passe d’un conflit à l’autre. Pour le conflit sous le curseur, choisissez « Garder la tienne », « Prendre l’autre » ou « Garder les deux », ou appliquez le même choix à tout le fichier depuis le menu du fichier dans « Contrôle de version ».",
+    "Quand les deux versions contiennent quelque chose à garder, « Fusionner avec l’IA » confie le fichier à Code Editor AI, qui les combine en une seule version que vous vérifiez. Une fois qu’il ne reste plus de conflit, « Contrôle de version » vous le signale : faites le commit, et la fusion est terminée."
+   ],
+   "list": [
+    "Lisez les deux versions avant de choisir. La plus récente n’est pas toujours la bonne.",
+    "Après la résolution, regardez l’aperçu ou exécutez le code avant le commit.",
+    "Tirez souvent : les petites fusions fréquentes provoquent rarement des conflits."
+   ]
+  },
+  {
+   "h2": "Mettre un projet existant sur GitHub",
+   "paragraphs": [
+    "Un projet qui n’est pas encore un dépôt Git peut aller sur GitHub en une étape. « Contrôle de version » propose « Publier sur GitHub » : le dépôt est créé sur votre compte, le premier commit est fait avec un .gitignore, puis poussé. Si vous préférez tout garder sur l’appareil pour l’instant, transformez plutôt le projet en dépôt local. Vous pourrez toujours le publier plus tard.",
+    "Vos commits portent votre nom GitHub et l’adresse privée noreply de GitHub : votre vraie adresse e-mail ne se retrouve donc pas dans l’historique public. Vous pouvez changer les deux dans Réglages › GitHub. Votre projet est un site web ? GitHub Pages peut alors le mettre en ligne gratuitement. Voir [publier un site web avec GitHub Pages](guide:publish-website-github-pages)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on utiliser Git sur iPad sans ordinateur ?",
+   "a": "Oui, avec une app qui intègre Git. iOS n’a pas de terminal pour la commande git, mais des apps comme Code Editor incluent une bibliothèque Git et gèrent clone, commit, branches, fusion, push et pull sur l’appareil lui-même."
+  },
+  {
+   "q": "Faut-il un compte GitHub pour cloner un dépôt ?",
+   "a": "Pas pour les dépôts publics : collez l’URL et clonez. Pour les dépôts privés et pour pousser vos propres commits, vous vous connectez avec GitHub."
+  },
+  {
+   "q": "Code Editor prend-il en charge les clés SSH ?",
+   "a": "Non. Il se connecte à GitHub en HTTPS et utilise votre connexion GitHub au lieu de clés SSH."
+  },
+  {
+   "q": "Faut-il garder un dépôt Git dans iCloud Drive ?",
+   "a": "Mieux vaut éviter. iCloud synchronise les fichiers en arrière-plan, ce qui peut laisser le dossier .git d’un dépôt dans un état cassé. Gardez les dépôts sur l’appareil et utilisez push et pull pour passer d’un appareil à l’autre."
+  },
+  {
+   "q": "Quelle différence entre commit et push ?",
+   "a": "Un commit enregistre un instantané dans votre dépôt local. Push envoie vos nouveaux commits vers le dépôt distant, comme GitHub. Tant que vous n’avez pas poussé, personne d’autre ne voit vos commits."
+  },
+  {
+   "q": "Git est-il gratuit dans Code Editor ?",
+   "a": "Git et GitHub font partie de Code Editor Pro. La version gratuite permet de modifier, prévisualiser et exécuter du code dans des projets, sans Git."
+  }
+ ]
+}

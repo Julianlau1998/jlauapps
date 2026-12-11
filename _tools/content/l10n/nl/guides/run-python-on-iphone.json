@@ -1,0 +1,146 @@
+{
+ "source": "run-python-on-iphone",
+ "app": "python-editor",
+ "slug": "python-uitvoeren-op-iphone",
+ "title": "Python op iPhone en iPad uitvoeren (gratis en offline)",
+ "description": "Python op iPhone en iPad: neem een app met eigen Python 3, schrijf een script en start het met één tik. Gratis, offline, met input(), numpy en matplotlib.",
+ "h1": "Python uitvoeren op iPhone en iPad (offline)",
+ "intro": "Om Python op een iPhone of iPad uit te voeren, gebruik je een app die zijn eigen Python-interpreter meebrengt, zoals Python Editor. Je schrijft een script, start het met één tik en de uitvoer verschijnt in een console. Dat werkt offline en kost niets. Python systeembreed installeren zoals op een computer kan op iOS niet.\n\nMet zo’n app schrijf en draai je echte Python 3-code op je iPhone of iPad: in de trein, in de les of overal zonder wifi.\n\nIn deze gids zie je hoe dat werkt, schrijf je een eerste script met input(), lees je gegevens uit een bestand en teken je een grafiek met numpy en matplotlib.",
+ "sections": [
+  {
+   "h2": "Je eerste Python-script in 3 stappen",
+   "list": [
+    "Stap 1: Installeer Python Editor. Python uitvoeren is gratis en je hebt geen account nodig.",
+    "Stap 2: Maak een nieuw bestand, of open een van de 20 meegeleverde voorbeelden, en typ print(\"Hallo\").",
+    "Stap 3: Start het met één tik. De uitvoer verschijnt in de console; bij een fout zie je het regelnummer en een hint."
+   ]
+  },
+  {
+   "h2": "Zo draait Python op een iPhone",
+   "paragraphs": [
+    "Apps kunnen hun eigen Python-interpreter meebrengen. Draait die op het apparaat zelf, dan heeft je code geen server nodig en ook geen verbinding.",
+    "Python Editor werkt zo: Python 3 draait direct in de app, ook offline en zonder account. print() en input() werken in een console zoals een terminal, en fouten krijgen een regelnummer en een begrijpelijke uitleg over wat er misging."
+   ]
+  },
+  {
+   "h2": "Je eerste script met input()",
+   "paragraphs": [
+    "Interactieve programma’s zijn de beste manier om te beginnen. Dit programma vraagt je naam en een paar cijfers en toont het gemiddelde. Laat de invoer leeg om te stoppen."
+   ],
+   "code": "naam = input(\"Je naam: \")\ncijfers = []\n\nwhile True:\n    invoer = input(\"Cijfer (leeg laten om te stoppen): \")\n    if invoer == \"\":\n        break\n    cijfers.append(float(invoer))\n\nif cijfers:\n    gemiddelde = sum(cijfers) / len(cijfers)\n    print(f\"{naam}, je gemiddelde is {gemiddelde:.1f}\")\nelse:\n    print(\"Geen cijfers ingevoerd.\")",
+   "list": [
+    "input() geeft altijd tekst terug, daarom maakt float(invoer) er een getal van.",
+    "De while True-lus loopt tot break wordt bereikt.",
+    "De f-string met :.1f toont één decimaal."
+   ]
+  },
+  {
+   "h2": "Bestanden uit je project lezen",
+   "paragraphs": [
+    "Echte programma’s werken vaak met gegevens. Zet een bestand data.csv naast je script, met een kopregel naam,punten en daarna één regel per persoon, zoals Ada,42. De module csv uit de standaardbibliotheek leest het in als dictionary’s."
+   ],
+   "code": "import csv\n\nwith open(\"data.csv\", newline=\"\") as f:\n    rijen = list(csv.DictReader(f))\n\nfor rij in rijen:\n    print(rij[\"naam\"], rij[\"punten\"])\n\nbeste = max(rijen, key=lambda rij: int(rij[\"punten\"]))\nprint(\"Hoogste score:\", beste[\"naam\"])",
+   "list": [
+    "In Python Editor is elke map een project met een bestandslijst en tabbladen.",
+    "Je programma leest bestanden zoals data.csv uit zijn eigen map en kan je eigen modules importeren.",
+    "Mappen uit de Bestanden-app en iCloud Drive open je direct waar ze staan."
+   ]
+  },
+  {
+   "h2": "Welke bibliotheken je kunt gebruiken",
+   "paragraphs": [
+    "De hele standaardbibliotheek is er: math, random, csv, json, datetime, collections, re en de rest. Daarnaast bevat Python Editor numpy en matplotlib, zodat je offline met arrays rekent en grafieken tekent. Andere pakketten zoals pandas, scipy of sympy worden gedownload als je ze voor het eerst importeert. Alleen dat ene moment heb je internet nodig.",
+    "Niet elk pakket van PyPI werkt op een telefoon. Bibliotheken die een desktopvenster, toegang tot hardware of een draaiende server nodig hebben, vallen meestal af."
+   ]
+  },
+  {
+   "h2": "numpy en matplotlib op de iPad",
+   "paragraphs": [
+    "Dit script berekent sinus en cosinus voor 200 punten en tekent beide krommen. In Python Editor verschijnt de grafiek direct in de console. Wil je elke stap naast de bijbehorende grafiek uitleggen, probeer dan een [Jupyter-notebook op de iPad](guide:jupyter-notebook-on-ipad)."
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2 * np.pi, 200)\nplt.plot(x, np.sin(x), label=\"sin(x)\")\nplt.plot(x, np.cos(x), label=\"cos(x)\")\nplt.legend()\nplt.title(\"Sinus en cosinus\")\nplt.show()"
+  },
+  {
+   "h2": "Foutmeldingen begrijpen",
+   "paragraphs": [
+    "Gaat er iets mis, dan toont Python een traceback. Lees die van onderen naar boven: de laatste regel noemt het type fout en wat er gebeurde, de regels erboven laten zien waar. Deze kom je als beginner het vaakst tegen:"
+   ],
+   "table": {
+    "head": [
+     "Fout",
+     "Betekent meestal"
+    ],
+    "rows": [
+     [
+      "SyntaxError",
+      "Een ontbrekende dubbele punt, haakje of aanhalingsteken"
+     ],
+     [
+      "IndentationError",
+      "De regels in een blok springen niet gelijk in"
+     ],
+     [
+      "NameError",
+      "Een tikfout in een naam, of een variabele die je gebruikt voordat hij een waarde heeft"
+     ],
+     [
+      "ValueError",
+      "Bijvoorbeeld float(\"abc\"): tekst die geen getal is"
+     ],
+     [
+      "FileNotFoundError",
+      "Het bestand staat niet in de map waar je denkt"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tips om Python te typen op een touchscreen",
+   "paragraphs": [
+    "Inspringen hoort bij de syntax van Python, en daarom is een goede editor op een telefoon belangrijk. Python Editor springt na een dubbele punt vanzelf in, sluit haakjes en aanhalingstekens en heeft een balk boven het toetsenbord met Tab, symbolen en bouwstenen zoals if, for, def en class. Met een hardwaretoetsenbord op de iPad werken ook toetscombinaties."
+   ]
+  },
+  {
+   "h2": "Kleine projecten om mee te oefenen",
+   "paragraphs": [
+    "Je leert het snelst door kleine programma’s te bouwen die je echt wilt gebruiken. Korte sessies op je telefoon passen daar goed bij: een paar regels schrijven, uitvoeren, de volgende fout oplossen. Python Editor heeft 20 voorbeelden om mee te beginnen, waaronder raad het getal, steen-papier-schaar, priemgetallen en een quiz uit JSON. Elk voorbeeld wordt je eigen bestand dat je kunt aanpassen. Teken je graag, begin dan met deze [Python turtle-voorbeelden](guide:python-turtle-examples). Nog een paar ideeën:"
+   ],
+   "list": [
+    "Een fooiencalculator die vraagt naar de rekening en het aantal personen",
+    "Een woordjestrainer die met de module random willekeurige woorden kiest",
+    "Een aftelklok tot je volgende vakantie met de module datetime",
+    "Een klein statistiekscript voor je eigen CSV-gegevens"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hoe voer ik een Python-script uit op mijn iPhone?",
+   "a": "Installeer een app met een eigen Python-interpreter, zoals Python Editor, open of schrijf een .py-bestand en start het met één tik. De uitvoer verschijnt in een console, ook offline."
+  },
+  {
+   "q": "Kan ik Python op de iPhone gebruiken zonder internet?",
+   "a": "Ja. Python Editor draait Python 3 op het apparaat zelf, inclusief de standaardbibliotheek, numpy en matplotlib. Alleen extra pakketten zoals pandas hebben één keer een verbinding nodig, als ze bij de eerste import worden gedownload."
+  },
+  {
+   "q": "Kan ik Python installeren op een iPhone?",
+   "a": "Niet als systeembreed programma zoals op een computer, want iOS staat dat niet toe. Apps brengen in plaats daarvan hun eigen interpreter mee. Python Editor bevat Python 3 met de standaardbibliotheek, numpy en matplotlib."
+  },
+  {
+   "q": "Kan ik pandas gebruiken op de iPad?",
+   "a": "In Python Editor wordt pandas gedownload zodra je programma het voor het eerst importeert. Daarna gebruik je het zoals op een computer."
+  },
+  {
+   "q": "Heb ik pip nodig om pakketten te installeren?",
+   "a": "Nee. In Python Editor worden pakketten zoals pandas, scipy of sympy automatisch gedownload als je programma ze voor het eerst importeert. Niet elk pakket van PyPI is beschikbaar, vooral niet als het een desktopvenster of toegang tot hardware nodig heeft."
+  },
+  {
+   "q": "Werkt input() op de iPhone?",
+   "a": "Ja. In Python Editor vraagt input() om je antwoord in de console, net als in een terminal op een computer."
+  },
+  {
+   "q": "Is Python Editor gratis?",
+   "a": "Ja. Python uitvoeren, pakketten, notebooks, de voorbeelden en alles om te leren zijn gratis. Pro voegt extra’s toe zoals een AI-assistent, iCloud-synchronisatie en geen advertenties, als maand- of jaarabonnement."
+  }
+ ]
+}

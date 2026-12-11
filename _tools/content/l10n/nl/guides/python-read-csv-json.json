@@ -1,0 +1,151 @@
+{
+ "source": "python-read-csv-json",
+ "app": "python-editor",
+ "slug": "python-csv-json-inlezen",
+ "title": "CSV- en JSON-bestanden lezen in Python (iPhone en iPad)",
+ "description": "CSV en JSON lezen in Python: csv.reader, DictReader, json.load, Nederlandse CSV met puntkomma’s, gemiddelden en pandas. Werkt ook op iPhone en iPad.",
+ "h1": "CSV- en JSON-bestanden lezen in Python",
+ "intro": "De meeste kleine programma’s worden pas interessant als ze met echte gegevens werken: een cijferlijst, een budget, quizvragen. CSV en JSON zijn de twee formaten die je het vaakst tegenkomt, en de standaardbibliotheek van Python leest ze allebei zonder extra pakketten.\n\nIn deze gids zie je waar je databestanden moeten staan, hoe csv.reader, csv.DictReader en json.load werken, hoe je CSV-bestanden uit een Nederlandse Excel met puntkomma’s en decimale komma’s verwerkt, wanneer pandas de betere keuze is en waar je op let bij het schrijven van bestanden.",
+ "sections": [
+  {
+   "h2": "Waar je databestand moet staan",
+   "paragraphs": [
+    "open(\"data.csv\") gebruikt een relatief pad: Python zoekt het bestand in de map waarin het programma draait. Staat het bestand ergens anders, dan krijg je een FileNotFoundError.",
+    "In Python Editor is elke map een project, en een programma draait in de map van zijn eigen bestand. Zet data.csv dus naast main.py in hetzelfde project, en open(\"data.csv\") vindt het. Je kunt CSV- en JSON-bestanden direct in de app maken en bewerken, met syntax highlighting, of een map openen uit de Bestanden-app of iCloud Drive, waar hij staat. Ben je nieuw met Python op een telefoon, begin dan met [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone)."
+   ],
+   "list": [
+    "Open bestanden altijd met een with-blok. Dat sluit het bestand voor je, ook na een fout.",
+    "Geef encoding=\"utf-8\" mee, zodat letters als é, ë en ü op elk apparaat hetzelfde worden gelezen.",
+    "Geef bij CSV-bestanden ook newline=\"\" mee, omdat de module csv zelf de regeleinden afhandelt."
+   ]
+  },
+  {
+   "h2": "Een CSV-bestand lezen met csv.reader",
+   "paragraphs": [
+    "Stel dat data.csv begint met een kopregel naam,punten en daarna één regel per persoon, zoals Ada,42. csv.reader geeft je elke regel als lijst met strings. next(reader) haalt eerst de kopregel eraf."
+   ],
+   "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    reader = csv.reader(f)\n    kop = next(reader)\n    for rij in reader:\n        naam = rij[0]\n        punten = int(rij[1])\n        print(f\"{naam}: {punten} punten\")",
+   "list": [
+    "Elke waarde in een CSV-bestand is tekst, dus zet getallen om met int() of float().",
+    "csv.reader kan omgaan met waarden tussen aanhalingstekens met een komma erin, zoals \"Jansen, Ada\", die een gewone split(\",\") zou breken."
+   ]
+  },
+  {
+   "h2": "csv.DictReader en een gemiddelde berekenen",
+   "paragraphs": [
+    "Met csv.DictReader wordt elke regel een dictionary met de kolomnamen uit de kopregel als sleutels. Dat leest makkelijker dan rij[1], en je code blijft werken als iemand een kolom toevoegt. Dit script leest alle regels, berekent het gemiddelde en zoekt de beste."
+   ],
+   "code": "import csv\n\nwith open(\"data.csv\", newline=\"\", encoding=\"utf-8\") as f:\n    rijen = list(csv.DictReader(f))\n\npunten = [float(rij[\"punten\"]) for rij in rijen]\ngemiddelde = sum(punten) / len(punten)\nbeste = max(rijen, key=lambda rij: float(rij[\"punten\"]))\n\nprint(f\"{len(rijen)} regels, gemiddelde {gemiddelde:.1f}\")\nprint(\"Beste:\", beste[\"naam\"])",
+   "list": [
+    "list(...) leest alles in zolang het bestand open is, zodat je rijen na het with-blok kunt gebruiken.",
+    "De sleutels komen precies zo uit de kopregel als ze er staan: een spatie in \"punten \" laat rij[\"punten\"] mislukken met een KeyError.",
+    "Bij de ingebouwde voorbeelden van Python Editor zitten cijfers uit een CSV-bestand. Open ze via de voorbeelden en maak er je eigen versie van."
+   ]
+  },
+  {
+   "h2": "CSV-bestanden uit een Nederlandse Excel: puntkomma’s en decimale komma’s",
+   "paragraphs": [
+    "In het Nederlands is de komma het decimaalteken, daarom scheidt een Nederlandse Excel kolommen met puntkomma’s en schrijft hij getallen als 1.234,56. Lees je zo’n bestand met de standaardinstellingen, dan wordt elke regel één enkele kolom. Geef delimiter=\";\" mee en zet de getallen zelf om.",
+    "Het Excel-formaat ‘CSV UTF-8’ zet bovendien een onzichtbare markering (een BOM) aan het begin van het bestand. Met encoding=\"utf-8\" komt die in de eerste kolomnaam terecht, en rij[\"Datum\"] mislukt met een KeyError. encoding=\"utf-8-sig\" haalt hem weg. Oudere Excel-versies slaan op in Windows-codering. Komen letters met accenten verminkt binnen, probeer dan encoding=\"cp1252\"."
+   ],
+   "code": "import csv\n\ndef naar_getal(tekst):\n    return float(tekst.replace(\".\", \"\").replace(\",\", \".\"))\n\nwith open(\"omzet.csv\", newline=\"\", encoding=\"utf-8-sig\") as f:\n    rijen = list(csv.DictReader(f, delimiter=\";\"))\n\ntotaal = sum(naar_getal(rij[\"Bedrag\"]) for rij in rijen)\nprint(f\"{len(rijen)} boekingen, totaal {totaal:.2f} EUR\")"
+  },
+  {
+   "h2": "JSON lezen met json.load en json.loads",
+   "paragraphs": [
+    "JSON past direct op Python: objecten worden dictionary’s, arrays worden lijsten, true/false/null worden True/False/None. json.load leest uit een geopend bestand. Hier bevat quiz.json een lijst met objecten zoals {\"vraag\": \"Hoofdstad van Frankrijk?\", \"antwoord\": \"Parijs\"}, en het programma maakt er een kleine quiz van. De ingebouwde voorbeelden hebben ook een quiz uit JSON."
+   ],
+   "code": "import json\n\nwith open(\"quiz.json\", encoding=\"utf-8\") as f:\n    vragen = json.load(f)\n\nscore = 0\nfor item in vragen:\n    reactie = input(item[\"vraag\"] + \" \")\n    if reactie.strip().lower() == item[\"antwoord\"].lower():\n        score += 1\n\nprint(f\"{score} van de {len(vragen)} goed\")"
+  },
+  {
+   "h2": "json.loads voor tekst die je al hebt",
+   "paragraphs": [
+    "json.loads (met een s, van string) verwerkt JSON dat al in een variabele staat, bijvoorbeeld tekst die je in je programma hebt geplakt. Gebruik .get() voor sleutels die kunnen ontbreken, zodat je programma niet stopt met een KeyError."
+   ],
+   "code": "import json\n\ntekst = '{\"naam\": \"Ada\", \"scores\": [42, 37, 50]}'\ndata = json.loads(tekst)\n\nprint(data[\"naam\"], \"beste score:\", max(data[\"scores\"]))\nprint(\"Klas:\", data.get(\"klas\", \"onbekend\"))",
+   "list": [
+    "JSON vereist dubbele aanhalingstekens. {'naam': 'Ada'} is een Python-dictionary, geen geldige JSON, en geeft een JSONDecodeError.",
+    "Een komma na het laatste item is ook ongeldige JSON. De foutmelding noemt de regel en de kolom."
+   ]
+  },
+  {
+   "h2": "pandas.read_csv als alternatief",
+   "paragraphs": [
+    "Voor grotere tabellen, groeperen of statistiek bespaart pandas je veel code. read_csv kan het Nederlandse formaat aan met drie argumenten. In Python Editor wordt pandas automatisch gedownload als je het voor het eerst importeert en blijft het daarna op het apparaat. Die eerste keer heb je een internetverbinding nodig. Meer in de gids over [pandas op de iPad](guide:pandas-on-ipad)."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"omzet.csv\", sep=\";\", decimal=\",\", thousands=\".\", encoding=\"utf-8-sig\")\n\nprint(df.head())\nprint(\"Gemiddelde:\", round(df[\"Bedrag\"].mean(), 2))",
+   "list": [
+    "pd.read_json leest JSON op dezelfde manier in als tabel.",
+    "Voor een paar tientallen regels is de module csv prima en hoef je niets te downloaden."
+   ]
+  },
+  {
+   "h2": "CSV- en JSON-bestanden schrijven",
+   "paragraphs": [
+    "Schrijven werkt andersom: json.dump schrijft gegevens naar een geopend bestand, csv.writer schrijft regels. In standaard-Python op een computer maakt dat het bestand aan in de map van het programma.",
+    "Een eerlijke beperking: in Python Editor worden bestanden die je programma schrijft niet in je projectmap opgeslagen. Ze bestaan alleen in het geheugen zolang het programma draait. Wil je een resultaat bewaren, print het dan en kopieer de tekst naar een bestand in je project. json.dumps en io.StringIO maken dezelfde tekst die je anders naar een bestand zou schrijven:"
+   ],
+   "code": "import csv\nimport io\nimport json\n\nresultaat = {\"regels\": 3, \"gemiddelde\": 43.0}\n\n# Op een computer: schrijft resultaat.json in de map\n# with open(\"resultaat.json\", \"w\", encoding=\"utf-8\") as f:\n#     json.dump(resultaat, f, indent=2, ensure_ascii=False)\n\nprint(json.dumps(resultaat, indent=2, ensure_ascii=False))\n\nbuffer = io.StringIO()\nwriter = csv.writer(buffer)\nwriter.writerow([\"naam\", \"punten\"])\nwriter.writerow([\"Ada\", 42])\nprint(buffer.getvalue())",
+   "list": [
+    "ensure_ascii=False houdt letters als é leesbaar in plaats van \\u00e9 te schrijven.",
+    "Voor een Nederlandse Excel schrijf je met csv.writer(f, delimiter=\";\")."
+   ]
+  },
+  {
+   "h2": "Veelvoorkomende fouten bij het lezen van bestanden",
+   "paragraphs": [
+    "Python Editor toont elke fout met het regelnummer en daaronder een korte, begrijpelijke uitleg. Dit zijn de fouten die je bij databestanden het vaakst ziet. Meer vind je in [Python-foutmeldingen uitgelegd](guide:python-errors-explained). Voor ideeën over wat je met je gegevens kunt bouwen, zie deze [Python-projecten voor beginners](guide:python-projects-for-beginners)."
+   ],
+   "table": {
+    "head": [
+     "Fout",
+     "Betekent meestal"
+    ],
+    "rows": [
+     [
+      "FileNotFoundError",
+      "Het bestand staat niet in de map van het programma, of de naam wijkt af (data.CSV, data.csv.txt)"
+     ],
+     [
+      "KeyError",
+      "Een kolomnaam met een tikfout, een extra spatie of een BOM ervoor"
+     ],
+     [
+      "ValueError",
+      "float(\"1,5\"): een decimale komma die niet is omgezet"
+     ],
+     [
+      "UnicodeDecodeError",
+      "Het bestand is geen UTF-8, probeer encoding=\"cp1252\""
+     ],
+     [
+      "json.JSONDecodeError",
+      "Enkele aanhalingstekens, een komma te veel of een ontbrekend haakje in de JSON"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hoe lees ik een CSV-bestand in Python?",
+   "a": "Gebruik de module csv uit de standaardbibliotheek: open het bestand met open(\"data.csv\", newline=\"\", encoding=\"utf-8\") in een with-blok en geef het door aan csv.reader voor lijsten of csv.DictReader voor dictionary’s met de kolomnamen als sleutels."
+  },
+  {
+   "q": "Hoe lees ik een CSV-bestand met puntkomma’s?",
+   "a": "Geef delimiter=\";\" mee aan csv.reader of csv.DictReader, of sep=\";\" aan pandas.read_csv. Nederlandse getallen zoals 1.234,56 moet je omzetten: punten weghalen, de komma vervangen door een punt en dan float() gebruiken. Of laat pandas het doen met decimal=\",\" en thousands=\".\"."
+  },
+  {
+   "q": "Kan ik CSV-bestanden lezen in Python op de iPhone?",
+   "a": "Ja. Zet het CSV-bestand in Python Editor naast je script in hetzelfde project, en open(\"data.csv\") leest het, direct op het apparaat en ook offline. De modules csv en json horen bij de standaardbibliotheek."
+  },
+  {
+   "q": "Wat is het verschil tussen json.load en json.loads?",
+   "a": "json.load leest JSON uit een geopend bestand, json.loads verwerkt JSON uit een string. Hetzelfde geldt voor json.dump (naar een bestand) en json.dumps (naar een string)."
+  },
+  {
+   "q": "Kan mijn programma bestanden opslaan in Python Editor?",
+   "a": "Schrijven werkt zolang het programma draait, maar de bestanden worden niet in je projectmap opgeslagen. Wil je een resultaat bewaren, print het dan en kopieer de tekst naar een bestand in je project."
+  }
+ ]
+}

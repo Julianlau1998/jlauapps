@@ -1,0 +1,154 @@
+{
+ "source": "edit-production-database-safely",
+ "app": "dbeditor",
+ "slug": "editar-base-de-datos-produccion",
+ "title": "Editar una base de datos en producción sin riesgos",
+ "description": "Cómo cambiar datos en producción sin romper nada: copia de seguridad, roles de solo lectura, WHERE antes del UPDATE, transacciones y checklist de 10 pasos.",
+ "h1": "Cómo editar una base de datos de producción con seguridad",
+ "intro": "Para editar una base de datos de producción con seguridad, haz una copia de seguridad reciente, trabaja con una conexión de solo lectura hasta que de verdad necesites escribir y ejecuta antes cada UPDATE o DELETE como un SELECT con la misma cláusula WHERE. Después haz el cambio dentro de una transacción, comprueba que el número de filas afectadas coincide y solo entonces haz COMMIT. Estos cuatro hábitos evitan casi todos los momentos de «acabo de borrar todos los clientes».\n\nDB Editor: Base de datos SQL lleva estos hábitos incorporados: las conexiones de producción se marcan en rojo y se abren en solo lectura por defecto, y cada edición muestra una vista previa con el SQL generado antes de ejecutarse en una sola transacción. Esta guía repasa cada medida de seguridad para PostgreSQL, MySQL, MariaDB y SQLite y termina con una checklist que puedes tener junto al teclado.",
+ "sections": [
+  {
+   "h2": "Por qué salen mal los cambios en producción",
+   "paragraphs": [
+    "La mayoría de los incidentes no tienen nada de exótico. Alguien ejecuta un UPDATE sin WHERE, selecciona solo la primera línea de una sentencia o corrige una fila en la pestaña equivocada porque staging y producción se ven iguales. Además, muchos clientes funcionan en modo autocommit, así que cada sentencia se guarda en cuanto termina y no hay nada que deshacer.",
+    "Un segundo problema, más silencioso, son los bloqueos. Una transacción abierta que ha modificado filas las mantiene bloqueadas, y las demás escrituras esperan hasta que haces commit o rollback. Un BEGIN olvidado en una tabla con mucho tráfico puede ralentizar toda tu app. Por eso los buenos hábitos cubren dos cosas: no cambiar nunca más filas de las que querías y no mantener bloqueos más tiempo del necesario."
+   ]
+  },
+  {
+   "h2": "Paso 1: haz una copia de seguridad que puedas restaurar de verdad",
+   "paragraphs": [
+    "Antes de cualquier cambio manual, haz una copia que se pueda restaurar rápido. En servicios gestionados como AWS RDS, Supabase o Neon, comprueba que las copias automáticas o la recuperación a un momento dado (point-in-time recovery) están activadas y hasta cuándo llegan. Para correcciones pequeñas, una copia solo de las filas afectadas suele ser la forma más rápida de volver atrás."
+   ],
+   "code": "# PostgreSQL: volcado comprimido de toda la base de datos\npg_dump -Fc -d \"$DATABASE_URL\" -f before-fix.dump\n\n# MySQL / MariaDB: volcado coherente sin bloquear las tablas InnoDB\nmysqldump --single-transaction --routines -h db.example.com -u admin -p appdb > before-fix.sql\n\n# SQLite: copia segura, aunque la app tenga el archivo abierto\nsqlite3 app.db \".backup before-fix.db\"\nsqlite3 app.db \"VACUUM INTO 'before-fix.db'\"\n\n-- Cualquier base de datos: copia solo las filas que vas a tocar\nCREATE TABLE orders_backup_20261211 AS\nSELECT * FROM orders WHERE status = 'pending';",
+   "list": [
+    "mysqldump con --single-transaction da una instantánea coherente de las tablas InnoDB sin bloquearlas durante todo el volcado.",
+    "No copies nunca con cp un archivo SQLite en uso mientras una app escribe en él. El comando .backup o VACUUM INTO generan una copia coherente.",
+    "Pon la fecha en el nombre de las tablas de copia para encontrarlas y borrarlas más tarde."
+   ]
+  },
+  {
+   "h2": "Paso 2: lee con un rol de solo lectura",
+   "paragraphs": [
+    "La mayor parte del tiempo solo quieres mirar. Un rol dedicado que solo puede hacer SELECT hace imposibles los accidentes, porque es la propia base de datos la que rechaza las escrituras. Úsalo para navegar, para paneles y widgets, y reserva la cuenta con más permisos para los pocos momentos en que cambias datos.",
+    "En PostgreSQL, ALTER DEFAULT PRIVILEGES cubre las tablas que cree más adelante el rol que ejecuta el comando. Sin eso, las tablas nuevas quedan invisibles para el rol de solo lectura. El statement_timeout detiene una consulta desbocada a los 30 segundos."
+   ],
+   "code": "-- PostgreSQL\nCREATE ROLE readonly LOGIN PASSWORD 'choose-a-long-random-password';\nGRANT CONNECT ON DATABASE appdb TO readonly;\nGRANT USAGE ON SCHEMA public TO readonly;\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly;\nALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly;\nALTER ROLE readonly SET statement_timeout = '30s';\n-- PostgreSQL 14 o posterior, todos los esquemas de una vez:\n-- GRANT pg_read_all_data TO readonly;\n\n-- MySQL / MariaDB\nCREATE USER 'readonly'@'%' IDENTIFIED BY 'choose-a-long-random-password';\nGRANT SELECT ON appdb.* TO 'readonly'@'%';",
+   "list": [
+    "SET default_transaction_read_only = on en PostgreSQL hace que una sesión sea de solo lectura por defecto. Es una barrera de protección, no una medida de seguridad, porque la sesión puede desactivarla de nuevo.",
+    "La protección real viene de los permisos: un rol sin derechos de UPDATE y DELETE no puede cambiar datos, use el cliente que use."
+   ]
+  },
+  {
+   "h2": "Paso 3: escribe primero el WHERE y haz un SELECT antes de cambiar nada",
+   "paragraphs": [
+    "Convierte primero cada UPDATE y cada DELETE en un SELECT. Si el SELECT devuelve 42 filas, el UPDATE también tiene que informar de 42 filas. Si los números no coinciden, haz rollback. Escribir la cláusula WHERE antes que la parte SET también te protege de ejecutar una sentencia a medio escribir."
+   ],
+   "code": "-- 1. Mira primero: ¿cuántas filas coinciden?\nSELECT count(*) FROM orders\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- 42\n\n-- 2. Cámbialas dentro de una transacción\nBEGIN;\nUPDATE orders SET status = 'cancelled'\nWHERE status = 'pending' AND created_at < '2026-11-01';\n-- PostgreSQL informa UPDATE 42, MySQL \"42 rows affected\"\n\n-- 3. ¿El mismo número que en el paso 1? Entonces guárdalo; si no, deshazlo\nCOMMIT;   -- o: ROLLBACK;",
+   "list": [
+    "Filtra por clave primaria siempre que puedas: WHERE id = 1234 es mucho más seguro que WHERE email LIKE '%gmail%'.",
+    "PostgreSQL y SQLite 3.35 o posterior admiten RETURNING, así que UPDATE … RETURNING id, status muestra exactamente qué filas han cambiado. MariaDB lo admite en DELETE, en INSERT desde la 10.5 y en UPDATE de una sola tabla desde la 13.0; MySQL no.",
+    "En MySQL, SET SESSION sql_safe_updates = 1 rechaza las sentencias UPDATE y DELETE sin una columna clave en el WHERE ni un LIMIT. El cliente de línea de comandos mysql lo activa con --safe-updates."
+   ]
+  },
+  {
+   "h2": "Paso 4: usa transacciones y conoce sus límites",
+   "paragraphs": [
+    "Una transacción agrupa sentencias para que se completen o fallen juntas, y te da una última oportunidad de revisar el resultado antes del COMMIT. Mantenla corta: ábrela, cambia, comprueba y haz commit. PostgreSQL puede cerrar por ti esas sesiones con idle_in_transaction_session_timeout.",
+    "La gran diferencia entre bases de datos son los cambios de esquema. En MySQL y MariaDB, sentencias como ALTER TABLE, DROP TABLE o TRUNCATE hacen un commit implícito de la transacción abierta, así que ROLLBACK no las puede deshacer. Las tablas con el antiguo motor MyISAM no son transaccionales en absoluto."
+   ],
+   "table": {
+    "head": [
+     "",
+     "PostgreSQL",
+     "MySQL / MariaDB",
+     "SQLite"
+    ],
+    "rows": [
+     [
+      "Iniciar una transacción",
+      "`BEGIN;`",
+      "`START TRANSACTION;`",
+      "`BEGIN;`"
+     ],
+     [
+      "DDL dentro de una transacción",
+      "Se deshace con el resto",
+      "Commit implícito, no se puede deshacer",
+      "Se deshace con el resto"
+     ],
+     [
+      "RETURNING",
+      "Sí",
+      "Solo MariaDB (en parte)",
+      "Desde la 3.35.0"
+     ],
+     [
+      "Protección integrada",
+      "statement_timeout, default_transaction_read_only",
+      "sql_safe_updates",
+      "Copia del archivo antes de escribir"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Paso 5: revisa el cambio en DB Editor",
+   "paragraphs": [
+    "En DB Editor cada conexión lleva una etiqueta de entorno: Desarrollo, Staging o Producción. Las conexiones de producción llevan un marco rojo y se abren en solo lectura, así que puedes navegar, filtrar y ejecutar consultas SELECT sin ningún riesgo. Cuando de verdad necesites corregir datos, desactiva el modo de solo lectura en los ajustes de la conexión, haz el cambio y vuelve a activarlo.",
+    "Editas celdas, añades filas o las eliminas directamente en la tabla. Antes de guardar nada, una hoja de revisión enumera cada cambio junto con el SQL generado, y todo se ejecuta en una sola transacción. Si una sentencia falla, no se modifica nada. Editar en la tabla requiere una clave primaria, porque sin ella la app no puede identificar una fila con seguridad; las vistas tampoco se pueden editar, así que abre la tabla de origen. Para cambios masivos usa el editor SQL con parámetros como :cliente y revisa antes el plan de ejecución.",
+    "Los túneles SSH a servidores privados, las conexiones ilimitadas y guardar resultados como archivos CSV, JSON o SQL, una forma rápida de sacar una instantánea previa de las filas afectadas, forman parte de DB Editor Pro. Si tu base de datos solo es accesible a través de un bastion host, lee la [guía del túnel SSH](guide:ssh-tunnel-database)."
+   ]
+  },
+  {
+   "h2": "La checklist",
+   "paragraphs": [
+    "Repasa estos diez puntos antes de cada cambio manual en producción:"
+   ],
+   "list": [
+    "¿Es la conexión correcta? Comprueba la etiqueta de entorno y el host.",
+    "¿Hay una copia de seguridad reciente o una copia de las filas afectadas?",
+    "¿Has probado la sentencia en staging o en una copia local?",
+    "¿La cláusula WHERE usa una clave primaria u otra condición precisa?",
+    "¿Un SELECT con el mismo WHERE ha devuelto el número de filas esperado?",
+    "¿El cambio está entre BEGIN y COMMIT, y evita DDL en MySQL?",
+    "¿El número de filas afectadas coincide con el del SELECT?",
+    "¿La transacción es corta, para que no queden otras escrituras esperando?",
+    "¿La conexión vuelve a estar en solo lectura después?",
+    "¿Has anotado qué has cambiado y por qué, por ejemplo en el ticket?"
+   ]
+  },
+  {
+   "h2": "Si aun así algo sale mal",
+   "paragraphs": [
+    "Si la transacción sigue abierta, basta con un ROLLBACK. Después de un COMMIT, restaura las filas afectadas desde tu tabla de copia con un UPDATE que haga join por la clave primaria, o restaura el volcado en una base de datos aparte y copia las filas de vuelta. En los servicios gestionados, la recuperación a un momento dado puede devolverte el estado de un minuto antes del error, normalmente como una instancia nueva.",
+    "Avisa pronto a tu equipo, aunque ya lo hayas arreglado. Para repasar la sintaxis usada aquí, mira la [chuleta de SQL](guide:sql-cheat-sheet), y para vigilar después los efectos, configura un [widget de métricas de la base de datos](guide:database-monitoring-widget)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuál es la forma más segura de actualizar una base de datos de producción?",
+   "a": "Haz primero una copia de seguridad, ejecuta un SELECT con el mismo WHERE para contar las filas, luego lanza el UPDATE dentro de una transacción y haz COMMIT solo si el número de filas afectadas coincide. En DB Editor, las conexiones de producción son de solo lectura por defecto y cada edición muestra una vista previa con el SQL generado."
+  },
+  {
+   "q": "¿Puedo deshacer un UPDATE sin transacción?",
+   "a": "No directamente. En modo autocommit el cambio se guarda al instante. Necesitas una copia de seguridad, una copia de las filas afectadas o la recuperación a un momento dado de tu proveedor. Por eso conviene abrir una transacción antes de cualquier cambio manual."
+  },
+  {
+   "q": "¿ROLLBACK deshace un ALTER TABLE?",
+   "a": "En PostgreSQL y SQLite, sí, porque allí los cambios de esquema son transaccionales. En MySQL y MariaDB, ALTER TABLE, DROP TABLE y sentencias parecidas hacen un commit implícito de la transacción y no se pueden deshacer."
+  },
+  {
+   "q": "¿Cómo creo un usuario de solo lectura en PostgreSQL?",
+   "a": "Crea un rol con login, concédele CONNECT en la base de datos, USAGE en el esquema y SELECT en todas las tablas, y añade ALTER DEFAULT PRIVILEGES para cubrir las tablas futuras. Desde PostgreSQL 14 también puedes concederle el rol predefinido pg_read_all_data."
+  },
+  {
+   "q": "¿Qué hace sql_safe_updates en MySQL?",
+   "a": "Con SET SESSION sql_safe_updates = 1, MySQL rechaza las sentencias UPDATE y DELETE que no tienen ni una columna clave en el WHERE ni un LIMIT. Así se evita el clásico error de olvidar el WHERE."
+  },
+  {
+   "q": "¿Por qué no puedo editar una tabla en DB Editor?",
+   "a": "O la conexión es de solo lectura, que es lo predeterminado en producción, o el objeto es una vista, o la tabla no tiene clave primaria. Sin clave primaria no se pueden identificar las filas con seguridad, así que la app no ofrece la edición en la tabla. Aun así puedes cambiar datos con SQL en el editor."
+  }
+ ]
+}

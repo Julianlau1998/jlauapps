@@ -1,0 +1,139 @@
+{
+ "source": "pandas-on-ipad",
+ "app": "python-editor",
+ "slug": "pandas-pa-ipad",
+ "title": "pandas på iPad og iPhone: dataanalyse med Python",
+ "description": "Brug pandas og numpy på iPad og iPhone: læs en CSV, se den med head og describe, filtrér, gruppér, sortér og plot med matplotlib. Kom i gang med din første analyse.",
+ "h1": "pandas på iPad og iPhone: dataanalyse med Python",
+ "intro": "pandas er det bibliotek, de fleste bruger til at analysere data i Python: tabeller, filtre, summer pr. gruppe og hurtige diagrammer. Du kan ikke installere det med pip på en iPad, men du kan stadig bruge det i en app, der kører Python på enheden og henter pandas for dig.\n\nDenne guide viser, hvordan pandas kommer over på din iPad eller iPhone, og gennemgår derefter en lille analyse af en udgiftsfil: indlæsning, overblik, filtrering, gruppering, sortering og et diagram.",
+ "sections": [
+  {
+   "h2": "Hvorfor der ikke er pip på iPad, og hvordan pandas alligevel kommer derover",
+   "paragraphs": [
+    "iOS og iPadOS lader ikke apps installere programmer, som pip gør på en computer. Apps, der kører Python, har derfor deres egen fortolker med og en fast samling pakker, der er bygget til den.",
+    "Python Editor kører Python 3 på enheden med Pyodide. numpy og matplotlib er indbygget og virker offline. pandas, scipy, sympy og de andre pakker i Pyodides samling hentes automatisk, første gang et program importerer dem, og gemmes derefter på enheden. Du skal altså bruge internet én gang, og derefter virker pandas også offline. Ikke alle pakker fra PyPI findes i den samling, og der er ingen pip til at tilføje andre."
+   ]
+  },
+  {
+   "h2": "Læg en CSV-fil ved siden af dit script",
+   "paragraphs": [
+    "I Python Editor er hver mappe et projekt, og et program kører i sin fils mappe. Opret et projekt med to filer: analyse.py til koden og udgifter.csv med dette indhold. Du kan også åbne en mappe fra appen Arkiver eller iCloud Drive, dér hvor den allerede ligger."
+   ],
+   "code": "dato,kategori,beløb\n2026-11-02,Dagligvarer,412.50\n2026-11-03,Transport,24.00\n2026-11-05,Restaurant,215.00\n2026-11-08,Dagligvarer,468.75\n2026-11-12,Bøger,149.95\n2026-11-15,Transport,24.00\n2026-11-18,Dagligvarer,356.30\n2026-11-21,Restaurant,265.00\n2026-11-25,Bøger,179.00\n2026-11-28,Dagligvarer,437.10"
+  },
+  {
+   "h2": "Indlæs og se på data",
+   "paragraphs": [
+    "read_csv laver filen om til en DataFrame, pandas' tabel. parse_dates gør datokolonnen til rigtige datoer i stedet for tekst. Før du analyserer noget, så kig på data: head() viser de første rækker, info() kolonnerne og deres typer, describe() hurtig statistik for tallene. Bemærk, at Python bruger punktum som decimaltegn i CSV-filen."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"udgifter.csv\", parse_dates=[\"dato\"])\n\nprint(df.head())\nprint()\ndf.info()\nprint()\nprint(df.describe())",
+   "list": [
+    "Første kørsel med pandas viser, at pakken hentes; senere kørsler starter med det samme.",
+    "info() udskriver selv, så den behøver ikke print().",
+    "describe() viser antal, gennemsnit, standardafvigelse, minimum, kvartiler og maksimum for beløbskolonnen."
+   ]
+  },
+  {
+   "h2": "Filtrér og sortér",
+   "paragraphs": [
+    "En betingelse i firkantede parenteser beholder kun de rækker, hvor den er sand. Kombinér betingelser med & (og) eller | (eller), hver i parentes. sort_values sorterer efter en kolonne."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"udgifter.csv\", parse_dates=[\"dato\"])\n\ndagligvarer = df[df[\"kategori\"] == \"Dagligvarer\"]\nprint(dagligvarer)\n\nstore = df[(df[\"beløb\"] > 200) & (df[\"dato\"].dt.day > 15)]\nprint(store)\n\nprint(df.sort_values(\"beløb\", ascending=False).head(3))"
+  },
+  {
+   "h2": "Gruppér og opsummér",
+   "paragraphs": [
+    "groupby er dér, hvor pandas sparer mest arbejde: Én linje giver dig summen, gennemsnittet eller antallet pr. kategori. agg beregner flere værdier på én gang."
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"udgifter.csv\", parse_dates=[\"dato\"])\n\ntotals = df.groupby(\"kategori\")[\"beløb\"].sum().sort_values(ascending=False)\nprint(totals)\n\nsummary = df.groupby(\"kategori\")[\"beløb\"].agg([\"count\", \"mean\", \"max\"])\nprint(summary.round(2))\n\nprint(\"I alt:\", round(df[\"beløb\"].sum(), 2))\nprint(\"Andel til dagligvarer:\", f\"{totals['Dagligvarer'] / totals.sum():.0%}\")"
+  },
+  {
+   "h2": "Tegn et diagram med matplotlib",
+   "paragraphs": [
+    "pandas tegner med matplotlib, som er indbygget i Python Editor. plt.show() sætter diagrammet ind i konsollen som et billede, og diagrammer, du ikke har vist eksplicit, vises til sidst i kørslen. Flere diagramtyper finder du i guiden til [matplotlib på iPhone](guide:matplotlib-on-iphone)."
+   ],
+   "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"udgifter.csv\", parse_dates=[\"dato\"])\ntotals = df.groupby(\"kategori\")[\"beløb\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Udgifter i november\")\nplt.xlabel(\"Kroner\")\nplt.tight_layout()\nplt.show()"
+  },
+  {
+   "h2": "Gem resultater",
+   "paragraphs": [
+    "På en computer ville du skrive resultatet med df.to_csv(\"resultat.csv\"). I Python Editor virker det uden fejl, men filen findes kun i hukommelsen, mens programmet kører. Den gemmes ikke i din projektmappe. Vil du beholde et resultat, så udskriv det som CSV og kopiér det fra konsollen over i en ny fil:"
+   ],
+   "code": "import pandas as pd\n\ndf = pd.read_csv(\"udgifter.csv\")\ntotals = df.groupby(\"kategori\", as_index=False)[\"beløb\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
+  },
+  {
+   "h2": "pandas i en Jupyter-notebook",
+   "paragraphs": [
+    "Dataanalyse foregår tit trin for trin: indlæs én gang, og prøv så det ene spørgsmål efter det andet. I en notebook kører cellerne én ad gangen og deler deres variabler, så data forbliver indlæst mellem dem. Python Editor åbner og skriver .ipynb-filer; DataFrames vises der som almindelige teksttabeller, ikke som formaterede HTML-tabeller som i Jupyter på en computer. Mere i guiden til [Jupyter-notebooks på iPad](guide:jupyter-notebook-on-ipad)."
+   ]
+  },
+  {
+   "h2": "De kommandoer, du bruger mest",
+   "paragraphs": [
+    "Et kort overblik at have ved hånden. Til andre formater som JSON: se [læs CSV- og JSON-filer i Python](guide:python-read-csv-json)."
+   ],
+   "table": {
+    "head": [
+     "Kommando",
+     "Hvad den gør"
+    ],
+    "rows": [
+     [
+      "pd.read_csv(\"fil.csv\")",
+      "Læser en CSV-fil ind i en DataFrame"
+     ],
+     [
+      "df.head(n)",
+      "Viser de første n rækker (5 som standard)"
+     ],
+     [
+      "df.info()",
+      "Viser kolonner, typer og manglende værdier"
+     ],
+     [
+      "df.describe()",
+      "Statistik for talkolonnerne"
+     ],
+     [
+      "df[df[\"kol\"] > 10]",
+      "Beholder kun de rækker, der passer"
+     ],
+     [
+      "df.sort_values(\"kol\")",
+      "Sorterer efter en kolonne"
+     ],
+     [
+      "df.groupby(\"kol\")[\"x\"].sum()",
+      "Summen af x pr. værdi i kol"
+     ],
+     [
+      "df[\"kol\"].value_counts()",
+      "Hvor tit hver værdi forekommer"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jeg bruge pandas på iPad?",
+   "a": "Ja. I Python Editor hentes pandas, første gang dit program importerer det, og gemmes derefter på enheden. Derefter bruger du det som på en computer, også offline."
+  },
+  {
+   "q": "Kan jeg installere pakker med pip på iPad eller iPhone?",
+   "a": "Nej. Apps på iPadOS kan ikke køre pip. Python Editor henter i stedet pakker fra Pyodides samling (f.eks. pandas, scipy og sympy) automatisk ved første import. Pakker uden for samlingen er ikke tilgængelige."
+  },
+  {
+   "q": "Skal jeg have internet til pandas?",
+   "a": "Kun én gang, når pandas hentes ved første import. numpy og matplotlib er indbygget og virker offline fra start."
+  },
+  {
+   "q": "Hvorfor ligger min fil fra df.to_csv ikke i projektet?",
+   "a": "Filer, som et program skriver i Python Editor, bliver i hukommelsen under kørslen og gemmes ikke i mappen. Udskriv i stedet resultatet med print(df.to_csv(index=False)), og kopiér det over i en fil."
+  },
+  {
+   "q": "Er pandas gratis i Python Editor?",
+   "a": "Ja. Det er gratis at køre Python, pakker som pandas, notebooks og projekter. Pro er et abonnement med ekstra funktioner som AI-assistenten, iCloud-synk og ingen reklamer."
+  }
+ ]
+}

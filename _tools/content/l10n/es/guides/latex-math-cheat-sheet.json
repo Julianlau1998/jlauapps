@@ -1,0 +1,514 @@
+{
+ "source": "latex-math-cheat-sheet",
+ "app": "latex-editor",
+ "slug": "chuleta-simbolos-matematicos-latex",
+ "title": "Chuleta de símbolos matemáticos en LaTeX",
+ "description": "Chuleta de símbolos matemáticos en LaTeX: fracciones, raíces, sumatorios, integrales, letras griegas, relaciones, flechas y paréntesis en tablas, con amsmath.",
+ "h1": "Chuleta de matemáticas en LaTeX: fracciones, raíces, integrales, letras griegas",
+ "intro": "Esta chuleta reúne los comandos de matemáticas de LaTeX que más vas a usar, agrupados por temas. Todos los comandos van dentro del modo matemático, así que rodéalos con $…$ para matemáticas en línea o con \\[…\\] para una fórmula destacada.\n\nLa mayoría de comandos forman parte del LaTeX básico. Algunos vienen de los paquetes amsmath o amssymb; están marcados en las tablas. En un documento LaTeX completo, cárgalos en el preámbulo con \\usepackage{amsmath} y \\usepackage{amssymb}. Muchos editores de fórmulas y renderizadores web incluyen estos comandos de serie.",
+ "sections": [
+  {
+   "h2": "Fracciones, raíces, potencias y subíndices",
+   "paragraphs": [
+    "Las llaves agrupan todo lo que va junto. x^2 funciona para un solo carácter, pero x^{10} necesita llaves; si no, solo sube el 1. Lo mismo vale para los subíndices y para los argumentos de \\frac y \\sqrt."
+   ],
+   "table": {
+    "head": [
+     "Qué",
+     "Comando",
+     "Ejemplo / nota"
+    ],
+    "rows": [
+     [
+      "Superíndice",
+      "`x^{2}`",
+      "x al cuadrado"
+     ],
+     [
+      "Subíndice",
+      "`a_{n}`",
+      "a con subíndice n"
+     ],
+     [
+      "Fracción",
+      "`\\frac{a}{b}`",
+      "a entre b"
+     ],
+     [
+      "Fracción, tamaño destacado (amsmath)",
+      "`\\dfrac{a}{b}`",
+      "fracción grande en línea"
+     ],
+     [
+      "Fracción, tamaño de texto (amsmath)",
+      "`\\tfrac{1}{2}`",
+      "fracción pequeña"
+     ],
+     [
+      "Raíz cuadrada",
+      "`\\sqrt{x}`",
+      "raíz de x"
+     ],
+     [
+      "Raíz n-ésima",
+      "`\\sqrt[n]{x}`",
+      "raíz cúbica: \\sqrt[3]{8}"
+     ],
+     [
+      "Número combinatorio (amsmath)",
+      "`\\binom{n}{k}`",
+      "n sobre k"
+     ],
+     [
+      "Texto en una fórmula (amsmath)",
+      "`\\text{si } x > 0`",
+      "palabras en redonda"
+     ],
+     [
+      "Punto de multiplicar",
+      "`a \\cdot b`",
+      "punto centrado"
+     ],
+     [
+      "Signo por",
+      "`a \\times b`",
+      "aspa"
+     ],
+     [
+      "Más/menos",
+      "`\\pm`",
+      "x = \\pm 1"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Letras griegas",
+   "paragraphs": [
+    "Las letras griegas minúsculas se escriben con su nombre en inglés y una barra invertida. Para las mayúsculas, pon en mayúscula la primera letra del comando, pero solo cuando la mayúscula se ve distinta de una latina. Alfa, beta y las demás en mayúscula son simplemente las letras latinas A, B, etc.; en LaTeX estándar no existe \\Alpha. Tampoco existe \\omicron; usa una o normal.",
+    "Variantes: \\varepsilon, \\vartheta, \\varphi, \\varrho, \\varsigma y \\varpi. Mucha gente prefiere \\varepsilon y \\varphi porque se parecen a como se escriben a mano."
+   ],
+   "table": {
+    "head": [
+     "Letra",
+     "Minúscula",
+     "Mayúscula"
+    ],
+    "rows": [
+     [
+      "Alfa",
+      "`\\alpha`",
+      "A normal"
+     ],
+     [
+      "Beta",
+      "`\\beta`",
+      "B normal"
+     ],
+     [
+      "Gamma",
+      "`\\gamma`",
+      "`\\Gamma`"
+     ],
+     [
+      "Delta",
+      "`\\delta`",
+      "`\\Delta`"
+     ],
+     [
+      "Épsilon",
+      "`\\epsilon`",
+      "E normal"
+     ],
+     [
+      "Zeta",
+      "`\\zeta`",
+      "Z normal"
+     ],
+     [
+      "Eta",
+      "`\\eta`",
+      "H normal"
+     ],
+     [
+      "Theta",
+      "`\\theta`",
+      "`\\Theta`"
+     ],
+     [
+      "Iota",
+      "`\\iota`",
+      "I normal"
+     ],
+     [
+      "Kappa",
+      "`\\kappa`",
+      "K normal"
+     ],
+     [
+      "Lambda",
+      "`\\lambda`",
+      "`\\Lambda`"
+     ],
+     [
+      "Mu",
+      "`\\mu`",
+      "M normal"
+     ],
+     [
+      "Nu",
+      "`\\nu`",
+      "N normal"
+     ],
+     [
+      "Xi",
+      "`\\xi`",
+      "`\\Xi`"
+     ],
+     [
+      "Pi",
+      "`\\pi`",
+      "`\\Pi`"
+     ],
+     [
+      "Rho",
+      "`\\rho`",
+      "P normal"
+     ],
+     [
+      "Sigma",
+      "`\\sigma`",
+      "`\\Sigma`"
+     ],
+     [
+      "Tau",
+      "`\\tau`",
+      "T normal"
+     ],
+     [
+      "Ípsilon",
+      "`\\upsilon`",
+      "`\\Upsilon`"
+     ],
+     [
+      "Fi",
+      "`\\phi`",
+      "`\\Phi`"
+     ],
+     [
+      "Ji",
+      "`\\chi`",
+      "X normal"
+     ],
+     [
+      "Psi",
+      "`\\psi`",
+      "`\\Psi`"
+     ],
+     [
+      "Omega",
+      "`\\omega`",
+      "`\\Omega`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Sumatorios, integrales, límites y funciones",
+   "paragraphs": [
+    "Los límites de sumatorios, productos e integrales se escriben como subíndice y superíndice. En matemáticas destacadas aparecen encima y debajo del símbolo; en línea se desplazan al lado. El pequeño espacio \\, antes de dx es una convención tipográfica que separa el diferencial del integrando."
+   ],
+   "table": {
+    "head": [
+     "Qué",
+     "Comando",
+     "Ejemplo / nota"
+    ],
+    "rows": [
+     [
+      "Sumatorio",
+      "`\\sum_{i=1}^{n} a_i`",
+      "suma desde i = 1 hasta n"
+     ],
+     [
+      "Productorio",
+      "`\\prod_{i=1}^{n} a_i`",
+      "producto"
+     ],
+     [
+      "Integral",
+      "`\\int_{a}^{b} f(x)\\,dx`",
+      "integral definida"
+     ],
+     [
+      "Integral doble (amsmath)",
+      "`\\iint_{D} f\\,dA`",
+      "integral de superficie"
+     ],
+     [
+      "Integral triple (amsmath)",
+      "`\\iiint_{V} f\\,dV`",
+      "integral de volumen"
+     ],
+     [
+      "Integral de línea cerrada",
+      "`\\oint_{C} \\vec{F} \\cdot d\\vec{r}`",
+      "curva cerrada"
+     ],
+     [
+      "Límite",
+      "`\\lim_{x \\to 0} \\frac{\\sin x}{x}`",
+      "límite"
+     ],
+     [
+      "Infinito",
+      "`\\infty`",
+      "\\sum_{n=1}^{\\infty}"
+     ],
+     [
+      "Derivada parcial",
+      "`\\frac{\\partial f}{\\partial x}`",
+      "parcial"
+     ],
+     [
+      "Nabla",
+      "`\\nabla f`",
+      "gradiente"
+     ],
+     [
+      "Funciones",
+      "`\\sin x, \\cos x, \\ln x, \\log x, \\exp x`",
+      "nombres de función en redonda (seno es \\sin, no sen)"
+     ],
+     [
+      "Operador propio (amsmath)",
+      "`\\operatorname{sgn}(x)`",
+      "en redonda, espaciado correcto"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Relaciones, conjuntos, lógica y flechas",
+   "paragraphs": [
+    "\\le y \\ge son formas cortas de \\leq y \\geq, y \\ne es la forma corta de \\neq. \\iff (integrado en LaTeX) e \\implies (amsmath) dan flechas largas con espacio extra alrededor."
+   ],
+   "table": {
+    "head": [
+     "Qué",
+     "Comando"
+    ],
+    "rows": [
+     [
+      "Menor o igual",
+      "`\\leq`"
+     ],
+     [
+      "Mayor o igual",
+      "`\\geq`"
+     ],
+     [
+      "Distinto",
+      "`\\neq`"
+     ],
+     [
+      "Aproximadamente",
+      "`\\approx`"
+     ],
+     [
+      "Idéntico / congruente",
+      "`\\equiv`"
+     ],
+     [
+      "Proporcional",
+      "`\\propto`"
+     ],
+     [
+      "Pertenece a",
+      "`\\in`"
+     ],
+     [
+      "No pertenece a",
+      "`\\notin`"
+     ],
+     [
+      "Subconjunto",
+      "`\\subset`"
+     ],
+     [
+      "Subconjunto o igual",
+      "`\\subseteq`"
+     ],
+     [
+      "Unión / intersección",
+      "`\\cup, \\cap`"
+     ],
+     [
+      "Para todo / existe",
+      "`\\forall, \\exists`"
+     ],
+     [
+      "Conjunto vacío",
+      "`\\emptyset`"
+     ],
+     [
+      "Flecha (forma corta \\to)",
+      "`\\rightarrow`"
+     ],
+     [
+      "Implica",
+      "`\\Rightarrow`"
+     ],
+     [
+      "Si y solo si",
+      "`\\Leftrightarrow`"
+     ],
+     [
+      "Se aplica en",
+      "`\\mapsto`"
+     ],
+     [
+      "Y / o / no lógicos",
+      "`\\land, \\lor, \\neg`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Acentos y tipos de letra matemáticos",
+   "paragraphs": [
+    "Los acentos se aplican al carácter o grupo siguiente. Para acentos que abarcan varias letras, usa las formas anchas \\widehat{…} y \\widetilde{…} o \\overline{…}."
+   ],
+   "table": {
+    "head": [
+     "Qué",
+     "Comando"
+    ],
+    "rows": [
+     [
+      "Flecha de vector",
+      "`\\vec{v}`"
+     ],
+     [
+      "Circunflejo",
+      "`\\hat{x}`"
+     ],
+     [
+      "Barra (media)",
+      "`\\bar{x}`"
+     ],
+     [
+      "Barra larga",
+      "`\\overline{AB}`"
+     ],
+     [
+      "Tilde",
+      "`\\tilde{a}`"
+     ],
+     [
+      "Punto / dos puntos (derivada)",
+      "`\\dot{x}, \\ddot{x}`"
+     ],
+     [
+      "Negrita (redonda)",
+      "`\\mathbf{v}`"
+     ],
+     [
+      "Griega en negrita (amsmath)",
+      "`\\boldsymbol{\\alpha}`"
+     ],
+     [
+      "Redonda",
+      "`\\mathrm{d}x`"
+     ],
+     [
+      "Conjuntos numéricos (amssymb)",
+      "`\\mathbb{R}, \\mathbb{N}, \\mathbb{Z}`"
+     ],
+     [
+      "Caligráfica",
+      "`\\mathcal{L}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Paréntesis, puntos y espacios",
+   "paragraphs": [
+    "Los paréntesis normales mantienen su tamaño. \\left y \\right hacen que un par de delimitadores crezca con el contenido que hay entre ellos; siempre van en pareja. Si solo necesitas un lado, usa un punto como pareja invisible: \\left. … \\right|. Las matrices, las ecuaciones alineadas, los sistemas y los casos se explican en la [guía de matrices en LaTeX](guide:latex-matrix)."
+   ],
+   "table": {
+    "head": [
+     "Qué",
+     "Comando"
+    ],
+    "rows": [
+     [
+      "Paréntesis que crecen",
+      "`\\left( \\frac{a}{b} \\right)`"
+     ],
+     [
+      "Llaves",
+      "`\\{ x \\mid x > 0 \\}`"
+     ],
+     [
+      "Corchetes angulares",
+      "`\\langle u, v \\rangle`"
+     ],
+     [
+      "Valor absoluto (amsmath)",
+      "`\\lvert x \\rvert`"
+     ],
+     [
+      "Norma (amsmath)",
+      "`\\lVert v \\rVert`"
+     ],
+     [
+      "Parte entera por defecto / por exceso",
+      "`\\lfloor x \\rfloor, \\lceil x \\rceil`"
+     ],
+     [
+      "Puntos en la línea base / centrados",
+      "`\\ldots, \\cdots`"
+     ],
+     [
+      "Espacio pequeño / mediano / grande",
+      "`\\, \\; \\quad`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Probar los comandos sin instalar nada",
+   "paragraphs": [
+    "La forma más rápida de aprender estos comandos es escribirlos y ver el resultado, en un ordenador o, como se explica en [cómo escribir LaTeX en el iPad y el iPhone](guide:latex-on-ipad), en una tablet o un móvil. Texlet muestra una vista previa en directo de tu fórmula mientras escribes, funciona sin conexión y tiene bloques sobre el teclado para fracciones, raíces, superíndices y subíndices, letras griegas, sumatorios, integrales, relaciones, flechas y paréntesis. La app también incluye una guía de LaTeX con ejemplos, y con Texlet Pro puedes copiar una fórmula terminada como imagen o exportarla como PDF o PNG."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo escribo una fracción en LaTeX?",
+   "a": "Usa \\frac{numerador}{denominador}, por ejemplo \\frac{a}{b}. Con amsmath, \\dfrac{a}{b} fuerza una fracción grande y \\tfrac{a}{b} una pequeña."
+  },
+  {
+   "q": "¿Cómo escribo una raíz cuadrada o una raíz n-ésima?",
+   "a": "\\sqrt{x} da la raíz cuadrada; el argumento opcional entre corchetes fija el índice, por ejemplo \\sqrt[3]{x} para la raíz cúbica."
+  },
+  {
+   "q": "¿Cómo escribo texto dentro de una fórmula?",
+   "a": "Usa \\text{…} de amsmath, por ejemplo x > 0 \\text{ para todo } x. Los espacios dentro de \\text se conservan, así que añádelos tú al principio y al final cuando haga falta."
+  },
+  {
+   "q": "¿Cómo escribo el símbolo de grados en LaTeX?",
+   "a": "En modo matemático, escribe ^\\circ, por ejemplo $90^\\circ$. En el texto normal, las versiones actuales de LaTeX también entienden \\textdegree."
+  },
+  {
+   "q": "¿Cómo hago que los paréntesis crezcan con una fracción?",
+   "a": "Escribe \\left( … \\right) alrededor del contenido. Los delimitadores se adaptan a la altura de lo que hay entre ellos; las dos partes siempre van en pareja."
+  },
+  {
+   "q": "¿Por qué no funciona \\mathbb{R}?",
+   "a": "\\mathbb está definido en el paquete amssymb (o amsfonts). Añade \\usepackage{amssymb} al preámbulo de tu documento. Muchos editores de fórmulas lo cargan automáticamente."
+  }
+ ]
+}

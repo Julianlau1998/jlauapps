@@ -1,0 +1,134 @@
+{
+ "source": "er-diagram-from-database",
+ "app": "dbeditor",
+ "slug": "diagrama-er-desde-base-de-datos",
+ "title": "Diagrama ER de una base de datos: cómo crearlo y leerlo",
+ "description": "Qué muestra un diagrama ER (tablas, claves, relaciones, cardinalidad), cómo generarlo desde PostgreSQL, MySQL o SQLite y cómo leerlo sin adivinar nada.",
+ "h1": "Diagramas ER: créalo a partir de tu base de datos y léelo bien",
+ "intro": "Un diagrama ER (diagrama entidad-relación) muestra las tablas de una base de datos como cajas, sus columnas con las claves primarias y foráneas, y líneas para las relaciones entre ellas. Los extremos de las líneas indican la cardinalidad, por ejemplo que un cliente tiene cero o muchos pedidos. Para una base de datos que ya existe no tienes que dibujarlo: una herramienta lee las claves foráneas del esquema y monta el diagrama por ti.\n\nDB Editor: Base de datos SQL lo hace en iPhone, iPad y Mac con PostgreSQL, MySQL, MariaDB y SQLite. Esta guía explica la notación, muestra cómo sacar las relaciones de cada base de datos con SQL y cómo leer el resultado sin adivinar.",
+ "sections": [
+  {
+   "h2": "Qué muestra un diagrama ER",
+   "paragraphs": [
+    "Los diagramas ER vienen del modelado de datos, donde describen entidades (cosas como clientes o productos), sus atributos y las relaciones entre ellas. En una base de datos relacional la correspondencia es directa: cada entidad es una tabla y cada atributo, una columna."
+   ],
+   "list": [
+    "Tablas: una caja por tabla, con el nombre de la tabla como cabecera.",
+    "Columnas: aparecen dentro de la caja, a menudo con su tipo de dato.",
+    "Clave primaria (PK): la columna o columnas que identifican una fila, normalmente id. DB Editor las marca con un símbolo de llave.",
+    "Clave foránea (FK): una columna que apunta a la clave primaria de otra tabla, como orders.customer_id.",
+    "Relaciones: líneas entre las tablas, trazadas a partir de cada clave foránea.",
+    "Cardinalidad: símbolos en los extremos de las líneas que indican cuántas filas de cada lado pueden estar relacionadas."
+   ]
+  },
+  {
+   "h2": "Cardinalidad y notación pata de gallo",
+   "paragraphs": [
+    "La notación más habitual en los diagramas de bases de datos es la de pata de gallo (crow’s foot). Cada extremo de línea lleva dos marcas: la interior indica el mínimo y la exterior, el máximo. Una barra significa uno, un círculo significa cero y la pata de gallo de tres puntas significa muchos. Así, un círculo más una pata de gallo se lee como cero o muchos.",
+    "Que un lado sea opcional depende de la columna de clave foránea: si admite NULL, una fila puede existir sin pareja y la relación es opcional."
+   ],
+   "table": {
+    "head": [
+     "Relación",
+     "Ejemplo",
+     "Cómo se construye"
+    ],
+    "rows": [
+     [
+      "Uno a uno (1:1)",
+      "user y user_profile",
+      "Clave foránea con restricción UNIQUE, o la clave primaria es también la foránea"
+     ],
+     [
+      "Uno a muchos (1:n)",
+      "customer y orders",
+      "Clave foránea en el lado de muchos: orders.customer_id"
+     ],
+     [
+      "Muchos a muchos (n:m)",
+      "orders y products",
+      "Tabla intermedia order_items con dos claves foráneas"
+     ],
+     [
+      "Opcional",
+      "pedido sin comercial asignado",
+      "La columna de clave foránea admite NULL"
+     ],
+     [
+      "Obligatoria",
+      "no puede haber una línea de pedido sin pedido",
+      "La columna de clave foránea es NOT NULL"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Un pequeño ejemplo en Mermaid",
+   "paragraphs": [
+    "Si quieres esbozar un diagrama a mano, para un README o una discusión de diseño, Mermaid es un formato de texto práctico que GitHub y muchos editores de Markdown muestran como diagrama. Aquí un cliente hace cero o muchos pedidos, cada pedido tiene al menos una línea y un producto puede aparecer en cero o muchas líneas de pedido. La tabla intermedia order_items resuelve la relación de muchos a muchos entre pedidos y productos."
+   ],
+   "code": "erDiagram\n    CUSTOMERS ||--o{ ORDERS : places\n    ORDERS ||--|{ ORDER_ITEMS : contains\n    PRODUCTS ||--o{ ORDER_ITEMS : \"appears in\"\n    CUSTOMERS {\n        int id PK\n        text email\n    }\n    ORDERS {\n        int id PK\n        int customer_id FK\n        numeric total\n    }"
+  },
+  {
+   "h2": "Cómo leer un diagrama ER",
+   "paragraphs": [
+    "Un diagrama con 40 tablas impone al principio. Ayuda leerlo siempre en el mismo orden:"
+   ],
+   "list": [
+    "Empieza por la tabla central, normalmente la que tiene más líneas, como users, customers u orders.",
+    "Sigue las líneas de una en una y léelas en ambas direcciones: un cliente tiene muchos pedidos, cada pedido pertenece exactamente a un cliente.",
+    "Fíjate en la marca interior: un círculo significa opcional, así que cuenta con valores NULL y usa un LEFT JOIN cuando consultes a través de esa relación.",
+    "Localiza las tablas intermedias: tablas pequeñas con dos claves foráneas y poco más representan una relación de muchos a muchos.",
+    "Busca tablas sin líneas. Son tablas de consulta, logs o tablas cuyas relaciones nunca se declararon como claves foráneas."
+   ]
+  },
+  {
+   "h2": "Generar el diagrama a partir de una base de datos existente",
+   "paragraphs": [
+    "Todas las herramientas de diagramas, DB Editor incluido, trazan las líneas a partir de las restricciones de clave foránea del esquema. Puedes listarlas tú mismo con estas consultas, algo útil también para comprobar qué va a dibujar una herramienta. La consulta de PostgreSQL usa el catálogo del sistema porque information_schema solo muestra restricciones de tablas de las que tu rol es propietario o sobre las que tiene algún privilegio distinto de SELECT."
+   ],
+   "code": "-- PostgreSQL: todas las claves foráneas con su definición\nSELECT conrelid::regclass  AS table_name,\n       confrelid::regclass AS referenced_table,\n       pg_get_constraintdef(oid) AS definition\nFROM pg_constraint\nWHERE contype = 'f'\nORDER BY 1;\n\n-- MySQL y MariaDB: claves foráneas de la base de datos actual\nSELECT table_name, column_name,\n       referenced_table_name, referenced_column_name\nFROM information_schema.key_column_usage\nWHERE table_schema = DATABASE()\n  AND referenced_table_name IS NOT NULL\nORDER BY table_name;\n\n-- SQLite 3.16+: claves foráneas de todas las tablas\nSELECT m.name AS table_name,\n       f.\"from\" AS column_name,\n       f.\"table\" AS referenced_table,\n       f.\"to\" AS referenced_column\nFROM sqlite_master AS m\nJOIN pragma_foreign_key_list(m.name) AS f\nWHERE m.type = 'table';"
+  },
+  {
+   "h2": "Cuando faltan relaciones",
+   "paragraphs": [
+    "Si el diagrama muestra cajas sin líneas, lo más probable es que la base de datos no tenga restricciones de clave foránea. Algunos ORM y frameworks guardan las relaciones solo en el código de la aplicación, las tablas de MySQL con el antiguo motor MyISAM no pueden almacenar claves foráneas y algunos equipos las omiten a propósito. En SQLite las restricciones se guardan y se dibujan, pero solo se aplican cuando una conexión ejecuta PRAGMA foreign_keys = ON, así que los datos pueden seguir teniendo referencias rotas.",
+    "Para que aparezcan las líneas, añade las restricciones que faltan. Busca antes las filas huérfanas, o el ALTER TABLE fallará. SQLite no permite añadir una clave foránea a una tabla existente con ALTER TABLE; ahí creas una tabla nueva con la restricción, copias los datos e intercambias las tablas. Haz este tipo de cambio de esquema en una transacción y pruébalo antes en una copia, como se explica en [editar una base de datos de producción con seguridad](guide:edit-production-database-safely)."
+   ],
+   "code": "-- 1. Busca huérfanos: pedidos cuyo cliente no existe\nSELECT o.id, o.customer_id\nFROM orders AS o\nLEFT JOIN customers AS c ON c.id = o.customer_id\nWHERE o.customer_id IS NOT NULL\n  AND c.id IS NULL;\n\n-- 2. Añade la restricción (PostgreSQL, MySQL, MariaDB)\nALTER TABLE orders\n  ADD CONSTRAINT orders_customer_fk\n  FOREIGN KEY (customer_id) REFERENCES customers (id);"
+  },
+  {
+   "h2": "El diagrama ER en DB Editor",
+   "paragraphs": [
+    "En DB Editor abres una conexión y cambias al diagrama ER. La app lee el esquema, coloca todas las tablas automáticamente y dibuja cada clave foránea con extremos de pata de gallo; las claves foráneas que admiten NULL aparecen como opcionales. Haces zoom con dos dedos, arrastras las tablas a un sitio mejor (la disposición se recuerda), tocas una tabla para resaltar sus relaciones y usas el modo enfoque para mostrar solo una tabla y sus vecinas. Un filtro de esquemas mantiene legibles las bases de datos grandes.",
+    "Ver el diagrama es gratis. Exportarlo como PNG o PDF, para documentación o un pull request, forma parte de DB Editor Pro. En cuanto sabes cómo se conectan las tablas, los JOIN de nuestra [chuleta de SQL](guide:sql-cheat-sheet) son mucho más fáciles de escribir. Si quieres probarlo antes con un archivo local, mira [cómo abrir un archivo SQLite en el iPhone](guide:open-sqlite-file-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué es un diagrama ER?",
+   "a": "Un diagrama entidad-relación es una representación gráfica de un modelo de datos. En una base de datos muestra las tablas como cajas con sus columnas y claves, y las relaciones entre tablas como líneas, con símbolos que indican cuántas filas de cada lado pueden estar relacionadas."
+  },
+  {
+   "q": "¿Cómo creo un diagrama ER a partir de una base de datos existente?",
+   "a": "Conecta una herramienta que lea el esquema, como DB Editor en iPhone, iPad o Mac, y abre su vista de diagrama ER. Traza las líneas a partir de las restricciones de clave foránea. También puedes listar las claves foráneas con SQL y escribirlas en un formato de texto como Mermaid."
+  },
+  {
+   "q": "¿Qué significa el símbolo de pata de gallo?",
+   "a": "La pata de gallo de tres puntas significa muchos. Una barra significa uno y un círculo, cero. La marca más cercana a la tabla es el máximo y la interior, el mínimo, así que un círculo con una pata de gallo se lee como cero o muchos."
+  },
+  {
+   "q": "¿Por qué mi diagrama ER no muestra relaciones?",
+   "a": "Porque la base de datos no tiene restricciones de clave foránea. Las herramientas de diagramas solo pueden dibujar las relaciones declaradas en el esquema. Añade las restricciones después de limpiar las filas huérfanas o las relaciones seguirán sin verse."
+  },
+  {
+   "q": "¿Cómo represento una relación de muchos a muchos?",
+   "a": "Con una tabla intermedia que contiene dos claves foráneas, por ejemplo order_items con order_id y product_id. En el diagrama aparece como dos relaciones de uno a muchos que se encuentran en la tabla intermedia."
+  },
+  {
+   "q": "¿Qué diferencia hay entre un diagrama ER y el esquema de una base de datos?",
+   "a": "El esquema es la definición real dentro de la base de datos: tablas, columnas, tipos, claves y restricciones. El diagrama ER es una vista gráfica de ese esquema centrada en las tablas y sus relaciones, que hace la estructura más fácil de entender de un vistazo."
+  }
+ ]
+}

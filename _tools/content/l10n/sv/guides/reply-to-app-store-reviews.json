@@ -1,0 +1,110 @@
+{
+ "source": "reply-to-app-store-reviews",
+ "app": "connect-insights",
+ "slug": "svara-pa-recensioner-app-store",
+ "title": "Så svarar du på recensioner i App Store (med exempel)",
+ "description": "Så svarar du på recensioner i App Store Connect: rätt ton, vad du ska undvika och svarsmallar för felrapporter, önskemål om funktioner och arga recensioner.",
+ "h1": "Så svarar du på recensioner i App Store (med exempel)",
+ "intro": "Du svarar på recensioner i App Store i App Store Connect under Betyg och recensioner (Ratings and Reviews), eller via API:t. Varje recension kan få ett offentligt utvecklarsvar, som du kan redigera senare. Ett bra svar kan förvandla ett klagomål med en stjärna till en uppdaterad, rättvisare recension, och det visar alla som funderar på att ladda ner din app att någon lyssnar.\n\nDen här guiden förklarar hur svaren fungerar, vilken ton som fungerar, och ger dig mallar för de vanligaste situationerna.",
+ "sections": [
+  {
+   "h2": "Så fungerar svaren",
+   "paragraphs": [
+    "Du svarar på recensioner i App Store Connect, under appens betyg och recensioner, eller via App Store Connect API. Användare med rätt roll, till exempel Admin, App Manager eller Customer Support, kan svara.",
+    "Tänk på det här:"
+   ],
+   "list": [
+    "Ditt svar är offentligt. Det visas i App Store under recensionen och kan läsas av alla.",
+    "Varje recension har ett utvecklarsvar. Du kan redigera det senare, och den redigerade versionen ersätter den gamla.",
+    "Den som skrev recensionen kan få en notis om ditt svar och kan uppdatera sin recension efteråt. Uppdaterade recensioner visar den nya texten och det nya betyget.",
+    "Det kan ta en stund innan ditt svar syns i App Store.",
+    "Du kan bara svara på recensioner med skriven text, inte på stjärnbetyg utan recension."
+   ]
+  },
+  {
+   "h2": "Därför lönar det sig att svara",
+   "paragraphs": [],
+   "list": [
+    "Användare som får ett snabbt och hjälpsamt svar uppdaterar oftare ett lågt betyg när problemet är löst.",
+    "Potentiella användare läser också svaren. Ett lugnt svar på en hård recension lugnar dem ofta mer än ett dussin femstjärniga recensioner, och dina betyg är en av sakerna som driver din [konverteringsgrad](guide:app-store-connect-metrics).",
+    "Recensioner är gratis felrapporter och önskemål om funktioner. När du svarar kan du be om detaljer eller hänvisa till en rättning, och orden folk använder är bra [idéer till nyckelord](guide:aso-keywords) för din produktsida.",
+    "Det håller dig nära dina användare, särskilt om ni är ett litet team utan stor supportavdelning."
+   ]
+  },
+  {
+   "h2": "Rätt ton",
+   "paragraphs": [
+    "Skriv som en människa, inte som ett pressmeddelande. Tacka, ta upp den konkreta punkten, säg vad du kommer att göra eller har gjort, och håll det kort. Bråka aldrig offentligt, avslöja aldrig privata uppgifter om användaren, och klistra inte in samma standardtext under varje recension, för folk märker det.",
+    "Undvik löften du inte kan hålla, som exakta releasedatum. ”Det står på vår lista” är ärligt; ”nästa vecka” blir ett problem om veckan går. Vill du fortsätta privat, hänvisa till ditt supportmejl eller supporten i appen i stället för att be om personuppgifter offentligt."
+   ]
+  },
+  {
+   "h2": "Mall: felrapport",
+   "paragraphs": [
+    "”Tack för att du hörde av dig, och förlåt för krånglet. Vi har rättat en krasch när fotobiblioteket öppnas i version 2.3, som finns nu. Om det fortfarande händer efter uppdateringen, skriv till support@example.com med din enhet och iOS-version så tittar vi på det direkt.”",
+    "Anpassa detaljerna, och påstå bara att något är rättat om rättningen faktiskt är ute. Är det inte rättat ännu, säg att ni kan återskapa felet och jobbar på det."
+   ]
+  },
+  {
+   "h2": "Mall: önskemål om funktion",
+   "paragraphs": [
+    "”Tack för idén. Export till PDF är något som flera har bett om, och det står på vår lista. Vi kan inte lova något datum än, men vi läser varje sådant önskemål. Tills dess kan du dela dina data som CSV från exportmenyn.”",
+    "Om funktionen redan finns, visa vänligt vägen dit utan att antyda att användaren borde ha hittat den. Det är ett tecken på att ditt gränssnitt kunde vara tydligare."
+   ]
+  },
+  {
+   "h2": "Mall: arg recension",
+   "paragraphs": [
+    "”Vi är ledsna att det här var så frustrerande. Du har rätt i att betalväggen dök upp för tidigt i förra versionen, och det har vi ändrat i dagens uppdatering. Om något annat inte fungerar för dig, skriv till support@example.com så hjälper vi dig personligen.”",
+    "Ta den användbara delen av kritiken på allvar och strunta i förolämpningarna. Om en recension bryter mot Apples regler, till exempel med stötande innehåll eller spam, kan du rapportera ett problem i App Store Connect i stället för att svara."
+   ]
+  },
+  {
+   "h2": "Skapa en rutin",
+   "paragraphs": [
+    "Svara inom några dagar, börja med låga betyg och recensioner om buggar, och gå tillbaka till dina svar när du släpper en rättning. Om du redigerar svaret till ”det här är rättat i version 2.4” får den som skrev recensionen en anledning att uppdatera sitt betyg.",
+    "Kom ihåg att recensioner gäller per land. Om din app finns på flera språk, svara på recensionens språk."
+   ]
+  },
+  {
+   "h2": "Få fler betyg och recensioner",
+   "paragraphs": [
+    "Det bästa svaret på några hårda recensioner är fler recensioner från nöjda användare. Be om ett betyg i appen med Apples inbyggda betygsdialog (SKStoreReviewController, eller RequestReviewAction i SwiftUI) vid ett bra tillfälle, till exempel när någon just har lyckats med något, inte direkt efter start eller mitt i en uppgift.",
+    "Systemet avgör om dialogen faktiskt visas och visar den högst tre gånger inom 365 dagar. Apples riktlinjer tillåter inte egna betygsdialoger i appen eller belöningar i utbyte mot recensioner.",
+    "När du släpper en ny version kan du också välja att nollställa ditt sammanfattade betyg. Skrivna recensioner syns kvar, men stjärngenomsnittet börjar om, vilket kan hjälpa när du har rättat ett problem som gav många låga betyg."
+   ]
+  },
+  {
+   "h2": "Svara med Connect Insights",
+   "paragraphs": [
+    "Connect Insights samlar recensionerna från alla länder i en lista och visar betyg per land med historik. Med Connect Insights Pro kan du svara på recensioner direkt i appen på iPhone, iPad och Mac och få notiser om nya recensioner och stjärnbetyg, så att du ser en kritisk recension samma dag som den skrivs. Appen ändrar bara något i App Store Connect när du själv sätter igång det, till exempel när du publicerar ett svar."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Är svar på recensioner i App Store offentliga?",
+   "a": "Ja. Ditt svar visas i App Store under recensionen och kan läsas av alla som tittar på den."
+  },
+  {
+   "q": "Kan jag redigera mitt svar på en recension?",
+   "a": "Ja. Varje recension har ett utvecklarsvar, som du kan redigera senare. Den redigerade versionen ersätter den tidigare."
+  },
+  {
+   "q": "Kan användare ändra sin recension efter mitt svar?",
+   "a": "Ja. Användare kan uppdatera sin recension och sitt betyg när som helst, och många gör det efter ett hjälpsamt svar eller en rättning."
+  },
+  {
+   "q": "Kan jag ta bort negativa recensioner i App Store?",
+   "a": "Nej. Utvecklare kan inte ta bort eller dölja recensioner. Om en recension bryter mot Apples regler, till exempel med stötande innehåll eller spam, kan du rapportera ett problem i App Store Connect. Annars är det bästa svaret ett hjälpsamt svar och en rättning."
+  },
+  {
+   "q": "Vem kan svara på recensioner i App Store Connect?",
+   "a": "Teammedlemmar med rollen Account Holder, Admin, App Manager eller Customer Support kan svara på recensioner."
+  },
+  {
+   "q": "Ska jag svara på positiva recensioner också?",
+   "a": "Det kan vara trevligt, särskilt med ett kort tack eller ett tips om en funktion, men låga betyg och felrapporter kommer först, eftersom ett svar gör störst skillnad där."
+  }
+ ]
+}

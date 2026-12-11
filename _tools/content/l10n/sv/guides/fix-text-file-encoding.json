@@ -1,0 +1,178 @@
+{
+ "source": "fix-text-file-encoding",
+ "app": "txt-editor",
+ "slug": "fixa-teckenkodning-textfil",
+ "title": "Fixa teckenkodning i textfil: trasiga å, ä, ö och BOM",
+ "description": "Visar textfilen Ã¤ eller � i stället för ä? Så fungerar UTF-8, ANSI och BOM, och så rättar du kodningen på iPhone, Mac (TextEdit) och Windows.",
+ "h1": "Så fixar du trasiga å, ä, ö och specialtecken i en textfil",
+ "intro": "Om en textfil visar Ã¤ i stället för ä har en UTF-8-fil lästs som Windows-1252 (den kodning som Anteckningar i Windows kallar ANSI). Ett � eller en tom ruta betyder det omvända: en äldre Windows-fil har lästs som UTF-8. Lösningen är att öppna filen med rätt kodning och spara den som UTF-8. txt Editor på iPhone och iPad känner igen de vanliga kodningarna själv, och på datorn kan du välja kodning manuellt i TextEdit, Anteckningar och VS Code.\n\nDen här guiden visar hur du tolkar symptomen, vad UTF-8, ANSI och BOM faktiskt är, hur du rättar steg för steg på iPhone, Mac och Windows, vad du gör med CSV-filer i Excel och hur du reparerar text som redan har sparats i trasig form.",
+ "sections": [
+  {
+   "h2": "Vad de konstiga tecknen avslöjar",
+   "paragraphs": [
+    "Trasiga tecken följer ett mönster, och mönstret visar vilken förväxling som har skett. Leta upp ditt symptom i tabellen:"
+   ],
+   "table": {
+    "head": [
+     "Du ser",
+     "Det borde stå",
+     "Vad som har hänt"
+    ],
+    "rows": [
+     [
+      "Ã¥, Ã¤, Ã¶",
+      "å, ä, ö",
+      "En UTF-8-fil har öppnats som Windows-1252 (ANSI)"
+     ],
+     [
+      "Ã…, Ã„",
+      "Å, Ä",
+      "Samma sak: UTF-8 läst som Windows-1252"
+     ],
+     [
+      "Ã©, Ã¨",
+      "é, è",
+      "Samma sak: UTF-8 läst som Windows-1252"
+     ],
+     [
+      "â‚¬",
+      "€",
+      "Samma sak: UTF-8 läst som Windows-1252"
+     ],
+     [
+      "â€™, â€œ",
+      "’, “ (typografiska citattecken)",
+      "Samma sak: UTF-8 läst som Windows-1252"
+     ],
+     [
+      "� eller en ruta",
+      "valfritt specialtecken",
+      "En Windows-1252-fil har öppnats som UTF-8"
+     ],
+     [
+      "ï»¿ allra först",
+      "ingenting",
+      "En UTF-8-BOM har lästs som Windows-1252"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "UTF-8, ANSI och Windows-1252 förklarat enkelt",
+   "paragraphs": [
+    "En textfil lagrar byte, inte bokstäver. Kodningen är tabellen som säger vilken byte som betyder vilket tecken. För de 128 grundläggande tecknen (A till Z, siffror, vanliga skiljetecken) är nästan alla kodningar överens, och därför går engelsk text sällan sönder. Problemen börjar med å, ä, ö, accenter, eurotecknet och typografiska citattecken.",
+    "UTF-8 är dagens standard. Den täcker alla språk och emojier och lagrar ett ä som två byte. Windows-1252 är en äldre västeuropeisk kodning som lagrar ä som en enda byte. Anteckningar i Windows visar den som ”ANSI”, och på ett svenskt eller annat västeuropeiskt Windows-system betyder det oftast Windows-1252. ISO Latin-1 (ISO-8859-1) är en nära släkting, och gamla Mac-filer använder ibland Mac Roman.",
+    "När en app läser de två UTF-8-bytena för ä som Windows-1252 får du två tecken: Ã och ¤. När den läser den enda Windows-1252-byten som UTF-8 är byten ogiltig på egen hand, och då får du ersättningstecknet �. I båda fallen går inget förlorat så länge ingen sparar den felaktiga versionen. Öppnar du filen igen med rätt kodning kommer texten tillbaka."
+   ]
+  },
+  {
+   "h2": "Vad en BOM är och när den spelar roll",
+   "paragraphs": [
+    "En BOM (byte order mark) är en osynlig markering i början av en fil. För UTF-16 krävs den för att ange byteordningen. För UTF-8 är den valfri och säger bara ”den här filen är UTF-8”. De flesta appar på Mac, iPhone och webben förväntar sig UTF-8 utan BOM, och en del skript och konfigurationsläsare snubblar på den.",
+    "Det viktigaste undantaget är Microsoft Excel: enligt Microsoft öppnas en UTF-8-CSV normalt om den sparats med BOM, utan BOM får du importera den i stället. Tumregeln blir alltså UTF-8 utan BOM för nästan allt, och UTF-8 med BOM för CSV-filer som folk ska dubbelklicka på i Excel."
+   ]
+  },
+  {
+   "h2": "Fixa det på iPhone och iPad",
+   "paragraphs": [
+    "Förhandsvisningen i appen Filer kan inte ändra hur en fil avkodas. Öppna filen i en textredigerare i stället. txt Editor kontrollerar varje fil den öppnar: först respekteras en eventuell BOM, sedan läses filen som UTF-8, och om det misslyckas provas de äldre kodningar man faktiskt stöter på, nämligen Windows-1252, ISO Latin-1 och Mac Roman. En ANSI-fil från Anteckningar visar alltså oftast å, ä och ö rätt utan att du behöver göra något.",
+    "När du redigerar en sådan fil sparar txt Editor den i originalkodningen, så att datorn den kom ifrån fortfarande kan läsa den. Skriver du ett tecken som den gamla kodningen inte kan lagra, till exempel en emoji, sparas filen som UTF-8 i stället. En UTF-8-fil som hade BOM sparas som UTF-8 utan BOM. Det finns ingen meny för att välja kodning manuellt. Behöver du det på iPhone nämner Textastic i sin App Store-beskrivning stöd för kodningar som UTF-8, UTF-16 och ISO-8859-1.",
+    "Så gör du om en gammal fil till UTF-8 med txt Editor:"
+   ],
+   "list": [
+    "Steg 1: Tryck på Öppna i txt Editor och välj filen från iCloud Drive eller På min iPhone. Kontrollera att å, ä och ö ser rätt ut.",
+    "Steg 2: Markera all text och kopiera den.",
+    "Steg 3: Tryck på Nytt dokument och klistra in. Nya dokument sparas alltid som UTF-8.",
+    "Steg 4: Byt namn på den nya filen om du vill, och dela eller flytta den dit den ska. Grunderna om filer och mappar hittar du i [skapa en .txt-fil på iPhone](guide:create-txt-file-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Fixa det på Mac med TextEdit",
+   "paragraphs": [
+    "TextEdit gissar kodningen automatiskt. När gissningen blir fel beskriver Apples användarhandbok för TextEdit hur du väljer den själv:"
+   ],
+   "list": [
+    "Steg 1: Välj Arkiv > Öppna och markera filen, men öppna den inte än.",
+    "Steg 2: Klicka på Visa alternativ längst ned till vänster.",
+    "Steg 3: Välj kodning i menyn för textkodning, till exempel Unicode (UTF-8) eller Västerländsk (Windows Latin 1). Saknas den väljer du att anpassa listan över kodningar och lägger till den.",
+    "Steg 4: Klicka på Öppna, kontrollera texten och spara. Vill du ange ett standardval för alla filer gör du det under TextEdit > Inställningar > Öppna och spara, i menyn för kodning när filer öppnas."
+   ]
+  },
+  {
+   "h2": "Fixa det på Windows med Anteckningar",
+   "paragraphs": [
+    "Aktuella versioner av Anteckningar (Notepad) i Windows 10 och 11 läser UTF-8- och ANSI-filer och låter dig välja kodning när du sparar. Vill du ha samma enkla app i mobilen kan du läsa [Anteckningar för iPhone](guide:notepad-for-iphone). Så gör du om en fil till UTF-8:"
+   ],
+   "list": [
+    "Steg 1: Öppna filen i Anteckningar och kontrollera att specialtecknen ser rätt ut.",
+    "Steg 2: Välj Arkiv > Spara som.",
+    "Steg 3: Öppna menyn Kodning bredvid knappen Spara och välj UTF-8. Välj UTF-8 med BOM bara för CSV-filer som ska till Excel.",
+    "Steg 4: Spara, och ersätt den gamla filen om du får frågan."
+   ]
+  },
+  {
+   "h2": "Fixa det i VS Code",
+   "paragraphs": [
+    "I Visual Studio Code visas den aktuella kodningen i statusfältet längst ned, till exempel ”UTF-8”. Klicka på den så får du två kommandon. Reopen with Encoding ändrar bara hur VS Code avkodar filen på skärmen. Använd det för att hitta kodningen som får texten att se rätt ut. Save with Encoding skriver sedan filen i den kodning du väljer, oftast UTF-8.",
+    "Arbetar du med många äldre filer kan inställningen files.autoGuessEncoding låta VS Code gissa kodningen när en fil öppnas. Den är avstängd som standard."
+   ]
+  },
+  {
+   "h2": "CSV-filer med trasiga å, ä, ö i Excel",
+   "paragraphs": [
+    "En CSV kan se bra ut i en textredigerare och ändå visa Ã¤ i Excel. Det beror på att Excel kan öppna en dubbelklickad CSV i systemets äldre kodning när filen inte börjar med en UTF-8-BOM. Du har två alternativ:"
+   ],
+   "list": [
+    "Spara CSV-filen som UTF-8 med BOM (det klarar Spara som i Anteckningar och Save with Encoding i VS Code), och dubbelklicka sedan på den.",
+    "Eller låt filen vara som den är och importera den i Excel via fliken Data med Från text/CSV, och ställ in filursprunget på 65001: Unicode (UTF-8) om förhandsvisningen ser fel ut."
+   ]
+  },
+  {
+   "h2": "Reparera text som redan har sparats trasig",
+   "paragraphs": [
+    "Ibland har fel version sparats, så att filen nu faktiskt innehåller Ã¤ som två tecken. Då hjälper det inte längre att öppna den med en annan kodning, eftersom filen är giltig UTF-8 igen, bara med fel text i.",
+    "För några enstaka ställen räcker sök och ersätt. Öppna Sök och ersätt i txt Editor och ersätt Ã¥ med å, Ã¤ med ä och Ã¶ med ö, och sedan versalerna, till exempel Ã… med Å och Ã„ med Ä. För hela filer på en dator vänder ett kort Python-skript på misstaget genom att göra om texten till de ursprungliga bytena och avkoda dem rätt. Skriptet avbryts med ett fel om filen blandar trasig och korrekt text, eller innehåller tecken som Windows-1252 saknar. Då är open source-biblioteket ftfy ett bra nästa steg."
+   ],
+   "code": "# Python 3: repair text that was decoded as Windows-1252 and saved again\nwith open(\"broken.txt\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nfixed = text.encode(\"cp1252\").decode(\"utf-8\")\n\nwith open(\"fixed.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(fixed)"
+  },
+  {
+   "h2": "Så undviker du kodningsproblem",
+   "paragraphs": [
+    "De flesta kodningsproblem kommer från gamla filer eller från verktyg med gamla standardinställningar. Några vanor förebygger dem:"
+   ],
+   "list": [
+    "Spara nya textfiler som UTF-8 utan BOM. Det är standard i txt Editor, TextEdit, VS Code och aktuella Anteckningar.",
+    "När du skickar en CSV till Excel-användare: spara den som UTF-8 med BOM eller be dem använda importdialogen.",
+    "Spara aldrig en fil medan tecknen ser trasiga ut. Så länge du inte sparar får du tillbaka allt genom att öppna filen med rätt kodning.",
+    "Spara anteckningar som ska hålla länge som vanliga UTF-8-filer. Varför formatet åldras så väl förklaras i [anteckningar som ren text](guide:plain-text-notes).",
+    "För data- och loggfiler från andra system, se [öppna CSV-, JSON- och loggfiler på iPhone](guide:open-csv-json-log-files-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Varför visas ä som Ã¤?",
+   "a": "Filen är UTF-8, som lagrar ä som två byte, men appen läste den som Windows-1252, där varje byte är ett eget tecken: Ã och ¤. Öppna filen med UTF-8 som kodning så kommer å, ä och ö tillbaka."
+  },
+  {
+   "q": "Vad betyder symbolen �?",
+   "a": "Det är Unicodes ersättningstecken. En app visar det när byte inte är giltiga i den kodning den förväntar sig, typiskt när en Windows-1252-fil (ANSI) läses som UTF-8. Öppna filen igen som Windows-1252 eller Västerländsk (Windows Latin 1) och spara den som UTF-8."
+  },
+  {
+   "q": "Vad betyder ANSI i Anteckningar?",
+   "a": "ANSI är Windows namn på systemets äldre teckentabell. På västeuropeiska och amerikanska system är det Windows-1252. Den kan lagra å, ä, ö och accenter, men inte de flesta andra skriftsystem eller emojier, och därför är UTF-8 det bättre valet i dag."
+  },
+  {
+   "q": "Ska jag spara som UTF-8 med eller utan BOM?",
+   "a": "Utan BOM för nästan allt: anteckningar, kod, konfigurationsfiler och webbinnehåll. Med BOM främst för CSV-filer som ska öppnas med dubbelklick i Excel, eftersom Excel använder BOM:en för att känna igen UTF-8."
+  },
+  {
+   "q": "Kan jag ändra en textfils kodning på iPhone?",
+   "a": "txt Editor känner igen UTF-8, UTF-16 med BOM, Windows-1252, ISO Latin-1 och Mac Roman när filen öppnas och behåller filens kodning när den sparas. Vill du göra om en fil till UTF-8 kopierar du texten till ett nytt dokument i txt Editor. Appar som Textastic låter dig också arbeta med specifika kodningar."
+  },
+  {
+   "q": "Varför ser å, ä, ö rätt ut på min Mac men trasiga i Windows?",
+   "a": "Appar på Mac och iPhone sparar UTF-8 som standard, medan en del Windows-program, särskilt Excel och äldre verktyg, utgår från ANSI. Spara filen som UTF-8 med BOM för Excel, eller öppna den i Windows med en redigerare där du kan välja UTF-8."
+  }
+ ]
+}

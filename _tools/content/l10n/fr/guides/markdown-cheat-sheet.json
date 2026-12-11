@@ -1,0 +1,205 @@
+{
+ "source": "markdown-cheat-sheet",
+ "app": "markdown-editor",
+ "slug": "aide-memoire-markdown",
+ "title": "Aide-mémoire Markdown : toute la syntaxe en un coup d’œil",
+ "description": "Aide-mémoire Markdown : titres, gras, italique, liens, images, listes, code et citations, plus tableaux GFM, listes de tâches et texte barré.",
+ "h1": "Aide-mémoire Markdown : toute la syntaxe en un coup d’œil",
+ "intro": "Markdown transforme du texte brut en document mis en forme avec une poignée de caractères. Cet aide-mémoire présente la syntaxe en deux groupes : le noyau que comprend tout moteur de rendu compatible CommonMark, et les extensions de GitHub Flavored Markdown (GFM) que gèrent aussi la plupart des éditeurs modernes.\n\nSi un élément de syntaxe ne s’affiche pas dans votre app, vérifiez d’abord à quel groupe il appartient. Tableaux, listes de tâches et texte barré ne font pas partie de CommonMark lui-même.",
+ "sections": [
+  {
+   "h2": "CommonMark : la syntaxe de base",
+   "paragraphs": [
+    "Les titres demandent une espace après les dièses : # Titre est un titre, #Titre non. Utilisez des astérisques pour mettre en valeur à l’intérieur d’un mot : extra*ordinaire*ment met le milieu en italique, alors que les tirets bas dans des mots comme nom_de_variable sont laissés tels quels."
+   ],
+   "table": {
+    "head": [
+     "Élément",
+     "Syntaxe",
+     "Variante"
+    ],
+    "rows": [
+     [
+      "Titre de niveau 1 à 6",
+      "`# Titre`",
+      "`###### Titre`"
+     ],
+     [
+      "Gras",
+      "`**gras**`",
+      "`__gras__`"
+     ],
+     [
+      "Italique",
+      "`*italique*`",
+      "`_italique_`"
+     ],
+     [
+      "Gras et italique",
+      "`***gras italique***`",
+      "`___gras italique___`"
+     ],
+     [
+      "Code en ligne",
+      "`code` (un accent grave de chaque côté)",
+      "deux accents graves si le code en contient un"
+     ],
+     [
+      "Lien",
+      "`[texte](https://example.com)`",
+      "`[texte](https://example.com \"Titre\")`"
+     ],
+     [
+      "Lien par référence",
+      "`[texte][1]`",
+      "`[1]: https://example.com`"
+     ],
+     [
+      "Image",
+      "`![Texte alternatif](image.png)`",
+      "`![Texte alternatif](image.png \"Titre\")`"
+     ],
+     [
+      "Lien automatique",
+      "`<https://example.com>`",
+      "(aucune)"
+     ],
+     [
+      "Citation",
+      "`> Citation`",
+      "`>> citation imbriquée`"
+     ],
+     [
+      "Liste à puces",
+      "`- Élément`",
+      "`* Élément`"
+     ],
+     [
+      "Liste numérotée",
+      "`1. Élément`",
+      "`1) Élément`"
+     ],
+     [
+      "Ligne horizontale",
+      "`---`",
+      "`***`"
+     ],
+     [
+      "Saut de ligne forcé",
+      "deux espaces en fin de ligne",
+      "une barre oblique inversée en fin de ligne"
+     ],
+     [
+      "Échapper un caractère",
+      "`\\*pas en italique\\*`",
+      "fonctionne pour toute la ponctuation ASCII"
+     ],
+     [
+      "Bloc de code indenté",
+      "indenter chaque ligne de quatre espaces",
+      "préférez les blocs de code délimités"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les extensions GitHub Flavored Markdown",
+   "paragraphs": [
+    "GFM est un sur-ensemble de CommonMark. GitHub, beaucoup de générateurs de sites statiques et la plupart des éditeurs Markdown gèrent ces extensions. Les notes de bas de page fonctionnent sur GitHub et dans beaucoup d’éditeurs, mais elles ne font pas partie de la spécification GFM : leur prise en charge varie. Les tableaux ont plus de règles qu’il n’en tient sur une ligne. Alignement, échappement de | et retours à la ligne sont expliqués dans [comment faire des tableaux en Markdown](guide:markdown-tables)."
+   ],
+   "table": {
+    "head": [
+     "Élément",
+     "Syntaxe",
+     "Remarque"
+    ],
+    "rows": [
+     [
+      "Tableau",
+      "`| A | B |`",
+      "ligne d’en-tête, puis une ligne comme | --- | --- |"
+     ],
+     [
+      "Liste de tâches",
+      "`- [ ] à faire`",
+      "`- [x] fait`"
+     ],
+     [
+      "Texte barré",
+      "`~~texte~~`",
+      "GFM accepte aussi un seul tilde"
+     ],
+     [
+      "Lien automatique d’URL nue",
+      "`www.example.com`",
+      "`https://example.com`"
+     ],
+     [
+      "Note de bas de page (GitHub, hors spécification GFM)",
+      "`Texte[^1]`",
+      "`[^1]: La note.`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Blocs de code",
+   "paragraphs": [
+    "Pour du code sur plusieurs lignes, placez trois accents graves seuls sur une ligne avant et après le code. Le mot après les accents graves d’ouverture indique le langage ; beaucoup de moteurs de rendu s’en servent pour la coloration syntaxique. Trois tildes (~~~) fonctionnent de la même façon."
+   ],
+   "code": "```python\ndef saluer(nom):\n    return f\"Bonjour, {nom}\"\n```"
+  },
+  {
+   "h2": "Listes imbriquées et listes de tâches",
+   "paragraphs": [
+    "Un élément imbriqué doit être indenté jusqu’au début du texte de son élément parent : deux espaces sous - Élément, trois sous 1. Élément. Les numéros d’une liste ordonnée n’ont pas besoin de se suivre ; le moteur de rendu compte à partir du premier."
+   ],
+   "code": "- Fruits\n  - Pomme\n  - Poire\n1. Première étape\n   1. Sous-étape\n\n- [x] Écrire le brouillon\n- [ ] Relire"
+  },
+  {
+   "h2": "Titres alternatifs",
+   "paragraphs": [
+    "CommonMark accepte aussi les titres « setext », soulignés par des signes égal ou des traits d’union. Ils ne couvrent que les niveaux 1 et 2."
+   ],
+   "code": "Titre 1\n=======\n\nTitre 2\n-------"
+  },
+  {
+   "h2": "Les pièges courants",
+   "list": [
+    "--- juste sous une ligne de texte transforme cette ligne en titre. Laissez une ligne vide au-dessus d’une ligne horizontale.",
+    "Un simple retour à la ligne dans un paragraphe s’affiche comme une espace. Terminez la ligne par deux espaces ou une barre oblique inversée, ou laissez une ligne vide pour commencer un nouveau paragraphe.",
+    "Laissez une ligne vide entre les blocs : paragraphes, listes, tableaux et blocs de code. C’est toujours valide et évite les surprises avec les moteurs de rendu plus stricts.",
+    "Le HTML brut est autorisé par CommonMark, mais beaucoup d’apps et de sites le filtrent pour des raisons de sécurité.",
+    "Pour afficher un *, _, # ou [ littéral, placez une barre oblique inversée devant."
+   ]
+  },
+  {
+   "h2": "Voir le résultat pendant que vous écrivez",
+   "paragraphs": [
+    "Markdown Editor met en évidence titres, gras, italique, code, liens, listes et citations pendant la saisie, et sa barre de mise en forme au-dessus du clavier insère titres, listes, cases à cocher, liens, code, citations, tableaux et images d’un toucher. Un toucher sur l’œil ouvre l’aperçu avec tableaux, cases à cocher, listes imbriquées, blocs de code et images ; sur iPad, texte et aperçu sont côte à côte (plus de détails dans [écrire en Markdown sur iPhone et iPad](guide:markdown-on-iphone)). Avec Markdown Editor Pro, vous pouvez exporter un document en PDF ou HTML mis en forme."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment mettre du texte en gras et en italique en Markdown ?",
+   "a": "Utilisez **gras** pour le gras, *italique* pour l’italique et ***texte*** pour les deux. Les tirets bas (__gras__, _italique_) fonctionnent aussi, mais pas à l’intérieur des mots."
+  },
+  {
+   "q": "Quelle différence entre CommonMark et GitHub Flavored Markdown ?",
+   "a": "CommonMark est une spécification précise de la syntaxe Markdown de base. GitHub Flavored Markdown s’appuie dessus et ajoute tableaux, listes de tâches, texte barré et liens automatiques pour les URL nues."
+  },
+  {
+   "q": "Comment aller à la ligne sans créer de nouveau paragraphe ?",
+   "a": "Terminez la ligne par deux espaces ou par une barre oblique inversée. Un simple retour à la ligne s’affiche comme une espace, et une ligne vide commence un nouveau paragraphe."
+  },
+  {
+   "q": "Comment souligner du texte en Markdown ?",
+   "a": "Markdown n’a pas de syntaxe pour le soulignement ; _texte_ est en italique, pas souligné. Là où le HTML est autorisé, <u>texte</u> fonctionne. Le soulignement se confond aussi facilement avec les liens, le gras est donc généralement un meilleur choix."
+  },
+  {
+   "q": "Comment écrire un commentaire en Markdown ?",
+   "a": "Il n’existe pas de syntaxe de commentaire dédiée. Là où le HTML est autorisé, <!-- commentaire --> masque le texte dans le rendu. Une astuce courante sans HTML est une référence de lien inutilisée comme [//]: # (commentaire)."
+  }
+ ]
+}

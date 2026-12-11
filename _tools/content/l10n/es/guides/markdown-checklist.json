@@ -1,0 +1,146 @@
+{
+ "source": "markdown-checklist",
+ "app": "markdown-editor",
+ "slug": "checklist-markdown",
+ "title": "Checklist en Markdown: tareas con «- [ ]» y «- [x]»",
+ "description": "Cómo hacer una checklist en Markdown: sintaxis de listas de tareas, tareas anidadas, código dentro de tareas y dónde se marcan las casillas o solo se ven.",
+ "h1": "Checklists y listas de tareas en Markdown, explicadas",
+ "intro": "Una checklist en Markdown es un elemento de lista con corchetes después del guion: «- [ ]» para una tarea pendiente y «- [x]» para una terminada. La sintaxis viene de GitHub Flavored Markdown (GFM) y funciona en GitHub y en la mayoría de apps de Markdown. En el iPhone y el iPad, Markdown Editor inserta una casilla de verificación desde su barra de formato con un toque y muestra las casillas en la vista previa.\n\nLo que confunde a mucha gente es la segunda parte: en algunos sitios puedes marcar las casillas y en otros solo se dibujan. Eso depende de la app que muestra el archivo, no del Markdown.\n\nEsta guía explica la sintaxis exacta, los errores que impiden que una checklist se muestre, las tareas anidadas, los bloques de código dentro de una tarea y dónde se pueden marcar las casillas.",
+ "sections": [
+  {
+   "h2": "La sintaxis",
+   "paragraphs": [
+    "Empieza un elemento de lista normal y añade [ ] con un espacio dentro para una tarea pendiente, o [x] para una hecha. Tras el corchete de cierre van un espacio y el texto. La especificación GFM admite guiones, asteriscos, signos más y listas numeradas. Eso sí, no todas las apps dibujan casillas en las listas numeradas; Markdown Editor, por ejemplo, solo las muestra en elementos con -, * y +."
+   ],
+   "code": "- [ ] Tarea pendiente\n- [x] Tarea hecha\n- [X] También hecha (la X mayúscula funciona)\n\n1. [ ] Las listas numeradas también funcionan\n2. [x] Segundo paso hecho"
+  },
+  {
+   "h2": "¿Una checklist es Markdown estándar?",
+   "paragraphs": [
+    "No en sentido estricto. Las listas de tareas no forman parte del Markdown original ni de CommonMark. Son una extensión de la especificación GFM, que también añadió las tablas y el tachado. Como GitHub las hizo populares, hoy la mayoría de editores y generadores de sitios estáticos las admiten. En un renderizador sin GFM, «- [ ] Tarea» aparece como una viñeta normal con los corchetes como texto.",
+    "El resto de lo básico (listas, énfasis, código) está en la [chuleta de Markdown](guide:markdown-cheat-sheet)."
+   ]
+  },
+  {
+   "h2": "Por qué no se muestra una checklist: errores habituales",
+   "list": [
+    "Sin espacio entre los corchetes: «- [] Tarea» se queda en texto. Tiene que ser «- [ ] Tarea».",
+    "Espacios alrededor de la x: «- [ x ]» no es válido. Usa [x] o [X].",
+    "Falta el espacio tras el corchete: muchos renderizadores no reconocen «- [ ]Tarea».",
+    "Sin marcador de lista: [ ] Tarea en su propia línea es texto normal. El guion (o el número) es obligatorio.",
+    "Las casillas Unicode como ☐ y ☑ son solo caracteres, no casillas de verificación.",
+    "Otros marcadores como [-] o [?] no forman parte de GFM. Algunas apps los admiten; la mayoría los muestran como texto."
+   ]
+  },
+  {
+   "h2": "Tareas anidadas",
+   "paragraphs": [
+    "Sangra una subtarea para que quede alineada con el texto del elemento padre: dos espacios bajo «- [ ]», tres bajo «1. [ ]». Las subtareas son independientes. Marcar todas las subtareas no marca la tarea padre; eso lo haces tú.",
+    "Puedes mezclar casillas y elementos de lista normales en cualquier nivel."
+   ],
+   "code": "- [ ] Planificar el viaje\n  - [x] Reservar el tren\n  - [ ] Reservar hotel\n    - [ ] Comparar precios\n- [ ] Hacer la maleta\n  - Entre medias puede haber notas como elementos de lista normales"
+  },
+  {
+   "h2": "Bloques de código y tachado dentro de una checklist",
+   "paragraphs": [
+    "Para poner un bloque de código bajo una tarea, deja una línea en blanco y sangra las comillas del bloque al mismo nivel que el texto de la tarea. Si no, el bloque de código termina la lista y la siguiente tarea empieza una nueva. El tachado con ~~ también es GFM y va bien para tareas que descartaste en lugar de terminarlas."
+   ],
+   "code": "## Checklist de la versión\n\n- [x] Actualizar el número de versión\n- [ ] Instalar dependencias\n\n  ```bash\n  npm install\n  ```\n\n- [ ] Ejecutar los tests\n\n  ```bash\n  npm test\n  ```\n\n- [ ] ~~Escribir la entrada del blog~~ (pasa a la semana que viene)"
+  },
+  {
+   "h2": "Dónde se pueden marcar las casillas y dónde no",
+   "paragraphs": [
+    "La especificación GFM solo dice que [ ] y [x] se convierten en casillas. Deja abierto si se pueden pulsar, así que cada app decide. Cuando una casilla se puede marcar, la app simplemente cambia [ ] por [x] en el texto."
+   ],
+   "table": {
+    "head": [
+     "Dónde",
+     "Se muestra como casilla",
+     "Se puede marcar"
+    ],
+    "rows": [
+     [
+      "Issues, pull requests y comentarios de GitHub",
+      "Sí",
+      "Sí, si puedes editar el texto"
+     ],
+     [
+      "GitHub: README y otros archivos .md de un repositorio",
+      "Sí",
+      "No, solo se muestra"
+     ],
+     [
+      "Obsidian",
+      "Sí",
+      "Sí, en la vista de lectura y en la vista previa en directo"
+     ],
+     [
+      "HTML exportado con la mayoría de conversores",
+      "Sí",
+      "Normalmente no (casilla desactivada)"
+     ],
+     [
+      "Renderizadores sin GFM",
+      "No, texto normal",
+      "No"
+     ],
+     [
+      "Markdown Editor (iPhone, iPad)",
+      "Sí, en la vista previa",
+      "No, solo se muestra: escribe una x entre los corchetes"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Checklists en Markdown Editor en el iPhone y el iPad",
+   "paragraphs": [
+    "La barra de formato sobre el teclado tiene un botón de casilla de verificación, así que no tienes que buscar los corchetes en el teclado de símbolos. Pulsa Intro al final de una tarea y la siguiente línea empieza con un «- [ ]» nuevo y vacío; Intro en un elemento vacío termina la lista. Un toque en el ojo muestra la checklist con casillas, incluidas listas anidadas y bloques de código; en el iPad ves el texto y la vista previa en directo uno al lado del otro, así que la marca aparece en cuanto escribes la x.",
+    "Tus checklists son archivos .md normales en la app Archivos, así que la misma lista se abre en GitHub, en VS Code o en Obsidian. La búsqueda en todos los documentos te ayuda a encontrar de nuevo una tarea pendiente. Con Markdown Editor Pro puedes exportar una checklist como PDF con formato, por ejemplo para imprimir la lista de la maleta. Más sobre la app en [Markdown en el iPhone y el iPad](guide:markdown-on-iphone)."
+   ]
+  },
+  {
+   "h2": "Casos de uso",
+   "list": [
+    "Planes de estudio y preparación de exámenes, un título por semana.",
+    "Actas de reuniones con las tareas pendientes al final.",
+    "Listas de la maleta y de la compra que se sincronizan como archivos.",
+    "Una hoja de ruta o sección de pendientes en el README de un proyecto.",
+    "Checklists de lanzamiento con los comandos justo debajo de cada paso."
+   ],
+   "code": "# Plan de estudio: examen de Estadística\n\n## Semana 1\n- [x] Apuntes de los temas 1 a 3\n- [ ] Hoja de ejercicios 2\n\n## Semana 2\n- [ ] Simulacro de examen\n- [ ] Dudas para la tutoría"
+  },
+  {
+   "h2": "Consejo: mantén legibles las checklists largas",
+   "paragraphs": [
+    "Agrupa las tareas bajo títulos en lugar de una lista interminable, y pasa las secciones terminadas al final del archivo o a otro documento. Si tu lista crece hasta tener filas con fechas y responsables, quizá una [tabla de Markdown](guide:markdown-tables) sea mejor estructura."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo hago una casilla de verificación en Markdown?",
+   "a": "Escribe un elemento de lista con corchetes: «- [ ] Tarea» para una casilla vacía y «- [x] Tarea» para una marcada. El espacio dentro de los corchetes vacíos y el espacio después son obligatorios."
+  },
+  {
+   "q": "¿Por qué mi checklist de Markdown muestra [ ] en vez de una casilla?",
+   "a": "O el renderizador no admite GitHub Flavored Markdown, o la sintaxis tiene un pequeño fallo, por ejemplo «- []» sin espacio, [ x ] con espacios de más o falta el guion."
+  },
+  {
+   "q": "¿Puedo marcar casillas en un README de GitHub?",
+   "a": "No. En los archivos .md que ves en un repositorio, GitHub muestra las casillas pero no puedes pulsarlas. Tienes que cambiar [ ] por [x] en el archivo. En issues, pull requests y comentarios las casillas sí se pueden marcar."
+  },
+  {
+   "q": "¿Cómo anido tareas en Markdown?",
+   "a": "Sangra la subtarea para que quede alineada con el texto de la tarea padre, normalmente dos espacios bajo «- [ ]». La tarea padre y las subtareas se marcan por separado."
+  },
+  {
+   "q": "¿Es correcto X o x para una tarea hecha?",
+   "a": "Las dos. GFM acepta una x minúscula o mayúscula entre los corchetes. La mayoría usa la minúscula."
+  },
+  {
+   "q": "¿Puedo hacer checklists en el iPhone?",
+   "a": "Sí. En Markdown Editor la barra de formato inserta una casilla de verificación con un toque, y la vista previa muestra las casillas. La lista sigue siendo un archivo .md normal en la app Archivos."
+  }
+ ]
+}

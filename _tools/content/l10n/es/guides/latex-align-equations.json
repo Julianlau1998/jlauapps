@@ -1,0 +1,180 @@
+{
+ "source": "latex-align-equations",
+ "app": "latex-editor",
+ "slug": "alinear-ecuaciones-latex",
+ "title": "Alinear ecuaciones en LaTeX: align, aligned, cases, gather",
+ "description": "Cómo alinear ecuaciones en LaTeX con align, align*, aligned, gather y cases: & y \\\\, numeración, \\tag, \\label y errores típicos, con código para copiar.",
+ "h1": "Cómo alinear ecuaciones de varias líneas en LaTeX",
+ "intro": "Para alinear ecuaciones en LaTeX, carga amsmath y usa el entorno align: pon & justo antes del signo por el que quieres alinear (normalmente =) y termina cada línea, salvo la última, con \\\\. align numera todas las líneas, align* no numera ninguna y aligned crea un bloque alineado dentro de una fórmula ya existente. La vista previa en directo de Texlet en el iPhone y el iPad muestra la alineación mientras escribes, así que un & mal colocado salta a la vista.\n\nCasi todos los entornos de esta guía vienen del paquete amsmath. Solo equation y el antiguo eqnarray están integrados en LaTeX, y eqnarray tiene problemas de espaciado, así que puedes olvidarte de él. En un documento completo, añade \\usepackage{amsmath} al preámbulo.\n\nLas matrices y los sistemas de ecuaciones se explican en la [guía de matrices](guide:latex-matrix). Esta guía profundiza en la alineación en sí: numeración y referencias, varios puntos de alineación por línea, comentarios junto a cada paso, ecuaciones largas y los mensajes de error más habituales.",
+ "sections": [
+  {
+   "h2": "¿Qué entorno para cada caso?",
+   "paragraphs": [
+    "Todos son entornos destacados (salvo aligned, gathered y cases, que van dentro de uno). Las versiones con asterisco como align* y gather* funcionan igual, pero sin números."
+   ],
+   "table": {
+    "head": [
+     "Entorno",
+     "Qué hace",
+     "Numeración",
+     "Necesita amsmath"
+    ],
+    "rows": [
+     [
+      "`equation`",
+      "Una ecuación en una línea",
+      "Sí (equation* sin número)",
+      "No (equation* sí)"
+     ],
+     [
+      "`align`",
+      "Varias líneas, alineadas en &",
+      "Cada línea",
+      "Sí"
+     ],
+     [
+      "`align*`",
+      "Igual que align",
+      "Ninguna",
+      "Sí"
+     ],
+     [
+      "`aligned`",
+      "Bloque alineado dentro de equation o \\[ … \\]",
+      "Un número para el bloque",
+      "Sí"
+     ],
+     [
+      "`gather`",
+      "Varias líneas, cada una centrada, sin alinear",
+      "Cada línea",
+      "Sí"
+     ],
+     [
+      "`multline`",
+      "Una ecuación larga en varias líneas",
+      "Un número",
+      "Sí"
+     ],
+     [
+      "`split`",
+      "Líneas alineadas dentro de equation",
+      "Un número",
+      "Sí"
+     ],
+     [
+      "`alignat`",
+      "Varias columnas sin espacio extra",
+      "Cada línea",
+      "Sí"
+     ],
+     [
+      "`cases`",
+      "Definición por casos con llave a la izquierda",
+      "Según el entorno exterior",
+      "Sí"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo funcionan & y \\\\",
+   "paragraphs": [
+    "Dos caracteres hacen todo el trabajo. \\\\ termina una línea. & marca el punto que debe quedar alineado en vertical. Pon el & justo antes del =, no después, porque así amsmath coloca el espaciado correcto alrededor del signo igual.",
+    "Las líneas que continúan un cálculo suelen empezar con &= y dejan vacío el lado izquierdo. No pongas \\\\ después de la última línea: puede crear una línea numerada vacía o espacio de más."
+   ],
+   "code": "\\begin{align}\n  (a + b)^2 &= (a + b)(a + b) \\\\\n            &= a^2 + ab + ba + b^2 \\\\\n            &= a^2 + 2ab + b^2\n\\end{align}"
+  },
+  {
+   "h2": "Numeración, \\label y \\eqref",
+   "paragraphs": [
+    "align numera todas las líneas. Para quitar un solo número, pon \\nonumber (o \\notag) al final de esa línea. Para no numerar nada, usa align*. \\tag{…} sustituye el número por tu propia etiqueta, por ejemplo un asterisco.",
+    "\\label{…} da nombre a una línea, y \\eqref{…} escribe su número entre paréntesis en tu texto. \\eqref forma parte de amsmath; el \\ref normal escribe el número sin paréntesis. En un documento LaTeX completo puede que tengas que compilar dos veces para que las referencias muestren los números correctos."
+   ],
+   "code": "\\begin{align}\n  E &= mc^2 \\label{eq:energia} \\\\\n  p &= mv \\nonumber \\\\\n  F &= ma \\tag{*}\n\\end{align}\nComo muestra \\eqref{eq:energia}, …"
+  },
+  {
+   "h2": "Varias columnas y comentarios junto a cada paso",
+   "paragraphs": [
+    "align admite más de un punto de alineación por línea. Los & se alternan: el primero alinea, el segundo abre un nuevo par de columnas y el tercero vuelve a alinear. Así colocas dos ecuaciones una al lado de otra.",
+    "Un doble && lleva el texto siguiente a su propia columna a la derecha. Es práctico para notas breves como «desarrollar» junto a cada paso de una deducción. Mete las palabras en \\text{…} para que conserven el espaciado normal. Si quieres columnas sin el espacio extra que align añade entre ellas, usa \\begin{alignat}{2}, donde el número es la cantidad de pares de columnas."
+   ],
+   "code": "\\begin{align}\n  x &= 2y + 1 & y &= 3z    \\\\\n  u &= v - 4  & w &= 5t + 2\n\\end{align}\n\n\\begin{align*}\n  f(x) &= x^2 - 4x + 4 && \\text{desarrollar} \\\\\n       &= (x - 2)^2    && \\text{identidad notable}\n\\end{align*}"
+  },
+  {
+   "h2": "aligned: un bloque alineado dentro de otra fórmula",
+   "paragraphs": [
+    "align no puede ir dentro de equation ni de \\[ … \\], porque ya crea su propia fórmula destacada. Dentro de una fórmula existente, usa aligned. Todo el bloque recibe un único número de ecuación, algo útil cuando los pasos de una misma solución van juntos.",
+    "aligned también funciona donde solo cabe una fórmula, por ejemplo tras una llave con \\left\\{ … \\right. para sistemas de ecuaciones, o en herramientas que aceptan una sola fórmula."
+   ],
+   "code": "\\begin{equation}\n  \\begin{aligned}\n    3x + 2 &= 11 \\\\\n        3x &= 9  \\\\\n         x &= 3\n  \\end{aligned}\n\\end{equation}"
+  },
+  {
+   "h2": "gather, multline y split",
+   "paragraphs": [
+    "gather centra cada línea sin alinearlas. Úsalo para una lista de fórmulas sin relación entre sí. multline parte una sola ecuación larga: la primera línea va alineada a la izquierda, la última a la derecha, y lleva un único número. split va dentro de equation y alinea las líneas de una ecuación bajo un solo número.",
+    "Ojo con la ortografía: multline no lleva «i». «Environment multiline undefined» es una de las erratas más comunes."
+   ],
+   "code": "\\begin{gather}\n  a^2 + b^2 = c^2 \\\\\n  e^{i\\pi} + 1 = 0\n\\end{gather}\n\n\\begin{multline}\n  f(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3 \\\\\n  + a_4 x^4 + a_5 x^5 + a_6 x^6\n\\end{multline}\n\n\\begin{equation}\n  \\begin{split}\n    \\sin(2x) &= \\sin(x + x) \\\\\n             &= 2 \\sin x \\cos x\n  \\end{split}\n\\end{equation}"
+  },
+  {
+   "h2": "Funciones definidas a trozos con cases",
+   "paragraphs": [
+    "cases pone una llave a la izquierda y dos columnas: el valor, luego &, luego la condición. Cada caso termina con \\\\, menos el último. Si necesitas fracciones a tamaño completo dentro de los casos, dcases del paquete mathtools te ayuda; para la mayoría de funciones a trozos basta con cases."
+   ],
+   "code": "f(x) = \\begin{cases}\n  x^2       & \\text{si } x \\geq 0 \\\\\n  -x        & \\text{si } x < 0\n\\end{cases}"
+  },
+  {
+   "h2": "Texto entre líneas alineadas con \\intertext",
+   "paragraphs": [
+    "A veces quieres una frase entre dos líneas de un cálculo sin perder la alineación. \\intertext{…} inserta una línea de texto a todo lo ancho, y las líneas siguientes siguen alineadas con las anteriores."
+   ],
+   "code": "\\begin{align}\n  2x + 3y &= 12 \\\\\n   x -  y &= 1\n  \\intertext{Multiplicamos la segunda ecuación por 3:}\n  3x - 3y &= 3\n\\end{align}"
+  },
+  {
+   "h2": "Errores frecuentes y cómo solucionarlos",
+   "list": [
+    "«Environment align undefined»: amsmath no está cargado. Añade \\usepackage{amsmath}.",
+    "«Erroneous nesting of equation structures»: align está dentro de \\[ … \\], $$ … $$ o equation. amsmath recurre entonces a aligned por su cuenta; escribe tú aligned ahí.",
+    "«Misplaced alignment tab character &»: un & fuera de un entorno de alineación, o un ampersand literal en el texto que debería ser \\&.",
+    "«Extra alignment tab has been changed to \\cr»: una línea tiene más & de los que permite el entorno, por ejemplo tres columnas en cases.",
+    "Una línea numerada vacía al final: hay un \\\\ después de la última línea.",
+    "«Paragraph ended before \\align was complete»: hay una línea en blanco dentro de align. Quita las líneas vacías o empiézalas con %."
+   ]
+  },
+  {
+   "h2": "Un documento mínimo y cómo probarlo en el iPad",
+   "paragraphs": [
+    "En un documento completo, todos los ejemplos anteriores van entre \\begin{document} y \\end{document}, con amsmath en el preámbulo. Muchos editores de fórmulas cargan amsmath automáticamente.",
+    "Teclear & y \\\\ en el teclado del móvil es lento. Texlet tiene los entornos en la barra sobre el teclado, añade el \\end{…} correspondiente al pulsar Intro tras \\begin{…} y muestra el resultado en su vista previa en directo, sin conexión. La vista previa se compone con KaTeX y admite align, align*, aligned, gather, alignat, split, cases y dcases, así que ves al momento si los signos igual quedan alineados. Eso sí, Texlet no es una distribución de TeX completa: \\intertext y multline no se muestran en la vista previa, y \\eqref no escribe el número de ecuación definitivo, así que revisa la numeración y las referencias en Overleaf u otra instalación de TeX antes de entregar. Si necesitas el resultado para diapositivas, mira [cómo convertir una fórmula de LaTeX en imagen](guide:latex-formula-as-image). Para los símbolos sueltos, ten a mano la [chuleta de matemáticas en LaTeX](guide:latex-math-cheat-sheet)."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\\begin{document}\n…\n\\end{document}"
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué diferencia hay entre align y aligned?",
+   "a": "align es un entorno destacado propio y numera cada línea. aligned va dentro de equation o \\[ … \\] y produce un bloque alineado con, como mucho, un número para todo el bloque."
+  },
+  {
+   "q": "¿Cómo alineo ecuaciones sin numerarlas?",
+   "a": "Usa align* en lugar de align. Para quitar el número de una sola línea, pon \\nonumber o \\notag al final de esa línea."
+  },
+  {
+   "q": "¿Dónde pongo el & en align?",
+   "a": "Justo antes del carácter que quieres alinear, normalmente el signo igual: x &= 2. Ponerlo antes del = da el espaciado correcto alrededor del signo."
+  },
+  {
+   "q": "¿Qué entornos necesitan amsmath?",
+   "a": "align, align*, aligned, gather, multline, split, alignat y cases vienen de amsmath, igual que \\eqref, \\tag y \\intertext. equation y eqnarray forman parte del LaTeX básico."
+  },
+  {
+   "q": "¿Cómo alineo ecuaciones a la izquierda en LaTeX?",
+   "a": "Pon el & al principio de cada línea, por ejemplo &x = 1. Para todo el documento, carga amsmath con la opción fleqn: \\usepackage[fleqn]{amsmath}."
+  },
+  {
+   "q": "¿Debo usar eqnarray?",
+   "a": "No. eqnarray pone demasiado espacio alrededor del signo igual y tiene rarezas con la numeración. align de amsmath hace lo mismo sin esos problemas."
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "source": "latex-on-ipad",
+ "app": "latex-editor",
+ "slug": "latex-en-ipad",
+ "title": "LaTeX en iPad y iPhone: sin conexión y con vista previa",
+ "description": "Escribe LaTeX en el iPad y el iPhone con vista previa en directo, sin instalar TeX ni internet. Además: estructura básica, modo matemático, exportar y Overleaf.",
+ "h1": "Cómo escribir LaTeX en el iPad y el iPhone",
+ "intro": "Sí, puedes escribir LaTeX en un iPad o un iPhone. No instalas una distribución de TeX; usas una app de edición que compone mientras escribes. Texlet, por ejemplo, muestra una vista previa en directo de fórmulas y documentos completos, funciona sin conexión y guarda tu trabajo en archivos .tex normales.\n\nLaTeX es texto plano. Buena noticia si quieres trabajar en un iPad o un iPhone: no necesitas un ordenador para escribirlo, solo un editor y algo que convierta tu código en un resultado compuesto. Una distribución de TeX completa es demasiado grande para un móvil, pero para fórmulas, apuntes de clase y documentos cortos, un buen editor con vista previa en directo te lleva casi hasta el final.\n\nEsta guía explica la estructura básica de un documento LaTeX, la diferencia entre matemáticas en línea y destacadas, un flujo de trabajo que funciona bien en una pantalla táctil y cómo sacar tu trabajo del dispositivo.",
+ "sections": [
+  {
+   "h2": "La estructura básica de un documento LaTeX",
+   "paragraphs": [
+    "Todo documento LaTeX tiene dos partes. Primero va el preámbulo: declara la clase de documento y carga los paquetes. Todo lo que hay entre \\begin{document} y \\end{document} es el contenido en sí. Un artículo mínimo tiene este aspecto:"
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}\n\n\\title{Informe de laboratorio}\n\\author{Lucía Pérez}\n\\date{\\today}\n\n\\begin{document}\n\\maketitle\n\n\\section{Introducción}\nLa energía cinética es $E = \\frac{1}{2} m v^2$.\n\n\\subsection{Método}\n\\begin{itemize}\n  \\item Medir la masa.\n  \\item Medir la velocidad.\n\\end{itemize}\n\n\\end{document}"
+  },
+  {
+   "h2": "Secciones, listas y comentarios",
+   "paragraphs": [
+    "La estructura sale de los comandos, no del formato. \\section{…}, \\subsection{…} y \\subsubsection{…} crean títulos numerados; las versiones con asterisco como \\section*{…} quitan el número. Las listas con viñetas usan el entorno itemize, las numeradas usan enumerate, y cada elemento empieza con \\item.",
+    "El signo de porcentaje inicia un comentario que llega hasta el final de la línea. Eso también significa que algunos caracteres tienen un significado especial y hay que escaparlos si los quieres como texto:"
+   ],
+   "list": [
+    "\\% para el signo de porcentaje",
+    "\\$ para el signo de dólar",
+    "\\& para el ampersand",
+    "\\# para la almohadilla",
+    "\\_ para el guion bajo",
+    "\\{ y \\} para las llaves",
+    "\\textbackslash para una barra invertida en el texto"
+   ]
+  },
+  {
+   "h2": "Matemáticas en línea y matemáticas destacadas",
+   "paragraphs": [
+    "Las matemáticas en línea van dentro de una frase y se escriben entre signos de dólar: $a^2 + b^2 = c^2$. El equivalente \\( … \\) también funciona. Se componen de forma compacta para no alterar el interlineado, por eso las fracciones y los sumatorios se ven más pequeños. La [chuleta de matemáticas en LaTeX](guide:latex-math-cheat-sheet) recoge los comandos para fracciones, sumatorios, letras griegas y más.",
+    "Las matemáticas destacadas tienen su propia línea centrada. Usa \\[ … \\] para una fórmula sin numerar y el entorno equation para una numerada. La sintaxis de doble dólar $$ … $$ viene de plain TeX; suele funcionar, pero en documentos LaTeX se recomienda \\[ … \\]."
+   ],
+   "code": "En línea: las raíces son $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.\n\nDestacada, sin numerar:\n\\[\n  \\int_0^1 x^2 \\, dx = \\frac{1}{3}\n\\]\n\nDestacada, numerada:\n\\begin{equation}\n  e^{i\\pi} + 1 = 0\n\\end{equation}"
+  },
+  {
+   "h2": "Un flujo de trabajo que funciona en pantalla táctil",
+   "paragraphs": [
+    "El ciclo clásico de LaTeX es escribir, compilar, mirar el PDF, corregir y volver a compilar. En una pantalla pequeña ese ciclo se hace pesado. Una vista previa en directo lo acorta: ves el resultado compuesto mientras escribes y detectas una llave que falta al momento, no después de la siguiente compilación.",
+    "Texlet está pensado para eso. La vista previa aparece debajo de tu fórmula en el iPhone y al lado en el iPad, y puedes pasarla a pantalla completa. Funciona sin cuenta y sin conexión a internet. Sobre el teclado hay bloques para fracciones, raíces, superíndices y subíndices, letras griegas, sumatorios, integrales, flechas, paréntesis, [matrices](guide:latex-matrix) y entornos, así que tecleas menos barras invertidas en el teclado de pantalla. Los paréntesis se cierran solos, y pulsar Intro tras \\begin{…} añade el \\end{…} correspondiente.",
+    "Algunos hábitos ayudan en cualquier dispositivo:"
+   ],
+   "list": [
+    "Escribe una fórmula o una sección cada vez y mira la vista previa antes de seguir.",
+    "Mantén legibles las fórmulas largas con saltos de línea y espacios en el código; LaTeX los ignora en modo matemático. Lo único que no se permite dentro de una fórmula son las líneas en blanco.",
+    "Define una sola vez la notación que repites con \\newcommand, por ejemplo \\newcommand{\\R}{\\mathbb{R}}.",
+    "Usa un teclado externo para documentos largos; con uno, el iPad es mucho más cómodo para LaTeX."
+   ]
+  },
+  {
+   "h2": "Archivos, copiar y exportar",
+   "paragraphs": [
+    "Como LaTeX es texto plano, lo más portable que puedes guardar es el propio archivo .tex. Texlet guarda tus fórmulas como archivos .tex normales en la app Archivos, en «En mi iPhone › Texlet», y puede abrir archivos .tex desde iCloud Drive u otras apps y editarlos allí mismo. Copiar el código LaTeX es cuestión de un toque, y la impresión está integrada.",
+    "Si necesitas el resultado compuesto en otro sitio, Texlet Pro añade exportar como PDF (en gráficos vectoriales) y PNG, y te deja copiar una fórmula como imagen que se ve nítida en Keynote, Pages o Notas. Pro también sincroniza tus archivos entre iPhone y iPad a través de iCloud."
+   ]
+  },
+  {
+   "h2": "Cuándo necesitas una distribución de TeX completa",
+   "paragraphs": [
+    "Un TFG o una tesis con bibliografía, muchos paquetes o una plantilla estricta de la universidad se compila mejor con una distribución de TeX completa en un ordenador o con un servicio en línea. Como tu código sigue en archivos .tex normales, nada de lo que escribes en el iPad queda atrapado: puedes preparar fórmulas y secciones sobre la marcha y llevar el texto a la versión final."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Puedo escribir LaTeX sin conexión en un iPad?",
+   "a": "Sí. Necesitas un editor que componga LaTeX en el propio dispositivo. La vista previa en directo de Texlet funciona sin conexión a internet, así que puedes escribir y comprobar fórmulas en el tren o en el aula sin wifi."
+  },
+  {
+   "q": "¿Puedo usar Overleaf en un iPad?",
+   "a": "Overleaf es una aplicación web, así que puedes abrirla en Safari en un iPad. Necesita conexión a internet, porque tus documentos se compilan en los servidores de Overleaf. Para escribir sin conexión, usa un editor que componga en el dispositivo."
+  },
+  {
+   "q": "¿Hay un editor de LaTeX gratis para iPad y iPhone?",
+   "a": "Sí. En Texlet, escribir con la vista previa en directo, los bloques sobre el teclado y tus archivos .tex funcionan sin suscripción. Texlet Pro añade, entre otras cosas, exportar a PDF y PNG, copiar fórmulas como imagen y sincronización con iCloud."
+  },
+  {
+   "q": "¿Qué diferencia hay entre $…$ y \\[…\\]?",
+   "a": "$…$ coloca las matemáticas en línea dentro de una frase y las compone de forma compacta. \\[…\\] pone la fórmula en su propia línea centrada, en estilo destacado. Usa el entorno equation si la fórmula debe ir numerada."
+  },
+  {
+   "q": "¿Necesito \\documentclass para una sola fórmula?",
+   "a": "No. Una fórmula suelta se puede escribir tal cual, por ejemplo \\frac{a}{b} o $E = mc^2$. El preámbulo y \\begin{document} importan cuando escribes un documento completo con secciones, título y texto."
+  },
+  {
+   "q": "¿Puedo escribir el TFG o la tesis en LaTeX en un iPad?",
+   "a": "Puedes preparar texto y fórmulas en el iPad. Para la versión final de un trabajo con bibliografía, muchos paquetes o una plantilla de la universidad, lo más seguro es una distribución de TeX completa en un ordenador o un servicio en línea. Los archivos .tex normales facilitan llevar tu trabajo allí."
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "source": "jupyter-notebook-on-ipad",
+ "app": "python-editor",
+ "slug": "jupyter-notebook-pa-ipad",
+ "title": "Jupyter Notebook på iPad: kör .ipynb-filer offline, gratis",
+ "description": "Ja, du kan köra Jupyter notebooks på iPad: öppna .ipynb-filer, kör kod- och Markdown-celler och rita med matplotlib, direkt på enheten och offline.",
+ "h1": "Jupyter Notebook på iPad: öppna och kör .ipynb-filer",
+ "intro": "Ja, du kan använda Jupyter notebooks på en iPad, utan server och utan internet. En app som kör Python på enheten, till exempel Python Editor, öppnar .ipynb-filer och kör cellerna en i taget, med numpy och matplotlib inbyggda. JupyterLab kräver en dator eller server; på en iPad kommer du bara åt det via webbläsaren.\n\nJupyter notebooks blandar kod, text och resultat i ett och samma dokument. Därför är de populära i skolan, på universitetet och inom datavetenskap: du kan förklara ett steg, köra det och visa resultatet direkt under.\n\nDen här guiden förklarar hur notebooks fungerar (celler, delat tillstånd, diagram och formatet .ipynb) och vad du ska tänka på när du öppnar och skriver dem på en iPad eller iPhone.",
+ "sections": [
+  {
+   "h2": "Öppna och kör en notebook på iPad i 3 steg",
+   "list": [
+    "Steg 1: Spara .ipynb-filen i appen Filer, till exempel i iCloud Drive eller På min iPad.",
+    "Steg 2: Öppna den i Python Editor. Du kan öppna en mapp från Filer eller iCloud Drive där den ligger.",
+    "Steg 3: Kör kodcellerna en i taget, uppifrån och ner. Utdata och diagram visas under varje cell."
+   ]
+  },
+  {
+   "h2": "Vad en notebook är",
+   "paragraphs": [
+    "Ett vanligt Python-skript körs uppifrån och ner i ett svep. En notebook är uppdelad i celler. Kodceller innehåller Python och visar sina utdata direkt under. Markdown-celler innehåller text med rubriker, listor och betoning som förklarar vad som händer.",
+    "Eftersom du kör en cell i taget kan du utforska steg för steg: läsa in data, titta på dem, prova en beräkning, justera den och köra bara den cellen igen."
+   ]
+  },
+  {
+   "h2": "Cellerna delar variabler",
+   "paragraphs": [
+    "Alla kodceller i en notebook körs i samma Python-session. I Jupyter kallas den kärna (kernel). En variabel som du skapar i en cell finns i alla celler som du kör efteråt. Här är ett litet tärningsexperiment uppdelat i tre celler. Den första skapar 600 slumpmässiga kast:"
+   ],
+   "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nrng = np.random.default_rng(42)\nrolls = rng.integers(1, 7, size=600)"
+  },
+  {
+   "h2": "Räkna resultaten",
+   "paragraphs": [
+    "Den andra cellen använder rolls från den första. np.bincount räknar hur ofta varje tal förekommer; [1:] tar bort antalet för 0, som inte går att slå."
+   ],
+   "code": "counts = np.bincount(rolls, minlength=7)[1:]\nprint(counts)\nprint(\"Medelvärde:\", rolls.mean())"
+  },
+  {
+   "h2": "Diagram med matplotlib",
+   "paragraphs": [
+    "Den tredje cellen gör om antalen till ett stapeldiagram. I en notebook visas diagrammet direkt under cellen som skapade det, så förklaring, kod och bild hålls ihop."
+   ],
+   "code": "plt.bar(range(1, 7), counts)\nplt.xlabel(\"Tärningssida\")\nplt.ylabel(\"Antal\")\nplt.title(\"600 tärningskast\")\nplt.show()"
+  },
+  {
+   "h2": "Ordningen du kör i spelar roll",
+   "paragraphs": [
+    "Eftersom cellerna delar tillstånd är det ordningen du kör dem i som räknas, inte ordningen de står i på sidan. Kör du den andra cellen före den första stannar Python med NameError: name 'rolls' is not defined. Ändrar du en variabel i en senare cell och sedan kör en tidigare cell igen ser den tidigare cellen det nya värdet.",
+    "Det här är den vanligaste orsaken till förvirring i notebooks. Några vanor hjälper:"
+   ],
+   "list": [
+    "Lägg importer och förberedelser i de första cellerna.",
+    "Kör cellerna uppifrån och ner när du öppnar en notebook.",
+    "Undvik att återanvända variabelnamn för olika saker i olika celler.",
+    "Kör alla celler i ordning en gång innan du delar en notebook, så att du vet att den fungerar."
+   ]
+  },
+  {
+   "h2": "Skriv bra Markdown-celler",
+   "paragraphs": [
+    "En notebook är till för att läsas. En kort rubrik för varje steg och en eller två meningar om varför du gör något gör den mycket lättare att följa, oavsett om det är för din lärare, dina kollegor eller dig själv om tre månader. Cellerna använder vanlig Markdown. [Markdown-fusklappen](guide:markdown-cheat-sheet) tar upp allt utöver grunderna nedan."
+   ],
+   "list": [
+    "# Rubrik, ## Underrubrik",
+    "**fet** och *kursiv*",
+    "- listpunkter på egna rader",
+    "`code` för namn på variabler och funktioner"
+   ]
+  },
+  {
+   "h2": "Vad som finns i en .ipynb-fil",
+   "paragraphs": [
+    "En .ipynb-fil är ett JSON-dokument. Den lagrar en lista med celler, var och en med sin typ (code eller markdown), sin källtext och, för kodceller, utdata från den senaste körningen. Därför kan en notebook som du får redan visa resultat innan du har kört något, och därför kan notebooks med många stora diagram bli stora filer.",
+    "Eftersom formatet är detsamma överallt kan en notebook från en kurs eller från JupyterLab på en dator öppnas i andra notebook-appar också."
+   ]
+  },
+  {
+   "h2": "Notebook eller skript?",
+   "paragraphs": [
+    "Notebooks är som bäst när du utforskar: analyserar data, provar formler, dokumenterar ett experiment eller lämnar in en uppgift som blandar förklaring och resultat. För program som ska köras likadant varje gång (ett spel, ett verktyg, allt med input() i en loop) passar ett vanligt .py-skript oftast bättre. Ett vanligt arbetssätt är att experimentera i en notebook och flytta den färdiga koden till ett skript när den fungerar. Guiden om att [köra Python på iPhone och iPad](guide:run-python-on-iphone) går igenom skript, input() och filer."
+   ]
+  },
+  {
+   "h2": "Notebooks på iPad och iPhone",
+   "paragraphs": [
+    "Python Editor öppnar och skriver .ipynb-filer: kodceller som du kör en i taget, med text och utdata emellan, och celler som delar variabler, precis som i Jupyter. numpy och matplotlib är inbyggda, och Python körs på enheten, även offline. Notebooks ingår i gratisfunktionerna."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jag köra Jupyter Notebook på en iPad?",
+   "a": "Ja. Python Editor öppnar .ipynb-filer och kör cellerna på själva iPaden, även offline. Du behöver varken JupyterLab eller en server för det."
+  },
+  {
+   "q": "Hur öppnar jag en .ipynb-fil på iPad?",
+   "a": "Du behöver en app som förstår notebook-formatet. I Python Editor kan du öppna .ipynb-filer, även från en mapp i appen Filer eller iCloud Drive."
+  },
+  {
+   "q": "Finns det en gratis Jupyter-app för iPad?",
+   "a": "Python Editor öppnar, skriver och kör .ipynb-notebooks gratis. Notebooks ingår i gratisfunktionerna, tillsammans med numpy och matplotlib."
+  },
+  {
+   "q": "Kan jag använda JupyterLab på iPad?",
+   "a": "JupyterLab körs på en dator eller server; på en iPad kan du bara öppna det i webbläsaren medan en sådan server är igång någonstans. För att arbeta offline använder du en app som kör notebooks på själva enheten."
+  },
+  {
+   "q": "Varför får jag NameError i en notebook?",
+   "a": "Troligen har cellen som definierar variabeln inte körts än i den här sessionen. Kör cellerna ovanför först, uppifrån och ner."
+  },
+  {
+   "q": "Behöver Jupyter notebooks på iPad internet?",
+   "a": "Inte i Python Editor: Python, numpy och matplotlib körs på enheten. Bara extra paket som pandas laddas ner en gång, första gången du importerar dem."
+  },
+  {
+   "q": "Hur gör jag om en notebook till ett Python-skript?",
+   "a": "På en dator med Jupyter installerat skriver jupyter nbconvert --to script notebook.ipynb kodcellerna till en .py-fil. Du kan också kopiera kodcellerna till ett nytt skript för hand."
+  }
+ ]
+}

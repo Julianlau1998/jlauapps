@@ -1,0 +1,151 @@
+{
+ "source": "react-vue-on-ipad",
+ "app": "code-editor",
+ "slug": "react-vue-ipad",
+ "title": "React et Vue sur iPad : lancer une app Vite sans npm",
+ "description": "Créez des apps React et Vue sur iPad et iPhone sans npm ni Node.js : structure Vite, aperçu en direct, paquets, ce qui marche et ce qui ne marche pas.",
+ "h1": "Comment créer des apps React et Vue sur iPad et iPhone",
+ "intro": "React et Vue sont en général liés à un ordinateur : vous lancez npm install, démarrez le serveur de développement de Vite et ouvrez la page dans un navigateur. Rien de tout cela ne tourne sur iPad ou iPhone. Cela ne veut pas dire que vous ne pouvez pas y écrire une app React ou Vue. Il vous faut simplement un outil qui fait le travail du serveur de développement dans l’app.\n\nCe guide explique pourquoi la configuration habituelle échoue sur iPadOS, montre un petit exemple React et Vue dans la structure de projet de Vite et liste ce qui fonctionne sans npm et ce qui demande encore un ordinateur.",
+ "sections": [
+  {
+   "h2": "Pourquoi React et Vue sont compliqués sur iPad",
+   "paragraphs": [
+    "Un projet React ou Vue n’est pas quelque chose qu’un navigateur peut ouvrir directement. Le JSX, le TypeScript et les fichiers .vue doivent d’abord être transformés en JavaScript standard, et les imports nus comme import React from \"react\" ne fonctionnent que si quelque chose sait où se trouve le paquet react. Sur un ordinateur, Node.js, npm et Vite s’en chargent : npm télécharge les paquets dans node_modules, et le serveur de développement de Vite transforme chaque fichier quand le navigateur le demande.",
+    "iPadOS et iOS n’exécutent pas Node.js, et les apps ne peuvent pas lancer un terminal avec npm. Les bacs à sable en ligne aident pour des essais rapides, mais ils gardent votre code sur le serveur de quelqu’un d’autre et ne fonctionnent pas hors ligne. Ce qu’il vous faut sur iPad, c’est un éditeur qui comprend un projet Vite normal et fait la transformation lui-même."
+   ]
+  },
+  {
+   "h2": "Ce que fait Code Editor à la place de npm",
+   "paragraphs": [
+    "Code Editor exécute les projets à la structure Vite dans son aperçu en direct, sans npm et sans serveur. Il transforme les fichiers sur l’appareil au moment où l’aperçu les charge, comme le ferait le serveur de développement de Vite. L’aperçu en direct fait partie de la version gratuite."
+   ],
+   "list": [
+    "Les fichiers .jsx, .tsx et .ts sont transformés dans l’app (avec Sucrase).",
+    "Les composants monofichiers .vue sont compilés avec le compilateur de Vue 3, styles scoped, <script setup> et TypeScript compris.",
+    "Les imports sont résolus comme le fait Vite : ./App trouve App.jsx, @/ pointe vers src/, les fichiers index fonctionnent, et les alias de vite.config sont lus.",
+    "Les paquets npm se chargent depuis le CDN esm.sh dans les versions indiquées dans package.json et sont conservés sur l’appareil : après le premier chargement, ils fonctionnent hors ligne.",
+    "Les imports CSS, les modules CSS, import.meta.env avec les variables VITE_ des fichiers .env, Tailwind CSS et Sass/Less fonctionnent aussi.",
+    "Les erreurs s’affichent dans la console avec le fichier et le numéro de ligne."
+   ]
+  },
+  {
+   "h2": "La structure du projet",
+   "paragraphs": [
+    "Gardez la structure qu’utilise Vite. index.html se trouve au premier niveau et charge le module d’entrée avec une balise script comme <script type=\"module\" src=\"/src/main.jsx\"></script> ; tout le reste vit dans src/. package.json liste les paquets et leurs versions. Dans Code Editor, vous obtenez cette structure via « Nouveau projet » › « Autres modèles » › React ou Vue. Les modèles correspondent à ce que produit npm create vite : le même dossier fonctionne donc toujours avec npm install && npm run dev sur un ordinateur."
+   ],
+   "list": [
+    "index.html : la page avec <div id=\"root\"></div> (Vue : id=\"app\") et le script du module",
+    "package.json : les dépendances comme react et react-dom, ou vue",
+    "src/main.jsx (Vue : src/main.js) : monte l’app",
+    "src/App.jsx (Vue : src/App.vue) : votre premier composant",
+    "vite.config.js : facultatif ; ses alias sont pris en compte"
+   ]
+  },
+  {
+   "h2": "Un exemple React : main.jsx",
+   "paragraphs": [
+    "Le fichier d’entrée trouve l’élément racine dans index.html et y affiche le composant App. L’import CSS fonctionne sans bundler, car l’aperçu le transforme en style pour la page."
+   ],
+   "code": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\n\ncreateRoot(document.getElementById(\"root\")).render(\n  <React.StrictMode>\n    <App />\n  </React.StrictMode>\n);"
+  },
+  {
+   "h2": "Le composant : App.jsx",
+   "paragraphs": [
+    "Un petit compteur avec useState. Changez le texte du bouton ou la valeur de départ, et l’aperçu se met à jour pendant la saisie. La ligne console.log affiche chaque clic dans la console : c’est le moyen le plus rapide de vérifier que votre gestionnaire s’exécute."
+   ],
+   "code": "import { useState } from \"react\";\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n\n  function increment() {\n    setCount(count + 1);\n    console.log(\"Compteur :\", count + 1);\n  }\n\n  return (\n    <main>\n      <h1>Compteur</h1>\n      <button onClick={increment}>Cliqué {count} fois</button>\n    </main>\n  );\n}"
+  },
+  {
+   "h2": "Le même compteur en Vue",
+   "paragraphs": [
+    "En Vue, le composant tient dans un seul fichier .vue avec template, script et style. <script setup> le garde court, et le style scoped ne s’applique qu’à ce composant. src/main.js le monte avec createApp(App).mount(\"#app\")."
+   ],
+   "code": "<script setup>\nimport { ref } from \"vue\";\n\nconst count = ref(0);\n</script>\n\n<template>\n  <main>\n    <h1>Compteur</h1>\n    <button @click=\"count++\">Cliqué {{ count }} fois</button>\n  </main>\n</template>\n\n<style scoped>\nbutton {\n  font-size: 1.1rem;\n  padding: 0.6rem 1.2rem;\n  border-radius: 10px;\n}\n</style>"
+  },
+  {
+   "h2": "Ajouter des paquets npm sans npm",
+   "paragraphs": [
+    "Pour utiliser une bibliothèque, ajoutez-la aux dépendances de package.json avec une version, par exemple \"react-router-dom\": \"^6.26.0\", et importez-la comme d’habitude. La première fois que l’aperçu en a besoin, Code Editor la télécharge depuis esm.sh et la garde sur l’appareil ; ensuite, elle fonctionne aussi sans Internet. Un paquet jamais chargé ne peut pas se charger hors ligne. La console le signale au lieu de laisser une page blanche.",
+    "Les feuilles de style des paquets, comme le CSS de Bootstrap, s’importent comme n’importe quel fichier CSS. Les bibliothèques qui ne fonctionnent que dans Node.js, comme fs, ne peuvent pas tourner dans un navigateur, et la console vous le dit aussi."
+   ]
+  },
+  {
+   "h2": "Ce qui ne tourne pas sans ordinateur",
+   "paragraphs": [
+    "L’aperçu n’est pas un environnement Node.js complet. Les frameworks qui apportent leur propre système de build ou leur propre serveur demandent un ordinateur, et certaines fonctions de build n’ont pas d’équivalent dans l’aperçu. Code Editor le signale sur la page ou dans la console au lieu d’afficher une page vide."
+   ],
+   "table": {
+    "head": [
+     "Fonctionne dans l’aperçu",
+     "Demande un ordinateur"
+    ],
+    "rows": [
+     [
+      "React et Vue 3 avec la structure de Vite",
+      "Next.js, Nuxt, Angular, SvelteKit et Svelte, Astro"
+     ],
+     [
+      "Projets Create React App et Vue CLI (public/index.html)",
+      "Vue 2"
+     ],
+     [
+      "Imports de modules ES",
+      "require() de CommonJS"
+     ],
+     [
+      "Tailwind CSS, Sass, Less, modules CSS",
+      "Autres plugins Vite, PostCSS au-delà de Tailwind et Autoprefixer"
+     ],
+     [
+      "Paquets qui tournent dans le navigateur",
+      "Modules réservés à Node comme fs"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Déboguer et tester",
+   "paragraphs": [
+    "Quand la page reste blanche, regardez d’abord la console. Une erreur de syntaxe dans un composant s’y affiche avec le fichier et la ligne, et la toucher vous y amène. Le guide de la [console JavaScript sur iPhone](guide:javascript-console-iphone) explique les messages les plus fréquents. Pour la mise en page, vérifiez l’app en largeur téléphone, tablette et ordinateur. [Tester un site responsive sur iPhone](guide:responsive-website-test-iphone) montre comment."
+   ],
+   "list": [
+    "Les chemins d’import sont sensibles à la casse sur la plupart des serveurs : ./app et ./App sont deux fichiers différents une fois publiés.",
+    "Nommez les fichiers contenant du JSX en .jsx (ou .tsx) pour qu’ils soient transformés comme du JSX.",
+    "Utilisez import, pas require(), dans votre propre code.",
+    "Tenez package.json à jour, car l’aperçu charge les versions qu’il indique."
+   ]
+  },
+  {
+   "h2": "Publier votre app React ou Vue",
+   "paragraphs": [
+    "Une app React ou Vue doit être construite avant qu’un hébergeur puisse la servir. Avec Code Editor Pro, « Publier le site web » s’en charge : il construit l’app et la publie sur GitHub Pages, et « Mettre à jour le site » la reconstruit et la republie après des modifications. Le guide pour [publier un site web avec GitHub Pages](guide:publish-website-github-pages) détaille chaque étape. Comme les modèles correspondent à ceux de Vite, vous pouvez aussi emporter le dossier sur un ordinateur et y lancer npm run build."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on exécuter une app React sur iPad ?",
+   "a": "Oui, dans un éditeur qui transforme le JSX et résout les paquets lui-même. Code Editor exécute les projets React à la structure Vite dans son aperçu en direct, sans npm ni Node.js."
+  },
+  {
+   "q": "Vite fonctionne-t-il sur iPad ?",
+   "a": "Non. Vite a besoin de Node.js, qu’iPadOS n’exécute pas. Code Editor lit la structure de projet de Vite et fait la transformation dans l’app : un projet Vite s’affiche donc dans l’aperçu sans le serveur de développement."
+  },
+  {
+   "q": "Faut-il Internet pour React sur iPad ?",
+   "a": "Seulement la première fois qu’un paquet est chargé. Code Editor télécharge les paquets npm depuis esm.sh et les garde sur l’appareil : ensuite, l’aperçu fonctionne hors ligne."
+  },
+  {
+   "q": "Peut-on ouvrir un projet React ou Vue existant ?",
+   "a": "Oui, s’il utilise React ou Vue 3 dans la structure de Vite, ou s’il s’agit d’un projet Create React App ou Vue CLI. Les projets Next.js, Nuxt, Angular et Vue 2 demandent un ordinateur."
+  },
+  {
+   "q": "Mon projet fonctionnera-t-il encore avec npm sur un ordinateur ?",
+   "a": "Oui. Les modèles React et Vue suivent ce que produit npm create vite : npm install && npm run dev fonctionne sur un ordinateur avec le même dossier."
+  },
+  {
+   "q": "L’aperçu React et Vue est-il gratuit ?",
+   "a": "Oui, l’aperçu en direct fait partie de la version gratuite. La publication sur GitHub Pages, Git et Code Editor AI font partie de Code Editor Pro."
+  }
+ ]
+}

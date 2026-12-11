@@ -1,0 +1,194 @@
+{
+ "source": "calculate-vat",
+ "app": "mwst-rechner",
+ "slug": "calcul-tva",
+ "title": "Calcul TVA : passer du HT au TTC et du TTC au HT",
+ "description": "Calculez la TVA avec la bonne formule : TTC ÷ 1,2 pour 20 %, ÷ 1,1 pour 10 %, ÷ 1,055 pour 5,5 %. Exemples chiffrés et l’erreur classique à éviter.",
+ "h1": "Calcul de la TVA : ajouter la TVA, la retirer et éviter l’erreur classique",
+ "intro": "Pour passer du HT au TTC, multipliez le prix hors taxes par 1 + le taux : 100 € HT × 1,2 = 120 € TTC au taux normal de 20 %. Pour retrouver le HT à partir d’un prix TTC, divisez par le même coefficient : 120 € ÷ 1,2 = 100 € HT, et la TVA vaut 20 €, soit un sixième du prix TTC. Ne retirez jamais 20 % du prix TTC : vous obtiendriez 96 €, ce qui est faux.\n\nCalcul TVA : HT et TTC, pour iPhone et iPad, fait tout cela pendant que vous tapez, pour 32 pays. Ce guide présente les formules pour les taux français de 20 %, 10 %, 5,5 % et 2,1 %, des exemples chiffrés et les erreurs les plus fréquentes.",
+ "sections": [
+  {
+   "h2": "Les deux formules à connaître",
+   "paragraphs": [
+    "Le HT est le prix hors taxes, le TTC le prix toutes taxes comprises. Le taux s’écrit en décimal : 20 % donne 0,20, 10 % donne 0,10 et 5,5 % donne 0,055."
+   ],
+   "code": "Ajouter la TVA :  TTC = HT × (1 + taux)\nRetirer la TVA :  HT  = TTC ÷ (1 + taux)\nMontant de TVA :  TVA = TTC × taux ÷ (1 + taux)",
+   "list": [
+    "20 % : TTC = HT × 1,2 ; HT = TTC ÷ 1,2 ; TVA = TTC ÷ 6",
+    "10 % : TTC = HT × 1,1 ; HT = TTC ÷ 1,1 ; TVA = TTC ÷ 11",
+    "5,5 % : TTC = HT × 1,055 ; HT = TTC ÷ 1,055 ; TVA = TTC × 5,5 ÷ 105,5",
+    "2,1 % : TTC = HT × 1,021 ; HT = TTC ÷ 1,021 ; TVA = TTC × 2,1 ÷ 102,1"
+   ]
+  },
+  {
+   "h2": "Passer du HT au TTC : exemples",
+   "paragraphs": [
+    "C’est le sens facile : vous multipliez le HT par 1 plus le taux, ou vous calculez d’abord la TVA et vous l’ajoutez."
+   ],
+   "table": {
+    "head": [
+     "Prix HT",
+     "Taux",
+     "TVA",
+     "Prix TTC"
+    ],
+    "rows": [
+     [
+      "100,00 €",
+      "20 %",
+      "20,00 €",
+      "120,00 €"
+     ],
+     [
+      "49,99 €",
+      "20 %",
+      "10,00 €",
+      "59,99 €"
+     ],
+     [
+      "250,00 €",
+      "10 %",
+      "25,00 €",
+      "275,00 €"
+     ],
+     [
+      "60,00 €",
+      "5,5 %",
+      "3,30 €",
+      "63,30 €"
+     ],
+     [
+      "40,00 €",
+      "2,1 %",
+      "0,84 €",
+      "40,84 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Passer du TTC au HT : exemples",
+   "paragraphs": [
+    "Si vous n’avez que le prix TTC, par exemple sur un ticket de caisse, vous divisez. Arrondissez le HT au centime, puis calculez la TVA comme TTC moins HT : les trois montants tombent toujours juste."
+   ],
+   "table": {
+    "head": [
+     "Prix TTC",
+     "Taux",
+     "HT (TTC ÷ coefficient)",
+     "TVA"
+    ],
+    "rows": [
+     [
+      "120,00 €",
+      "20 %",
+      "100,00 €",
+      "20,00 €"
+     ],
+     [
+      "50,00 €",
+      "20 %",
+      "41,67 €",
+      "8,33 €"
+     ],
+     [
+      "1 000,00 €",
+      "20 %",
+      "833,33 €",
+      "166,67 €"
+     ],
+     [
+      "110,00 €",
+      "10 %",
+      "100,00 €",
+      "10,00 €"
+     ],
+     [
+      "1 000,00 €",
+      "10 %",
+      "909,09 €",
+      "90,91 €"
+     ],
+     [
+      "63,30 €",
+      "5,5 %",
+      "60,00 €",
+      "3,30 €"
+     ],
+     [
+      "25,00 €",
+      "5,5 %",
+      "23,70 €",
+      "1,30 €"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "L’erreur classique : retirer le taux du TTC",
+   "paragraphs": [
+    "Beaucoup de gens retirent la TVA en enlevant 20 % au prix TTC. C’est faux, car les 20 % ont été calculés sur le HT, pas sur le TTC. Sur 120 €, vous obtiendriez 96 € HT et 24 € de TVA, alors que la bonne réponse est 100 € et 20 €. La part de TVA dans un prix TTC est toujours plus petite que le taux : un sixième (16,67 %) à 20 %, 9,09 % à 10 % et 5,21 % à 5,5 %.",
+    "L’écart grandit avec le montant. Sur une facture de 1 000 € TTC, retirer 20 % donne 800 € HT au lieu de 833,33 € : vous sous-estimeriez votre chiffre d’affaires de 33,33 € ou vous gonfleriez la TVA déductible."
+   ]
+  },
+  {
+   "h2": "D’autres erreurs à éviter",
+   "paragraphs": [
+    "Voici les erreurs qui reviennent sans cesse sur les factures et dans les tableurs :"
+   ],
+   "list": [
+    "Se tromper de taux. En France, la plupart des produits alimentaires et les livres sont à 5,5 %, la restauration, les transports de voyageurs et certains travaux dans le logement à 10 %, la presse et certains médicaments remboursables à 2,1 %. Les boissons alcoolisées restent à 20 %, même au restaurant.",
+    "Arrondir chaque ligne séparément puis additionner. Le total peut être faux de quelques centimes ; calculez plutôt la TVA par taux sur le total.",
+    "Mélanger prix HT et TTC sur une même facture. Ramenez tout en HT, puis ajoutez la TVA taux par taux.",
+    "Oublier que les prix affichés pour les particuliers sont TTC, alors que les tarifs entre professionnels sont souvent exprimés HT."
+   ]
+  },
+  {
+   "h2": "Retrouver le taux à partir du HT et du TTC",
+   "paragraphs": [
+    "Parfois, vous connaissez les deux prix et voulez vérifier quel taux a été appliqué. Divisez le TTC par le HT, retirez 1 et multipliez par 100 : 63,30 € ÷ 60 € = 1,055, donc le taux est de 5,5 %. 275 € ÷ 250 € = 1,10, donc 10 %. Si le résultat ne tombe pas sur un taux rond, l’un des prix a sans doute été arrondi ou contient une remise."
+   ]
+  },
+  {
+   "h2": "Quel taux s’applique ?",
+   "paragraphs": [
+    "En décembre 2026, la France applique quatre taux : 20 % (taux normal), 10 % (taux intermédiaire), 5,5 % (taux réduit) et 2,1 % (taux particulier). La Corse et les départements d’outre-mer ont des taux spécifiques, et certaines activités, comme la plupart des soins médicaux ou l’enseignement, sont exonérées. Les micro-entrepreneurs en franchise en base ne facturent pas de TVA. Dans l’UE, les taux normaux vont de 17 % au Luxembourg à 27 % en Hongrie ; voyez notre tableau des [taux de TVA en Europe](guide:vat-rates-europe). Si une facture contient des articles à des taux différents, lisez comment [ventiler une facture par taux de TVA](guide:invoice-multiple-vat-rates).",
+    "Aux États-Unis, il n’y a pas de TVA. La sales tax s’ajoute en caisse et dépend des États et des villes, mais le calcul pour l’ajouter ou la retirer est le même."
+   ]
+  },
+  {
+   "h2": "Calculer la TVA avec Calcul TVA",
+   "paragraphs": [
+    "Dans Calcul TVA, vous saisissez un seul montant, HT, TTC, TVA ou taux, et tout le reste s’affiche aussitôt. Les taux français de 20 %, 10 %, 5,5 % et 2,1 %, et ceux de 31 autres pays, sont à un toucher, et vous pouvez ajouter vos propres taux en accès rapide. L’app arrondit comme sur une facture : HT + TVA donne toujours exactement le TTC.",
+    "Des outils pratiques sont intégrés : retrouver le taux à partir du HT et du TTC, calculer une remise ou un escompte, additionner des factures à plusieurs taux de TVA et enregistrer vos calculs avec des notes. Vos chiffres restent sur votre appareil. Si vous vendez via PayPal, notre guide des [frais PayPal](guide:paypal-fees-calculator) vous aide pour le reste de vos prix. Le scan des tickets, le récapitulatif TVA par mois, trimestre et année, l’export PDF et CSV, les articles de facture illimités, les couleurs d’accent et l’absence de publicité font partie de Calcul TVA Pro.",
+    "Ce guide est une information générale, pas un conseil fiscal."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment retirer 20 % de TVA d’un prix ?",
+   "a": "Divisez le prix TTC par 1,2. Pour 120 €, cela donne 100 € HT et 20 € de TVA. À 20 %, la TVA représente toujours un sixième du prix TTC."
+  },
+  {
+   "q": "Comment ajouter 20 % de TVA ?",
+   "a": "Multipliez le prix HT par 1,2. 100 € HT deviennent 120 € TTC, et la TVA vaut 20 €."
+  },
+  {
+   "q": "Pourquoi est-ce faux de retirer 20 % du prix TTC ?",
+   "a": "Les 20 % portent sur le prix HT. Retirer 20 % de 120 € donne 96 €, alors que le bon prix HT est 100 €. Dans un prix TTC à 20 %, la part de TVA est de 16,67 %."
+  },
+  {
+   "q": "Comment retirer la TVA à 10 % ou à 5,5 % ?",
+   "a": "Divisez le prix TTC par 1,1 ou par 1,055. 110 € TTC à 10 % font 100 € HT et 10 € de TVA ; 63,30 € TTC à 5,5 % font 60 € HT et 3,30 € de TVA."
+  },
+  {
+   "q": "Comment retrouver le taux de TVA à partir de deux prix ?",
+   "a": "Divisez le TTC par le HT, retirez 1 et multipliez par 100. 275 € ÷ 250 € = 1,10, donc le taux est de 10 %."
+  },
+  {
+   "q": "Quelle app calcule la TVA rapidement ?",
+   "a": "Calcul TVA : HT et TTC, pour iPhone et iPad, ajoute ou retire la TVA pendant que vous tapez, avec les taux de 32 pays, les factures à plusieurs taux et un outil pour retrouver le taux. La calculatrice est gratuite."
+  }
+ ]
+}

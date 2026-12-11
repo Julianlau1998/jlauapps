@@ -1,0 +1,136 @@
+{
+ "source": "admob-metrics-explained",
+ "app": "adnumbers",
+ "slug": "admob-matvarden-forklarade",
+ "title": "AdMobs mätvärden: eCPM, RPM, matchnings- och fyllnadsgrad",
+ "description": "Vad eCPM, RPM, matchningsgrad, visningsgrad och fyllnadsgrad betyder i AdMob och AdSense: formler, ett räkneexempel och vad som påverkar varje siffra.",
+ "h1": "AdMobs mätvärden förklarade: eCPM, RPM, fyllnadsgrad och matchningsgrad",
+ "intro": "Rapporterna i AdMob och AdSense är fulla av kvoter: eCPM, RPM per visning, matchningsgrad, visningsgrad, fyllnadsgrad och CTR. Kort sagt är eCPM vad 1 000 visade annonser tjänade, matchningsgraden är andelen annonsförfrågningar som fick en annons, och visningsgraden är andelen av de annonserna som faktiskt visades. Blandar du ihop dem drar du lätt fel slutsatser, till exempel att du skyller på låga priser när det verkliga problemet är att hälften av dina annonsförfrågningar aldrig får någon annons.\n\nDen här guiden definierar varje mätvärde med sin formel, går igenom ett räkneexempel och förklarar vad som brukar påverka siffrorna. Vi anger medvetet inga ”normala” värden, eftersom de beror så mycket på din publik, ditt format och ditt land att ett riktvärde från någon annans app säger dig väldigt lite.",
+ "sections": [
+  {
+   "h2": "Trattmodellen bakom varje annons",
+   "paragraphs": [
+    "Varje annons går igenom samma steg. Din app eller webbplats skickar en annonsförfrågan. Om det finns en annons från en annonsör för den förfrågan blir förfrågan matchad. Om den matchade annonsen faktiskt visas räknas den som en visning. En del visningar leder till klick, och intäkterna kommer från allt detta tillsammans.",
+    "Nästan alla kvoter i AdMob och AdSense jämför två steg i den här tratten. När du väl kan stegen följer formlerna av sig själva."
+   ],
+   "list": [
+    "Annonsförfrågningar: hur ofta din app eller webbplats bad om en annons",
+    "Matchade förfrågningar: förfrågningar som fick en annons som svar",
+    "Visningar: annonser som faktiskt visades",
+    "Klick: visningar som någon tryckte eller klickade på",
+    "Uppskattade intäkter: vad nätverket räknar med att betala dig, före slutliga justeringar"
+   ]
+  },
+  {
+   "h2": "eCPM och RPM: intäkter per 1 000 visningar",
+   "paragraphs": [
+    "eCPM (effective cost per mille) är dina intäkter delat med antalet visningar, gånger 1 000. Det visar vad 1 000 visade annonser i genomsnitt har gett dig. Formel: eCPM = intäkter ÷ visningar × 1 000.",
+    "RPM (revenue per mille) är samma tanke sett från publicistens sida, och det är termen Google använder i AdSense. RPM per visning räknas ut precis som eCPM. RPM per sida delar intäkterna med sidvisningar i stället för annonsvisningar och tar alltså med hur många annonser varje sida visar. Formel: RPM per sida = intäkter ÷ sidvisningar × 1 000.",
+    "När du jämför siffror mellan rapporter eller verktyg: kolla vilken nämnare som används. RPM per sida är ofta högre än RPM per visning på samma webbplats, helt enkelt för att en sidvisning kan innehålla flera annonsvisningar."
+   ]
+  },
+  {
+   "h2": "Matchningsgrad, visningsgrad och fyllnadsgrad",
+   "paragraphs": [
+    "Matchningsgraden (match rate) är matchade förfrågningar delat med annonsförfrågningar. Den visar hur ofta det över huvud taget fanns en annons. I AdSense heter motsvarande siffra täckning (coverage).",
+    "Visningsgraden (show rate) är visningar delat med matchade förfrågningar. Den visar hur många av de annonser du fick som faktiskt visades. En låg visningsgrad beror ofta på implementeringen: mellansidesannonser eller annonser med belöning som laddas men aldrig visas, banners som begärs och sedan tas bort, eller användare som lämnar innan annonsen hinner visas.",
+    "Fyllnadsgrad (fill rate) är den äldre, allmänna branschtermen för andelen förfrågningar som fick en annons. AdMob använder numera matchningsgrad för detta, och olika medlingsverktyg och nätverk definierar fyllnadsgrad lite olika, så läs definitionen innan du jämför siffror från två källor. En bra kontroll är visningar per förfrågan (matchningsgrad × visningsgrad), eftersom det är det som i slutändan gör förfrågningar till pengar."
+   ]
+  },
+  {
+   "h2": "Ett räkneexempel",
+   "paragraphs": [
+    "Siffrorna nedan är påhittade för att illustrera formlerna; de är inga riktvärden. Tänk dig en app med 200 000 annonsförfrågningar under en månad, 176 000 matchade förfrågningar, 149 600 visningar, 1 870 klick och 523,60 USD i uppskattade intäkter."
+   ],
+   "table": {
+    "head": [
+     "Mätvärde",
+     "Formel",
+     "Resultat"
+    ],
+    "rows": [
+     [
+      "Matchningsgrad",
+      "176 000 ÷ 200 000",
+      "88 %"
+     ],
+     [
+      "Visningsgrad",
+      "149 600 ÷ 176 000",
+      "85 %"
+     ],
+     [
+      "Visningar per förfrågan",
+      "149 600 ÷ 200 000",
+      "74,8 %"
+     ],
+     [
+      "eCPM / RPM per visning",
+      "523,60 ÷ 149 600 × 1 000",
+      "3,50 USD"
+     ],
+     [
+      "CTR",
+      "1 870 ÷ 149 600",
+      "1,25 %"
+     ],
+     [
+      "Intäkter per 1 000 förfrågningar",
+      "523,60 ÷ 200 000 × 1 000",
+      "2,62 USD"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Så läser du exemplet",
+   "paragraphs": [
+    "Intäkterna kan delas upp i fyra faktorer: förfrågningar × matchningsgrad × visningsgrad × eCPM ÷ 1 000. I exemplet ger 200 000 × 0,88 × 0,85 × 3,50 ÷ 1 000 samma 523,60 USD. Den uppdelningen är det mest användbara sättet att förklara en förändring. Om intäkterna sjunker med en tredjedel: fråga dig vilken faktor som rörde sig. Färre förfrågningar betyder mindre trafik eller färre annonsplatser, lägre matchningsgrad betyder mindre efterfrågan, lägre visningsgrad pekar på din app, och lägre eCPM betyder att annonsörerna betalade mindre.",
+    "CTR är värt att hålla ögonen på, men inte att optimera direkt. Att uppmuntra oavsiktliga klick bryter mot Googles policyer och kan leda till avdrag för ogiltig trafik eller värre."
+   ]
+  },
+  {
+   "h2": "Vad som påverkar siffrorna",
+   "paragraphs": [
+    "Flera faktorer ändrar de här mätvärdena utan att du rör en enda kodrad."
+   ],
+   "list": [
+    "Land: annonsörer bjuder väldigt olika beroende på marknad, så om dina användare kommer från andra länder än förut ändras eCPM även om inget annat ändras.",
+    "Format: annonser med belöning och mellansidesannonser tjänar oftast mer per visning än banners, men du visar betydligt färre av dem. Jämför format på eCPM och intäkt per användare, inte bara på eCPM.",
+    "Säsong: annonsbudgetar följer kalendern. Många publicister ser priserna stiga mot slutet av året och sjunka när det nya året börjar.",
+    "Medling och golvpriser: högre golvpriser kan höja eCPM men sänka matchningsgraden, så de totala intäkterna kan gå åt båda hållen.",
+    "Integritet och samtycke: användare som tackar nej till personanpassade annonser eller spårning får ofta mindre värdefulla annonser, vilket påverkar eCPM.",
+    "Uppskattat eller slutligt: innevarande dag och månad är uppskattningar; Google fastställer intäkterna senare och kan dra av ogiltig trafik (mer om [uppskattningar, fastställande och utbetalningar](guide:check-adsense-earnings-iphone))."
+   ]
+  },
+  {
+   "h2": "Hela tratten på ett ställe",
+   "paragraphs": [
+    "AdNumbers visar intäkter, visningar, eCPM, klick, CTR, förfrågningar, matchningsgrad och visningsgrad för AdMob och AdSense, uppdelat per app, webbplats, annonsenhet, land, format och plattform. Appen räknar eCPM som intäkter per 1 000 visningar, matchningsgrad som matchade förfrågningar per förfrågan och visningsgrad som visningar per matchad förfrågan, precis som ovan, så du kan jämföra dess siffror med den här guiden.",
+    "Diagrammet med eCPM-trenden är en del av statistiken, som precis som uppdelningar för alla appar och annonsenheter ingår i AdNumbers Pro. Överblicken, länder, format och plattformar är gratis."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hur räknar man ut eCPM?",
+   "a": "eCPM = uppskattade intäkter ÷ visningar × 1 000. Till exempel ger 523,60 USD från 149 600 visningar en eCPM på 3,50 USD."
+  },
+  {
+   "q": "Är eCPM samma sak som RPM?",
+   "a": "RPM per visning och eCPM använder samma formel: intäkter delat med visningar, gånger 1 000. RPM per sida är något annat, eftersom den delar med sidvisningar i stället för visningar."
+  },
+  {
+   "q": "Vad är skillnaden mellan matchningsgrad och fyllnadsgrad?",
+   "a": "I AdMob är matchningsgraden matchade förfrågningar delat med annonsförfrågningar. Fyllnadsgrad är den äldre branschtermen för ungefär samma sak, men nätverken definierar den lite olika, så kolla definitionen innan du jämför."
+  },
+  {
+   "q": "Vad är en bra eCPM i AdMob?",
+   "a": "Det finns inget allmängiltigt värde. eCPM beror mycket på land, annonsformat, publik och säsong, så den mest användbara jämförelsen är din egen eCPM över tid och per land och format."
+  },
+  {
+   "q": "Varför sjönk min eCPM när trafiken ökade?",
+   "a": "Ofta för att den nya trafiken kommer från länder eller format med lägre priser. Titta på uppdelningen per land och format innan du ändrar din annonsuppsättning."
+  }
+ ]
+}

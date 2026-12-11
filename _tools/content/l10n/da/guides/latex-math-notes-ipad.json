@@ -1,0 +1,146 @@
+{
+ "source": "latex-math-notes-ipad",
+ "app": "latex-editor",
+ "slug": "latex-matematiknoter-ipad",
+ "title": "Matematiknoter i LaTeX på iPad: en arbejdsgang der virker",
+ "description": "Tag forelæsningsnoter i matematik på iPad i LaTeX: en færdig skabelon, makroer der sparer tastetryk, genveje og en metode til huller, du udfylder efter timen.",
+ "h1": "Sådan tager du forelæsningsnoter i matematik på iPad med LaTeX",
+ "intro": "Du kan godt tage forelæsningsnoter i matematik på en iPad i LaTeX, hvis du holder notationen kort og lader editoren klare en del af tastearbejdet. I Texlet vises formlerne sat i en live-preview, mens du skriver, offline og uden konto, og en bjælke over tastaturet indsætter brøker, rødder, græske bogstaver og miljøer. De fleste studerende klarer sig bedst med en blanding: korte LaTeX-noter i forelæsningen, huller markeret med en kommentar og en pæn version samme aften.\n\nSkrevne noter har reelle fordele frem for håndskrift: du kan søge i dem, de er nemme at rette, og du kan genbruge formler i dine afleveringer. Ulempen er farten. En underviser, der fylder tre tavler på ti minutter, er svær at følge med i, uanset notation, så opsætningen herunder er bygget op om at skrive mindre.\n\nDenne guide giver dig en skabelon til at kopiere, et sæt makroer, de genveje, der betyder noget på iPad, og en rutine til under og efter forelæsningen.",
+ "sections": [
+  {
+   "h2": "Er LaTeX hurtigt nok til en forelæsning?",
+   "paragraphs": [
+    "Ærligt talt afhænger det af, hvor øvet du er. I studenterfora er det almindelige råd først at skrive noterne rent efter timen og først skifte til noter under forelæsningen, når kommandoer som \\frac og \\sum kommer uden at tænke. To til tre uger med afleveringer i LaTeX er som regel nok til at nå dertil.",
+    "Selv da behøver du ikke skrive alt. Skriv formler og vigtige udsagn undervejs, og markér alt, hvad du gik glip af, med en % TODO-kommentar. Diagrammer og skitser går hurtigere på papir eller i en håndskriftsapp; hold formlerne i LaTeX."
+   ]
+  },
+  {
+   "h2": "Lav en skabelon før semesterstart",
+   "paragraphs": [
+    "Opret én mappe pr. fag i Texlet og én .tex-fil pr. forelæsning. Sæt dine makroer øverst i hver fil, så notationen er den samme overalt. Kopiér denne skabelon, og tilpas makroerne til dit fag:"
+   ],
+   "code": "% Makroer: definér dem én gang øverst i filen\n\\newcommand{\\R}{\\mathbb{R}}\n\\newcommand{\\N}{\\mathbb{N}}\n\\newcommand{\\eps}{\\varepsilon}\n\\newcommand{\\abs}[1]{\\left| #1 \\right|}\n\\newcommand{\\norm}[1]{\\left\\lVert #1 \\right\\rVert}\n\\newcommand{\\pd}[2]{\\frac{\\partial #1}{\\partial #2}}\n\n\\section{Forelæsning 5: Følger}\n\n\\textbf{Definition.} En følge $(a_n)$ konvergerer mod $a$, hvis der for ethvert\n$\\eps > 0$ findes et $N \\in \\N$, så $\\abs{a_n - a} < \\eps$\nfor alle $n \\ge N$.\n\n\\textbf{Eksempel.}\n\\begin{itemize}\n  \\item $a_n = \\frac{1}{n}$ konvergerer mod $0$.\n  \\item $b_n = (-1)^n$ konvergerer ikke.\n\\end{itemize}\n\n\\textbf{Sætning.} Hvis $a_n \\to a$ og $b_n \\to b$, så gælder\n\\begin{equation}\n  \\lim_{n \\to \\infty} (a_n + b_n) = a + b.\n\\end{equation}\n\n% TODO: bevis fra tavlen, sammenlign med noterne s. 34"
+  },
+  {
+   "h2": "Makroer, der sparer flest tastetryk",
+   "paragraphs": [
+    "Texlet understøtter dine egne \\newcommand-makroer i preview. Definér de symboler, der står på hver eneste tavle; besparelsen løber op over en forelæsning på 90 minutter."
+   ],
+   "table": {
+    "head": [
+     "Makro",
+     "Du skriver",
+     "I stedet for"
+    ],
+    "rows": [
+     [
+      "Reelle tal",
+      "`\\R`",
+      "`\\mathbb{R}`"
+     ],
+     [
+      "Naturlige tal",
+      "`\\N`",
+      "`\\mathbb{N}`"
+     ],
+     [
+      "Epsilon",
+      "`\\eps`",
+      "`\\varepsilon`"
+     ],
+     [
+      "Numerisk værdi",
+      "`\\abs{x}`",
+      "`\\left| x \\right|`"
+     ],
+     [
+      "Norm",
+      "`\\norm{v}`",
+      "`\\left\\lVert v \\right\\rVert`"
+     ],
+     [
+      "Partiel afledt",
+      "`\\pd{f}{x}`",
+      "`\\frac{\\partial f}{\\partial x}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Genveje, der hjælper på iPad",
+   "paragraphs": [
+    "På skærmtastaturet koster hver backslash ekstra tryk. Disse funktioner og vaner skærer ned på det:"
+   ],
+   "list": [
+    "Brug bjælken over tastaturet til brøker, rødder, hævet og sænket skrift, græske bogstaver, summer, integraler, matricer og miljøer.",
+    "Lad parenteserne lukke sig selv: skriv den første, og fortsæt med at skrive indeni.",
+    "Tryk på Retur efter \\begin{itemize} eller \\begin{equation}: Texlet tilføjer det passende \\end{…} for dig.",
+    "I en liste fortsætter Retur med næste \\item.",
+    "Spring mellemrum over i formler; matematiktilstand ignorerer dem, så x^2+y^2 sættes ligesom x^2 + y^2.",
+    "Brug et eksternt tastatur, hvis du kan. Med et tastatur kan iPad'en langt bedre følge med i en forelæsning.",
+    "Sæt preview ved siden af editoren på iPad, så du straks ser en manglende tuborgparentes."
+   ]
+  },
+  {
+   "h2": "Under forelæsningen, trin for trin",
+   "paragraphs": [
+    "En fast rutine forhindrer, at du kommer bagud:"
+   ],
+   "list": [
+    "Åbn filen til forelæsningen et par minutter før, og tilføj \\section{Forelæsning n: emne}.",
+    "Skriv definitioner og sætninger helt ud, begyndende med \\textbf{Definition.} eller \\textbf{Sætning.}",
+    "Til beviser skriver du kun de vigtigste trin, én linje pr. trin.",
+    "Går underviseren for hurtigt, så skriv % TODO med et stikord og slide- eller sidenummeret, og hop på igen ved næste formel.",
+    "Sæt vigtige formler i et equation-miljø, så de får et nummer, du kan henvise til i dine noter.",
+    "Kig på preview mellem tavlerne, ikke efter hvert tegn."
+   ]
+  },
+  {
+   "h2": "Efter forelæsningen: ryd op på 15 minutter",
+   "paragraphs": [
+    "Ryd op samme dag, mens du stadig husker, hvad der stod på tavlen. Brug søgningen til at hoppe til hver % TODO, udfyld hullerne fra noterne eller en medstuderendes noter, og brug søg og erstat, hvis du har brugt et andet bogstav end underviseren.",
+    "Til repetition kan du udskrive noterne fra Texlet. I udskriftsdialogen i iOS kan du også dele preview som PDF. Med Texlet Pro eksporterer du en vektor-PDF direkte og synkroniserer dine noter mellem iPad og iPhone via iCloud, så du kan læse dem i bussen."
+   ]
+  },
+  {
+   "h2": "Det hører ikke hjemme i din notefil",
+   "paragraphs": [
+    "Texlet viser LaTeX i en preview; det er ikke en fuld TeX-distribution. TikZ-tegninger, pakker, litteraturlister og egne dokumentklasser virker ikke dér. Til forelæsningsnoter betyder det sjældent noget: skitsér grafer og diagrammer i hånden, og hold formler og tekst i LaTeX.",
+    "Gør du senere dine noter til et sat kompendium med en skabelon, kan .tex-filerne flyttes over i Overleaf eller en anden fuld TeX-opsætning. [Sammenligningen af LaTeX-apps til iPad](guide:best-latex-apps-ipad) viser, hvilken app der passer til det trin."
+   ]
+  },
+  {
+   "h2": "Bliv hurtigere i løbet af semestret",
+   "paragraphs": [
+    "Farten kommer af at kunne kommandoerne uden at slå dem op. Hav [LaTeX-snydearket til matematik](guide:latex-math-cheat-sheet) åbent i Split View de første uger, og tilføj en makro, hver gang du opdager, at du skriver den samme lange kommando to gange. Til lineær algebra gennemgår guiden om [matricer i LaTeX](guide:latex-matrix) pmatrix, bmatrix og determinanter.",
+    "Er du ny i selve editoren, så start med [at skrive LaTeX på iPad](guide:latex-on-ipad)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jeg tage matematiknoter i LaTeX under en forelæsning?",
+   "a": "Ja, når du kan de almindelige kommandoer udenad. Brug makroer, skriv kun de vigtigste trin, og markér huller med % TODO. Mange studerende skriver noterne rent efter timen i nogle uger, før de skifter til noter undervejs."
+  },
+  {
+   "q": "Hvilken app er god til forelæsningsnoter i LaTeX på iPad?",
+   "a": "Texlet viser en live-preview, mens du skriver, virker offline og understøtter dine egne \\newcommand-makroer, afsnit, lister og nummererede ligninger. Til et fuldt kompendium med pakker og litteraturliste passer Overleaf eller Texifier bedre."
+  },
+  {
+   "q": "Skal jeg have internet for at skrive LaTeX-noter på iPad?",
+   "a": "Ikke med Texlet. Preview sættes på enheden, så auditoriets wifi er ligegyldigt."
+  },
+  {
+   "q": "Hvordan tegner jeg grafer eller diagrammer i mine noter?",
+   "a": "Texlet viser ikke TikZ. Skitsér diagrammer på papir eller i en håndskriftsapp, og hold formler og tekst i LaTeX."
+  },
+  {
+   "q": "Kan jeg bruge \\newcommand i Texlet?",
+   "a": "Ja. Dine egne \\newcommand-makroer virker i preview, fx \\newcommand{\\R}{\\mathbb{R}}. Definér dem øverst i hver fil."
+  },
+  {
+   "q": "Hvordan gør jeg mine noter til en PDF?",
+   "a": "Udskriv fra Texlet, og del preview som PDF fra udskriftsdialogen i iOS, eller eksportér en vektor-PDF direkte med Texlet Pro."
+  }
+ ]
+}

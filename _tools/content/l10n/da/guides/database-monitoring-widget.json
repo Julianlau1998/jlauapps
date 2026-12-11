@@ -1,0 +1,131 @@
+{
+ "source": "database-monitoring-widget",
+ "app": "dbeditor",
+ "slug": "database-overvaagning-widget",
+ "title": "Databasens nøgletal på iPhone: SQL-widgets og alarmer",
+ "description": "Hold øje med tilmeldinger, fejlede betalinger eller langsomme forespørgsler på iPhone: SQL, der giver ét tal, widgets på hjemmeskærmen og alarmer.",
+ "h1": "Følg din databases nøgletal på iPhone med SQL-widgets og alarmer",
+ "intro": "For at følge et nøgletal fra din database på iPhone skriver du en SQL-forespørgsel, der returnerer ét tal, fx dagens tilmeldinger, gemmer den som overvågning i en databaseapp og lægger den på hjemmeskærmen som widget med en alarmgrænse. Forbind med en rolle, der kun kan læse, og regn med, at iOS opdaterer widgetten hvert 15. til 60. minut, ikke i realtid.\n\nDB Editor: SQL Database Client gør præcis det til PostgreSQL, MySQL, MariaDB og SQLite: enhver gemt forespørgsel kan blive til en widget, en alarm eller, på Mac, et tal i menulinjen. Denne guide viser gode forespørgsler til forretningstal og databasens helbred, hvordan du sætter dem op, og hvad du kan forvente af widgetopdateringer.",
+ "sections": [
+  {
+   "h2": "Hvad kendetegner en god forespørgsel til et nøgletal",
+   "paragraphs": [
+    "En widget viser én værdi, så forespørgslen skal returnere én række med ét tal. Tæl, summér eller tag gennemsnittet af noget over et klart tidsrum, giv kolonnen et læsbart navn med AS, og hold forespørgslen billig: den kører igen og igen i baggrunden, så den bør ramme et indeks og være færdig på langt under et sekund.",
+    "Pas på tidszonen. I PostgreSQL bruger current_date sessionens tidszone, og i MySQL bruger CURDATE() serverens. Kører din server på UTC, starter »i dag« ved midnat UTC, altså kl. 1 eller 2 om natten dansk tid."
+   ],
+   "list": [
+    "Én række, ét tal: count(*), sum(…), avg(…) eller en enkelt kolonne.",
+    "Et fast tidsrum: i dag, seneste time, seneste 7 dage.",
+    "Indekserede kolonner i WHERE, fx created_at.",
+    "Kun læsning: et nøgletal skal aldrig skrive."
+   ]
+  },
+  {
+   "h2": "Eksempler på forespørgsler til forretningstal",
+   "paragraphs": [
+    "Forespørgslerne forudsætter typiske tabeller som users, payments og orders. Tilpas tabel- og kolonnenavne til dit skema. Syntaksen er lidt forskellig mellem PostgreSQL og MySQL, især i datofunktionerne."
+   ],
+   "code": "-- Tilmeldinger i dag\nSELECT count(*) AS signups FROM users\nWHERE created_at >= current_date;                       -- PostgreSQL\nSELECT COUNT(*) AS signups FROM users\nWHERE created_at >= CURDATE();                          -- MySQL\n\n-- Fejlede betalinger den seneste time\nSELECT count(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > now() - interval '1 hour';             -- PostgreSQL\nSELECT COUNT(*) AS failed FROM payments\nWHERE status = 'failed'\n  AND created_at > DATE_SUB(NOW(), INTERVAL 1 HOUR);    -- MySQL\n\n-- Omsætning i dag i kroner (beløb gemt i øre)\nSELECT coalesce(sum(amount_cents), 0) / 100.0 AS revenue\nFROM orders WHERE paid_at >= current_date;             -- PostgreSQL"
+  },
+  {
+   "h2": "Alarmregler, der er en notifikation værd",
+   "paragraphs": [
+    "Et tal på hjemmeskærmen er rart, men det er alarmen, der redder dig. Gode alarmer er sjældne og kan handles på: får du en hver dag, begynder du at ignorere dem alle. Start med grænser, der kun udløses, når noget tydeligvis er galt, og stram dem senere."
+   ],
+   "table": {
+    "head": [
+     "Nøgletal",
+     "Eksempel på regel",
+     "Hvad den fanger"
+    ],
+    "rows": [
+     [
+      "Fejlede betalinger, seneste time",
+      "> 5",
+      "Problemer hos betalingsudbyderen eller i checkout"
+     ],
+     [
+      "Tilmeldinger i dag, tjekket kl. 12",
+      "< 3",
+      "Ødelagt tilmeldingsformular eller e-mailbekræftelse"
+     ],
+     [
+      "Ordrer ikke afsendt efter 2 dage",
+      "> 0",
+      "Fastlåst ordrebehandling"
+     ],
+     [
+      "Sætninger med over 500 ms i snit",
+      "> 0",
+      "Manglende indeks eller en langsom deploy"
+     ],
+     [
+      "Aktive forbindelser",
+      "> 80",
+      "Forbindelseslæk, før du rammer grænsen"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Databasens helbred: langsomme forespørgsler, forbindelser og størrelse",
+   "paragraphs": [
+    "Tekniske nøgletal kommer fra databasens egne statistikker. I PostgreSQL registrerer pg_stat_statements, hvor ofte hver sætning har kørt, og hvor lang tid den tog; mange hostede udbydere indlæser den på forhånd, ellers tilføjer du den til shared_preload_libraries og kører CREATE EXTENSION pg_stat_statements. For at se andre brugeres sætninger giver du din overvågningsrolle pg_read_all_stats eller pg_monitor. MySQL har lignende tal i performance_schema, hvor tider gemmes i picosekunder, så 500 ms er 500 × 10⁹."
+   ],
+   "code": "-- PostgreSQL: sætninger med mere end 500 ms i snit\n-- (kræver extension pg_stat_statements, kolonnenavne fra PostgreSQL 13)\nSELECT count(*) AS slow_statements FROM pg_stat_statements\nWHERE mean_exec_time > 500 AND calls > 10;\n\n-- MySQL: det samme med performance_schema (tider i picosekunder)\nSELECT COUNT(*) AS slow_statements\nFROM performance_schema.events_statements_summary_by_digest\nWHERE AVG_TIMER_WAIT > 500 * 1000000000 AND COUNT_STAR > 10;\n\n-- Aktive forbindelser\nSELECT count(*) FROM pg_stat_activity WHERE state = 'active';   -- PostgreSQL\nSELECT VARIABLE_VALUE FROM performance_schema.global_status\nWHERE VARIABLE_NAME = 'Threads_running';                         -- MySQL\n\n-- Databasens størrelse i MB\nSELECT pg_database_size(current_database()) / 1024 / 1024 AS size_mb;   -- PostgreSQL\nSELECT ROUND(SUM(data_length + index_length) / 1024 / 1024) AS size_mb\nFROM information_schema.TABLES WHERE table_schema = DATABASE();          -- MySQL"
+  },
+  {
+   "h2": "Sådan sætter du det op i DB Editor",
+   "paragraphs": [
+    "Tilføj først din forbindelse, enten fra en skabelon til Supabase, Neon, PlanetScale, Railway, AWS RDS eller DigitalOcean eller ved at indsætte en forbindelses-URL som postgres://…. Skriv og gem derefter forespørgslen i SQL-editoren, og opret en overvågning ud fra den:"
+   ],
+   "list": [
+    "Vælg kolonnen med værdien, en titel og eventuelt en enhed som kr. eller ms.",
+    "Vælg et opdateringsinterval: 15, 30, 60 eller 180 minutter.",
+    "Tilføj alarmregler som værdi større end 5. Du får en notifikation, når værdien begynder at matche en regel, og alarmer tjekkes ved hver opdatering.",
+    "På Mac viser du overvågningen i menulinjen; på iPhone og iPad holder du fingeren på hjemmeskærmen og tilføjer DB Editor-widgetten.",
+    "Gratisversionen indeholder én forespørgselswidget eller alarm; flere af dem samt grafer og dashboards, der samler flere tal på én skærm, er en del af DB Editor Pro."
+   ]
+  },
+  {
+   "h2": "Hvor ofte widgets opdateres på iOS",
+   "paragraphs": [
+    "Det interval, du vælger, er et ønske, ikke et løfte. iOS bestemmer, hvornår widgets og baggrundsopdateringer faktisk kører. Ifølge Apples dokumentation til WidgetKit får en widget, som brugeren ofte kigger på, typisk 40 til 70 opdateringer om dagen, hvilket ifølge Apple svarer til en genindlæsning cirka hvert 15. til 60. minut. Hver widget viser tidspunktet for sin seneste opdatering, og når du åbner appen, opdateres den med det samme.",
+    "To indstillinger betyder noget. Baggrundsopdatering skal være tilladt for DB Editor, og forbindelsens adgangskode skal kunne bruges i baggrunden. Gemmer du loginoplysninger, så Face ID kræves ved hver brug, kan widgets og alarmer ikke læse dem. Til rigtige nedbrud, der skal vække dig om natten, bruger du et egentligt vagtværktøj; widgets er til at holde øje med tendenser."
+   ]
+  },
+  {
+   "h2": "Forbind sikkert",
+   "paragraphs": [
+    "Brug en separat rolle, der kun kan SELECT, og giv den en statement_timeout, som beskrevet i [sikker redigering af en produktionsdatabase](guide:edit-production-database-safely). Ligger databasen på et privat netværk, viser [guiden om SSH-tunneler](guide:ssh-tunnel-database), hvordan du når den gennem en bastion-host.",
+    "Supabase, pr. december 2026: den direkte host db.<project-ref>.supabase.co på port 5432 er kun IPv6 på Free- og Pro-planerne, medmindre du tilkøber IPv4-tilføjelsen. På netværk uden IPv6 bruger du den delte pooler på aws-<index>-<region>.pooler.supabase.com, port 5432 til session mode eller 6543 til transaction mode, med brugernavnet postgres.<project-ref>. Kopiér den præcise host fra Connect-dialogen, og sæt sslmode=require; [Supabase-guiden](guide:supabase-on-iphone) har detaljerne. Flere SQL-mønstre finder du i [SQL-snydearket](guide:sql-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kan jeg se min databases nøgletal som widget på iPhone?",
+   "a": "Ja. Med DB Editor gemmer du en SQL-forespørgsel, der returnerer ét tal, gør den til en overvågning og lægger widgetten på hjemmeskærmen. Det virker med PostgreSQL, MySQL, MariaDB og SQLite."
+  },
+  {
+   "q": "Hvor ofte opdateres en databasewidget?",
+   "a": "Du kan vælge 15, 30, 60 eller 180 minutter, men iOS bestemmer det faktiske tidspunkt. Ifølge Apple får en widget, der ofte bliver set, typisk 40 til 70 opdateringer om dagen. Widgetten viser altid, hvornår den sidst blev opdateret."
+  },
+  {
+   "q": "Kan jeg få en pushbesked, når fejlede betalinger stiger?",
+   "a": "Ja. Tilføj en alarmregel som fejlede betalinger større end 5 til overvågningen. Du får en notifikation, når værdien begynder at matche reglen, tjekket ved hver opdatering."
+  },
+  {
+   "q": "Er det sikkert at forbinde en widget til min produktionsdatabase?",
+   "a": "Brug en rolle, der kun kan læse, med en statement timeout og en billig, indekseret forespørgsel. Så kan widgetten kun læse og ikke gøre databasen mærkbart langsommere."
+  },
+  {
+   "q": "Hvordan finder jeg langsomme forespørgsler i PostgreSQL?",
+   "a": "Slå extension pg_stat_statements til, og forespørg på den, fx ved at tælle sætningerne med mean_exec_time over 500 ms. I MySQL indeholder performance_schema.events_statements_summary_by_digest de samme oplysninger med tider i picosekunder."
+  },
+  {
+   "q": "Hvorfor viser min widget en gammel værdi?",
+   "a": "Enten har iOS ikke givet lov til næste opdatering endnu, baggrundsopdatering er slået fra, eller forbindelsens loginoplysninger kræver Face ID ved hver brug og kan ikke læses i baggrunden. Når du åbner appen, opdateres værdien med det samme."
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "source": "html-on-ipad",
+ "app": "code-editor",
+ "slug": "coder-html-ipad",
+ "title": "Coder en HTML sur iPad : une page web avec CSS et JavaScript",
+ "description": "Codez en HTML, CSS et JavaScript sur iPad ou iPhone : une page d’exemple complète, aperçu en direct, dossiers de projet, test mobile et mise en ligne.",
+ "h1": "Comment coder en HTML, CSS et JavaScript sur iPad et iPhone",
+ "intro": "Pas besoin d’ordinateur portable pour créer une page web. Un iPad, voire un iPhone, suffit pour écrire du HTML, le mettre en forme avec du CSS et le rendre interactif avec du JavaScript. Ce qu’il vous faut, c’est une bonne méthode de travail : un endroit pour vos fichiers, un aperçu qui se met à jour pendant la saisie et un moyen de voir les erreurs.\n\nCe guide vous accompagne sur une petite page d’exemple complète et montre comment l’organiser, la prévisualiser et la tester sur un appareil tactile.",
+ "sections": [
+  {
+   "h2": "Ce qu’il faut pour coder sur iPad",
+   "paragraphs": [
+    "Les pages web sont de simples fichiers texte. Un navigateur lit index.html, suit les liens vers style.css et script.js et assemble le tout. Sur iPad, il vous faut donc trois choses : un éditeur qui gère plusieurs fichiers, un aperçu qui montre le résultat, et une console qui montre ce que fait votre JavaScript.",
+    "Code Editor réunit les trois dans une seule app : il affiche votre page HTML pendant que vous tapez (sous le code sur iPhone, à côté sur iPad) et charge le CSS, le JavaScript et les images du projet comme le ferait un vrai serveur web. Il fonctionne sans compte et sans Internet."
+   ]
+  },
+  {
+   "h2": "Préparer un dossier de projet",
+   "paragraphs": [
+    "Gardez chaque site dans son propre dossier. Un petit projet typique ressemble à ceci, avec index.html comme point d’entrée que les navigateurs et les hébergeurs ouvrent en premier."
+   ],
+   "list": [
+    "index.html : la structure et le contenu de la page",
+    "style.css : couleurs, polices et mise en page",
+    "script.js : le comportement, par exemple la réaction aux touchers",
+    "images/ : un sous-dossier pour les images, référencées avec des chemins relatifs comme images/logo.png"
+   ]
+  },
+  {
+   "h2": "La page d’exemple : index.html",
+   "paragraphs": [
+    "Voici un petit compteur de touchers. La balise meta viewport compte sur téléphone : sans elle, les navigateurs mobiles affichent la page en largeur d’ordinateur puis dézooment. La balise script se trouve à la fin du body, pour que le bouton existe déjà quand le script s’exécute."
+   ],
+   "code": "<!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Compteur de touchers</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <h1>Compteur de touchers</h1>\n  <button id=\"tap\">Touchez-moi</button>\n  <p id=\"count\">0 toucher</p>\n  <script src=\"script.js\"></script>\n</body>\n</html>"
+  },
+  {
+   "h2": "La feuille de style : style.css",
+   "paragraphs": [
+    "Le CSS centre tout, donne au bouton une taille confortable au toucher et passe aux couleurs sombres quand l’appareil est en mode sombre."
+   ],
+   "code": "body {\n  font-family: system-ui, sans-serif;\n  text-align: center;\n  padding: 2rem;\n}\n\nbutton {\n  font-size: 1.25rem;\n  padding: 0.75rem 1.5rem;\n  border: none;\n  border-radius: 12px;\n  background: #2563eb;\n  color: white;\n}\n\n@media (prefers-color-scheme: dark) {\n  body {\n    background: #111;\n    color: #eee;\n  }\n}"
+  },
+  {
+   "h2": "Le script : script.js",
+   "paragraphs": [
+    "Le JavaScript trouve le bouton et le paragraphe grâce à leur id, compte chaque toucher et réécrit le résultat dans la page. La ligne console.log est pour vous, pas pour le visiteur : elle affiche chaque toucher dans la console pour que vous voyiez le code tourner."
+   ],
+   "code": "const button = document.getElementById(\"tap\");\nconst label = document.getElementById(\"count\");\nlet taps = 0;\n\nbutton.addEventListener(\"click\", () => {\n  taps += 1;\n  label.textContent = taps === 1 ? \"1 toucher\" : `${taps} touchers`;\n  console.log(\"Touchers :\", taps);\n});"
+  },
+  {
+   "h2": "Travailler avec un aperçu en direct",
+   "paragraphs": [
+    "Sur un écran tactile, coder marche mieux par petites étapes. Changez une chose, regardez l’aperçu, puis passez à la suite. Dans Code Editor, l’aperçu se met à jour pendant la saisie, et une feuille de style affiche la page qu’elle met en forme : vous pouvez modifier une couleur dans style.css et voir le bouton changer. Un toucher ouvre l’aperçu en plein écran.",
+    "Quand quelque chose ne marche pas, regardez la console avant de modifier davantage de code. Code Editor affiche la sortie de console.log, les avertissements et les erreurs avec leur numéro de ligne juste sous l’aperçu ; toucher une erreur vous amène à cette ligne. Le guide de la [console JavaScript sur iPhone](guide:javascript-console-iphone) explique les messages d’erreur les plus fréquents."
+   ],
+   "list": [
+    "Écrivez d’abord la structure HTML et vérifiez que chaque élément apparaît.",
+    "Ajoutez le CSS règle par règle en regardant l’aperçu.",
+    "Ajoutez le JavaScript en dernier et affichez des valeurs avec console.log pendant que vous construisez.",
+    "Supprimez les logs de débogage une fois que tout fonctionne."
+   ]
+  },
+  {
+   "h2": "Taper du code sur un clavier tactile",
+   "paragraphs": [
+    "Le clavier à l’écran cache beaucoup de caractères dont le code a besoin, comme les chevrons, les accolades et la touche Tab. Un éditeur avec une rangée de touches en plus évite bien des allers-retours. Code Editor a une barre au-dessus du clavier avec Tab, des symboles et des blocs de code, des suggestions pendant la saisie pour HTML, CSS et JavaScript, et il ferme tout seul parenthèses, guillemets et balises HTML. Avec un clavier physique sur iPad, les raccourcis clavier fonctionnent aussi. Et si vous préférez décrire une modification plutôt que la taper, un [assistant IA pour coder](guide:ai-coding-assistant) peut en rédiger une que vous relisez."
+   ]
+  },
+  {
+   "h2": "Tester votre page sur mobile",
+   "paragraphs": [
+    "Comme vous construisez sur un appareil mobile, vous testez sur l’un d’eux en même temps. Vérifiez tout de même quelques points exprès avant de publier."
+   ],
+   "list": [
+    "Faites pivoter l’iPad ou l’iPhone et vérifiez que la mise en page tient sans défilement latéral.",
+    "Rendez boutons et liens assez grands pour être touchés. Environ 44 points est un bon minimum.",
+    "Passez le système en mode sombre si votre CSS le gère.",
+    "Utilisez des chemins relatifs (style.css, images/logo.png) pour que la page fonctionne de la même façon après l’envoi.",
+    "Une fois le site en ligne, ouvrez-le dans Safari et sur les appareils d’autres personnes."
+   ]
+  },
+  {
+   "h2": "Publier votre page",
+   "paragraphs": [
+    "Quand la page fonctionne, il lui faut un hébergeur pour que d’autres puissent la voir. Un site statique (simplement HTML, CSS, JavaScript et images) fonctionne chez presque tous les hébergeurs web ou services d’hébergement statique. Vous envoyez le dossier du projet, et l’hébergeur sert index.html comme page d’accueil."
+   ],
+   "list": [
+    "Gardez la structure des dossiers telle quelle, avec index.html au premier niveau.",
+    "Vérifiez que les noms de fichier correspondent exactement, car beaucoup de serveurs web considèrent Style.css et style.css comme deux fichiers différents.",
+    "Avec Code Editor Pro, vous pouvez partager un projet en fichier ZIP, par exemple pour le transférer sur un ordinateur ou dans une autre app."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on vraiment créer un site web sur iPad ?",
+   "a": "Oui. HTML, CSS et JavaScript sont de simples fichiers texte : tout appareil avec un éditeur capable et un moteur de navigateur peut les créer et les prévisualiser. Pour publier, vous envoyez le dossier chez un hébergeur."
+  },
+  {
+   "q": "Faut-il une connexion Internet pour coder en HTML sur iPhone ?",
+   "a": "Pas pour écrire et prévisualiser. Code Editor fonctionne hors ligne et charge les fichiers depuis votre dossier de projet. Internet n’est nécessaire que pour ce que votre page charge depuis le web, comme des polices ou des bibliothèques externes."
+  },
+  {
+   "q": "Où sont stockés mes fichiers ?",
+   "a": "Dans Code Editor, chaque projet est un dossier normal dans l’app Fichiers. Vous pouvez aussi ouvrir un dossier depuis l’app Fichiers ou iCloud Drive et le modifier là où il se trouve."
+  },
+  {
+   "q": "Comment publier un site créé sur iPad ?",
+   "a": "Envoyez le dossier du projet chez un hébergeur web ou un service d’hébergement statique, avec index.html au premier niveau. Gardez des chemins relatifs pour que styles, scripts et images se chargent encore après l’envoi."
+  },
+  {
+   "q": "Faut-il du JavaScript pour créer un site web ?",
+   "a": "Non. HTML et CSS suffisent pour une page statique complète. JavaScript n’est utile que pour les parties interactives, comme réagir aux touchers ou changer du contenu sans recharger."
+  },
+  {
+   "q": "Peut-on exécuter du PHP sur iPad ?",
+   "a": "PHP s’exécute sur un serveur web, pas dans le navigateur : un aperçu en direct ne peut donc pas l’exécuter. Code Editor colore la syntaxe du PHP, mais son aperçu affiche HTML, CSS et JavaScript."
+  }
+ ]
+}

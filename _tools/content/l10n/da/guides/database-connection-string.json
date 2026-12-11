@@ -1,0 +1,229 @@
+{
+ "source": "database-connection-string",
+ "app": "dbeditor",
+ "slug": "connection-string-database",
+ "title": "Connection string til databaser: URL-formatet forklaret",
+ "description": "Connection strings forklaret: URL-formatet til PostgreSQL, MySQL og SQLite, procentkodning af adgangskoder med specialtegn, parametre og eksempler.",
+ "h1": "Connection strings til databaser: sådan er URL’en bygget op",
+ "intro": "En connection string (forbindelsesstreng) til en database er en URL på formen scheme://user:password@host:port/database?parameter=value, fx postgresql://app:secret@db.example.com:5432/shop?sslmode=require. Scheme angiver databasetypen (postgresql, mysql, sqlite), og specialtegn i brugernavn eller adgangskode, som @, : eller #, skal procentkodes, så p@ss bliver til p%40ss.\n\nUdbydere som Supabase, Neon eller PlanetScale giver dig URL’en klar til at kopiere, og DB Editor: SQL Database Client gør en indsat URL til en gemt forbindelse på iPhone, iPad og Mac. Denne guide skiller URL’en ad, viser formaterne til PostgreSQL, MySQL og SQLite, hvordan du koder adgangskoder, og hvilke parametre der betyder noget.",
+ "sections": [
+  {
+   "h2": "Delene i en forbindelses-URL",
+   "table": {
+    "head": [
+     "Del",
+     "Eksempel",
+     "Bemærkninger"
+    ],
+    "rows": [
+     [
+      "Scheme",
+      "`postgresql://`",
+      "postgres:// virker også; mysql://, mariadb://, sqlite://"
+     ],
+     [
+      "Bruger",
+      "`app`",
+      "Databasens rolle eller bruger"
+     ],
+     [
+      "Adgangskode",
+      "`secret`",
+      "Efter et kolon; procentkod specialtegn"
+     ],
+     [
+      "Host",
+      "`db.example.com`",
+      "Navn eller IP; IPv6 i kantede parenteser, fx [2001:db8::1]"
+     ],
+     [
+      "Port",
+      "`5432`",
+      "Valgfri; standard er 5432 (PostgreSQL) og 3306 (MySQL)"
+     ],
+     [
+      "Database",
+      "`shop`",
+      "Efter skråstregen; ved SQLite stien til filen"
+     ],
+     [
+      "Parametre",
+      "`?sslmode=require`",
+      "Efter et spørgsmålstegn, adskilt med &"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Eksempler til PostgreSQL, MySQL og SQLite",
+   "paragraphs": [
+    "PostgreSQL’s klientbibliotek accepterer også flere hosts adskilt med komma og indstillinger som connect_timeout eller application_name som parametre. MySQL bruger samme mønster; TLS-indstillingen hedder ssl-mode. SQLite har ingen server, så URL’en peger kun på en fil; hvordan du åbner sådan en fil direkte, står i vores guide om at [åbne en SQLite-fil på iPhone](guide:open-sqlite-file-iphone)."
+   ],
+   "code": "# PostgreSQL\npostgresql://app:secret@db.example.com:5432/shop?sslmode=require\n\n# MySQL / MariaDB\nmysql://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED\n\n# SQLite (SQLAlchemy-stil: tre skråstreger relativ, fire absolut)\nsqlite:///data/shop.db\nsqlite:////var/lib/app/shop.db"
+  },
+  {
+   "h2": "Specialtegn i adgangskoder",
+   "paragraphs": [
+    "URL’en bruger @, :, /, ?, # og & som skilletegn. Står et af dem i din adgangskode, skærer parseren URL’en over det forkerte sted: et @ i adgangskoden får resten til at ligne hosten, og et # starter et fragment, så alt efter det forsvinder. Erstat disse tegn med deres procentkode. Bogstaver, cifre, bindestreg, punktum, understreg og tilde kan blive, som de er."
+   ],
+   "table": {
+    "head": [
+     "Tegn",
+     "Kodet"
+    ],
+    "rows": [
+     [
+      "@",
+      "`%40`"
+     ],
+     [
+      ":",
+      "`%3A`"
+     ],
+     [
+      "/",
+      "`%2F`"
+     ],
+     [
+      "?",
+      "`%3F`"
+     ],
+     [
+      "#",
+      "`%23`"
+     ],
+     [
+      "&",
+      "`%26`"
+     ],
+     [
+      "=",
+      "`%3D`"
+     ],
+     [
+      "%",
+      "`%25`"
+     ],
+     [
+      "+",
+      "`%2B`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Kod en adgangskode i kode",
+   "paragraphs": [
+    "Undgå at kode i hånden, hvis du kan. Begge linjer herunder gør p@ss:w/rd#1 til p%40ss%3Aw%2Frd%231. I Python sætter du safe til en tom streng, så skråstregen også bliver kodet; JavaScripts encodeURIComponent gør det allerede. Du kan køre Python-linjerne på telefonen med vores guide til at [køre Python på iPhone](guide:run-python-on-iphone)."
+   ],
+   "code": "# Python\nfrom urllib.parse import quote\npassword = quote(\"p@ss:w/rd#1\", safe=\"\")   # p%40ss%3Aw%2Frd%231\nurl = f\"postgresql://app:{password}@db.example.com:5432/shop?sslmode=require\"\n\n// JavaScript\nconst password = encodeURIComponent(\"p@ss:w/rd#1\"); // p%40ss%3Aw%2Frd%231\nconst url = `postgresql://app:${password}@db.example.com:5432/shop?sslmode=require`;"
+  },
+  {
+   "h2": "Parametre, der er værd at kende",
+   "table": {
+    "head": [
+     "Parameter",
+     "Database",
+     "Hvad den gør"
+    ],
+    "rows": [
+     [
+      "`sslmode=require`",
+      "PostgreSQL",
+      "Krypterer; verify-full tjekker også certifikatet"
+     ],
+     [
+      "`sslrootcert=…`",
+      "PostgreSQL",
+      "Sti til CA-certifikatet til verifikation"
+     ],
+     [
+      "`connect_timeout=10`",
+      "PostgreSQL",
+      "Sekunder, der ventes på forbindelsen"
+     ],
+     [
+      "`application_name=…`",
+      "PostgreSQL",
+      "Navn, der vises i pg_stat_activity"
+     ],
+     [
+      "`ssl-mode=REQUIRED`",
+      "MySQL",
+      "Krypterer; VERIFY_IDENTITY tjekker også certifikatet"
+     ],
+     [
+      "`channel_binding=require`",
+      "PostgreSQL",
+      "Binder login til TLS-forbindelsen (bruges af Neon)"
+     ],
+     [
+      "`mode=ro`",
+      "SQLite (file: URI)",
+      "Åbner filen skrivebeskyttet"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Varianter i frameworks og drivere",
+   "paragraphs": [
+    "Mange værktøjer læser URL’en fra en miljøvariabel ved navn DATABASE_URL, men nogle forventer deres egen variant. JDBC sætter jdbc: foran og tager som regel bruger og adgangskode som parametre. SQLAlchemy tilføjer driveren efter et plustegn. Prismas SQLite-URL starter med file:. Supabases transaction pooler kræver, at prepared statements er slået fra, hvilket Prisma gør med pgbouncer=true i URL’en."
+   ],
+   "code": "# JDBC (Java, Kotlin): login som parametre\njdbc:postgresql://db.example.com:5432/shop?user=app&password=secret&sslmode=require\njdbc:mysql://db.example.com:3306/shop?user=app&password=secret&sslMode=REQUIRED\n\n# SQLAlchemy (Python): driver efter et plustegn\npostgresql+psycopg://app:secret@db.example.com:5432/shop\nmysql+pymysql://app:secret@db.example.com:3306/shop\n\n# Prisma: SQLite-fil relativt til skemaet\nfile:./dev.db"
+  },
+  {
+   "h2": "Hvor finder du din connection string",
+   "list": [
+    "Supabase: klik Connect i dit projekt; til en klientapp kopierer du strengen til session pooler.",
+    "Neon: klik Connect i konsollen, og vælg branch, database og rolle.",
+    "PlanetScale: opret en adgangskode på siden Connect; den vises kun én gang.",
+    "Railway: fanen Variables i din databasetjeneste, som DATABASE_PUBLIC_URL eller MYSQL_PUBLIC_URL til adgang udefra, når public networking er slået til.",
+    "AWS RDS og DigitalOcean: ikke altid en færdig URL; byg den selv af endpoint, port, bruger og database fra konsollen."
+   ]
+  },
+  {
+   "h2": "Typiske fejl",
+   "list": [
+    "Et ukodet @ eller # i adgangskoden. Kod det, eller nulstil adgangskoden til en uden specialtegn.",
+    "Pladsholdere, der er blevet stående, som [YOUR-PASSWORD] fra Supabase. Fjern også de kantede parenteser.",
+    "Forkert port til en pooler: Supabase bruger 5432 til session mode og 6543 til transaction mode.",
+    "sslmode skrevet til MySQL eller ssl-mode til PostgreSQL. Hver database har sit eget navn for indstillingen.",
+    "En connection string, der er committet til Git. Læg den i en miljøvariabel eller en secrets manager."
+   ]
+  },
+  {
+   "h2": "Indsæt en URL i DB Editor",
+   "paragraphs": [
+    "I DB Editor opretter du en ny forbindelse og vælger »Forbindelse fra URL«. Appen læser postgres://, postgresql://, mysql://, mariadb://, JDBC og URL’er i SQLAlchemy-stil, udfylder host, port, bruger og database og omsætter sslmode eller ssl-mode til den tilsvarende krypteringsindstilling. En sqlite:///-URL skifter formularen til SQLite; så vælger du selve filen i dialogen Filer. Adgangskoden lægges i nøgleringen, når du gemmer. DB Editor klarer endda mange ukodede adgangskoder, men det gør andre værktøjer ikke, så kodning er stadig en god vane.",
+    "Når du er forbundet, gennemser du tabeller, kører SQL og redigerer rækker med forhåndsvisning af den genererede SQL, og produktionsforbindelser åbner skrivebeskyttet. Ubegrænsede forbindelser, SSH-tunneler, grafer og dashboards, eksport af resultater og synkronisering via iCloud er en del af DB Editor Pro. Detaljer om udbyderne finder du i vores guides om [Supabase](guide:supabase-on-iphone), [PostgreSQL](guide:connect-postgresql-iphone) og [MySQL](guide:mysql-client-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Hvad er en connection string til en database?",
+   "a": "En enkelt linje med alt, hvad der skal til for at forbinde: type, bruger, adgangskode, host, port, database og indstillinger, som regel som en URL som postgresql://user:password@host:5432/database?sslmode=require."
+  },
+  {
+   "q": "Hvordan skriver jeg en adgangskode med @ i en connection string?",
+   "a": "Procentkod den: @ bliver til %40, så p@ss bliver til p%40ss. Kod også :, /, ?, #, & og %."
+  },
+  {
+   "q": "Hvad er formatet for en connection string til PostgreSQL?",
+   "a": "postgresql://user:password@host:port/database?param=value. postgres:// virker også, og porten er som standard 5432."
+  },
+  {
+   "q": "Hvad er formatet for en connection string til MySQL?",
+   "a": "mysql://user:password@host:port/database, med ssl-mode=REQUIRED eller strengere som parameter til TLS. Standardporten er 3306."
+  },
+  {
+   "q": "Hvordan skriver jeg en connection string til SQLite?",
+   "a": "Det afhænger af værktøjet: SQLAlchemy bruger sqlite:///relativ.db og sqlite:////absolut/sti.db, Prisma bruger file:./dev.db, og SQLite’s egne URI-filnavne ser ud som file:data.db?mode=ro."
+  },
+  {
+   "q": "Kan jeg indsætte en connection string i en iPhone-app?",
+   "a": "Ja. DB Editor gør en indsat postgres://, mysql://, mariadb:// eller JDBC-URL til en gemt forbindelse på iPhone, iPad og Mac og gemmer adgangskoden i nøgleringen."
+  }
+ ]
+}
