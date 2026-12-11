@@ -111,7 +111,7 @@ ON CONFLICT (id) DO UPDATE SET name = excluded.name;
 -- Upsert: MySQL 8.0.19+ (Zeilen-Alias statt des veralteten VALUES())
 INSERT INTO customers (id, name, email)
 VALUES (42, &#x27;Ada&#x27;, &#x27;ada@example.com&#x27;) AS new
-ON DUPLICATE KEY UPDATE name = new.name;</code></pre></section><a class="guide-strip" href="/de/dbeditor/"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Mit DB Editor geht&#x27;s einfacher</span><b>Mehr erfahren →</b></a><section id="update-und-delete"><h2>UPDATE und DELETE</h2><p>UPDATE und DELETE ohne WHERE ändern jede Zeile der Tabelle. Schreib deshalb zuerst die WHERE-Bedingung, führe sie als SELECT aus, prüf Zeilen und Anzahl und mach erst dann das UPDATE oder DELETE daraus. Auf einem Live-System gehört das in eine Transaktion, wie in der Anleitung <a href="/de/ratgeber/produktionsdatenbank-sicher-bearbeiten/">Produktionsdatenbank sicher bearbeiten</a> beschrieben.</p><pre><code>-- Erst prüfen, welche Zeilen betroffen wären
+ON DUPLICATE KEY UPDATE name = new.name;</code></pre></section><a class="guide-feature" href="/de/dbeditor/" style="--accent:#3b82f6"><span class="gf-phone"><picture><source srcset="/assets/apps/dbeditor/card-de-home.webp" type="image/webp"><img src="/assets/apps/dbeditor/card-de-home.jpg" alt="DB Editor" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Mit DB Editor geht&#x27;s einfacher</b><small>PostgreSQL, MySQL &amp; SQLite</small><em>Mehr erfahren →</em></span></a><section id="update-und-delete"><h2>UPDATE und DELETE</h2><p>UPDATE und DELETE ohne WHERE ändern jede Zeile der Tabelle. Schreib deshalb zuerst die WHERE-Bedingung, führe sie als SELECT aus, prüf Zeilen und Anzahl und mach erst dann das UPDATE oder DELETE daraus. Auf einem Live-System gehört das in eine Transaktion, wie in der Anleitung <a href="/de/ratgeber/produktionsdatenbank-sicher-bearbeiten/">Produktionsdatenbank sicher bearbeiten</a> beschrieben.</p><pre><code>-- Erst prüfen, welche Zeilen betroffen wären
 SELECT id, status FROM orders WHERE id = 1001;
 
 -- Dann genau diese Zeilen ändern
@@ -176,8 +176,13 @@ COMMIT;
   <img src="/assets/apps/dbeditor/icon.webp" alt="" width="40" height="40"><span><b>DB Editor</b><small>Gratis im App Store</small></span><em>Laden</em>
 </a>
 <footer class="footer">
-  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
-  <nav><a href="/de/#contact">Kontakt</a><a href="/de/impressum/">Impressum</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+  <div class="foot-cols"><div class="foot-col"><h3>Schreiben & programmieren</h3><ul><li><a href="/de/code-editor/">Code Editor</a></li><li><a href="/de/python-editor/">Python Editor</a></li><li><a href="/de/dbeditor/">DB Editor</a></li><li><a href="/de/latex-editor/">Texlet</a></li><li><a href="/de/markdown-editor/">Markdown Editor &amp; Viewer</a></li><li><a href="/de/txt-editor/">txt Editor</a></li></ul></div><div class="foot-col"><h3>Spielen & lernen</h3><ul><li><a href="https://yarnspace.app/de/">YarnSpace</a></li><li><a href="/de/cardfox/">Cardfox</a></li><li><a href="/de/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Geld & Business</h3><ul><li><a href="/de/adnumbers/">AdNumbers</a></li><li><a href="/de/connect-insights/">Connect Insights</a></li><li><a href="/de/ranktutor/">RankTutor</a></li><li><a href="/de/netora/">Netora</a></li><li><a href="/de/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Gesundheit & Fitness</h3><ul><li><a href="/de/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Rechner für den Alltag</h3><ul><li><a href="/de/finance-tracker/">Finance Tracker</a></li><li><a href="/de/gas-cost-calculator/">Spritkosten Rechner &amp; Tankbuch</a></li><li><a href="/de/mwst-rechner/">MwSt Rechner</a></li><li><a href="/de/paypal-fee-calculator/">PayPal Gebührenrechner</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/de/ratgeber/">Ratgeber</a></li><li><a href="/de/#contact">Kontakt</a></li><li><a href="/de/impressum/">Impressum</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Sprache"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
 </body>

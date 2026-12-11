@@ -98,3 +98,21 @@
     none.hidden = shown > 0;
   });
 })();
+
+// Cards and feature rows fade in as they scroll into view. Only what starts below the fold, and
+// not at all for visitors who asked for less motion (or browsers without IntersectionObserver).
+(() => {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const items = [...document.querySelectorAll(".app-card, .feature-row, .guide-card, .featured-app, .group-head, .guide-feature, .pro-card, .faq details")]
+    .filter(el => el.getBoundingClientRect().top > innerHeight);
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    io.unobserve(en.target);
+  }), { rootMargin: "0px 0px -8% 0px" });
+  items.forEach((el, i) => {
+    el.classList.add("reveal");
+    el.style.setProperty("--d", `${(i % 3) * 70}ms`);  // neighbours in a row come one after another
+    io.observe(el);
+  });
+})();

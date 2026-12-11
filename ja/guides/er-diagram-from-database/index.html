@@ -68,7 +68,7 @@
         int id PK
         int customer_id FK
         numeric total
-    }</code></pre></section><a class="guide-strip" href="/ja/dbeditor/"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>DB Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="s4"><h2>ER図の読み方</h2><p>テーブルが40個もある図は、最初は圧倒されそうに見えます。決まった順番で読むと楽になります。</p><ul><li>中心となるテーブルから始めます。たいていはusers、customers、ordersのように線が最も多いテーブルです。</li><li>線を1本ずつたどり、両方向から読みます。1人の顧客は多くの注文を持ち、各注文はちょうど1人の顧客に属します。</li><li>内側の記号を確認します。丸は任意を意味するので、NULL値がありうると考え、その関係をまたいでクエリするときはLEFT JOINを使いましょう。</li><li>中間テーブルを見つけます。外部キーが2つあるだけの小さなテーブルは、多対多の関係を表しています。</li><li>線のないテーブルを探します。参照用のテーブル、ログ、またはリレーションが外部キーとして宣言されていないテーブルのいずれかです。</li></ul></section><section id="s5"><h2>既存のデータベースから図を生成する</h2><p>DB Editorを含むどの作図ツールも、スキーマの外部キー制約から線を描きます。次のクエリで外部キーを自分で一覧にすることもでき、ツールが何を描くかを確かめるのにも役立ちます。PostgreSQLのクエリでシステムカタログを使っているのは、information_schemaには自分のロールが所有するか、SELECT以外の権限を持つテーブルの制約しか表示されないためです。</p><pre><code>-- PostgreSQL：すべての外部キーとその定義
+    }</code></pre></section><a class="guide-feature" href="/ja/dbeditor/" style="--accent:#3b82f6"><span class="gf-phone"><picture><source srcset="/assets/apps/dbeditor/card-ja-home.webp" type="image/webp"><img src="/assets/apps/dbeditor/card-ja-home.jpg" alt="DB Editor" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>DB Editorならもっと簡単</b><small>PostgreSQL, MySQL &amp; SQLite</small><em>詳しく見る →</em></span></a><section id="s4"><h2>ER図の読み方</h2><p>テーブルが40個もある図は、最初は圧倒されそうに見えます。決まった順番で読むと楽になります。</p><ul><li>中心となるテーブルから始めます。たいていはusers、customers、ordersのように線が最も多いテーブルです。</li><li>線を1本ずつたどり、両方向から読みます。1人の顧客は多くの注文を持ち、各注文はちょうど1人の顧客に属します。</li><li>内側の記号を確認します。丸は任意を意味するので、NULL値がありうると考え、その関係をまたいでクエリするときはLEFT JOINを使いましょう。</li><li>中間テーブルを見つけます。外部キーが2つあるだけの小さなテーブルは、多対多の関係を表しています。</li><li>線のないテーブルを探します。参照用のテーブル、ログ、またはリレーションが外部キーとして宣言されていないテーブルのいずれかです。</li></ul></section><section id="s5"><h2>既存のデータベースから図を生成する</h2><p>DB Editorを含むどの作図ツールも、スキーマの外部キー制約から線を描きます。次のクエリで外部キーを自分で一覧にすることもでき、ツールが何を描くかを確かめるのにも役立ちます。PostgreSQLのクエリでシステムカタログを使っているのは、information_schemaには自分のロールが所有するか、SELECT以外の権限を持つテーブルの制約しか表示されないためです。</p><pre><code>-- PostgreSQL：すべての外部キーとその定義
 SELECT conrelid::regclass  AS table_name,
        confrelid::regclass AS referenced_table,
        pg_get_constraintdef(oid) AS definition
@@ -149,8 +149,13 @@ ALTER TABLE orders
   <img src="/assets/apps/dbeditor/icon.webp" alt="" width="40" height="40"><span><b>DB Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
-  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
-  <nav><a href="/ja/#contact">お問い合わせ</a><a href="/imprint/">運営者情報</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Python Editor</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">txt Editor</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
 </body>

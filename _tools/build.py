@@ -80,7 +80,7 @@ UI = {
         guides_for="Guides for {name}", all_guides="All guides", read_guide="Read guide", more_guides="More guides",
         guide_app="The app for this", screenshot="screenshot",
         guide_label="Guide", try_in="Do it with {name}", get_short="Get", free_store="Free on the App Store",
-        coming_soon="Coming soon to the App Store", mail_subject="new message", pro_details="More about Pro", search_guides="Search guides", no_guides="No guide matches your search.", toc="On this page", popular="Popular apps", send_error="That didn't work. Please write to {email} directly.", updated="Updated {date}",
+        coming_soon="Coming soon to the App Store", mail_subject="new message", pro_details="More about Pro", search_guides="Search guides", no_guides="No guide matches your search.", toc="On this page", popular="Popular apps", group_text={"create": "Editors for code, Python, LaTeX, Markdown and plain text, on iPhone, iPad and Mac.", "play": "Party games for game night, vocabulary flashcards and a companion for knitting and crochet.", "money": "App Store numbers, website SEO, net worth and ETF savings plans at a glance.", "health": "Plan your workouts, log every set and see your progress.", "everyday": "Quick calculators for your budget, fuel costs, VAT and PayPal fees."}, rating="Rated {value} out of 5 on the App Store", in_store="on the App Store", send_error="That didn't work. Please write to {email} directly.", updated="Updated {date}",
         author_bio="Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.", all_apps="All apps",
     ),
     "de": dict(
@@ -113,7 +113,7 @@ UI = {
         guides_for="Ratgeber zu {name}", all_guides="Alle Ratgeber", read_guide="Zum Ratgeber", more_guides="Weitere Ratgeber",
         guide_app="Die passende App", screenshot="Screenshot",
         guide_label="Ratgeber", try_in="Mit {name} geht's einfacher", get_short="Laden", free_store="Gratis im App Store",
-        coming_soon="Bald im App Store", mail_subject="neue Nachricht", pro_details="Mehr zu Pro", search_guides="Ratgeber durchsuchen", no_guides="Kein Ratgeber passt zu deiner Suche.", toc="Auf dieser Seite", popular="Beliebte Apps", send_error="Das hat leider nicht geklappt. Schreib mir gern direkt an {email}.", updated="Stand: {date}",
+        coming_soon="Bald im App Store", mail_subject="neue Nachricht", pro_details="Mehr zu Pro", search_guides="Ratgeber durchsuchen", no_guides="Kein Ratgeber passt zu deiner Suche.", toc="Auf dieser Seite", popular="Beliebte Apps", group_text={"create": "Editoren für Code, Python, LaTeX, Markdown und Text, auf iPhone, iPad und Mac.", "play": "Partyspiele für den Spieleabend, Vokabelkarten und ein Begleiter fürs Stricken und Häkeln.", "money": "App-Store-Zahlen, Website-SEO, Vermögen und ETF-Sparpläne im Blick.", "health": "Training planen, jeden Satz eintragen und den Fortschritt sehen.", "everyday": "Schnelle Rechner für Haushaltsbuch, Spritkosten, Mehrwertsteuer und PayPal-Gebühren."}, rating="Mit {value} von 5 Sternen im App Store bewertet", in_store="im App Store", send_error="Das hat leider nicht geklappt. Schreib mir gern direkt an {email}.", updated="Stand: {date}",
         author_bio="Julian Lau ist unabhängiger Entwickler aus Bonn. Er baut die Apps auf dieser Seite und schreibt diese Ratgeber selbst.", all_apps="Alle Apps",
     ),
 }
@@ -598,14 +598,27 @@ def lang_alternates(paths):
     return out + ([("x-default", default)] if default else [])
 
 
+FOOTER_APPS = {}  # {lang: {group: [(name, href)]}}, filled in main()
+
+
 def footer(lang, privacy_path=None):
     t = UI[lang]
     year = datetime.date.today().year
     imprint = "/de/impressum/" if lang == "de" else "/imprint/"
     privacy = f'<a href="{privacy_path}">{t["privacy"]}</a>' if privacy_path else ""
+    # One column per category with its apps, then the site's own links.
+    cols = "".join(f'<div class="foot-col"><h3>{GROUPS[key][lang]}</h3><ul>'
+                   + "".join(f'<li><a href="{href}">{e(name)}</a></li>' for name, href in FOOTER_APPS[lang][key]) + "</ul></div>"
+                   for key in GROUPS if FOOTER_APPS.get(lang, {}).get(key))
+    langs = "".join(f'<a href="{path_for(code)}" hreflang="{code}" lang="{code}">{l10n.NAMES[code]}</a>' for code in LANGS)
     return f"""<footer class="footer">
-  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© {year} Julian Lau</span></div>
-  <nav>{privacy}<a href="{path_for(lang)}#contact">{t["contact"]}</a><a href="{imprint}">{t["imprint"]}</a><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></nav>
+  <div class="foot-cols">{cols}
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="{guide_path(lang)}">{t["guides"]}</a></li><li><a href="{path_for(lang)}#contact">{t["contact"]}</a></li><li><a href="{imprint}">{t["imprint"]}</a></li>{f"<li>{privacy}</li>" if privacy else ""}</ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© {year} Julian Lau · <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></div>
+    <nav class="foot-langs" aria-label="{l10n.MENU_LABEL[lang]}">{langs}</nav>
+  </div>
 </footer>"""
 
 
@@ -737,6 +750,15 @@ def page(lang, head_html, body, accent="#8b5cf6", body_class=""):
 
 # ---------------------------------------------------------------- pages
 
+# Line icons for the home page's categories (24 × 24, drawn with the text color).
+GROUP_ICONS = {key: f'<svg viewBox="0 0 24 24">{paths}</svg>' for key, paths in {
+    "create": '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    "play": '<rect x="3" y="6" width="11" height="14" rx="2"/><path d="M10 4h9a2 2 0 0 1 2 2v12"/>',
+    "money": '<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+    "health": '<path d="M3 9v6M21 9v6M6 6v12M18 6v12M6 12h12"/>',
+    "everyday": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h0M15 12h1M8 16h1M12 16h0M15 16h1"/>',
+}.items()}
+
 FEATURED = ("cardfox", "code-editor", "yarnspace", "levano")
 
 
@@ -748,7 +770,9 @@ def home(lang, data, external_icons, external_shots):
         cards = [external_card(item, lang, external_icons[item["slug"]]) for item in EXTERNAL if item["group"] == key]
         cards += [app_card(app, lang, data[app["slug"]]) for app in APPS if app["group"] == key]
         cards += [upcoming_card(app, lang) for app in UPCOMING if app.get("group") == key]
-        groups += f'<section class="group"><h2>{label[lang]}</h2><div class="grid">{"".join(cards)}</div></section>\n'
+        groups += (f'<section class="group"><div class="group-head"><span class="group-icon" aria-hidden="true">{GROUP_ICONS[key]}</span>'
+                   f'<div><h2>{label[lang]}</h2><p>{e(t["group_text"][key])}</p></div></div>'
+                   f'<div class="grid">{"".join(cards)}</div></section>\n')
 
     # Plain app screens (no store captions) in drawn iPhones, like on yarnspace.app: YarnSpace on
     # the left, Cardfox (its home screen) big in the middle, Owlvest on the right.
@@ -899,6 +923,9 @@ def app_page(app, lang, data):
     }
     if app.get("website"):
         ld["sameAs"] = [app["website"]]
+    if rating(app, lang):
+        ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": rating(app, lang)[0],
+                                 "ratingCount": rating(app, lang)[1], "bestRating": 5, "worstRating": 1}
     faq = FAQ.get(app["slug"], {}).get(lang, [])
     extra = (f'<meta name="apple-itunes-app" content="app-id={app["id"]}">\n'
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
@@ -1026,6 +1053,7 @@ def app_page(app, lang, data):
       <div class="actions">
         <a class="store-badge" href="{store_url(app, lang)}" rel="noopener">{store_badge(lang, t["download"])}</a>
         {f'<a class="text-link" href="{app["website"]}{f"{lang}/" if lang in app.get("website_langs", ("de",)) else ""}">{t["visit_site"]} ↗</a>' if app.get("website") else ""}
+        {stars_html(app, lang)}
       </div>
       <div class="chips" aria-label="{t["on"]}">{chips}</div>
     </div>
@@ -1286,6 +1314,19 @@ def anchor(text):
     return slug[:60].rstrip("-")
 
 
+# Paragraphs that open with one of these labels become a highlighted box (warn = red, else purple).
+CALLOUT = re.compile(r"^(Note|Hinweis|Nota|Remarque|注意|Tip|Tipp|Consejo|Astuce|ヒント|Limits|Grenzen|Límites|Limites|制限"
+                     r"|(?P<warn>Safety note|Achtung|Important|Wichtig|Atención|Attention|安全のための注意|Las pegas))(\s|\u00a0)?[:：]\s*")
+
+
+def paragraph(html_text):
+    m = CALLOUT.match(html_text)
+    if not m:
+        return f"<p>{html_text}</p>"
+    kind = "warn" if m.group("warn") else "note"
+    return f'<p class="callout {kind}"><strong>{m.group(1)}</strong>{html_text[m.end():]}</p>'
+
+
 def guide_page(guide, lang, data):
     t = UI[lang]
     g = guide[lang]
@@ -1328,15 +1369,25 @@ def guide_page(guide, lang, data):
       <div><p class="kicker">{t["guide_app"]}</p><a class="name" href="{app_url}">{e(texts["name"])}</a><p>{e(texts["subtitle"])}</p></div>
       {badge}
     </div>"""
-    # Halfway through: a slim reminder.
-    middle_strip = (f'<a class="guide-strip" href="{app_url}"><img src="{d["icon"]}" alt="" width="32" height="32" loading="lazy">'
-                    f'<span>{e(t["try_in"].format(name=short))}</span><b>{t["learn_more"]} →</b></a>')
+    # Halfway through: the app's first screen beside a short pitch (a slim strip when there's no screen).
+    first = None if upcoming else (store_screens(app, lang) or [None])[0]
+    screen = raw_screen(app, lang, "iphone", first, 760, "card") if first else None
+    if screen:
+        shot_attrs = f'alt="{e(short)}" width="350" height="760" loading="lazy"'
+        middle_strip = (f'<a class="guide-feature" href="{app_url}" style="--accent:{app["accent"]}">'
+                        f'<span class="gf-phone">{picture(screen, shot_attrs)}</span>'
+                        f'<span class="gf-text"><img src="{d["icon"]}" alt="" width="44" height="44" loading="lazy">'
+                        f'<b>{e(t["try_in"].format(name=short))}</b><small>{e(texts["subtitle"])}</small>'
+                        f'<em>{t["learn_more"]} →</em></span></a>')
+    else:
+        middle_strip = (f'<a class="guide-strip" href="{app_url}"><img src="{d["icon"]}" alt="" width="32" height="32" loading="lazy">'
+                        f'<span>{e(t["try_in"].format(name=short))}</span><b>{t["learn_more"]} →</b></a>')
 
     sections, ids = "", []
     for index, section in enumerate(g["sections"]):
         if index == len(g["sections"]) // 2:
             sections += middle_strip
-        body = "".join(f"<p>{text(p)}</p>" for p in section.get("paragraphs", []))
+        body = "".join(paragraph(text(p)) for p in section.get("paragraphs", []))
         if section.get("code"):
             body += f'<pre><code>{e(section["code"])}</code></pre>'
         if section.get("list"):
@@ -1599,7 +1650,78 @@ def llms_txt(data):
         f.write("\n".join(out))
 
 
+RATINGS_FILE = os.path.join(ROOT, "_tools", "content", "ratings.json")
+RATINGS = {}
+
+
+def load_ratings():
+    """App Store ratings per storefront ({cc: {id: [average, count]}}), fresh from Apple's lookup API
+    when it answers, else from the last build's copy. curl, because Python's SSL setup here fails."""
+    global RATINGS
+    try:
+        RATINGS = json.load(open(RATINGS_FILE))
+    except (OSError, ValueError):
+        RATINGS = {}
+    ids = ",".join(str(a["id"]) for a in APPS)
+    for cc in sorted({l10n.STORE_CC[lang] for lang in LANGS}):
+        try:
+            out = subprocess.run(["curl", "-s", "--max-time", "15", f"https://itunes.apple.com/lookup?id={ids}&country={cc}"],
+                                 capture_output=True, text=True, check=True).stdout
+            RATINGS[cc] = {str(r["trackId"]): [round(r.get("averageUserRating", 0), 2), r.get("userRatingCount", 0)]
+                           for r in json.loads(out)["results"]}
+        except (subprocess.CalledProcessError, ValueError, KeyError):
+            pass
+    with open(RATINGS_FILE, "w") as f:
+        json.dump(RATINGS, f, indent=1, sort_keys=True)
+
+
+def rating(app, lang):
+    """(average, count) in this language's storefront, only when it's 4 stars or more."""
+    average, count = RATINGS.get(l10n.STORE_CC[lang], {}).get(str(app.get("id")), [0, 0])
+    return (average, count) if count and average >= 4 else None
+
+
+def stars_html(app, lang):
+    r = rating(app, lang)
+    if not r:
+        return ""
+    value = f"{r[0]:.1f}".replace(".", "," if lang in ("de", "es", "fr", "nl", "sv", "da", "ru") else ".")
+    label = UI[lang]["rating"].format(value=value)
+    return (f'<p class="stars" aria-label="{e(label)}"><span aria-hidden="true" style="--r:{r[0]}">★★★★★</span>'
+            f'<b>{value}</b> <small>{UI[lang]["in_store"]}</small></p>')
+
+
+PRIVACY_START, PRIVACY_END = "<!-- privacy:start -->", "<!-- privacy:end -->"
+
+
+def restyle_privacy():
+    """The hand-written privacy pages keep their text and addresses (App Store Connect and the apps link
+    to them) but get the site's stylesheet, top bar and footer. Safe to run again: the text between the
+    markers is what's kept."""
+    for folder in sorted(os.listdir(ROOT)):
+        path = os.path.join(ROOT, folder, "privacy", "index.html")
+        if not os.path.isfile(path):
+            continue
+        doc = open(path).read()
+        head_end, body_start = doc.index("</head>"), doc.index("<body")
+        body = doc[doc.index(">", body_start) + 1:doc.rindex("</body>")]
+        if PRIVACY_START in body:
+            body = body[body.index(PRIVACY_START) + len(PRIVACY_START):body.index(PRIVACY_END)]
+        # The old "JL Apps · Deutsch · English" line becomes a pair of language pills.
+        body = re.sub(r'<nav><a href="/">JL Apps</a>(.*?)</nav>',
+                      lambda m: '<nav class="privacy-langs">' + m.group(1).replace(" · ", "") + "</nav>", body, count=1)
+        head = re.sub(r"<style>.*?</style>\s*", "", doc[:head_end], flags=re.S)
+        if "/assets/site.css" not in head:
+            head += '<link rel="stylesheet" href="/assets/site.css">\n<script src="/assets/js/site.js" defer></script>\n'
+        new = (f'{head}</head>\n<body class="privacy-page" style="--accent:#8b5cf6">\n{header("de", [])}\n'
+               f'<main class="legal privacy">{PRIVACY_START}{body}{PRIVACY_END}</main>\n{footer("de")}\n</body>\n</html>\n')
+        if new != doc:
+            with open(path, "w") as f:
+                f.write(new)
+
+
 def main():
+    load_ratings()
     data = {}
     all_texts = load_languages()
     for app in APPS:
@@ -1612,6 +1734,10 @@ def main():
     for app in UPCOMING:
         data[app["slug"]] = dict(texts=app["texts"], icon=app["icon"], shots={lang: [] for lang in LANGS})
     external_icons = {item["slug"]: external_icon(item) for item in EXTERNAL}
+    for lang in LANGS:
+        FOOTER_APPS[lang] = {key: [(item["name"][lang], f'{item["url"]}{f"{lang}/" if lang != "en" else ""}') for item in EXTERNAL if item["group"] == key]
+                             + [(short_name(data[a["slug"]]["texts"][lang]["name"]), path_for(lang, a["slug"])) for a in APPS if a["group"] == key]
+                             for key in GROUPS}
     external_shots = {item["slug"]: external_shot(item) for item in EXTERNAL}
     for lang in LANGS:
         home(lang, data, external_icons, external_shots)
@@ -1623,6 +1749,7 @@ def main():
         for guide in guides_in(lang):
             guide_page(guide, lang, data)
     not_found(data)
+    restyle_privacy()
     sitemap()
     llms_txt(data)
     print("built", len(LANGS), "languages:", ", ".join(LANGS), "/", sum(len(APPS) + 2 + len(guides_in(lang)) for lang in LANGS) + 2, "pages")

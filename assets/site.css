@@ -629,19 +629,15 @@ picture { display: contents; }
 /* ---------- footer ---------- */
 
 .footer {
-  max-width: var(--max);
-  margin: 40px auto 0;
-  padding: 28px 24px 48px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
-  color: var(--faint);
-  font-size: 0.9rem;
-  border-top: 1px solid var(--line);
+  max-width: var(--max); margin: 60px auto 0; padding: 40px 24px 40px;
+  color: var(--faint); font-size: 0.9rem; border-top: 1px solid var(--line);
 }
-.footer > div { display: flex; align-items: center; gap: 10px; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 24px; }
+.foot-col h3 { margin: 0 0 12px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
+.foot-brand { display: flex; align-items: center; gap: 10px; }
+.foot-langs { display: flex; flex-wrap: wrap; gap: 14px; }
 .footer a { color: var(--muted); text-decoration: none; }
 .footer a:hover { color: var(--text); }
 
@@ -1027,8 +1023,91 @@ picture { display: contents; }
 .featured-info small { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .featured-get {
   flex: none; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .85rem; text-decoration: none;
-  color: #fff; background: color-mix(in srgb, var(--accent) 75%, #6d4aff);
+  color: #fff; background: color-mix(in srgb, #f97316 75%, #6d4aff);  /* one color for all, whatever the app's accent */
 }
 .featured-get:hover { filter: brightness(1.12); }
 @media (max-width: 1100px) { .featured-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .featured-row { grid-template-columns: 1fr; } }
+
+/* Japanese headings break at phrases (after 、 and spaces), not in the middle of a word;
+   overflow-wrap still lets a too-long phrase break rather than overflow. */
+:lang(ja) :is(h1, h2, h3, .lead, .kicker) { word-break: keep-all; overflow-wrap: anywhere; }
+@supports (word-break: auto-phrase) { :lang(ja) :is(h1, h2, h3, .lead, .kicker) { word-break: auto-phrase; } }
+
+/* App Store stars next to the download badge (shown only from 4.0 up) */
+.stars { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .95rem; color: var(--muted); }
+.stars span {
+  font-size: 1.05rem; letter-spacing: 2px; line-height: 1;
+  background: linear-gradient(90deg, #ffc531 calc(var(--r) / 5 * 100%), rgba(255, 255, 255, .22) 0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stars b { color: var(--text); }
+
+/* Guides: highlighted notes and warnings */
+.guide .callout {
+  position: relative; padding: 14px 18px 14px 20px; border-radius: 14px;
+  background: rgba(139, 92, 246, .09); border: 1px solid rgba(139, 92, 246, .28);
+}
+.guide .callout strong { display: block; margin-bottom: 2px; color: #c9b5ff; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.guide .callout.warn { background: rgba(255, 122, 99, .08); border-color: rgba(255, 122, 99, .32); }
+.guide .callout.warn strong { color: #ffab9b; }
+
+/* Guides: the app's screen halfway through */
+.guide-feature {
+  display: grid; grid-template-columns: 170px 1fr; align-items: end; gap: 26px; margin: 34px 0; padding: 26px 28px 0;
+  border-radius: 24px; overflow: hidden; text-decoration: none; color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: radial-gradient(420px 220px at 0% 100%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%), var(--glass);
+}
+.gf-phone { display: block; height: 210px; overflow: hidden; }
+.gf-phone img { display: block; width: 100%; height: auto; border-radius: 26px 26px 0 0; border: 5px solid #1c1a2b; border-bottom: 0; }
+.gf-text { display: grid; gap: 6px; align-self: center; padding-bottom: 26px; }
+.gf-text img { border-radius: 11px; margin-bottom: 4px; }
+.gf-text b { font-size: 1.2rem; line-height: 1.25; }
+.gf-text small { color: var(--muted); font-size: .95rem; }
+.gf-text em { font-style: normal; font-weight: 700; color: color-mix(in srgb, var(--accent) 60%, white); margin-top: 4px; }
+.guide-feature:hover .gf-phone img { translate: 0 -6px; }
+.gf-phone img { transition: translate .3s ease; }
+@media (max-width: 560px) {
+  .guide-feature { grid-template-columns: 110px 1fr; gap: 16px; padding: 18px 18px 0; }
+  .gf-phone { height: 160px; }
+  .gf-text { padding-bottom: 18px; }
+  .gf-text b { font-size: 1.02rem; }
+}
+
+/* Guides: tables with alternating rows */
+.guide tbody tr:nth-child(even) td { background: rgba(255, 255, 255, .035); }
+.guide tbody tr:hover td { background: rgba(139, 92, 246, .08); }
+.guide thead th { background: rgba(139, 92, 246, .12); }
+
+/* Home: category heads with an icon and one line */
+.group-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.group-head h2 { margin: 0; }
+.group-head p { margin: 4px 0 0; color: var(--muted); font-size: 1rem; }
+.group-icon {
+  flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px;
+  background: rgba(139, 92, 246, .14); box-shadow: inset 0 0 0 1px rgba(139, 92, 246, .3);
+}
+.group-icon svg { width: 26px; height: 26px; fill: none; stroke: #c9b5ff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 560px) { .group-icon { width: 42px; height: 42px; border-radius: 13px; } .group-icon svg { width: 22px; height: 22px; } }
+
+/* Scroll reveal (class set by site.js, never without script) */
+.reveal { opacity: 0; translate: 0 22px; transition: opacity .6s ease var(--d, 0ms), translate .6s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
+.reveal.in { opacity: 1; translate: 0 0; }
+
+/* App privacy policies (hand-written text in the site's frame) */
+.privacy { max-width: 780px; padding-top: 48px; }
+.privacy h1, .privacy h2.title { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 10px; }
+.privacy h2.title { margin-top: 0; }
+.privacy h2 { font-size: 1.2rem; margin: 34px 0 8px; }
+.privacy p, .privacy li { color: var(--muted); line-height: 1.7; }
+.privacy p strong, .privacy li strong { color: var(--text); }
+.privacy .meta { font-size: .92rem; color: var(--faint); margin-bottom: 26px; }
+.privacy hr { border: 0; border-top: 1px solid var(--line); margin: 64px 0 48px; }
+.privacy section[id] { scroll-margin-top: 90px; }
+.privacy-langs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 34px; }
+.privacy .privacy-langs a {
+  padding: 7px 14px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .9rem;
+  color: var(--text); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line);
+}
+.privacy .privacy-langs a:hover { background: rgba(255, 255, 255, .12); }
