@@ -77,7 +77,7 @@ UI = {
         guides_for="Guides for {name}", all_guides="All guides", read_guide="Read guide", more_guides="More guides",
         guide_app="The app for this", screenshot="screenshot",
         guide_label="Guide", try_in="Do it with {name}", get_short="Get", free_store="Free on the App Store",
-        coming_soon="Coming soon to the App Store", mail_subject="new message",
+        coming_soon="Coming soon to the App Store", mail_subject="new message", pro_details="More about Pro",
     ),
     "de": dict(
         site_title="JL Apps – Apps für iPhone, iPad & Mac von Julian Lau",
@@ -109,7 +109,7 @@ UI = {
         guides_for="Ratgeber zu {name}", all_guides="Alle Ratgeber", read_guide="Zum Ratgeber", more_guides="Weitere Ratgeber",
         guide_app="Die passende App", screenshot="Screenshot",
         guide_label="Ratgeber", try_in="Mit {name} geht's einfacher", get_short="Laden", free_store="Gratis im App Store",
-        coming_soon="Bald im App Store", mail_subject="neue Nachricht",
+        coming_soon="Bald im App Store", mail_subject="neue Nachricht", pro_details="Mehr zu Pro",
     ),
 }
 
@@ -215,9 +215,41 @@ def app_texts(app):
     return texts
 
 
+# The site never mentions ads (the store texts do, as a Pro perk): such list items are dropped,
+# such phrases cut from sentences.
+AD_ITEM = re.compile(r"^(no ads|ad-free|keine werbung|ohne werbung|werbefrei|sin anuncios|sans publicités?|広告なし)\.?$", re.I)
+AD_PHRASES = [
+    (r"Subscribe monthly or yearly to remove all ads and get:", "Subscribe monthly or yearly to get:"),
+    (r"removes all ads and adds", "adds"),
+    (r"entfernst du alle Werbung und schaltest frei:", "schaltest du frei:"),
+    (r"entfernst du alle Werbung und schaltest", "schaltest"),
+    (r"(Pro adds) no ads, ", r"\1 "), (r"(Pro bringt) keine Werbung, ", r"\1 "),
+    (r", (all without ads|alles ohne Werbung)", ""),
+    (r",? (and|und) (no ads|keine Werbung)", ""), (r", (no ads|keine Werbung|ohne Werbung)(?=[,.])", ""),
+]
+
+
+def without_ads(text):
+    for pattern, repl in AD_PHRASES:
+        text = re.sub(pattern, repl, text)
+    return text
+
+
+def strip_ads(intro, sections):
+    for sec in sections:
+        sec["blocks"] = [(k, without_ads(v)) for k, v in sec["blocks"] if not (k == "li" and AD_ITEM.match(v.strip()))]
+        sec["items"] = [v for k, v in sec["blocks"] if k == "li"]
+        sec["text"] = [v for k, v in sec["blocks"] if k == "p"]
+    return [without_ads(p) for p in intro], sections
+
+
 def app_sections(app, lang, texts):
     """Intro and feature sections: parsed from the store description (English, German), or the
-    translated ones (other languages), which follow the English sections one to one."""
+    translated ones (other languages), which follow the English sections one to one. Without ads."""
+    return strip_ads(*app_sections_raw(app, lang, texts))
+
+
+def app_sections_raw(app, lang, texts):
     if "sections" not in texts:
         return parse_description(texts["description"])
     english = parse_description(app_texts_cache[app["slug"]]["en"]["description"])[1]
@@ -844,8 +876,14 @@ def app_page(app, lang, data):
     # card of its own below, its text in the store's order with the perks as a checklist (the
     # download follows right after it, in the closing card).
     features, pro_card = [], ""
+    # One Pro card per app: the last Pro section with a checklist (else the last Pro section).
+    # Other Pro sections (a single Pro feature such as an AI assistant) are ordinary features.
+    pro_sections = [i for i, sec in enumerate(sections)
+                    if sec.get("pro", re.search(r"\bPRO\b|PREMIUM|PLUS\b", sec["title"]) is not None)]
+    with_list = [i for i in pro_sections if any(k == "li" for k, _ in sections[i]["blocks"])]
+    pro_index = (with_list or pro_sections or [None])[-1]
     for index, section in enumerate(sections):
-        is_pro = section.get("pro", re.search(r"\bPRO\b|PREMIUM|PLUS\b", section["title"]) is not None)
+        is_pro = index == pro_index
         body, bullets, foot = "", [], ""
         for kind, value in section["blocks"] + [("end", "")]:
             if kind == "li":
@@ -855,22 +893,21 @@ def app_page(app, lang, data):
                 body += f'<ul class="{"checks" if is_pro else ""}">' + "".join(f"<li>{e(b)}</li>" for b in bullets) + "</ul>"
                 bullets = []
             if kind == "p":
-                # In the Pro card the text after the checklist (plans, trial) goes into the footer strip.
                 if is_pro and "<ul" in body:
                     foot += f"<p>{e(value)}</p>"
                 else:
                     body += f"<p>{e(value)}</p>"
         if is_pro:
-            # With a checklist: intro on the left, the perks in a dark panel on the right.
+            # Compact and after the download: what Pro adds, as a checklist. The store's wording about
+            # the free version's limits, plans and trial stays on the page, folded away.
             pro_head = f'<div class="pro-head"><span class="pro-badge">PRO</span><h3>{e(section["title"])}</h3></div>'
             lists = "".join(re.findall(r"<ul.*?</ul>", body, re.S))
             if lists:
-                pro_intro = re.sub(r"<ul.*?</ul>", "", body, flags=re.S)
-                inner = f'<div class="pro-main">{pro_head}{pro_intro}</div><div class="pro-perks">{lists}</div>'
+                details = re.sub(r"<ul.*?</ul>", "", body, flags=re.S) + foot
+                more = f'<details class="pro-more"><summary>{t["pro_details"]}</summary>{details}</details>' if details else ""
+                pro_card = f'<section class="pro-offer"><article class="pro-card">{pro_head}{lists}{more}</article></section>'
             else:
-                inner = pro_head + body
-            pro_card += (f'<article class="pro-card{" split" if lists else ""}">{inner}'
-                         f'{f"<div class=pro-foot>{foot}</div>" if foot else ""}</article>')
+                pro_card = f'<section class="pro-offer"><article class="pro-card">{pro_head}{body}{foot}</article></section>'
         else:
             # Rough height of the tile's text: characters plus a line's worth per bullet point.
             weight = sum(len(x) for x in section["text"]) + 70 * len(section["items"])
@@ -900,10 +937,11 @@ def app_page(app, lang, data):
     # Only where the features don't already show the app (two or more rows with a screen), and
     # only screens that aren't on the page yet (hero iPhones, feature rows).
     shown = set(app.get("feature_screens", {}).values()) | set(store_screens(app, lang)[:3] if len(hero_screens(app, lang)) == 3 else [])
-    extra = [(i, u, s) for i, (u, s) in enumerate(zip(shots, store_screens(app, lang)), start=1) if i > 1 and s not in shown]
-    if len([f for f in features if f["screen"]]) >= 2 or len(extra) < 2:
-        extra = []
-    for i, u, screen in extra:
+    gallery_shots = [(i, u, s) for i, (u, s) in enumerate(zip(shots, store_screens(app, lang)), start=1)
+                     if i > 1 and s not in shown]
+    if len([f for f in features if f["screen"]]) >= 2 or len(gallery_shots) < 2:
+        gallery_shots = []
+    for i, u, screen in gallery_shots:
         caption = captions.get(screen, {}).get("title", "")
         alt = f'alt="{e(name)} – {e(caption or t["screenshot"] + " " + str(i))}" loading="lazy" width="700" height="1521"'
         url = raw_screen(app, lang, "iphone", screen, 1100, "shot")
@@ -930,14 +968,18 @@ def app_page(app, lang, data):
                              for c, i in (("left", 1), ("middle", 0), ("right", 2))) if len(shots) >= 3 else (
             picture(shots[0], f'alt="{e(name)}" width="320" height="695"') if shots else "")
     chips = "".join(f'<span class="chip">{e(p)}</span>' for p in plats) + f'<span class="chip">{t["free_short"]}</span>'
-    others = "".join(app_card(a, lang, data[a["slug"]]) for a in APPS if a["slug"] != app["slug"])
+    # A few related apps (same category first), not the whole catalogue, so the page stays about this app.
+    related = sorted((a for a in APPS if a["slug"] != app["slug"]), key=lambda a: a["group"] != app["group"])[:3]
+    others = "".join(app_card(a, lang, data[a["slug"]]) for a in related)
 
     body = f"""{header(lang, alternates)}
 <main>
   <section class="hero app-hero">
     <div class="hero-text">
-      <img class="hero-icon" src="{d["icon"]}" alt="{e(short)} app icon" width="112" height="112">
-      <p class="kicker">{e(app["genre"][lang])}</p>
+      <div class="app-id">
+        <img class="hero-icon" src="{d["icon"]}" alt="{e(short)} app icon" width="72" height="72">
+        <p class="kicker">{e(app["genre"][lang])}</p>
+      </div>
       <h1>{e(name)}</h1>
       <p class="lead strong">{e(texts["subtitle"])}</p>
       {intro_html}
@@ -958,11 +1000,7 @@ def app_page(app, lang, data):
     <h2>{t["features"]}</h2>
     {f'<div class="feature-rows">{showcase_cards}</div>' if showcase_cards else ""}
     <div class="feature-grid">{feature_rows}</div>
-    {pro_card}
   </section>
-
-  {faq_section(faq, t["faq"])}
-  {f'<section class="guides-block"><h2>{e(t["guides_for"].format(name=short))}</h2><div class="guide-grid">{guide_cards}</div></section>' if guide_cards else ""}
 
   <section class="cta">
     <img src="{d["icon"]}" alt="" width="72" height="72" loading="lazy">
@@ -972,8 +1010,17 @@ def app_page(app, lang, data):
     <p class="fine">{t["free"]}</p>
   </section>
 
-  <section class="group more"><h2>{t["more_apps"]}</h2><div class="grid">{others}</div></section>
+  {pro_card}
+
+  {faq_section(faq, t["faq"])}
+  {f'<section class="guides-block"><h2>{e(t["guides_for"].format(name=short))}</h2><div class="guide-grid">{guide_cards}</div></section>' if guide_cards else ""}
+
+  <section class="group more"><h2>{t["more_apps"]}</h2><div class="grid">{others}</div>
+    <p class="more-all"><a class="more-link" href="{path_for(lang)}#apps">{t["apps"]} →</a></p></section>
 </main>
+<a class="guide-bar app-bar" href="{store_url(app, lang)}" rel="noopener" aria-hidden="true" tabindex="-1">
+  <img src="{d["icon"]}" alt="" width="40" height="40"><span><b>{e(short)}</b><small>{t["free_store"]}</small></span><em>{t["get_short"]}</em>
+</a>
 {footer(lang, privacy)}"""
     write(path_for(lang, app["slug"]),
           page(lang, head(lang, title, description, path_for(lang, app["slug"]), alternates, extra=extra,

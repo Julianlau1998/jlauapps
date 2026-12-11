@@ -165,10 +165,17 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
   padding: 72px 0 56px;
 }
 .hero-text p:not(.kicker):not(.lead):not(.fine) { color: var(--muted); max-width: 38rem; }
+/* App icon and category in one row, as in the App Store, so the title leads. */
+.app-id { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.app-id .kicker { margin: 0; }
 .hero-icon {
-  border-radius: 26px;
+  flex: none;
+  border-radius: 17px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, .3), 0 0 0 1px var(--line);
-  margin-bottom: 22px;
+}
+@media (max-width: 720px) {
+  .hero-icon { width: 56px; height: 56px; border-radius: 13px; }
+  .app-id { gap: 14px; margin-bottom: 16px; }
 }
 
 .phone img, .gallery img {
@@ -401,45 +408,32 @@ h1, h2, h3, .lead { text-wrap: balance; }
   background: var(--accent);
 }
 
-/* The Pro offer: its own card with a strong accent glow, the perks as a 2×2 checklist,
-   plans and trial in a footer strip at the bottom. */
+/* The Pro offer: one calm card after the download, what Pro adds as a two-column checklist;
+   the free version's limits, plans and trial folded into "More about Pro". */
+.pro-offer { padding: 8px 0 24px; }
 .pro-card {
-  margin-top: 40px;
-  padding: 44px 48px 0;
-  border-radius: 32px;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  background:
-    radial-gradient(700px 380px at 15% 0%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%),
-    linear-gradient(160deg, color-mix(in srgb, var(--accent) 22%, #120f24), #141126);
+  max-width: 860px; margin: 0 auto; padding: 30px 36px;
+  border-radius: 26px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, #16132a), #141126);
 }
-.pro-card > :last-child:not(.pro-foot) { margin-bottom: 40px; }
-.pro-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.pro-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .pro-badge {
-  font-size: 0.78rem; font-weight: 850; letter-spacing: 0.08em; color: #fff;
-  padding: 4px 10px; border-radius: 999px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, white), var(--accent));
+  font-size: 0.72rem; font-weight: 850; letter-spacing: 0.08em; color: #fff;
+  padding: 3px 9px; border-radius: 999px; background: var(--accent);
 }
-.pro-card h3 { font-size: 1.5rem; letter-spacing: 0.04em; font-weight: 780; }
-.pro-card p { color: var(--muted); max-width: 46rem; margin: 0 0 12px; }
-.pro-card ul.checks { list-style: none; padding: 0; margin: 18px 0 30px; display: grid; gap: 14px; }
-/* Two columns: intro left, perks in a dark panel right, plans in the footer strip across both. */
-.pro-card.split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0 40px; align-items: center; }
-.pro-card.split .pro-main { padding-bottom: 40px; }
-.pro-card.split .pro-main > p { font-size: 1.1rem; color: var(--text); }
-.pro-card.split .pro-perks { margin-bottom: 40px; }
-.pro-card.split ul.checks { margin: 0; padding: 24px 28px; border-radius: 22px; background: rgba(0,0,0,.28); border: 1px solid var(--line); }
-.pro-card.split .pro-foot { grid-column: 1 / -1; }
-.pro-card ul.checks li { position: relative; padding-left: 30px; color: var(--text); font-size: 1.05rem; font-weight: 550; line-height: 1.45; }
+.pro-card h3 { font-size: 1.15rem; letter-spacing: 0.03em; font-weight: 750; }
+.pro-card p { color: var(--muted); margin: 0 0 10px; }
+.pro-card ul.checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.pro-card ul.checks li { position: relative; padding-left: 28px; color: var(--text); font-size: 0.98rem; line-height: 1.45; }
 .pro-card ul.checks li::before {
-  content: "✓"; position: absolute; left: 0; top: 0.1em;
-  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
-  font-size: 0.72rem; font-weight: 900; color: #fff; background: var(--accent);
+  content: "✓"; position: absolute; left: 0; top: 0.12em;
+  width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.66rem; font-weight: 900; color: #fff; background: color-mix(in srgb, var(--accent) 85%, transparent);
 }
-.pro-foot { margin: 0 -48px; padding: 16px 48px; background: rgba(0,0,0,.28); border-top: 1px solid var(--line); }
-.pro-foot p { color: var(--text); margin: 0; max-width: none; }
-.pro-foot p + p { margin-top: 6px; color: var(--muted); font-size: 0.92rem; }
-.pro-card .store-badge { margin-top: 6px; }
+.pro-more { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pro-more summary { cursor: pointer; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+.pro-more[open] summary { margin-bottom: 10px; }
+.pro-more p { font-size: 0.92rem; }
 
 .cta {
   margin: 56px 0 24px;
@@ -569,6 +563,24 @@ picture { display: contents; }
 .guide-strip b { color: color-mix(in srgb, var(--accent) 55%, white); font-size: 0.9rem; }
 .app-mention { color: color-mix(in srgb, var(--accent) 55%, white); font-weight: 600; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 50%, transparent); }
 .guide-bar { display: none; }
+/* App pages: a download bar that slides in once the hero's App Store badge has scrolled away (site.js). */
+.app-bar {
+  display: flex; align-items: center; gap: 12px; position: fixed; z-index: 20;
+  left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); width: min(460px, calc(100% - 24px));
+  padding: 10px 10px 10px 12px; border-radius: 20px; text-decoration: none;
+  background: rgba(20, 17, 38, .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  transform: translate(-50%, 140%); opacity: 0; pointer-events: none; transition: transform .3s ease, opacity .3s ease;
+}
+.app-bar.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.app-bar img { border-radius: 10px; }
+.app-bar span { flex: 1; min-width: 0; display: grid; line-height: 1.2; }
+.app-bar b, .app-bar small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-bar b { color: var(--text); }
+.app-bar small { color: var(--muted); font-size: 0.78rem; }
+.app-bar em { font-style: normal; font-weight: 700; color: #fff; padding: 9px 18px; border-radius: 999px; background: var(--accent); }
+.app .footer { padding-bottom: 110px; }
+.more-all { text-align: center; margin-top: 28px; }
 .crumbs { font-size: 0.9rem; color: var(--faint); margin-bottom: 26px; }
 .crumbs a { color: var(--muted); text-decoration: none; }
 .guide h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.1; margin-bottom: 22px; }
@@ -637,7 +649,7 @@ picture { display: contents; }
   .guide-layout { grid-template-columns: minmax(0, 1fr); }
   .guide-side { display: none; }
   /* On phones the app sits in a bar at the bottom instead. */
-  .guide-bar {
+  .guide-bar:not(.app-bar) {
     display: flex; align-items: center; gap: 12px; position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
     z-index: 20; padding: 10px 10px 10px 12px; border-radius: 20px; text-decoration: none;
     background: rgba(20, 17, 38, .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
@@ -659,12 +671,8 @@ picture { display: contents; }
   .feature.shot .device { width: min(62%, 240px); }
   .feature.shot .rise { height: 300px; }
   .feature.span-2, .feature.span-3 { grid-column: auto; }
-  .pro-card { padding: 28px 24px 0; }
-  .pro-card.split { grid-template-columns: 1fr; }
-  .pro-card.split .pro-main { padding-bottom: 18px; }
-  .pro-card.split .pro-perks { margin-bottom: 28px; }
-  .pro-card.split ul.checks { padding: 18px 20px; }
-  .pro-foot { margin: 0 -24px; padding: 14px 24px; }
+  .pro-card { padding: 24px 22px; }
+  .pro-card ul.checks { grid-template-columns: 1fr; }
   .showcase .iphone:nth-child(2) { width: 205px; }
   .showcase { height: 430px; }
   .showcase .iphone { width: 178px; }

@@ -41,3 +41,16 @@
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();
+
+// App pages: show the download bar once the hero's App Store badge has scrolled out of view,
+// and keep it there (hiding it again at the download section further down read as flicker).
+(() => {
+  const bar = document.querySelector(".app-bar"), badge = document.querySelector(".app-hero .store-badge");
+  if (!bar || !badge || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([en]) => {
+    const show = !en.isIntersecting && en.boundingClientRect.top < 0;
+    bar.classList.toggle("show", show);
+    bar.toggleAttribute("aria-hidden", !show);
+    bar.tabIndex = show ? 0 : -1;
+  }).observe(badge);
+})();
