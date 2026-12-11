@@ -753,7 +753,7 @@ def page(lang, head_html, body, accent="#8b5cf6", body_class=""):
 # Line icons for the home page's categories (24 × 24, drawn with the text color).
 GROUP_ICONS = {key: f'<svg viewBox="0 0 24 24">{paths}</svg>' for key, paths in {
     "create": '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
-    "play": '<rect x="3" y="6" width="11" height="14" rx="2"/><path d="M10 4h9a2 2 0 0 1 2 2v12"/>',
+    "play": '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/>',
     "money": '<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
     "health": '<path d="M3 9v6M21 9v6M6 6v12M18 6v12M6 12h12"/>',
     "everyday": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h0M15 12h1M8 16h1M12 16h0M15 16h1"/>',
