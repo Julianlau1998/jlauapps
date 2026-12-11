@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datenbank-Kennzahlen auf dem iPhone: Widgets &amp; Alarme</title>
+<meta name="description" content="Registrierungen, fehlgeschlagene Zahlungen oder langsame Abfragen aus der Datenbank auf dem iPhone: SQL mit einer Zahl als Widget, Alarm oder Dashboard.">
+<link rel="canonical" href="https://jlauapps.com/de/ratgeber/datenbank-kennzahlen-iphone/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/database-monitoring-widget/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/datenbank-kennzahlen-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/database-monitoring-widget/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datenbank-Kennzahlen auf dem iPhone: Widgets &amp; Alarme">
+<meta property="og:description" content="Registrierungen, fehlgeschlagene Zahlungen oder langsame Abfragen aus der Datenbank auf dem iPhone: SQL mit einer Zahl als Widget, Alarm oder Dashboard.">
+<meta property="og:url" content="https://jlauapps.com/de/ratgeber/datenbank-kennzahlen-iphone/">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/de-datenbank-kennzahlen-iphone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6842928753">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Datenbank-Kennzahlen per SQL als Widget und Alarm aufs iPhone holen", "description": "Registrierungen, fehlgeschlagene Zahlungen oder langsame Abfragen aus der Datenbank auf dem iPhone: SQL mit einer Zahl als Widget, Alarm oder Dashboard.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-11", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/datenbank-kennzahlen-iphone/", "image": "https://jlauapps.com/assets/apps/dbeditor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "DB Editor", "url": "https://jlauapps.com/de/dbeditor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Datenbank-Kennzahlen per SQL als Widget und Alarm aufs iPhone holen", "item": "https://jlauapps.com/de/ratgeber/datenbank-kennzahlen-iphone/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann ich Datenbank-Kennzahlen als iPhone-Widget anzeigen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Mit DB Editor speicherst du eine SQL-Abfrage, die eine Zahl liefert, machst daraus einen Monitor und legst das Widget auf den Home-Bildschirm. Das klappt mit PostgreSQL, MySQL, MariaDB und SQLite."}}, {"@type": "Question", "name": "Wie oft aktualisiert sich ein Datenbank-Widget?", "acceptedAnswer": {"@type": "Answer", "text": "Du kannst 15, 30, 60 oder 180 Minuten wählen, den genauen Zeitpunkt bestimmt aber iOS. Laut Apple bekommt ein oft angesehenes Widget typischerweise 40 bis 70 Aktualisierungen am Tag. Das Widget zeigt immer, wann es zuletzt aktualisiert wurde."}}, {"@type": "Question", "name": "Bekomme ich eine Mitteilung, wenn fehlgeschlagene Zahlungen steigen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Füge dem Monitor eine Alarmregel hinzu, etwa fehlgeschlagene Zahlungen größer als 5. Sobald der Wert die Regel erfüllt, kommt eine Mitteilung; geprüft wird bei jeder Aktualisierung."}}, {"@type": "Question", "name": "Ist es sicher, ein Widget mit der Produktionsdatenbank zu verbinden?", "acceptedAnswer": {"@type": "Answer", "text": "Nutze eine Lese-Rolle mit statement_timeout und eine günstige Abfrage auf indizierten Spalten. Dann kann das Widget nur lesen und bremst die Datenbank nicht spürbar."}}, {"@type": "Question", "name": "Wie finde ich langsame Abfragen in PostgreSQL?", "acceptedAnswer": {"@type": "Answer", "text": "Aktiviere die Erweiterung pg_stat_statements und frag sie ab, zum Beispiel die Zahl der Anweisungen mit mean_exec_time über 500 ms. In MySQL stehen dieselben Infos in performance_schema.events_statements_summary_by_digest, mit Zeiten in Pikosekunden."}}, {"@type": "Question", "name": "Warum zeigt mein Widget einen alten Wert?", "acceptedAnswer": {"@type": "Answer", "text": "Entweder hat iOS die nächste Aktualisierung noch nicht freigegeben, die Hintergrundaktualisierung ist aus, oder die Zugangsdaten verlangen bei jeder Nutzung Face ID und sind im Hintergrund nicht lesbar. Beim Öffnen der App wird der Wert sofort aktualisiert."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#3b82f6">
+<header class="topbar">
+  <a class="brand" href="/de/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/de/#apps">Apps</a>
+    <a href="/de/ratgeber/">Ratgeber</a>
+    <a href="/de/#contact">Kontakt</a>
+    <a class="lang" href="/guides/database-monitoring-widget/" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">JL Apps</a> › <a href="/de/ratgeber/">Ratgeber</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Ratgeber zu DB Editor</p>
+    <h1>Datenbank-Kennzahlen per SQL als Widget und Alarm aufs iPhone holen</h1>
+    <div class="guide-intro"><p>Um eine Kennzahl aus deiner Datenbank auf dem iPhone zu sehen, schreibst du eine SQL-Abfrage, die genau eine Zahl liefert, etwa die Registrierungen von heute. Die speicherst du in einer Datenbank-App als Monitor und legst sie als Widget mit Alarmgrenze auf den Home-Bildschirm. Verbinde dich mit einer Lese-Rolle und rechne damit, dass iOS das Widget alle 15 bis 60 Minuten aktualisiert, nicht in Echtzeit.</p><p>Genau dafür gibt es in <a class="app-mention" href="/de/dbeditor/">DB Editor</a>: SQL-Datenbanken Monitore für PostgreSQL, MySQL, MariaDB und SQLite: Jede gespeicherte Abfrage wird zum Widget, zum Alarm oder auf dem Mac zur Zahl in der Menüleiste. Hier findest du gute Abfragen für Geschäftszahlen und Datenbankzustand, die Einrichtung und ehrliche Erwartungen an die Aktualisierung.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <div><p class="kicker">Die passende App</p><a class="name" href="/de/dbeditor/">DB Editor: SQL-Datenbanken</a><p>PostgreSQL, MySQL &amp; SQLite</p></div>
+      <a class="store-badge" href="https://apps.apple.com/de/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    </div>
+    <section><h2>Was eine gute Kennzahl-Abfrage ausmacht</h2><p>Ein Widget zeigt einen Wert, also sollte die Abfrage eine Zeile mit einer Zahl zurückgeben. Zähle, summiere oder mittele etwas über einen klaren Zeitraum, gib der Spalte mit AS einen lesbaren Namen und halte die Abfrage günstig: Sie läuft immer wieder im Hintergrund, sollte also einen Index treffen und deutlich unter einer Sekunde fertig sein.</p><p>Achte auf die Zeitzone. In PostgreSQL richtet sich current_date nach der Zeitzone der Sitzung, in MySQL CURDATE() nach der des Servers. Läuft dein Server auf UTC, beginnt „heute“ im Winter erst um 1 Uhr deutscher Zeit, im Sommer um 2 Uhr.</p><ul><li>Eine Zeile, eine Zahl: count(*), sum(…), avg(…) oder eine einzelne Spalte.</li><li>Ein fester Zeitraum: heute, letzte Stunde, letzte 7 Tage.</li><li>Indizierte Spalten im WHERE, zum Beispiel created_at.</li><li>Nur lesen: Eine Kennzahl muss nie schreiben.</li></ul></section><section><h2>Beispielabfragen für Geschäftszahlen</h2><p>Die Abfragen gehen von typischen Tabellen wie users, payments und orders aus. Passe Tabellen- und Spaltennamen an dein Schema an. PostgreSQL und MySQL unterscheiden sich vor allem bei den Datumsfunktionen.</p><pre><code>-- Neue Registrierungen heute
+SELECT count(*) AS signups FROM users
+WHERE created_at &gt;= current_date;                       -- PostgreSQL
+SELECT COUNT(*) AS signups FROM users
+WHERE created_at &gt;= CURDATE();                          -- MySQL
+
+-- Fehlgeschlagene Zahlungen in der letzten Stunde
+SELECT count(*) AS failed FROM payments
+WHERE status = &#x27;failed&#x27;
+  AND created_at &gt; now() - interval &#x27;1 hour&#x27;;             -- PostgreSQL
+SELECT COUNT(*) AS failed FROM payments
+WHERE status = &#x27;failed&#x27;
+  AND created_at &gt; DATE_SUB(NOW(), INTERVAL 1 HOUR);    -- MySQL
+
+-- Umsatz heute in Euro (Beträge in Cent gespeichert)
+SELECT coalesce(sum(amount_cents), 0) / 100.0 AS revenue
+FROM orders WHERE paid_at &gt;= current_date;             -- PostgreSQL</code></pre></section><section><h2>Alarmregeln, die eine Mitteilung wert sind</h2><p>Eine Zahl auf dem Home-Bildschirm ist schön, ein Alarm rettet dir den Tag. Gute Alarme sind selten und führen zu einer Handlung: Kommt jeden Tag einer, ignorierst du irgendwann alle. Fang mit Grenzen an, die nur bei echten Problemen anschlagen, und zieh sie später an.</p><div class="table-wrap"><table><thead><tr><th>Kennzahl</th><th>Beispielregel</th><th>Was sie aufdeckt</th></tr></thead><tbody><tr><td>Fehlgeschlagene Zahlungen, letzte Stunde</td><td>&gt; 5</td><td>Probleme beim Zahlungsanbieter oder im Checkout</td></tr><tr><td>Registrierungen heute, um 12 Uhr geprüft</td><td>&lt; 3</td><td>Kaputtes Formular oder hängende Bestätigungsmails</td></tr><tr><td>Bestellungen nach 2 Tagen nicht versendet</td><td>&gt; 0</td><td>Stockender Versand</td></tr><tr><td>Anweisungen mit über 500 ms im Schnitt</td><td>&gt; 0</td><td>Fehlender Index oder langsames Deployment</td></tr><tr><td>Aktive Verbindungen</td><td>&gt; 80</td><td>Verbindungslecks, bevor das Limit erreicht ist</td></tr></tbody></table></div></section><a class="guide-strip" href="/de/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Mit DB Editor geht&#x27;s einfacher</span><b>Mehr erfahren →</b></a><section><h2>Zustand der Datenbank: langsame Abfragen, Verbindungen, Größe</h2><p>Technische Kennzahlen kommen aus den Statistiken der Datenbank selbst. In PostgreSQL zeichnet pg_stat_statements auf, wie oft jede Anweisung lief und wie lange sie gebraucht hat. Viele verwaltete Anbieter laden die Erweiterung schon vor, sonst trägst du sie in shared_preload_libraries ein und führst CREATE EXTENSION pg_stat_statements aus. Damit deine Monitoring-Rolle auch Anweisungen anderer Benutzer sieht, gib ihr pg_read_all_stats oder pg_monitor. MySQL führt ähnliche Zahlen in performance_schema, dort in Pikosekunden, 500 ms sind also 500 × 10⁹.</p><pre><code>-- PostgreSQL: Anweisungen mit mehr als 500 ms im Schnitt
+-- (braucht die Erweiterung pg_stat_statements, Spaltennamen ab PostgreSQL 13)
+SELECT count(*) AS slow_statements FROM pg_stat_statements
+WHERE mean_exec_time &gt; 500 AND calls &gt; 10;
+
+-- MySQL: dasselbe mit performance_schema (Zeitwerte in Pikosekunden)
+SELECT COUNT(*) AS slow_statements
+FROM performance_schema.events_statements_summary_by_digest
+WHERE AVG_TIMER_WAIT &gt; 500 * 1000000000 AND COUNT_STAR &gt; 10;
+
+-- Aktive Verbindungen
+SELECT count(*) FROM pg_stat_activity WHERE state = &#x27;active&#x27;;   -- PostgreSQL
+SELECT VARIABLE_VALUE FROM performance_schema.global_status
+WHERE VARIABLE_NAME = &#x27;Threads_running&#x27;;                         -- MySQL
+
+-- Datenbankgröße in MB
+SELECT pg_database_size(current_database()) / 1024 / 1024 AS size_mb;   -- PostgreSQL
+SELECT ROUND(SUM(data_length + index_length) / 1024 / 1024) AS size_mb
+FROM information_schema.TABLES WHERE table_schema = DATABASE();          -- MySQL</code></pre></section><section><h2>Einrichtung in DB Editor</h2><p>Leg zuerst die Verbindung an, über eine Vorlage für Supabase, Neon, PlanetScale, Railway, AWS RDS oder DigitalOcean oder indem du eine Verbindungs-URL wie postgres://… einfügst. Dann schreibst und speicherst du die Abfrage im SQL-Editor und machst daraus einen Monitor:</p><ul><li>Wähle die Spalte mit dem Wert, einen Titel und auf Wunsch eine Einheit wie € oder ms.</li><li>Stell das Intervall ein: 15, 30, 60 oder 180 Minuten.</li><li>Füge Alarmregeln hinzu, etwa Wert größer als 5. Du bekommst eine Mitteilung, sobald der Wert eine Regel erfüllt; geprüft wird bei jeder Aktualisierung.</li><li>Auf dem Mac zeigst du den Monitor in der Menüleiste, auf iPhone und iPad hältst du den Home-Bildschirm gedrückt und fügst das DB-Editor-Widget hinzu.</li><li>Die Gratisversion enthält ein Abfrage-Widget oder einen Alarm; weitere, dazu Diagramme und Dashboards mit mehreren Zahlen auf einem Bildschirm, gehören zu DB Editor Pro.</li></ul></section><section><h2>Wie oft Widgets unter iOS aktualisieren</h2><p>Das gewählte Intervall ist ein Wunsch, kein Versprechen. Wann Widgets und Hintergrundaktualisierungen wirklich laufen, entscheidet iOS. Laut Apples WidgetKit-Dokumentation bekommt ein Widget, das du oft ansiehst, typischerweise 40 bis 70 Aktualisierungen pro Tag, laut Apple ungefähr ein Neuladen alle 15 bis 60 Minuten. Jedes Widget zeigt die Uhrzeit seiner letzten Aktualisierung, und beim Öffnen der App wird sofort neu geladen.</p><p>Zwei Einstellungen sind wichtig. Die Hintergrundaktualisierung muss für DB Editor erlaubt sein, und das Passwort der Verbindung muss im Hintergrund nutzbar sein. Speicherst du Zugangsdaten so, dass bei jeder Nutzung Face ID nötig ist, können Widgets und Alarme sie nicht lesen. Für echte Ausfälle, die dich nachts wecken müssen, nimmst du ein eigenes Bereitschaftstool; Widgets sind für den Blick auf Trends gedacht.</p></section><section><h2>Sicher verbinden</h2><p>Nutze eine eigene Rolle, die nur SELECT darf, mit statement_timeout, so wie in <a href="/de/ratgeber/produktionsdatenbank-sicher-bearbeiten/">Produktionsdatenbank sicher bearbeiten</a> beschrieben. Liegt die Datenbank in einem privaten Netz, zeigt dir die <a href="/de/ratgeber/ssh-tunnel-datenbank/">Anleitung zum SSH-Tunnel</a>, wie du über einen Bastion-Host hinkommst.</p><p>Supabase, Stand Dezember 2026: Der direkte Host db.&lt;project-ref&gt;.supabase.co auf Port 5432 ist in den Tarifen Free und Pro nur per IPv6 erreichbar, außer du buchst das IPv4-Add-on. In Netzen ohne IPv6 nimmst du den gemeinsamen Pooler unter aws-&lt;index&gt;-&lt;region&gt;.pooler.supabase.com, Port 5432 für den Session-Modus oder 6543 für den Transaction-Modus, mit dem Benutzernamen postgres.&lt;project-ref&gt;. Kopiere den genauen Host aus dem Connect-Dialog und setze sslmode=require; Details stehen im <a href="/de/ratgeber/supabase-iphone/">Supabase-Ratgeber</a>. Weitere SQL-Muster findest du in der <a href="/de/ratgeber/sql-befehle-uebersicht/">SQL-Befehlsübersicht</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">Die passende App</p>
+        <h2><a href="/de/dbeditor/">DB Editor: SQL-Datenbanken</a></h2>
+        <p>Deine Datenbanken in der Hosentasche: Tabellen ansehen und bearbeiten, SQL ausführen, ER-Diagramme, Diagramme und Widgets. Für Supabase, Neon, AWS &amp; Co.</p>
+        <a class="store-badge" href="https://apps.apple.com/de/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+        <a class="text-link" href="/de/dbeditor/">Mehr erfahren →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Häufige Fragen</h2><div class="faq-list"><details><summary>Kann ich Datenbank-Kennzahlen als iPhone-Widget anzeigen?</summary><p>Ja. Mit DB Editor speicherst du eine SQL-Abfrage, die eine Zahl liefert, machst daraus einen Monitor und legst das Widget auf den Home-Bildschirm. Das klappt mit PostgreSQL, MySQL, MariaDB und SQLite.</p></details><details><summary>Wie oft aktualisiert sich ein Datenbank-Widget?</summary><p>Du kannst 15, 30, 60 oder 180 Minuten wählen, den genauen Zeitpunkt bestimmt aber iOS. Laut Apple bekommt ein oft angesehenes Widget typischerweise 40 bis 70 Aktualisierungen am Tag. Das Widget zeigt immer, wann es zuletzt aktualisiert wurde.</p></details><details><summary>Bekomme ich eine Mitteilung, wenn fehlgeschlagene Zahlungen steigen?</summary><p>Ja. Füge dem Monitor eine Alarmregel hinzu, etwa fehlgeschlagene Zahlungen größer als 5. Sobald der Wert die Regel erfüllt, kommt eine Mitteilung; geprüft wird bei jeder Aktualisierung.</p></details><details><summary>Ist es sicher, ein Widget mit der Produktionsdatenbank zu verbinden?</summary><p>Nutze eine Lese-Rolle mit statement_timeout und eine günstige Abfrage auf indizierten Spalten. Dann kann das Widget nur lesen und bremst die Datenbank nicht spürbar.</p></details><details><summary>Wie finde ich langsame Abfragen in PostgreSQL?</summary><p>Aktiviere die Erweiterung pg_stat_statements und frag sie ab, zum Beispiel die Zahl der Anweisungen mit mean_exec_time über 500 ms. In MySQL stehen dieselben Infos in performance_schema.events_statements_summary_by_digest, mit Zeiten in Pikosekunden.</p></details><details><summary>Warum zeigt mein Widget einen alten Wert?</summary><p>Entweder hat iOS die nächste Aktualisierung noch nicht freigegeben, die Hintergrundaktualisierung ist aus, oder die Zugangsdaten verlangen bei jeder Nutzung Face ID und sind im Hintergrund nicht lesbar. Beim Öffnen der App wird der Wert sofort aktualisiert.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="DB Editor">
+    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/de/dbeditor/">DB Editor</a>
+    <p>PostgreSQL, MySQL &amp; SQLite</p>
+    <a class="store-badge" href="https://apps.apple.com/de/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    <span class="fine">Gratis im App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/produktionsdatenbank-sicher-bearbeiten/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>So bearbeitest du eine Produktionsdatenbank sicher</h3>
+  <p>Daten in der Produktionsdatenbank ändern, ohne etwas kaputtzumachen: Backup, Lese-Rolle, WHERE vor UPDATE, Transaktionen und eine Checkliste mit 10 Punkten.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/sql-befehle-uebersicht/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>SQL-Befehle: Übersicht mit Beispielen für PostgreSQL, MySQL und SQLite</h3>
+  <p>SQL-Befehle im Überblick: SELECT, WHERE, JOIN-Arten, GROUP BY, INSERT, UPDATE, DELETE und Transaktionen, mit den Unterschieden von PostgreSQL, MySQL und SQLite.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/ssh-tunnel-datenbank/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>SSH-Tunnel für Datenbanken: so funktioniert er und so richtest du ihn ein</h3>
+  <p>Was ein SSH-Tunnel ist und wie du einen privaten PostgreSQL- oder MySQL-Server über einen Jump-Host erreichst: ssh -L, Ed25519-Schlüssel, Known Hosts und Tipps.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/beste-sql-client-app-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Welcher SQL-Client passt auf dein iPhone? Acht Apps im Vergleich</h3>
+  <p>SQL-Client-Apps fürs iPhone im Vergleich: DB Editor, TablePlus, SQLPro Studio, Supanator, MobileDB und mehr. Datenbanken, SSH und Gratis-Umfang.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/de/app/id6842928753" rel="noopener">
+  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>Gratis im App Store</small></span><em>Laden</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/de/#contact">Kontakt</a><a href="/de/impressum/">Impressum</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

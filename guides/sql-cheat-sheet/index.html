@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQL Cheat Sheet: PostgreSQL, MySQL and SQLite Commands</title>
+<meta name="description" content="SQL cheat sheet with examples: SELECT, WHERE, JOINs, GROUP BY, INSERT, UPDATE, DELETE and transactions, plus differences between PostgreSQL, MySQL and SQLite.">
+<link rel="canonical" href="https://jlauapps.com/guides/sql-cheat-sheet/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/sql-cheat-sheet/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/sql-befehle-uebersicht/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/sql-cheat-sheet/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL Cheat Sheet: PostgreSQL, MySQL and SQLite Commands">
+<meta property="og:description" content="SQL cheat sheet with examples: SELECT, WHERE, JOINs, GROUP BY, INSERT, UPDATE, DELETE and transactions, plus differences between PostgreSQL, MySQL and SQLite.">
+<meta property="og:url" content="https://jlauapps.com/guides/sql-cheat-sheet/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-sql-cheat-sheet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6842928753">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SQL cheat sheet: the commands you need, with PostgreSQL, MySQL and SQLite differences", "description": "SQL cheat sheet with examples: SELECT, WHERE, JOINs, GROUP BY, INSERT, UPDATE, DELETE and transactions, plus differences between PostgreSQL, MySQL and SQLite.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-11", "mainEntityOfPage": "https://jlauapps.com/guides/sql-cheat-sheet/", "image": "https://jlauapps.com/assets/apps/dbeditor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "DB Editor", "url": "https://jlauapps.com/dbeditor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "SQL cheat sheet: the commands you need, with PostgreSQL, MySQL and SQLite differences", "item": "https://jlauapps.com/guides/sql-cheat-sheet/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most important SQL commands?", "acceptedAnswer": {"@type": "Answer", "text": "SELECT to read data, with WHERE, ORDER BY, LIMIT and GROUP BY; JOIN to combine tables; INSERT, UPDATE and DELETE to change data; and BEGIN, COMMIT and ROLLBACK to wrap changes in a transaction. With those you can handle most everyday tasks."}}, {"@type": "Question", "name": "Is SQL the same in PostgreSQL, MySQL and SQLite?", "acceptedAnswer": {"@type": "Answer", "text": "The core is the same: SELECT, JOIN, GROUP BY, INSERT, UPDATE and DELETE work almost identically. Differences appear in upserts, string concatenation, date functions, identifier quoting, RETURNING and FULL OUTER JOIN, as listed in the table above."}}, {"@type": "Question", "name": "What is the difference between WHERE and HAVING?", "acceptedAnswer": {"@type": "Answer", "text": "WHERE filters individual rows before they are grouped. HAVING filters groups after GROUP BY, so it can use aggregates like COUNT(*) > 10. Filter as much as possible in WHERE, because that reduces the work for the grouping step."}}, {"@type": "Question", "name": "What is the difference between INNER JOIN and LEFT JOIN?", "acceptedAnswer": {"@type": "Answer", "text": "INNER JOIN only returns rows that have a match in both tables. LEFT JOIN returns every row from the left table and fills the columns of the right table with NULL where there is no match, which is how you find customers without orders."}}, {"@type": "Question", "name": "How do I undo an UPDATE or DELETE?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you ran it inside a transaction that you have not committed yet: then ROLLBACK restores everything. After COMMIT, or in autocommit mode, the change is permanent and only a backup brings the data back. That is why you should run the WHERE clause as a SELECT first."}}, {"@type": "Question", "name": "Can I practise SQL on my iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DB Editor runs SQL against PostgreSQL, MySQL, MariaDB and SQLite on iPhone, iPad and Mac, and its demo database lets you try every query in this cheat sheet without setting up a server."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#3b82f6">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a href="/#contact">Contact</a>
+    <a class="lang" href="/de/ratgeber/sql-befehle-uebersicht/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for DB Editor</p>
+    <h1>SQL cheat sheet: the commands you need, with PostgreSQL, MySQL and SQLite differences</h1>
+    <div class="guide-intro"><p>Most daily SQL work uses about a dozen commands: SELECT … FROM … WHERE … ORDER BY … LIMIT to read data, JOIN to combine tables, GROUP BY with COUNT or SUM to summarise, and INSERT, UPDATE and DELETE inside a transaction (BEGIN … COMMIT) to change data. The core syntax is the same in PostgreSQL, MySQL and SQLite; the differences show up in upserts, string functions, dates and a few JOIN types.</p><p>You can try every example on your phone with <a class="app-mention" href="/dbeditor/">DB Editor</a>: SQL Database Client, which connects to PostgreSQL, MySQL, MariaDB and SQLite and comes with a demo database. This cheat sheet uses two example tables, customers (id, name, email, country, created_at) and orders (id, customer_id, total, status, created_at, shipped_at).</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/dbeditor/">DB Editor: SQL Database Client</a><p>PostgreSQL, MySQL &amp; SQLite</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <section><h2>SELECT, WHERE, ORDER BY and LIMIT</h2><p>A query reads from one or more tables, filters rows with WHERE, sorts them with ORDER BY and cuts the result with LIMIT. Text values go in single quotes. LIMIT … OFFSET … works the same way in all three databases.</p><pre><code>-- All columns, all rows (fine for small tables only)
+SELECT * FROM customers;
+
+-- Pick columns, filter, sort, limit
+SELECT id, name, email
+FROM customers
+WHERE country = &#x27;DE&#x27;
+  AND created_at &gt;= &#x27;2026-01-01&#x27;
+ORDER BY created_at DESC
+LIMIT 20 OFFSET 40;  -- rows 41 to 60
+
+-- Distinct values and an alias
+SELECT DISTINCT country AS land FROM customers;</code></pre><div class="table-wrap"><table><thead><tr><th>Operator</th><th>Example</th><th>Meaning</th></tr></thead><tbody><tr><td>=, &lt;&gt;, &lt;, &gt;=</td><td><code>total &gt;= 100</code></td><td>Compare values (&lt;&gt; means not equal)</td></tr><tr><td>AND, OR, NOT</td><td><code>country = &#x27;DE&#x27; AND total &gt; 50</code></td><td>Combine conditions; use brackets when you mix AND and OR</td></tr><tr><td>IN</td><td><code>status IN (&#x27;paid&#x27;, &#x27;shipped&#x27;)</code></td><td>Value is in a list</td></tr><tr><td>BETWEEN</td><td><code>total BETWEEN 10 AND 20</code></td><td>Range, both ends included</td></tr><tr><td>LIKE</td><td><code>email LIKE &#x27;%@gmail.com&#x27;</code></td><td>Pattern: % is any text, _ is one character</td></tr><tr><td>IS NULL</td><td><code>shipped_at IS NULL</code></td><td>Empty value; = NULL never matches</td></tr></tbody></table></div></section><section><h2>JOIN types at a glance</h2><p>A JOIN combines rows from two tables through a condition, usually a foreign key such as orders.customer_id pointing to customers.id. If you want to see these links as a picture first, read <a href="/guides/er-diagram-from-database/">how to create an ER diagram from a database</a>.</p><pre><code>-- Orders with the customer&#x27;s name (only orders that have a customer)
+SELECT o.id, o.total, c.name
+FROM orders AS o
+INNER JOIN customers AS c ON c.id = o.customer_id;
+
+-- All customers, with or without orders
+SELECT c.name, o.id AS order_id
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.id;
+
+-- Customers who never ordered
+SELECT c.name
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.id
+WHERE o.id IS NULL;</code></pre><div class="table-wrap"><table><thead><tr><th>JOIN</th><th>Returns</th><th>Support</th></tr></thead><tbody><tr><td>INNER JOIN</td><td>Only rows with a match in both tables</td><td>All three</td></tr><tr><td>LEFT JOIN</td><td>All rows from the left table, NULL where the right side has no match</td><td>All three</td></tr><tr><td>RIGHT JOIN</td><td>All rows from the right table</td><td>PostgreSQL, MySQL, SQLite 3.39.0+</td></tr><tr><td>FULL OUTER JOIN</td><td>All rows from both tables</td><td>PostgreSQL, SQLite 3.39.0+; not in MySQL (combine a LEFT and a RIGHT JOIN with UNION)</td></tr><tr><td>CROSS JOIN</td><td>Every combination of rows</td><td>All three</td></tr></tbody></table></div></section><section><h2>GROUP BY, HAVING and aggregate functions</h2><p>GROUP BY collapses rows that share a value into one row per group. WHERE filters rows before grouping, HAVING filters the groups afterwards. Every column in the SELECT list must either appear in GROUP BY or sit inside an aggregate function. PostgreSQL enforces this strictly, MySQL does too with its default ONLY_FULL_GROUP_BY mode, while SQLite quietly picks a value from some row of the group.</p><pre><code>SELECT country,
+       COUNT(*)        AS customers,
+       MIN(created_at) AS first_signup
+FROM customers
+GROUP BY country
+HAVING COUNT(*) &gt;= 10
+ORDER BY customers DESC;
+
+-- Revenue per status, only paid and refunded orders
+SELECT status, COUNT(*) AS orders, SUM(total) AS revenue
+FROM orders
+WHERE status IN (&#x27;paid&#x27;, &#x27;refunded&#x27;)
+GROUP BY status;</code></pre><ul><li>COUNT(*) counts rows, COUNT(column) counts non-NULL values</li><li>SUM, AVG, MIN and MAX ignore NULL values</li><li>COUNT(DISTINCT customer_id) counts unique values</li><li>The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT. That is why an alias from SELECT can be used in ORDER BY but not in WHERE.</li></ul></section><section><h2>INSERT and upsert</h2><p>A plain INSERT is identical everywhere. An upsert (insert, or update if the key already exists) is where the dialects split. PostgreSQL and SQLite use ON CONFLICT, MySQL uses ON DUPLICATE KEY UPDATE. Since MySQL 8.0.20, referring to the new values with VALUES() is deprecated; the MySQL manual recommends a row alias instead. MariaDB does not support that alias and still uses VALUES(name).</p><pre><code>-- One row (works everywhere)
+INSERT INTO customers (name, email, country)
+VALUES (&#x27;Ada&#x27;, &#x27;ada@example.com&#x27;, &#x27;GB&#x27;);
+
+-- Several rows at once
+INSERT INTO customers (name, email, country)
+VALUES (&#x27;Linus&#x27;, &#x27;linus@example.com&#x27;, &#x27;FI&#x27;),
+       (&#x27;Grace&#x27;, &#x27;grace@example.com&#x27;, &#x27;US&#x27;);
+
+-- Upsert: PostgreSQL and SQLite 3.24+
+INSERT INTO customers (id, name, email)
+VALUES (42, &#x27;Ada&#x27;, &#x27;ada@example.com&#x27;)
+ON CONFLICT (id) DO UPDATE SET name = excluded.name;
+
+-- Upsert: MySQL 8.0.19+ (row alias instead of the deprecated VALUES())
+INSERT INTO customers (id, name, email)
+VALUES (42, &#x27;Ada&#x27;, &#x27;ada@example.com&#x27;) AS new
+ON DUPLICATE KEY UPDATE name = new.name;</code></pre></section><a class="guide-strip" href="/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Do it with DB Editor</span><b>Learn more →</b></a><section><h2>UPDATE and DELETE</h2><p>UPDATE and DELETE without a WHERE clause change every row in the table. Write the WHERE clause first, run it as a SELECT to see the rows and their count, then turn it into the UPDATE or DELETE. On a live system, do this inside a transaction, as described in our guide to <a href="/guides/edit-production-database-safely/">editing a production database safely</a>.</p><pre><code>-- First check which rows you would hit
+SELECT id, status FROM orders WHERE id = 1001;
+
+-- Then change exactly those rows
+UPDATE orders
+SET status = &#x27;shipped&#x27;, shipped_at = CURRENT_TIMESTAMP
+WHERE id = 1001;
+
+DELETE FROM orders
+WHERE status = &#x27;cancelled&#x27;
+  AND created_at &lt; &#x27;2025-01-01&#x27;;</code></pre><ul><li>MySQL allows LIMIT on UPDATE and DELETE; PostgreSQL does not, and SQLite only when compiled with a special option.</li><li>MySQL’s safe updates mode (sql_safe_updates) refuses UPDATE and DELETE statements without a key in WHERE or a LIMIT.</li><li>RETURNING shows the changed rows right away: PostgreSQL has it, SQLite since 3.35.0, MariaDB for DELETE, for INSERT since 10.5 and for single-table UPDATE since 13.0, MySQL not at all.</li></ul></section><section><h2>Transactions: BEGIN, COMMIT, ROLLBACK</h2><p>A transaction groups several statements so that either all of them take effect or none does. Until you COMMIT, other sessions do not see your changes, and ROLLBACK undoes them. SAVEPOINT name and ROLLBACK TO name let you undo part of a transaction; all three databases support savepoints.</p><pre><code>BEGIN;  -- MySQL also accepts START TRANSACTION;
+
+UPDATE orders SET status = &#x27;refunded&#x27; WHERE id = 1001;
+INSERT INTO refunds (order_id, amount) VALUES (1001, 49.90);
+
+-- Everything looks right?
+COMMIT;
+-- Something went wrong? Use ROLLBACK; instead of COMMIT;</code></pre><ul><li>PostgreSQL and SQLite can roll back schema changes such as CREATE TABLE or ALTER TABLE.</li><li>MySQL commits implicitly before and after most DDL statements, so a ROLLBACK cannot undo an ALTER TABLE.</li><li>Keep transactions short. Open transactions hold locks and can block other users.</li></ul></section><section><h2>PostgreSQL, MySQL and SQLite differences</h2><p>Most portable SQL runs unchanged on all three. These are the spots where queries copied from one database tend to fail on another. MariaDB behaves like MySQL here unless noted.</p><div class="table-wrap"><table><thead><tr><th>Task</th><th>PostgreSQL</th><th>MySQL</th><th>SQLite</th></tr></thead><tbody><tr><td>Join text</td><td><code>first || &#x27; &#x27; || last</code></td><td><code>CONCAT(first, &#x27; &#x27;, last)</code></td><td><code>first || &#x27; &#x27; || last</code></td></tr><tr><td>Case-insensitive search</td><td><code>name ILIKE &#x27;ada%&#x27;</code></td><td>LIKE, case-insensitive with the default collation</td><td>LIKE, case-insensitive for ASCII letters</td></tr><tr><td>Current time</td><td><code>now()</code></td><td><code>NOW()</code></td><td>`datetime(&#x27;now&#x27;)` (UTC)</td></tr><tr><td>Today</td><td><code>current_date</code></td><td><code>CURDATE()</code></td><td>`date(&#x27;now&#x27;)` (UTC)</td></tr><tr><td>Auto-increment ID</td><td>`GENERATED ALWAYS AS IDENTITY` or serial</td><td><code>AUTO_INCREMENT</code></td><td><code>INTEGER PRIMARY KEY</code></td></tr><tr><td>Quote identifiers</td><td>Double quotes</td><td>Backticks (double quotes with ANSI_QUOTES)</td><td>Double quotes</td></tr><tr><td>Upsert</td><td><code>ON CONFLICT … DO UPDATE</code></td><td><code>ON DUPLICATE KEY UPDATE</code></td><td>`ON CONFLICT … DO UPDATE` (3.24+)</td></tr><tr><td>RETURNING</td><td>Yes</td><td>No (MariaDB: DELETE, INSERT 10.5+, UPDATE 13.0+)</td><td>Yes (3.35+)</td></tr><tr><td>FULL OUTER JOIN</td><td>Yes</td><td>No</td><td>Yes (3.39+)</td></tr><tr><td>Schema changes in a transaction</td><td>Yes</td><td>No, implicit commit</td><td>Yes</td></tr><tr><td>Integer division 7 / 2</td><td>3</td><td>3.5000</td><td>3</td></tr></tbody></table></div></section><section><h2>Common mistakes</h2><p>These cause most of the “why is my result wrong” moments, especially when you switch between databases.</p><ul><li>Comparing with = NULL. It is never true; use IS NULL or IS NOT NULL.</li><li>NOT IN with a subquery that returns a NULL. The whole condition then matches nothing; NOT EXISTS is safer.</li><li>Double quotes for text. PostgreSQL reads &quot;paid&quot; as a column name, so always write &#x27;paid&#x27;.</li><li>Filtering the right table of a LEFT JOIN in WHERE. That silently turns it into an INNER JOIN; put the condition into ON instead.</li><li>Comparing dates stored as text in SQLite. It only sorts correctly in the ISO format YYYY-MM-DD.</li><li>Forgetting ORDER BY with LIMIT. Without it, the database may return any rows, and the order can change between runs.</li></ul></section><section><h2>Running SQL on iPhone, iPad and Mac</h2><p>In DB Editor you open a connection and switch to the SQL editor. It highlights syntax, suggests table and column names as you type and ships with more than 40 built-in snippets for queries like the ones above. Parameters such as :customer let you reuse a query with different values, the history keeps what you ran, and the query plan shows how the database executes a statement. Table edits you make in the grid are shown as generated SQL before anything is saved, which is a nice way to learn UPDATE and DELETE syntax.</p><p>To practise without a server, use the built-in demo database, or open a file as described in <a href="/guides/open-sqlite-file-iphone/">how to open a SQLite file on iPhone</a>. Your own snippets, saving results as CSV, JSON or SQL files, and charts from results are part of DB Editor Pro.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/dbeditor/">DB Editor: SQL Database Client</a></h2>
+        <p>Your databases in your pocket: browse and edit tables, run SQL, see ER diagrams, charts and widgets. Works with Supabase, Neon, AWS RDS and more.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/dbeditor/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>What are the most important SQL commands?</summary><p>SELECT to read data, with WHERE, ORDER BY, LIMIT and GROUP BY; JOIN to combine tables; INSERT, UPDATE and DELETE to change data; and BEGIN, COMMIT and ROLLBACK to wrap changes in a transaction. With those you can handle most everyday tasks.</p></details><details><summary>Is SQL the same in PostgreSQL, MySQL and SQLite?</summary><p>The core is the same: SELECT, JOIN, GROUP BY, INSERT, UPDATE and DELETE work almost identically. Differences appear in upserts, string concatenation, date functions, identifier quoting, RETURNING and FULL OUTER JOIN, as listed in the table above.</p></details><details><summary>What is the difference between WHERE and HAVING?</summary><p>WHERE filters individual rows before they are grouped. HAVING filters groups after GROUP BY, so it can use aggregates like COUNT(*) &gt; 10. Filter as much as possible in WHERE, because that reduces the work for the grouping step.</p></details><details><summary>What is the difference between INNER JOIN and LEFT JOIN?</summary><p>INNER JOIN only returns rows that have a match in both tables. LEFT JOIN returns every row from the left table and fills the columns of the right table with NULL where there is no match, which is how you find customers without orders.</p></details><details><summary>How do I undo an UPDATE or DELETE?</summary><p>Only if you ran it inside a transaction that you have not committed yet: then ROLLBACK restores everything. After COMMIT, or in autocommit mode, the change is permanent and only a backup brings the data back. That is why you should run the WHERE clause as a SELECT first.</p></details><details><summary>Can I practise SQL on my iPhone?</summary><p>Yes. DB Editor runs SQL against PostgreSQL, MySQL, MariaDB and SQLite on iPhone, iPad and Mac, and its demo database lets you try every query in this cheat sheet without setting up a server.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="DB Editor">
+    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/dbeditor/">DB Editor</a>
+    <p>PostgreSQL, MySQL &amp; SQLite</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/edit-production-database-safely/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>How to edit a production database safely</h3>
+  <p>How to change data in a production database without breaking it: backup first, read-only roles, WHERE before UPDATE, transactions and a 10-step checklist.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/er-diagram-from-database/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>ER diagrams: create one from your existing database and read it correctly</h3>
+  <p>What an ER diagram shows (tables, keys, relationships, cardinality), how to generate one from a PostgreSQL, MySQL or SQLite database and how to read it.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/open-sqlite-file-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>How to open and edit a SQLite file on iPhone, iPad and Mac</h3>
+  <p>How to open, view and edit .sqlite and .db files on iPhone, iPad and Mac: Files app, Xcode app containers, backups, WAL files and the SQLite basics you need.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/best-sql-client-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Which SQL client fits your iPhone? Eight apps compared</h3>
+  <p>SQL client apps for iPhone and iPad compared: DB Editor, TablePlus, SQLPro Studio, Supanator, MobileDB and more. Databases, SSH, free limits.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6842928753" rel="noopener">
+  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/#contact">Contact</a><a href="/imprint/">Imprint</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

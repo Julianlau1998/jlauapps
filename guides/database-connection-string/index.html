@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Database Connection String: URL Format Explained</title>
+<meta name="description" content="Database connection strings explained: URL format for PostgreSQL, MySQL and SQLite, URL-encoding passwords with special characters, parameters, examples.">
+<link rel="canonical" href="https://jlauapps.com/guides/database-connection-string/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/database-connection-string/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/datenbank-verbindungs-url/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/database-connection-string/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Database Connection String: URL Format Explained">
+<meta property="og:description" content="Database connection strings explained: URL format for PostgreSQL, MySQL and SQLite, URL-encoding passwords with special characters, parameters, examples.">
+<meta property="og:url" content="https://jlauapps.com/guides/database-connection-string/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-database-connection-string.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6842928753">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Database connection strings: how the URL is built", "description": "Database connection strings explained: URL format for PostgreSQL, MySQL and SQLite, URL-encoding passwords with special characters, parameters, examples.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-11", "mainEntityOfPage": "https://jlauapps.com/guides/database-connection-string/", "image": "https://jlauapps.com/assets/apps/dbeditor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "DB Editor", "url": "https://jlauapps.com/dbeditor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Database connection strings: how the URL is built", "item": "https://jlauapps.com/guides/database-connection-string/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a database connection string?", "acceptedAnswer": {"@type": "Answer", "text": "A single line with everything needed to connect: type, user, password, host, port, database and options, usually as a URL like postgresql://user:password@host:5432/database?sslmode=require."}}, {"@type": "Question", "name": "How do I put a password with @ in a connection string?", "acceptedAnswer": {"@type": "Answer", "text": "Percent-encode it: @ becomes %40, so p@ss becomes p%40ss. Encode :, /, ?, #, & and % as well."}}, {"@type": "Question", "name": "What is the format of a PostgreSQL connection string?", "acceptedAnswer": {"@type": "Answer", "text": "postgresql://user:password@host:port/database?param=value. postgres:// works too, and the port defaults to 5432."}}, {"@type": "Question", "name": "What is the format of a MySQL connection string?", "acceptedAnswer": {"@type": "Answer", "text": "mysql://user:password@host:port/database, with ssl-mode=REQUIRED or stricter as a parameter for TLS. The default port is 3306."}}, {"@type": "Question", "name": "How do I write a SQLite connection string?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the tool: SQLAlchemy uses sqlite:///relative.db and sqlite:////absolute/path.db, Prisma uses file:./dev.db, and SQLite’s own URI filenames look like file:data.db?mode=ro."}}, {"@type": "Question", "name": "Can I paste a connection string into an iPhone app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. DB Editor turns a pasted postgres://, mysql://, mariadb:// or JDBC URL into a saved connection on iPhone, iPad and Mac and stores the password in the Keychain."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#3b82f6">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a href="/#contact">Contact</a>
+    <a class="lang" href="/de/ratgeber/datenbank-verbindungs-url/" hreflang="de" lang="de">Deutsch</a>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for DB Editor</p>
+    <h1>Database connection strings: how the URL is built</h1>
+    <div class="guide-intro"><p>A database connection string is a URL in the form scheme://user:password@host:port/database?parameter=value, for example postgresql://app:secret@db.example.com:5432/shop?sslmode=require. The scheme names the database type (postgresql, mysql, sqlite), and special characters in the user name or password, like @, : or #, must be percent-encoded, so p@ss becomes p%40ss.</p><p>Hosts like Supabase, Neon or PlanetScale give you this URL ready to copy, and <a class="app-mention" href="/dbeditor/">DB Editor</a>: SQL Database Client turns a pasted URL into a saved connection on iPhone, iPad and Mac. This guide takes the URL apart, shows the formats for PostgreSQL, MySQL and SQLite, how to encode passwords and which parameters matter.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/dbeditor/">DB Editor: SQL Database Client</a><p>PostgreSQL, MySQL &amp; SQLite</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <section><h2>The parts of a connection URL</h2><div class="table-wrap"><table><thead><tr><th>Part</th><th>Example</th><th>Notes</th></tr></thead><tbody><tr><td>Scheme</td><td><code>postgresql://</code></td><td>postgres:// also works; mysql://, mariadb://, sqlite://</td></tr><tr><td>User</td><td><code>app</code></td><td>The database role or user</td></tr><tr><td>Password</td><td><code>secret</code></td><td>After a colon; percent-encode special characters</td></tr><tr><td>Host</td><td><code>db.example.com</code></td><td>Name or IP; IPv6 in brackets, like [2001:db8::1]</td></tr><tr><td>Port</td><td><code>5432</code></td><td>Optional; defaults are 5432 (PostgreSQL) and 3306 (MySQL)</td></tr><tr><td>Database</td><td><code>shop</code></td><td>After the slash; for SQLite the file path</td></tr><tr><td>Parameters</td><td><code>?sslmode=require</code></td><td>After a question mark, joined with &amp;</td></tr></tbody></table></div></section><section><h2>Examples for PostgreSQL, MySQL and SQLite</h2><p>PostgreSQL’s client library also accepts several hosts separated by commas and settings like connect_timeout or application_name as parameters. MySQL uses the same pattern; its TLS option is called ssl-mode. SQLite has no server, so the URL only names a file; how to open such a file directly is in our guide to <a href="/guides/open-sqlite-file-iphone/">opening a SQLite file on iPhone</a>.</p><pre><code># PostgreSQL
+postgresql://app:secret@db.example.com:5432/shop?sslmode=require
+
+# MySQL / MariaDB
+mysql://app:secret@db.example.com:3306/shop?ssl-mode=REQUIRED
+
+# SQLite (SQLAlchemy style: three slashes relative, four absolute)
+sqlite:///data/shop.db
+sqlite:////var/lib/app/shop.db</code></pre></section><section><h2>Special characters in passwords</h2><p>The URL uses @, :, /, ?, # and &amp; as separators. If one of them appears in your password, the parser cuts the URL in the wrong place: an @ in the password makes the rest look like the host, a # starts a fragment and drops everything after it. Replace these characters with their percent code. Letters, digits, hyphen, dot, underscore and tilde can stay as they are.</p><div class="table-wrap"><table><thead><tr><th>Character</th><th>Encoded</th></tr></thead><tbody><tr><td>@</td><td><code>%40</code></td></tr><tr><td>:</td><td><code>%3A</code></td></tr><tr><td>/</td><td><code>%2F</code></td></tr><tr><td>?</td><td><code>%3F</code></td></tr><tr><td>#</td><td><code>%23</code></td></tr><tr><td>&amp;</td><td><code>%26</code></td></tr><tr><td>=</td><td><code>%3D</code></td></tr><tr><td>%</td><td><code>%25</code></td></tr><tr><td>+</td><td><code>%2B</code></td></tr></tbody></table></div></section><section><h2>Encoding a password in code</h2><p>Don’t encode by hand if you can avoid it. Both lines below turn p@ss:w/rd#1 into p%40ss%3Aw%2Frd%231. In Python, set safe to an empty string so the slash is encoded too; JavaScript’s encodeURIComponent does that already. You can run the Python lines on your phone with our guide to <a href="/guides/run-python-on-iphone/">running Python on iPhone</a>.</p><pre><code># Python
+from urllib.parse import quote
+password = quote(&quot;p@ss:w/rd#1&quot;, safe=&quot;&quot;)   # p%40ss%3Aw%2Frd%231
+url = f&quot;postgresql://app:{password}@db.example.com:5432/shop?sslmode=require&quot;
+
+// JavaScript
+const password = encodeURIComponent(&quot;p@ss:w/rd#1&quot;); // p%40ss%3Aw%2Frd%231
+const url = `postgresql://app:${password}@db.example.com:5432/shop?sslmode=require`;</code></pre></section><a class="guide-strip" href="/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Do it with DB Editor</span><b>Learn more →</b></a><section><h2>Parameters worth knowing</h2><div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Database</th><th>What it does</th></tr></thead><tbody><tr><td><code>sslmode=require</code></td><td>PostgreSQL</td><td>Encrypts; verify-full also checks the certificate</td></tr><tr><td><code>sslrootcert=…</code></td><td>PostgreSQL</td><td>Path to the CA certificate for verification</td></tr><tr><td><code>connect_timeout=10</code></td><td>PostgreSQL</td><td>Seconds to wait for the connection</td></tr><tr><td><code>application_name=…</code></td><td>PostgreSQL</td><td>Name that shows up in pg_stat_activity</td></tr><tr><td><code>ssl-mode=REQUIRED</code></td><td>MySQL</td><td>Encrypts; VERIFY_IDENTITY also checks the certificate</td></tr><tr><td><code>channel_binding=require</code></td><td>PostgreSQL</td><td>Ties the login to the TLS connection (used by Neon)</td></tr><tr><td><code>mode=ro</code></td><td>SQLite (file: URI)</td><td>Opens the file read-only</td></tr></tbody></table></div></section><section><h2>Framework and driver variants</h2><p>Many tools read the URL from an environment variable called DATABASE_URL, but some expect their own flavor. JDBC puts jdbc: in front and usually takes user and password as parameters. SQLAlchemy adds the driver after a plus sign. Prisma’s SQLite URL starts with file:. Supabase’s transaction pooler needs prepared statements turned off, which Prisma does with pgbouncer=true in the URL.</p><pre><code># JDBC (Java, Kotlin): credentials as parameters
+jdbc:postgresql://db.example.com:5432/shop?user=app&amp;password=secret&amp;sslmode=require
+jdbc:mysql://db.example.com:3306/shop?user=app&amp;password=secret&amp;sslMode=REQUIRED
+
+# SQLAlchemy (Python): driver after a plus sign
+postgresql+psycopg://app:secret@db.example.com:5432/shop
+mysql+pymysql://app:secret@db.example.com:3306/shop
+
+# Prisma: SQLite file relative to the schema
+file:./dev.db</code></pre></section><section><h2>Where to find your connection string</h2><ul><li>Supabase: click Connect in your project; for a client app, copy the session pooler string.</li><li>Neon: click Connect in the console and pick branch, database and role.</li><li>PlanetScale: create a password on the Connect page; it’s shown once only.</li><li>Railway: the Variables tab of your database service, as DATABASE_PUBLIC_URL or MYSQL_PUBLIC_URL for access from outside, once public networking is turned on.</li><li>AWS RDS and DigitalOcean: no ready URL in every view; build it from the endpoint, port, user and database shown in the console.</li></ul></section><section><h2>Common mistakes</h2><ul><li>An unencoded @ or # in the password. Encode it, or reset the password to one without special characters.</li><li>Placeholders left in, like [YOUR-PASSWORD] from Supabase. Replace the brackets too.</li><li>The wrong port for a pooler: Supabase uses 5432 for session mode and 6543 for transaction mode.</li><li>sslmode written for MySQL or ssl-mode for PostgreSQL. Each database has its own name for the option.</li><li>A connection string committed to Git. Keep it in an environment variable or a secrets manager.</li></ul></section><section><h2>Pasting a URL into DB Editor</h2><p>In DB Editor, create a new connection and choose “Connection from URL”. It reads postgres://, postgresql://, mysql://, mariadb://, JDBC and SQLAlchemy-style URLs, fills in host, port, user and database and turns sslmode or ssl-mode into the matching encryption setting. A sqlite:/// URL switches the form to SQLite; you then pick the file itself in the Files dialog. The password goes into the Keychain when you save. DB Editor even copes with many unencoded passwords, but other tools won’t, so encoding is still a good habit.</p><p>Once connected, you browse tables, run SQL and edit rows with a preview of the generated SQL, and production connections open read-only. Unlimited connections, SSH tunnels, charts and dashboards, result export and iCloud sync are part of DB Editor Pro. Provider details are in our guides to <a href="/guides/supabase-on-iphone/">Supabase</a>, <a href="/guides/connect-postgresql-iphone/">PostgreSQL</a> and <a href="/guides/mysql-client-iphone/">MySQL</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/dbeditor/">DB Editor: SQL Database Client</a></h2>
+        <p>Your databases in your pocket: browse and edit tables, run SQL, see ER diagrams, charts and widgets. Works with Supabase, Neon, AWS RDS and more.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/dbeditor/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>What is a database connection string?</summary><p>A single line with everything needed to connect: type, user, password, host, port, database and options, usually as a URL like postgresql://user:password@host:5432/database?sslmode=require.</p></details><details><summary>How do I put a password with @ in a connection string?</summary><p>Percent-encode it: @ becomes %40, so p@ss becomes p%40ss. Encode :, /, ?, #, &amp; and % as well.</p></details><details><summary>What is the format of a PostgreSQL connection string?</summary><p>postgresql://user:password@host:port/database?param=value. postgres:// works too, and the port defaults to 5432.</p></details><details><summary>What is the format of a MySQL connection string?</summary><p>mysql://user:password@host:port/database, with ssl-mode=REQUIRED or stricter as a parameter for TLS. The default port is 3306.</p></details><details><summary>How do I write a SQLite connection string?</summary><p>It depends on the tool: SQLAlchemy uses sqlite:///relative.db and sqlite:////absolute/path.db, Prisma uses file:./dev.db, and SQLite’s own URI filenames look like file:data.db?mode=ro.</p></details><details><summary>Can I paste a connection string into an iPhone app?</summary><p>Yes. DB Editor turns a pasted postgres://, mysql://, mariadb:// or JDBC URL into a saved connection on iPhone, iPad and Mac and stores the password in the Keychain.</p></details></div></section>
+  </article>
+  <aside class="guide-side" aria-label="DB Editor">
+    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <a class="name" href="/dbeditor/">DB Editor</a>
+    <p>PostgreSQL, MySQL &amp; SQLite</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/connect-postgresql-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>How to connect to a PostgreSQL database from your iPhone</h3>
+  <p>Connect to PostgreSQL from your iPhone or iPad: URL format, sslmode, firewalls and allowlists for Neon, AWS RDS and your own server, plus common errors.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/mysql-client-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>MySQL and MariaDB on your iPhone: connect, encrypt, fix errors</h3>
+  <p>Use MySQL or MariaDB on your iPhone or iPad: connect to PlanetScale, AWS RDS and DigitalOcean, turn on TLS with ssl-mode and fix the common errors.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/supabase-on-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>How to manage your Supabase database from iPhone, iPad and Mac</h3>
+  <p>Connect to your Supabase Postgres database from iPhone, iPad or Mac: where the connection string is, direct vs pooler, SSL and read-only access.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/best-sql-client-iphone/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>Which SQL client fits your iPhone? Eight apps compared</h3>
+  <p>SQL client apps for iPhone and iPad compared: DB Editor, TablePlus, SQLPro Studio, Supanator, MobileDB and more. Databases, SSH, free limits.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6842928753" rel="noopener">
+  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
+  <nav><a href="/#contact">Contact</a><a href="/imprint/">Imprint</a><a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></nav>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
