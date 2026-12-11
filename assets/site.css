@@ -1111,3 +1111,35 @@ picture { display: contents; }
   color: var(--text); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px var(--line);
 }
 .privacy .privacy-langs a:hover { background: rgba(255, 255, 255, .12); }
+
+/* Home on phones: the first screen shows the promise, the buttons and the app screens.
+   The four stats are dropped there (they pushed the phones below the fold). */
+@media (max-width: 560px) {
+  .home-hero { padding-top: 26px; gap: 8px; }
+  .home-hero .kicker { font-size: .85rem; margin-bottom: 10px; }
+  .home-hero h1 { font-size: clamp(2.3rem, 11vw, 2.9rem); }
+  .home-hero .lead { font-size: 1.04rem; margin-top: 14px; }
+  .home-hero .actions { margin-top: 20px; gap: 10px; }
+  .home-hero .actions .button { padding: 12px 20px; font-size: .98rem; }
+  .home-hero .stats { display: none; }
+  .home-hero .showcase { height: 360px; margin-top: 30px; }
+  .featured { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  /* Centered, like the phones below it; two equal buttons side by side. */
+  .home-hero .hero-text { text-align: center; }
+  .home-hero .lead { margin-left: auto; margin-right: auto; line-height: 1.55; }
+  .home-hero .actions { display: flex; flex-wrap: nowrap; justify-content: center; }
+  .home-hero .actions .button { flex: 0 1 auto; padding: 11px 20px; font-size: .95rem; white-space: nowrap; }
+  /* The phones fade into the page instead of ending at a hard line. */
+  /* (A fade laid over the bottom, not a mask: a mask would also clip the frames' edges at the top.) */
+  .home-hero .showcase { isolation: isolate; clip-path: inset(-60px -40px 0 -40px); }
+  .home-hero .showcase::after {
+    content: ""; position: absolute; left: -18px; right: -18px; bottom: -2px; height: 34%; z-index: 5; pointer-events: none;
+    background: linear-gradient(transparent, var(--bg) 92%);
+  }
+  .home-hero .showcase::before {
+    content: ""; position: absolute; inset: 10% 5% 20%; z-index: -1; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(139, 92, 246, .45), transparent); filter: blur(20px);
+  }
+}
