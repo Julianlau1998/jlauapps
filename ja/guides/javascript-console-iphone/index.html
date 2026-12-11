@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/javascript-console-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/javascript-konsole-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/consola-javascript-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/console-javascript-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/javascript-console-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,17 +48,19 @@
   <article>
     <p class="kicker">コードエディタのガイド</p>
     <h1>iPhoneでJavaScriptをデバッグする：コンソールの使い方</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-11-10">更新：2026年11月</time></p>
     <div class="guide-intro"><p>パソコンならキーを押すだけでブラウザの開発者ツールが開きます。iPhoneにはページの横にそうしたパネルがないので、ボタンが反応しない理由を当て推量で探すことになりがちです。コンソールを使う方法は2つあります。iPhoneをMacにつないでSafariのWebインスペクタを使うか、コンソールを内蔵したエディタアプリを使うかです。</p><p>このガイドでは両方の方法に加え、毎日使うコンソールのメソッド、Appleのデバイスでよく見るエラーメッセージとその読み方を説明します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="56" height="56">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a><p>Webサイトもスクリプトもどこでも</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>iPhoneでコンソールが必要な理由</h2><p>JavaScriptはエラーに当たるとそのコードの実行を止め、ページは固まったように見えるだけです。そのエラーが発生した行とともに報告される場所がコンソールです。コンソールがなければ症状しか見えず、原因はわかりません。</p><p>Code Editorにはコンソールが内蔵されています。console.logの出力、警告、エラーが行番号付きでライブプレビューのすぐ下に表示され、エラーをタップするとその行へジャンプします。Webページづくりが初めてなら、<a href="/ja/guides/html-on-ipad/">iPadでHTML、CSS、JavaScriptを書く</a>ガイドで一通りの例を紹介しています。</p></section><section><h2>MacとSafariのWebインスペクタ</h2><p>Macがあれば、iPhoneやiPadで開いているページのコンソールをSafariで表示できます。iPhoneの「設定」のSafari「詳細」で「Webインスペクタ」をオンにし、MacのSafariの「詳細」設定でWeb開発者向け機能をオンにします。iPhoneをつないで、MacのSafariの「開発」メニューでiPhoneを選びます。</p><p>公開中のWebサイトをテストするにはこれで十分ですが、机から離れられません。iPhoneだけで書いてデバッグするには、コンソールを備えたアプリが必要です。</p></section><section><h2>console.log、console.warn、console.error</h2><p>デバッグのほとんどはこの3つのメソッドでまかなえます。どれもカンマ区切りで複数の値を受け取れるので、出力にラベルを付けられます。</p><pre><code>const items = [&quot;apple&quot;, &quot;pear&quot;];
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#iphone">iPhoneでコンソールが必要な理由</a></li><li><a href="#macsafariweb">MacとSafariのWebインスペクタ</a></li><li><a href="#console-logconsole-warnconsole-error">console.log、console.warn、console.error</a></li><li><a href="#s4">シンプルなデバッグの手順</a></li><li><a href="#iphoneipad">iPhoneとiPadでよく見るエラーメッセージ</a></li><li><a href="#s6">エラーメッセージの読み方</a></li><li><a href="#s7">コンソールの入力欄で試してみる</a></li><li><a href="#s8">公開前に後片付けを</a></li></ol></details>
+    <section id="iphone"><h2>iPhoneでコンソールが必要な理由</h2><p>JavaScriptはエラーに当たるとそのコードの実行を止め、ページは固まったように見えるだけです。そのエラーが発生した行とともに報告される場所がコンソールです。コンソールがなければ症状しか見えず、原因はわかりません。</p><p>Code Editorにはコンソールが内蔵されています。console.logの出力、警告、エラーが行番号付きでライブプレビューのすぐ下に表示され、エラーをタップするとその行へジャンプします。Webページづくりが初めてなら、<a href="/ja/guides/html-on-ipad/">iPadでHTML、CSS、JavaScriptを書く</a>ガイドで一通りの例を紹介しています。</p></section><section id="macsafariweb"><h2>MacとSafariのWebインスペクタ</h2><p>Macがあれば、iPhoneやiPadで開いているページのコンソールをSafariで表示できます。iPhoneの「設定」のSafari「詳細」で「Webインスペクタ」をオンにし、MacのSafariの「詳細」設定でWeb開発者向け機能をオンにします。iPhoneをつないで、MacのSafariの「開発」メニューでiPhoneを選びます。</p><p>公開中のWebサイトをテストするにはこれで十分ですが、机から離れられません。iPhoneだけで書いてデバッグするには、コンソールを備えたアプリが必要です。</p></section><section id="console-logconsole-warnconsole-error"><h2>console.log、console.warn、console.error</h2><p>デバッグのほとんどはこの3つのメソッドでまかなえます。どれもカンマ区切りで複数の値を受け取れるので、出力にラベルを付けられます。</p><pre><code>const items = [&quot;apple&quot;, &quot;pear&quot;];
 
 console.log(&quot;Items:&quot;, items);
 console.warn(&quot;Only&quot;, items.length, &quot;items&quot;);
-console.error(&quot;Could not load prices&quot;);</code></pre><ul><li>console.log：日常的な出力に。値、チェックポイント、「ここまで来た」というメッセージ</li><li>console.warn：致命的ではないが予想外のことに。たとえば空のリスト</li><li>console.error：何かが失敗したときに。たとえばリクエストの失敗</li></ul></section><section><h2>シンプルなデバッグの手順</h2><p>ほとんどのバグは、自分の思い込みを1つずつ確かめれば見つかります。おかしな動きをする行の直前で値をログに出し、予想と比べましょう。</p><p>よくある例が、合計が数値ではなく文字列になってしまうケースです。結果をログに出すと8ではなく&quot;053&quot;と表示されます。価格の1つが文字列の&quot;5&quot;で、+演算子が足し算ではなく文字列の連結をしているからです。Number(price)で変換すれば直ります。行き詰まったら、<a href="/ja/guides/ai-coding-assistant/">AIコーディングアシスタント</a>にエラーメッセージを行番号付きで貼り付けて説明してもらうこともできます。</p><pre><code>function total(prices) {
+console.error(&quot;Could not load prices&quot;);</code></pre><ul><li>console.log：日常的な出力に。値、チェックポイント、「ここまで来た」というメッセージ</li><li>console.warn：致命的ではないが予想外のことに。たとえば空のリスト</li><li>console.error：何かが失敗したときに。たとえばリクエストの失敗</li></ul></section><section id="s4"><h2>シンプルなデバッグの手順</h2><p>ほとんどのバグは、自分の思い込みを1つずつ確かめれば見つかります。おかしな動きをする行の直前で値をログに出し、予想と比べましょう。</p><p>よくある例が、合計が数値ではなく文字列になってしまうケースです。結果をログに出すと8ではなく&quot;053&quot;と表示されます。価格の1つが文字列の&quot;5&quot;で、+演算子が足し算ではなく文字列の連結をしているからです。Number(price)で変換すれば直ります。行き詰まったら、<a href="/ja/guides/ai-coding-assistant/">AIコーディングアシスタント</a>にエラーメッセージを行番号付きで貼り付けて説明してもらうこともできます。</p><pre><code>function total(prices) {
   let sum = 0;
   for (const price of prices) {
     sum += price;
@@ -66,51 +68,52 @@ console.error(&quot;Could not load prices&quot;);</code></pre><ul><li>console.lo
   return sum;
 }
 
-console.log(total([&quot;5&quot;, 3])); // &quot;053&quot; instead of 8</code></pre></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section><h2>iPhoneとiPadでよく見るエラーメッセージ</h2><p>iPhoneとiPadのSafariや、ほぼすべてのブラウザはAppleのJavaScriptエンジンを使っていて、そのメッセージはChrome向けのチュートリアルとは書き方が違います。よく出会うメッセージと、その多くの場合の意味をまとめました。</p><div class="table-wrap"><table><thead><tr><th>メッセージ</th><th>よくある原因</th></tr></thead><tbody><tr><td>ReferenceError: Can&#x27;t find variable: totl</td><td>変数名の打ち間違い、または変数が別の場所で宣言されている</td></tr><tr><td>TypeError: null is not an object (evaluating &#x27;button.addEventListener&#x27;)</td><td>getElementByIdやquerySelectorで何も見つからなかった：idが違う、または要素ができる前にスクリプトが実行された</td></tr><tr><td>TypeError: undefined is not an object (evaluating &#x27;user.name&#x27;)</td><td>変数やプロパティにまだ値が入っていない</td></tr><tr><td>TypeError: … is not a function</td><td>メソッド名のつづり間違い。たとえばfilterをfliterと書いた</td></tr><tr><td>SyntaxError: Unexpected end of script</td><td>閉じ波かっこや閉じかっこがない</td></tr></tbody></table></div></section><section><h2>エラーメッセージの読み方</h2><p>エラーメッセージには役に立つ部分が3つあります。種類（ReferenceError、TypeError、SyntaxError）は分類を示します。本文は何が悪かったかを説明し、かっこ内に問題の式がそのまま引用されていることもよくあります。そして行番号が、どこを見ればいいかを教えてくれます。</p><p>ただし、エラーが出た行がミスのある行とは限りません。12行目でbuttonがnullなら、本当の問題はHTMLのidの間違いかもしれませんし、bodyができる前のheadにscriptタグを置いたせいかもしれません。報告された行から始めて、その値がどこから来たのかをさかのぼりましょう。</p><ul><li>SyntaxError：コードを読むことすらできなかった。その行の周りのかっこ、引用符、カンマを確認する。</li><li>ReferenceError：その名前が存在しない。つづりと宣言場所を確認する。</li><li>TypeError：値の型が違う。その行の直前で値をログに出す。</li></ul></section><section><h2>コンソールの入力欄で試してみる</h2><p>式が何を返すかだけ知りたいときがあります。&quot;5&quot; + 3は何になる？配列のメソッドはどう動く？Code Editorでは、コンソールの入力欄にJavaScriptを入力するとすぐに結果が表示され、ターミナルのように履歴も使えます。ファイルを編集して再読み込みするより速いことがよくあります。</p></section><section><h2>公開前に後片付けを</h2><p>デバッグ用の出力は自分のためのものです。公開する前に、内部の値を出力するconsole.logの行は削除し、console.errorは本当の失敗のために残しておきます。そして訪問者と同じようにページを使ってみて、コンソールにエラーが出ていないことを確かめましょう。</p></section>
+console.log(total([&quot;5&quot;, 3])); // &quot;053&quot; instead of 8</code></pre></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section id="iphoneipad"><h2>iPhoneとiPadでよく見るエラーメッセージ</h2><p>iPhoneとiPadのSafariや、ほぼすべてのブラウザはAppleのJavaScriptエンジンを使っていて、そのメッセージはChrome向けのチュートリアルとは書き方が違います。よく出会うメッセージと、その多くの場合の意味をまとめました。</p><div class="table-wrap"><table><thead><tr><th>メッセージ</th><th>よくある原因</th></tr></thead><tbody><tr><td>ReferenceError: Can&#x27;t find variable: totl</td><td>変数名の打ち間違い、または変数が別の場所で宣言されている</td></tr><tr><td>TypeError: null is not an object (evaluating &#x27;button.addEventListener&#x27;)</td><td>getElementByIdやquerySelectorで何も見つからなかった：idが違う、または要素ができる前にスクリプトが実行された</td></tr><tr><td>TypeError: undefined is not an object (evaluating &#x27;user.name&#x27;)</td><td>変数やプロパティにまだ値が入っていない</td></tr><tr><td>TypeError: … is not a function</td><td>メソッド名のつづり間違い。たとえばfilterをfliterと書いた</td></tr><tr><td>SyntaxError: Unexpected end of script</td><td>閉じ波かっこや閉じかっこがない</td></tr></tbody></table></div></section><section id="s6"><h2>エラーメッセージの読み方</h2><p>エラーメッセージには役に立つ部分が3つあります。種類（ReferenceError、TypeError、SyntaxError）は分類を示します。本文は何が悪かったかを説明し、かっこ内に問題の式がそのまま引用されていることもよくあります。そして行番号が、どこを見ればいいかを教えてくれます。</p><p>ただし、エラーが出た行がミスのある行とは限りません。12行目でbuttonがnullなら、本当の問題はHTMLのidの間違いかもしれませんし、bodyができる前のheadにscriptタグを置いたせいかもしれません。報告された行から始めて、その値がどこから来たのかをさかのぼりましょう。</p><ul><li>SyntaxError：コードを読むことすらできなかった。その行の周りのかっこ、引用符、カンマを確認する。</li><li>ReferenceError：その名前が存在しない。つづりと宣言場所を確認する。</li><li>TypeError：値の型が違う。その行の直前で値をログに出す。</li></ul></section><section id="s7"><h2>コンソールの入力欄で試してみる</h2><p>式が何を返すかだけ知りたいときがあります。&quot;5&quot; + 3は何になる？配列のメソッドはどう動く？Code Editorでは、コンソールの入力欄にJavaScriptを入力するとすぐに結果が表示され、ターミナルのように履歴も使えます。ファイルを編集して再読み込みするより速いことがよくあります。</p></section><section id="s8"><h2>公開前に後片付けを</h2><p>デバッグ用の出力は自分のためのものです。公開する前に、内部の値を出力するconsole.logの行は削除し、console.errorは本当の失敗のために残しておきます。そして訪問者と同じようにページを使ってみて、コンソールにエラーが出ていないことを確かめましょう。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a></h2>
         <p>Code Editor AIがプロジェクトの中で一緒にコードを書き、変更します。ライブプレビュー、コンソール、オフラインのPython、20以上の言語に対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/code-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPhoneでconsole.logの出力を見られますか？</summary><p>Safariだけでは見られません。iPhoneにつないだMacのSafariのWebインスペクタか、コンソールを内蔵したアプリが必要です。Code Editorでは、コンソール出力、警告、エラーがページのプレビューのすぐ下に表示されます。</p></details><details><summary>iPhoneのSafariでコンソールを開くには？</summary><p>iPhoneのSafariには独自のコンソールがありません。iPhoneの「設定」のSafari「詳細」で「Webインスペクタ」をオンにし、iPhoneをMacにつないで、MacのSafariの「開発」メニューで選びます。</p></details><details><summary>エラーメッセージがチュートリアルと違うのはなぜ？</summary><p>多くのチュートリアルはChromeのメッセージを載せています。iPhoneやiPadのブラウザは通常AppleのJavaScriptエンジンを使っていて、同じエラーでも書き方が違います。たとえば「x is not defined」ではなく「Can&#x27;t find variable: x」となります。</p></details><details><summary>要素がnullになるのはなぜ？</summary><p>たいていは、getElementByIdのidがHTMLと完全には一致していないか、要素ができる前にスクリプトが実行されています。scriptタグをbodyの最後に置くか、DOMContentLoadedイベントを待ちましょう。</p></details><details><summary>パソコンでは動くJavaScriptがiPhoneで動かないのはなぜ？</summary><p>よくある原因は、iPhoneのブラウザエンジンがまだ対応していない機能、大文字と小文字が一致しないファイル名、タップではなくホバーなどマウスのイベントに頼ったコードです。どの行で失敗しているかは、たいていコンソールでわかります。</p></details><details><summary>iPhoneで直接JavaScriptを実行できますか？</summary><p>はい。iPhoneのブラウザはWebページ内のJavaScriptを実行しますし、Code Editorではコンソールの入力欄にJavaScriptを入力してすぐに結果を見ることもできます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年11月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="コードエディタ">
-    <img src="/assets/apps/code-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/code-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/code-editor/">コードエディタ</a>
     <p>Webサイトもスクリプトもどこでも</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/html-on-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでHTML、CSS、JavaScriptを書く方法</h3>
   <p>iPadやiPhoneでHTML、CSS、JavaScriptを書く方法。完成したサンプルページ、ライブプレビュー、プロジェクトフォルダ、スマホでのテスト、公開まで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/ai-coding-assistant/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでAIコーディングアシスタントを使う：Claude、ChatGPT、Gemini</h3>
   <p>iPadとiPhoneでAIを使ってコーディング。内蔵のCode Editor AIか、自分のAPIキーでClaude、ChatGPT、Gemini。プロンプトのコツ、変更の確認、プライバシーまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/run-python-on-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPhoneとiPadでPythonを実行する方法（オフライン）</h3>
   <p>iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/publish-website-github-pages/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法</h3>
   <p>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法。費用、URL、相対リンク、よくある落とし穴まで。あなたのサイトを今すぐ公開しましょう。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener">
-  <img src="/assets/apps/code-editor/icon.png" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/code-editor/icon.webp" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

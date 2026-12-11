@@ -38,7 +38,7 @@
   <nav>
     <a href="/#apps">Apps</a>
     <a href="/guides/">Guides</a>
-    <a href="/#contact">Contact</a>
+    <a class="nav-contact" href="/#contact">Contact</a>
     <details class="lang-menu"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">English</span></summary><ul><li><a href="/guides/python-for-school-ipad/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/de/ratgeber/python-im-unterricht-ipad/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/python-en-clase-ipad/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/python-au-lycee-ipad/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-for-school-ipad/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Guides for Python Editor</p>
     <h1>Python for school on iPad: a guide for students and teachers</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">Updated December 2026</time></p>
     <div class="guide-intro"><p>Many schools work with iPads, and computer science classes still teach Python. That fits well together: with an app that brings its own Python interpreter, students write and run real Python 3 code on the iPad without installing anything, without an account and without depending on the school Wi-Fi.</p><p>This guide shows how to get started in class, which topics work and how they look in code, how students hand in their work and what teachers should think about before tests.</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="56" height="56">
       <div><p class="kicker">The app for this</p><a class="name" href="/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Run Code Offline, Jupyter &amp; AI</p></div>
       <a class="store-badge" href="https://apps.apple.com/us/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
     </div>
-    <section><h2>Setup in class: no installation, no account</h2><p>On an iPad you can&#x27;t install Python the way you would on a computer. Instead, an app brings Python along. <a class="app-mention" href="/python-editor/">Python Editor</a> runs Python 3 directly on the device, on iPhone, iPad and Mac, and needs no account. Students open the app and can start right away.</p><p>Because the code runs on the iPad itself, the lesson doesn&#x27;t stop when the Wi-Fi is slow. Running Python, numpy, matplotlib, turtle graphics and the examples all work offline. Only extra packages such as pandas download once, the first time a program imports them, and stay on the device after that. If you plan to use them, let the class import them once while the connection works. For the basics of running code, see <a href="/guides/run-python-on-iphone/">how to run Python on iPhone and iPad</a>.</p><ul><li>Free: running Python, packages, notebooks, the 20 examples, projects, turtle and the error hints.</li><li>No pip and no terminal setup, so there is nothing to configure before the first lesson.</li><li>Classroom management features such as handing out or collecting assignments are not part of the app; use your school&#x27;s usual tools for that.</li></ul></section><section><h2>Variables, input and decisions</h2><p>The first lessons usually cover variables, input() and if. In Python Editor, input() asks for the answer in a dialog and print() writes to a console like a terminal, so interactive programs work just like on a computer.</p><pre><code>age = int(input(&quot;How old are you? &quot;))
+    <details class="toc" open><summary>On this page</summary><ol><li><a href="#setup-in-class-no-installation-no-account">Setup in class: no installation, no account</a></li><li><a href="#variables-input-and-decisions">Variables, input and decisions</a></li><li><a href="#loops-and-functions">Loops and functions</a></li><li><a href="#turtle-graphics-for-beginners">Turtle graphics for beginners</a></li><li><a href="#lists-files-and-data">Lists, files and data</a></li><li><a href="#charts-with-matplotlib">Charts with matplotlib</a></li><li><a href="#notebooks-for-worksheets">Notebooks for worksheets</a></li><li><a href="#sharing-and-handing-in-work">Sharing and handing in work</a></li><li><a href="#typing-tips-and-keyboards">Typing tips and keyboards</a></li><li><a href="#tests-and-quizzes-what-teachers-decide">Tests and quizzes: what teachers decide</a></li></ol></details>
+    <section id="setup-in-class-no-installation-no-account"><h2>Setup in class: no installation, no account</h2><p>On an iPad you can&#x27;t install Python the way you would on a computer. Instead, an app brings Python along. <a class="app-mention" href="/python-editor/">Python Editor</a> runs Python 3 directly on the device, on iPhone, iPad and Mac, and needs no account. Students open the app and can start right away.</p><p>Because the code runs on the iPad itself, the lesson doesn&#x27;t stop when the Wi-Fi is slow. Running Python, numpy, matplotlib, turtle graphics and the examples all work offline. Only extra packages such as pandas download once, the first time a program imports them, and stay on the device after that. If you plan to use them, let the class import them once while the connection works. For the basics of running code, see <a href="/guides/run-python-on-iphone/">how to run Python on iPhone and iPad</a>.</p><ul><li>Free: running Python, packages, notebooks, the 20 examples, projects, turtle and the error hints.</li><li>No pip and no terminal setup, so there is nothing to configure before the first lesson.</li><li>Classroom management features such as handing out or collecting assignments are not part of the app; use your school&#x27;s usual tools for that.</li></ul></section><section id="variables-input-and-decisions"><h2>Variables, input and decisions</h2><p>The first lessons usually cover variables, input() and if. In Python Editor, input() asks for the answer in a dialog and print() writes to a console like a terminal, so interactive programs work just like on a computer.</p><pre><code>age = int(input(&quot;How old are you? &quot;))
 
 if age &gt;= 18:
     print(&quot;You are an adult.&quot;)
@@ -63,7 +65,7 @@ elif age &gt;= 13:
 else:
     print(&quot;You are a child.&quot;)
 
-print(&quot;In ten years you will be&quot;, age + 10)</code></pre><ul><li>input() always returns text, so int() turns it into a number.</li><li>Indentation marks which lines belong to each branch.</li><li>Typing a word instead of a number causes a ValueError, which is a good moment to talk about errors.</li></ul></section><section><h2>Loops and functions</h2><p>Loops and functions are where most classes spend a lot of time. This small program defines a function and uses it in a loop to print a multiplication table.</p><pre><code>def times_table(n, up_to=10):
+print(&quot;In ten years you will be&quot;, age + 10)</code></pre><ul><li>input() always returns text, so int() turns it into a number.</li><li>Indentation marks which lines belong to each branch.</li><li>Typing a word instead of a number causes a ValueError, which is a good moment to talk about errors.</li></ul></section><section id="loops-and-functions"><h2>Loops and functions</h2><p>Loops and functions are where most classes spend a lot of time. This small program defines a function and uses it in a loop to print a multiplication table.</p><pre><code>def times_table(n, up_to=10):
     for i in range(1, up_to + 1):
         print(f&quot;{i} x {n} = {i * n}&quot;)
 
@@ -75,7 +77,7 @@ count = 0
 while total &lt; 100:
     count += 1
     total += count
-print(f&quot;1 + 2 + ... + {count} = {total}&quot;)</code></pre><ul><li>range(1, up_to + 1) counts from 1 to up_to, including it.</li><li>The while loop runs as long as the condition is true.</li><li>Students can change up_to or the limit of 100 and run the program again to see the effect.</li></ul></section><section><h2>Turtle graphics for beginners</h2><p>Turtle graphics make loops visible, which is why they are popular in school. In Python Editor, the turtle module draws right in the console, animated step by step. Keyboard and click events such as onkey or onclick don&#x27;t fire, so stick to drawings rather than games. More ideas are in these <a href="/guides/python-turtle-examples/">Python turtle examples</a>.</p><pre><code>import turtle
+print(f&quot;1 + 2 + ... + {count} = {total}&quot;)</code></pre><ul><li>range(1, up_to + 1) counts from 1 to up_to, including it.</li><li>The while loop runs as long as the condition is true.</li><li>Students can change up_to or the limit of 100 and run the program again to see the effect.</li></ul></section><section id="turtle-graphics-for-beginners"><h2>Turtle graphics for beginners</h2><p>Turtle graphics make loops visible, which is why they are popular in school. In Python Editor, the turtle module draws right in the console, animated step by step. Keyboard and click events such as onkey or onclick don&#x27;t fire, so stick to drawings rather than games. More ideas are in these <a href="/guides/python-turtle-examples/">Python turtle examples</a>.</p><pre><code>import turtle
 
 t = turtle.Turtle()
 t.speed(0)
@@ -86,7 +88,7 @@ for i in range(60):
     t.forward(i * 4)
     t.left(91)
 
-turtle.done()</code></pre></section><section><h2>Lists, files and data</h2><p>Later, classes move on to lists and working with data. In Python Editor every folder is a project with a file list and tabs, and a program runs in its file&#x27;s folder. So if grades.csv lies next to the script, open(&quot;grades.csv&quot;) reads it, and your own modules can be imported. Put a file grades.csv with the header line name,grade and rows such as Mia,2 next to this script:</p><pre><code>import csv
+turtle.done()</code></pre></section><section id="lists-files-and-data"><h2>Lists, files and data</h2><p>Later, classes move on to lists and working with data. In Python Editor every folder is a project with a file list and tabs, and a program runs in its file&#x27;s folder. So if grades.csv lies next to the script, open(&quot;grades.csv&quot;) reads it, and your own modules can be imported. Put a file grades.csv with the header line name,grade and rows such as Mia,2 next to this script:</p><pre><code>import csv
 
 with open(&quot;grades.csv&quot;, newline=&quot;&quot;) as f:
     rows = list(csv.DictReader(f))
@@ -94,7 +96,7 @@ with open(&quot;grades.csv&quot;, newline=&quot;&quot;) as f:
 grades = [int(row[&quot;grade&quot;]) for row in rows]
 print(&quot;Students:&quot;, len(grades))
 print(&quot;Average:&quot;, round(sum(grades) / len(grades), 2))
-print(&quot;Best grade:&quot;, min(grades))</code></pre><ul><li>Reading files from the project works, including CSV and JSON.</li><li>Files a program writes with open(&quot;out.txt&quot;, &quot;w&quot;) are not saved back into the folder; they only exist while the program runs.</li><li>More on this in <a href="/guides/python-read-csv-json/">reading CSV and JSON files in Python</a>.</li></ul></section><a class="guide-strip" href="/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Do it with Python Editor</span><b>Learn more →</b></a><section><h2>Charts with matplotlib</h2><p>numpy and matplotlib are built in and work offline. plt.show() puts the chart as a picture into the console, so students see the result of their data right away. For more, see <a href="/guides/matplotlib-on-iphone/">matplotlib on iPhone</a>.</p><pre><code>import matplotlib.pyplot as plt
+print(&quot;Best grade:&quot;, min(grades))</code></pre><ul><li>Reading files from the project works, including CSV and JSON.</li><li>Files a program writes with open(&quot;out.txt&quot;, &quot;w&quot;) are not saved back into the folder; they only exist while the program runs.</li><li>More on this in <a href="/guides/python-read-csv-json/">reading CSV and JSON files in Python</a>.</li></ul></section><a class="guide-strip" href="/python-editor/"><img src="/assets/apps/python-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Do it with Python Editor</span><b>Learn more →</b></a><section id="charts-with-matplotlib"><h2>Charts with matplotlib</h2><p>numpy and matplotlib are built in and work offline. plt.show() puts the chart as a picture into the console, so students see the result of their data right away. For more, see <a href="/guides/matplotlib-on-iphone/">matplotlib on iPhone</a>.</p><pre><code>import matplotlib.pyplot as plt
 
 subjects = [&quot;Math&quot;, &quot;English&quot;, &quot;Biology&quot;, &quot;History&quot;]
 hours = [5, 4, 2, 3]
@@ -102,9 +104,9 @@ hours = [5, 4, 2, 3]
 plt.bar(subjects, hours, color=&quot;steelblue&quot;)
 plt.title(&quot;Lessons per week&quot;)
 plt.ylabel(&quot;Hours&quot;)
-plt.show()</code></pre></section><section><h2>Notebooks for worksheets</h2><p>Jupyter notebooks (.ipynb) are a good fit for worksheets: explanations and tasks in Markdown cells, code in code cells that students complete and run one at a time. The cells share their variables, so a task can build on the one before. Python Editor opens and writes notebooks, so a teacher can prepare one and students work in their own copy. pandas tables show as plain text there. More in the guide to <a href="/guides/jupyter-notebook-on-ipad/">Jupyter notebooks on iPad</a>.</p></section><section><h2>Sharing and handing in work</h2><p>Python Editor works with real files, and files and folders from the Files app and iCloud Drive open right where they are. That gives several ways to share work:</p><ul><li>Through the Files app: share a .py or .ipynb file with AirDrop or upload it to the school&#x27;s platform.</li><li>Open a shared folder from the Files app or iCloud Drive in place, without copying it.</li><li>With Pro: export a whole project as a ZIP file, or use Git and GitHub to clone, commit, push and pull (see <a href="/guides/git-github-ipad/">Git and GitHub on iPad</a>).</li></ul></section><section><h2>Typing tips and keyboards</h2><p>Typing code on glass takes some getting used to. Python Editor indents automatically after a colon, closes brackets and quotes, suggests names while typing for Python, math, random, turtle, numpy and more, and has a bar above the keyboard with Tab, symbols and building blocks like if, for, def, class, try and with open. With an external keyboard, keyboard shortcuts work too, and the iPad becomes very close to a laptop for writing code.</p></section><section><h2>Tests and quizzes: what teachers decide</h2><p>Whether students may use an editor in a test, and in which form, is up to the teacher and the school. Keep in mind that Python Editor shows a short hint in plain words below an error, which helps learning but can also give away part of an answer. With Pro, Python Editor AI can explain errors and write code. If a test should be done without such help, set the rules clearly and use the device settings or exam tools your school already has. The app itself has no exam mode.</p></section>
+plt.show()</code></pre></section><section id="notebooks-for-worksheets"><h2>Notebooks for worksheets</h2><p>Jupyter notebooks (.ipynb) are a good fit for worksheets: explanations and tasks in Markdown cells, code in code cells that students complete and run one at a time. The cells share their variables, so a task can build on the one before. Python Editor opens and writes notebooks, so a teacher can prepare one and students work in their own copy. pandas tables show as plain text there. More in the guide to <a href="/guides/jupyter-notebook-on-ipad/">Jupyter notebooks on iPad</a>.</p></section><section id="sharing-and-handing-in-work"><h2>Sharing and handing in work</h2><p>Python Editor works with real files, and files and folders from the Files app and iCloud Drive open right where they are. That gives several ways to share work:</p><ul><li>Through the Files app: share a .py or .ipynb file with AirDrop or upload it to the school&#x27;s platform.</li><li>Open a shared folder from the Files app or iCloud Drive in place, without copying it.</li><li>With Pro: export a whole project as a ZIP file, or use Git and GitHub to clone, commit, push and pull (see <a href="/guides/git-github-ipad/">Git and GitHub on iPad</a>).</li></ul></section><section id="typing-tips-and-keyboards"><h2>Typing tips and keyboards</h2><p>Typing code on glass takes some getting used to. Python Editor indents automatically after a colon, closes brackets and quotes, suggests names while typing for Python, math, random, turtle, numpy and more, and has a bar above the keyboard with Tab, symbols and building blocks like if, for, def, class, try and with open. With an external keyboard, keyboard shortcuts work too, and the iPad becomes very close to a laptop for writing code.</p></section><section id="tests-and-quizzes-what-teachers-decide"><h2>Tests and quizzes: what teachers decide</h2><p>Whether students may use an editor in a test, and in which form, is up to the teacher and the school. Keep in mind that Python Editor shows a short hint in plain words below an error, which helps learning but can also give away part of an answer. With Pro, Python Editor AI can explain errors and write code. If a test should be done without such help, set the rules clearly and use the device settings or exam tools your school already has. The app itself has no exam mode.</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">The app for this</p>
         <h2><a href="/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
@@ -114,9 +116,10 @@ plt.show()</code></pre></section><section><h2>Notebooks for worksheets</h2><p>Ju
       </div>
     </aside>
     <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>Do students need an account to use Python on iPad?</summary><p>No. Python Editor needs no account. Students open the app and can write and run Python 3 right away.</p></details><details><summary>Does Python work on iPad without internet in class?</summary><p>Yes. Python 3, numpy, matplotlib and turtle graphics run on the iPad itself, also offline. Only extra packages like pandas need a connection once, when they download on first import.</p></details><details><summary>Does turtle work on iPad?</summary><p>Yes. In Python Editor, the turtle module draws in the console, animated. Keyboard and click events such as onkey and onclick don&#x27;t fire, so it suits drawings better than games.</p></details><details><summary>How do students hand in their Python files?</summary><p>The files are real files, so students can share them through the Files app, for example with AirDrop or by uploading them to the school&#x27;s platform. A whole project can also be exported as a ZIP file or pushed to GitHub (Pro).</p></details><details><summary>Can teachers manage the class in the app?</summary><p>No. Python Editor has no classroom management features such as handing out or collecting assignments. Use your school&#x27;s existing tools for that.</p></details><details><summary>Is Python Editor free for school?</summary><p>Yes. Running Python, packages, notebooks, the examples, projects and turtle are free. Pro adds features such as the AI assistant, Git and GitHub and iCloud sync, as a monthly or yearly subscription.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Updated December 2026</p><p>Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.</p><a class="text-link" href="/#apps">All apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Python Editor">
-    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/python-editor/">Python Editor</a>
     <p>Run Code Offline, Jupyter &amp; AI</p>
     <a class="store-badge" href="https://apps.apple.com/us/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
@@ -124,29 +127,29 @@ plt.show()</code></pre></section><section><h2>Notebooks for worksheets</h2><p>Ju
   </aside>
   </div>
   <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/run-python-on-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>How to run Python on iPhone and iPad (offline)</h3>
   <p>Run Python on iPhone and iPad: get an app with its own Python 3, write a script and run it with one tap. Free, offline, with input(), numpy and matplotlib.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/python-turtle-examples/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Python turtle graphics: 5 examples to start with</h3>
   <p>Five short, runnable Python turtle examples for beginners: a square, a filled star, a colorful spiral, a ring of circles and a recursive tree. Try them now.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Jupyter Notebook on iPad: open and run .ipynb files</h3>
   <p>Yes, you can run Jupyter notebooks on iPad: open .ipynb files, run code and Markdown cells and plot with matplotlib, right on the device and offline.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/matplotlib-on-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>matplotlib on iPhone and iPad: making charts with Python</h3>
   <p>Make matplotlib charts on iPhone and iPad: line, bar, scatter, histogram, pie and subplots with labels, legends and colors, even offline. Try the examples.</p>
   <span class="more-link">Read guide →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/us/app/id6450125642" rel="noopener">
-  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Free on the App Store</small></span><em>Get</em>
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Python Editor</b><small>Free on the App Store</small></span><em>Get</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

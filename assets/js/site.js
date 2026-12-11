@@ -1,8 +1,28 @@
 // Shared page script (kept out of the HTML so the Content-Security-Policy can forbid inline scripts).
-// Contact form: show the thank-you note after formsubmit.co sends the visitor back with ?sent=1.
+// Contact form (sent through the Cloudflare Worker jlauapps-contact). With script it's sent in place;
+// without, the worker sends the visitor back with ?sent=1 or ?error=1.
 (() => {
-  const sent = document.querySelector(".sent");
-  if (sent && location.search.includes("sent=1")) sent.hidden = false;
+  const form = document.querySelector(".contact-form");
+  if (!form) return;
+  const sent = document.querySelector(".sent"), failed = document.querySelector(".send-error");
+  if (location.search.includes("sent=1")) sent.hidden = false;
+  if (location.search.includes("error=1")) failed.hidden = false;
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = form.querySelector("button");
+    button.disabled = true;
+    sent.hidden = failed.hidden = true;
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!(await res.json()).ok) throw new Error();
+      form.reset();
+      sent.hidden = false;
+    } catch {
+      failed.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
+  });
 })();
 
 // Gallery arrows scroll by one screenshot; the edges fade only where there's more to see,
@@ -53,4 +73,28 @@
     bar.toggleAttribute("aria-hidden", !show);
     bar.tabIndex = show ? 0 : -1;
   }).observe(badge);
+})();
+
+// Guides index: a search box that filters the guide cards as you type (shown only with script).
+(() => {
+  const box = document.querySelector(".guide-search");
+  if (!box) return;
+  box.hidden = false;
+  const input = box.querySelector("input"), none = document.querySelector(".guide-none");
+  const blocks = [...document.querySelectorAll(".guides-index .guides-block")];
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  input.addEventListener("input", () => {
+    const words = norm(input.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    blocks.forEach(block => {
+      let inBlock = 0;
+      block.querySelectorAll(".guide-card").forEach(card => {
+        const hit = words.every(w => norm(card.textContent).includes(w));
+        card.hidden = !hit; inBlock += hit;
+      });
+      block.hidden = !inBlock; shown += inBlock;
+    });
+    document.querySelector(".guide-chips").hidden = words.length > 0;
+    none.hidden = shown > 0;
+  });
 })();

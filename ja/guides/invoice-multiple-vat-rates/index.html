@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/invoice-multiple-vat-rates/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/rechnung-mehrere-steuersaetze/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/factura-varios-tipos-iva/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/facture-plusieurs-taux-tva/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/invoice-multiple-vat-rates/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,57 +48,60 @@
   <article>
     <p class="kicker">VAT Calculatorのガイド</p>
     <h1>1枚の請求書に10%と8%：税率ごとの税抜・消費税・税込の出し方</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-09">更新：2026年12月</time></p>
     <div class="guide-intro"><p>税率の違う品目が1枚の請求書にあるときは、品目を税率ごとに分け、グループごとに金額を合計し、その合計に対して消費税を計算して、税率ごとに税抜・消費税・税込を示します。例：8%の品目が税抜3,000円、10%の品目が税抜1,500円なら、消費税は240円と150円です。合計額に1つの税率を掛けたり、税率を平均したりしてはいけません。</p><p>iPhoneとiPadの<a class="app-mention" href="/ja/mwst-rechner/">VAT Calculator</a>なら、品目を税率付きで追加し、税抜と税込を混ぜて入力すれば、税率ごとの税抜・消費税・税込が一覧になります。以下では、計算の手順、レシートと請求書の例、インボイス制度のルールを紹介します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/mwst-rechner/icon.png" alt="VAT Calculator app icon" width="56" height="56">
+      <img src="/assets/apps/mwst-rechner/icon.webp" alt="VAT Calculator app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/mwst-rechner/">VAT Calculator: Net &amp; Gross</a><p>税込・税抜を数秒で計算</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>4つのステップで計算する</h2><p>お店のレシートでも事業者の請求書でも、手順は同じです：</p><ul><li>品目ごとに税率を決めます。日本なら10%か8%です。</li><li>税込価格は税抜に直します：税抜＝税込÷（1＋税率）。</li><li>税率ごとに金額を合計し、その小計に対して消費税を計算します。</li><li>税率ごとに1行ずつ税抜・消費税・税込を示し、最後に全体の合計を書きます。</li></ul></section><section><h2>例：8%と10%が混ざったスーパーのレシート</h2><p>スーパーで食料品（8%）と洗剤などの日用品（10%）を買ったとします。店頭の価格は税込なので、税込から計算します。消費税の1円未満は切り捨てです：</p><div class="table-wrap"><table><thead><tr><th>税率</th><th>品目</th><th>税込</th><th>税抜</th><th>消費税</th></tr></thead><tbody><tr><td>8%</td><td>食料品</td><td>3,240円</td><td>3,000円</td><td>240円</td></tr><tr><td>10%</td><td>日用品</td><td>1,650円</td><td>1,500円</td><td>150円</td></tr><tr><td>合計</td><td></td><td>4,890円</td><td>4,500円</td><td>390円</td></tr></tbody></table></div></section><section><h2>例：税抜価格で作る事業者向けの請求書</h2><p>事業者どうしの請求書は、ふつう税抜から計算します。お茶の卸売業者が、お茶20,000円（飲食料品なので8%）と茶器10,000円（10%）を請求する場合、税抜合計は30,000円、消費税は1,600円＋1,000円＝2,600円、請求額は32,600円です。</p><p>テイクアウトとイートインも同じ考え方です。持ち帰りの弁当は8%、店内で食べれば10%になります。コンビニで弁当（8%）とビール（酒類なので10%）を一緒に買えば、1枚のレシートに2つの税率が並びます。</p></section><a class="guide-strip" href="/ja/mwst-rechner/"><img src="/assets/apps/mwst-rechner/icon.png" alt="" width="32" height="32" loading="lazy"><span>VAT Calculatorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>一番高くつく間違い：全部に1つの税率</h2><p>食料品8,640円（8%）と酒類3,300円（10%）、合計11,940円のレシートを考えます。正しい消費税は640円＋300円＝940円です。合計を1.1で割って全部10%とみなすと消費税は1,085円になり、仕入税額控除を145円多く計上してしまいます。逆に全部を8%で計算すると884円で、売る側なら納める税金が少なすぎます。税率を平均するのもだめです。結果は、それぞれの税率の品目がいくらずつあるかで変わるからです。</p><p>端数処理も問題になります。品目ごとに消費税を出して足し合わせると、税率ごとの小計で計算した額と1円ずれることがあります。インボイス制度では、消費税額の端数処理は1枚の適格請求書につき税率ごとに1回と決められているので、品目ごとの端数処理はできません。</p></section><section><h2>適格請求書（インボイス）に必要な記載事項</h2><p>2023年10月に始まったインボイス制度では、適格請求書に次の事項を記載します：発行事業者の氏名または名称と登録番号、取引年月日、取引内容（軽減税率の対象品目であればその旨）、税率ごとに区分して合計した対価の額（税抜または税込）と適用税率、税率ごとに区分した消費税額等、受け取る事業者の氏名または名称。</p><p>複数税率の請求書で大事なのは、税率ごとの合計額、適用税率、税率ごとの消費税額です。レシートで品目に「※」などの記号を付け、「※は軽減税率対象」と書くのはこのためです。</p></section><section><h2>レシートは適格簡易請求書で</h2><p>小売業、飲食店、タクシーなど不特定多数を相手にする事業では、記載事項を簡略化した適格簡易請求書を発行できます。受け取る側の氏名や名称は不要で、税率ごとの消費税額等か適用税率のどちらか一方を書けば足ります。ほかの事項（登録番号、取引年月日、取引内容、税率ごとの合計額）は必要です。税率については<a href="/ja/guides/vat-rates-europe/">ヨーロッパの付加価値税率</a>も参考になります。</p></section><section><h2>VAT Calculatorで請求書を分ける</h2><p>VAT Calculatorでは、税率の違う品目を追加し、税抜と税込を混ぜて入力し、数量も設定できます。税率ごとの税抜・消費税・税込、つまり請求書に必要な内訳がそのまま表示され、結果をテキストで共有できます。日本の10%と8%は自分の税率として登録しておくと便利です。1つの金額だけを計算したいなら、<a href="/ja/guides/calculate-vat/">消費税の計算方法</a>で公式を説明しています。</p><p>VAT Calculator Proでは、請求書のPDF、レシートのスキャン（金額をデバイス上で認識して請求書の品目にする機能）、税額のまとめも使えます。PayPalでも代金を受け取るなら、<a href="/ja/guides/paypal-fees-calculator/">PayPal手数料のガイド</a>が価格設定に役立ちます。</p><p>このガイドは一般的な情報であり、税務上のアドバイスではありません。</p></section>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">4つのステップで計算する</a></li><li><a href="#8-10">例：8%と10%が混ざったスーパーのレシート</a></li><li><a href="#s3">例：税抜価格で作る事業者向けの請求書</a></li><li><a href="#s4">一番高くつく間違い：全部に1つの税率</a></li><li><a href="#s5">適格請求書（インボイス）に必要な記載事項</a></li><li><a href="#s6">レシートは適格簡易請求書で</a></li><li><a href="#vat-calculator">VAT Calculatorで請求書を分ける</a></li></ol></details>
+    <section id="s1"><h2>4つのステップで計算する</h2><p>お店のレシートでも事業者の請求書でも、手順は同じです：</p><ul><li>品目ごとに税率を決めます。日本なら10%か8%です。</li><li>税込価格は税抜に直します：税抜＝税込÷（1＋税率）。</li><li>税率ごとに金額を合計し、その小計に対して消費税を計算します。</li><li>税率ごとに1行ずつ税抜・消費税・税込を示し、最後に全体の合計を書きます。</li></ul></section><section id="8-10"><h2>例：8%と10%が混ざったスーパーのレシート</h2><p>スーパーで食料品（8%）と洗剤などの日用品（10%）を買ったとします。店頭の価格は税込なので、税込から計算します。消費税の1円未満は切り捨てです：</p><div class="table-wrap"><table><thead><tr><th>税率</th><th>品目</th><th>税込</th><th>税抜</th><th>消費税</th></tr></thead><tbody><tr><td>8%</td><td>食料品</td><td>3,240円</td><td>3,000円</td><td>240円</td></tr><tr><td>10%</td><td>日用品</td><td>1,650円</td><td>1,500円</td><td>150円</td></tr><tr><td>合計</td><td></td><td>4,890円</td><td>4,500円</td><td>390円</td></tr></tbody></table></div></section><section id="s3"><h2>例：税抜価格で作る事業者向けの請求書</h2><p>事業者どうしの請求書は、ふつう税抜から計算します。お茶の卸売業者が、お茶20,000円（飲食料品なので8%）と茶器10,000円（10%）を請求する場合、税抜合計は30,000円、消費税は1,600円＋1,000円＝2,600円、請求額は32,600円です。</p><p>テイクアウトとイートインも同じ考え方です。持ち帰りの弁当は8%、店内で食べれば10%になります。コンビニで弁当（8%）とビール（酒類なので10%）を一緒に買えば、1枚のレシートに2つの税率が並びます。</p></section><a class="guide-strip" href="/ja/mwst-rechner/"><img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="32" height="32" loading="lazy"><span>VAT Calculatorならもっと簡単</span><b>詳しく見る →</b></a><section id="s4"><h2>一番高くつく間違い：全部に1つの税率</h2><p>食料品8,640円（8%）と酒類3,300円（10%）、合計11,940円のレシートを考えます。正しい消費税は640円＋300円＝940円です。合計を1.1で割って全部10%とみなすと消費税は1,085円になり、仕入税額控除を145円多く計上してしまいます。逆に全部を8%で計算すると884円で、売る側なら納める税金が少なすぎます。税率を平均するのもだめです。結果は、それぞれの税率の品目がいくらずつあるかで変わるからです。</p><p>端数処理も問題になります。品目ごとに消費税を出して足し合わせると、税率ごとの小計で計算した額と1円ずれることがあります。インボイス制度では、消費税額の端数処理は1枚の適格請求書につき税率ごとに1回と決められているので、品目ごとの端数処理はできません。</p></section><section id="s5"><h2>適格請求書（インボイス）に必要な記載事項</h2><p>2023年10月に始まったインボイス制度では、適格請求書に次の事項を記載します：発行事業者の氏名または名称と登録番号、取引年月日、取引内容（軽減税率の対象品目であればその旨）、税率ごとに区分して合計した対価の額（税抜または税込）と適用税率、税率ごとに区分した消費税額等、受け取る事業者の氏名または名称。</p><p>複数税率の請求書で大事なのは、税率ごとの合計額、適用税率、税率ごとの消費税額です。レシートで品目に「※」などの記号を付け、「※は軽減税率対象」と書くのはこのためです。</p></section><section id="s6"><h2>レシートは適格簡易請求書で</h2><p>小売業、飲食店、タクシーなど不特定多数を相手にする事業では、記載事項を簡略化した適格簡易請求書を発行できます。受け取る側の氏名や名称は不要で、税率ごとの消費税額等か適用税率のどちらか一方を書けば足ります。ほかの事項（登録番号、取引年月日、取引内容、税率ごとの合計額）は必要です。税率については<a href="/ja/guides/vat-rates-europe/">ヨーロッパの付加価値税率</a>も参考になります。</p></section><section id="vat-calculator"><h2>VAT Calculatorで請求書を分ける</h2><p>VAT Calculatorでは、税率の違う品目を追加し、税抜と税込を混ぜて入力し、数量も設定できます。税率ごとの税抜・消費税・税込、つまり請求書に必要な内訳がそのまま表示され、結果をテキストで共有できます。日本の10%と8%は自分の税率として登録しておくと便利です。1つの金額だけを計算したいなら、<a href="/ja/guides/calculate-vat/">消費税の計算方法</a>で公式を説明しています。</p><p>VAT Calculator Proでは、請求書のPDF、レシートのスキャン（金額をデバイス上で認識して請求書の品目にする機能）、税額のまとめも使えます。PayPalでも代金を受け取るなら、<a href="/ja/guides/paypal-fees-calculator/">PayPal手数料のガイド</a>が価格設定に役立ちます。</p><p>このガイドは一般的な情報であり、税務上のアドバイスではありません。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/mwst-rechner/icon.png" alt="VAT Calculator app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/mwst-rechner/icon.webp" alt="VAT Calculator app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/mwst-rechner/">VAT Calculator: Net &amp; Gross</a></h2>
         <p>税抜、税込、税額を数秒で計算。32か国の税率、複数の税率が混ざった請求書、レシートのスキャン、税額のまとめに対応しています。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/mwst-rechner/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>税率の違う品目がある請求書の消費税はどう計算する？</summary><p>品目を税率ごとに分け、税率ごとに金額を合計し、その小計に対して消費税を計算します。税率ごとに税抜・消費税・税込を示し、最後に全体を合計します。</p></details><details><summary>請求書全体に1つの税率を使ってもいい？</summary><p>いいえ。品目ごとにそれぞれの税率がかかります。合計に1つの税率を掛けると消費税額が間違い、数百円ずれることもよくあります。</p></details><details><summary>請求書に税率ごとの消費税額を書く必要はある？</summary><p>適格請求書（インボイス）では、税率ごとに区分した合計額と適用税率、税率ごとの消費税額等の記載が必要です。適格簡易請求書なら、消費税額等か適用税率のどちらかで足ります。</p></details><details><summary>適格簡易請求書とは？</summary><p>小売業や飲食店、タクシーなどが発行できる簡略化したインボイスです。受け取る側の名称が不要で、税率ごとの消費税額等か適用税率のどちらか一方を書けば足ります。</p></details><details><summary>消費税の端数処理は品目ごと？税率ごと？</summary><p>適格請求書では、1枚の請求書につき税率ごとに1回です。品目ごとに端数処理して合計することは認められていません。</p></details><details><summary>請求書を税率ごとに分けられるアプリは？</summary><p>iPhoneとiPadのVAT Calculatorは、税率の違う品目を合計し、税抜と税込を混ぜて入力でき、税率ごとの税抜・消費税・税込を表示します。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="VAT Calculator">
-    <img src="/assets/apps/mwst-rechner/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/mwst-rechner/">VAT Calculator</a>
     <p>税込・税抜を数秒で計算</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/calculate-vat/" style="--accent:#0ea5e9">
-  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.png" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
+  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
   <h3>消費税の計算：税込・税抜の求め方と、よくある間違い</h3>
   <p>消費税10%と8%の税込・税抜を正しく計算する公式。税込÷1.1、税込×10/110などの計算例と、よくある「10%引き」の間違いを解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/vat-rates-europe/" style="--accent:#0ea5e9">
-  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.png" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
+  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
   <h3>ヨーロッパの付加価値税率：国別の標準税率と軽減税率</h3>
   <p>EU全27か国とイギリス、スイス、ノルウェーの付加価値税（VAT）の標準税率と軽減税率を一覧に。2026年12月時点、2026年の変更点と公式の出典付き。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/werewolf-rules/" style="--accent:#8b5cf6">
-  <span class="genre"><img src="/assets/apps/howlnight/icon.png" alt="" width="22" height="22" loading="lazy">HowlNight</span>
+  <span class="genre"><img src="/assets/apps/howlnight/icon.webp" alt="" width="22" height="22" loading="lazy">HowlNight</span>
   <h3>人狼ゲームのルール：ゲームの流れとすべての役職を解説</h3>
   <p>人狼ゲームのルールを順を追って解説。役職の配り方、夜と昼の流れ、投票、勝利条件、すべての役職と夜の順番まで。数分で覚えて、今夜からすぐ遊べます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/impostor-game-rules/" style="--accent:#8b5cf6">
-  <span class="genre"><img src="/assets/apps/howlnight/icon.png" alt="" width="22" height="22" loading="lazy">HowlNight</span>
+  <span class="genre"><img src="/assets/apps/howlnight/icon.webp" alt="" width="22" height="22" loading="lazy">HowlNight</span>
   <h3>インポスターゲームのルール：1ラウンドの流れと勝つコツ</h3>
   <p>インポスターゲームのルールを解説。1人だけお題を知らないプレイヤーを探す遊び方、1ラウンドの流れ、最後のチャンス、得点の付け方、勝つコツまで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener">
-  <img src="/assets/apps/mwst-rechner/icon.png" alt="" width="40" height="40"><span><b>VAT Calculator</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="40" height="40"><span><b>VAT Calculator</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

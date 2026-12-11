@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/matplotlib-on-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/matplotlib-auf-dem-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/matplotlib-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/matplotlib-iphone-ipad/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/matplotlib-on-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Python Editorのガイド</p>
     <h1>iPhoneとiPadでmatplotlib：Pythonでグラフを作る</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>matplotlibは、Pythonのグラフの多くを作っているライブラリです。測定値をさっと折れ線にするものから、学校のレポート用にグラフを並べたものまで使えます。パソコンは必要ありません。端末上でPythonを実行するアプリがあれば、同じコードがiPhoneやiPadでも、Wi-Fiがなくても動きます。</p><p>このガイドでは、よく使うグラフの種類（折れ線、棒、散布図、ヒストグラム、円）を順に取り上げ、タイトル、ラベル、凡例、色の付け方、複数のグラフを1つの図にまとめる方法、そして結果を見るにはplt.show()を使う理由を説明します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/python-editor/">Python Editor: IDE＆ノートブック</a><p>オフラインでコード実行・Jupyter・AI</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>iPhoneでmatplotlibが動く仕組み</h2><p>matplotlibは通常、ウインドウを開くか画像ファイルを書き出します。スマホにはデスクトップのウインドウがないので、アプリがグラフを表示する必要があります。</p><p><a class="app-mention" href="/ja/python-editor/">Python Editor</a>では、numpyとmatplotlibが内蔵されていてオフラインで使えます。プログラムがplt.show()を呼ぶと、グラフが画像としてコンソールに、プログラムが出力する行と行の間に表示されます。作成したのに明示的に表示しなかったグラフは、実行の最後に表示されます。スマホでPythonを動かすのが初めてなら、まず<a href="/ja/guides/run-python-on-iphone/">iPhoneとiPadでPythonを実行する方法</a>から始めましょう。</p></section><section><h2>ラベルと凡例付きの折れ線グラフ</h2><p>時間とともに変わる値には、折れ線グラフが定番です。この例では、2つの都市の6か月間の平均気温を比べています。グラフ内の文字は、日本語フォントがなくても表示できるように英語のままにしています。</p><pre><code>import matplotlib.pyplot as plt
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#iphonematplotlib">iPhoneでmatplotlibが動く仕組み</a></li><li><a href="#s2">ラベルと凡例付きの折れ線グラフ</a></li><li><a href="#s3">カテゴリには棒グラフ</a></li><li><a href="#numpy">散布図とnumpyで引く傾向線</a></li><li><a href="#s5">ヒストグラム：値の分布を見る</a></li><li><a href="#s6">円グラフ</a></li><li><a href="#subplots1">subplotsで複数のグラフを1つの図に</a></li><li><a href="#s8">保存せずに表示する</a></li><li><a href="#s9">タッチ画面でグラフを描くコツ</a></li></ol></details>
+    <section id="iphonematplotlib"><h2>iPhoneでmatplotlibが動く仕組み</h2><p>matplotlibは通常、ウインドウを開くか画像ファイルを書き出します。スマホにはデスクトップのウインドウがないので、アプリがグラフを表示する必要があります。</p><p><a class="app-mention" href="/ja/python-editor/">Python Editor</a>では、numpyとmatplotlibが内蔵されていてオフラインで使えます。プログラムがplt.show()を呼ぶと、グラフが画像としてコンソールに、プログラムが出力する行と行の間に表示されます。作成したのに明示的に表示しなかったグラフは、実行の最後に表示されます。スマホでPythonを動かすのが初めてなら、まず<a href="/ja/guides/run-python-on-iphone/">iPhoneとiPadでPythonを実行する方法</a>から始めましょう。</p></section><section id="s2"><h2>ラベルと凡例付きの折れ線グラフ</h2><p>時間とともに変わる値には、折れ線グラフが定番です。この例では、2つの都市の6か月間の平均気温を比べています。グラフ内の文字は、日本語フォントがなくても表示できるように英語のままにしています。</p><pre><code>import matplotlib.pyplot as plt
 
 months = [&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;]
 berlin = [1, 2, 6, 11, 15, 18]
@@ -67,7 +69,7 @@ plt.xlabel(&quot;Month&quot;)
 plt.ylabel(&quot;°C&quot;)
 plt.legend()
 plt.grid(True, alpha=0.3)
-plt.show()</code></pre><ul><li>label=で線に名前を付け、plt.legend()でその名前を枠内に表示します。</li><li>color=には&quot;tab:blue&quot;や&quot;red&quot;のような名前や、&quot;#C44E52&quot;のような16進数の値を指定できます。</li><li>marker=&quot;o&quot;は各値に点を打ち、linestyle=&quot;--&quot;は線を破線にします。</li><li>alpha=0.3でグリッド線を薄くし、データの邪魔にならないようにします。</li></ul></section><section><h2>カテゴリには棒グラフ</h2><p>時間の変化ではなく別々のものを比べるときは、棒グラフのほうが読みやすくなります。plt.bar_label()は各棒の上に値を書きます。名前が長いときは、plt.barh()で棒を横向きにできます。</p><pre><code>import matplotlib.pyplot as plt
+plt.show()</code></pre><ul><li>label=で線に名前を付け、plt.legend()でその名前を枠内に表示します。</li><li>color=には&quot;tab:blue&quot;や&quot;red&quot;のような名前や、&quot;#C44E52&quot;のような16進数の値を指定できます。</li><li>marker=&quot;o&quot;は各値に点を打ち、linestyle=&quot;--&quot;は線を破線にします。</li><li>alpha=0.3でグリッド線を薄くし、データの邪魔にならないようにします。</li></ul></section><section id="s3"><h2>カテゴリには棒グラフ</h2><p>時間の変化ではなく別々のものを比べるときは、棒グラフのほうが読みやすくなります。plt.bar_label()は各棒の上に値を書きます。名前が長いときは、plt.barh()で棒を横向きにできます。</p><pre><code>import matplotlib.pyplot as plt
 
 fruits = [&quot;Apples&quot;, &quot;Bananas&quot;, &quot;Cherries&quot;, &quot;Dates&quot;]
 sold = [34, 27, 12, 8]
@@ -77,7 +79,7 @@ bars = plt.bar(fruits, sold, color=colors)
 plt.bar_label(bars)
 plt.title(&quot;Fruit sold this week&quot;)
 plt.ylabel(&quot;Pieces&quot;)
-plt.show()</code></pre></section><section><h2>散布図とnumpyで引く傾向線</h2><p>散布図は、2つの値に関係があるかどうかを示します。ここではnumpyでサンプルデータを作ります。生徒50人の勉強時間と、ランダムなばらつきを加えたテストの点数です。np.polyfit()で点の間に直線を当てはめます。</p><pre><code>import numpy as np
+plt.show()</code></pre></section><section id="numpy"><h2>散布図とnumpyで引く傾向線</h2><p>散布図は、2つの値に関係があるかどうかを示します。ここではnumpyでサンプルデータを作ります。生徒50人の勉強時間と、ランダムなばらつきを加えたテストの点数です。np.polyfit()で点の間に直線を当てはめます。</p><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 rng = np.random.default_rng(42)
@@ -94,7 +96,7 @@ plt.plot(x, m * x + b, color=&quot;black&quot;, label=f&quot;Trend: {m:.1f} poin
 plt.xlabel(&quot;Hours studied&quot;)
 plt.ylabel(&quot;Test score&quot;)
 plt.legend()
-plt.show()</code></pre><ul><li>c=scoreで各点を値に応じて色分けし、cmapで色のスケールを選びます。</li><li>s=40で点の大きさを決めます。</li><li>シードを42に固定しているので、何度実行しても同じ「ランダムな」データになります。</li></ul></section><a class="guide-strip" href="/ja/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Python Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>ヒストグラム：値の分布を見る</h2><p>ヒストグラムは、各範囲にいくつの値が入るかを数えます。binsで範囲の数を決めます。10と40を試して違いを見てみましょう。破線は平均値を示しています。</p><pre><code>import numpy as np
+plt.show()</code></pre><ul><li>c=scoreで各点を値に応じて色分けし、cmapで色のスケールを選びます。</li><li>s=40で点の大きさを決めます。</li><li>シードを42に固定しているので、何度実行しても同じ「ランダムな」データになります。</li></ul></section><a class="guide-strip" href="/ja/python-editor/"><img src="/assets/apps/python-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Python Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>ヒストグラム：値の分布を見る</h2><p>ヒストグラムは、各範囲にいくつの値が入るかを数えます。binsで範囲の数を決めます。10と40を試して違いを見てみましょう。破線は平均値を示しています。</p><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 rng = np.random.default_rng(1)
@@ -106,7 +108,7 @@ plt.axvline(heights.mean(), color=&quot;black&quot;, linestyle=&quot;--&quot;,
 plt.xlabel(&quot;Height (cm)&quot;)
 plt.ylabel(&quot;Number of people&quot;)
 plt.legend()
-plt.show()</code></pre></section><section><h2>円グラフ</h2><p>円グラフは全体に対する割合を表します。項目が少ないときに向いていて、5つか6つを超えるなら、たいてい棒グラフのほうがわかりやすくなります。autopctで各項目にパーセントを書き込みます。</p><pre><code>import matplotlib.pyplot as plt
+plt.show()</code></pre></section><section id="s6"><h2>円グラフ</h2><p>円グラフは全体に対する割合を表します。項目が少ないときに向いていて、5つか6つを超えるなら、たいてい棒グラフのほうがわかりやすくなります。autopctで各項目にパーセントを書き込みます。</p><pre><code>import matplotlib.pyplot as plt
 
 labels = [&quot;Rent&quot;, &quot;Food&quot;, &quot;Transport&quot;, &quot;Fun&quot;, &quot;Savings&quot;]
 amounts = [650, 300, 120, 150, 200]
@@ -114,7 +116,7 @@ amounts = [650, 300, 120, 150, 200]
 plt.pie(amounts, labels=labels, autopct=&quot;%1.0f%%&quot;, startangle=90)
 plt.title(&quot;Monthly budget&quot;)
 plt.axis(&quot;equal&quot;)
-plt.show()</code></pre></section><section><h2>subplotsで複数のグラフを1つの図に</h2><p>plt.subplots()はグラフを格子状に並べます。それぞれが同じ関数で描けるaxesオブジェクトで、タイトルやラベルにはset_title()、set_xlabel()、set_ylabel()を使います。fig.tight_layout()でラベルが重ならないように整えます。</p><pre><code>import numpy as np
+plt.show()</code></pre></section><section id="subplots1"><h2>subplotsで複数のグラフを1つの図に</h2><p>plt.subplots()はグラフを格子状に並べます。それぞれが同じ関数で描けるaxesオブジェクトで、タイトルやラベルにはset_title()、set_xlabel()、set_ylabel()を使います。fig.tight_layout()でラベルが重ならないように整えます。</p><pre><code>import numpy as np
 import matplotlib.pyplot as plt
 
 rng = np.random.default_rng(7)
@@ -134,51 +136,52 @@ axes[1, 1].hist(rng.normal(size=1000), bins=30)
 axes[1, 1].set_title(&quot;Histogram&quot;)
 
 fig.tight_layout()
-plt.show()</code></pre></section><section><h2>保存せずに表示する</h2><p>パソコン向けのチュートリアルの多くは、最後にplt.savefig(&quot;chart.png&quot;)を使います。Python Editorでは、プログラムが書き出したファイルは実行中のメモリにだけ残り、フォルダには保存されません。そのため、plt.savefig()を使っても後から見つけられる画像は残りません。代わりにplt.show()を使えば、グラフがコンソールに表示されます。</p><p>データの読み込みはその逆です。プログラムは自分のファイルがあるフォルダで実行されるので、隣にあるCSVやJSONのファイルを開いて、その中身をグラフにできます。ファイルの読み方は<a href="/ja/guides/python-read-csv-json/">PythonでCSVとJSONを読み込む方法</a>で、大きな表なら<a href="/ja/guides/pandas-on-ipad/">iPadでpandasを使う方法</a>で解説しています。よく使う関数は次のとおりです。</p><div class="table-wrap"><table><thead><tr><th>関数</th><th>できること</th></tr></thead><tbody><tr><td>plt.plot(x, y)</td><td>折れ線グラフ</td></tr><tr><td>plt.bar(names, values) / plt.barh(...)</td><td>縦／横の棒グラフ</td></tr><tr><td>plt.scatter(x, y)</td><td>散布図</td></tr><tr><td>plt.hist(values, bins=20)</td><td>ヒストグラム</td></tr><tr><td>plt.pie(values, labels=...)</td><td>円グラフ</td></tr><tr><td>plt.title(), plt.xlabel(), plt.ylabel()</td><td>タイトルと軸ラベル</td></tr><tr><td>plt.legend()</td><td>label=で付けた名前の凡例</td></tr><tr><td>plt.subplots(rows, cols)</td><td>1つの図に複数のグラフ</td></tr><tr><td>plt.show()</td><td>グラフをコンソールに表示</td></tr></tbody></table></div></section><section><h2>タッチ画面でグラフを描くコツ</h2><p>Python Editorは、numpyやmatplotlibも含めて入力中に名前の候補を出し、括弧や引用符を自動で閉じます。グラフの関数に渡す多くのキーワード引数を入力するときに助かります。グラフを手順ごとに説明したいなら、<a href="/ja/guides/jupyter-notebook-on-ipad/">iPadのJupyterノートブック</a>を使えば、セルを1つずつ実行して、各グラフをそのコードの隣に置いておけます。内蔵のサンプルにはデータとグラフを使ったものもあり、出発点にできます。「新規」メニューの「サンプル…」か「サンプルを見る」から開けます。</p></section>
+plt.show()</code></pre></section><section id="s8"><h2>保存せずに表示する</h2><p>パソコン向けのチュートリアルの多くは、最後にplt.savefig(&quot;chart.png&quot;)を使います。Python Editorでは、プログラムが書き出したファイルは実行中のメモリにだけ残り、フォルダには保存されません。そのため、plt.savefig()を使っても後から見つけられる画像は残りません。代わりにplt.show()を使えば、グラフがコンソールに表示されます。</p><p>データの読み込みはその逆です。プログラムは自分のファイルがあるフォルダで実行されるので、隣にあるCSVやJSONのファイルを開いて、その中身をグラフにできます。ファイルの読み方は<a href="/ja/guides/python-read-csv-json/">PythonでCSVとJSONを読み込む方法</a>で、大きな表なら<a href="/ja/guides/pandas-on-ipad/">iPadでpandasを使う方法</a>で解説しています。よく使う関数は次のとおりです。</p><div class="table-wrap"><table><thead><tr><th>関数</th><th>できること</th></tr></thead><tbody><tr><td>plt.plot(x, y)</td><td>折れ線グラフ</td></tr><tr><td>plt.bar(names, values) / plt.barh(...)</td><td>縦／横の棒グラフ</td></tr><tr><td>plt.scatter(x, y)</td><td>散布図</td></tr><tr><td>plt.hist(values, bins=20)</td><td>ヒストグラム</td></tr><tr><td>plt.pie(values, labels=...)</td><td>円グラフ</td></tr><tr><td>plt.title(), plt.xlabel(), plt.ylabel()</td><td>タイトルと軸ラベル</td></tr><tr><td>plt.legend()</td><td>label=で付けた名前の凡例</td></tr><tr><td>plt.subplots(rows, cols)</td><td>1つの図に複数のグラフ</td></tr><tr><td>plt.show()</td><td>グラフをコンソールに表示</td></tr></tbody></table></div></section><section id="s9"><h2>タッチ画面でグラフを描くコツ</h2><p>Python Editorは、numpyやmatplotlibも含めて入力中に名前の候補を出し、括弧や引用符を自動で閉じます。グラフの関数に渡す多くのキーワード引数を入力するときに助かります。グラフを手順ごとに説明したいなら、<a href="/ja/guides/jupyter-notebook-on-ipad/">iPadのJupyterノートブック</a>を使えば、セルを1つずつ実行して、各グラフをそのコードの隣に置いておけます。内蔵のサンプルにはデータとグラフを使ったものもあり、出発点にできます。「新規」メニューの「サンプル…」か「サンプルを見る」から開けます。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/python-editor/">Python Editor: IDE＆ノートブック</a></h2>
         <p>Python Editor AIがエラーを説明してコードを修正。GitとGitHubにも対応。numpy、matplotlib、turtle、Jupyterノートブック付きのPython 3をオフラインで。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/python-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPhoneでmatplotlibは使えますか？</summary><p>はい。Python Editorにはmatplotlibとnumpyが内蔵されています。plt.show()でグラフが画像としてコンソールに表示されます。</p></details><details><summary>グラフを作るのにインターネット接続は必要ですか？</summary><p>いいえ。Python Editorでは、numpyとmatplotlibはオフラインで動きます。pandasなどほかのパッケージだけは、最初にimportしたときに一度ダウンロードされます。</p></details><details><summary>plt.savefig()でファイルが作られないのはなぜですか？</summary><p>Python Editorでは、プログラムが書き出したファイルは実行中のメモリにだけ残り、フォルダには保存されません。グラフはplt.show()でコンソールに表示しましょう。</p></details><details><summary>plt.show()を書き忘れたらどうなりますか？</summary><p>作成したのに表示しなかったグラフも、実行の最後に表示されます。自分でplt.show()を呼ぶと、出力のどの位置にグラフを出すかを決められます。</p></details><details><summary>複数のグラフを一度に作れますか？</summary><p>はい。plt.subplots()で1つの図に格子状に並べるか、グラフごとにplt.show()を呼んで、複数の画像を順に表示できます。</p></details><details><summary>無料で使えますか？</summary><p>はい。Python Editorでは、Pythonの実行、numpy、matplotlib、その他のパッケージ、ノートブックは無料です。Proでは、AIアシスタントやiCloud同期などが、月額または年額のサブスクリプションで加わります。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Python Editor">
-    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/python-editor/">Python Editor</a>
     <p>オフラインでコード実行・Jupyter・AI</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/pandas-on-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPadとiPhoneでpandas：Pythonでデータ分析</h3>
   <p>iPadとiPhoneでpandasとnumpyを使う方法。CSVを読み込み、headとdescribeで確認し、絞り込み、集計、並べ替え、matplotlibでグラフ化まで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/run-python-on-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPhoneとiPadでPythonを実行する方法（オフライン）</h3>
   <p>iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPadでJupyter Notebook：.ipynbファイルを開いて実行する</h3>
   <p>iPadでもJupyterノートブックは使えます。.ipynbファイルを開き、コードとMarkdownのセルを実行し、matplotlibでグラフを描く。すべて端末上でオフラインで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/python-turtle-examples/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Pythonのturtleグラフィックス：最初に試したい5つのサンプル</h3>
   <p>初心者向けに、すぐ動かせるPythonのturtleサンプルを5つ紹介。正方形、塗りつぶした星、カラフルならせん、円の輪、再帰で描く木まで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener">
-  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Python Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

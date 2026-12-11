@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/calculate-vat/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/mehrwertsteuer-herausrechnen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/calcular-iva/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/calcul-tva/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/calculate-vat/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,59 +48,62 @@
   <article>
     <p class="kicker">VAT Calculatorのガイド</p>
     <h1>消費税の計算：税込・税抜の求め方と、よくある間違い</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-09">更新：2026年12月</time></p>
     <div class="guide-intro"><p>税抜価格から税込価格を出すには、税抜価格に「1＋税率」を掛けます。標準税率10%なら1,000円×1.1＝1,100円です。税込価格から税抜価格を出すには、同じ数で割ります。1,100円÷1.1＝1,000円で、消費税は100円、つまり税込価格の11分の1です。税込価格から10%を引いてはいけません。990円になり、計算が合いません。</p><p>iPhoneとiPadの<a class="app-mention" href="/ja/mwst-rechner/">VAT Calculator</a>は、入力するそばからこの計算をしてくれます。このガイドでは、日本の10%と8%の公式、計算例、よくある間違いをまとめます。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/mwst-rechner/icon.png" alt="VAT Calculator app icon" width="56" height="56">
+      <img src="/assets/apps/mwst-rechner/icon.webp" alt="VAT Calculator app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/mwst-rechner/">VAT Calculator: Net &amp; Gross</a><p>税込・税抜を数秒で計算</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>覚えておきたい2つの公式</h2><p>税抜は消費税を含まない価格、税込は消費税を含む価格です。税率は小数で表すので、10%は0.10、8%は0.08です。</p><pre><code>税込にする:  税込 = 税抜 × (1 + 税率)
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">覚えておきたい2つの公式</a></li><li><a href="#s2">税抜から税込を求める例</a></li><li><a href="#s3">税込から税抜を求める例</a></li><li><a href="#s4">よくある間違い：税込から10%を引く</a></li><li><a href="#s5">ほかにも気をつけたい間違い</a></li><li><a href="#s6">税抜と税込から税率を求める</a></li><li><a href="#s7">どの税率がかかる？</a></li><li><a href="#vat-calculator">VAT Calculatorで消費税を計算する</a></li></ol></details>
+    <section id="s1"><h2>覚えておきたい2つの公式</h2><p>税抜は消費税を含まない価格、税込は消費税を含む価格です。税率は小数で表すので、10%は0.10、8%は0.08です。</p><pre><code>税込にする:  税込 = 税抜 × (1 + 税率)
 税抜にする:  税抜 = 税込 ÷ (1 + 税率)
-消費税額:    消費税 = 税込 × 税率 ÷ (1 + 税率)</code></pre><ul><li>標準税率10%：税込＝税抜×1.1、税抜＝税込÷1.1、消費税＝税込×10/110（税込÷11）</li><li>軽減税率8%：税込＝税抜×1.08、税抜＝税込÷1.08、消費税＝税込×8/108（税込÷13.5）</li></ul></section><section><h2>税抜から税込を求める例</h2><p>こちらは簡単な方向です。税抜価格に「1＋税率」を掛けるか、先に消費税を計算して足します。1円未満の端数は、この表では切り捨てています。</p><div class="table-wrap"><table><thead><tr><th>税抜価格</th><th>税率</th><th>消費税</th><th>税込価格</th></tr></thead><tbody><tr><td>1,000円</td><td>10%</td><td>100円</td><td>1,100円</td></tr><tr><td>1,980円</td><td>10%</td><td>198円</td><td>2,178円</td></tr><tr><td>15,000円</td><td>10%</td><td>1,500円</td><td>16,500円</td></tr><tr><td>500円</td><td>8%</td><td>40円</td><td>540円</td></tr><tr><td>2,980円</td><td>8%</td><td>238円</td><td>3,218円</td></tr></tbody></table></div></section><section><h2>税込から税抜を求める例</h2><p>レシートのように税込価格しかわからない場合は割り算です。この表では消費税額（税込×税率÷（1＋税率））の1円未満を切り捨て、税抜を「税込－消費税」で出しています。こうすれば3つの数字が必ず合います。</p><div class="table-wrap"><table><thead><tr><th>税込価格</th><th>税率</th><th>消費税</th><th>税抜価格</th></tr></thead><tbody><tr><td>1,100円</td><td>10%</td><td>100円</td><td>1,000円</td></tr><tr><td>1,000円</td><td>10%</td><td>90円</td><td>910円</td></tr><tr><td>10,000円</td><td>10%</td><td>909円</td><td>9,091円</td></tr><tr><td>540円</td><td>8%</td><td>40円</td><td>500円</td></tr><tr><td>1,000円</td><td>8%</td><td>74円</td><td>926円</td></tr><tr><td>3,980円</td><td>8%</td><td>294円</td><td>3,686円</td></tr></tbody></table></div></section><section><h2>よくある間違い：税込から10%を引く</h2><p>税込価格から10%を引いて税抜を出す人は少なくありません。でもこれは間違いです。10%は税抜価格に対してかかっているからです。1,100円から10%を引くと税抜990円、消費税110円になりますが、正しくは1,000円と100円です。税込価格に占める消費税の割合は、税率より必ず小さくなります。10%なら11分の1（約9.09%）、8%なら約7.41%です。</p><p>金額が大きいほど差も広がります。税込110,000円の請求書で10%を引くと税抜99,000円になり、正しい100,000円より1,000円少なくなります。売上を少なく見積もったり、仕入税額を多く見積もったりする原因になります。</p></section><a class="guide-strip" href="/ja/mwst-rechner/"><img src="/assets/apps/mwst-rechner/icon.png" alt="" width="32" height="32" loading="lazy"><span>VAT Calculatorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>ほかにも気をつけたい間違い</h2><p>請求書や表計算でくり返し見かける間違いです：</p><ul><li>税率の取り違え。飲食料品（酒類と外食を除く）と定期購読の新聞は8%、それ以外は10%です。テイクアウトは8%、イートインは10%になります。</li><li>1行ずつ端数処理してから合計する。合計が数円ずれることがあります。適格請求書（インボイス）では、端数処理は1枚の請求書につき税率ごとに1回と決められています。</li><li>1枚の請求書で税抜と税込を混ぜる。いったんすべて税抜にそろえてから、税率ごとに消費税を計算します。</li><li>表示のルールを忘れる。消費者向けの価格は税込の総額表示が義務ですが、事業者向けの価格表は税抜のことがよくあります。</li></ul></section><section><h2>税抜と税込から税率を求める</h2><p>両方の価格がわかっていて、どの税率が使われたか確かめたいこともあります。税込を税抜で割り、1を引いて100を掛けます。540円÷500円＝1.08なので税率は8%。2,178円÷1,980円＝1.1なので10%です。きれいな税率にならないときは、どちらかの価格が端数処理されているか、値引きが含まれている可能性があります。</p></section><section><h2>どの税率がかかる？</h2><p>2026年12月現在、日本の消費税は標準税率10%（うち地方消費税2.2%）と軽減税率8%の2つです。軽減税率の対象は、酒類と外食を除く飲食料品と、週2回以上発行される定期購読の新聞です。なお、飲食料品の軽減税率を2027年4月から2年間1%に下げる法案が国会で審議されていますが、2026年12月時点では成立していません。請求の前に国税庁の最新情報を確認してください。</p><p>海外の消費税（VAT）は国によって大きく違い、EUの標準税率はルクセンブルクの17%からハンガリーの27%までです。一覧は<a href="/ja/guides/vat-rates-europe/">ヨーロッパの付加価値税率</a>にまとめています。税率の違う品目が1枚の請求書にあるときは、<a href="/ja/guides/invoice-multiple-vat-rates/">複数税率の請求書の分け方</a>を参考にしてください。</p><p>アメリカには付加価値税がありません。州や市が決める売上税（sales tax）をレジで上乗せしますが、足したり引いたりする計算は同じです。</p></section><section><h2>VAT Calculatorで消費税を計算する</h2><p>VAT Calculatorでは、税抜、税込、税額、税率のどれか1つを入力すれば、ほかはすぐに表示されます。イギリスやドイツなど32か国の税率がワンタップで選べ、日本の10%と8%のようによく使う税率を自分で追加できます。請求書と同じように端数を処理するので、税抜と税額の合計が必ず税込とぴったり合います。なお、アプリの表示は英語です。</p><p>税抜と税込から税率を求める機能、値引きや早期支払い割引の計算、複数税率の請求書の合計、メモ付きでの計算の保存も入っています。数字はデバイスの中にとどまります。PayPalで販売しているなら、<a href="/ja/guides/paypal-fees-calculator/">PayPalの手数料</a>のガイドも価格設定に役立ちます。VAT Calculator Proでは、レシートのスキャン、税額のまとめ、PDFとCSVの書き出しも使えます。</p><p>このガイドは一般的な情報であり、税務上のアドバイスではありません。</p></section>
+消費税額:    消費税 = 税込 × 税率 ÷ (1 + 税率)</code></pre><ul><li>標準税率10%：税込＝税抜×1.1、税抜＝税込÷1.1、消費税＝税込×10/110（税込÷11）</li><li>軽減税率8%：税込＝税抜×1.08、税抜＝税込÷1.08、消費税＝税込×8/108（税込÷13.5）</li></ul></section><section id="s2"><h2>税抜から税込を求める例</h2><p>こちらは簡単な方向です。税抜価格に「1＋税率」を掛けるか、先に消費税を計算して足します。1円未満の端数は、この表では切り捨てています。</p><div class="table-wrap"><table><thead><tr><th>税抜価格</th><th>税率</th><th>消費税</th><th>税込価格</th></tr></thead><tbody><tr><td>1,000円</td><td>10%</td><td>100円</td><td>1,100円</td></tr><tr><td>1,980円</td><td>10%</td><td>198円</td><td>2,178円</td></tr><tr><td>15,000円</td><td>10%</td><td>1,500円</td><td>16,500円</td></tr><tr><td>500円</td><td>8%</td><td>40円</td><td>540円</td></tr><tr><td>2,980円</td><td>8%</td><td>238円</td><td>3,218円</td></tr></tbody></table></div></section><section id="s3"><h2>税込から税抜を求める例</h2><p>レシートのように税込価格しかわからない場合は割り算です。この表では消費税額（税込×税率÷（1＋税率））の1円未満を切り捨て、税抜を「税込－消費税」で出しています。こうすれば3つの数字が必ず合います。</p><div class="table-wrap"><table><thead><tr><th>税込価格</th><th>税率</th><th>消費税</th><th>税抜価格</th></tr></thead><tbody><tr><td>1,100円</td><td>10%</td><td>100円</td><td>1,000円</td></tr><tr><td>1,000円</td><td>10%</td><td>90円</td><td>910円</td></tr><tr><td>10,000円</td><td>10%</td><td>909円</td><td>9,091円</td></tr><tr><td>540円</td><td>8%</td><td>40円</td><td>500円</td></tr><tr><td>1,000円</td><td>8%</td><td>74円</td><td>926円</td></tr><tr><td>3,980円</td><td>8%</td><td>294円</td><td>3,686円</td></tr></tbody></table></div></section><section id="s4"><h2>よくある間違い：税込から10%を引く</h2><p>税込価格から10%を引いて税抜を出す人は少なくありません。でもこれは間違いです。10%は税抜価格に対してかかっているからです。1,100円から10%を引くと税抜990円、消費税110円になりますが、正しくは1,000円と100円です。税込価格に占める消費税の割合は、税率より必ず小さくなります。10%なら11分の1（約9.09%）、8%なら約7.41%です。</p><p>金額が大きいほど差も広がります。税込110,000円の請求書で10%を引くと税抜99,000円になり、正しい100,000円より1,000円少なくなります。売上を少なく見積もったり、仕入税額を多く見積もったりする原因になります。</p></section><a class="guide-strip" href="/ja/mwst-rechner/"><img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="32" height="32" loading="lazy"><span>VAT Calculatorならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>ほかにも気をつけたい間違い</h2><p>請求書や表計算でくり返し見かける間違いです：</p><ul><li>税率の取り違え。飲食料品（酒類と外食を除く）と定期購読の新聞は8%、それ以外は10%です。テイクアウトは8%、イートインは10%になります。</li><li>1行ずつ端数処理してから合計する。合計が数円ずれることがあります。適格請求書（インボイス）では、端数処理は1枚の請求書につき税率ごとに1回と決められています。</li><li>1枚の請求書で税抜と税込を混ぜる。いったんすべて税抜にそろえてから、税率ごとに消費税を計算します。</li><li>表示のルールを忘れる。消費者向けの価格は税込の総額表示が義務ですが、事業者向けの価格表は税抜のことがよくあります。</li></ul></section><section id="s6"><h2>税抜と税込から税率を求める</h2><p>両方の価格がわかっていて、どの税率が使われたか確かめたいこともあります。税込を税抜で割り、1を引いて100を掛けます。540円÷500円＝1.08なので税率は8%。2,178円÷1,980円＝1.1なので10%です。きれいな税率にならないときは、どちらかの価格が端数処理されているか、値引きが含まれている可能性があります。</p></section><section id="s7"><h2>どの税率がかかる？</h2><p>2026年12月現在、日本の消費税は標準税率10%（うち地方消費税2.2%）と軽減税率8%の2つです。軽減税率の対象は、酒類と外食を除く飲食料品と、週2回以上発行される定期購読の新聞です。なお、飲食料品の軽減税率を2027年4月から2年間1%に下げる法案が国会で審議されていますが、2026年12月時点では成立していません。請求の前に国税庁の最新情報を確認してください。</p><p>海外の消費税（VAT）は国によって大きく違い、EUの標準税率はルクセンブルクの17%からハンガリーの27%までです。一覧は<a href="/ja/guides/vat-rates-europe/">ヨーロッパの付加価値税率</a>にまとめています。税率の違う品目が1枚の請求書にあるときは、<a href="/ja/guides/invoice-multiple-vat-rates/">複数税率の請求書の分け方</a>を参考にしてください。</p><p>アメリカには付加価値税がありません。州や市が決める売上税（sales tax）をレジで上乗せしますが、足したり引いたりする計算は同じです。</p></section><section id="vat-calculator"><h2>VAT Calculatorで消費税を計算する</h2><p>VAT Calculatorでは、税抜、税込、税額、税率のどれか1つを入力すれば、ほかはすぐに表示されます。イギリスやドイツなど32か国の税率がワンタップで選べ、日本の10%と8%のようによく使う税率を自分で追加できます。請求書と同じように端数を処理するので、税抜と税額の合計が必ず税込とぴったり合います。なお、アプリの表示は英語です。</p><p>税抜と税込から税率を求める機能、値引きや早期支払い割引の計算、複数税率の請求書の合計、メモ付きでの計算の保存も入っています。数字はデバイスの中にとどまります。PayPalで販売しているなら、<a href="/ja/guides/paypal-fees-calculator/">PayPalの手数料</a>のガイドも価格設定に役立ちます。VAT Calculator Proでは、レシートのスキャン、税額のまとめ、PDFとCSVの書き出しも使えます。</p><p>このガイドは一般的な情報であり、税務上のアドバイスではありません。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/mwst-rechner/icon.png" alt="VAT Calculator app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/mwst-rechner/icon.webp" alt="VAT Calculator app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/mwst-rechner/">VAT Calculator: Net &amp; Gross</a></h2>
         <p>税抜、税込、税額を数秒で計算。32か国の税率、複数の税率が混ざった請求書、レシートのスキャン、税額のまとめに対応しています。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/mwst-rechner/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>税込価格から消費税10%を抜くには？</summary><p>税込価格を1.1で割ります。1,100円なら税抜1,000円、消費税100円です。10%の場合、消費税は常に税込価格の11分の1です。</p></details><details><summary>税抜価格に消費税10%を足すには？</summary><p>税抜価格に1.1を掛けます。税抜1,000円は税込1,100円になり、消費税は100円です。</p></details><details><summary>税込価格から10%を引くのはなぜ間違い？</summary><p>10%は税抜価格に対する割合だからです。1,100円から10%を引くと990円ですが、正しい税抜は1,000円です。税込価格に占める10%の消費税の割合は約9.09%です。</p></details><details><summary>軽減税率8%の消費税を抜くには？</summary><p>税込価格を1.08で割ります。税込540円は税抜500円、消費税40円です。消費税額だけなら税込×8/108、約7.41%です。</p></details><details><summary>2つの価格から税率を求めるには？</summary><p>税込を税抜で割り、1を引いて100を掛けます。540円÷500円＝1.08なので税率は8%です。</p></details><details><summary>消費税をすばやく計算できるアプリは？</summary><p>iPhoneとiPadのVAT Calculatorは入力するそばから消費税を足したり引いたりでき、32か国の税率に加えて日本の10%と8%も自分で登録できます。複数税率の請求書や税率を求める機能もあります。電卓は無料です。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="VAT Calculator">
-    <img src="/assets/apps/mwst-rechner/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/mwst-rechner/">VAT Calculator</a>
     <p>税込・税抜を数秒で計算</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/vat-rates-europe/" style="--accent:#0ea5e9">
-  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.png" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
+  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
   <h3>ヨーロッパの付加価値税率：国別の標準税率と軽減税率</h3>
   <p>EU全27か国とイギリス、スイス、ノルウェーの付加価値税（VAT）の標準税率と軽減税率を一覧に。2026年12月時点、2026年の変更点と公式の出典付き。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/invoice-multiple-vat-rates/" style="--accent:#0ea5e9">
-  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.png" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
+  <span class="genre"><img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="22" height="22" loading="lazy">VAT Calculator</span>
   <h3>1枚の請求書に10%と8%：税率ごとの税抜・消費税・税込の出し方</h3>
   <p>消費税10%と8%が混ざった請求書やレシートで、税率ごとに税抜・消費税・税込を出す方法。インボイス（適格請求書）の記載事項と端数処理も解説。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/werewolf-rules/" style="--accent:#8b5cf6">
-  <span class="genre"><img src="/assets/apps/howlnight/icon.png" alt="" width="22" height="22" loading="lazy">HowlNight</span>
+  <span class="genre"><img src="/assets/apps/howlnight/icon.webp" alt="" width="22" height="22" loading="lazy">HowlNight</span>
   <h3>人狼ゲームのルール：ゲームの流れとすべての役職を解説</h3>
   <p>人狼ゲームのルールを順を追って解説。役職の配り方、夜と昼の流れ、投票、勝利条件、すべての役職と夜の順番まで。数分で覚えて、今夜からすぐ遊べます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/impostor-game-rules/" style="--accent:#8b5cf6">
-  <span class="genre"><img src="/assets/apps/howlnight/icon.png" alt="" width="22" height="22" loading="lazy">HowlNight</span>
+  <span class="genre"><img src="/assets/apps/howlnight/icon.webp" alt="" width="22" height="22" loading="lazy">HowlNight</span>
   <h3>インポスターゲームのルール：1ラウンドの流れと勝つコツ</h3>
   <p>インポスターゲームのルールを解説。1人だけお題を知らないプレイヤーを探す遊び方、1ラウンドの流れ、最後のチャンス、得点の付け方、勝つコツまで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6443979216" rel="noopener">
-  <img src="/assets/apps/mwst-rechner/icon.png" alt="" width="40" height="40"><span><b>VAT Calculator</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/mwst-rechner/icon.webp" alt="" width="40" height="40"><span><b>VAT Calculator</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

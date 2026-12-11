@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/markdown-cheat-sheet/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/markdown-spickzettel/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/chuleta-markdown/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/aide-memoire-markdown/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/markdown-cheat-sheet/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,71 +48,74 @@
   <article>
     <p class="kicker">Markdown Editorのガイド</p>
     <h1>Markdown記法チートシート：すべての書き方を一覧で</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-11-10">更新：2026年11月</time></p>
     <div class="guide-intro"><p>Markdownは、いくつかの記号だけでプレーンテキストを整形された文書に変えます。このチートシートでは記法を2つのグループに分けて紹介します。CommonMark互換のレンダラーならどこでも使える基本記法と、多くのエディタが対応しているGitHub Flavored Markdown（GFM）の拡張記法です。</p><p>アプリで記法がうまく表示されないときは、まずどちらのグループに属するかを確認してください。表、タスクリスト、取り消し線はCommonMark自体には含まれていません。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/markdown-editor/icon.png" alt="Markdown Editor app icon" width="56" height="56">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/markdown-editor/">Markdown Editor: マークダウン</a><p>メモを書いてmdファイルをプレビュー</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>CommonMark：基本の記法</h2><p>見出しはシャープ記号の後に半角スペースが必要です。「# タイトル」は見出しになりますが、「#タイトル」はなりません。単語の途中を強調したいときはアスタリスクを使います。un*frigging*believableは途中が斜体になりますが、snake_case_nameのような単語内のアンダースコアはそのまま表示されます。</p><div class="table-wrap"><table><thead><tr><th>要素</th><th>記法</th><th>別の書き方</th></tr></thead><tbody><tr><td>見出し1〜6</td><td><code># 見出し</code></td><td><code>###### 見出し</code></td></tr><tr><td>太字</td><td><code>**太字**</code></td><td><code>__太字__</code></td></tr><tr><td>斜体</td><td><code>*斜体*</code></td><td><code>_斜体_</code></td></tr><tr><td>太字＋斜体</td><td><code>***太字斜体***</code></td><td><code>___太字斜体___</code></td></tr><tr><td>インラインコード</td><td>`code`（前後にバッククォート1つ）</td><td>コードにバッククォートが含まれるなら2つで囲む</td></tr><tr><td>リンク</td><td><code>[テキスト](https://example.com)</code></td><td><code>[テキスト](https://example.com &quot;タイトル&quot;)</code></td></tr><tr><td>参照リンク</td><td><code>[テキスト][1]</code></td><td><code>[1]: https://example.com</code></td></tr><tr><td>画像</td><td><code>![代替テキスト](image.png)</code></td><td><code>![代替テキスト](image.png &quot;タイトル&quot;)</code></td></tr><tr><td>自動リンク</td><td><code>&lt;https://example.com&gt;</code></td><td>なし</td></tr><tr><td>引用</td><td><code>&gt; 引用</code></td><td><code>&gt;&gt; 入れ子の引用</code></td></tr><tr><td>箇条書きリスト</td><td><code>- 項目</code></td><td><code>* 項目</code></td></tr><tr><td>番号付きリスト</td><td><code>1. 項目</code></td><td><code>1) 項目</code></td></tr><tr><td>水平線</td><td><code>---</code></td><td><code>***</code></td></tr><tr><td>強制改行</td><td>行末に半角スペース2つ</td><td>行末にバックスラッシュ</td></tr><tr><td>文字のエスケープ</td><td><code>\*斜体にしない\*</code></td><td>ASCIIの記号すべてに使える</td></tr><tr><td>インデントによるコードブロック</td><td>各行を半角スペース4つでインデント</td><td>フェンス付きコードブロックがおすすめ</td></tr></tbody></table></div></section><section><h2>GitHub Flavored Markdownの拡張記法</h2><p>GFMはCommonMarkの上位互換です。GitHub、多くの静的サイトジェネレーター、ほとんどのMarkdownエディタがこれらの拡張に対応しています。脚注はGitHubや多くのエディタで使えますが、GFMの仕様には含まれていないため、対応状況はまちまちです。表には1行では書ききれないルールがいくつかあります。揃え、|のエスケープ、改行については<a href="/ja/guides/markdown-tables/">Markdownで表を作る方法</a>で解説しています。</p><div class="table-wrap"><table><thead><tr><th>要素</th><th>記法</th><th>補足</th></tr></thead><tbody><tr><td>表</td><td><code>| A | B |</code></td><td>見出し行の後に | --- | --- | のような行</td></tr><tr><td>タスクリスト</td><td><code>- [ ] 未完了</code></td><td><code>- [x] 完了</code></td></tr><tr><td>取り消し線</td><td><code>~~テキスト~~</code></td><td>GFMではチルダ1つでも可</td></tr><tr><td>URLの自動リンク</td><td><code>www.example.com</code></td><td><code>https://example.com</code></td></tr><tr><td>脚注（GitHub。GFM仕様外）</td><td><code>本文[^1]</code></td><td><code>[^1]: 注の内容</code></td></tr></tbody></table></div></section><section><h2>コードブロック</h2><p>複数行のコードは、前後の行にバッククォートを3つだけ書いて囲みます。最初のバッククォートの後に書く単語は言語名で、多くのレンダラーはこれを使ってシンタックスハイライトをかけます。チルダ3つ（~~~）でも同じように使えます。</p><pre><code>```python
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#commonmark">CommonMark：基本の記法</a></li><li><a href="#github-flavored-markdown">GitHub Flavored Markdownの拡張記法</a></li><li><a href="#s3">コードブロック</a></li><li><a href="#s4">入れ子のリストとタスクリスト</a></li><li><a href="#s5">もう一つの見出しの書き方</a></li><li><a href="#s6">よくある落とし穴</a></li><li><a href="#s7">書きながら結果を確認する</a></li></ol></details>
+    <section id="commonmark"><h2>CommonMark：基本の記法</h2><p>見出しはシャープ記号の後に半角スペースが必要です。「# タイトル」は見出しになりますが、「#タイトル」はなりません。単語の途中を強調したいときはアスタリスクを使います。un*frigging*believableは途中が斜体になりますが、snake_case_nameのような単語内のアンダースコアはそのまま表示されます。</p><div class="table-wrap"><table><thead><tr><th>要素</th><th>記法</th><th>別の書き方</th></tr></thead><tbody><tr><td>見出し1〜6</td><td><code># 見出し</code></td><td><code>###### 見出し</code></td></tr><tr><td>太字</td><td><code>**太字**</code></td><td><code>__太字__</code></td></tr><tr><td>斜体</td><td><code>*斜体*</code></td><td><code>_斜体_</code></td></tr><tr><td>太字＋斜体</td><td><code>***太字斜体***</code></td><td><code>___太字斜体___</code></td></tr><tr><td>インラインコード</td><td>`code`（前後にバッククォート1つ）</td><td>コードにバッククォートが含まれるなら2つで囲む</td></tr><tr><td>リンク</td><td><code>[テキスト](https://example.com)</code></td><td><code>[テキスト](https://example.com &quot;タイトル&quot;)</code></td></tr><tr><td>参照リンク</td><td><code>[テキスト][1]</code></td><td><code>[1]: https://example.com</code></td></tr><tr><td>画像</td><td><code>![代替テキスト](image.png)</code></td><td><code>![代替テキスト](image.png &quot;タイトル&quot;)</code></td></tr><tr><td>自動リンク</td><td><code>&lt;https://example.com&gt;</code></td><td>なし</td></tr><tr><td>引用</td><td><code>&gt; 引用</code></td><td><code>&gt;&gt; 入れ子の引用</code></td></tr><tr><td>箇条書きリスト</td><td><code>- 項目</code></td><td><code>* 項目</code></td></tr><tr><td>番号付きリスト</td><td><code>1. 項目</code></td><td><code>1) 項目</code></td></tr><tr><td>水平線</td><td><code>---</code></td><td><code>***</code></td></tr><tr><td>強制改行</td><td>行末に半角スペース2つ</td><td>行末にバックスラッシュ</td></tr><tr><td>文字のエスケープ</td><td><code>\*斜体にしない\*</code></td><td>ASCIIの記号すべてに使える</td></tr><tr><td>インデントによるコードブロック</td><td>各行を半角スペース4つでインデント</td><td>フェンス付きコードブロックがおすすめ</td></tr></tbody></table></div></section><section id="github-flavored-markdown"><h2>GitHub Flavored Markdownの拡張記法</h2><p>GFMはCommonMarkの上位互換です。GitHub、多くの静的サイトジェネレーター、ほとんどのMarkdownエディタがこれらの拡張に対応しています。脚注はGitHubや多くのエディタで使えますが、GFMの仕様には含まれていないため、対応状況はまちまちです。表には1行では書ききれないルールがいくつかあります。揃え、|のエスケープ、改行については<a href="/ja/guides/markdown-tables/">Markdownで表を作る方法</a>で解説しています。</p><div class="table-wrap"><table><thead><tr><th>要素</th><th>記法</th><th>補足</th></tr></thead><tbody><tr><td>表</td><td><code>| A | B |</code></td><td>見出し行の後に | --- | --- | のような行</td></tr><tr><td>タスクリスト</td><td><code>- [ ] 未完了</code></td><td><code>- [x] 完了</code></td></tr><tr><td>取り消し線</td><td><code>~~テキスト~~</code></td><td>GFMではチルダ1つでも可</td></tr><tr><td>URLの自動リンク</td><td><code>www.example.com</code></td><td><code>https://example.com</code></td></tr><tr><td>脚注（GitHub。GFM仕様外）</td><td><code>本文[^1]</code></td><td><code>[^1]: 注の内容</code></td></tr></tbody></table></div></section><section id="s3"><h2>コードブロック</h2><p>複数行のコードは、前後の行にバッククォートを3つだけ書いて囲みます。最初のバッククォートの後に書く単語は言語名で、多くのレンダラーはこれを使ってシンタックスハイライトをかけます。チルダ3つ（~~~）でも同じように使えます。</p><pre><code>```python
 def greet(name):
     return f&quot;Hello, {name}&quot;
-```</code></pre></section><a class="guide-strip" href="/ja/markdown-editor/"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Markdown Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>入れ子のリストとタスクリスト</h2><p>入れ子の項目は、親項目のテキストが始まる位置までインデントします。「- 項目」の下なら半角スペース2つ、「1. 項目」の下なら3つです。番号付きリストの数字は連番でなくてもかまいません。レンダラーは最初の数字から数えます。</p><pre><code>- 果物
+```</code></pre></section><a class="guide-strip" href="/ja/markdown-editor/"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Markdown Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="s4"><h2>入れ子のリストとタスクリスト</h2><p>入れ子の項目は、親項目のテキストが始まる位置までインデントします。「- 項目」の下なら半角スペース2つ、「1. 項目」の下なら3つです。番号付きリストの数字は連番でなくてもかまいません。レンダラーは最初の数字から数えます。</p><pre><code>- 果物
   - りんご
   - なし
 1. 最初の手順
    1. 細かい手順
 
 - [x] 下書きを書く
-- [ ] 校正する</code></pre></section><section><h2>もう一つの見出しの書き方</h2><p>CommonMarkでは、イコールやハイフンで下線を引く「setext」形式の見出しも使えます。ただしレベル1と2だけです。</p><pre><code>見出し1
+- [ ] 校正する</code></pre></section><section id="s5"><h2>もう一つの見出しの書き方</h2><p>CommonMarkでは、イコールやハイフンで下線を引く「setext」形式の見出しも使えます。ただしレベル1と2だけです。</p><pre><code>見出し1
 =========
 
 見出し2
----------</code></pre></section><section><h2>よくある落とし穴</h2><ul><li>テキスト行の直下に---を書くと、その行が見出しになります。水平線の上には空行を入れましょう。</li><li>段落の中の単純な改行はスペースとして表示されます。行末に半角スペース2つかバックスラッシュを付けるか、空行を入れて新しい段落にしてください。</li><li>段落、リスト、表、コードブロックなどのブロックの間には空行を入れましょう。常に正しい書き方で、厳格なレンダラーでも思わぬ表示崩れを防げます。</li><li>HTMLの直接記述はCommonMarkでは許可されていますが、多くのアプリやサイトがセキュリティ上の理由で除去します。</li><li>*、_、#、[ をそのまま表示したいときは、前にバックスラッシュを付けます。</li></ul></section><section><h2>書きながら結果を確認する</h2><p><a class="app-mention" href="/ja/markdown-editor/">Markdown Editor</a>は、見出し、太字、斜体、コード、リンク、リスト、引用を入力と同時にハイライト表示します。キーボード上の書式バーからは、見出し、リスト、チェックリスト、リンク、コード、引用、表、画像をワンタップで挿入できます。目のアイコンをタップすると、表、チェックリスト、入れ子のリスト、コードブロック、画像を含むプレビューが開きます。iPadではテキストとプレビューが左右に並びます（詳しくは<a href="/ja/guides/markdown-on-iphone/">iPhoneとiPadでMarkdownを書く</a>）。Markdown Editor Proなら、ドキュメントを整形済みのPDFやHTMLに書き出せます。</p></section>
+---------</code></pre></section><section id="s6"><h2>よくある落とし穴</h2><ul><li>テキスト行の直下に---を書くと、その行が見出しになります。水平線の上には空行を入れましょう。</li><li>段落の中の単純な改行はスペースとして表示されます。行末に半角スペース2つかバックスラッシュを付けるか、空行を入れて新しい段落にしてください。</li><li>段落、リスト、表、コードブロックなどのブロックの間には空行を入れましょう。常に正しい書き方で、厳格なレンダラーでも思わぬ表示崩れを防げます。</li><li>HTMLの直接記述はCommonMarkでは許可されていますが、多くのアプリやサイトがセキュリティ上の理由で除去します。</li><li>*、_、#、[ をそのまま表示したいときは、前にバックスラッシュを付けます。</li></ul></section><section id="s7"><h2>書きながら結果を確認する</h2><p><a class="app-mention" href="/ja/markdown-editor/">Markdown Editor</a>は、見出し、太字、斜体、コード、リンク、リスト、引用を入力と同時にハイライト表示します。キーボード上の書式バーからは、見出し、リスト、チェックリスト、リンク、コード、引用、表、画像をワンタップで挿入できます。目のアイコンをタップすると、表、チェックリスト、入れ子のリスト、コードブロック、画像を含むプレビューが開きます。iPadではテキストとプレビューが左右に並びます（詳しくは<a href="/ja/guides/markdown-on-iphone/">iPhoneとiPadでMarkdownを書く</a>）。Markdown Editor Proなら、ドキュメントを整形済みのPDFやHTMLに書き出せます。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/markdown-editor/icon.png" alt="Markdown Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/markdown-editor/">Markdown Editor: マークダウン</a></h2>
         <p>シンタックスハイライト、書式バー、ライブプレビューでMarkdownを快適に。本物の.mdファイル、フォルダ、PDF・HTML書き出しに対応。アカウント登録は不要です。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/markdown-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Markdownで太字や斜体にするには？</summary><p>太字は**太字**、斜体は*斜体*、両方なら***テキスト***と書きます。アンダースコア（__太字__、_斜体_）も使えますが、単語の途中では効きません。</p></details><details><summary>CommonMarkとGitHub Flavored Markdownの違いは？</summary><p>CommonMarkはMarkdownの基本記法を厳密に定めた仕様です。GitHub Flavored Markdownはそれをベースに、表、タスクリスト、取り消し線、URLの自動リンクを追加しています。</p></details><details><summary>段落を分けずに改行するには？</summary><p>行末に半角スペース2つかバックスラッシュを付けます。単純な改行はスペースとして表示され、空行を入れると新しい段落になります。</p></details><details><summary>Markdownで下線を引くには？</summary><p>Markdownには下線の記法がありません。_テキスト_は斜体で、下線にはなりません。HTMLが使える環境なら&lt;u&gt;テキスト&lt;/u&gt;で下線になります。下線はリンクと見間違えやすいので、たいていは太字のほうが適しています。</p></details><details><summary>Markdownでコメントを書くには？</summary><p>専用のコメント記法はありません。HTMLが使える環境なら、&lt;!-- コメント --&gt;で出力から隠せます。HTMLを使わない定番の回避策は、[//]: # (コメント) のような使われないリンク参照です。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年11月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Markdown Editor">
-    <img src="/assets/apps/markdown-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/markdown-editor/">Markdown Editor</a>
     <p>メモを書いてmdファイルをプレビュー</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/markdown-tables/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdownで表を作る方法</h3>
   <p>Markdownの表をかんたんに。縦棒と見出し行、コロンでの列の揃え、|のエスケープ、セル内の書式と改行、できないことまで、例を交えて解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/markdown-on-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>iPhoneとiPadでMarkdownを書く</h3>
   <p>iPhoneとiPadでMarkdownを使う方法。「ファイル」Appの.mdファイルを開き、記号をすばやく入力し、ライブプレビューで確認してPDFやHTMLに書き出すまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPadでJupyter Notebook：.ipynbファイルを開いて実行する</h3>
   <p>iPadでもJupyterノートブックは使えます。.ipynbファイルを開き、コードとMarkdownのセルを実行し、matplotlibでグラフを描く。すべて端末上でオフラインで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/best-markdown-apps-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>iPhoneとiPadのおすすめMarkdownアプリを比較</h3>
   <p>Markdown EditorならiPhoneで.mdファイルをすぐに開いて編集でき、保管庫もアカウントも不要。Obsidian、iA Writer、Bear、Drafts、1Writerと比較します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener">
-  <img src="/assets/apps/markdown-editor/icon.png" alt="" width="40" height="40"><span><b>Markdown Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="40" height="40"><span><b>Markdown Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

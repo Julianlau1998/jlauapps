@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/markdown-tables/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/markdown-tabelle-erstellen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/tablas-markdown/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/tableau-markdown/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/markdown-tables/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,70 +48,73 @@
   <article>
     <p class="kicker">Markdown Editorのガイド</p>
     <h1>Markdownで表を作る方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-11-10">更新：2026年11月</time></p>
     <div class="guide-intro"><p>表は元のMarkdownにもCommonMarkにも含まれていません。GitHub Flavored Markdown（GFM）由来の機能で、GitHubが広めたおかげで、最近のMarkdownエディタやサイトジェネレーターのほぼすべてが同じ縦棒（パイプ）の記法に対応しています。</p><p>このガイドでは、基本の構造、列の揃え、セル内のエスケープと書式、そして遅かれ早かれぶつかる制限を解説します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/markdown-editor/icon.png" alt="Markdown Editor app icon" width="56" height="56">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/markdown-editor/">Markdown Editor: マークダウン</a><p>メモを書いてmdファイルをプレビュー</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>基本の構造</h2><p>Markdownの表は3つの部分でできています。見出し行、区切り行、そして任意の数の本文の行です。セルは縦棒（|）で区切ります。区切り行は列ごとにハイフンを並べたもので、その上下の行が表であることをレンダラーに伝えます。</p><pre><code>| 果物   | 価格 | 在庫 |
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">基本の構造</a></li><li><a href="#s2">押さえておきたいルール</a></li><li><a href="#s3">列を揃える</a></li><li><a href="#s4">セル内の書式</a></li><li><a href="#s5">縦棒をエスケープする</a></li><li><a href="#markdown">Markdownの表でできないこと</a></li><li><a href="#s7">セル内の改行</a></li><li><a href="#s8">スプレッドシートをMarkdownの表にする</a></li><li><a href="#iphoneipad">iPhoneとiPadで表を書く</a></li></ol></details>
+    <section id="s1"><h2>基本の構造</h2><p>Markdownの表は3つの部分でできています。見出し行、区切り行、そして任意の数の本文の行です。セルは縦棒（|）で区切ります。区切り行は列ごとにハイフンを並べたもので、その上下の行が表であることをレンダラーに伝えます。</p><pre><code>| 果物   | 価格 | 在庫 |
 | ------ | ---: | :--: |
 | りんご |  198 | あり |
 | なし   |  158 | なし |
-| バナナ |   98 | あり |</code></pre></section><section><h2>押さえておきたいルール</h2><p>いちばん短い書き方でも有効ですが、読みにくくなります：</p><pre><code>名前 | 役割
+| バナナ |   98 | あり |</code></pre></section><section id="s2"><h2>押さえておきたいルール</h2><p>いちばん短い書き方でも有効ですが、読みにくくなります：</p><pre><code>名前 | 役割
 --- | ---
 Ada | 管理者
-Linus | 編集者</code></pre><ul><li>見出し行は必須です。GFMには見出しのない表はありません。</li><li>区切り行のセル数は見出し行とぴったり同じにします。そうでないと、そのブロックは表として認識されません。</li><li>区切りの各セルには少なくとも1つのハイフンが必要です。3つ書くのが一般的で、どこでも通じます。</li><li>セルが少ない本文の行は空のセルで補われ、多すぎるセルは無視されます。</li><li>行頭と行末の縦棒は省略できますが、付けたほうがソースが読みやすくなります。1列だけの表では付けておきましょう。</li><li>ソース上で列の位置を揃える必要はありません。セルの内容の前後のスペースは取り除かれます。</li><li>表は最初の空行か、見出しやリストなど別のブロックが始まったところで終わります。表の前にも空行を入れましょう。</li></ul></section><section><h2>列を揃える</h2><p>区切り行のコロンで、見出しも含めた列全体の揃えを指定します。数値には右揃えが便利で、桁がきれいに揃います。</p><div class="table-wrap"><table><thead><tr><th>区切りのセル</th><th>揃え</th></tr></thead><tbody><tr><td><code>| --- |</code></td><td>標準（たいていは左揃え）</td></tr><tr><td><code>| :--- |</code></td><td>左揃え</td></tr><tr><td><code>| :---: |</code></td><td>中央揃え</td></tr><tr><td><code>| ---: |</code></td><td>右揃え</td></tr></tbody></table></div></section><section><h2>セル内の書式</h2><p>セルにはインラインのMarkdownを書けます（<a href="/ja/guides/markdown-cheat-sheet/">Markdown記法チートシート</a>参照）。太字、斜体、コード、リンク、画像、取り消し線です。ブロック要素は使えません。セルの中にリスト、見出し、コードブロック、段落は入れられません。</p><pre><code>| コマンド     | 説明                       |
+Linus | 編集者</code></pre><ul><li>見出し行は必須です。GFMには見出しのない表はありません。</li><li>区切り行のセル数は見出し行とぴったり同じにします。そうでないと、そのブロックは表として認識されません。</li><li>区切りの各セルには少なくとも1つのハイフンが必要です。3つ書くのが一般的で、どこでも通じます。</li><li>セルが少ない本文の行は空のセルで補われ、多すぎるセルは無視されます。</li><li>行頭と行末の縦棒は省略できますが、付けたほうがソースが読みやすくなります。1列だけの表では付けておきましょう。</li><li>ソース上で列の位置を揃える必要はありません。セルの内容の前後のスペースは取り除かれます。</li><li>表は最初の空行か、見出しやリストなど別のブロックが始まったところで終わります。表の前にも空行を入れましょう。</li></ul></section><section id="s3"><h2>列を揃える</h2><p>区切り行のコロンで、見出しも含めた列全体の揃えを指定します。数値には右揃えが便利で、桁がきれいに揃います。</p><div class="table-wrap"><table><thead><tr><th>区切りのセル</th><th>揃え</th></tr></thead><tbody><tr><td><code>| --- |</code></td><td>標準（たいていは左揃え）</td></tr><tr><td><code>| :--- |</code></td><td>左揃え</td></tr><tr><td><code>| :---: |</code></td><td>中央揃え</td></tr><tr><td><code>| ---: |</code></td><td>右揃え</td></tr></tbody></table></div></section><section id="s4"><h2>セル内の書式</h2><p>セルにはインラインのMarkdownを書けます（<a href="/ja/guides/markdown-cheat-sheet/">Markdown記法チートシート</a>参照）。太字、斜体、コード、リンク、画像、取り消し線です。ブロック要素は使えません。セルの中にリスト、見出し、コードブロック、段落は入れられません。</p><pre><code>| コマンド     | 説明                       |
 | ------------ | -------------------------- |
 | `git status` | **変更された**ファイルを表示 |
-| `git log`    | [ドキュメント](https://git-scm.com/docs)を参照 |</code></pre></section><a class="guide-strip" href="/ja/markdown-editor/"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Markdown Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>縦棒をエスケープする</h2><p>セル内の縦棒は新しい列の始まりと見なされます。代わりに\|と書きましょう。GFMでは表の中のコードスパンでも同じで、`a \| b`はコード書式でa | bと表示されます。</p><pre><code>| 演算子   | 意味      |
+| `git log`    | [ドキュメント](https://git-scm.com/docs)を参照 |</code></pre></section><a class="guide-strip" href="/ja/markdown-editor/"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Markdown Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>縦棒をエスケープする</h2><p>セル内の縦棒は新しい列の始まりと見なされます。代わりに\|と書きましょう。GFMでは表の中のコードスパンでも同じで、`a \| b`はコード書式でa | bと表示されます。</p><pre><code>| 演算子   | 意味      |
 | -------- | --------- |
 | `a \| b` | aまたはb  |
-| \|x\|    | 絶対値    |</code></pre></section><section><h2>Markdownの表でできないこと</h2><p>縦棒の記法はあえてシンプルに作られています。次のことが必要なら、HTMLの表に切り替えるしかありません。それも、レンダラーがHTMLを許可している場合だけです：</p><ul><li>セルの結合（colspanやrowspanはありません）</li><li>1つのセル内に複数の段落やリスト</li><li>キャプション</li><li>列幅の固定</li><li>見出し行のない表</li></ul></section><section><h2>セル内の改行</h2><p>1つのセルはソースの1行に収める必要があります。GitHubを含む多くのレンダラーでは、セル内にHTMLタグ&lt;br&gt;を書くと改行できます。それ以外の環境で使えるかは、レンダラーがHTMLを通すかどうかによります。</p></section><section><h2>スプレッドシートをMarkdownの表にする</h2><p>Excel、Numbers、Googleスプレッドシートからセルをコピーしてテキストエディタに貼り付けると、たいていはMarkdownの表ではなく、タブ区切りの値になります。タブを縦棒に置き換え、1行目の下に列ごとに---を並べた区切り行を加えれば、正しい表になります。大きな表なら、変換ツールやスクリプトを使うと時短になります。ただし、スプレッドシートのセル結合や改行にはMarkdownで対応するものがないので、出力は一度確認してください。</p></section><section><h2>iPhoneとiPadで表を書く</h2><p>スマホのキーボードで縦棒やハイフンを打つのは面倒です。<a class="app-mention" href="/ja/markdown-editor/">Markdown Editor</a>では、キーボード上の書式バーからワンタップで表を挿入でき、プレビューでは本物の表として整形されます。iPadではソースとライブプレビューを左右に並べて見られるので、縦棒の抜けもすぐに気づきます。ドキュメントは「ファイル」App内の普通の.mdファイルのままです。Markdown Editor Proなら、整形済みのPDFやHTMLに書き出せます。タッチキーボードでのコツは<a href="/ja/guides/markdown-on-iphone/">iPhoneとiPadでMarkdownを書く</a>をご覧ください。</p></section>
+| \|x\|    | 絶対値    |</code></pre></section><section id="markdown"><h2>Markdownの表でできないこと</h2><p>縦棒の記法はあえてシンプルに作られています。次のことが必要なら、HTMLの表に切り替えるしかありません。それも、レンダラーがHTMLを許可している場合だけです：</p><ul><li>セルの結合（colspanやrowspanはありません）</li><li>1つのセル内に複数の段落やリスト</li><li>キャプション</li><li>列幅の固定</li><li>見出し行のない表</li></ul></section><section id="s7"><h2>セル内の改行</h2><p>1つのセルはソースの1行に収める必要があります。GitHubを含む多くのレンダラーでは、セル内にHTMLタグ&lt;br&gt;を書くと改行できます。それ以外の環境で使えるかは、レンダラーがHTMLを通すかどうかによります。</p></section><section id="s8"><h2>スプレッドシートをMarkdownの表にする</h2><p>Excel、Numbers、Googleスプレッドシートからセルをコピーしてテキストエディタに貼り付けると、たいていはMarkdownの表ではなく、タブ区切りの値になります。タブを縦棒に置き換え、1行目の下に列ごとに---を並べた区切り行を加えれば、正しい表になります。大きな表なら、変換ツールやスクリプトを使うと時短になります。ただし、スプレッドシートのセル結合や改行にはMarkdownで対応するものがないので、出力は一度確認してください。</p></section><section id="iphoneipad"><h2>iPhoneとiPadで表を書く</h2><p>スマホのキーボードで縦棒やハイフンを打つのは面倒です。<a class="app-mention" href="/ja/markdown-editor/">Markdown Editor</a>では、キーボード上の書式バーからワンタップで表を挿入でき、プレビューでは本物の表として整形されます。iPadではソースとライブプレビューを左右に並べて見られるので、縦棒の抜けもすぐに気づきます。ドキュメントは「ファイル」App内の普通の.mdファイルのままです。Markdown Editor Proなら、整形済みのPDFやHTMLに書き出せます。タッチキーボードでのコツは<a href="/ja/guides/markdown-on-iphone/">iPhoneとiPadでMarkdownを書く</a>をご覧ください。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/markdown-editor/icon.png" alt="Markdown Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/markdown-editor/">Markdown Editor: マークダウン</a></h2>
         <p>シンタックスハイライト、書式バー、ライブプレビューでMarkdownを快適に。本物の.mdファイル、フォルダ、PDF・HTML書き出しに対応。アカウント登録は不要です。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/markdown-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Markdownの表で列を揃えるには？</summary><p>区切り行にコロンを付けます。左揃えは:---、中央揃えは:---:、右揃えは---:です。揃えは列全体に適用されます。</p></details><details><summary>見出し行のないMarkdownの表は作れますか？</summary><p>作れません。GFMでは見出し行とその下の区切り行が必須です。よくある回避策は空のセルだけの見出し行ですが、多くのレンダラーでは空の行として表示されます。</p></details><details><summary>Markdownの表でセルを結合できますか？</summary><p>できません。Markdownの表にはcolspanもrowspanもありません。セルの結合が必要なら、HTMLが使えるレンダラーでHTMLの表を使いましょう。</p></details><details><summary>表のセルに|を入れるには？</summary><p>バックスラッシュでエスケープして\|と書きます。GitHub Flavored Markdownでは、表の中のコードスパンでも使えます。</p></details><details><summary>表のセル内で改行するには？</summary><p>各行はソースの1行に収める必要があります。GitHubのようにHTMLが使える環境なら、改行したい位置に&lt;br&gt;と書きます。</p></details><details><summary>Markdownの表はどこでも使えますか？</summary><p>どこでもではありません。表はGitHub Flavored Markdown由来なので、GitHubや最近のほとんどのエディタ、サイトジェネレーターでは使えますが、厳密なCommonMarkや元のMarkdownにしか対応していないレンダラーでは使えません。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年11月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Markdown Editor">
-    <img src="/assets/apps/markdown-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/markdown-editor/">Markdown Editor</a>
     <p>メモを書いてmdファイルをプレビュー</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/markdown-cheat-sheet/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdown記法チートシート：すべての書き方を一覧で</h3>
   <p>Markdownの書き方を一覧で。見出し、太字、斜体、リンク、画像、リスト、コード、引用に加え、GFMの表、タスクリスト、取り消し線まで。ブックマークしてコピーして使えます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/markdown-on-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>iPhoneとiPadでMarkdownを書く</h3>
   <p>iPhoneとiPadでMarkdownを使う方法。「ファイル」Appの.mdファイルを開き、記号をすばやく入力し、ライブプレビューで確認してPDFやHTMLに書き出すまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/best-markdown-apps-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>iPhoneとiPadのおすすめMarkdownアプリを比較</h3>
   <p>Markdown EditorならiPhoneで.mdファイルをすぐに開いて編集でき、保管庫もアカウントも不要。Obsidian、iA Writer、Bear、Drafts、1Writerと比較します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/markdown-checklist/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdownのチェックリストとタスクリストを解説</h3>
   <p>Markdownのチェックリスト（タスクリスト）の書き方。- [ ]と- [x]の記法、入れ子のタスク、タスク内のコードブロック、チェックボックスがクリックできる場所を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener">
-  <img src="/assets/apps/markdown-editor/icon.png" alt="" width="40" height="40"><span><b>Markdown Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="40" height="40"><span><b>Markdown Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

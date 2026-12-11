@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/latex-matrix/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/latex-matrix/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/matrices-latex/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/matrice-latex/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/latex-matrix/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Texletのガイド</p>
     <h1>LaTeXで行列と揃えた数式を書く方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>LaTeXで行列を書くには、amsmathパッケージを読み込み、丸括弧ならpmatrix、角括弧ならbmatrixを使います。たとえば\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}です。&amp;で列を区切り、\\で行を終えます。</p><p>行列、複数行の式変形、連立方程式は、LaTeXではどれも同じ考え方です。環境が内容を行と列に並べ、&amp;で列を区切り、\\で行を終えます。これがわかれば、pmatrix、align、casesは簡単です。</p><p>LaTeXに組み込まれているarrayを除き、このガイドの環境はすべてamsmathパッケージのものです。文書全体を書くときは、プリアンブルに\usepackage{amsmath}を追加しましょう。ないと「Environment pmatrix undefined」のようなエラーになります。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/latex-editor/">Texlet: LaTeX 数式エディタ</a><p>数式と方程式をきれいに組版</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>行列の環境</h2><p>amsmathには括弧の種類ごとに行列の環境があります。中身の書き方はいつも同じで、変わるのは括弧だけです。どれも数式モードの中、たとえば\[ … \]の中で使います。</p><div class="table-wrap"><table><thead><tr><th>括弧</th><th>環境</th></tr></thead><tbody><tr><td>括弧なし</td><td><code>matrix</code></td></tr><tr><td>丸括弧 ( )</td><td><code>pmatrix</code></td></tr><tr><td>角括弧 [ ]</td><td><code>bmatrix</code></td></tr><tr><td>波括弧 { }</td><td><code>Bmatrix</code></td></tr><tr><td>縦棒 | |（行列式）</td><td><code>vmatrix</code></td></tr><tr><td>二重縦棒 ‖ ‖（ノルム）</td><td><code>Vmatrix</code></td></tr><tr><td>小さい行列（文中の数式用）</td><td><code>smallmatrix</code></td></tr></tbody></table></div></section><section><h2>pmatrix、bmatrix、vmatrixの使い方</h2><p>成分を1行ずつ書きます。列は&amp;で区切り、最後の行以外は\\で終えます。行列式はvmatrixで書くのが一般的です。</p><pre><code>\begin{pmatrix}
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">行列の環境</a></li><li><a href="#pmatrixbmatrixvmatrix">pmatrix、bmatrix、vmatrixの使い方</a></li><li><a href="#s3">点を使った大きな行列</a></li><li><a href="#s4">拡大係数行列と文中の小さな行列</a></li><li><a href="#align">alignで数式を揃える</a></li><li><a href="#cases">casesで場合分け</a></li><li><a href="#s7">連立方程式</a></li><li><a href="#s8">よくあるエラー</a></li><li><a href="#iphoneipad">iPhoneとiPadで行列を書く</a></li></ol></details>
+    <section id="s1"><h2>行列の環境</h2><p>amsmathには括弧の種類ごとに行列の環境があります。中身の書き方はいつも同じで、変わるのは括弧だけです。どれも数式モードの中、たとえば\[ … \]の中で使います。</p><div class="table-wrap"><table><thead><tr><th>括弧</th><th>環境</th></tr></thead><tbody><tr><td>括弧なし</td><td><code>matrix</code></td></tr><tr><td>丸括弧 ( )</td><td><code>pmatrix</code></td></tr><tr><td>角括弧 [ ]</td><td><code>bmatrix</code></td></tr><tr><td>波括弧 { }</td><td><code>Bmatrix</code></td></tr><tr><td>縦棒 | |（行列式）</td><td><code>vmatrix</code></td></tr><tr><td>二重縦棒 ‖ ‖（ノルム）</td><td><code>Vmatrix</code></td></tr><tr><td>小さい行列（文中の数式用）</td><td><code>smallmatrix</code></td></tr></tbody></table></div></section><section id="pmatrixbmatrixvmatrix"><h2>pmatrix、bmatrix、vmatrixの使い方</h2><p>成分を1行ずつ書きます。列は&amp;で区切り、最後の行以外は\\で終えます。行列式はvmatrixで書くのが一般的です。</p><pre><code>\begin{pmatrix}
   a &amp; b \\
   c &amp; d
 \end{pmatrix}
@@ -68,15 +70,15 @@
 \det(A) = \begin{vmatrix}
   a &amp; b \\
   c &amp; d
-\end{vmatrix} = ad - bc</code></pre></section><section><h2>点を使った大きな行列</h2><p>一般のm × n行列では、\cdotsで中央の高さの横の点、\vdotsで縦の点、\ddotsで斜めの点を書きます。amsmathの行列は標準で10列までです。それ以上ならプリアンブルで\setcounter{MaxMatrixCols}{20}を設定します。ギリシャ文字、分数、添字など成分に使うコマンドは<a href="/ja/guides/latex-math-cheat-sheet/">LaTeX数式チートシート</a>にまとめています。</p><pre><code>A = \begin{pmatrix}
+\end{vmatrix} = ad - bc</code></pre></section><section id="s3"><h2>点を使った大きな行列</h2><p>一般のm × n行列では、\cdotsで中央の高さの横の点、\vdotsで縦の点、\ddotsで斜めの点を書きます。amsmathの行列は標準で10列までです。それ以上ならプリアンブルで\setcounter{MaxMatrixCols}{20}を設定します。ギリシャ文字、分数、添字など成分に使うコマンドは<a href="/ja/guides/latex-math-cheat-sheet/">LaTeX数式チートシート</a>にまとめています。</p><pre><code>A = \begin{pmatrix}
   a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
   a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\
   \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
   a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
-\end{pmatrix}</code></pre></section><section><h2>拡大係数行列と文中の小さな行列</h2><p>行列の環境では縦線を引けません。拡大係数行列には、{cc|c}のような列指定をしたarray環境を使い、\left( … \right)で囲みます。各文字が中央揃えの列を表し、|が線を引きます。</p><p>文章の中では、普通のpmatrixは高すぎます。smallmatrixを使って括弧を自分で付けましょう。たとえば$\bigl(\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\bigr)$です。</p><pre><code>\left(\begin{array}{cc|c}
+\end{pmatrix}</code></pre></section><section id="s4"><h2>拡大係数行列と文中の小さな行列</h2><p>行列の環境では縦線を引けません。拡大係数行列には、{cc|c}のような列指定をしたarray環境を使い、\left( … \right)で囲みます。各文字が中央揃えの列を表し、|が線を引きます。</p><p>文章の中では、普通のpmatrixは高すぎます。smallmatrixを使って括弧を自分で付けましょう。たとえば$\bigl(\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\bigr)$です。</p><pre><code>\left(\begin{array}{cc|c}
   1 &amp; 2 &amp; 5 \\
   3 &amp; 4 &amp; 6
-\end{array}\right)</code></pre></section><a class="guide-strip" href="/ja/latex-editor/"><img src="/assets/apps/latex-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Texletならもっと簡単</span><b>詳しく見る →</b></a><section><h2>alignで数式を揃える</h2><p>alignは複数の式を縦に並べ、&amp;の位置で揃えます。&amp;はふつう等号の直前に置きます。各行に番号が付きます。align*なら番号なし、\notagで1行だけ番号を外せます。</p><p>alignはそれ自体が独立した数式環境です。\[ … \]やequationの中に入れるとエラーになります。既存の数式の中で揃えたブロックが必要なら、alignedを使いましょう。</p><pre><code>\begin{align}
+\end{array}\right)</code></pre></section><a class="guide-strip" href="/ja/latex-editor/"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Texletならもっと簡単</span><b>詳しく見る →</b></a><section id="align"><h2>alignで数式を揃える</h2><p>alignは複数の式を縦に並べ、&amp;の位置で揃えます。&amp;はふつう等号の直前に置きます。各行に番号が付きます。align*なら番号なし、\notagで1行だけ番号を外せます。</p><p>alignはそれ自体が独立した数式環境です。\[ … \]やequationの中に入れるとエラーになります。既存の数式の中で揃えたブロックが必要なら、alignedを使いましょう。</p><pre><code>\begin{align}
   f(x) &amp;= (x + 1)^2 \\
        &amp;= x^2 + 2x + 1
 \end{align}
@@ -91,59 +93,60 @@
     (a + b)^2 &amp;= (a + b)(a + b) \\
               &amp;= a^2 + 2ab + b^2
   \end{aligned}
-\]</code></pre></section><section><h2>casesで場合分け</h2><p>casesは左に波括弧を付け、値と条件の2列を&amp;で区切って並べます。\text{…}を使うと、文字が立体のまま普通の間隔で表示されます。</p><pre><code>|x| = \begin{cases}
+\]</code></pre></section><section id="cases"><h2>casesで場合分け</h2><p>casesは左に波括弧を付け、値と条件の2列を&amp;で区切って並べます。\text{…}を使うと、文字が立体のまま普通の間隔で表示されます。</p><pre><code>|x| = \begin{cases}
   x  &amp; \text{if } x \geq 0 \\
   -x &amp; \text{if } x &lt; 0
-\end{cases}</code></pre></section><section><h2>連立方程式</h2><p>連立一次方程式は、alignedと左の波括弧を組み合わせて書きます。\right.は\left\{に必要な、目に見えない相方です。&amp;のおかげで等号がきれいに揃います。行列の形が好みなら、上で紹介した拡大係数行列として書きましょう。</p><pre><code>\left\{
+\end{cases}</code></pre></section><section id="s7"><h2>連立方程式</h2><p>連立一次方程式は、alignedと左の波括弧を組み合わせて書きます。\right.は\left\{に必要な、目に見えない相方です。&amp;のおかげで等号がきれいに揃います。行列の形が好みなら、上で紹介した拡大係数行列として書きましょう。</p><pre><code>\left\{
 \begin{aligned}
   2x + 3y &amp;= 7 \\
    x -  y &amp;= 1
 \end{aligned}
-\right.</code></pre></section><section><h2>よくあるエラー</h2><ul><li>「Misplaced alignment tab character &amp;」：matrix、align、cases、arrayの環境の外（普通のequationの中など）に&amp;がある、または文章中の&amp;を\&amp;と書いていない。</li><li>「Environment pmatrix undefined」：amsmathが読み込まれていない。</li><li>\begin{…}には、まったく同じ名前の\end{…}が必要です。</li><li>最後の行の後に\\は付けません。空の行や余分なスペースができることがあります。</li><li>\left\{の後の\right.を忘れると、数式が表示されません。</li></ul></section><section><h2>iPhoneとiPadで行列を書く</h2><p>ソフトウェアキーボードで&amp;や\\を打つのは面倒です。<a class="app-mention" href="/ja/latex-editor/">Texlet</a>にはキーボードの上に行列や環境のパーツがあり、\begin{…}の後で改行すると対応する\end{…}が追加されるので、上の一覧でいちばん多いエラーを防げます。ライブプレビューは入力中の行列や場合分けをオフラインでも組版するので、行の成分が欠けていればすぐにわかります。Texlet Proなら、結果をPDFやPNGで書き出したり、画像としてコピーしたりできます。タッチ画面でのコツは<a href="/ja/guides/latex-on-ipad/">iPadとiPhoneでLaTeXを書く方法</a>をご覧ください。</p></section>
+\right.</code></pre></section><section id="s8"><h2>よくあるエラー</h2><ul><li>「Misplaced alignment tab character &amp;」：matrix、align、cases、arrayの環境の外（普通のequationの中など）に&amp;がある、または文章中の&amp;を\&amp;と書いていない。</li><li>「Environment pmatrix undefined」：amsmathが読み込まれていない。</li><li>\begin{…}には、まったく同じ名前の\end{…}が必要です。</li><li>最後の行の後に\\は付けません。空の行や余分なスペースができることがあります。</li><li>\left\{の後の\right.を忘れると、数式が表示されません。</li></ul></section><section id="iphoneipad"><h2>iPhoneとiPadで行列を書く</h2><p>ソフトウェアキーボードで&amp;や\\を打つのは面倒です。<a class="app-mention" href="/ja/latex-editor/">Texlet</a>にはキーボードの上に行列や環境のパーツがあり、\begin{…}の後で改行すると対応する\end{…}が追加されるので、上の一覧でいちばん多いエラーを防げます。ライブプレビューは入力中の行列や場合分けをオフラインでも組版するので、行の成分が欠けていればすぐにわかります。Texlet Proなら、結果をPDFやPNGで書き出したり、画像としてコピーしたりできます。タッチ画面でのコツは<a href="/ja/guides/latex-on-ipad/">iPadとiPhoneでLaTeXを書く方法</a>をご覧ください。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/latex-editor/">Texlet: LaTeX 数式エディタ</a></h2>
         <p>LaTeXを入力すれば、すぐにきれいな数式に。ライブプレビュー、キーボード上のパーツ、オフライン対応。Texlet Proなら画像でコピー、PDFやPNGで書き出しも。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/latex-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>pmatrixとbmatrixの違いは？</summary><p>括弧だけです。pmatrixは丸括弧、bmatrixは角括弧を使います。vmatrixは行列式で使う縦棒です。3つともamsmathに含まれています。</p></details><details><summary>LaTeXで列ベクトルを書くには？</summary><p>1列の行列を使い、最後以外の成分を\\で終えます。たとえば\begin{pmatrix} x \\ y \\ z \end{pmatrix}です。</p></details><details><summary>転置行列はどう書く？</summary><p>A^Tと書くか、組版としてよりきれいなA^\topを使います。amssymbがあればA^\intercalも使えます。</p></details><details><summary>\[ … \]の中にalignを入れるとエラーになるのはなぜ？</summary><p>alignはそれ自体で独立した数式を作るからです。\[ … \]やequationの中では、既存の数式内に揃えたブロックを作るalignedを使いましょう。</p></details><details><summary>LaTeXで連立方程式を書くには？</summary><p>\left\{ \begin{aligned} … \end{aligned} \right.を使い、各等号の前に&amp;を置きます。区分的に定義された関数にはcases環境を使います。</p></details><details><summary>10列を超える行列を作るには？</summary><p>amsmathの行列は標準で10列までです。プリアンブルに\setcounter{MaxMatrixCols}{20}（またはもっと大きな数）を追加するか、array環境を使います。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Texlet">
-    <img src="/assets/apps/latex-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/latex-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/latex-editor/">Texlet</a>
     <p>数式と方程式をきれいに組版</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/latex-math-cheat-sheet/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeX数式チートシート：分数、根号、積分、ギリシャ文字</h3>
   <p>LaTeXの数式記号をまとめたチートシート。分数、根号、総和、積分、ギリシャ文字、関係演算子、矢印、括弧を表で一覧に。amsmathの注意点付きで、すぐコピーして使えます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/latex-on-ipad/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>iPadとiPhoneでLaTeXを書く方法</h3>
   <p>iPadとiPhoneでライブプレビューを見ながらLaTeXを書く方法。TeXのインストールもネット接続も不要。文書の基本、数式モード、書き出し、Overleafについても解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/best-latex-apps-ipad/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>iPadにいちばん合うLaTeXアプリはどれ？</h3>
   <p>TexletならiPadでライブプレビューを見ながら、オフラインでアカウントなしにLaTeXを書けます。Safari版Overleaf、Texifier、VerbTeXとパッケージやPDFの面で比較します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/latex-align-equations/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeXで複数行の数式を揃える方法</h3>
   <p>LaTeXで複数行の数式を揃える方法。align、align*、aligned、gather、casesの使い方、&amp;と\\、番号付け、\tag、\label、よくあるエラーをコード付きで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener">
-  <img src="/assets/apps/latex-editor/icon.png" alt="" width="40" height="40"><span><b>Texlet</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/latex-editor/icon.webp" alt="" width="40" height="40"><span><b>Texlet</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

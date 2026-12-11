@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/latex-math-notes-ipad/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/mathe-mitschrift-ipad-latex/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/apuntes-matematicas-latex-ipad/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/prise-de-notes-maths-latex-ipad/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/latex-math-notes-ipad/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Texletのガイド</p>
     <h1>iPadとLaTeXで数学の講義ノートを取る方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>記法を短く保ち、入力の一部をエディタに任せれば、iPadでも数学の講義ノートをLaTeXで取れます。<a class="app-mention" href="/ja/latex-editor/">Texlet</a>では、入力した数式がライブプレビューですぐに組版されて表示され、オフラインでもアカウントなしでも使えます。キーボード上のバーからは分数、根号、ギリシャ文字、環境を挿入できます。多くの学生にとってうまくいくのは、講義中は短いLaTeXのメモを取り、抜けはコメントで印を付け、その日の夜に清書するという組み合わせです。</p><p>タイプしたノートには手書きにない利点があります。検索でき、修正しやすく、数式を課題に再利用できます。弱点はスピードです。10分で黒板3枚を埋める先生には、どんな記法でもついていくのは大変です。そこで以下の方法は、入力を減らすことを軸にしています。</p><p>このガイドでは、コピーして使えるテンプレート、マクロのセット、iPadで役立つショートカット、講義中と講義後の手順を紹介します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/latex-editor/">Texlet: LaTeX 数式エディタ</a><p>数式と方程式をきれいに組版</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>LaTeXは講義のスピードについていける？</h2><p>正直なところ、どれだけ慣れているか次第です。学生のフォーラムでよく勧められるのは、まず講義後にノートを清書することから始め、\fracや\sumのようなコマンドが考えずに出てくるようになったら講義中のノートに切り替える方法です。課題を2〜3週間LaTeXで書けば、たいていそこまで到達します。</p><p>それでも、すべてを入力する必要はありません。数式と重要な主張だけをその場で書き、書き漏らしたところには% TODOのコメントで印を付けます。図やスケッチは紙や手書きアプリのほうが速いので、数式だけLaTeXで書きましょう。</p></section><section><h2>学期の前にテンプレートを用意する</h2><p>Texletで科目ごとにフォルダを作り、講義ごとに1つの.texファイルを作ります。各ファイルの先頭にマクロを置けば、どのファイルでも記法が揃います。このテンプレートをコピーして、マクロを自分の科目に合わせて調整しましょう：</p><pre><code>% マクロ：ファイルの先頭で一度だけ定義
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#latex">LaTeXは講義のスピードについていける？</a></li><li><a href="#s2">学期の前にテンプレートを用意する</a></li><li><a href="#s3">入力をいちばん減らせるマクロ</a></li><li><a href="#ipad">iPadで役立つショートカット</a></li><li><a href="#s5">講義中の手順</a></li><li><a href="#s6">講義後：15分で清書する</a></li><li><a href="#s7">講義ノートのファイルに入れないもの</a></li><li><a href="#s8">学期を通してスピードを上げる</a></li></ol></details>
+    <section id="latex"><h2>LaTeXは講義のスピードについていける？</h2><p>正直なところ、どれだけ慣れているか次第です。学生のフォーラムでよく勧められるのは、まず講義後にノートを清書することから始め、\fracや\sumのようなコマンドが考えずに出てくるようになったら講義中のノートに切り替える方法です。課題を2〜3週間LaTeXで書けば、たいていそこまで到達します。</p><p>それでも、すべてを入力する必要はありません。数式と重要な主張だけをその場で書き、書き漏らしたところには% TODOのコメントで印を付けます。図やスケッチは紙や手書きアプリのほうが速いので、数式だけLaTeXで書きましょう。</p></section><section id="s2"><h2>学期の前にテンプレートを用意する</h2><p>Texletで科目ごとにフォルダを作り、講義ごとに1つの.texファイルを作ります。各ファイルの先頭にマクロを置けば、どのファイルでも記法が揃います。このテンプレートをコピーして、マクロを自分の科目に合わせて調整しましょう：</p><pre><code>% マクロ：ファイルの先頭で一度だけ定義
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\eps}{\varepsilon}
@@ -79,51 +81,52 @@ $n \ge N$ ならば $\abs{a_n - a} &lt; \eps$ となることをいう。
   \lim_{n \to \infty} (a_n + b_n) = a + b.
 \end{equation}
 
-% TODO: 黒板の証明。講義資料 p. 34 と照合</code></pre></section><section><h2>入力をいちばん減らせるマクロ</h2><p>Texletのプレビューは、\newcommandによる独自マクロに対応しています。どの黒板にも出てくる記号を定義しておけば、90分の講義で積み重なって大きな差になります。</p><div class="table-wrap"><table><thead><tr><th>マクロ</th><th>入力するもの</th><th>本来の書き方</th></tr></thead><tbody><tr><td>実数</td><td><code>\R</code></td><td><code>\mathbb{R}</code></td></tr><tr><td>自然数</td><td><code>\N</code></td><td><code>\mathbb{N}</code></td></tr><tr><td>イプシロン</td><td><code>\eps</code></td><td><code>\varepsilon</code></td></tr><tr><td>絶対値</td><td><code>\abs{x}</code></td><td><code>\left| x \right|</code></td></tr><tr><td>ノルム</td><td><code>\norm{v}</code></td><td><code>\left\lVert v \right\rVert</code></td></tr><tr><td>偏微分</td><td><code>\pd{f}{x}</code></td><td><code>\frac{\partial f}{\partial x}</code></td></tr></tbody></table></div></section><section><h2>iPadで役立つショートカット</h2><p>ソフトウェアキーボードでは、バックスラッシュのたびに余計なタップが必要です。次の機能と習慣で手間を減らせます：</p><ul><li>分数、根号、上付き・下付き、ギリシャ文字、総和、積分、行列、環境は、キーボード上のバーから入力しましょう。</li><li>括弧は自動で閉じるので、開き括弧を入力したらそのまま中身を書き続けます。</li><li>\begin{itemize}や\begin{equation}の後で改行すると、Texletが対応する\end{…}を追加してくれます。</li><li>リストの中で改行すると、次の\itemが続きます。</li><li>数式の中のスペースは省きましょう。数式モードでは無視されるので、x^2+y^2もx^2 + y^2も同じように組版されます。</li><li>できれば外付けキーボードを使いましょう。iPadで講義についていくのがずっと楽になります。</li><li>iPadではプレビューをエディタの横に置けば、括弧の閉じ忘れにすぐ気づけます。</li></ul></section><a class="guide-strip" href="/ja/latex-editor/"><img src="/assets/apps/latex-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Texletならもっと簡単</span><b>詳しく見る →</b></a><section><h2>講義中の手順</h2><p>決まった手順があれば、置いていかれずに済みます：</p><ul><li>講義の数分前に講義用のファイルを開き、\section{第n回：テーマ}を追加します。</li><li>定義と定理は、\textbf{定義.}や\textbf{定理.}で始めて省略せずに書きます。</li><li>証明は要点だけを、1ステップ1行で書きます。</li><li>先生のペースが速すぎるときは、% TODOとキーワード、スライドやページの番号を入力し、次の数式から追いつきます。</li><li>重要な数式はequation環境に入れれば番号が付き、ノートの中で参照できます。</li><li>プレビューは1文字ごとではなく、黒板が切り替わる合間に確認しましょう。</li></ul></section><section><h2>講義後：15分で清書する</h2><p>黒板の内容を覚えているうちに、その日のうちに清書しましょう。検索ですべての% TODOに移動し、講義資料や友人のノートで抜けを埋めます。先生と違う文字を使っていたら、検索と置換で直します。</p><p>復習用には、Texletからノートをプリントできます。iOSのプリント画面からプレビューをPDFとして共有することもできます。Texlet Proなら、ベクターのPDFを直接書き出せるほか、iCloudでiPadとiPhoneの間でノートを同期できるので、バスの中でも読めます。</p></section><section><h2>講義ノートのファイルに入れないもの</h2><p>TexletはLaTeXをプレビューで表示するアプリで、完全なTeXディストリビューションではありません。TikZの図、パッケージ、参考文献、独自の文書クラスは使えません。講義ノートではまず問題になりません。グラフや図は手で描き、数式と文章をLaTeXで書きましょう。</p><p>あとでノートをテンプレートを使った組版済みの講義資料にまとめたいなら、.texファイルをOverleafなど完全なTeX環境に持ち込めます。その段階に合うアプリは<a href="/ja/guides/best-latex-apps-ipad/">iPad向けLaTeXアプリの比較</a>で紹介しています。</p></section><section><h2>学期を通してスピードを上げる</h2><p>スピードは、コマンドを調べずに書けるかどうかで決まります。最初の数週間は<a href="/ja/guides/latex-math-cheat-sheet/">LaTeX数式チートシート</a>をSplit Viewで開いておき、同じ長いコマンドを2回入力したと気づいたら、そのたびにマクロを追加しましょう。線形代数なら、<a href="/ja/guides/latex-matrix/">LaTeXで行列を書く</a>でpmatrix、bmatrix、行列式を解説しています。</p><p>エディタ自体が初めてなら、<a href="/ja/guides/latex-on-ipad/">iPadでLaTeXを書く方法</a>から始めましょう。</p></section>
+% TODO: 黒板の証明。講義資料 p. 34 と照合</code></pre></section><section id="s3"><h2>入力をいちばん減らせるマクロ</h2><p>Texletのプレビューは、\newcommandによる独自マクロに対応しています。どの黒板にも出てくる記号を定義しておけば、90分の講義で積み重なって大きな差になります。</p><div class="table-wrap"><table><thead><tr><th>マクロ</th><th>入力するもの</th><th>本来の書き方</th></tr></thead><tbody><tr><td>実数</td><td><code>\R</code></td><td><code>\mathbb{R}</code></td></tr><tr><td>自然数</td><td><code>\N</code></td><td><code>\mathbb{N}</code></td></tr><tr><td>イプシロン</td><td><code>\eps</code></td><td><code>\varepsilon</code></td></tr><tr><td>絶対値</td><td><code>\abs{x}</code></td><td><code>\left| x \right|</code></td></tr><tr><td>ノルム</td><td><code>\norm{v}</code></td><td><code>\left\lVert v \right\rVert</code></td></tr><tr><td>偏微分</td><td><code>\pd{f}{x}</code></td><td><code>\frac{\partial f}{\partial x}</code></td></tr></tbody></table></div></section><section id="ipad"><h2>iPadで役立つショートカット</h2><p>ソフトウェアキーボードでは、バックスラッシュのたびに余計なタップが必要です。次の機能と習慣で手間を減らせます：</p><ul><li>分数、根号、上付き・下付き、ギリシャ文字、総和、積分、行列、環境は、キーボード上のバーから入力しましょう。</li><li>括弧は自動で閉じるので、開き括弧を入力したらそのまま中身を書き続けます。</li><li>\begin{itemize}や\begin{equation}の後で改行すると、Texletが対応する\end{…}を追加してくれます。</li><li>リストの中で改行すると、次の\itemが続きます。</li><li>数式の中のスペースは省きましょう。数式モードでは無視されるので、x^2+y^2もx^2 + y^2も同じように組版されます。</li><li>できれば外付けキーボードを使いましょう。iPadで講義についていくのがずっと楽になります。</li><li>iPadではプレビューをエディタの横に置けば、括弧の閉じ忘れにすぐ気づけます。</li></ul></section><a class="guide-strip" href="/ja/latex-editor/"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Texletならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>講義中の手順</h2><p>決まった手順があれば、置いていかれずに済みます：</p><ul><li>講義の数分前に講義用のファイルを開き、\section{第n回：テーマ}を追加します。</li><li>定義と定理は、\textbf{定義.}や\textbf{定理.}で始めて省略せずに書きます。</li><li>証明は要点だけを、1ステップ1行で書きます。</li><li>先生のペースが速すぎるときは、% TODOとキーワード、スライドやページの番号を入力し、次の数式から追いつきます。</li><li>重要な数式はequation環境に入れれば番号が付き、ノートの中で参照できます。</li><li>プレビューは1文字ごとではなく、黒板が切り替わる合間に確認しましょう。</li></ul></section><section id="s6"><h2>講義後：15分で清書する</h2><p>黒板の内容を覚えているうちに、その日のうちに清書しましょう。検索ですべての% TODOに移動し、講義資料や友人のノートで抜けを埋めます。先生と違う文字を使っていたら、検索と置換で直します。</p><p>復習用には、Texletからノートをプリントできます。iOSのプリント画面からプレビューをPDFとして共有することもできます。Texlet Proなら、ベクターのPDFを直接書き出せるほか、iCloudでiPadとiPhoneの間でノートを同期できるので、バスの中でも読めます。</p></section><section id="s7"><h2>講義ノートのファイルに入れないもの</h2><p>TexletはLaTeXをプレビューで表示するアプリで、完全なTeXディストリビューションではありません。TikZの図、パッケージ、参考文献、独自の文書クラスは使えません。講義ノートではまず問題になりません。グラフや図は手で描き、数式と文章をLaTeXで書きましょう。</p><p>あとでノートをテンプレートを使った組版済みの講義資料にまとめたいなら、.texファイルをOverleafなど完全なTeX環境に持ち込めます。その段階に合うアプリは<a href="/ja/guides/best-latex-apps-ipad/">iPad向けLaTeXアプリの比較</a>で紹介しています。</p></section><section id="s8"><h2>学期を通してスピードを上げる</h2><p>スピードは、コマンドを調べずに書けるかどうかで決まります。最初の数週間は<a href="/ja/guides/latex-math-cheat-sheet/">LaTeX数式チートシート</a>をSplit Viewで開いておき、同じ長いコマンドを2回入力したと気づいたら、そのたびにマクロを追加しましょう。線形代数なら、<a href="/ja/guides/latex-matrix/">LaTeXで行列を書く</a>でpmatrix、bmatrix、行列式を解説しています。</p><p>エディタ自体が初めてなら、<a href="/ja/guides/latex-on-ipad/">iPadでLaTeXを書く方法</a>から始めましょう。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/latex-editor/">Texlet: LaTeX 数式エディタ</a></h2>
         <p>LaTeXを入力すれば、すぐにきれいな数式に。ライブプレビュー、キーボード上のパーツ、オフライン対応。Texlet Proなら画像でコピー、PDFやPNGで書き出しも。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/latex-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>講義中にLaTeXで数学のノートを取れますか？</summary><p>よく使うコマンドを覚えれば取れます。マクロを使い、要点だけを書き、抜けは% TODOで印を付けましょう。多くの学生は、数週間は講義後にノートを清書してから、講義中のノートに切り替えています。</p></details><details><summary>iPadでLaTeXの講義ノートに向いているアプリは？</summary><p>Texletは入力中にライブプレビューを表示し、オフラインで動作し、\newcommandによる独自マクロ、節、リスト、番号付き数式に対応しています。パッケージや参考文献を使う本格的な講義資料には、OverleafやTexifierのほうが向いています。</p></details><details><summary>iPadでLaTeXのノートを取るのにインターネットは必要ですか？</summary><p>Texletなら不要です。プレビューはデバイス上で組版されるので、講義室のWi-Fiは関係ありません。</p></details><details><summary>ノートにグラフや図を描くには？</summary><p>TexletはTikZを表示しません。図は紙や手書きアプリで描き、数式と文章はLaTeXで書きましょう。</p></details><details><summary>Texletで\newcommandを使えますか？</summary><p>はい。\newcommand{\R}{\mathbb{R}}のような独自マクロがプレビューで使えます。各ファイルの先頭で定義しましょう。</p></details><details><summary>ノートをPDFにするには？</summary><p>Texletからプリントし、iOSのプリント画面からプレビューをPDFとして共有します。Texlet ProならベクターのPDFを直接書き出せます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Texlet">
-    <img src="/assets/apps/latex-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/latex-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/latex-editor/">Texlet</a>
     <p>数式と方程式をきれいに組版</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/latex-math-cheat-sheet/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeX数式チートシート：分数、根号、積分、ギリシャ文字</h3>
   <p>LaTeXの数式記号をまとめたチートシート。分数、根号、総和、積分、ギリシャ文字、関係演算子、矢印、括弧を表で一覧に。amsmathの注意点付きで、すぐコピーして使えます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/best-latex-apps-ipad/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>iPadにいちばん合うLaTeXアプリはどれ？</h3>
   <p>TexletならiPadでライブプレビューを見ながら、オフラインでアカウントなしにLaTeXを書けます。Safari版Overleaf、Texifier、VerbTeXとパッケージやPDFの面で比較します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/latex-on-ipad/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>iPadとiPhoneでLaTeXを書く方法</h3>
   <p>iPadとiPhoneでライブプレビューを見ながらLaTeXを書く方法。TeXのインストールもネット接続も不要。文書の基本、数式モード、書き出し、Overleafについても解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/latex-matrix/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeXで行列と揃えた数式を書く方法</h3>
   <p>LaTeXで行列を書く方法。pmatrix、bmatrix、vmatrix、インラインの行列と拡大係数行列、align、cases、連立方程式まで、コピーして使えるコード付きで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener">
-  <img src="/assets/apps/latex-editor/icon.png" alt="" width="40" height="40"><span><b>Texlet</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/latex-editor/icon.webp" alt="" width="40" height="40"><span><b>Texlet</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

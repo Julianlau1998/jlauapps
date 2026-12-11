@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/latex-align-equations/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/latex-gleichungen-ausrichten/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/alinear-ecuaciones-latex/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/aligner-equations-latex/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/latex-align-equations/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,22 +48,24 @@
   <article>
     <p class="kicker">Texletのガイド</p>
     <h1>LaTeXで複数行の数式を揃える方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>LaTeXで数式を揃えるには、amsmathを読み込んでalign環境を使います。揃えたい記号（ふつうは=）の直前に&amp;を置き、最後以外の各行を\\で終えます。alignはすべての行に番号を付け、align*は番号を付けず、alignedは既存の数式の中に揃えたブロックを作ります。iPhoneとiPadの<a class="app-mention" href="/ja/latex-editor/">Texlet</a>では、ライブプレビューが入力中に揃え方を表示するので、&amp;の位置の間違いにもすぐ気づけます。</p><p>このガイドの環境は、ほぼすべてamsmathパッケージのものです。LaTeX本体に含まれるのはequationと古いeqnarrayだけで、eqnarrayは間隔に問題があるので忘れてかまいません。文書全体を書くときは、プリアンブルに\usepackage{amsmath}を追加します。</p><p>行列と連立方程式は<a href="/ja/guides/latex-matrix/">行列のガイド</a>で解説しています。このガイドでは揃え方そのものを掘り下げます。番号付けと参照、1行に複数の揃え位置、各ステップ横の注釈、長い数式、そしてよくあるエラーメッセージです。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/latex-editor/">Texlet: LaTeX 数式エディタ</a><p>数式と方程式をきれいに組版</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>どの環境を何に使う？</h2><p>これらはすべて別行立ての数式環境です（aligned、gathered、casesは除きます。これらは数式の中に入れて使います）。align*やgather*のような星付きの形は、番号なしで同じように動きます。</p><div class="table-wrap"><table><thead><tr><th>環境</th><th>役割</th><th>番号</th><th>amsmathが必要</th></tr></thead><tbody><tr><td><code>equation</code></td><td>1つの数式を1行で</td><td>あり（equation*はなし）</td><td>不要（equation*は必要）</td></tr><tr><td><code>align</code></td><td>複数行を&amp;で揃える</td><td>各行</td><td>必要</td></tr><tr><td><code>align*</code></td><td>alignと同じ</td><td>なし</td><td>必要</td></tr><tr><td><code>aligned</code></td><td>equationや\[ … \]の中の揃えたブロック</td><td>ブロックに1つ</td><td>必要</td></tr><tr><td><code>gather</code></td><td>複数行をそれぞれ中央に、揃えなし</td><td>各行</td><td>必要</td></tr><tr><td><code>multline</code></td><td>1つの長い数式を複数行に</td><td>1つ</td><td>必要</td></tr><tr><td><code>split</code></td><td>equationの中で行を揃える</td><td>1つ</td><td>必要</td></tr><tr><td><code>alignat</code></td><td>余分な間隔なしの複数列</td><td>各行</td><td>必要</td></tr><tr><td><code>cases</code></td><td>左波括弧による場合分け</td><td>外側の環境による</td><td>必要</td></tr></tbody></table></div></section><section><h2>&amp;と\\の働き</h2><p>仕事をするのは2つの文字だけです。\\で行を終え、&amp;で縦に揃える位置を示します。&amp;は=の後ではなく直前に置きましょう。そうするとamsmathが等号の前後に正しい間隔を入れてくれます。</p><p>計算の続きの行は、ふつう左辺を空にして&amp;=から始めます。最後の行の後には\\を付けないでください。番号付きの空行や余分なスペースができることがあります。</p><pre><code>\begin{align}
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">どの環境を何に使う？</a></li><li><a href="#s2">&amp;と\\の働き</a></li><li><a href="#label-eqref">番号付け、\label、\eqref</a></li><li><a href="#s4">複数の列と各ステップ横の注釈</a></li><li><a href="#aligned">aligned：別の数式の中の揃えたブロック</a></li><li><a href="#gathermultlinesplit">gather、multline、split</a></li><li><a href="#cases">casesで場合分け</a></li><li><a href="#intertext">\intertextで揃えた行の間に文章を入れる</a></li><li><a href="#s9">よくあるエラーと直し方</a></li><li><a href="#ipad">最小限の文書と、iPadで試す方法</a></li></ol></details>
+    <section id="s1"><h2>どの環境を何に使う？</h2><p>これらはすべて別行立ての数式環境です（aligned、gathered、casesは除きます。これらは数式の中に入れて使います）。align*やgather*のような星付きの形は、番号なしで同じように動きます。</p><div class="table-wrap"><table><thead><tr><th>環境</th><th>役割</th><th>番号</th><th>amsmathが必要</th></tr></thead><tbody><tr><td><code>equation</code></td><td>1つの数式を1行で</td><td>あり（equation*はなし）</td><td>不要（equation*は必要）</td></tr><tr><td><code>align</code></td><td>複数行を&amp;で揃える</td><td>各行</td><td>必要</td></tr><tr><td><code>align*</code></td><td>alignと同じ</td><td>なし</td><td>必要</td></tr><tr><td><code>aligned</code></td><td>equationや\[ … \]の中の揃えたブロック</td><td>ブロックに1つ</td><td>必要</td></tr><tr><td><code>gather</code></td><td>複数行をそれぞれ中央に、揃えなし</td><td>各行</td><td>必要</td></tr><tr><td><code>multline</code></td><td>1つの長い数式を複数行に</td><td>1つ</td><td>必要</td></tr><tr><td><code>split</code></td><td>equationの中で行を揃える</td><td>1つ</td><td>必要</td></tr><tr><td><code>alignat</code></td><td>余分な間隔なしの複数列</td><td>各行</td><td>必要</td></tr><tr><td><code>cases</code></td><td>左波括弧による場合分け</td><td>外側の環境による</td><td>必要</td></tr></tbody></table></div></section><section id="s2"><h2>&amp;と\\の働き</h2><p>仕事をするのは2つの文字だけです。\\で行を終え、&amp;で縦に揃える位置を示します。&amp;は=の後ではなく直前に置きましょう。そうするとamsmathが等号の前後に正しい間隔を入れてくれます。</p><p>計算の続きの行は、ふつう左辺を空にして&amp;=から始めます。最後の行の後には\\を付けないでください。番号付きの空行や余分なスペースができることがあります。</p><pre><code>\begin{align}
   (a + b)^2 &amp;= (a + b)(a + b) \\
             &amp;= a^2 + ab + ba + b^2 \\
             &amp;= a^2 + 2ab + b^2
-\end{align}</code></pre></section><section><h2>番号付け、\label、\eqref</h2><p>alignはすべての行に番号を付けます。1行だけ番号を外すには、その行の末尾に\nonumber（または\notag）を置きます。番号を一切付けないならalign*を使います。\tag{…}は番号を、たとえば星印のような独自のラベルに置き換えます。</p><p>\label{…}で行に名前を付けると、\eqref{…}で本文中にその番号を括弧付きで表示できます。\eqrefはamsmathの機能で、普通の\refは括弧なしで番号を表示します。LaTeX文書全体では、参照に正しい番号が表示されるまで2回コンパイルが必要なことがあります。</p><pre><code>\begin{align}
+\end{align}</code></pre></section><section id="label-eqref"><h2>番号付け、\label、\eqref</h2><p>alignはすべての行に番号を付けます。1行だけ番号を外すには、その行の末尾に\nonumber（または\notag）を置きます。番号を一切付けないならalign*を使います。\tag{…}は番号を、たとえば星印のような独自のラベルに置き換えます。</p><p>\label{…}で行に名前を付けると、\eqref{…}で本文中にその番号を括弧付きで表示できます。\eqrefはamsmathの機能で、普通の\refは括弧なしで番号を表示します。LaTeX文書全体では、参照に正しい番号が表示されるまで2回コンパイルが必要なことがあります。</p><pre><code>\begin{align}
   E &amp;= mc^2 \label{eq:energy} \\
   p &amp;= mv \nonumber \\
   F &amp;= ma \tag{*}
 \end{align}
-\eqref{eq:energy} が示すように、…</code></pre></section><section><h2>複数の列と各ステップ横の注釈</h2><p>alignでは1行に複数の揃え位置を置けます。&amp;は交互に働きます。1つ目で揃え、2つ目で新しい列の組を始め、3つ目でまた揃えます。こうして2つの数式を横に並べられます。</p><p>&amp;&amp;と2つ重ねると、続くテキストが右側の独立した列に送られます。式変形の各ステップの横に「展開」のような短い注釈を入れるのに便利です。言葉は\text{…}で囲めば普通の間隔のままです。alignが列の間に入れる余分な間隔が要らないなら、\begin{alignat}{2}を使います。数字は列の組の数です。</p><pre><code>\begin{align}
+\eqref{eq:energy} が示すように、…</code></pre></section><section id="s4"><h2>複数の列と各ステップ横の注釈</h2><p>alignでは1行に複数の揃え位置を置けます。&amp;は交互に働きます。1つ目で揃え、2つ目で新しい列の組を始め、3つ目でまた揃えます。こうして2つの数式を横に並べられます。</p><p>&amp;&amp;と2つ重ねると、続くテキストが右側の独立した列に送られます。式変形の各ステップの横に「展開」のような短い注釈を入れるのに便利です。言葉は\text{…}で囲めば普通の間隔のままです。alignが列の間に入れる余分な間隔が要らないなら、\begin{alignat}{2}を使います。数字は列の組の数です。</p><pre><code>\begin{align}
   x &amp;= 2y + 1 &amp; y &amp;= 3z    \\
   u &amp;= v - 4  &amp; w &amp;= 5t + 2
 \end{align}
@@ -71,13 +73,13 @@
 \begin{align*}
   f(x) &amp;= x^2 - 4x + 4 &amp;&amp; \text{expand} \\
        &amp;= (x - 2)^2    &amp;&amp; \text{binomial formula}
-\end{align*}</code></pre></section><section><h2>aligned：別の数式の中の揃えたブロック</h2><p>alignはそれ自体で独立した数式を作るので、equationや\[ … \]の中には入れられません。既存の数式の中ではalignedを使います。ブロック全体に番号が1つ付くので、1つの解答のステップをまとめたいときに便利です。</p><p>alignedは、数式を1つしか置けない場所でも使えます。たとえば連立方程式の\left\{ … \right.の中や、数式を1つだけ受け付けるツールです。</p><pre><code>\begin{equation}
+\end{align*}</code></pre></section><section id="aligned"><h2>aligned：別の数式の中の揃えたブロック</h2><p>alignはそれ自体で独立した数式を作るので、equationや\[ … \]の中には入れられません。既存の数式の中ではalignedを使います。ブロック全体に番号が1つ付くので、1つの解答のステップをまとめたいときに便利です。</p><p>alignedは、数式を1つしか置けない場所でも使えます。たとえば連立方程式の\left\{ … \right.の中や、数式を1つだけ受け付けるツールです。</p><pre><code>\begin{equation}
   \begin{aligned}
     3x + 2 &amp;= 11 \\
         3x &amp;= 9  \\
          x &amp;= 3
   \end{aligned}
-\end{equation}</code></pre></section><a class="guide-strip" href="/ja/latex-editor/"><img src="/assets/apps/latex-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Texletならもっと簡単</span><b>詳しく見る →</b></a><section><h2>gather、multline、split</h2><p>gatherは各行を揃えずに中央に置きます。互いに関係のない数式を並べるときに使います。multlineは1つの長い数式を改行します。最初の行は左寄せ、最後の行は右寄せで、番号は1つです。splitはequationの中で使い、1つの数式の各行を1つの番号のもとで揃えます。</p><p>綴りに注意しましょう。multlineには「i」がありません。「Environment multiline undefined」はいちばん多いタイプミスの1つです。</p><pre><code>\begin{gather}
+\end{equation}</code></pre></section><a class="guide-strip" href="/ja/latex-editor/"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Texletならもっと簡単</span><b>詳しく見る →</b></a><section id="gathermultlinesplit"><h2>gather、multline、split</h2><p>gatherは各行を揃えずに中央に置きます。互いに関係のない数式を並べるときに使います。multlineは1つの長い数式を改行します。最初の行は左寄せ、最後の行は右寄せで、番号は1つです。splitはequationの中で使い、1つの数式の各行を1つの番号のもとで揃えます。</p><p>綴りに注意しましょう。multlineには「i」がありません。「Environment multiline undefined」はいちばん多いタイプミスの1つです。</p><pre><code>\begin{gather}
   a^2 + b^2 = c^2 \\
   e^{i\pi} + 1 = 0
 \end{gather}
@@ -92,63 +94,64 @@
     \sin(2x) &amp;= \sin(x + x) \\
              &amp;= 2 \sin x \cos x
   \end{split}
-\end{equation}</code></pre></section><section><h2>casesで場合分け</h2><p>casesは左に波括弧を付け、値、&amp;、条件の2列を並べます。最後以外の各場合は\\で終えます。場合分けの中で大きな分数を使いたいならmathtoolsパッケージのdcasesが便利ですが、たいていの区分的な関数は普通のcasesで足ります。</p><pre><code>f(x) = \begin{cases}
+\end{equation}</code></pre></section><section id="cases"><h2>casesで場合分け</h2><p>casesは左に波括弧を付け、値、&amp;、条件の2列を並べます。最後以外の各場合は\\で終えます。場合分けの中で大きな分数を使いたいならmathtoolsパッケージのdcasesが便利ですが、たいていの区分的な関数は普通のcasesで足ります。</p><pre><code>f(x) = \begin{cases}
   x^2       &amp; \text{if } x \geq 0 \\
   -x        &amp; \text{if } x &lt; 0
-\end{cases}</code></pre></section><section><h2>\intertextで揃えた行の間に文章を入れる</h2><p>計算の2行の間に、揃えを崩さずに文章を入れたいことがあります。\intertext{…}は全幅の文章の行を挿入し、その後の行も前の行と揃ったままになります。</p><pre><code>\begin{align}
+\end{cases}</code></pre></section><section id="intertext"><h2>\intertextで揃えた行の間に文章を入れる</h2><p>計算の2行の間に、揃えを崩さずに文章を入れたいことがあります。\intertext{…}は全幅の文章の行を挿入し、その後の行も前の行と揃ったままになります。</p><pre><code>\begin{align}
   2x + 3y &amp;= 12 \\
    x -  y &amp;= 1
   \intertext{2つ目の式を3倍すると：}
   3x - 3y &amp;= 3
-\end{align}</code></pre></section><section><h2>よくあるエラーと直し方</h2><ul><li>「Environment align undefined」：amsmathが読み込まれていません。\usepackage{amsmath}を追加します。</li><li>「Erroneous nesting of equation structures」：alignが\[ … \]、$$ … $$、equationの中にあります。amsmathはその場合自動でalignedとして扱いますが、そこには自分でalignedと書きましょう。</li><li>「Misplaced alignment tab character &amp;」：揃えの環境の外に&amp;がある、または文章中のアンパサンドを\&amp;と書いていません。</li><li>「Extra alignment tab has been changed to \cr」：環境で許される数より多い&amp;が1行にあります。たとえばcasesで3列にしている場合です。</li><li>末尾に番号付きの空行がある：最後の行の後に\\があります。</li><li>「Paragraph ended before \align was complete」：alignの中に空行があります。空行を削除するか、%で始めます。</li></ul></section><section><h2>最小限の文書と、iPadで試す方法</h2><p>文書全体では、上の例はどれもプリアンブルでamsmathを読み込んだうえで、\begin{document}と\end{document}の間に書きます。多くの数式エディタはamsmathを自動で読み込みます。</p><p>スマホのキーボードで&amp;や\\を打つのは時間がかかります。Texletはキーボード上のバーに環境があり、\begin{…}の後で改行すると対応する\end{…}を追加し、結果をオフラインでもライブプレビューに表示します。プレビューはKaTeXで組版され、align、align*、aligned、gather、alignat、split、cases、dcasesに対応しているので、等号が揃っているかすぐにわかります。ただしTexletは完全なTeXディストリビューションではありません。\intertextとmultlineはプレビューで表示されず、\eqrefは最終的な式番号を表示しないので、提出前に番号と参照をOverleafなどのTeX環境で確認してください。結果をスライドで使うなら<a href="/ja/guides/latex-formula-as-image/">LaTeXの数式を画像にする方法</a>をご覧ください。個々の記号は<a href="/ja/guides/latex-math-cheat-sheet/">LaTeX数式チートシート</a>を開いておくと便利です。</p><pre><code>\documentclass{article}
+\end{align}</code></pre></section><section id="s9"><h2>よくあるエラーと直し方</h2><ul><li>「Environment align undefined」：amsmathが読み込まれていません。\usepackage{amsmath}を追加します。</li><li>「Erroneous nesting of equation structures」：alignが\[ … \]、$$ … $$、equationの中にあります。amsmathはその場合自動でalignedとして扱いますが、そこには自分でalignedと書きましょう。</li><li>「Misplaced alignment tab character &amp;」：揃えの環境の外に&amp;がある、または文章中のアンパサンドを\&amp;と書いていません。</li><li>「Extra alignment tab has been changed to \cr」：環境で許される数より多い&amp;が1行にあります。たとえばcasesで3列にしている場合です。</li><li>末尾に番号付きの空行がある：最後の行の後に\\があります。</li><li>「Paragraph ended before \align was complete」：alignの中に空行があります。空行を削除するか、%で始めます。</li></ul></section><section id="ipad"><h2>最小限の文書と、iPadで試す方法</h2><p>文書全体では、上の例はどれもプリアンブルでamsmathを読み込んだうえで、\begin{document}と\end{document}の間に書きます。多くの数式エディタはamsmathを自動で読み込みます。</p><p>スマホのキーボードで&amp;や\\を打つのは時間がかかります。Texletはキーボード上のバーに環境があり、\begin{…}の後で改行すると対応する\end{…}を追加し、結果をオフラインでもライブプレビューに表示します。プレビューはKaTeXで組版され、align、align*、aligned、gather、alignat、split、cases、dcasesに対応しているので、等号が揃っているかすぐにわかります。ただしTexletは完全なTeXディストリビューションではありません。\intertextとmultlineはプレビューで表示されず、\eqrefは最終的な式番号を表示しないので、提出前に番号と参照をOverleafなどのTeX環境で確認してください。結果をスライドで使うなら<a href="/ja/guides/latex-formula-as-image/">LaTeXの数式を画像にする方法</a>をご覧ください。個々の記号は<a href="/ja/guides/latex-math-cheat-sheet/">LaTeX数式チートシート</a>を開いておくと便利です。</p><pre><code>\documentclass{article}
 \usepackage{amsmath}
 \begin{document}
 …
 \end{document}</code></pre></section>
     <aside class="guide-app">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/latex-editor/">Texlet: LaTeX 数式エディタ</a></h2>
         <p>LaTeXを入力すれば、すぐにきれいな数式に。ライブプレビュー、キーボード上のパーツ、オフライン対応。Texlet Proなら画像でコピー、PDFやPNGで書き出しも。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/latex-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>alignとalignedの違いは？</summary><p>alignはそれ自体が独立した数式環境で、すべての行に番号を付けます。alignedはequationや\[ … \]の中で使い、揃えたブロックを1つ作ります。番号はブロック全体で最大1つです。</p></details><details><summary>番号なしで数式を揃えるには？</summary><p>alignの代わりにalign*を使います。1行だけ番号を外すなら、その行の末尾に\nonumberか\notagを置きます。</p></details><details><summary>alignの&amp;はどこに置く？</summary><p>揃えたい文字の直前、ふつうは等号の前です：x &amp;= 2。=の前に置くと、記号の前後に正しい間隔が入ります。</p></details><details><summary>amsmathが必要な環境は？</summary><p>align、align*、aligned、gather、multline、split、alignat、casesはすべてamsmathのもので、\eqref、\tag、\intertextも同じです。equationとeqnarrayはLaTeX本体に含まれています。</p></details><details><summary>LaTeXで数式を左揃えにするには？</summary><p>各行の先頭に&amp;を置きます。たとえば&amp;x = 1です。文書全体なら、amsmathをfleqnオプション付きで読み込みます：\usepackage[fleqn]{amsmath}。</p></details><details><summary>eqnarrayは使うべき？</summary><p>使わないほうがよいです。eqnarrayは等号の前後に間隔が空きすぎ、番号付けにも癖があります。amsmathのalignなら、そうした問題なしに同じことができます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Texlet">
-    <img src="/assets/apps/latex-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/latex-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/latex-editor/">Texlet</a>
     <p>数式と方程式をきれいに組版</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/latex-matrix/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeXで行列と揃えた数式を書く方法</h3>
   <p>LaTeXで行列を書く方法。pmatrix、bmatrix、vmatrix、インラインの行列と拡大係数行列、align、cases、連立方程式まで、コピーして使えるコード付きで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/latex-math-cheat-sheet/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeX数式チートシート：分数、根号、積分、ギリシャ文字</h3>
   <p>LaTeXの数式記号をまとめたチートシート。分数、根号、総和、積分、ギリシャ文字、関係演算子、矢印、括弧を表で一覧に。amsmathの注意点付きで、すぐコピーして使えます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/latex-formula-as-image/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeXの数式を画像にして、どのアプリでも使う方法</h3>
   <p>LaTeXの数式をくっきりしたPNGやPDFにして、Word、PowerPoint、Keynote、メモ、Goodnotesに入れる方法。どのデバイスでも無料で、iPadならTexletでも。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/latex-on-ipad/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>iPadとiPhoneでLaTeXを書く方法</h3>
   <p>iPadとiPhoneでライブプレビューを見ながらLaTeXを書く方法。TeXのインストールもネット接続も不要。文書の基本、数式モード、書き出し、Overleafについても解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener">
-  <img src="/assets/apps/latex-editor/icon.png" alt="" width="40" height="40"><span><b>Texlet</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/latex-editor/icon.webp" alt="" width="40" height="40"><span><b>Texlet</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

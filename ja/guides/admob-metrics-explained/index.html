@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/admob-metrics-explained/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/admob-kennzahlen-erklaert/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/metricas-admob-explicadas/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/metriques-admob-ecpm-rpm/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/admob-metrics-explained/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,57 +48,60 @@
   <article>
     <p class="kicker">AdNumbersのガイド</p>
     <h1>AdMobの指標を解説：eCPM、RPM、フィルレート、マッチ率</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-11-10">更新：2026年11月</time></p>
     <div class="guide-intro"><p>AdMobやAdSenseのレポートには、eCPM、インプレッション収益（RPM）、マッチ率、表示率、フィルレート、CTRといった比率があふれています。ざっくり言うと、eCPMは表示された広告1,000回あたりの収益、マッチ率は広告リクエストのうち広告が返ってきた割合、表示率はその広告のうち実際に表示された割合です。これらを混同すると判断を誤ります。たとえば本当の問題は広告リクエストの半分に広告が返っていないことなのに、単価が低いせいだと思い込んでしまう、といった具合です。</p><p>このガイドでは、それぞれの指標を計算式とともに定義し、1つの計算例で確認し、数字が動く主な理由を説明します。「標準的な」数値はあえて載せていません。ユーザー層、フォーマット、国によって大きく変わるため、他人のアプリの目安はほとんど参考にならないからです。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/adnumbers/icon.png" alt="AdNumbers app icon" width="56" height="56">
+      <img src="/assets/apps/adnumbers/icon.webp" alt="AdNumbers app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/adnumbers/">AdNumbers: AdMob Dashboard</a><p>AdMobとAdSenseの収益を確認</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6826622598" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6826622598" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>すべての広告に共通するファネル</h2><p>どの広告も同じ段階を通ります。アプリやWebサイトが広告リクエストを送ります。そのリクエストに出せる広告主の広告があれば、リクエストはマッチします。マッチした広告が実際に表示されると、表示回数（インプレッション）として数えられます。表示の一部がクリックにつながり、収益はこれらすべてから生まれます。</p><p>AdMobとAdSenseの比率は、ほぼすべてがこのファネルの2つの段階を比べたものです。段階さえわかれば、計算式は自然に理解できます。</p><ul><li>広告リクエスト：アプリやサイトが広告を要求した回数</li><li>マッチしたリクエスト：広告が返ってきたリクエスト</li><li>表示回数：実際に表示された広告</li><li>クリック数：タップまたはクリックされた表示</li><li>見積もり収益：最終調整前に、ネットワークが支払う見込みの金額</li></ul></section><section><h2>eCPMとRPM：1,000回表示あたりの収益</h2><p>eCPM（effective cost per mille）は、収益を表示回数で割って1,000を掛けたものです。表示された広告1,000回あたり平均でいくら稼いだかがわかります。計算式：eCPM＝収益÷表示回数×1,000。</p><p>RPM（revenue per mille）は同じ考え方をパブリッシャー側から見たもので、GoogleがAdSenseで使う用語です。インプレッション収益（インプレッションRPM）はeCPMとまったく同じ計算です。ページRPMは表示回数ではなくページビューで割るので、1ページに何個の広告を出しているかの影響も含まれます。計算式：ページRPM＝収益÷ページビュー×1,000。</p><p>レポートやツールの間で数字を比べるときは、何で割っているかを確認しましょう。1回のページビューに複数の広告表示が含まれることがあるため、同じサイトでもページRPMはインプレッションRPMより高くなりがちです。</p></section><section><h2>マッチ率、表示率、フィルレート</h2><p>マッチ率は、マッチしたリクエストを広告リクエストで割ったものです。そもそも広告がどれだけ用意されたかがわかります。AdSenseでは、これに相当する数字をカバレッジと呼びます。</p><p>表示率は、表示回数をマッチしたリクエストで割ったものです。受け取った広告のうち、実際に表示されたのがどれだけかを示します。表示率が低いときは、実装に原因があることが多いです。読み込んだのに表示しないインタースティシャル広告やリワード広告、リクエストした後に取り除かれるバナー、広告が出る前にユーザーが離脱するケースなどです。</p><p>フィルレートは、リクエストのうち広告が返ってきた割合を表す、業界で以前から使われている一般的な用語です。AdMobでは現在これをマッチ率と呼んでいます。メディエーションツールや広告ネットワークによってフィルレートの定義は少しずつ違うので、2つのソースの数字を比べる前に定義を確認しましょう。確認に役立つのはリクエストあたりの表示回数（マッチ率×表示率）です。最終的にリクエストをお金に変えるのはこの数字だからです。</p></section><a class="guide-strip" href="/ja/adnumbers/"><img src="/assets/apps/adnumbers/icon.png" alt="" width="32" height="32" loading="lazy"><span>AdNumbersならもっと簡単</span><b>詳しく見る →</b></a><section><h2>計算例</h2><p>以下の数字は計算式を説明するための架空のもので、目安ではありません。あるアプリの1か月の広告リクエストが200,000回、マッチしたリクエストが176,000回、表示回数が149,600回、クリック数が1,870回、見積もり収益が78,540円だったとします。</p><div class="table-wrap"><table><thead><tr><th>指標</th><th>計算式</th><th>結果</th></tr></thead><tbody><tr><td>マッチ率</td><td>176,000÷200,000</td><td>88%</td></tr><tr><td>表示率</td><td>149,600÷176,000</td><td>85%</td></tr><tr><td>リクエストあたりの表示回数</td><td>149,600÷200,000</td><td>74.8%</td></tr><tr><td>eCPM／インプレッションRPM</td><td>78,540÷149,600×1,000</td><td>525円</td></tr><tr><td>CTR</td><td>1,870÷149,600</td><td>1.25%</td></tr><tr><td>1,000リクエストあたりの収益</td><td>78,540÷200,000×1,000</td><td>392.7円</td></tr></tbody></table></div></section><section><h2>計算例の読み方</h2><p>収益は4つの要素に分解できます：リクエスト数×マッチ率×表示率×eCPM÷1,000。計算例では、200,000×0.88×0.85×525÷1,000で、同じ78,540円になります。変化の理由を説明するには、この分解がいちばん役に立ちます。収益が3分の1減ったら、どの要素が動いたのかを見ましょう。リクエストが減ったならトラフィックか広告枠の減少、マッチ率が下がったなら需要の減少、表示率が下がったならアプリ側の問題、eCPMが下がったなら広告主の支払いが減ったということです。</p><p>CTRは見ておく価値がありますが、直接上げようとするものではありません。誤クリックを誘うことはGoogleのポリシー違反で、無効なトラフィックとして差し引かれたり、それ以上の措置を受けたりする可能性があります。</p></section><section><h2>数字を動かす要因</h2><p>コードを1行も変えなくても、次のような要因でこれらの指標は変わります。</p><ul><li>国：市場によって広告主の入札額は大きく違います。ユーザーの国の比率が変わるだけで、ほかに何も変わらなくてもeCPMは動きます。</li><li>フォーマット：リワード広告やインタースティシャル広告は、1回の表示あたりの収益がバナーより高いのが普通ですが、表示できる回数はずっと少なくなります。フォーマットはeCPMだけでなく、ユーザーあたりの収益でも比べましょう。</li><li>季節：広告予算はカレンダーに沿って動きます。多くのパブリッシャーが、年末に向けて単価が上がり、年明けに落ち着く傾向を経験しています。</li><li>メディエーションと最低価格：最低価格を上げるとeCPMは上がる一方でマッチ率が下がることがあり、総収益はどちらにも転びえます。</li><li>プライバシーと同意：パーソナライズド広告やトラッキングを拒否したユーザーには価値の低い広告が届きやすく、eCPMに影響します。</li><li>見積もりと確定額：当日と当月の数字は見積もりです。Googleは後から収益を確定させ、無効なトラフィックを差し引くことがあります（詳しくは<a href="/ja/guides/check-adsense-earnings-iphone/">見積もり、確定、お支払い</a>の解説へ）。</li></ul></section><section><h2>ファネルを1か所で確認する</h2><p><a class="app-mention" href="/ja/adnumbers/">AdNumbers</a>は、AdMobとAdSenseの収益、表示回数、eCPM、クリック数、CTR、リクエスト数、マッチ率、表示率を、アプリ、サイト、広告ユニット、国、フォーマット、プラットフォーム別に表示します。eCPMは1,000回表示あたりの収益、マッチ率はリクエストあたりのマッチしたリクエスト、表示率はマッチしたリクエストあたりの表示回数として、上で説明したとおりに計算するので、このガイドと数字を照らし合わせられます。</p><p>eCPMの推移グラフは統計機能の一部で、すべてのアプリと広告ユニットの内訳と同じくAdNumbers Proに含まれます。概要、国、フォーマット、プラットフォームは無料です。</p></section>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">すべての広告に共通するファネル</a></li><li><a href="#ecpmrpm-1-000">eCPMとRPM：1,000回表示あたりの収益</a></li><li><a href="#s3">マッチ率、表示率、フィルレート</a></li><li><a href="#s4">計算例</a></li><li><a href="#s5">計算例の読み方</a></li><li><a href="#s6">数字を動かす要因</a></li><li><a href="#s7">ファネルを1か所で確認する</a></li></ol></details>
+    <section id="s1"><h2>すべての広告に共通するファネル</h2><p>どの広告も同じ段階を通ります。アプリやWebサイトが広告リクエストを送ります。そのリクエストに出せる広告主の広告があれば、リクエストはマッチします。マッチした広告が実際に表示されると、表示回数（インプレッション）として数えられます。表示の一部がクリックにつながり、収益はこれらすべてから生まれます。</p><p>AdMobとAdSenseの比率は、ほぼすべてがこのファネルの2つの段階を比べたものです。段階さえわかれば、計算式は自然に理解できます。</p><ul><li>広告リクエスト：アプリやサイトが広告を要求した回数</li><li>マッチしたリクエスト：広告が返ってきたリクエスト</li><li>表示回数：実際に表示された広告</li><li>クリック数：タップまたはクリックされた表示</li><li>見積もり収益：最終調整前に、ネットワークが支払う見込みの金額</li></ul></section><section id="ecpmrpm-1-000"><h2>eCPMとRPM：1,000回表示あたりの収益</h2><p>eCPM（effective cost per mille）は、収益を表示回数で割って1,000を掛けたものです。表示された広告1,000回あたり平均でいくら稼いだかがわかります。計算式：eCPM＝収益÷表示回数×1,000。</p><p>RPM（revenue per mille）は同じ考え方をパブリッシャー側から見たもので、GoogleがAdSenseで使う用語です。インプレッション収益（インプレッションRPM）はeCPMとまったく同じ計算です。ページRPMは表示回数ではなくページビューで割るので、1ページに何個の広告を出しているかの影響も含まれます。計算式：ページRPM＝収益÷ページビュー×1,000。</p><p>レポートやツールの間で数字を比べるときは、何で割っているかを確認しましょう。1回のページビューに複数の広告表示が含まれることがあるため、同じサイトでもページRPMはインプレッションRPMより高くなりがちです。</p></section><section id="s3"><h2>マッチ率、表示率、フィルレート</h2><p>マッチ率は、マッチしたリクエストを広告リクエストで割ったものです。そもそも広告がどれだけ用意されたかがわかります。AdSenseでは、これに相当する数字をカバレッジと呼びます。</p><p>表示率は、表示回数をマッチしたリクエストで割ったものです。受け取った広告のうち、実際に表示されたのがどれだけかを示します。表示率が低いときは、実装に原因があることが多いです。読み込んだのに表示しないインタースティシャル広告やリワード広告、リクエストした後に取り除かれるバナー、広告が出る前にユーザーが離脱するケースなどです。</p><p>フィルレートは、リクエストのうち広告が返ってきた割合を表す、業界で以前から使われている一般的な用語です。AdMobでは現在これをマッチ率と呼んでいます。メディエーションツールや広告ネットワークによってフィルレートの定義は少しずつ違うので、2つのソースの数字を比べる前に定義を確認しましょう。確認に役立つのはリクエストあたりの表示回数（マッチ率×表示率）です。最終的にリクエストをお金に変えるのはこの数字だからです。</p></section><a class="guide-strip" href="/ja/adnumbers/"><img src="/assets/apps/adnumbers/icon.webp" alt="" width="32" height="32" loading="lazy"><span>AdNumbersならもっと簡単</span><b>詳しく見る →</b></a><section id="s4"><h2>計算例</h2><p>以下の数字は計算式を説明するための架空のもので、目安ではありません。あるアプリの1か月の広告リクエストが200,000回、マッチしたリクエストが176,000回、表示回数が149,600回、クリック数が1,870回、見積もり収益が78,540円だったとします。</p><div class="table-wrap"><table><thead><tr><th>指標</th><th>計算式</th><th>結果</th></tr></thead><tbody><tr><td>マッチ率</td><td>176,000÷200,000</td><td>88%</td></tr><tr><td>表示率</td><td>149,600÷176,000</td><td>85%</td></tr><tr><td>リクエストあたりの表示回数</td><td>149,600÷200,000</td><td>74.8%</td></tr><tr><td>eCPM／インプレッションRPM</td><td>78,540÷149,600×1,000</td><td>525円</td></tr><tr><td>CTR</td><td>1,870÷149,600</td><td>1.25%</td></tr><tr><td>1,000リクエストあたりの収益</td><td>78,540÷200,000×1,000</td><td>392.7円</td></tr></tbody></table></div></section><section id="s5"><h2>計算例の読み方</h2><p>収益は4つの要素に分解できます：リクエスト数×マッチ率×表示率×eCPM÷1,000。計算例では、200,000×0.88×0.85×525÷1,000で、同じ78,540円になります。変化の理由を説明するには、この分解がいちばん役に立ちます。収益が3分の1減ったら、どの要素が動いたのかを見ましょう。リクエストが減ったならトラフィックか広告枠の減少、マッチ率が下がったなら需要の減少、表示率が下がったならアプリ側の問題、eCPMが下がったなら広告主の支払いが減ったということです。</p><p>CTRは見ておく価値がありますが、直接上げようとするものではありません。誤クリックを誘うことはGoogleのポリシー違反で、無効なトラフィックとして差し引かれたり、それ以上の措置を受けたりする可能性があります。</p></section><section id="s6"><h2>数字を動かす要因</h2><p>コードを1行も変えなくても、次のような要因でこれらの指標は変わります。</p><ul><li>国：市場によって広告主の入札額は大きく違います。ユーザーの国の比率が変わるだけで、ほかに何も変わらなくてもeCPMは動きます。</li><li>フォーマット：リワード広告やインタースティシャル広告は、1回の表示あたりの収益がバナーより高いのが普通ですが、表示できる回数はずっと少なくなります。フォーマットはeCPMだけでなく、ユーザーあたりの収益でも比べましょう。</li><li>季節：広告予算はカレンダーに沿って動きます。多くのパブリッシャーが、年末に向けて単価が上がり、年明けに落ち着く傾向を経験しています。</li><li>メディエーションと最低価格：最低価格を上げるとeCPMは上がる一方でマッチ率が下がることがあり、総収益はどちらにも転びえます。</li><li>プライバシーと同意：パーソナライズド広告やトラッキングを拒否したユーザーには価値の低い広告が届きやすく、eCPMに影響します。</li><li>見積もりと確定額：当日と当月の数字は見積もりです。Googleは後から収益を確定させ、無効なトラフィックを差し引くことがあります（詳しくは<a href="/ja/guides/check-adsense-earnings-iphone/">見積もり、確定、お支払い</a>の解説へ）。</li></ul></section><section id="s7"><h2>ファネルを1か所で確認する</h2><p><a class="app-mention" href="/ja/adnumbers/">AdNumbers</a>は、AdMobとAdSenseの収益、表示回数、eCPM、クリック数、CTR、リクエスト数、マッチ率、表示率を、アプリ、サイト、広告ユニット、国、フォーマット、プラットフォーム別に表示します。eCPMは1,000回表示あたりの収益、マッチ率はリクエストあたりのマッチしたリクエスト、表示率はマッチしたリクエストあたりの表示回数として、上で説明したとおりに計算するので、このガイドと数字を照らし合わせられます。</p><p>eCPMの推移グラフは統計機能の一部で、すべてのアプリと広告ユニットの内訳と同じくAdNumbers Proに含まれます。概要、国、フォーマット、プラットフォームは無料です。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/adnumbers/icon.png" alt="AdNumbers app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/adnumbers/icon.webp" alt="AdNumbers app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/adnumbers/">AdNumbers: AdMob Dashboard</a></h2>
         <p>広告収益をひと目で。AdMobとAdSenseを1つのアプリにまとめ、収益の予測、月間目標、統計、端末上で動くAI分析も使えます。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6826622598" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6826622598" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/adnumbers/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>eCPMはどうやって計算しますか？</summary><p>eCPM＝見積もり収益÷表示回数×1,000です。たとえば149,600回の表示で78,540円なら、eCPMは525円です。</p></details><details><summary>eCPMとRPMは同じですか？</summary><p>インプレッションRPMとeCPMは同じ計算式で、収益を表示回数で割って1,000を掛けます。ページRPMは表示回数ではなくページビューで割るので別物です。</p></details><details><summary>マッチ率とフィルレートの違いは何ですか？</summary><p>AdMobのマッチ率は、マッチしたリクエストを広告リクエストで割ったものです。フィルレートは似た考え方を表す以前からの業界用語ですが、ネットワークによって定義が少しずつ違うので、比べる前に定義を確認しましょう。</p></details><details><summary>AdMobのeCPMはどのくらいなら良いのですか？</summary><p>共通の基準値はありません。eCPMは国、広告フォーマット、ユーザー層、季節に大きく左右されます。いちばん役に立つのは、自分のeCPMを時系列で、また国やフォーマットごとに比べることです。</p></details><details><summary>トラフィックが増えたのにeCPMが下がったのはなぜですか？</summary><p>新しく増えたトラフィックが、単価の低い国やフォーマットから来ていることがよくあります。広告の設定を変える前に、国別とフォーマット別の内訳を確認しましょう。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年11月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="AdNumbers">
-    <img src="/assets/apps/adnumbers/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/adnumbers/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/adnumbers/">AdNumbers</a>
     <p>AdMobとAdSenseの収益を確認</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6826622598" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6826622598" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/check-adsense-earnings-iphone/" style="--accent:#f5a524">
-  <span class="genre"><img src="/assets/apps/adnumbers/icon.png" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
+  <span class="genre"><img src="/assets/apps/adnumbers/icon.webp" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
   <h3>iPhoneでAdSenseとAdMobの収益を確認する方法</h3>
   <p>iPhoneでAdSenseとAdMobの収益を確認する方法。Safariとウィジェット付きアプリの比較、毎日と毎月見るべき数字、お支払いの仕組みまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/app-store-connect-metrics/" style="--accent:#4f7cff">
-  <span class="genre"><img src="/assets/apps/connect-insights/icon.png" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
   <h3>App Store Connectの指標を解説：ユニット数、収益、コンバージョン率</h3>
   <p>App Store Connectのインプレッション、プロダクトページの閲覧数、コンバージョン率、ユニット数、再ダウンロード、売上、収益の意味と、数字が食い違う理由を解説。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/admob-app-iphone/" style="--accent:#f5a524">
-  <span class="genre"><img src="/assets/apps/adnumbers/icon.png" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
+  <span class="genre"><img src="/assets/apps/adnumbers/icon.webp" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
   <h3>iPhone用のAdMobアプリはある？</h3>
   <p>AdNumbersならAdMobとAdSenseの収益をiPhone、iPad、Mac、Apple Watchで確認できます。2026年12月時点のGoogleの提供状況と他のアプリを比較。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/werewolf-rules/" style="--accent:#8b5cf6">
-  <span class="genre"><img src="/assets/apps/howlnight/icon.png" alt="" width="22" height="22" loading="lazy">HowlNight</span>
+  <span class="genre"><img src="/assets/apps/howlnight/icon.webp" alt="" width="22" height="22" loading="lazy">HowlNight</span>
   <h3>人狼ゲームのルール：ゲームの流れとすべての役職を解説</h3>
   <p>人狼ゲームのルールを順を追って解説。役職の配り方、夜と昼の流れ、投票、勝利条件、すべての役職と夜の順番まで。数分で覚えて、今夜からすぐ遊べます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6826622598" rel="noopener">
-  <img src="/assets/apps/adnumbers/icon.png" alt="" width="40" height="40"><span><b>AdNumbers</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/adnumbers/icon.webp" alt="" width="40" height="40"><span><b>AdNumbers</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

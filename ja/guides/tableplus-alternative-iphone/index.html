@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/tableplus-alternative-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/tableplus-alternative-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/alternativa-tableplus-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/alternative-tableplus-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/tableplus-alternative-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,57 +48,60 @@
   <article>
     <p class="kicker">DB Editorのガイド</p>
     <h1>iPhone、iPad、Macで使えるTablePlusの代替アプリ</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-11">更新：2026年12月</time></p>
     <div class="guide-intro"><p>PostgreSQL、MySQL、MariaDB、SQLiteを使っていて、本番環境を守り、スキーマを図で表示し、大事な数値をホーム画面に表示できるスマートフォンアプリが欲しいなら、<a class="app-mention" href="/ja/dbeditor/">DB Editor</a>: SQLデータベースはTablePlusの代わりとして有力です。本番の接続は標準で読み取り専用で開き、保存前にすべての変更と生成されるSQLを表示し、iPhone、iPad、Macでアカウント登録なしで動きます。閲覧、編集、SQLエディタは無料で使えます。</p><p>TablePlusは対応ドライバーがずっと多い優れたアプリなので、スマートフォンでSQL Server、Redis、Cassandraが必要ならTablePlusのほうが適しています。このガイドでは、2026年12月時点のApp Storeの説明をもとに両者を公平に比較し、接続の移行方法を紹介します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <img src="/assets/apps/dbeditor/icon.webp" alt="DB Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/dbeditor/">DB Editor: SQLデータベース</a><p>PostgreSQL, MySQL &amp; SQLite</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>TablePlusの得意なこと</h2><p>App Storeの説明によると、TablePlusのiOSアプリはMySQL、PostgreSQL、SQL Server、Cassandra、CockroachDB、Redisなどに対応し、SSHトンネル、TLS、高度なフィルタ、自動補完付きのクエリエディタ、変更を保存する前に生成されたSQLを確認する機能を備えています。</p><p>代わりを探す理由はたいてい別のところにあります。本番データベースをもっとしっかり守りたい、スマートフォンでER図を見たい、いくつかの数値をウィジェットやアラートで見守りたい、実際に使う4つのエンジンに絞ったアプリが欲しい、といったものです。</p></section><section><h2>DB EditorとTablePlusの比較</h2><p>TablePlusの内容はApp Storeの説明に基づいています。「リストに記載なし」は説明に記載がないという意味です。</p><div class="table-wrap"><table><thead><tr><th></th><th>DB Editor</th><th>TablePlus</th></tr></thead><tbody><tr><td>データベース</td><td>PostgreSQL、MySQL、MariaDB、SQLite</td><td>MySQL、PostgreSQL、SQL Server、Cassandra、CockroachDB、Redisなど</td></tr><tr><td>接続URLの貼り付け</td><td>対応、6つのサービス用テンプレートあり</td><td>リストに記載なし</td></tr><tr><td>保存前のSQL確認</td><td>対応、1つのトランザクションで実行</td><td>対応</td></tr><tr><td>本番用の読み取り専用モード</td><td>対応、標準でオン</td><td>リストに記載なし</td></tr><tr><td>ER図</td><td>対応</td><td>リストに記載なし</td></tr><tr><td>ウィジェットとアラート</td><td>対応、1つ無料</td><td>リストに記載なし</td></tr><tr><td>SSHトンネル</td><td>対応（Pro）</td><td>対応</td></tr><tr><td>Mac</td><td>対応、同じアプリ</td><td>リストに記載なし</td></tr><tr><td>アカウント</td><td>不要</td><td>リストに記載なし</td></tr></tbody></table></div></section><section><h2>DB Editorが代わりとしておすすめな理由</h2><p>まずは安全性。DB Editorでは、接続ごとに開発、ステージング、本番の環境があります。本番は赤い枠で表示され、オフにするまで読み取り専用なので、電車の中でうっかりタップしても顧客データが変わることはありません。編集するときは、すべての変更とDB Editorが実行するSQLを確認でき、すべてが1つのトランザクションで実行されます。1つでもステートメントが失敗すれば、何も変更されません。</p><p>すばやい設定。Supabase、Neon、PlanetScale、Railway、AWS RDS、DigitalOcean用のテンプレートがポートと暗号化を設定し、認証情報がどこにあるかを案内します。JDBCのURLを含め、接続URLをまるごと貼り付けることもでき、DB Editorがすべての項目を入力します。パスワードはキーチェーンに保存されます。</p><p>テーブルビューア以上の機能。ER図でテーブルとリレーションをひと目で把握できます。SQLエディタには、テーブルと列の入力候補、40以上のスニペット、:customerのようなパラメータ、履歴、実行計画があります。クエリをホーム画面のウィジェットとして、または値がしきい値を超えたときのアラートとして動かせます。</p><p>接続数の無制限、SSHトンネル、グラフとダッシュボード、iCloud同期は、サブスクリプションのDB Editor Proに含まれます。</p></section><a class="guide-strip" href="/ja/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>DB Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>TablePlusのほうが向いている場合</h2><p>PostgreSQL、MySQL、MariaDB、SQLite以外に、SQL Server、Cassandra、Redisなどのエンジンが必要なら、TablePlusのほうが適しています。すでにTablePlusを使っていて、ツールを1つにまとめたい場合も同様です。</p></section><section><h2>DB Editorに接続を移す</h2><p>TablePlusからの読み込み機能はありませんが、接続の移行は1分ほどで終わります。</p><ul><li>接続URLをコピーします。SupabaseやNeonの「Connect」ダイアログのように、たいていのサービスで表示されます。個別の項目しかない場合は、<a href="/ja/guides/database-connection-string/">接続文字列のガイド</a>のとおりにURLを組み立てます。</li><li>DB Editorで新しい接続を作成し、「URLから接続」を選んで貼り付けます。ホスト、ポート、ユーザー、データベースを確認します。</li><li>暗号化を選びます。標準は「暗号化のみ」です。「証明書を検証」はサーバー証明書も検証し、サービスによってはCA証明書の貼り付けが必要です。</li><li>環境を設定します。本番データベースには「本番」を選び、読み取り専用で開くようにします。</li><li>「接続をテスト」をタップして保存します。</li></ul></section><section><h2>接続できないときは</h2><p>エラーのほとんどはアプリではなくネットワークが原因です。オフィスのIPしか許可していないファイアウォール、外部から接続できないデータベース、IPv6が必要なSupabaseのダイレクト接続のホストなどです。よくあるメッセージと対処法は<a href="/ja/guides/connect-postgresql-iphone/">iPhoneでPostgreSQLを使う</a>と<a href="/ja/guides/mysql-client-iphone/">iPhoneでMySQLを使う</a>のガイドにまとめています。ほかの選択肢も見たいなら、<a href="/ja/guides/best-sql-client-iphone/">SQLクライアントの比較</a>をご覧ください。</p></section>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#tableplus">TablePlusの得意なこと</a></li><li><a href="#db-editortableplus">DB EditorとTablePlusの比較</a></li><li><a href="#db-editor">DB Editorが代わりとしておすすめな理由</a></li><li><a href="#s4">TablePlusのほうが向いている場合</a></li><li><a href="#s5">DB Editorに接続を移す</a></li><li><a href="#s6">接続できないときは</a></li></ol></details>
+    <section id="tableplus"><h2>TablePlusの得意なこと</h2><p>App Storeの説明によると、TablePlusのiOSアプリはMySQL、PostgreSQL、SQL Server、Cassandra、CockroachDB、Redisなどに対応し、SSHトンネル、TLS、高度なフィルタ、自動補完付きのクエリエディタ、変更を保存する前に生成されたSQLを確認する機能を備えています。</p><p>代わりを探す理由はたいてい別のところにあります。本番データベースをもっとしっかり守りたい、スマートフォンでER図を見たい、いくつかの数値をウィジェットやアラートで見守りたい、実際に使う4つのエンジンに絞ったアプリが欲しい、といったものです。</p></section><section id="db-editortableplus"><h2>DB EditorとTablePlusの比較</h2><p>TablePlusの内容はApp Storeの説明に基づいています。「リストに記載なし」は説明に記載がないという意味です。</p><div class="table-wrap"><table><thead><tr><th></th><th>DB Editor</th><th>TablePlus</th></tr></thead><tbody><tr><td>データベース</td><td>PostgreSQL、MySQL、MariaDB、SQLite</td><td>MySQL、PostgreSQL、SQL Server、Cassandra、CockroachDB、Redisなど</td></tr><tr><td>接続URLの貼り付け</td><td>対応、6つのサービス用テンプレートあり</td><td>リストに記載なし</td></tr><tr><td>保存前のSQL確認</td><td>対応、1つのトランザクションで実行</td><td>対応</td></tr><tr><td>本番用の読み取り専用モード</td><td>対応、標準でオン</td><td>リストに記載なし</td></tr><tr><td>ER図</td><td>対応</td><td>リストに記載なし</td></tr><tr><td>ウィジェットとアラート</td><td>対応、1つ無料</td><td>リストに記載なし</td></tr><tr><td>SSHトンネル</td><td>対応（Pro）</td><td>対応</td></tr><tr><td>Mac</td><td>対応、同じアプリ</td><td>リストに記載なし</td></tr><tr><td>アカウント</td><td>不要</td><td>リストに記載なし</td></tr></tbody></table></div></section><section id="db-editor"><h2>DB Editorが代わりとしておすすめな理由</h2><p>まずは安全性。DB Editorでは、接続ごとに開発、ステージング、本番の環境があります。本番は赤い枠で表示され、オフにするまで読み取り専用なので、電車の中でうっかりタップしても顧客データが変わることはありません。編集するときは、すべての変更とDB Editorが実行するSQLを確認でき、すべてが1つのトランザクションで実行されます。1つでもステートメントが失敗すれば、何も変更されません。</p><p>すばやい設定。Supabase、Neon、PlanetScale、Railway、AWS RDS、DigitalOcean用のテンプレートがポートと暗号化を設定し、認証情報がどこにあるかを案内します。JDBCのURLを含め、接続URLをまるごと貼り付けることもでき、DB Editorがすべての項目を入力します。パスワードはキーチェーンに保存されます。</p><p>テーブルビューア以上の機能。ER図でテーブルとリレーションをひと目で把握できます。SQLエディタには、テーブルと列の入力候補、40以上のスニペット、:customerのようなパラメータ、履歴、実行計画があります。クエリをホーム画面のウィジェットとして、または値がしきい値を超えたときのアラートとして動かせます。</p><p>接続数の無制限、SSHトンネル、グラフとダッシュボード、iCloud同期は、サブスクリプションのDB Editor Proに含まれます。</p></section><a class="guide-strip" href="/ja/dbeditor/"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>DB Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="s4"><h2>TablePlusのほうが向いている場合</h2><p>PostgreSQL、MySQL、MariaDB、SQLite以外に、SQL Server、Cassandra、Redisなどのエンジンが必要なら、TablePlusのほうが適しています。すでにTablePlusを使っていて、ツールを1つにまとめたい場合も同様です。</p></section><section id="s5"><h2>DB Editorに接続を移す</h2><p>TablePlusからの読み込み機能はありませんが、接続の移行は1分ほどで終わります。</p><ul><li>接続URLをコピーします。SupabaseやNeonの「Connect」ダイアログのように、たいていのサービスで表示されます。個別の項目しかない場合は、<a href="/ja/guides/database-connection-string/">接続文字列のガイド</a>のとおりにURLを組み立てます。</li><li>DB Editorで新しい接続を作成し、「URLから接続」を選んで貼り付けます。ホスト、ポート、ユーザー、データベースを確認します。</li><li>暗号化を選びます。標準は「暗号化のみ」です。「証明書を検証」はサーバー証明書も検証し、サービスによってはCA証明書の貼り付けが必要です。</li><li>環境を設定します。本番データベースには「本番」を選び、読み取り専用で開くようにします。</li><li>「接続をテスト」をタップして保存します。</li></ul></section><section id="s6"><h2>接続できないときは</h2><p>エラーのほとんどはアプリではなくネットワークが原因です。オフィスのIPしか許可していないファイアウォール、外部から接続できないデータベース、IPv6が必要なSupabaseのダイレクト接続のホストなどです。よくあるメッセージと対処法は<a href="/ja/guides/connect-postgresql-iphone/">iPhoneでPostgreSQLを使う</a>と<a href="/ja/guides/mysql-client-iphone/">iPhoneでMySQLを使う</a>のガイドにまとめています。ほかの選択肢も見たいなら、<a href="/ja/guides/best-sql-client-iphone/">SQLクライアントの比較</a>をご覧ください。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/dbeditor/icon.webp" alt="DB Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/dbeditor/">DB Editor: SQLデータベース</a></h2>
         <p>データベースをポケットに。テーブルの閲覧と編集、SQLの実行、ER図、グラフ、ウィジェット。Supabase、Neon、AWS RDSなどに対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/dbeditor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPhoneで使えるTablePlusの代わりになるアプリは？</summary><p>PostgreSQL、MySQL、MariaDB、SQLiteなら、本番用の読み取り専用モード、ER図、ウィジェット、無料版を備えたDB Editorがおすすめです。SQL ServerやRedisが必要なら、TablePlusやSQLPro Studioのほうが多くのエンジンに対応しています。</p></details><details><summary>無料で使えるTablePlusの代替アプリはありますか？</summary><p>あります。DB Editorは無料で使え、テーブルの閲覧、SQLプレビュー付きの編集、SQLエディタ、ER図が使えます。Proでは接続数の無制限、SSHトンネルなどが加わります。</p></details><details><summary>TablePlusの接続をDB Editorに読み込めますか？</summary><p>直接は読み込めません。各接続のURLを「URLから接続」でDB Editorに貼り付けるか、サービスのテンプレートを選んでホスト、ユーザー、パスワードを入力してください。</p></details><details><summary>DB EditorはSQL ServerやRedisに対応していますか？</summary><p>対応していません。DB EditorはPostgreSQL、MySQL、MariaDB、SQLiteに対応しています。ほかのエンジンには、TablePlusのようにドライバーの多いアプリが向いています。</p></details><details><summary>DB EditorはMacでも使えますか？</summary><p>使えます。同じアプリがiPhone、iPad、Macで動き、Macでは複数のウインドウ、キーボードショートカット、メニューバーでの指標表示に対応しています。Proでは接続情報がiCloudで同期されます。</p></details><details><summary>DB Editorは本番データベースに使っても安全ですか？</summary><p>本番の接続は赤で表示され標準で読み取り専用、編集は生成されるSQLを先に表示して1つのトランザクションで実行し、パスワードはキーチェーンに保存され、Face IDによるロックも使えます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="DB Editor">
-    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/dbeditor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/dbeditor/">DB Editor</a>
     <p>PostgreSQL, MySQL &amp; SQLite</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/best-sql-client-iphone/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>iPhoneに合うSQLクライアントはどれ？ 8つのアプリを比較</h3>
   <p>iPhone・iPadで使えるSQLクライアントアプリ8本を比較。DB Editor、TablePlus、SQLPro Studioなど、対応データベース、SSH、無料版の範囲をまとめました。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/database-connection-string/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>データベースの接続文字列：URLの組み立て方</h3>
   <p>データベース接続文字列をわかりやすく解説。PostgreSQL・MySQL・SQLiteのURL形式、特殊文字を含むパスワードのURLエンコード、パラメータと例を紹介します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/connect-postgresql-iphone/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>iPhoneからPostgreSQLデータベースに接続する方法</h3>
   <p>iPhone・iPadからPostgreSQLに接続する方法。URLの形式、sslmode、Neon・AWS RDS・自前サーバーのファイアウォール設定、よくあるエラーを解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/database-monitoring-widget/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>SQLウィジェットとアラートで、データベースの指標をiPhoneで見守る</h3>
   <p>新規登録数、決済の失敗、遅いクエリをiPhoneで監視。1つの数値を返すSQL、ホーム画面ウィジェット、アラート、ダッシュボードの設定方法を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener">
-  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/dbeditor/icon.webp" alt="" width="40" height="40"><span><b>DB Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

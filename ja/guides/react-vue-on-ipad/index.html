@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/react-vue-on-ipad/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/react-und-vue-auf-dem-ipad/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/react-vue-ipad/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/react-vue-ipad/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/react-vue-on-ipad/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">コードエディタのガイド</p>
     <h1>iPadとiPhoneでReactとVueのアプリを作る方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>ReactやVueは、ふつうパソコンとセットです。npm installを実行し、Viteの開発サーバーを起動して、ブラウザでページを開く。そのどれもiPadやiPhoneでは動きません。だからといって、そこでReactやVueのアプリが書けないわけではありません。開発サーバーの役目をアプリの中で果たしてくれるツールがあればいいのです。</p><p>このガイドでは、いつものセットアップがiPadOSでうまくいかない理由を説明し、Viteのプロジェクト構成で小さなReactとVueの例を示し、npmなしでできることと、まだパソコンが必要なことをまとめます。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="56" height="56">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a><p>Webサイトもスクリプトもどこでも</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>iPadでReactとVueが難しい理由</h2><p>ReactやVueのプロジェクトは、ブラウザで直接開けるものではありません。JSX、TypeScript、.vueファイルはまず普通のJavaScriptに変換する必要があり、import React from &quot;react&quot;のような素のインポートは、reactパッケージがどこにあるかを何かが知っていてはじめて動きます。パソコンでは、Node.js、npm、Viteがこれを引き受けます。npmがパッケージをnode_modulesにダウンロードし、Viteの開発サーバーがブラウザの要求に応じて各ファイルを変換します。</p><p>iPadOSとiOSではNode.jsが動かず、アプリがnpm入りのターミナルを起動することもできません。オンラインのプレイグラウンドはちょっとした実験には便利ですが、コードは他人のサーバーに置かれ、オフラインでは動きません。iPadで欲しいのは、普通のViteプロジェクトを理解し、変換を自分でこなすエディタです。</p></section><section><h2>Code Editorがnpmの代わりにやること</h2><p>Code Editorは、Viteの構成のプロジェクトをnpmもサーバーもなしでライブプレビューの中で動かします。プレビューがファイルを読み込むときに、Viteの開発サーバーと同じようにデバイス上で変換します。ライブプレビューは無料版の機能です。</p><ul><li>.jsx、.tsx、.tsファイルはアプリ内で変換されます（Sucraseを使用）。</li><li>.vueの単一ファイルコンポーネントはVue 3のコンパイラでコンパイルされます。scopedスタイル、&lt;script setup&gt;、TypeScriptにも対応しています。</li><li>インポートはViteと同じように解決されます。./AppでApp.jsxが見つかり、@/はsrc/を指し、indexファイルも使え、vite.configのエイリアスも読み込まれます。</li><li>npmパッケージはpackage.jsonに書かれたバージョンでesm.shのCDNから読み込まれ、デバイスに保存されるので、初回以降はオフラインでも動きます。</li><li>CSSのインポート、CSSモジュール、.envファイルのVITE_変数を使うimport.meta.env、Tailwind CSS、Sass/Lessも使えます。</li><li>エラーはファイル名と行番号付きでコンソールに表示されます。</li></ul></section><section><h2>プロジェクトの構成</h2><p>Viteが使う構成をそのまま守りましょう。index.htmlは最上位に置き、&lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;&lt;/script&gt;のようなscriptタグでエントリーモジュールを読み込みます。それ以外はすべてsrc/に入れます。package.jsonにはパッケージとそのバージョンを記載します。Code Editorでは「新規プロジェクト」›「その他のテンプレート」›「React」または「Vue」でこの構成が手に入ります。テンプレートはnpm create viteが作るものと同じなので、同じフォルダをパソコンでnpm install &amp;&amp; npm run devしても動きます。</p><ul><li>index.html：&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;（Vueではid=&quot;app&quot;）とモジュールスクリプトを含むページ</li><li>package.json：reactとreact-dom、またはvueなどの依存パッケージ</li><li>src/main.jsx（Vueではsrc/main.js）：アプリをマウントする</li><li>src/App.jsx（Vueではsrc/App.vue）：最初のコンポーネント</li><li>vite.config.js：省略可。ここに書いたエイリアスも反映されます</li></ul></section><section><h2>Reactの例：main.jsx</h2><p>エントリーファイルはindex.htmlのルート要素を見つけ、そこにAppコンポーネントを描画します。CSSのインポートはバンドラなしでも動きます。プレビューがそれをページのスタイルに変換するからです。</p><pre><code>import React from &quot;react&quot;;
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#ipadreactvue">iPadでReactとVueが難しい理由</a></li><li><a href="#code-editornpm">Code Editorがnpmの代わりにやること</a></li><li><a href="#s3">プロジェクトの構成</a></li><li><a href="#react-main-jsx">Reactの例：main.jsx</a></li><li><a href="#app-jsx">コンポーネント：App.jsx</a></li><li><a href="#vue">同じカウンターをVueで</a></li><li><a href="#npmnpm">npmなしでnpmパッケージを追加する</a></li><li><a href="#s8">パソコンなしでは動かないもの</a></li><li><a href="#s9">デバッグとテスト</a></li><li><a href="#reactvue">ReactやVueのアプリを公開する</a></li></ol></details>
+    <section id="ipadreactvue"><h2>iPadでReactとVueが難しい理由</h2><p>ReactやVueのプロジェクトは、ブラウザで直接開けるものではありません。JSX、TypeScript、.vueファイルはまず普通のJavaScriptに変換する必要があり、import React from &quot;react&quot;のような素のインポートは、reactパッケージがどこにあるかを何かが知っていてはじめて動きます。パソコンでは、Node.js、npm、Viteがこれを引き受けます。npmがパッケージをnode_modulesにダウンロードし、Viteの開発サーバーがブラウザの要求に応じて各ファイルを変換します。</p><p>iPadOSとiOSではNode.jsが動かず、アプリがnpm入りのターミナルを起動することもできません。オンラインのプレイグラウンドはちょっとした実験には便利ですが、コードは他人のサーバーに置かれ、オフラインでは動きません。iPadで欲しいのは、普通のViteプロジェクトを理解し、変換を自分でこなすエディタです。</p></section><section id="code-editornpm"><h2>Code Editorがnpmの代わりにやること</h2><p>Code Editorは、Viteの構成のプロジェクトをnpmもサーバーもなしでライブプレビューの中で動かします。プレビューがファイルを読み込むときに、Viteの開発サーバーと同じようにデバイス上で変換します。ライブプレビューは無料版の機能です。</p><ul><li>.jsx、.tsx、.tsファイルはアプリ内で変換されます（Sucraseを使用）。</li><li>.vueの単一ファイルコンポーネントはVue 3のコンパイラでコンパイルされます。scopedスタイル、&lt;script setup&gt;、TypeScriptにも対応しています。</li><li>インポートはViteと同じように解決されます。./AppでApp.jsxが見つかり、@/はsrc/を指し、indexファイルも使え、vite.configのエイリアスも読み込まれます。</li><li>npmパッケージはpackage.jsonに書かれたバージョンでesm.shのCDNから読み込まれ、デバイスに保存されるので、初回以降はオフラインでも動きます。</li><li>CSSのインポート、CSSモジュール、.envファイルのVITE_変数を使うimport.meta.env、Tailwind CSS、Sass/Lessも使えます。</li><li>エラーはファイル名と行番号付きでコンソールに表示されます。</li></ul></section><section id="s3"><h2>プロジェクトの構成</h2><p>Viteが使う構成をそのまま守りましょう。index.htmlは最上位に置き、&lt;script type=&quot;module&quot; src=&quot;/src/main.jsx&quot;&gt;&lt;/script&gt;のようなscriptタグでエントリーモジュールを読み込みます。それ以外はすべてsrc/に入れます。package.jsonにはパッケージとそのバージョンを記載します。Code Editorでは「新規プロジェクト」›「その他のテンプレート」›「React」または「Vue」でこの構成が手に入ります。テンプレートはnpm create viteが作るものと同じなので、同じフォルダをパソコンでnpm install &amp;&amp; npm run devしても動きます。</p><ul><li>index.html：&lt;div id=&quot;root&quot;&gt;&lt;/div&gt;（Vueではid=&quot;app&quot;）とモジュールスクリプトを含むページ</li><li>package.json：reactとreact-dom、またはvueなどの依存パッケージ</li><li>src/main.jsx（Vueではsrc/main.js）：アプリをマウントする</li><li>src/App.jsx（Vueではsrc/App.vue）：最初のコンポーネント</li><li>vite.config.js：省略可。ここに書いたエイリアスも反映されます</li></ul></section><section id="react-main-jsx"><h2>Reactの例：main.jsx</h2><p>エントリーファイルはindex.htmlのルート要素を見つけ、そこにAppコンポーネントを描画します。CSSのインポートはバンドラなしでも動きます。プレビューがそれをページのスタイルに変換するからです。</p><pre><code>import React from &quot;react&quot;;
 import { createRoot } from &quot;react-dom/client&quot;;
 import App from &quot;./App&quot;;
 import &quot;./index.css&quot;;
@@ -63,7 +65,7 @@ createRoot(document.getElementById(&quot;root&quot;)).render(
   &lt;React.StrictMode&gt;
     &lt;App /&gt;
   &lt;/React.StrictMode&gt;
-);</code></pre></section><section><h2>コンポーネント：App.jsx</h2><p>useStateを使った小さなカウンターです。ボタンの文字や初期値を変えると、入力中にプレビューが更新されます。console.logの行はクリックのたびにコンソールに表示されるので、ハンドラが動いているかをいちばん手早く確認できます。</p><pre><code>import { useState } from &quot;react&quot;;
+);</code></pre></section><section id="app-jsx"><h2>コンポーネント：App.jsx</h2><p>useStateを使った小さなカウンターです。ボタンの文字や初期値を変えると、入力中にプレビューが更新されます。console.logの行はクリックのたびにコンソールに表示されるので、ハンドラが動いているかをいちばん手早く確認できます。</p><pre><code>import { useState } from &quot;react&quot;;
 
 export default function App() {
   const [count, setCount] = useState(0);
@@ -79,7 +81,7 @@ export default function App() {
       &lt;button onClick={increment}&gt;Clicked {count} times&lt;/button&gt;
     &lt;/main&gt;
   );
-}</code></pre></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section><h2>同じカウンターをVueで</h2><p>Vueでは、コンポーネントはtemplate、script、styleを持つ1つの.vueファイルにまとまります。&lt;script setup&gt;で短く書け、scopedスタイルはこのコンポーネントにだけ適用されます。src/main.jsでcreateApp(App).mount(&quot;#app&quot;)としてマウントします。</p><pre><code>&lt;script setup&gt;
+}</code></pre></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section id="vue"><h2>同じカウンターをVueで</h2><p>Vueでは、コンポーネントはtemplate、script、styleを持つ1つの.vueファイルにまとまります。&lt;script setup&gt;で短く書け、scopedスタイルはこのコンポーネントにだけ適用されます。src/main.jsでcreateApp(App).mount(&quot;#app&quot;)としてマウントします。</p><pre><code>&lt;script setup&gt;
 import { ref } from &quot;vue&quot;;
 
 const count = ref(0);
@@ -98,51 +100,52 @@ button {
   padding: 0.6rem 1.2rem;
   border-radius: 10px;
 }
-&lt;/style&gt;</code></pre></section><section><h2>npmなしでnpmパッケージを追加する</h2><p>ライブラリを使うには、package.jsonのdependenciesにバージョン付きで追加します。たとえば&quot;react-router-dom&quot;: &quot;^6.26.0&quot;です。あとはいつもどおりインポートするだけ。プレビューで初めて必要になったときにCode Editorがesm.shからダウンロードしてデバイスに保存し、それ以降はインターネットなしでも動きます。一度も読み込んでいないパッケージはオフラインでは読み込めません。そのときは白いページのままにせず、コンソールにそう表示されます。</p><p>BootstrapのCSSのようなパッケージのスタイルシートも、ほかのCSSファイルと同じようにインポートできます。fsのようにNode.jsでしか動かないライブラリはブラウザでは動かず、それもコンソールで知らせてくれます。</p></section><section><h2>パソコンなしでは動かないもの</h2><p>プレビューは完全なNode.js環境ではありません。独自のビルドシステムやサーバーを持つフレームワークにはパソコンが必要で、ビルド機能の一部にはプレビューで代わりになるものがありません。その場合、Code Editorは空のページを表示せず、ページ上やコンソールでそう伝えます。</p><div class="table-wrap"><table><thead><tr><th>プレビューで動く</th><th>パソコンが必要</th></tr></thead><tbody><tr><td>Viteの構成のReactとVue 3</td><td>Next.js、Nuxt、Angular、SvelteKitとSvelte、Astro</td></tr><tr><td>Create React AppとVue CLIのプロジェクト（public/index.html）</td><td>Vue 2</td></tr><tr><td>ES Modulesのimport</td><td>CommonJSのrequire()</td></tr><tr><td>Tailwind CSS、Sass、Less、CSSモジュール</td><td>そのほかのViteプラグイン、TailwindとAutoprefixer以外のPostCSS</td></tr><tr><td>ブラウザで動くパッケージ</td><td>fsなどNode専用のモジュール</td></tr></tbody></table></div></section><section><h2>デバッグとテスト</h2><p>ページが真っ白なままなら、まずコンソールを見ましょう。コンポーネントの構文エラーはファイル名と行番号付きで表示され、タップするとその場所へジャンプします。よく見るメッセージは<a href="/ja/guides/javascript-console-iphone/">iPhoneのJavaScriptコンソール</a>のガイドで説明しています。レイアウトは、スマートフォン、タブレット、コンピュータの幅で確認しましょう。方法は<a href="/ja/guides/responsive-website-test-iphone/">iPhoneでレスポンシブWebサイトをテストする</a>で紹介しています。</p><ul><li>ほとんどのサーバーではインポートのパスで大文字と小文字が区別されます。公開後は./appと./Appは別のファイルです。</li><li>JSXを含むファイルは.jsx（または.tsx）という名前にして、JSXとして変換されるようにする。</li><li>自分のコードではrequire()ではなくimportを使う。</li><li>プレビューはpackage.jsonに書かれたバージョンを読み込むので、package.jsonを最新に保つ。</li></ul></section><section><h2>ReactやVueのアプリを公開する</h2><p>ReactやVueのアプリは、Webホスティングで配信する前にビルドが必要です。Code Editor Proなら「Webサイトを公開」がこれを代わりに行います。アプリをビルドしてGitHub Pagesに公開し、変更後は「Webサイトを更新」で再びビルドして公開します。手順は<a href="/ja/guides/publish-website-github-pages/">GitHub PagesでWebサイトを公開する</a>のガイドで一つずつ説明しています。テンプレートはViteと同じ構成なので、フォルダをパソコンに移してnpm run buildを実行することもできます。</p></section>
+&lt;/style&gt;</code></pre></section><section id="npmnpm"><h2>npmなしでnpmパッケージを追加する</h2><p>ライブラリを使うには、package.jsonのdependenciesにバージョン付きで追加します。たとえば&quot;react-router-dom&quot;: &quot;^6.26.0&quot;です。あとはいつもどおりインポートするだけ。プレビューで初めて必要になったときにCode Editorがesm.shからダウンロードしてデバイスに保存し、それ以降はインターネットなしでも動きます。一度も読み込んでいないパッケージはオフラインでは読み込めません。そのときは白いページのままにせず、コンソールにそう表示されます。</p><p>BootstrapのCSSのようなパッケージのスタイルシートも、ほかのCSSファイルと同じようにインポートできます。fsのようにNode.jsでしか動かないライブラリはブラウザでは動かず、それもコンソールで知らせてくれます。</p></section><section id="s8"><h2>パソコンなしでは動かないもの</h2><p>プレビューは完全なNode.js環境ではありません。独自のビルドシステムやサーバーを持つフレームワークにはパソコンが必要で、ビルド機能の一部にはプレビューで代わりになるものがありません。その場合、Code Editorは空のページを表示せず、ページ上やコンソールでそう伝えます。</p><div class="table-wrap"><table><thead><tr><th>プレビューで動く</th><th>パソコンが必要</th></tr></thead><tbody><tr><td>Viteの構成のReactとVue 3</td><td>Next.js、Nuxt、Angular、SvelteKitとSvelte、Astro</td></tr><tr><td>Create React AppとVue CLIのプロジェクト（public/index.html）</td><td>Vue 2</td></tr><tr><td>ES Modulesのimport</td><td>CommonJSのrequire()</td></tr><tr><td>Tailwind CSS、Sass、Less、CSSモジュール</td><td>そのほかのViteプラグイン、TailwindとAutoprefixer以外のPostCSS</td></tr><tr><td>ブラウザで動くパッケージ</td><td>fsなどNode専用のモジュール</td></tr></tbody></table></div></section><section id="s9"><h2>デバッグとテスト</h2><p>ページが真っ白なままなら、まずコンソールを見ましょう。コンポーネントの構文エラーはファイル名と行番号付きで表示され、タップするとその場所へジャンプします。よく見るメッセージは<a href="/ja/guides/javascript-console-iphone/">iPhoneのJavaScriptコンソール</a>のガイドで説明しています。レイアウトは、スマートフォン、タブレット、コンピュータの幅で確認しましょう。方法は<a href="/ja/guides/responsive-website-test-iphone/">iPhoneでレスポンシブWebサイトをテストする</a>で紹介しています。</p><ul><li>ほとんどのサーバーではインポートのパスで大文字と小文字が区別されます。公開後は./appと./Appは別のファイルです。</li><li>JSXを含むファイルは.jsx（または.tsx）という名前にして、JSXとして変換されるようにする。</li><li>自分のコードではrequire()ではなくimportを使う。</li><li>プレビューはpackage.jsonに書かれたバージョンを読み込むので、package.jsonを最新に保つ。</li></ul></section><section id="reactvue"><h2>ReactやVueのアプリを公開する</h2><p>ReactやVueのアプリは、Webホスティングで配信する前にビルドが必要です。Code Editor Proなら「Webサイトを公開」がこれを代わりに行います。アプリをビルドしてGitHub Pagesに公開し、変更後は「Webサイトを更新」で再びビルドして公開します。手順は<a href="/ja/guides/publish-website-github-pages/">GitHub PagesでWebサイトを公開する</a>のガイドで一つずつ説明しています。テンプレートはViteと同じ構成なので、フォルダをパソコンに移してnpm run buildを実行することもできます。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a></h2>
         <p>Code Editor AIがプロジェクトの中で一緒にコードを書き、変更します。ライブプレビュー、コンソール、オフラインのPython、20以上の言語に対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/code-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPadでReactアプリを動かせますか？</summary><p>はい。JSXを変換し、パッケージを自分で解決するエディタなら可能です。Code Editorは、Viteの構成のReactプロジェクトをnpmもNode.jsもなしでライブプレビューで動かします。</p></details><details><summary>ViteはiPadで動きますか？</summary><p>いいえ。ViteにはNode.jsが必要で、iPadOSでは動きません。Code EditorはViteのプロジェクト構成を読み取り、変換をアプリ内で行うので、Viteのプロジェクトを開発サーバーなしでプレビューできます。</p></details><details><summary>iPadでReactを使うのにインターネットは必要ですか？</summary><p>パッケージを初めて読み込むときだけ必要です。Code Editorはnpmパッケージをesm.shからダウンロードしてデバイスに保存するので、それ以降はプレビューがオフラインで動きます。</p></details><details><summary>既存のReactやVueのプロジェクトを開けますか？</summary><p>はい。Viteの構成のReactかVue 3、またはCreate React AppかVue CLIのプロジェクトなら開けます。Next.js、Nuxt、Angular、Vue 2のプロジェクトにはパソコンが必要です。</p></details><details><summary>パソコンのnpmでもそのまま動きますか？</summary><p>はい。ReactとVueのテンプレートはnpm create viteが作るものと同じなので、同じフォルダでnpm install &amp;&amp; npm run devがパソコンで動きます。</p></details><details><summary>ReactとVueのプレビューは無料ですか？</summary><p>はい、ライブプレビューは無料版の機能です。GitHub Pagesへの公開、Git、Code Editor AIはCode Editor Proの機能です。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="コードエディタ">
-    <img src="/assets/apps/code-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/code-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/code-editor/">コードエディタ</a>
     <p>Webサイトもスクリプトもどこでも</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/publish-website-github-pages/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法</h3>
   <p>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法。費用、URL、相対リンク、よくある落とし穴まで。あなたのサイトを今すぐ公開しましょう。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/html-on-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでHTML、CSS、JavaScriptを書く方法</h3>
   <p>iPadやiPhoneでHTML、CSS、JavaScriptを書く方法。完成したサンプルページ、ライブプレビュー、プロジェクトフォルダ、スマホでのテスト、公開まで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/javascript-console-iphone/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneでJavaScriptをデバッグする：コンソールの使い方</h3>
   <p>iPhoneやiPadでconsole.logやJavaScriptのエラーを見る方法。SafariのWebインスペクタ、内蔵コンソール、よくあるエラーメッセージと直し方を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/ai-coding-assistant/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでAIコーディングアシスタントを使う：Claude、ChatGPT、Gemini</h3>
   <p>iPadとiPhoneでAIを使ってコーディング。内蔵のCode Editor AIか、自分のAPIキーでClaude、ChatGPT、Gemini。プロンプトのコツ、変更の確認、プライバシーまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener">
-  <img src="/assets/apps/code-editor/icon.png" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/code-editor/icon.webp" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

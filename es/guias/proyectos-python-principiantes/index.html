@@ -38,7 +38,7 @@
   <nav>
     <a href="/es/#apps">Apps</a>
     <a href="/es/guias/">Guías</a>
-    <a href="/es/#contact">Contacto</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
     <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/python-projects-for-beginners/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-projekte-fuer-anfaenger/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/proyectos-python-principiantes/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/projets-python-debutants/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-projects-for-beginners/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Guías sobre Python Editor</p>
     <h1>Proyectos de Python para principiantes: 8 programas pequeños con el código completo</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">Actualizado: diciembre 2026</time></p>
     <div class="guide-intro"><p>Leer sobre bucles y listas solo te lleva hasta cierto punto. Python se aprende escribiendo programas pequeños que hacen algo, rompiéndolos y volviéndolos a arreglar. Cada proyecto de esta lista cabe en una pantalla, usa solo la biblioteca estándar y enseña una o dos ideas nuevas.</p><p>Todos funcionan en Python 3 estándar en un ordenador, y también en un iPhone o un iPad con una app como <a class="app-mention" href="/es/python-editor/">Python Editor</a>, donde input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. Si todavía no lo tienes preparado, empieza por <a href="/es/guias/ejecutar-python-iphone/">cómo ejecutar Python en iPhone y iPad</a>.</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="56" height="56">
       <div><p class="kicker">La app para esto</p><a class="name" href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Código offline, Jupyter e IA</p></div>
-      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
     </div>
-    <section><h2>1. Adivina el número</h2><p>El primer proyecto clásico: el ordenador elige un número secreto y te dice si tu intento es demasiado alto o demasiado bajo. Es corto, pero ya usa casi todo lo básico.</p><pre><code>import random
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#1-adivina-el-numero">1. Adivina el número</a></li><li><a href="#2-piedra-papel-o-tijera">2. Piedra, papel o tijera</a></li><li><a href="#3-una-calculadora-sencilla">3. Una calculadora sencilla</a></li><li><a href="#4-quiz-de-tablas-de-multiplicar">4. Quiz de tablas de multiplicar</a></li><li><a href="#5-generador-de-contrasenas">5. Generador de contraseñas</a></li><li><a href="#6-lista-de-tareas-en-la-consola">6. Lista de tareas en la consola</a></li><li><a href="#7-simulador-de-dados-con-estadisticas">7. Simulador de dados con estadísticas</a></li><li><a href="#8-numeros-primos">8. Números primos</a></li><li><a href="#como-seguir">Cómo seguir</a></li></ol></details>
+    <section id="1-adivina-el-numero"><h2>1. Adivina el número</h2><p>El primer proyecto clásico: el ordenador elige un número secreto y te dice si tu intento es demasiado alto o demasiado bajo. Es corto, pero ya usa casi todo lo básico.</p><pre><code>import random
 
 secret = random.randint(1, 100)
 tries = 0
@@ -69,7 +71,7 @@ while True:
         print(&quot;Demasiado alto.&quot;)
     else:
         print(f&quot;¡Correcto! Has necesitado {tries} intentos.&quot;)
-        break</code></pre><ul><li>random.randint(1, 100) elige un número entero incluyendo los dos extremos.</li><li>int() convierte en número el texto de input().</li><li>while True con break se repite hasta acertar, y tries += 1 va contando.</li><li>Prueba después: limita los intentos a 7 o captura un ValueError cuando alguien escriba una palabra.</li></ul></section><section><h2>2. Piedra, papel o tijera</h2><p>Este juego introduce listas y diccionarios. El diccionario beats indica qué opción gana a cuál, así que no necesitas una larga cadena de if.</p><pre><code>import random
+        break</code></pre><ul><li>random.randint(1, 100) elige un número entero incluyendo los dos extremos.</li><li>int() convierte en número el texto de input().</li><li>while True con break se repite hasta acertar, y tries += 1 va contando.</li><li>Prueba después: limita los intentos a 7 o captura un ValueError cuando alguien escriba una palabra.</li></ul></section><section id="2-piedra-papel-o-tijera"><h2>2. Piedra, papel o tijera</h2><p>Este juego introduce listas y diccionarios. El diccionario beats indica qué opción gana a cuál, así que no necesitas una larga cadena de if.</p><pre><code>import random
 
 choices = [&quot;piedra&quot;, &quot;papel&quot;, &quot;tijera&quot;]
 beats = {&quot;piedra&quot;: &quot;tijera&quot;, &quot;papel&quot;: &quot;piedra&quot;, &quot;tijera&quot;: &quot;papel&quot;}
@@ -93,7 +95,7 @@ while True:
         print(&quot;El ordenador gana esta ronda.&quot;)
         score[&quot;ordenador&quot;] += 1
 
-print(f&quot;Resultado final: tú {score[&#x27;tú&#x27;]}, ordenador {score[&#x27;ordenador&#x27;]}&quot;)</code></pre><ul><li>random.choice() elige un elemento de una lista.</li><li>.strip().lower() hace que «Piedra » y «piedra» cuenten como la misma respuesta.</li><li>continue se salta el resto del bucle y vuelve a preguntar.</li><li>Prueba después: añade lagarto y Spock, con una lista de a quién gana cada uno.</li></ul></section><section><h2>3. Una calculadora sencilla</h2><p>Aquí escribes tu propia función y gestionas errores. Escribe una operación como 7.5 / 3 con espacios entre las partes. En lugar de bloquearse con una entrada incorrecta, el programa captura el error y explica qué espera. Más sobre lo que significan esos errores en <a href="/es/guias/errores-python-explicados/">errores de Python explicados</a>.</p><pre><code>def calculate(a, op, b):
+print(f&quot;Resultado final: tú {score[&#x27;tú&#x27;]}, ordenador {score[&#x27;ordenador&#x27;]}&quot;)</code></pre><ul><li>random.choice() elige un elemento de una lista.</li><li>.strip().lower() hace que «Piedra » y «piedra» cuenten como la misma respuesta.</li><li>continue se salta el resto del bucle y vuelve a preguntar.</li><li>Prueba después: añade lagarto y Spock, con una lista de a quién gana cada uno.</li></ul></section><section id="3-una-calculadora-sencilla"><h2>3. Una calculadora sencilla</h2><p>Aquí escribes tu propia función y gestionas errores. Escribe una operación como 7.5 / 3 con espacios entre las partes. En lugar de bloquearse con una entrada incorrecta, el programa captura el error y explica qué espera. Más sobre lo que significan esos errores en <a href="/es/guias/errores-python-explicados/">errores de Python explicados</a>.</p><pre><code>def calculate(a, op, b):
     if op == &quot;+&quot;:
         return a + b
     if op == &quot;-&quot;:
@@ -115,7 +117,7 @@ while True:
     except ValueError:
         print(&quot;Escribe un número, un operador y otro número, separados por espacios.&quot;)
     except ZeroDivisionError:
-        print(&quot;No se puede dividir entre cero.&quot;)</code></pre><ul><li>def define una función que devuelve un resultado.</li><li>line.split() corta el texto por los espacios; al desempaquetarlo en tres nombres salta un ValueError si no hay exactamente tres partes.</li><li>try y except capturan ValueError y ZeroDivisionError, así que el bucle sigue funcionando.</li><li>Ojo: Python usa el punto como separador decimal, así que escribe 7.5 y no 7,5.</li></ul></section><section><h2>4. Quiz de tablas de multiplicar</h2><p>Diez preguntas de multiplicar al azar y una puntuación al final. Un bucle for es la herramienta adecuada cuando sabes de antemano cuántas veces debe pasar algo.</p><pre><code>import random
+        print(&quot;No se puede dividir entre cero.&quot;)</code></pre><ul><li>def define una función que devuelve un resultado.</li><li>line.split() corta el texto por los espacios; al desempaquetarlo en tres nombres salta un ValueError si no hay exactamente tres partes.</li><li>try y except capturan ValueError y ZeroDivisionError, así que el bucle sigue funcionando.</li><li>Ojo: Python usa el punto como separador decimal, así que escribe 7.5 y no 7,5.</li></ul></section><section id="4-quiz-de-tablas-de-multiplicar"><h2>4. Quiz de tablas de multiplicar</h2><p>Diez preguntas de multiplicar al azar y una puntuación al final. Un bucle for es la herramienta adecuada cuando sabes de antemano cuántas veces debe pasar algo.</p><pre><code>import random
 
 rounds = 10
 correct = 0
@@ -130,7 +132,7 @@ for i in range(1, rounds + 1):
     else:
         print(f&quot;Casi, es {a * b}.&quot;)
 
-print(f&quot;Has acertado {correct} de {rounds}.&quot;)</code></pre><ul><li>range(1, rounds + 1) cuenta de 1 a 10.</li><li>Comparar la respuesta con str(a * b) evita que el programa falle si alguien escribe una palabra.</li><li>Prueba después: mide el tiempo con el módulo time, o vuelve a preguntar al final todas las respuestas falladas.</li></ul></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section><h2>5. Generador de contraseñas</h2><p>Una herramienta útil en pocas líneas. El módulo string ofrece conjuntos de caracteres ya preparados, y el módulo secrets elige entre ellos de una forma adecuada para contraseñas. random está pensado para juegos, no para seguridad.</p><pre><code>import secrets
+print(f&quot;Has acertado {correct} de {rounds}.&quot;)</code></pre><ul><li>range(1, rounds + 1) cuenta de 1 a 10.</li><li>Comparar la respuesta con str(a * b) evita que el programa falle si alguien escribe una palabra.</li><li>Prueba después: mide el tiempo con el módulo time, o vuelve a preguntar al final todas las respuestas falladas.</li></ul></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section id="5-generador-de-contrasenas"><h2>5. Generador de contraseñas</h2><p>Una herramienta útil en pocas líneas. El módulo string ofrece conjuntos de caracteres ya preparados, y el módulo secrets elige entre ellos de una forma adecuada para contraseñas. random está pensado para juegos, no para seguridad.</p><pre><code>import secrets
 import string
 
 def make_password(length=16, symbols=True):
@@ -141,7 +143,7 @@ def make_password(length=16, symbols=True):
 
 length = int(input(&quot;Longitud (vacío para 16): &quot;) or 16)
 for _ in range(5):
-    print(make_password(length))</code></pre><ul><li>&quot;&quot;.join(...) une caracteres sueltos en una sola cadena.</li><li>Un valor por defecto como length=16 hace que un parámetro sea opcional.</li><li>input(...) or 16 usa 16 cuando la entrada se deja vacía.</li></ul></section><section><h2>6. Lista de tareas en la consola</h2><p>Un pequeño programa con menú: añadir tareas, verlas y marcarlas como hechas. Es un buen ejercicio para guardar datos en una lista y comprobar la entrada antes de usarla.</p><p>La lista vive en memoria y desaparece cuando termina el programa. En un ordenador, el siguiente paso sería guardarla en un archivo con json. En Python Editor tu programa puede leer archivos de su carpeta, pero los archivos que escribe no se guardan en la carpeta. Solo existen mientras se ejecuta.</p><pre><code>todos = []
+    print(make_password(length))</code></pre><ul><li>&quot;&quot;.join(...) une caracteres sueltos en una sola cadena.</li><li>Un valor por defecto como length=16 hace que un parámetro sea opcional.</li><li>input(...) or 16 usa 16 cuando la entrada se deja vacía.</li></ul></section><section id="6-lista-de-tareas-en-la-consola"><h2>6. Lista de tareas en la consola</h2><p>Un pequeño programa con menú: añadir tareas, verlas y marcarlas como hechas. Es un buen ejercicio para guardar datos en una lista y comprobar la entrada antes de usarla.</p><p>La lista vive en memoria y desaparece cuando termina el programa. En un ordenador, el siguiente paso sería guardarla en un archivo con json. En Python Editor tu programa puede leer archivos de su carpeta, pero los archivos que escribe no se guardan en la carpeta. Solo existen mientras se ejecuta.</p><pre><code>todos = []
 
 def show():
     if not todos:
@@ -165,7 +167,7 @@ while True:
     elif command == &quot;salir&quot;:
         break
     else:
-        print(&quot;Comando desconocido.&quot;)</code></pre><ul><li>enumerate(todos, start=1) numera las tareas empezando por 1.</li><li>isdigit() comprueba que la entrada es un número antes de que int() la use.</li><li>pop() quita un elemento y lo devuelve a la vez.</li></ul></section><section><h2>7. Simulador de dados con estadísticas</h2><p>Tira un dado 6000 veces y cuenta cuántas veces sale cada cara. Cada cara debería salir unas 1000 veces, y cuantas más tiradas hagas, más se acercan los porcentajes al 16,7 %.</p><pre><code>import random
+        print(&quot;Comando desconocido.&quot;)</code></pre><ul><li>enumerate(todos, start=1) numera las tareas empezando por 1.</li><li>isdigit() comprueba que la entrada es un número antes de que int() la use.</li><li>pop() quita un elemento y lo devuelve a la vez.</li></ul></section><section id="7-simulador-de-dados-con-estadisticas"><h2>7. Simulador de dados con estadísticas</h2><p>Tira un dado 6000 veces y cuenta cuántas veces sale cada cara. Cada cara debería salir unas 1000 veces, y cuantas más tiradas hagas, más se acercan los porcentajes al 16,7 %.</p><pre><code>import random
 from collections import Counter
 
 rolls = 6000
@@ -174,7 +176,7 @@ counts = Counter(random.randint(1, 6) for _ in range(rolls))
 for side in range(1, 7):
     share = counts[side] / rolls * 100
     bar = &quot;#&quot; * round(share)
-    print(f&quot;{side}: {counts[side]:5} ({share:4.1f} %) {bar}&quot;)</code></pre><ul><li>Counter, del módulo collections, cuenta cuántas veces aparece cada valor.</li><li>El formato :5 rellena un número hasta cinco posiciones, y :4.1f muestra un decimal.</li><li>&quot;#&quot; * 17 repite un carácter, lo que da un gráfico de barras sencillo en texto.</li><li>Prueba después: tira dos dados y cuenta las sumas de 2 a 12. El 7 es el que más sale. Para una gráfica de verdad, mira <a href="/es/guias/matplotlib-iphone/">matplotlib en el iPhone</a>.</li></ul></section><section><h2>8. Números primos</h2><p>Un número es primo si solo es divisible entre 1 y entre sí mismo. Solo hace falta probar divisores hasta su raíz cuadrada, y por eso el bucle se detiene en divisor * divisor &lt;= n.</p><pre><code>def is_prime(n):
+    print(f&quot;{side}: {counts[side]:5} ({share:4.1f} %) {bar}&quot;)</code></pre><ul><li>Counter, del módulo collections, cuenta cuántas veces aparece cada valor.</li><li>El formato :5 rellena un número hasta cinco posiciones, y :4.1f muestra un decimal.</li><li>&quot;#&quot; * 17 repite un carácter, lo que da un gráfico de barras sencillo en texto.</li><li>Prueba después: tira dos dados y cuenta las sumas de 2 a 12. El 7 es el que más sale. Para una gráfica de verdad, mira <a href="/es/guias/matplotlib-iphone/">matplotlib en el iPhone</a>.</li></ul></section><section id="8-numeros-primos"><h2>8. Números primos</h2><p>Un número es primo si solo es divisible entre 1 y entre sí mismo. Solo hace falta probar divisores hasta su raíz cuadrada, y por eso el bucle se detiene en divisor * divisor &lt;= n.</p><pre><code>def is_prime(n):
     if n &lt; 2:
         return False
     divisor = 2
@@ -187,51 +189,52 @@ for side in range(1, 7):
 limit = int(input(&quot;Mostrar primos hasta: &quot;))
 primes = [n for n in range(2, limit + 1) if is_prime(n)]
 print(primes)
-print(f&quot;{len(primes)} primos hasta {limit}&quot;)</code></pre><ul><li>Una función que devuelve True o False se lee bien dentro de las condiciones.</li><li>% da el resto; un resto de 0 significa que la división es exacta.</li><li>La comprensión de listas [n for n in ... if ...] crea una lista en una sola línea.</li></ul></section><section><h2>Cómo seguir</h2><p>Cuando te funcionen, cámbialos: reglas nuevas, más preguntas, una puntuación mejor. Después combina lo que has aprendido con datos de archivos. <a href="/es/guias/python-leer-csv-json/">Leer CSV y JSON en Python</a> es un buen siguiente paso.</p><p>Python Editor incluye 20 ejemplos en seis temas: lo básico, juegos, números, turtle, datos y gráficas, y archivos y clases. Entre ellos están adivina el número, piedra, papel o tijera y números primos, pero también una espiral de colores con turtle, notas desde un archivo CSV y un quiz desde JSON. Ábrelos con Ejemplos… en el menú Nuevo o con «Ver ejemplos»; cada uno se convierte en un archivo propio que puedes modificar.</p></section>
+print(f&quot;{len(primes)} primos hasta {limit}&quot;)</code></pre><ul><li>Una función que devuelve True o False se lee bien dentro de las condiciones.</li><li>% da el resto; un resto de 0 significa que la división es exacta.</li><li>La comprensión de listas [n for n in ... if ...] crea una lista en una sola línea.</li></ul></section><section id="como-seguir"><h2>Cómo seguir</h2><p>Cuando te funcionen, cámbialos: reglas nuevas, más preguntas, una puntuación mejor. Después combina lo que has aprendido con datos de archivos. <a href="/es/guias/python-leer-csv-json/">Leer CSV y JSON en Python</a> es un buen siguiente paso.</p><p>Python Editor incluye 20 ejemplos en seis temas: lo básico, juegos, números, turtle, datos y gráficas, y archivos y clases. Entre ellos están adivina el número, piedra, papel o tijera y números primos, pero también una espiral de colores con turtle, notas desde un archivo CSV y un quiz desde JSON. Ábrelos con Ejemplos… en el menú Nuevo o con «Ver ejemplos»; cada uno se convierte en un archivo propio que puedes modificar.</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">La app para esto</p>
         <h2><a href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
         <p>Nuevo: Python Editor AI explica errores y corrige tu código, además de Git y GitHub. Python 3 sin conexión con numpy, matplotlib, turtle y Jupyter.</p>
-        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
         <a class="text-link" href="/es/python-editor/">Más información →</a>
       </div>
     </aside>
     <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cuál es un buen primer proyecto de Python?</summary><p>Un juego de adivinar el número. Solo necesita unas pocas líneas, pero usa variables, input(), un bucle, condiciones y el módulo random, que es casi todo lo que necesitas para los demás proyectos.</p></details><details><summary>¿Estos programas necesitan algún paquete?</summary><p>No. Todo lo que hay aquí usa solo la biblioteca estándar de Python, como random, string, secrets y collections, así que funciona en cualquier Python 3.</p></details><details><summary>¿Puedo hacer estos proyectos en un iPhone o un iPad?</summary><p>Sí. Python Editor ejecuta Python 3 en el dispositivo, también sin conexión, e input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. La barra sobre el teclado tiene Tab, símbolos y bloques como if, for y def.</p></details><details><summary>¿Por qué mi programa falla cuando escribo una palabra en lugar de un número?</summary><p>int() y float() lanzan un ValueError con un texto que no es un número. Captúralo con try y except, como hace la calculadora, o comprueba antes la entrada con isdigit(). Python Editor muestra una pista breve en palabras sencillas debajo de esos errores.</p></details><details><summary>¿Python Editor es gratis?</summary><p>Sí. Ejecutar Python, los 20 ejemplos, los proyectos, los notebooks y las pistas de error es gratis. Pro añade extras como el asistente Python Editor AI y la sincronización con iCloud.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Python Editor">
-    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/es/python-editor/">Python Editor</a>
     <p>Código offline, Jupyter e IA</p>
-    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
     <span class="fine">Gratis en el App Store</span>
   </aside>
   </div>
   <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/errores-python-explicados/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Mensajes de error de Python explicados para principiantes</h3>
   <p>Los mensajes de error de Python explicados: cómo leer un traceback y arreglar SyntaxError, NameError, TypeError, KeyError y otros errores. Busca el tuyo.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/python-leer-csv-json/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Cómo leer archivos CSV y JSON en Python</h3>
   <p>Lee archivos CSV y JSON en Python: csv.reader, DictReader, json.load, CSV de Excel en español con punto y coma, medias y pandas. También en iPhone y iPad.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/ejecutar-python-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Cómo ejecutar Python en iPhone y iPad (sin conexión)</h3>
   <p>Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/ejemplos-python-turtle/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Gráficos con Python turtle: 5 ejemplos para empezar</h3>
   <p>Cinco ejemplos cortos de Python turtle para principiantes, listos para ejecutar: un cuadrado, una estrella rellena, una espiral de colores, círculos y un árbol.</p>
   <span class="more-link">Leer la guía →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/es/app/id6450125642" rel="noopener">
-  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

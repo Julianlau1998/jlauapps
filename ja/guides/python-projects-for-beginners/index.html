@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/python-projects-for-beginners/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-projekte-fuer-anfaenger/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/proyectos-python-principiantes/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/projets-python-debutants/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-projects-for-beginners/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Python Editorのガイド</p>
     <h1>Python初心者向けプロジェクト：全コード付きの8つの小さなプログラム</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>ループやリストについて読むだけでは、できるようになることに限りがあります。Pythonは、何かをする小さなプログラムを書き、壊して、また直すことで身につきます。以下のプロジェクトはどれも1画面に収まり、標準ライブラリだけを使い、1つか2つの新しい考え方を教えてくれます。</p><p>どれもパソコンの普通のPython 3で動きますし、<a class="app-mention" href="/ja/python-editor/">Python Editor</a>のようなアプリがあればiPhoneやiPadでも動きます。その場合、input()は小さなダイアログで答えを求め、コンソールに表示します。まだ準備していないなら、<a href="/ja/guides/run-python-on-iphone/">iPhoneとiPadでPythonを実行する方法</a>から始めましょう。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/python-editor/">Python Editor: IDE＆ノートブック</a><p>オフラインでコード実行・Jupyter・AI</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>1. 数当てゲーム</h2><p>定番の最初のプロジェクトです。コンピュータが秘密の数を選び、あなたの予想が大きすぎるか小さすぎるかを教えてくれます。短いですが、基本のほとんどがすでに詰まっています。</p><pre><code>import random
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">1. 数当てゲーム</a></li><li><a href="#s2">2. じゃんけん</a></li><li><a href="#s3">3. シンプルな電卓</a></li><li><a href="#s4">4. 掛け算クイズ</a></li><li><a href="#s5">5. パスワード生成</a></li><li><a href="#6-todo">6. コンソールのToDoリスト</a></li><li><a href="#s7">7. 統計付きのサイコロシミュレーター</a></li><li><a href="#s8">8. 素数</a></li><li><a href="#s9">次のステップ</a></li></ol></details>
+    <section id="s1"><h2>1. 数当てゲーム</h2><p>定番の最初のプロジェクトです。コンピュータが秘密の数を選び、あなたの予想が大きすぎるか小さすぎるかを教えてくれます。短いですが、基本のほとんどがすでに詰まっています。</p><pre><code>import random
 
 secret = random.randint(1, 100)
 tries = 0
@@ -69,7 +71,7 @@ while True:
         print(&quot;Too high.&quot;)
     else:
         print(f&quot;Correct! You needed {tries} tries.&quot;)
-        break</code></pre><ul><li>random.randint(1, 100)は、両端を含む整数を1つ選びます。</li><li>int()はinput()のテキストを数値に変換します。</li><li>while Trueとbreakで正解するまで繰り返し、tries += 1で回数を数えます。</li><li>次に試すこと：予想の回数を7回までにする、または単語が入力されたときのValueErrorを受け止める。</li></ul></section><section><h2>2. じゃんけん</h2><p>このゲームではリストと辞書を学びます。辞書beatsが、どの手がどの手に勝つかを表しているので、ifを長々と並べる必要がありません。コード内の手は英語（rock＝グー、paper＝パー、scissors＝チョキ）です。</p><pre><code>import random
+        break</code></pre><ul><li>random.randint(1, 100)は、両端を含む整数を1つ選びます。</li><li>int()はinput()のテキストを数値に変換します。</li><li>while Trueとbreakで正解するまで繰り返し、tries += 1で回数を数えます。</li><li>次に試すこと：予想の回数を7回までにする、または単語が入力されたときのValueErrorを受け止める。</li></ul></section><section id="s2"><h2>2. じゃんけん</h2><p>このゲームではリストと辞書を学びます。辞書beatsが、どの手がどの手に勝つかを表しているので、ifを長々と並べる必要がありません。コード内の手は英語（rock＝グー、paper＝パー、scissors＝チョキ）です。</p><pre><code>import random
 
 choices = [&quot;rock&quot;, &quot;paper&quot;, &quot;scissors&quot;]
 beats = {&quot;rock&quot;: &quot;scissors&quot;, &quot;paper&quot;: &quot;rock&quot;, &quot;scissors&quot;: &quot;paper&quot;}
@@ -93,7 +95,7 @@ while True:
         print(&quot;The computer wins this round.&quot;)
         score[&quot;computer&quot;] += 1
 
-print(f&quot;Final score: you {score[&#x27;you&#x27;]}, computer {score[&#x27;computer&#x27;]}&quot;)</code></pre><ul><li>random.choice()はリストから1つを選びます。</li><li>.strip().lower()で、&quot;Rock &quot;と&quot;rock&quot;を同じ答えとして扱います。</li><li>continueはループの残りを飛ばして、もう一度入力を求めます。</li><li>次に試すこと：トカゲとスポックを加え、それぞれが何に勝つかをリストにする。</li></ul></section><section><h2>3. シンプルな電卓</h2><p>ここでは自分で関数を書き、エラーを処理します。7.5 / 3のように、各部分の間にスペースを入れて計算式を入力します。不正な入力でクラッシュする代わりに、プログラムはエラーを受け止め、何を入力すればいいかを説明します。エラーの意味については<a href="/ja/guides/python-errors-explained/">Pythonのエラーメッセージの解説</a>をご覧ください。</p><pre><code>def calculate(a, op, b):
+print(f&quot;Final score: you {score[&#x27;you&#x27;]}, computer {score[&#x27;computer&#x27;]}&quot;)</code></pre><ul><li>random.choice()はリストから1つを選びます。</li><li>.strip().lower()で、&quot;Rock &quot;と&quot;rock&quot;を同じ答えとして扱います。</li><li>continueはループの残りを飛ばして、もう一度入力を求めます。</li><li>次に試すこと：トカゲとスポックを加え、それぞれが何に勝つかをリストにする。</li></ul></section><section id="s3"><h2>3. シンプルな電卓</h2><p>ここでは自分で関数を書き、エラーを処理します。7.5 / 3のように、各部分の間にスペースを入れて計算式を入力します。不正な入力でクラッシュする代わりに、プログラムはエラーを受け止め、何を入力すればいいかを説明します。エラーの意味については<a href="/ja/guides/python-errors-explained/">Pythonのエラーメッセージの解説</a>をご覧ください。</p><pre><code>def calculate(a, op, b):
     if op == &quot;+&quot;:
         return a + b
     if op == &quot;-&quot;:
@@ -115,7 +117,7 @@ while True:
     except ValueError:
         print(&quot;Please type a number, an operator and a number, separated by spaces.&quot;)
     except ZeroDivisionError:
-        print(&quot;You can&#x27;t divide by zero.&quot;)</code></pre><ul><li>defは結果を返す関数を定義します。</li><li>line.split()はテキストをスペースで区切ります。3つの名前に分けて代入するので、ちょうど3つでなければValueErrorになります。</li><li>tryとexceptでValueErrorとZeroDivisionErrorを受け止めるので、ループは止まりません。</li></ul></section><section><h2>4. 掛け算クイズ</h2><p>ランダムな掛け算の問題を10問出し、最後に得点を表示します。何回繰り返すかが最初から決まっているなら、forループが向いています。</p><pre><code>import random
+        print(&quot;You can&#x27;t divide by zero.&quot;)</code></pre><ul><li>defは結果を返す関数を定義します。</li><li>line.split()はテキストをスペースで区切ります。3つの名前に分けて代入するので、ちょうど3つでなければValueErrorになります。</li><li>tryとexceptでValueErrorとZeroDivisionErrorを受け止めるので、ループは止まりません。</li></ul></section><section id="s4"><h2>4. 掛け算クイズ</h2><p>ランダムな掛け算の問題を10問出し、最後に得点を表示します。何回繰り返すかが最初から決まっているなら、forループが向いています。</p><pre><code>import random
 
 rounds = 10
 correct = 0
@@ -130,7 +132,7 @@ for i in range(1, rounds + 1):
     else:
         print(f&quot;Not quite, it&#x27;s {a * b}.&quot;)
 
-print(f&quot;You got {correct} of {rounds} right.&quot;)</code></pre><ul><li>range(1, rounds + 1)は1から10まで数えます。</li><li>答えをstr(a * b)と比べることで、単語が入力されてもクラッシュしません。</li><li>次に試すこと：timeモジュールで時間を計る、または間違えた問題を最後にもう一度出す。</li></ul></section><a class="guide-strip" href="/ja/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Python Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>5. パスワード生成</h2><p>数行で作れる便利なツールです。stringモジュールには文字の集合が用意されていて、secretsモジュールはそこからパスワードに適した方法で文字を選びます。randomはゲーム向けで、セキュリティ向けではありません。</p><pre><code>import secrets
+print(f&quot;You got {correct} of {rounds} right.&quot;)</code></pre><ul><li>range(1, rounds + 1)は1から10まで数えます。</li><li>答えをstr(a * b)と比べることで、単語が入力されてもクラッシュしません。</li><li>次に試すこと：timeモジュールで時間を計る、または間違えた問題を最後にもう一度出す。</li></ul></section><a class="guide-strip" href="/ja/python-editor/"><img src="/assets/apps/python-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Python Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>5. パスワード生成</h2><p>数行で作れる便利なツールです。stringモジュールには文字の集合が用意されていて、secretsモジュールはそこからパスワードに適した方法で文字を選びます。randomはゲーム向けで、セキュリティ向けではありません。</p><pre><code>import secrets
 import string
 
 def make_password(length=16, symbols=True):
@@ -141,7 +143,7 @@ def make_password(length=16, symbols=True):
 
 length = int(input(&quot;Length (empty for 16): &quot;) or 16)
 for _ in range(5):
-    print(make_password(length))</code></pre><ul><li>&quot;&quot;.join(...)は1文字ずつを1つの文字列につなげます。</li><li>length=16のような初期値を付けると、引数を省略できるようになります。</li><li>input(...) or 16は、何も入力されなかったときに16を使います。</li></ul></section><section><h2>6. コンソールのToDoリスト</h2><p>メニュー付きの小さなプログラムです。タスクを追加し、一覧を表示し、完了にします。データをリストで管理し、使う前に入力を確認する良い練習になります。</p><p>リストはメモリ上にあり、プログラムが終わると消えます。パソコンなら、次のステップはjsonでファイルに保存することでしょう。Python Editorでは、プログラムはフォルダ内のファイルを読み込めますが、書き出したファイルはフォルダには保存されず、実行中にだけ存在します。</p><pre><code>todos = []
+    print(make_password(length))</code></pre><ul><li>&quot;&quot;.join(...)は1文字ずつを1つの文字列につなげます。</li><li>length=16のような初期値を付けると、引数を省略できるようになります。</li><li>input(...) or 16は、何も入力されなかったときに16を使います。</li></ul></section><section id="6-todo"><h2>6. コンソールのToDoリスト</h2><p>メニュー付きの小さなプログラムです。タスクを追加し、一覧を表示し、完了にします。データをリストで管理し、使う前に入力を確認する良い練習になります。</p><p>リストはメモリ上にあり、プログラムが終わると消えます。パソコンなら、次のステップはjsonでファイルに保存することでしょう。Python Editorでは、プログラムはフォルダ内のファイルを読み込めますが、書き出したファイルはフォルダには保存されず、実行中にだけ存在します。</p><pre><code>todos = []
 
 def show():
     if not todos:
@@ -165,7 +167,7 @@ while True:
     elif command == &quot;quit&quot;:
         break
     else:
-        print(&quot;Unknown command.&quot;)</code></pre><ul><li>enumerate(todos, start=1)は、タスクに1から番号を振ります。</li><li>isdigit()で、int()を使う前に入力が数字かどうかを確かめます。</li><li>pop()は要素を取り除き、同時にその要素を返します。</li></ul></section><section><h2>7. 統計付きのサイコロシミュレーター</h2><p>サイコロを6000回振り、それぞれの目が何回出たかを数えます。どの目もだいたい1000回ずつ出るはずで、振る回数が多いほど割合は16.7%に近づきます。</p><pre><code>import random
+        print(&quot;Unknown command.&quot;)</code></pre><ul><li>enumerate(todos, start=1)は、タスクに1から番号を振ります。</li><li>isdigit()で、int()を使う前に入力が数字かどうかを確かめます。</li><li>pop()は要素を取り除き、同時にその要素を返します。</li></ul></section><section id="s7"><h2>7. 統計付きのサイコロシミュレーター</h2><p>サイコロを6000回振り、それぞれの目が何回出たかを数えます。どの目もだいたい1000回ずつ出るはずで、振る回数が多いほど割合は16.7%に近づきます。</p><pre><code>import random
 from collections import Counter
 
 rolls = 6000
@@ -174,7 +176,7 @@ counts = Counter(random.randint(1, 6) for _ in range(rolls))
 for side in range(1, 7):
     share = counts[side] / rolls * 100
     bar = &quot;#&quot; * round(share)
-    print(f&quot;{side}: {counts[side]:5} ({share:4.1f} %) {bar}&quot;)</code></pre><ul><li>collectionsのCounterは、各値が何回出たかを数えます。</li><li>書式:5は数値を5桁分にそろえ、:4.1fは小数点以下1桁を表示します。</li><li>&quot;#&quot; * 17は文字を繰り返し、テキストで簡単な棒グラフを作ります。</li><li>次に試すこと：サイコロを2つ振り、2から12までの合計を数える。いちばん多く出るのは7です。本格的なグラフは<a href="/ja/guides/matplotlib-on-iphone/">iPhoneでmatplotlibを使う方法</a>へ。</li></ul></section><section><h2>8. 素数</h2><p>1とその数自身でしか割り切れない数が素数です。割る数はその数の平方根まで調べれば十分なので、ループはdivisor * divisor &lt;= nで止まります。</p><pre><code>def is_prime(n):
+    print(f&quot;{side}: {counts[side]:5} ({share:4.1f} %) {bar}&quot;)</code></pre><ul><li>collectionsのCounterは、各値が何回出たかを数えます。</li><li>書式:5は数値を5桁分にそろえ、:4.1fは小数点以下1桁を表示します。</li><li>&quot;#&quot; * 17は文字を繰り返し、テキストで簡単な棒グラフを作ります。</li><li>次に試すこと：サイコロを2つ振り、2から12までの合計を数える。いちばん多く出るのは7です。本格的なグラフは<a href="/ja/guides/matplotlib-on-iphone/">iPhoneでmatplotlibを使う方法</a>へ。</li></ul></section><section id="s8"><h2>8. 素数</h2><p>1とその数自身でしか割り切れない数が素数です。割る数はその数の平方根まで調べれば十分なので、ループはdivisor * divisor &lt;= nで止まります。</p><pre><code>def is_prime(n):
     if n &lt; 2:
         return False
     divisor = 2
@@ -187,51 +189,52 @@ for side in range(1, 7):
 limit = int(input(&quot;Show primes up to: &quot;))
 primes = [n for n in range(2, limit + 1) if is_prime(n)]
 print(primes)
-print(f&quot;{len(primes)} primes up to {limit}&quot;)</code></pre><ul><li>TrueかFalseを返す関数は、条件の中で読みやすくなります。</li><li>%は余りを返します。余りが0なら割り切れるということです。</li><li>リスト内包表記[n for n in ... if ...]で、リストを1行で作れます。</li></ul></section><section><h2>次のステップ</h2><p>動くようになったら、手を加えてみましょう。新しいルール、問題の追加、得点の改良などです。その次は、学んだことをファイルのデータと組み合わせます。<a href="/ja/guides/python-read-csv-json/">PythonでCSVとJSONを読み込む方法</a>が次のステップにおすすめです。</p><p>Python Editorには、基本、ゲーム、数、turtle、データとグラフ、ファイルとクラスの6つのテーマで、20のサンプルが入っています。数当てゲーム、じゃんけん、素数のほか、カラフルなturtleのらせん、CSVファイルの成績、JSONのクイズもあります。「新規」メニューの「サンプル…」か「サンプルを見る」から開けて、どれも自分のファイルとして書き換えられます。</p></section>
+print(f&quot;{len(primes)} primes up to {limit}&quot;)</code></pre><ul><li>TrueかFalseを返す関数は、条件の中で読みやすくなります。</li><li>%は余りを返します。余りが0なら割り切れるということです。</li><li>リスト内包表記[n for n in ... if ...]で、リストを1行で作れます。</li></ul></section><section id="s9"><h2>次のステップ</h2><p>動くようになったら、手を加えてみましょう。新しいルール、問題の追加、得点の改良などです。その次は、学んだことをファイルのデータと組み合わせます。<a href="/ja/guides/python-read-csv-json/">PythonでCSVとJSONを読み込む方法</a>が次のステップにおすすめです。</p><p>Python Editorには、基本、ゲーム、数、turtle、データとグラフ、ファイルとクラスの6つのテーマで、20のサンプルが入っています。数当てゲーム、じゃんけん、素数のほか、カラフルなturtleのらせん、CSVファイルの成績、JSONのクイズもあります。「新規」メニューの「サンプル…」か「サンプルを見る」から開けて、どれも自分のファイルとして書き換えられます。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/python-editor/">Python Editor: IDE＆ノートブック</a></h2>
         <p>Python Editor AIがエラーを説明してコードを修正。GitとGitHubにも対応。numpy、matplotlib、turtle、Jupyterノートブック付きのPython 3をオフラインで。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/python-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>最初のPythonプロジェクトには何がおすすめですか？</summary><p>数当てゲームです。数行で書けますが、変数、input()、ループ、条件、randomモジュールを使うので、ほかのプロジェクトに必要なことのほとんどが含まれています。</p></details><details><summary>これらのプログラムにパッケージは必要ですか？</summary><p>いいえ。ここで紹介したものはすべて、random、string、secrets、collectionsなどPythonの標準ライブラリだけを使っているので、どのPython 3でも動きます。</p></details><details><summary>これらのプロジェクトはiPhoneやiPadでもできますか？</summary><p>はい。Python EditorはPython 3を端末上で、オフラインでも実行し、input()は小さなダイアログで答えを求めてコンソールに表示します。キーボードの上のバーにはTab、記号、if、for、defなどのビルディングブロックがあります。</p></details><details><summary>数字の代わりに単語を入力するとプログラムがクラッシュするのはなぜですか？</summary><p>int()やfloat()は、数値でないテキストに対してValueErrorを出します。電卓の例のようにtryとexceptで受け止めるか、先にisdigit()で入力を確認しましょう。Python Editorは、こうしたエラーの下にわかりやすい短いヒントを表示します。</p></details><details><summary>Python Editorは無料ですか？</summary><p>はい。Pythonの実行、20のサンプル、プロジェクト、ノートブック、エラーのヒントは無料です。Proでは、Python Editor AIアシスタントやiCloud同期などが、月額または年額のサブスクリプションで加わります。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Python Editor">
-    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/python-editor/">Python Editor</a>
     <p>オフラインでコード実行・Jupyter・AI</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/python-errors-explained/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>初心者向け：Pythonのエラーメッセージの読み方と直し方</h3>
   <p>Pythonのエラーメッセージを初心者向けに解説。トレースバックの読み方と、SyntaxError、NameError、TypeError、KeyErrorなどよくあるエラーの直し方。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/python-read-csv-json/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>PythonでCSVファイルとJSONファイルを読み込む方法</h3>
   <p>PythonでCSVとJSONを読み込む方法。csv.reader、DictReader、json.load、ExcelのShift_JISのCSV、平均の計算、pandasまで。iPhoneとiPadでも動きます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/run-python-on-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPhoneとiPadでPythonを実行する方法（オフライン）</h3>
   <p>iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/python-turtle-examples/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Pythonのturtleグラフィックス：最初に試したい5つのサンプル</h3>
   <p>初心者向けに、すぐ動かせるPythonのturtleサンプルを5つ紹介。正方形、塗りつぶした星、カラフルならせん、円の輪、再帰で描く木まで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6450125642" rel="noopener">
-  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Python Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/app-store-connect-metrics/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/app-store-connect-kennzahlen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/metricas-app-store-connect/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/indicateurs-app-store-connect/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/app-store-connect-metrics/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,57 +48,60 @@
   <article>
     <p class="kicker">Connect Insightsのガイド</p>
     <h1>App Store Connectの指標を解説：ユニット数、収益、コンバージョン率</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-11-10">更新：2026年11月</time></p>
     <div class="guide-intro"><p>App Store Connectの数字は「売上とトレンド」「App アナリティクス」「支払いと財務レポート」に分かれていて、似たような名前のものがたくさんあります。ひとことで言うと、インプレッションとプロダクトページの閲覧数はアプリが見られた回数、コンバージョン率はそのうちダウンロードした人の割合、ユニット数は初回ダウンロードと購入の数、収益はAppleの手数料を引いた後に実際に受け取る金額です。</p><p>このガイドでは、主要な指標を一つずつ詳しく説明し、指標同士の関係と、同じものに見えるのにApp Store Connectの画面によって数字が違う理由を解説します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/connect-insights/icon.png" alt="Connect Insights app icon" width="56" height="56">
+      <img src="/assets/apps/connect-insights/icon.webp" alt="Connect Insights app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/connect-insights/">Connect Insights: Analytics</a><p>アプリ開発者のためのASOと売上</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>発見からダウンロードまでの流れ</h2><p>インプレッションは、App Storeでアプリが1秒以上表示された回数です。たとえば検索結果、「Today」「ゲーム」「App」タブ、プロダクトページでの表示です。App Store Connectにはユニークインプレッションもあり、こちらは1台のデバイスを1日1回として数えます。</p><p>プロダクトページの閲覧数は、誰かがプロダクトページを開いた回数です。多くのダウンロードはプロダクトページを見ずに、検索結果の「入手」ボタンから直接行われます。だからこそアプリのアイコン、名前、サブタイトル、最初のスクリーンショットがとても重要なのです。名前とサブタイトルを検索に生かす方法は、<a href="/ja/guides/aso-keywords/">App Storeのキーワード</a>のガイドで説明しています。</p><p>コンバージョン率は、ダウンロード数をユニークインプレッションで割ったものです。Appleはここに初回ダウンロードと再ダウンロードを含めます。別にプロダクトページのコンバージョン率もあり、こちらはプロダクトページから始まったダウンロードをプロダクトページのユニーク閲覧数と比べます。どちらもApp アナリティクスのデータから計算されます。</p></section><section><h2>簡単な例</h2><p>計算を示すための架空の数字です。ある月に、ユニークインプレッションが40,000、プロダクトページのユニーク閲覧数が5,000、初回ダウンロードが1,500、再ダウンロードが300あり、プロダクトページから始まったダウンロードが900だったとします。</p><div class="table-wrap"><table><thead><tr><th>指標</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>合計ダウンロード数</td><td>1,500 + 300</td><td>1,800</td></tr><tr><td>コンバージョン率</td><td>1,800 ÷ 40,000</td><td>4.5%</td></tr><tr><td>プロダクトページのコンバージョン率</td><td>900 ÷ 5,000</td><td>18%</td></tr></tbody></table></div></section><section><h2>ユニット数、初回ダウンロード、再ダウンロード</h2><p>初回ダウンロードは、そのアカウントで一度もアプリを入手したことのない人によるダウンロードです。再ダウンロードは、以前に入手したことのある人によるダウンロードで、たとえば削除した後、新しいデバイス、バックアップからの復元後などです。アップデートは別に数えられ、ダウンロードには含まれません。</p><p>「売上とトレンド」のAppユニット数は、アプリの初回ダウンロードと購入を数えるもので、再ダウンロードやアップデートは含みません。App アナリティクスの合計ダウンロード数は、初回ダウンロードと再ダウンロードを合わせたものです。App内課金はそれぞれ独自のユニットとして数えられます。</p><p>ですから「ダウンロード数は？」と聞かれたら、まず新しい人の数（初回ダウンロード）なのか、App Storeからのインストールすべて（合計ダウンロード数）なのかをはっきりさせましょう。</p></section><section><h2>セッション、アクティブデバイス、削除、ダウンロードの流入元</h2><p>App アナリティクスでは、ダウンロード後に起きたことも確認できます。セッションは、アプリが2秒以上使われた回数です。アクティブデバイスは、選んだ期間に1回以上セッションがあったデバイスの数です。削除は、アプリがデバイスから削除された回数です。</p><p>こうした利用状況の数字には、App デベロッパとの分析データの共有に同意した人しか含まれないので、正確な数ではなく傾向として読みましょう。実際のユーザー数はもっと多くなります。</p><p>流入元の種類は、ダウンロードがどこから来たかを示します。App Storeの検索、App Storeのブラウズ（たとえば「Today」タブ、ランキング、カテゴリー）、Webからの参照、Appからの参照などです。検索の割合が大きければキーワードが効いている証拠で、ブラウズが急増したなら、おすすめに掲載されたかランキングで順位を上げた可能性が高いでしょう。</p></section><a class="guide-strip" href="/ja/connect-insights/"><img src="/assets/apps/connect-insights/icon.png" alt="" width="32" height="32" loading="lazy"><span>Connect Insightsならもっと簡単</span><b>詳しく見る →</b></a><section><h2>売上と収益の違い</h2><p>売上は、顧客がアプリとApp内課金に支払った金額です。収益は、Appleの手数料と該当する税金を差し引いた後に受け取る金額で、あなたの収入として大事なのはこちらです。アプリに広告も表示しているなら、その収入は別に加わり、AdMobで<a href="/ja/guides/admob-metrics-explained/">eCPMやRPM</a>などの独自の指標とともにレポートされます。</p><p>標準の手数料は30%です。App Store Small Business Programに参加しているデベロッパは15%です。自動更新サブスクリプションでは、登録者が1年間の有料サービスを終えると手数料が15%に下がります。EUなど一部の地域には、料率の異なる代替の取引条件もあります。</p><p>税を除いた価格を仮に800円とすると、手数料30%なら収益は約560円、15%なら約680円です。</p></section><section><h2>画面によって数字が違う理由</h2><p>「売上とトレンド」「App アナリティクス」「支払い」は、それぞれデータの出どころとタイミングが異なるので、多少の違いは普通です。</p><ul><li>反映の遅れ：「売上とトレンド」はふつう前日分まで表示されますが、App アナリティクスはさらに1、2日かかることがあります。</li><li>定義：「売上とトレンド」のユニット数は再ダウンロードを含まず、App アナリティクスの合計ダウンロード数は含みます。</li><li>通貨：レポートの収益は、実際の支払いとは異なるレートで換算されます。実際の支払いには支払い時点の為替レートが使われます。</li><li>返金と調整は後から反映され、財務レポートの過去の合計を変えます。</li><li>支払いはAppleの会計カレンダーに従うので、暦の月とは正確には一致しません。</li></ul></section><section><h2>どの指標がどの問いに答えるか</h2><ul><li>App Storeの掲載情報は機能している？コンバージョン率とプロダクトページのコンバージョン率。</li><li>新しいユーザーを獲得できている？初回ダウンロード。</li><li>削除した人が戻ってきている？再ダウンロード。</li><li>いくら稼いだ？売上ではなく収益。</li><li>お金は新規の顧客からか、既存の登録者からか？新規サブスクリプションと更新に分けた収益。</li></ul></section><section><h2>すべてを1つのアプリで見る</h2><p><a class="app-mention" href="/ja/connect-insights/">Connect Insights</a>は、これらの数字をiPhone、iPad、Mac、Apple Watchにまとめて表示します。無料の概要では、ダウンロード数、収益、売上、有効なサブスクリプション、無料トライアル、購入を、前の期間や前年と比べて表示し、上位のアプリと国も確認できます。アプリ内のダウンロード数は初回ダウンロードを指し、再ダウンロードは別に表示され、収益はAppleの手数料を引いた後の金額です。</p><p>Connect Insights Proでは、セッション、アクティブデバイス、削除、ダウンロードの流入元などのApp Storeの分析に加え、リアルタイムのサブスクリプションと、月別・通貨別の支払いも使えます。アプリはあなた自身のApp Store Connect APIキーを使い、キーはデバイスのキーチェーンに保存されます。</p></section>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">発見からダウンロードまでの流れ</a></li><li><a href="#s2">簡単な例</a></li><li><a href="#s3">ユニット数、初回ダウンロード、再ダウンロード</a></li><li><a href="#s4">セッション、アクティブデバイス、削除、ダウンロードの流入元</a></li><li><a href="#s5">売上と収益の違い</a></li><li><a href="#s6">画面によって数字が違う理由</a></li><li><a href="#s7">どの指標がどの問いに答えるか</a></li><li><a href="#s8">すべてを1つのアプリで見る</a></li></ol></details>
+    <section id="s1"><h2>発見からダウンロードまでの流れ</h2><p>インプレッションは、App Storeでアプリが1秒以上表示された回数です。たとえば検索結果、「Today」「ゲーム」「App」タブ、プロダクトページでの表示です。App Store Connectにはユニークインプレッションもあり、こちらは1台のデバイスを1日1回として数えます。</p><p>プロダクトページの閲覧数は、誰かがプロダクトページを開いた回数です。多くのダウンロードはプロダクトページを見ずに、検索結果の「入手」ボタンから直接行われます。だからこそアプリのアイコン、名前、サブタイトル、最初のスクリーンショットがとても重要なのです。名前とサブタイトルを検索に生かす方法は、<a href="/ja/guides/aso-keywords/">App Storeのキーワード</a>のガイドで説明しています。</p><p>コンバージョン率は、ダウンロード数をユニークインプレッションで割ったものです。Appleはここに初回ダウンロードと再ダウンロードを含めます。別にプロダクトページのコンバージョン率もあり、こちらはプロダクトページから始まったダウンロードをプロダクトページのユニーク閲覧数と比べます。どちらもApp アナリティクスのデータから計算されます。</p></section><section id="s2"><h2>簡単な例</h2><p>計算を示すための架空の数字です。ある月に、ユニークインプレッションが40,000、プロダクトページのユニーク閲覧数が5,000、初回ダウンロードが1,500、再ダウンロードが300あり、プロダクトページから始まったダウンロードが900だったとします。</p><div class="table-wrap"><table><thead><tr><th>指標</th><th>計算</th><th>結果</th></tr></thead><tbody><tr><td>合計ダウンロード数</td><td>1,500 + 300</td><td>1,800</td></tr><tr><td>コンバージョン率</td><td>1,800 ÷ 40,000</td><td>4.5%</td></tr><tr><td>プロダクトページのコンバージョン率</td><td>900 ÷ 5,000</td><td>18%</td></tr></tbody></table></div></section><section id="s3"><h2>ユニット数、初回ダウンロード、再ダウンロード</h2><p>初回ダウンロードは、そのアカウントで一度もアプリを入手したことのない人によるダウンロードです。再ダウンロードは、以前に入手したことのある人によるダウンロードで、たとえば削除した後、新しいデバイス、バックアップからの復元後などです。アップデートは別に数えられ、ダウンロードには含まれません。</p><p>「売上とトレンド」のAppユニット数は、アプリの初回ダウンロードと購入を数えるもので、再ダウンロードやアップデートは含みません。App アナリティクスの合計ダウンロード数は、初回ダウンロードと再ダウンロードを合わせたものです。App内課金はそれぞれ独自のユニットとして数えられます。</p><p>ですから「ダウンロード数は？」と聞かれたら、まず新しい人の数（初回ダウンロード）なのか、App Storeからのインストールすべて（合計ダウンロード数）なのかをはっきりさせましょう。</p></section><section id="s4"><h2>セッション、アクティブデバイス、削除、ダウンロードの流入元</h2><p>App アナリティクスでは、ダウンロード後に起きたことも確認できます。セッションは、アプリが2秒以上使われた回数です。アクティブデバイスは、選んだ期間に1回以上セッションがあったデバイスの数です。削除は、アプリがデバイスから削除された回数です。</p><p>こうした利用状況の数字には、App デベロッパとの分析データの共有に同意した人しか含まれないので、正確な数ではなく傾向として読みましょう。実際のユーザー数はもっと多くなります。</p><p>流入元の種類は、ダウンロードがどこから来たかを示します。App Storeの検索、App Storeのブラウズ（たとえば「Today」タブ、ランキング、カテゴリー）、Webからの参照、Appからの参照などです。検索の割合が大きければキーワードが効いている証拠で、ブラウズが急増したなら、おすすめに掲載されたかランキングで順位を上げた可能性が高いでしょう。</p></section><a class="guide-strip" href="/ja/connect-insights/"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Connect Insightsならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>売上と収益の違い</h2><p>売上は、顧客がアプリとApp内課金に支払った金額です。収益は、Appleの手数料と該当する税金を差し引いた後に受け取る金額で、あなたの収入として大事なのはこちらです。アプリに広告も表示しているなら、その収入は別に加わり、AdMobで<a href="/ja/guides/admob-metrics-explained/">eCPMやRPM</a>などの独自の指標とともにレポートされます。</p><p>標準の手数料は30%です。App Store Small Business Programに参加しているデベロッパは15%です。自動更新サブスクリプションでは、登録者が1年間の有料サービスを終えると手数料が15%に下がります。EUなど一部の地域には、料率の異なる代替の取引条件もあります。</p><p>税を除いた価格を仮に800円とすると、手数料30%なら収益は約560円、15%なら約680円です。</p></section><section id="s6"><h2>画面によって数字が違う理由</h2><p>「売上とトレンド」「App アナリティクス」「支払い」は、それぞれデータの出どころとタイミングが異なるので、多少の違いは普通です。</p><ul><li>反映の遅れ：「売上とトレンド」はふつう前日分まで表示されますが、App アナリティクスはさらに1、2日かかることがあります。</li><li>定義：「売上とトレンド」のユニット数は再ダウンロードを含まず、App アナリティクスの合計ダウンロード数は含みます。</li><li>通貨：レポートの収益は、実際の支払いとは異なるレートで換算されます。実際の支払いには支払い時点の為替レートが使われます。</li><li>返金と調整は後から反映され、財務レポートの過去の合計を変えます。</li><li>支払いはAppleの会計カレンダーに従うので、暦の月とは正確には一致しません。</li></ul></section><section id="s7"><h2>どの指標がどの問いに答えるか</h2><ul><li>App Storeの掲載情報は機能している？コンバージョン率とプロダクトページのコンバージョン率。</li><li>新しいユーザーを獲得できている？初回ダウンロード。</li><li>削除した人が戻ってきている？再ダウンロード。</li><li>いくら稼いだ？売上ではなく収益。</li><li>お金は新規の顧客からか、既存の登録者からか？新規サブスクリプションと更新に分けた収益。</li></ul></section><section id="s8"><h2>すべてを1つのアプリで見る</h2><p><a class="app-mention" href="/ja/connect-insights/">Connect Insights</a>は、これらの数字をiPhone、iPad、Mac、Apple Watchにまとめて表示します。無料の概要では、ダウンロード数、収益、売上、有効なサブスクリプション、無料トライアル、購入を、前の期間や前年と比べて表示し、上位のアプリと国も確認できます。アプリ内のダウンロード数は初回ダウンロードを指し、再ダウンロードは別に表示され、収益はAppleの手数料を引いた後の金額です。</p><p>Connect Insights Proでは、セッション、アクティブデバイス、削除、ダウンロードの流入元などのApp Storeの分析に加え、リアルタイムのサブスクリプションと、月別・通貨別の支払いも使えます。アプリはあなた自身のApp Store Connect APIキーを使い、キーはデバイスのキーチェーンに保存されます。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/connect-insights/icon.png" alt="Connect Insights app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/connect-insights/icon.webp" alt="Connect Insights app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/connect-insights/">Connect Insights: Analytics</a></h2>
         <p>アプリの検索順位、次にやるべきこととその効果、ダウンロード数、収益、リアルタイムのサブスクリプションを確認。ASOはAPIキーなしで使えます。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/connect-insights/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Appユニット数に再ダウンロードは含まれますか？</summary><p>いいえ。「売上とトレンド」のAppユニット数は初回ダウンロードと購入を数えるもので、再ダウンロードとアップデートは含みません。App アナリティクスの合計ダウンロード数には再ダウンロードが含まれます。</p></details><details><summary>売上と収益の違いは？</summary><p>売上は顧客が支払った金額です。収益は、Appleの手数料と該当する税金を差し引いた後に受け取る金額です。</p></details><details><summary>App Storeのコンバージョン率はどう計算されますか？</summary><p>合計ダウンロード数（初回ダウンロードと再ダウンロード）をユニークインプレッションで割ったものです。別のプロダクトページのコンバージョン率では、プロダクトページのユニーク閲覧数を使います。</p></details><details><summary>App Storeのコンバージョン率はどのくらいなら良い？</summary><p>これという数字はありません。カテゴリー、価格、流入元によって大きく変わり、検索からの流入はブラウズからよりずっと高くコンバージョンするのが普通です。ブログ記事の数字を追いかけるより、自分の数値の推移や、App アナリティクスの同業他社のベンチマークと比べましょう。</p></details><details><summary>Appleはいつ収益を支払いますか？</summary><p>売上が発生した会計月の終わりから45日以内に支払われます。ただし、銀行口座と税務の情報が登録済みで、収益が最低支払額に達している必要があります。</p></details><details><summary>App Store Connectの数字が画面ごとに違うのはなぜ？</summary><p>「売上とトレンド」「App アナリティクス」「支払い」は、定義、データの出どころ、タイミング、為替レートが異なります。ユニット数は再ダウンロードを含まず合計ダウンロード数は含む、分析データは遅れて届く、返金で過去の合計が変わる、といった違いがあります。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年11月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Connect Insights">
-    <img src="/assets/apps/connect-insights/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/connect-insights/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/connect-insights/">Connect Insights</a>
     <p>アプリ開発者のためのASOと売上</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/aso-keywords/" style="--accent:#4f7cff">
-  <span class="genre"><img src="/assets/apps/connect-insights/icon.png" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
   <h3>App Storeのキーワード（ASO）：アプリ名、サブタイトル、キーワード欄</h3>
   <p>App Storeの100文字のキーワード欄の仕組み、アプリ名とサブタイトルに入れるASOキーワードの選び方、変更の検証と順位の追跡方法を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/admob-metrics-explained/" style="--accent:#f5a524">
-  <span class="genre"><img src="/assets/apps/adnumbers/icon.png" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
+  <span class="genre"><img src="/assets/apps/adnumbers/icon.webp" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
   <h3>AdMobの指標を解説：eCPM、RPM、フィルレート、マッチ率</h3>
   <p>AdMobとAdSenseのeCPM、RPM、マッチ率、表示率、フィルレートの意味を、計算式と計算例で解説。数字が動く理由もわかり、レポートを正しく読めます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/check-adsense-earnings-iphone/" style="--accent:#f5a524">
-  <span class="genre"><img src="/assets/apps/adnumbers/icon.png" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
+  <span class="genre"><img src="/assets/apps/adnumbers/icon.webp" alt="" width="22" height="22" loading="lazy">AdNumbers</span>
   <h3>iPhoneでAdSenseとAdMobの収益を確認する方法</h3>
   <p>iPhoneでAdSenseとAdMobの収益を確認する方法。Safariとウィジェット付きアプリの比較、毎日と毎月見るべき数字、お支払いの仕組みまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/reply-to-app-store-reviews/" style="--accent:#4f7cff">
-  <span class="genre"><img src="/assets/apps/connect-insights/icon.png" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
   <h3>App Storeのレビューに返信する方法（例文付き）</h3>
   <p>App Store Connectでレビューに返信する方法。適切なトーン、避けたいこと、バグ報告、機能の要望、怒ったレビューへの返信例文を紹介します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener">
-  <img src="/assets/apps/connect-insights/icon.png" alt="" width="40" height="40"><span><b>Connect Insights</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/connect-insights/icon.webp" alt="" width="40" height="40"><span><b>Connect Insights</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

@@ -38,7 +38,7 @@
   <nav>
     <a href="/#apps">Apps</a>
     <a href="/guides/">Guides</a>
-    <a href="/#contact">Contact</a>
+    <a class="nav-contact" href="/#contact">Contact</a>
     <details class="lang-menu"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">English</span></summary><ul><li><a href="/guides/pandas-on-ipad/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/de/ratgeber/pandas-auf-dem-ipad/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/pandas-ipad/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/pandas-ipad-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/pandas-on-ipad/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Guides for Python Editor</p>
     <h1>pandas on iPad and iPhone: data analysis with Python</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">Updated December 2026</time></p>
     <div class="guide-intro"><p>pandas is the library most people use to analyze data in Python: tables, filters, sums per group and quick charts. You can&#x27;t install it with pip on an iPad, but you can still use it in an app that runs Python on the device and loads pandas for you.</p><p>This guide shows how pandas gets onto your iPad or iPhone, then walks through a small analysis of an expenses file: reading it, looking at it, filtering, grouping, sorting and drawing a chart.</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="56" height="56">
       <div><p class="kicker">The app for this</p><a class="name" href="/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Run Code Offline, Jupyter &amp; AI</p></div>
       <a class="store-badge" href="https://apps.apple.com/us/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
     </div>
-    <section><h2>Why there&#x27;s no pip on iPad, and how pandas gets there anyway</h2><p>iOS and iPadOS don&#x27;t let apps install programs the way pip does on a computer. Apps that run Python therefore bring their own interpreter and a fixed collection of packages built for it.</p><p><a class="app-mention" href="/python-editor/">Python Editor</a> runs Python 3 on the device with Pyodide. numpy and matplotlib are built in and work offline. pandas, scipy, sympy and the other packages of Pyodide&#x27;s collection download automatically the first time a program imports them and are then kept on the device. So you need an internet connection once, and after that pandas works offline too. Not every package from PyPI exists in that collection, and there&#x27;s no pip to add others.</p></section><section><h2>Put a CSV file next to your script</h2><p>In Python Editor every folder is a project, and a program runs in its file&#x27;s folder. Create a project with two files: analysis.py for the code and expenses.csv with this content. You can also open a folder from the Files app or iCloud Drive where it already is.</p><pre><code>date,category,amount
+    <details class="toc" open><summary>On this page</summary><ol><li><a href="#why-there-s-no-pip-on-ipad-and-how-pandas-gets-there-anyway">Why there&#x27;s no pip on iPad, and how pandas gets there anyway</a></li><li><a href="#put-a-csv-file-next-to-your-script">Put a CSV file next to your script</a></li><li><a href="#read-and-inspect-the-data">Read and inspect the data</a></li><li><a href="#filter-and-sort">Filter and sort</a></li><li><a href="#group-and-summarize">Group and summarize</a></li><li><a href="#draw-a-chart-with-matplotlib">Draw a chart with matplotlib</a></li><li><a href="#saving-results">Saving results</a></li><li><a href="#pandas-in-a-jupyter-notebook">pandas in a Jupyter notebook</a></li><li><a href="#the-commands-you-ll-use-most">The commands you&#x27;ll use most</a></li></ol></details>
+    <section id="why-there-s-no-pip-on-ipad-and-how-pandas-gets-there-anyway"><h2>Why there&#x27;s no pip on iPad, and how pandas gets there anyway</h2><p>iOS and iPadOS don&#x27;t let apps install programs the way pip does on a computer. Apps that run Python therefore bring their own interpreter and a fixed collection of packages built for it.</p><p><a class="app-mention" href="/python-editor/">Python Editor</a> runs Python 3 on the device with Pyodide. numpy and matplotlib are built in and work offline. pandas, scipy, sympy and the other packages of Pyodide&#x27;s collection download automatically the first time a program imports them and are then kept on the device. So you need an internet connection once, and after that pandas works offline too. Not every package from PyPI exists in that collection, and there&#x27;s no pip to add others.</p></section><section id="put-a-csv-file-next-to-your-script"><h2>Put a CSV file next to your script</h2><p>In Python Editor every folder is a project, and a program runs in its file&#x27;s folder. Create a project with two files: analysis.py for the code and expenses.csv with this content. You can also open a folder from the Files app or iCloud Drive where it already is.</p><pre><code>date,category,amount
 2026-11-02,Groceries,54.20
 2026-11-03,Transport,12.50
 2026-11-05,Eating out,28.90
@@ -64,7 +66,7 @@
 2026-11-18,Groceries,47.30
 2026-11-21,Eating out,35.40
 2026-11-25,Books,24.00
-2026-11-28,Groceries,58.10</code></pre></section><section><h2>Read and inspect the data</h2><p>read_csv turns the file into a DataFrame, pandas&#x27; table. parse_dates makes the date column real dates instead of text. Before you analyze anything, take a look: head() shows the first rows, info() the columns and their types, describe() quick statistics for the numbers.</p><pre><code>import pandas as pd
+2026-11-28,Groceries,58.10</code></pre></section><section id="read-and-inspect-the-data"><h2>Read and inspect the data</h2><p>read_csv turns the file into a DataFrame, pandas&#x27; table. parse_dates makes the date column real dates instead of text. Before you analyze anything, take a look: head() shows the first rows, info() the columns and their types, describe() quick statistics for the numbers.</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
 
@@ -72,7 +74,7 @@ print(df.head())
 print()
 df.info()
 print()
-print(df.describe())</code></pre><ul><li>The first run with pandas shows that the package is loading; later runs start right away.</li><li>info() prints by itself, so it doesn&#x27;t need print().</li><li>describe() lists count, mean, standard deviation, minimum, quartiles and maximum of the amount column.</li></ul></section><section><h2>Filter and sort</h2><p>A condition in square brackets keeps only the rows where it&#x27;s true. Combine conditions with &amp; (and) or | (or), each in parentheses. sort_values sorts by a column.</p><pre><code>import pandas as pd
+print(df.describe())</code></pre><ul><li>The first run with pandas shows that the package is loading; later runs start right away.</li><li>info() prints by itself, so it doesn&#x27;t need print().</li><li>describe() lists count, mean, standard deviation, minimum, quartiles and maximum of the amount column.</li></ul></section><section id="filter-and-sort"><h2>Filter and sort</h2><p>A condition in square brackets keeps only the rows where it&#x27;s true. Combine conditions with &amp; (and) or | (or), each in parentheses. sort_values sorts by a column.</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
 
@@ -82,7 +84,7 @@ print(groceries)
 big = df[(df[&quot;amount&quot;] &gt; 30) &amp; (df[&quot;date&quot;].dt.day &gt; 15)]
 print(big)
 
-print(df.sort_values(&quot;amount&quot;, ascending=False).head(3))</code></pre></section><a class="guide-strip" href="/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Do it with Python Editor</span><b>Learn more →</b></a><section><h2>Group and summarize</h2><p>groupby is where pandas saves the most work: one line gives you the total, average or count per category. agg computes several values at once.</p><pre><code>import pandas as pd
+print(df.sort_values(&quot;amount&quot;, ascending=False).head(3))</code></pre></section><a class="guide-strip" href="/python-editor/"><img src="/assets/apps/python-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Do it with Python Editor</span><b>Learn more →</b></a><section id="group-and-summarize"><h2>Group and summarize</h2><p>groupby is where pandas saves the most work: one line gives you the total, average or count per category. agg computes several values at once.</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
 
@@ -93,7 +95,7 @@ summary = df.groupby(&quot;category&quot;)[&quot;amount&quot;].agg([&quot;count&
 print(summary.round(2))
 
 print(&quot;Total:&quot;, round(df[&quot;amount&quot;].sum(), 2))
-print(&quot;Share of groceries:&quot;, f&quot;{totals[&#x27;Groceries&#x27;] / totals.sum():.0%}&quot;)</code></pre></section><section><h2>Draw a chart with matplotlib</h2><p>pandas draws with matplotlib, which is built into Python Editor. plt.show() puts the chart as a picture into the console, and charts you didn&#x27;t show explicitly appear at the end of the run. More chart types are in the guide to <a href="/guides/matplotlib-on-iphone/">matplotlib on iPhone</a>.</p><pre><code>import pandas as pd
+print(&quot;Share of groceries:&quot;, f&quot;{totals[&#x27;Groceries&#x27;] / totals.sum():.0%}&quot;)</code></pre></section><section id="draw-a-chart-with-matplotlib"><h2>Draw a chart with matplotlib</h2><p>pandas draws with matplotlib, which is built into Python Editor. plt.show() puts the chart as a picture into the console, and charts you didn&#x27;t show explicitly appear at the end of the run. More chart types are in the guide to <a href="/guides/matplotlib-on-iphone/">matplotlib on iPhone</a>.</p><pre><code>import pandas as pd
 import matplotlib.pyplot as plt
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
@@ -103,14 +105,14 @@ totals.plot(kind=&quot;barh&quot;, color=&quot;#C2410C&quot;)
 plt.title(&quot;Expenses in November&quot;)
 plt.xlabel(&quot;Euro&quot;)
 plt.tight_layout()
-plt.show()</code></pre></section><section><h2>Saving results</h2><p>On a computer you&#x27;d write the result with df.to_csv(&quot;result.csv&quot;). In Python Editor that works without an error, but the file only exists in memory while the program runs. It isn&#x27;t saved into your project folder. To keep a result, print it as CSV and copy it from the console into a new file:</p><pre><code>import pandas as pd
+plt.show()</code></pre></section><section id="saving-results"><h2>Saving results</h2><p>On a computer you&#x27;d write the result with df.to_csv(&quot;result.csv&quot;). In Python Editor that works without an error, but the file only exists in memory while the program runs. It isn&#x27;t saved into your project folder. To keep a result, print it as CSV and copy it from the console into a new file:</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;)
 totals = df.groupby(&quot;category&quot;, as_index=False)[&quot;amount&quot;].sum().round(2)
 
-print(totals.to_csv(index=False))</code></pre></section><section><h2>pandas in a Jupyter notebook</h2><p>Data analysis often happens step by step: load once, then try one question after another. In a notebook, cells run one at a time and share their variables, so the data stays loaded between them. Python Editor opens and writes .ipynb files; DataFrames show there as plain text tables, not as formatted HTML tables like in Jupyter on a computer. More in the guide to <a href="/guides/jupyter-notebook-on-ipad/">Jupyter notebooks on iPad</a>.</p></section><section><h2>The commands you&#x27;ll use most</h2><p>A short overview to keep at hand. For reading other formats such as JSON, see <a href="/guides/python-read-csv-json/">reading CSV and JSON files in Python</a>.</p><div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td>pd.read_csv(&quot;file.csv&quot;)</td><td>Reads a CSV file into a DataFrame</td></tr><tr><td>df.head(n)</td><td>Shows the first n rows (5 by default)</td></tr><tr><td>df.info()</td><td>Lists columns, types and missing values</td></tr><tr><td>df.describe()</td><td>Statistics for the number columns</td></tr><tr><td>df[df[&quot;col&quot;] &gt; 10]</td><td>Keeps only matching rows</td></tr><tr><td>df.sort_values(&quot;col&quot;)</td><td>Sorts by a column</td></tr><tr><td>df.groupby(&quot;col&quot;)[&quot;x&quot;].sum()</td><td>Total of x per value of col</td></tr><tr><td>df[&quot;col&quot;].value_counts()</td><td>How often each value occurs</td></tr></tbody></table></div></section>
+print(totals.to_csv(index=False))</code></pre></section><section id="pandas-in-a-jupyter-notebook"><h2>pandas in a Jupyter notebook</h2><p>Data analysis often happens step by step: load once, then try one question after another. In a notebook, cells run one at a time and share their variables, so the data stays loaded between them. Python Editor opens and writes .ipynb files; DataFrames show there as plain text tables, not as formatted HTML tables like in Jupyter on a computer. More in the guide to <a href="/guides/jupyter-notebook-on-ipad/">Jupyter notebooks on iPad</a>.</p></section><section id="the-commands-you-ll-use-most"><h2>The commands you&#x27;ll use most</h2><p>A short overview to keep at hand. For reading other formats such as JSON, see <a href="/guides/python-read-csv-json/">reading CSV and JSON files in Python</a>.</p><div class="table-wrap"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td>pd.read_csv(&quot;file.csv&quot;)</td><td>Reads a CSV file into a DataFrame</td></tr><tr><td>df.head(n)</td><td>Shows the first n rows (5 by default)</td></tr><tr><td>df.info()</td><td>Lists columns, types and missing values</td></tr><tr><td>df.describe()</td><td>Statistics for the number columns</td></tr><tr><td>df[df[&quot;col&quot;] &gt; 10]</td><td>Keeps only matching rows</td></tr><tr><td>df.sort_values(&quot;col&quot;)</td><td>Sorts by a column</td></tr><tr><td>df.groupby(&quot;col&quot;)[&quot;x&quot;].sum()</td><td>Total of x per value of col</td></tr><tr><td>df[&quot;col&quot;].value_counts()</td><td>How often each value occurs</td></tr></tbody></table></div></section>
     <aside class="guide-app">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">The app for this</p>
         <h2><a href="/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
@@ -120,9 +122,10 @@ print(totals.to_csv(index=False))</code></pre></section><section><h2>pandas in a
       </div>
     </aside>
     <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>Can I use pandas on iPad?</summary><p>Yes. In Python Editor, pandas downloads the first time your program imports it and is then kept on the device. After that you use it like on a computer, also offline.</p></details><details><summary>Can I install packages with pip on iPad or iPhone?</summary><p>No. iPadOS apps can&#x27;t run pip. Python Editor loads packages from Pyodide&#x27;s collection instead (for example pandas, scipy and sympy) automatically on the first import. Packages outside that collection aren&#x27;t available.</p></details><details><summary>Do I need internet for pandas?</summary><p>Only once, when pandas downloads on its first import. numpy and matplotlib are built in and work offline from the start.</p></details><details><summary>Why isn&#x27;t my file from df.to_csv in the project?</summary><p>Files a program writes in Python Editor stay in memory during the run and aren&#x27;t saved into the folder. Print the result with print(df.to_csv(index=False)) and copy it into a file instead.</p></details><details><summary>Is pandas free in Python Editor?</summary><p>Yes. Running Python, packages like pandas, notebooks and projects are free. Pro is a subscription for extras such as the AI assistant and iCloud sync.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Updated December 2026</p><p>Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.</p><a class="text-link" href="/#apps">All apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Python Editor">
-    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/python-editor/">Python Editor</a>
     <p>Run Code Offline, Jupyter &amp; AI</p>
     <a class="store-badge" href="https://apps.apple.com/us/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
@@ -130,29 +133,29 @@ print(totals.to_csv(index=False))</code></pre></section><section><h2>pandas in a
   </aside>
   </div>
   <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/matplotlib-on-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>matplotlib on iPhone and iPad: making charts with Python</h3>
   <p>Make matplotlib charts on iPhone and iPad: line, bar, scatter, histogram, pie and subplots with labels, legends and colors, even offline. Try the examples.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/python-read-csv-json/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>How to read CSV and JSON files in Python</h3>
   <p>Read CSV and JSON files in Python: csv.reader, DictReader, json.load, German CSV with semicolons, averages and pandas. Works on iPhone and iPad too. Try it now.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Jupyter Notebook on iPad: open and run .ipynb files</h3>
   <p>Yes, you can run Jupyter notebooks on iPad: open .ipynb files, run code and Markdown cells and plot with matplotlib, right on the device and offline.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/run-python-on-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>How to run Python on iPhone and iPad (offline)</h3>
   <p>Run Python on iPhone and iPad: get an app with its own Python 3, write a script and run it with one tap. Free, offline, with input(), numpy and matplotlib.</p>
   <span class="more-link">Read guide →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/us/app/id6450125642" rel="noopener">
-  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Free on the App Store</small></span><em>Get</em>
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Python Editor</b><small>Free on the App Store</small></span><em>Get</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

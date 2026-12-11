@@ -16,6 +16,7 @@ import html
 import json
 import os
 import re
+import unicodedata
 import shutil
 import subprocess
 import sys
@@ -30,6 +31,8 @@ ICONS = "/tmp/site-icons"  # 1024 px icons, collected beforehand (App Store artw
 LANGS = ["en", "de"]  # plus every language of l10n.NEW whose texts are complete (see load_languages)
 SHOTS_PER_APP = 6
 CONTACT_EMAIL = "jlauapps@gmail.com"
+# Cloudflare Worker (../jlauapps-contact) that mails the contact form through Resend.
+CONTACT_ENDPOINT = "https://jlauapps-contact.stitchcompanion.workers.dev/"
 DEVELOPER_URL = "https://apps.apple.com/developer/julian-lau/id1603050262"
 SAME_AS = [DEVELOPER_URL, "https://github.com/Julianlau1998", "https://yarnspace.app/"]
 GUIDES_PUBLISHED = "2026-11-09"
@@ -77,7 +80,8 @@ UI = {
         guides_for="Guides for {name}", all_guides="All guides", read_guide="Read guide", more_guides="More guides",
         guide_app="The app for this", screenshot="screenshot",
         guide_label="Guide", try_in="Do it with {name}", get_short="Get", free_store="Free on the App Store",
-        coming_soon="Coming soon to the App Store", mail_subject="new message", pro_details="More about Pro",
+        coming_soon="Coming soon to the App Store", mail_subject="new message", pro_details="More about Pro", search_guides="Search guides", no_guides="No guide matches your search.", toc="On this page", popular="Popular apps", send_error="That didn't work. Please write to {email} directly.", updated="Updated {date}",
+        author_bio="Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.", all_apps="All apps",
     ),
     "de": dict(
         site_title="JL Apps – Apps für iPhone, iPad & Mac von Julian Lau",
@@ -109,7 +113,8 @@ UI = {
         guides_for="Ratgeber zu {name}", all_guides="Alle Ratgeber", read_guide="Zum Ratgeber", more_guides="Weitere Ratgeber",
         guide_app="Die passende App", screenshot="Screenshot",
         guide_label="Ratgeber", try_in="Mit {name} geht's einfacher", get_short="Laden", free_store="Gratis im App Store",
-        coming_soon="Bald im App Store", mail_subject="neue Nachricht", pro_details="Mehr zu Pro",
+        coming_soon="Bald im App Store", mail_subject="neue Nachricht", pro_details="Mehr zu Pro", search_guides="Ratgeber durchsuchen", no_guides="Kein Ratgeber passt zu deiner Suche.", toc="Auf dieser Seite", popular="Beliebte Apps", send_error="Das hat leider nicht geklappt. Schreib mir gern direkt an {email}.", updated="Stand: {date}",
+        author_bio="Julian Lau ist unabhängiger Entwickler aus Bonn. Er baut die Apps auf dieser Seite und schreibt diese Ratgeber selbst.", all_apps="Alle Apps",
     ),
 }
 
@@ -346,6 +351,15 @@ def resize(src, dst, width, fmt="jpeg", quality=82):
         subprocess.run(["cwebp", "-quiet", "-q", "80", dst, "-o", dst[:-4] + ".webp"], check=True, capture_output=True)
 
 
+def web_icon(url):
+    """The 256 px PNG icon as WebP (a tenth of the size); PNGs stay for share images and Apple."""
+    png = os.path.join(ROOT, url.lstrip("/"))
+    webp = png[:-4] + ".webp"
+    if os.path.exists(png) and (not os.path.exists(webp) or os.path.getmtime(webp) < os.path.getmtime(png)):
+        subprocess.run(["cwebp", "-quiet", "-q", "88", "-alpha_q", "95", png, "-o", webp], check=True, capture_output=True)
+    return url[:-4] + ".webp" if os.path.exists(webp) else url
+
+
 def app_images(app):
     """Icon and up to SHOTS_PER_APP screenshots per language, as web-sized files. Returns their URLs."""
     slug = app["slug"]
@@ -360,7 +374,7 @@ def app_images(app):
             own = [n for n in built if n.startswith(f"{lang}-") and n.endswith(".jpg")]
             own = own or [n for n in built if n.startswith("en-") and n.endswith(".jpg")]
             shots[lang] = [f"/assets/apps/{slug}/{n}" for n in own[:SHOTS_PER_APP]]
-        return f"/assets/apps/{slug}/icon.png", shots
+        return web_icon(f"/assets/apps/{slug}/icon.png"), shots
     names = sorted(os.listdir(app["shots"]))
     for lang in LANGS:
         own = [n for n in names if n.startswith(f"{lang}-") and n.endswith(".png")]
@@ -373,13 +387,13 @@ def app_images(app):
             resize(os.path.join(app["shots"], name), target, SHOT_SIZE)
             urls.append(f"/assets/apps/{slug}/{target_lang}-{index}.jpg")
         shots[lang] = urls
-    return f"/assets/apps/{slug}/icon.png", shots
+    return web_icon(f"/assets/apps/{slug}/icon.png"), shots
 
 
 def external_icon(item):
     slug = item["slug"]
     resize(os.path.join(ICONS, f"{slug}.png"), os.path.join(ROOT, "assets", "apps", slug, "icon.png"), 256, fmt="png")
-    return f"/assets/apps/{slug}/icon.png"
+    return web_icon(f"/assets/apps/{slug}/icon.png")
 
 
 def external_shot(item):
@@ -571,7 +585,7 @@ def header(lang, alternates):
   <nav>
     <a href="{home}#apps">{t["apps"]}</a>
     <a href="{guide_path(lang)}">{t["guides"]}</a>
-    <a href="{home}#contact">{t["contact"]}</a>
+    <a class="nav-contact" href="{home}#contact">{t["contact"]}</a>
     {menu}
   </nav>
 </header>"""
@@ -686,14 +700,14 @@ def contact_form(lang):
     <p>{t["contact_text"]}</p>
     <p class="mail"><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></p>
     <p class="sent" hidden>{t["sent"]}</p>
+    <p class="send-error" hidden>{t["send_error"].format(email=CONTACT_EMAIL)}</p>
   </div>
-  <form action="https://formsubmit.co/{CONTACT_EMAIL}" method="POST">
-    <input type="hidden" name="_captcha" value="false">
+  <form class="contact-form" action="{CONTACT_ENDPOINT}" method="POST">
     <input type="hidden" name="_next" value="{next_url}">
-    <input type="hidden" name="_subject" value="JL Apps – {t["mail_subject"]}">
+    <input type="hidden" name="lang" value="{lang}">
     <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>{t["email_label"]}<input type="email" name="email" required autocomplete="email"></label>
-    <label>{t["message_label"]}<textarea name="Email Text" rows="6" required></textarea></label>
+    <label>{t["message_label"]}<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
     <button type="submit" class="button">{t["send"]}</button>
   </form>
 </section>"""
@@ -722,6 +736,9 @@ def page(lang, head_html, body, accent="#8b5cf6", body_class=""):
 
 
 # ---------------------------------------------------------------- pages
+
+FEATURED = ("cardfox", "code-editor", "yarnspace", "levano")
+
 
 def home(lang, data, external_icons, external_shots):
     t = UI[lang]
@@ -762,6 +779,21 @@ def home(lang, data, external_icons, external_shots):
     ]
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     alternates = lang_alternates({code: path_for(code) for code in LANGS})
+    # A few apps with a direct download right below the hero, before the long category lists.
+    featured = ""
+    for slug in FEATURED:
+        ext = next((x for x in EXTERNAL if x["slug"] == slug), None)
+        if ext:  # an app with its own website (YarnSpace)
+            app, name, sub, icon = ext, ext["name"][lang], ext["subtitle"][lang], external_icons[slug]
+            href = f'{ext["url"]}{f"{lang}/" if lang != "en" else ""}'
+        else:
+            app = next(a for a in APPS if a["slug"] == slug)
+            tx = data[slug]["texts"][lang]
+            name, sub, icon, href = short_name(tx["name"]), tx["subtitle"], data[slug]["icon"], path_for(lang, slug)
+        featured += (f'<div class="featured-app" style="--accent:{app["accent"]}">'
+                     f'<a class="featured-info" href="{href}"><img src="{icon}" alt="" width="56" height="56" loading="lazy">'
+                     f'<span><b>{e(name)}</b><small>{e(sub)}</small></span></a>'
+                     f'<a class="featured-get" href="{store_url(app, lang)}" rel="noopener" aria-label="{e(name)}: {t["download"]}">{t["get_short"]}</a></div>')
     body = f"""{header(lang, alternates)}
 <main>
   <section class="hero home-hero">
@@ -774,6 +806,7 @@ def home(lang, data, external_icons, external_shots):
     </div>
     <div class="showcase" aria-hidden="true">{showcase}</div>
   </section>
+  <section class="featured"><h2>{t["popular"]}</h2><div class="featured-row">{featured}</div></section>
   <div id="apps" class="apps">{groups}</div>
   <section class="guides-block home-guides"><h2>{t["guides"]}</h2><div class="guide-grid">{"".join(guide_card(g, lang, data) for g in home_guides(lang))}</div>
     <p><a class="text-link" href="{guide_path(lang)}">{t["all_guides"]} →</a></p></section>
@@ -871,7 +904,11 @@ def app_page(app, lang, data):
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
              + (f'\n<script type="application/ld+json">{json.dumps(faq_ld(faq), ensure_ascii=False)}</script>' if faq else ""))
     guides = [g for g in guides_in(lang) if g["app"] == app["slug"]]
-    guide_cards = "".join(guide_card(g, lang, data) for g in guides)
+    # Six at most, so the page stays about the app; the rest are one click away.
+    guide_cards = "".join(guide_card(g, lang, data) for g in guides[:6])
+    guides_more = (f'<p class="more-all"><a class="more-link" href="{guide_path(lang)}#{app["slug"]}">{t["all_guides"]} →</a></p>'
+                   if len(guides) > 6 else "")
+
 
     # Tiles read row by row in the store's order (in columns they read top to bottom and looked
     # random; as a plain list without tiles they looked bare); tiles with many points are twice
@@ -1016,7 +1053,7 @@ def app_page(app, lang, data):
   {pro_card}
 
   {faq_section(faq, t["faq"])}
-  {f'<section class="guides-block"><h2>{e(t["guides_for"].format(name=short))}</h2><div class="guide-grid">{guide_cards}</div></section>' if guide_cards else ""}
+  {f'<section class="guides-block"><h2>{e(t["guides_for"].format(name=short))}</h2><div class="guide-grid">{guide_cards}</div>{guides_more}</section>' if guide_cards else ""}
 
   <section class="group more"><h2>{t["more_apps"]}</h2><div class="grid">{others}</div>
     <p class="more-all"><a class="more-link" href="{path_for(lang)}#apps">{t["apps"]} →</a></p></section>
@@ -1096,7 +1133,7 @@ def app_og(app, lang, d, screens):
     """Share image for an app page: icon, name and subtitle on the left, the app in an iPhone on the right."""
     if not screens:
         return None
-    local = lambda u: "file://" + os.path.join(ROOT, u.lstrip("/"))
+    local = lambda u: "file://" + os.path.join(ROOT, re.sub(r"/icon\.webp$", "/icon.png", u).lstrip("/"))  # share images keep the PNG icon
     texts = d["texts"][lang]
     url = f"/assets/og/app-{lang}-{app['slug']}.jpg"
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>{OG_STYLE.replace("ACCENT", app["accent"])}
@@ -1136,8 +1173,9 @@ h1 {{ margin: 10px 0 0; font-size: 38px; line-height: 1.04; letter-spacing: -.02
 
 def store_badge(lang, label):
     """Apple's official "Download on the App Store" badge in the page's language (same artwork as yarnspace.app)."""
-    file = "badge-de-de.svg" if lang == "de" else "badge-en-us.svg"
-    return f'<img src="/assets/badges/{file}" width="162" height="54" alt="{label}">'
+    code = {"de": "de-de", "es": "es-es", "fr": "fr-fr", "ja": "ja-jp"}.get(lang, "en-us")
+    width = {"fr-fr": 171, "ja-jp": 147}.get(code, 162)  # Apple's badges differ in width per language
+    return f'<img src="/assets/badges/badge-{code}.svg" width="{width}" height="54" alt="{label}">'
 
 
 def cell(text):
@@ -1186,7 +1224,7 @@ def og_image(guide, lang, data):
     target = os.path.join(ROOT, url.lstrip("/"))
     if not os.path.exists(SNAP):
         return url if os.path.exists(target) else large_icon(app)
-    local = lambda u: "file://" + os.path.join(ROOT, u.lstrip("/"))
+    local = lambda u: "file://" + os.path.join(ROOT, re.sub(r"/icon\.webp$", "/icon.png", u).lstrip("/"))  # share images keep the PNG icon
     accent = app["accent"]
     phone = (f'<div class="phone"><img src="{local(screen)}"></div>' if screen else "")
     doc = f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -1221,6 +1259,31 @@ h1 {{ margin: 16px 0 0; font-size: {34 if screen else 40}px; line-height: 1.08; 
     with open(stamp, "w") as f:
         f.write(doc)
     return url
+
+
+MONTHS = {
+    "en": "January February March April May June July August September October November December",
+    "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre",
+    "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+    "nl": "januari februari maart april mei juni juli augustus september oktober november december",
+    "sv": "januari februari mars april maj juni juli augusti september oktober november december",
+    "da": "januar februar marts april maj juni juli august september oktober november december",
+    "ru": "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь",
+}
+
+
+def month_year(iso, lang):
+    year, month = int(iso[:4]), int(iso[5:7])
+    if lang == "ja":
+        return f"{year}年{month}月"
+    return f"{MONTHS[lang].split()[month - 1]} {year}"
+
+
+def anchor(text):
+    """An id for a heading: ASCII words where there are any, else its position (set by the caller)."""
+    slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()).strip("-")
+    return slug[:60].rstrip("-")
 
 
 def guide_page(guide, lang, data):
@@ -1269,7 +1332,7 @@ def guide_page(guide, lang, data):
     middle_strip = (f'<a class="guide-strip" href="{app_url}"><img src="{d["icon"]}" alt="" width="32" height="32" loading="lazy">'
                     f'<span>{e(t["try_in"].format(name=short))}</span><b>{t["learn_more"]} →</b></a>')
 
-    sections = ""
+    sections, ids = "", []
     for index, section in enumerate(g["sections"]):
         if index == len(g["sections"]) // 2:
             sections += middle_strip
@@ -1283,7 +1346,20 @@ def guide_page(guide, lang, data):
             body += ('<div class="table-wrap"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in table["head"])
                      + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{cell(c)}</td>" for c in row) + "</tr>" for row in table["rows"])
                      + "</tbody></table></div>")
-        sections += f'<section><h2>{e(section["h2"])}</h2>{body}</section>'
+        sid = anchor(section["h2"])
+        sid = sid if len(sid) >= 3 and sid not in ids else f"s{index + 1}"
+        ids.append(sid)
+        sections += f'<section id="{sid}"><h2>{e(section["h2"])}</h2>{body}</section>'
+    # A table of contents for longer guides (jump links; Google may show them as sitelinks).
+    toc = ""
+    if len(g["sections"]) >= 4:
+        toc = (f'<details class="toc" open><summary>{t["toc"]}</summary><ol>'
+               + "".join(f'<li><a href="#{sid}">{e(sec["h2"])}</a></li>' for sid, sec in zip(ids, g["sections"]))
+               + "</ol></details>")
+    updated = month_year(guide.get("modified", GUIDES_PUBLISHED), lang)
+    author = (f'<aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy">'
+              f'<div><p><strong>Julian Lau</strong> · {e(t["updated"].format(date=updated))}</p><p>{e(t["author_bio"])}</p>'
+              f'<a class="text-link" href="{path_for(lang)}#apps">{t["all_apps"]} →</a></div></aside>')
     # Same app first, then others, four in all.
     # A guide can name its closest ones ("related": English slugs) to come first.
     pool = guides_in(lang)
@@ -1318,8 +1394,10 @@ def guide_page(guide, lang, data):
   <article>
     <p class="kicker">{e(t["guides_for"].format(name=short))}</p>
     <h1>{e(g["h1"])}</h1>
+    <p class="byline">Julian Lau · <time datetime="{guide.get("modified", GUIDES_PUBLISHED)}">{e(t["updated"].format(date=updated))}</time></p>
     <div class="guide-intro">{intro}</div>
     {top_card}
+    {toc}
     {sections}
     <aside class="guide-app">
       <img src="{d["icon"]}" alt="{e(short)} app icon" width="72" height="72" loading="lazy">
@@ -1332,6 +1410,7 @@ def guide_page(guide, lang, data):
       </div>
     </aside>
     {faq_section(g.get("faq", []), t["faq"], lang)}
+    {author}
   </article>
   <aside class="guide-side" aria-label="{e(short)}">
     <img src="{d["icon"]}" alt="" width="64" height="64">
@@ -1368,8 +1447,10 @@ def guides_index(lang, data):
     body = f"""{header(lang, alternates)}
 <main>
   <section class="legal guides-head"><h1>{t["guides"]}</h1><p class="lead">{t["guides_text"]}</p></section>
+  <div class="guide-search" hidden><input type="search" placeholder="{t["search_guides"]}" aria-label="{t["search_guides"]}" autocomplete="off"></div>
   <nav class="guide-chips" aria-label="{t["apps"]}">{chips}</nav>
   {groups}
+  <p class="guide-none" hidden>{t["no_guides"]}</p>
 </main>
 {footer(lang)}"""
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": t["guides"], "description": t["guides_description"],
@@ -1391,7 +1472,7 @@ IMPRINT = {
             ("Consumer dispute resolution", "I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."),
             ("Responsible for the content", "Responsible for the content of this website according to § 18 (2) MStV: Julian Lau, address as above."),
             ("About JL Apps", "JL Apps is the name under which I, Julian Lau, develop and publish apps for iPhone, iPad and Mac: party games, a vocabulary trainer, code, Python, LaTeX and Markdown editors, SEO, finance and App Store tools. I write the apps, this website and its guides myself. Questions, feedback and bug reports are welcome by email or through the contact form on the home page."),
-            ("Privacy", "Every app has its own privacy policy, linked on its page and in the App Store. It explains what data the app processes, for example when it shows ads through Google AdMob or syncs through iCloud. This website sets no tracking cookies. Messages from the contact form are delivered by email through formsubmit.co."),
+            ("Privacy", "Every app has its own privacy policy, linked on its page and in the App Store. It explains what data the app processes, for example when it shows ads through Google AdMob or syncs through iCloud. This website sets no tracking cookies. Messages from the contact form go through a Cloudflare Worker and are delivered by email through Resend; they are not stored."),
             ("Liability for content", "The content of this website was written with great care. I cannot, however, guarantee that it is correct, complete and up to date. The guides explain topics such as taxes or SEO in general terms and are no substitute for individual advice. As a service provider I am responsible for my own content on these pages under the general laws."),
             ("Liability for links", "This website links to external websites, such as the App Store, whose content I have no control over. The respective provider or operator is always responsible for the content of linked pages. If I become aware of any legal violations, I will remove such links immediately."),
             ("Copyright", "The texts, images, screenshots and graphics on this website are subject to German copyright law. Copying, editing or distributing them beyond the limits of copyright law requires written permission. Apple, iPhone, iPad, Mac and App Store are trademarks of Apple Inc.; Google is a trademark of Google LLC."),
@@ -1404,7 +1485,7 @@ IMPRINT = {
             ("Verbraucherstreitbeilegung", "Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."),
             ("Verantwortlich für den Inhalt", "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Julian Lau, Anschrift wie oben."),
             ("Über JL Apps", "Unter dem Namen JL Apps entwickle und veröffentliche ich, Julian Lau, Apps für iPhone, iPad und Mac: Partyspiele, einen Vokabeltrainer, Editoren für Code, Python, LaTeX und Markdown sowie Werkzeuge für SEO, Finanzen und den App Store. Die Apps, diese Website und die Ratgeber schreibe ich selbst. Fragen, Feedback und Fehlermeldungen sind per E-Mail oder über das Kontaktformular auf der Startseite jederzeit willkommen."),
-            ("Datenschutz", "Jede App hat eine eigene Datenschutzerklärung, verlinkt auf ihrer Seite und im App Store. Dort steht, welche Daten die App verarbeitet, etwa wenn sie Werbung über Google AdMob zeigt oder über iCloud synchronisiert. Diese Website setzt keine Tracking-Cookies. Nachrichten aus dem Kontaktformular werden über formsubmit.co per E-Mail zugestellt."),
+            ("Datenschutz", "Jede App hat eine eigene Datenschutzerklärung, verlinkt auf ihrer Seite und im App Store. Dort steht, welche Daten die App verarbeitet, etwa wenn sie Werbung über Google AdMob zeigt oder über iCloud synchronisiert. Diese Website setzt keine Tracking-Cookies. Nachrichten aus dem Kontaktformular laufen über einen Cloudflare Worker und werden über Resend per E-Mail zugestellt; sie werden nicht gespeichert."),
             ("Haftung für Inhalte", "Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann ich jedoch keine Gewähr übernehmen. Die Ratgeber erklären Themen wie Steuern oder SEO allgemein und ersetzen keine individuelle Beratung. Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich."),
             ("Haftung für Links", "Diese Website enthält Links zu externen Websites, etwa zum App Store, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Werden mir Rechtsverletzungen bekannt, entferne ich solche Links umgehend."),
             ("Urheberrecht", "Die Texte, Bilder, Screenshots und Grafiken auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung. Apple, iPhone, iPad, Mac und App Store sind Marken der Apple Inc., Google ist eine Marke der Google LLC."),

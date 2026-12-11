@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/publish-website-github-pages/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/website-veroeffentlichen-github-pages/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/publicar-web-github-pages/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/publier-site-web-github-pages/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/publish-website-github-pages/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,63 +48,66 @@
   <article>
     <p class="kicker">コードエディタのガイド</p>
     <h1>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>iPhoneで完成したWebページは嬉しいものですが、ほかの人が開けるようになってはじめてWebサイトと言えます。静的なサイト（HTML、CSS、JavaScript、画像）なら、サーバーを借りる必要はありません。GitHub Pagesが無料でホスティングし、共有できるURLを用意してくれます。</p><p>このガイドでは、GitHub Pagesの仕組み、公開前に確認すること、パソコンなしでiPhoneやiPadから公開する方法、そしてよくあるトラブルの直し方を説明します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="56" height="56">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a><p>Webサイトもスクリプトもどこでも</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>GitHub Pagesとは、費用は</h2><p>GitHubは、コードをリポジトリ（バージョン履歴付きのフォルダ）に保存するサービスです。GitHub Pagesは、リポジトリのファイルをWebサイトとして配信します。公開リポジトリなら無料のGitHubアカウントで無料です。非公開リポジトリでPagesを使うには、GitHubの有料プランが必要です。</p><p>GitHub Pagesが配信するのは静的なファイルだけです。ページの処理はすべて訪問者のブラウザの中で行う必要があります：HTML、CSS、JavaScript、画像、フォント。PHPのようなサーバー側のコードやデータベースは動きません。ポートフォリオ、サークルのページ、小さなアプリ、ランディングページなら、たいていこれで足ります。</p><div class="table-wrap"><table><thead><tr><th>リポジトリ名</th><th>WebサイトのURL</th></tr></thead><tbody><tr><td>my-site</td><td>https://&lt;username&gt;.github.io/my-site/</td></tr><tr><td>&lt;username&gt;.github.io</td><td>https://&lt;username&gt;.github.io/</td></tr></tbody></table></div></section><section><h2>公開前にプロジェクトを確認する</h2><p>表示が崩れるGitHub Pagesのサイトの多くは、プレビューでは問題なく、オンラインでだけ失敗します。次の点を押さえれば防げます。</p><ul><li>index.htmlがプロジェクトの最上位にある。GitHubが表示するトップページです。</li><li>リンクは相対パスで：/style.cssではなく、style.css、script.js、images/logo.png。</li><li>ファイル名は大文字と小文字も含めて完全に一致させる。WebサーバーはLogo.pngとlogo.pngを別のファイルとして扱います。</li><li>ページにviewportのmetaタグがあり、スマートフォンで小さく表示されない。</li><li>プロジェクトに非公開の情報が入っていない。公開リポジトリの中身は、パスワード、APIキー、メモも含めて誰でも読めます。</li></ul></section><section><h2>/で始まるリンクが壊れる理由</h2><p>サイトはたいていgithub.ioのサブフォルダに置かれます。たとえばhttps://anna.github.io/my-site/です。スラッシュで始まるリンクはドメインの最上位、https://anna.github.io/を指しますが、そこにあなたのファイルはありません。スタイルが消え、画像が読み込まれず、しかも手元のプレビューではそれが一切見えなかったわけです。相対リンクは今のページを基準に解決されるので、どちらでも動きます。</p><pre><code>&lt;!-- Breaks under /my-site/ --&gt;
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#github-pages">GitHub Pagesとは、費用は</a></li><li><a href="#s2">公開前にプロジェクトを確認する</a></li><li><a href="#s3">/で始まるリンクが壊れる理由</a></li><li><a href="#code-editoriphoneipad">Code EditorでiPhoneやiPadから公開する</a></li><li><a href="#s5">かかる時間</a></li><li><a href="#web">Webサイトを更新・削除する</a></li><li><a href="#reactvue">ReactとVueのプロジェクト</a></li><li><a href="#s8">独自ドメインを使う</a></li><li><a href="#git">すでにGitを使っているなら</a></li></ol></details>
+    <section id="github-pages"><h2>GitHub Pagesとは、費用は</h2><p>GitHubは、コードをリポジトリ（バージョン履歴付きのフォルダ）に保存するサービスです。GitHub Pagesは、リポジトリのファイルをWebサイトとして配信します。公開リポジトリなら無料のGitHubアカウントで無料です。非公開リポジトリでPagesを使うには、GitHubの有料プランが必要です。</p><p>GitHub Pagesが配信するのは静的なファイルだけです。ページの処理はすべて訪問者のブラウザの中で行う必要があります：HTML、CSS、JavaScript、画像、フォント。PHPのようなサーバー側のコードやデータベースは動きません。ポートフォリオ、サークルのページ、小さなアプリ、ランディングページなら、たいていこれで足ります。</p><div class="table-wrap"><table><thead><tr><th>リポジトリ名</th><th>WebサイトのURL</th></tr></thead><tbody><tr><td>my-site</td><td>https://&lt;username&gt;.github.io/my-site/</td></tr><tr><td>&lt;username&gt;.github.io</td><td>https://&lt;username&gt;.github.io/</td></tr></tbody></table></div></section><section id="s2"><h2>公開前にプロジェクトを確認する</h2><p>表示が崩れるGitHub Pagesのサイトの多くは、プレビューでは問題なく、オンラインでだけ失敗します。次の点を押さえれば防げます。</p><ul><li>index.htmlがプロジェクトの最上位にある。GitHubが表示するトップページです。</li><li>リンクは相対パスで：/style.cssではなく、style.css、script.js、images/logo.png。</li><li>ファイル名は大文字と小文字も含めて完全に一致させる。WebサーバーはLogo.pngとlogo.pngを別のファイルとして扱います。</li><li>ページにviewportのmetaタグがあり、スマートフォンで小さく表示されない。</li><li>プロジェクトに非公開の情報が入っていない。公開リポジトリの中身は、パスワード、APIキー、メモも含めて誰でも読めます。</li></ul></section><section id="s3"><h2>/で始まるリンクが壊れる理由</h2><p>サイトはたいていgithub.ioのサブフォルダに置かれます。たとえばhttps://anna.github.io/my-site/です。スラッシュで始まるリンクはドメインの最上位、https://anna.github.io/を指しますが、そこにあなたのファイルはありません。スタイルが消え、画像が読み込まれず、しかも手元のプレビューではそれが一切見えなかったわけです。相対リンクは今のページを基準に解決されるので、どちらでも動きます。</p><pre><code>&lt;!-- Breaks under /my-site/ --&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;/style.css&quot;&gt;
 &lt;img src=&quot;/images/logo.png&quot; alt=&quot;Logo&quot;&gt;
 
 &lt;!-- Works everywhere --&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
-&lt;img src=&quot;images/logo.png&quot; alt=&quot;Logo&quot;&gt;</code></pre></section><section><h2>Code EditorでiPhoneやiPadから公開する</h2><p>本来、公開するにはリポジトリを作り、Gitでファイルをコミットしてプッシュし、GitHubの設定でPagesをオンにする必要があります。Code Editor（Pro）では、これらの手順をアプリが代わりに行います。Webサイトのプロジェクトを開き、「その他」メニュー（⋯）をタップします。いちばん上が「Webサイトを公開」です。</p><ul><li>GitHubでサインインします。無料アカウントで十分です。サインインはアプリ内のフォームではなく、GitHub自身のページで行います。</li><li>サイトの名前を決めます。これがリポジトリ名になり、URLの最後の部分になります。</li><li>「公開」をタップします。アプリがリポジトリを作り、すべてのファイルをコミットしてプッシュし、GitHub Pagesをオンにして、GitHubがサイトを作り終えるまで待ちます。</li><li>完了するとURLが表示されます。「リンクを共有」で、メッセージ、メール、ほかのアプリに送れます。</li></ul></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section><h2>かかる時間</h2><p>アップロードはすぐ終わりますが、その後GitHubがサイトをビルドして配信するまでに1分から数分ほどかかります。Code Editorはそれを待ち、サイトが公開されてからURLを表示します。手動で公開する場合、Pagesをオンにした直後に404が出るのは普通です。少し待ってから再読み込みしてください。</p></section><section><h2>Webサイトを更新・削除する</h2><p>変更したら、同じメニューの「Webサイトを更新」をタップします。アプリが変更部分をアップロードし、GitHubが新しいバージョンを作ります。それでもURLに古いページが表示される場合は、ブラウザがキャッシュを表示しているのかもしれません。ページを再読み込みするか、1分ほど待ちましょう。</p><p>「Webサイトを削除」でGitHub Pagesがオフに戻り、そのURLではサイトが表示されなくなります。ファイルはGitHubのリポジトリに残ります。そこにも残したくない場合は、GitHubでリポジトリを削除してください。</p></section><section><h2>ReactとVueのプロジェクト</h2><p>package.jsonのあるReactやVueのアプリは、そのままでは配信できません。JSXや.vueファイルは、まず普通のJavaScriptにビルドする必要があるからです。パソコンならビルドコマンドを実行するところです。Code Editorはこうしたプロジェクトを公開前に自動でビルドするので、「Webサイトを公開」と「Webサイトを更新」は普通のHTMLサイトと同じように使えます。詳しくは<a href="/ja/guides/react-vue-on-ipad/">iPadでReactとVue</a>のガイドをご覧ください。</p></section><section><h2>独自ドメインを使う</h2><p>最初はgithub.ioのURLで十分です。ドメインを持っていれば、それをサイトに向けることもできます。GitHubのリポジトリ設定の「Pages」でカスタムドメインとして入力し、GitHubの説明どおりにドメイン業者でDNSレコードを設定します。カスタムドメインを設定すると、サイトはそのドメインの最上位に置かれます。</p></section><section><h2>すでにGitを使っているなら</h2><p>「Webサイトを公開」は、とにかくサイトを公開したい人のための機能です。コミットやブランチを使って作業するなら、Code Editorの「ソース管理」で変更、履歴、ブランチ、プル、プッシュを扱え、GitHubリポジトリ用の「Webサイト」セクションもあります。<a href="/ja/guides/git-github-ipad/">iPadでGitとGitHub</a>のガイドで手順を説明しています。</p></section>
+&lt;img src=&quot;images/logo.png&quot; alt=&quot;Logo&quot;&gt;</code></pre></section><section id="code-editoriphoneipad"><h2>Code EditorでiPhoneやiPadから公開する</h2><p>本来、公開するにはリポジトリを作り、Gitでファイルをコミットしてプッシュし、GitHubの設定でPagesをオンにする必要があります。Code Editor（Pro）では、これらの手順をアプリが代わりに行います。Webサイトのプロジェクトを開き、「その他」メニュー（⋯）をタップします。いちばん上が「Webサイトを公開」です。</p><ul><li>GitHubでサインインします。無料アカウントで十分です。サインインはアプリ内のフォームではなく、GitHub自身のページで行います。</li><li>サイトの名前を決めます。これがリポジトリ名になり、URLの最後の部分になります。</li><li>「公開」をタップします。アプリがリポジトリを作り、すべてのファイルをコミットしてプッシュし、GitHub Pagesをオンにして、GitHubがサイトを作り終えるまで待ちます。</li><li>完了するとURLが表示されます。「リンクを共有」で、メッセージ、メール、ほかのアプリに送れます。</li></ul></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>かかる時間</h2><p>アップロードはすぐ終わりますが、その後GitHubがサイトをビルドして配信するまでに1分から数分ほどかかります。Code Editorはそれを待ち、サイトが公開されてからURLを表示します。手動で公開する場合、Pagesをオンにした直後に404が出るのは普通です。少し待ってから再読み込みしてください。</p></section><section id="web"><h2>Webサイトを更新・削除する</h2><p>変更したら、同じメニューの「Webサイトを更新」をタップします。アプリが変更部分をアップロードし、GitHubが新しいバージョンを作ります。それでもURLに古いページが表示される場合は、ブラウザがキャッシュを表示しているのかもしれません。ページを再読み込みするか、1分ほど待ちましょう。</p><p>「Webサイトを削除」でGitHub Pagesがオフに戻り、そのURLではサイトが表示されなくなります。ファイルはGitHubのリポジトリに残ります。そこにも残したくない場合は、GitHubでリポジトリを削除してください。</p></section><section id="reactvue"><h2>ReactとVueのプロジェクト</h2><p>package.jsonのあるReactやVueのアプリは、そのままでは配信できません。JSXや.vueファイルは、まず普通のJavaScriptにビルドする必要があるからです。パソコンならビルドコマンドを実行するところです。Code Editorはこうしたプロジェクトを公開前に自動でビルドするので、「Webサイトを公開」と「Webサイトを更新」は普通のHTMLサイトと同じように使えます。詳しくは<a href="/ja/guides/react-vue-on-ipad/">iPadでReactとVue</a>のガイドをご覧ください。</p></section><section id="s8"><h2>独自ドメインを使う</h2><p>最初はgithub.ioのURLで十分です。ドメインを持っていれば、それをサイトに向けることもできます。GitHubのリポジトリ設定の「Pages」でカスタムドメインとして入力し、GitHubの説明どおりにドメイン業者でDNSレコードを設定します。カスタムドメインを設定すると、サイトはそのドメインの最上位に置かれます。</p></section><section id="git"><h2>すでにGitを使っているなら</h2><p>「Webサイトを公開」は、とにかくサイトを公開したい人のための機能です。コミットやブランチを使って作業するなら、Code Editorの「ソース管理」で変更、履歴、ブランチ、プル、プッシュを扱え、GitHubリポジトリ用の「Webサイト」セクションもあります。<a href="/ja/guides/git-github-ipad/">iPadでGitとGitHub</a>のガイドで手順を説明しています。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a></h2>
         <p>Code Editor AIがプロジェクトの中で一緒にコードを書き、変更します。ライブプレビュー、コンソール、オフラインのPython、20以上の言語に対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/code-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>GitHub Pagesは本当に無料ですか？</summary><p>はい。無料のGitHubアカウントで、公開リポジトリなら無料です。非公開リポジトリから公開するにはGitHubの有料プランが必要です。</p></details><details><summary>パソコンなしでiPhoneからWebサイトを公開できますか？</summary><p>はい。Code Editor Proなら、Webサイトのプロジェクトで「Webサイトを公開」を使うと、iPhoneやiPadから直接リポジトリを作り、ファイルをアップロードし、GitHub Pagesをオンにできます。</p></details><details><summary>公開したサイトにスタイルや画像がないのはなぜ？</summary><p>たいていは/style.cssのようにスラッシュで始まるリンクか、ファイル名の大文字と小文字の違いが原因です。相対リンクを使い、すべてのファイル名のつづりを確認してください。</p></details><details><summary>GitHub Pagesでは他人に自分のコードが見えますか？</summary><p>はい。リポジトリは公開されているので、中のファイルはすべて誰でも読めます。パスワード、APIキー、個人的なデータは決してプロジェクトに入れないでください。</p></details><details><summary>GitHub PagesでPHPやデータベースを使えますか？</summary><p>いいえ。GitHub Pagesは静的なファイルしか配信しません。PHP、データベース、ログイン機能など、サーバーが必要なものには別の種類のホスティングが必要です。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="コードエディタ">
-    <img src="/assets/apps/code-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/code-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/code-editor/">コードエディタ</a>
     <p>Webサイトもスクリプトもどこでも</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/git-github-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでGitとGitHub：クローン、コミット、プッシュ、マージ</h3>
   <p>iPadとiPhoneでGitとGitHubを使う方法。クローン、コミット、プッシュとプル、ブランチ、マージの競合の解決まで、初心者向けにわかりやすく説明します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/react-vue-on-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでReactとVueのアプリを作る方法</h3>
   <p>iPadとiPhoneでnpmもNode.jsも使わずにReactとVueのアプリを作る方法。Viteのプロジェクト構成、ライブプレビュー、パッケージ、できることとできないことを解説。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/html-on-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでHTML、CSS、JavaScriptを書く方法</h3>
   <p>iPadやiPhoneでHTML、CSS、JavaScriptを書く方法。完成したサンプルページ、ライブプレビュー、プロジェクトフォルダ、スマホでのテスト、公開まで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/javascript-console-iphone/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneでJavaScriptをデバッグする：コンソールの使い方</h3>
   <p>iPhoneやiPadでconsole.logやJavaScriptのエラーを見る方法。SafariのWebインスペクタ、内蔵コンソール、よくあるエラーメッセージと直し方を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener">
-  <img src="/assets/apps/code-editor/icon.png" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/code-editor/icon.webp" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/build-website-with-ai/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/website-mit-ki-erstellen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/crear-pagina-web-con-ia/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/creer-site-web-avec-ia/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/build-website-with-ai/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,64 +48,67 @@
   <article>
     <p class="kicker">コードエディタのガイド</p>
     <h1>説明文からAIでWebサイトを作る方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>AIなら、数行の文章から1、2分で動くWebサイトを作れます。出だしとしては十分ですが、仕上がりを左右するのはツールよりも、何を頼むかです。あいまいな依頼ならありきたりのページに、実際の内容を含む明確な説明なら本当に使えるページになります。</p><p>このガイドでは、AIにうまく作ってもらうためのサイトの説明のしかた、作った後に確認すること、少しずつ改善する方法、公開の手順を、iPhoneとiPadのCode Editorの例とともに説明します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="56" height="56">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a><p>Webサイトもスクリプトもどこでも</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>AIのWebサイト作成ツールがすること</h2><p>AIのWebサイト作成ツールは、あなたの説明を読み、ブラウザに必要なファイルを書きます。構造と文章のためのHTML、色やフォントやレイアウトのためのCSS、動きのある部分のためのJavaScriptです。サービスによっては、ファイルを自社のサーバーに置いたまま、独自の画面でしか編集させないものもあります。コードそのものを渡してくれるサービスもあります。</p><p>Code Editorでは、コードが手に入ります。「AI で作成」がプロジェクトフォルダを作り、Code Editor AIがそこにindex.html、style.css、script.jsを書き込みます。できあがるのは、あなたのものになる普通のHTML、CSS、JavaScriptです。どのエディタでも開け、手で変更でき、パソコンに移したり、どのWebホスティングに置いたりもできます。</p></section><section><h2>Webサイトの説明のしかた</h2><p>説明は、デザイナーに渡す依頼書だと考えてください。AIには、あなたのカフェの名前も、営業時間も、誰のための店なのかもわかりません。それを伝えれば伝えるほど、AIがでっち上げる部分は減ります。</p><p>依頼が短くても、決まるのは範囲であって品質ではありません。「自分のカフェの小さなページ」でも洗練されたページにはなりえますが、それはそこに何を載せるべきかをAIが知っている場合だけです。</p><ul><li>目的：訪問者に何をしてほしいか。電話、予約、読む、買う、問い合わせ。</li><li>対象：誰がどのデバイスで見るか。ほとんどの人はスマートフォンで見ます。</li><li>セクション：順番に挙げる。たとえばヘッダー、私たちについて、メニュー、営業時間、お問い合わせ。</li><li>内容：実際の名前、住所、価格、日付、文章。手元にあるものを貼り付けます。</li><li>トーン：親しみやすい、きちんとした、遊び心のある、落ち着いた、など。ページの言語も添えて。</li><li>見た目：好きな色を1つか2つ、全体のスタイル、いいなと思うページやブランド。</li></ul></section><section><h2>説明の例</h2><p>AIが仕事をするのに十分な情報を含んだ説明の例です。具体的に書けるだけの長さがあり、それでいてスマートフォンでも入力できる短さです。</p><pre><code>京都にある小さなカフェ「こもれび」の1ページのWebサイト。
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#aiweb">AIのWebサイト作成ツールがすること</a></li><li><a href="#web">Webサイトの説明のしかた</a></li><li><a href="#s3">説明の例</a></li><li><a href="#code-editor-ai">Code Editor AIでサイトを作る</a></li><li><a href="#s5">自分の写真を使う</a></li><li><a href="#s6">AIが得意なことと、よく見るべきところ</a></li><li><a href="#s7">サイトを少しずつ改善する</a></li><li><a href="#s8">モバイルファーストとアクセシビリティ</a></li><li><a href="#s9">サイトを公開する</a></li></ol></details>
+    <section id="aiweb"><h2>AIのWebサイト作成ツールがすること</h2><p>AIのWebサイト作成ツールは、あなたの説明を読み、ブラウザに必要なファイルを書きます。構造と文章のためのHTML、色やフォントやレイアウトのためのCSS、動きのある部分のためのJavaScriptです。サービスによっては、ファイルを自社のサーバーに置いたまま、独自の画面でしか編集させないものもあります。コードそのものを渡してくれるサービスもあります。</p><p>Code Editorでは、コードが手に入ります。「AI で作成」がプロジェクトフォルダを作り、Code Editor AIがそこにindex.html、style.css、script.jsを書き込みます。できあがるのは、あなたのものになる普通のHTML、CSS、JavaScriptです。どのエディタでも開け、手で変更でき、パソコンに移したり、どのWebホスティングに置いたりもできます。</p></section><section id="web"><h2>Webサイトの説明のしかた</h2><p>説明は、デザイナーに渡す依頼書だと考えてください。AIには、あなたのカフェの名前も、営業時間も、誰のための店なのかもわかりません。それを伝えれば伝えるほど、AIがでっち上げる部分は減ります。</p><p>依頼が短くても、決まるのは範囲であって品質ではありません。「自分のカフェの小さなページ」でも洗練されたページにはなりえますが、それはそこに何を載せるべきかをAIが知っている場合だけです。</p><ul><li>目的：訪問者に何をしてほしいか。電話、予約、読む、買う、問い合わせ。</li><li>対象：誰がどのデバイスで見るか。ほとんどの人はスマートフォンで見ます。</li><li>セクション：順番に挙げる。たとえばヘッダー、私たちについて、メニュー、営業時間、お問い合わせ。</li><li>内容：実際の名前、住所、価格、日付、文章。手元にあるものを貼り付けます。</li><li>トーン：親しみやすい、きちんとした、遊び心のある、落ち着いた、など。ページの言語も添えて。</li><li>見た目：好きな色を1つか2つ、全体のスタイル、いいなと思うページやブランド。</li></ul></section><section id="s3"><h2>説明の例</h2><p>AIが仕事をするのに十分な情報を含んだ説明の例です。具体的に書けるだけの長さがあり、それでいてスマートフォンでも入力できる短さです。</p><pre><code>京都にある小さなカフェ「こもれび」の1ページのWebサイト。
 対象：近所の人と学生。ほとんどがスマートフォンで見る。
 セクション：店名と短いキャッチコピーのヘッダー、私たちについて（2019年から家族経営、
 自家製ケーキ）、価格付きメニュー（ドリップコーヒー 480円、カプチーノ 550円、
 チーズケーキ 600円、ヴィーガンキャロットケーキ 650円）、営業時間（火〜日 9時〜18時）、
 地図リンク付きの住所、電話とメールでのお問い合わせ。
 トーン：温かくてくつろいだ雰囲気。言語：日本語。
-色：クリーム色の背景、こげ茶の文字、アクセントにテラコッタ1色。</code></pre></section><section><h2>Code Editor AIでサイトを作る</h2><p>Code Editorでは、「新規プロジェクト」から「AI で作成」を選ぶか、ホーム画面の「新規」メニューから直接「AI で作成…」を選びます。手順はiPhone、iPad、Macで共通です。</p><ul><li>プロジェクトに名前を付ける。</li><li>説明欄にサイトの説明を書く。</li><li>必要ならスタイルを選ぶ：モダン、エレガント、ミニマル、ポップ、大胆、レトロ。</li><li>必要なら「画像を追加」をタップし、写真ライブラリか「ファイル」から最大6枚の写真を選ぶ。</li><li>「作成」をタップ。アシスタント付きでプロジェクトが開き、Code Editor AIがファイルを書き始めます。</li><li>提案された変更に目を通して「適用」をタップし、「Webサイトを表示」でページを見る。</li></ul></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section><h2>自分の写真を使う</h2><p>写真があると、どんな素材画像よりもページに実感がこもります。「画像を追加」で加えた画像はプロジェクトのimages/フォルダに保存され、相対パスでページに使われるので、公開後もちゃんと読み込まれます。</p><p>知っておきたいことが1つあります。AIは画像そのものを見ません。受け取るのはファイル名とサイズだけで、画像自体はデバイスに残ります。だから追加する前にファイル名をきちんと付けておきましょう。team-anna.jpgやcake-counter.jpgならAIは画像の置き場所がわかりますが、IMG_4021.jpgではわかりません。どの画像をどこに使うかを説明に書いておくこともできます。</p></section><section><h2>AIが得意なことと、よく見るべきところ</h2><p>AIは、初心者なら何時間もかかる部分が得意です。すっきりしたレイアウト、そろった余白、配色、スマートフォンに収まるページ、開閉するメニューや入力内容をチェックするフォームといったシンプルな動き。苦手なのは、推測しなければならない部分です。</p><ul><li>事実：住所、価格、営業時間、電話番号はすべて確認する。自分で伝えていなければ、AIがでっち上げているかもしれません。</li><li>仮の文章：公開前に、サンプルの文章や架空のレビューを本物に差し替える。</li><li>リンク：ボタンのリンク先がまだ空のことがあります。実際のメールアドレス、電話番号、地図のリンクを入れましょう。</li><li>法的なページ：多くの国で、事業者のサイトには事業者情報やプライバシーポリシーが必要です。日本でもネット販売をするなら特定商取引法に基づく表記が求められます。AIに下書きは頼めますが、内容の責任はあなたにあります。</li><li>フォーム：お問い合わせフォームで実際にメッセージを送るには、裏で動くサービスが必要です。シンプルなmailto:リンクや電話番号のほうが手軽なことも多いです。</li></ul></section><section><h2>サイトを少しずつ改善する</h2><p>1回の依頼ですべてを直そうとしないでください。一度に1つか2つの変更を頼み、その都度結果を見ます。「広い画面ではメニューを2列のリストにして」「キャッチコピーを『おばあちゃんちみたいなケーキ』に変えて」「人気のケーキ3つを紹介するセクションを追加して」。</p><p>Code Editorでは、追加の依頼は同じチャットで続けます。どの変更も変更行付きの提案として届くので、「適用」をタップする前に何が起きるか正確にわかり、以前のバージョンはバージョン履歴に残ります。ファイルは普通のコードなので、言葉や色を自分で変えて、ライブプレビューが更新されるのを見ることもできます。依頼の書き方や変更の確認のコツは<a href="/ja/guides/ai-coding-assistant/">AIコーディングアシスタントのガイド</a>にまとめています。</p></section><section><h2>モバイルファーストとアクセシビリティ</h2><p>ほとんどの訪問者はスマートフォンでサイトを開くので、まずスマートフォンで評価しましょう。いくつかのチェックでたいていの問題は見つかり、うまくいかない部分はAIに直してもらえます。詳しくは<a href="/ja/guides/responsive-website-test-iphone/">iPhoneでレスポンシブWebサイトをテストする</a>のガイドをご覧ください。</p><ul><li>スマートフォンの幅で横スクロールが発生せず、拡大しなくても文字が読めること。</li><li>ボタンやリンクはタップしやすい大きさに。目安は最低44ポイント程度です。</li><li>文字と背景のコントラストを十分に。クリーム色や薄いグレーのような明るい色の上でも同じです。</li><li>すべての画像に、内容を説明する短いaltテキストを付ける。スクリーンリーダーのためにも、画像が読み込まれないときのためにも。</li><li>見出しは明確な順序で（h1は1つ、セクションにはh2）。スタイルがなくてもページの意味が通じるようにします。</li></ul></section><section><h2>サイトを公開する</h2><p>できあがるのは静的なサイト（HTML、CSS、JavaScript、画像）なので、index.htmlをトップページとして、ほとんどのレンタルサーバーや静的ホスティングサービスで動きます。</p><p>Code Editorでは、「Webサイトを公開」（Pro）でプロジェクトをGitHub Pagesに置けます。GitHubにサインインし、名前を決めると、共有できる公開URLが手に入ります。その後変更したら、「Webサイトを更新」でオンラインの版を最新にします。手順は<a href="/ja/guides/publish-website-github-pages/">GitHub PagesでWebサイトを公開する</a>のガイドで説明しています。</p></section>
+色：クリーム色の背景、こげ茶の文字、アクセントにテラコッタ1色。</code></pre></section><section id="code-editor-ai"><h2>Code Editor AIでサイトを作る</h2><p>Code Editorでは、「新規プロジェクト」から「AI で作成」を選ぶか、ホーム画面の「新規」メニューから直接「AI で作成…」を選びます。手順はiPhone、iPad、Macで共通です。</p><ul><li>プロジェクトに名前を付ける。</li><li>説明欄にサイトの説明を書く。</li><li>必要ならスタイルを選ぶ：モダン、エレガント、ミニマル、ポップ、大胆、レトロ。</li><li>必要なら「画像を追加」をタップし、写真ライブラリか「ファイル」から最大6枚の写真を選ぶ。</li><li>「作成」をタップ。アシスタント付きでプロジェクトが開き、Code Editor AIがファイルを書き始めます。</li><li>提案された変更に目を通して「適用」をタップし、「Webサイトを表示」でページを見る。</li></ul></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>自分の写真を使う</h2><p>写真があると、どんな素材画像よりもページに実感がこもります。「画像を追加」で加えた画像はプロジェクトのimages/フォルダに保存され、相対パスでページに使われるので、公開後もちゃんと読み込まれます。</p><p>知っておきたいことが1つあります。AIは画像そのものを見ません。受け取るのはファイル名とサイズだけで、画像自体はデバイスに残ります。だから追加する前にファイル名をきちんと付けておきましょう。team-anna.jpgやcake-counter.jpgならAIは画像の置き場所がわかりますが、IMG_4021.jpgではわかりません。どの画像をどこに使うかを説明に書いておくこともできます。</p></section><section id="s6"><h2>AIが得意なことと、よく見るべきところ</h2><p>AIは、初心者なら何時間もかかる部分が得意です。すっきりしたレイアウト、そろった余白、配色、スマートフォンに収まるページ、開閉するメニューや入力内容をチェックするフォームといったシンプルな動き。苦手なのは、推測しなければならない部分です。</p><ul><li>事実：住所、価格、営業時間、電話番号はすべて確認する。自分で伝えていなければ、AIがでっち上げているかもしれません。</li><li>仮の文章：公開前に、サンプルの文章や架空のレビューを本物に差し替える。</li><li>リンク：ボタンのリンク先がまだ空のことがあります。実際のメールアドレス、電話番号、地図のリンクを入れましょう。</li><li>法的なページ：多くの国で、事業者のサイトには事業者情報やプライバシーポリシーが必要です。日本でもネット販売をするなら特定商取引法に基づく表記が求められます。AIに下書きは頼めますが、内容の責任はあなたにあります。</li><li>フォーム：お問い合わせフォームで実際にメッセージを送るには、裏で動くサービスが必要です。シンプルなmailto:リンクや電話番号のほうが手軽なことも多いです。</li></ul></section><section id="s7"><h2>サイトを少しずつ改善する</h2><p>1回の依頼ですべてを直そうとしないでください。一度に1つか2つの変更を頼み、その都度結果を見ます。「広い画面ではメニューを2列のリストにして」「キャッチコピーを『おばあちゃんちみたいなケーキ』に変えて」「人気のケーキ3つを紹介するセクションを追加して」。</p><p>Code Editorでは、追加の依頼は同じチャットで続けます。どの変更も変更行付きの提案として届くので、「適用」をタップする前に何が起きるか正確にわかり、以前のバージョンはバージョン履歴に残ります。ファイルは普通のコードなので、言葉や色を自分で変えて、ライブプレビューが更新されるのを見ることもできます。依頼の書き方や変更の確認のコツは<a href="/ja/guides/ai-coding-assistant/">AIコーディングアシスタントのガイド</a>にまとめています。</p></section><section id="s8"><h2>モバイルファーストとアクセシビリティ</h2><p>ほとんどの訪問者はスマートフォンでサイトを開くので、まずスマートフォンで評価しましょう。いくつかのチェックでたいていの問題は見つかり、うまくいかない部分はAIに直してもらえます。詳しくは<a href="/ja/guides/responsive-website-test-iphone/">iPhoneでレスポンシブWebサイトをテストする</a>のガイドをご覧ください。</p><ul><li>スマートフォンの幅で横スクロールが発生せず、拡大しなくても文字が読めること。</li><li>ボタンやリンクはタップしやすい大きさに。目安は最低44ポイント程度です。</li><li>文字と背景のコントラストを十分に。クリーム色や薄いグレーのような明るい色の上でも同じです。</li><li>すべての画像に、内容を説明する短いaltテキストを付ける。スクリーンリーダーのためにも、画像が読み込まれないときのためにも。</li><li>見出しは明確な順序で（h1は1つ、セクションにはh2）。スタイルがなくてもページの意味が通じるようにします。</li></ul></section><section id="s9"><h2>サイトを公開する</h2><p>できあがるのは静的なサイト（HTML、CSS、JavaScript、画像）なので、index.htmlをトップページとして、ほとんどのレンタルサーバーや静的ホスティングサービスで動きます。</p><p>Code Editorでは、「Webサイトを公開」（Pro）でプロジェクトをGitHub Pagesに置けます。GitHubにサインインし、名前を決めると、共有できる公開URLが手に入ります。その後変更したら、「Webサイトを更新」でオンラインの版を最新にします。手順は<a href="/ja/guides/publish-website-github-pages/">GitHub PagesでWebサイトを公開する</a>のガイドで説明しています。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a></h2>
         <p>Code Editor AIがプロジェクトの中で一緒にコードを書き、変更します。ライブプレビュー、コンソール、オフラインのPython、20以上の言語に対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/code-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>AIで無料でWebサイトを作れますか？</summary><p>Code Editorでは、Code Editor AIへの最初のメッセージがサブスクリプションなしで無料なので、最初のサイトを作って結果を見られます。それ以降、アシスタントはCode Editor Proの機能で毎月の利用枠があり、AIプランではさらに多く使えます。ファイルの手動での編集とライブプレビューは無料です。</p></details><details><summary>AIが作ったWebサイトは自分のものですか？</summary><p>はい。Code Editor AIは普通のプロジェクトフォルダに素のHTML、CSS、JavaScriptを書き込みます。ファイルは自由に編集、コピーし、好きな場所でホスティングでき、アプリに縛られません。</p></details><details><summary>追加した写真はAIに見えますか？</summary><p>いいえ。「画像を追加」で加えた画像はプロジェクトのimages/フォルダに保存され、Code Editor AIはページに配置するために名前とサイズだけを受け取ります。内容がわかるファイル名を付けておくと、それぞれの画像を正しい場所に置きやすくなります。</p></details><details><summary>説明はどのくらいの長さにすればいいですか？</summary><p>数文から短い段落1つ程度で、たいてい十分です。目的、順番どおりのセクション、手元にある実際の内容、トーン、色を1つか2つ挙げましょう。書かなかった部分は、AIが考え出すしかありません。</p></details><details><summary>あとからAIなしでWebサイトを変更できますか？</summary><p>はい。ファイルは普通のコードなので、index.htmlやstyle.cssを開いて、文章、色、レイアウトを自分で変えられます。ライブプレビューには入力中の変更がすべて表示されます。</p></details><details><summary>AIに複数ページのWebサイトを作ってもらえますか？</summary><p>はい。説明か追加の依頼でそう頼みましょう。たとえば「メニュー全体の別ページを追加して、ヘッダーからリンクして」。各ページはプロジェクト内の独立したHTMLファイルになります。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="コードエディタ">
-    <img src="/assets/apps/code-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/code-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/code-editor/">コードエディタ</a>
     <p>Webサイトもスクリプトもどこでも</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/ai-coding-assistant/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでAIコーディングアシスタントを使う：Claude、ChatGPT、Gemini</h3>
   <p>iPadとiPhoneでAIを使ってコーディング。内蔵のCode Editor AIか、自分のAPIキーでClaude、ChatGPT、Gemini。プロンプトのコツ、変更の確認、プライバシーまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/publish-website-github-pages/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法</h3>
   <p>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法。費用、URL、相対リンク、よくある落とし穴まで。あなたのサイトを今すぐ公開しましょう。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/responsive-website-test-iphone/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneとiPadでレスポンシブWebサイトをテストする方法</h3>
   <p>iPhoneとiPadでレスポンシブWebサイトをテストする方法。viewportタグ、モバイルファーストのメディアクエリ、確認すべき画面幅、タップ領域、チェックリスト付き。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/html-on-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでHTML、CSS、JavaScriptを書く方法</h3>
   <p>iPadやiPhoneでHTML、CSS、JavaScriptを書く方法。完成したサンプルページ、ライブプレビュー、プロジェクトフォルダ、スマホでのテスト、公開まで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener">
-  <img src="/assets/apps/code-editor/icon.png" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/code-editor/icon.webp" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

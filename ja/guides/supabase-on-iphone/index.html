@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/supabase-on-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/supabase-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/supabase-en-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/supabase-sur-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/supabase-on-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">DB Editorのガイド</p>
     <h1>iPhone、iPad、MacからSupabaseのデータベースを管理する方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-11">更新：2026年12月</time></p>
     <div class="guide-intro"><p>iPhoneでSupabaseのデータベースを開くには、Supabaseのプロジェクトで「Connect」をクリックし、セッションプーラーの接続文字列（ポート5432、ユーザー postgres.&lt;project-ref&gt;）をコピーし、パスワードのプレースホルダーを置き換えて、Postgresクライアントに貼り付けます。ダイレクト接続ではなくセッションプーラーを使うのは、ダイレクト接続のホスト db.&lt;project-ref&gt;.supabase.co が、有料のIPv4アドオンを追加しない限りIPv6でしか接続できないためです。SSLはオンのままにしておきましょう。</p><p><a class="app-mention" href="/ja/dbeditor/">DB Editor</a>: SQLデータベースにはSupabase用のテンプレートがあり、ポートと暗号化を自動で設定し、各値がダッシュボードのどこにあるかを案内します。テーブルの閲覧、SQLの実行、生成されるSQLをプレビューしながらの行の編集ができ、本番の接続は標準で読み取り専用で開きます。このガイドでは、接続方法の選択肢、SSL、本番データ用の読み取り専用ロールを説明します（2026年12月時点）。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <img src="/assets/apps/dbeditor/icon.webp" alt="DB Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/dbeditor/">DB Editor: SQLデータベース</a><p>PostgreSQL, MySQL &amp; SQLite</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>接続文字列の確認場所</h2><p>Supabaseのダッシュボードでプロジェクトを開き、ページ上部の「Connect」をクリックします。ダイアログにはすべての接続方法が、それぞれコピーできる接続文字列付きで一覧表示されます。プーラーのホストは aws-&lt;index&gt;-&lt;region&gt;.pooler.supabase.com という形式です。Supabaseによるとリージョンだけからは導き出せないため、ダイアログからコピーしてください。</p><p>接続文字列には[YOUR-PASSWORD]というプレースホルダーが入っています。データベースのパスワードは、プロジェクト作成後に再表示されません。わからない場合は、「Connect」ダイアログかデータベース設定の「Reset database password」を使います。リセットすると、アプリのバックエンドを含め、古いパスワードを使っている既存の接続はすべて切れるので、先にそれらを更新しておきましょう。パスワードに@、#、?、&amp;などの文字が含まれる場合は、URL内でパーセントエンコードします。対応表は<a href="/ja/guides/database-connection-string/">データベースの接続文字列</a>のガイドにあります。</p></section><section><h2>ダイレクト接続、セッションプーラー、トランザクションプーラー</h2><p>Supabaseには3つの接続方法があります。スマートフォンのクライアントアプリなら、セッションプーラーが安全な選択です。</p><div class="table-wrap"><table><thead><tr><th>接続方法</th><th>ホストとポート</th><th>ユーザー</th><th>ネットワーク</th><th>向いている用途</th></tr></thead><tbody><tr><td>ダイレクト接続</td><td>db.&lt;ref&gt;.supabase.co:5432</td><td>postgres</td><td>IPv6、アドオンでIPv4</td><td>マイグレーション、pg_dump、常時稼働のサーバー</td></tr><tr><td>セッションプーラー</td><td>aws-…pooler.supabase.com:5432</td><td>postgres.&lt;ref&gt;</td><td>IPv4、全プラン</td><td>DB Editorのようなクライアントアプリ、IPv4のネットワーク</td></tr><tr><td>トランザクションプーラー</td><td>aws-…pooler.supabase.com:6543</td><td>postgres.&lt;ref&gt;</td><td>IPv4、全プラン</td><td>サーバーレス関数やEdge Functions</td></tr></tbody></table></div></section><section><h2>スマートフォンにセッションプーラーが合う理由</h2><p>iPhoneでダイレクト接続が使えるかどうかは、つながっているネットワーク次第です。多くのモバイル回線はIPv6に対応していますが、ホテル、オフィス、自宅のWi-Fiには対応していないものも多くあります。モバイル回線ではつながるのにWi-Fiでは失敗する、というのが典型的な症状です。セッションプーラーはIPv4で動くのでどちらでも使え、クライアントごとに1つのサーバー接続を保持するため、クライアントアプリの操作はすべて普段どおりに動きます。</p><p>ポート6543のトランザクションプーラーは、トランザクションのたびにサーバー接続を返却します。Supabaseによると、プリペアドステートメントには対応しておらず、SETコマンド、LISTEN、一時テーブルなどのセッションの状態はトランザクションをまたいで保持されません。短いサーバーレス関数には向いていますが、対話的なSQLセッションには向きません。Proプロジェクトでは db.&lt;ref&gt;.supabase.co:6543 の専用プーラーも使えますが、こちらもトランザクションモードのみです。</p><p>ユーザー名に注意しましょう。プーラーでは postgres.&lt;project-ref&gt; のように、ドットとプロジェクトIDが付きます。プーラーのホストでただのpostgresを使うと、「Tenant or user not found」のようなエラーになります。</p></section><a class="guide-strip" href="/ja/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>DB Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>SSL：暗号化し、必要なら検証も</h2><p>接続には必ずSSLを使いましょう。接続文字列ではsslmode=requireで、接続は暗号化されますが、相手が誰かまでは確認しません。多くのドライバーの既定値はpreferで、暗号化なしの接続に切り替わることがあるため、Supabaseは最低でもrequireを推奨しています。</p><p>サーバーも検証するには、プロジェクトのデータベース設定にあるSSLの設定から証明書をダウンロードします。Supabaseは独自の認証局でサーバー証明書に署名しているため、検証にはクライアント側にこのファイルが必要です。DB Editorでは「証明書を検証」を選び、証明書をルート証明書として貼り付けます。同じ設定画面で、すべての接続にSSLを強制することもできます。</p></section><section><h2>本番用の読み取り専用アクセス</h2><p>postgresユーザーは何でも変更・削除できます。スマートフォンから本番データをさっと確認するなら、読み取り権限だけを持つ別のロールのほうが安全です。理由は<a href="/ja/guides/edit-production-database-safely/">本番データベースを安全に編集する</a>チェックリストで説明しています。プロジェクトのSQLエディタで、次のSQLを一度だけ実行します。</p><pre><code>-- SupabaseのSQLエディタでpostgresとして一度だけ実行
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">接続文字列の確認場所</a></li><li><a href="#s2">ダイレクト接続、セッションプーラー、トランザクションプーラー</a></li><li><a href="#s3">スマートフォンにセッションプーラーが合う理由</a></li><li><a href="#ssl">SSL：暗号化し、必要なら検証も</a></li><li><a href="#s5">本番用の読み取り専用アクセス</a></li><li><a href="#db-editorsupabase">DB EditorでSupabaseを設定する</a></li><li><a href="#s7">できること</a></li></ol></details>
+    <section id="s1"><h2>接続文字列の確認場所</h2><p>Supabaseのダッシュボードでプロジェクトを開き、ページ上部の「Connect」をクリックします。ダイアログにはすべての接続方法が、それぞれコピーできる接続文字列付きで一覧表示されます。プーラーのホストは aws-&lt;index&gt;-&lt;region&gt;.pooler.supabase.com という形式です。Supabaseによるとリージョンだけからは導き出せないため、ダイアログからコピーしてください。</p><p>接続文字列には[YOUR-PASSWORD]というプレースホルダーが入っています。データベースのパスワードは、プロジェクト作成後に再表示されません。わからない場合は、「Connect」ダイアログかデータベース設定の「Reset database password」を使います。リセットすると、アプリのバックエンドを含め、古いパスワードを使っている既存の接続はすべて切れるので、先にそれらを更新しておきましょう。パスワードに@、#、?、&amp;などの文字が含まれる場合は、URL内でパーセントエンコードします。対応表は<a href="/ja/guides/database-connection-string/">データベースの接続文字列</a>のガイドにあります。</p></section><section id="s2"><h2>ダイレクト接続、セッションプーラー、トランザクションプーラー</h2><p>Supabaseには3つの接続方法があります。スマートフォンのクライアントアプリなら、セッションプーラーが安全な選択です。</p><div class="table-wrap"><table><thead><tr><th>接続方法</th><th>ホストとポート</th><th>ユーザー</th><th>ネットワーク</th><th>向いている用途</th></tr></thead><tbody><tr><td>ダイレクト接続</td><td>db.&lt;ref&gt;.supabase.co:5432</td><td>postgres</td><td>IPv6、アドオンでIPv4</td><td>マイグレーション、pg_dump、常時稼働のサーバー</td></tr><tr><td>セッションプーラー</td><td>aws-…pooler.supabase.com:5432</td><td>postgres.&lt;ref&gt;</td><td>IPv4、全プラン</td><td>DB Editorのようなクライアントアプリ、IPv4のネットワーク</td></tr><tr><td>トランザクションプーラー</td><td>aws-…pooler.supabase.com:6543</td><td>postgres.&lt;ref&gt;</td><td>IPv4、全プラン</td><td>サーバーレス関数やEdge Functions</td></tr></tbody></table></div></section><section id="s3"><h2>スマートフォンにセッションプーラーが合う理由</h2><p>iPhoneでダイレクト接続が使えるかどうかは、つながっているネットワーク次第です。多くのモバイル回線はIPv6に対応していますが、ホテル、オフィス、自宅のWi-Fiには対応していないものも多くあります。モバイル回線ではつながるのにWi-Fiでは失敗する、というのが典型的な症状です。セッションプーラーはIPv4で動くのでどちらでも使え、クライアントごとに1つのサーバー接続を保持するため、クライアントアプリの操作はすべて普段どおりに動きます。</p><p>ポート6543のトランザクションプーラーは、トランザクションのたびにサーバー接続を返却します。Supabaseによると、プリペアドステートメントには対応しておらず、SETコマンド、LISTEN、一時テーブルなどのセッションの状態はトランザクションをまたいで保持されません。短いサーバーレス関数には向いていますが、対話的なSQLセッションには向きません。Proプロジェクトでは db.&lt;ref&gt;.supabase.co:6543 の専用プーラーも使えますが、こちらもトランザクションモードのみです。</p><p>ユーザー名に注意しましょう。プーラーでは postgres.&lt;project-ref&gt; のように、ドットとプロジェクトIDが付きます。プーラーのホストでただのpostgresを使うと、「Tenant or user not found」のようなエラーになります。</p></section><a class="guide-strip" href="/ja/dbeditor/"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>DB Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="ssl"><h2>SSL：暗号化し、必要なら検証も</h2><p>接続には必ずSSLを使いましょう。接続文字列ではsslmode=requireで、接続は暗号化されますが、相手が誰かまでは確認しません。多くのドライバーの既定値はpreferで、暗号化なしの接続に切り替わることがあるため、Supabaseは最低でもrequireを推奨しています。</p><p>サーバーも検証するには、プロジェクトのデータベース設定にあるSSLの設定から証明書をダウンロードします。Supabaseは独自の認証局でサーバー証明書に署名しているため、検証にはクライアント側にこのファイルが必要です。DB Editorでは「証明書を検証」を選び、証明書をルート証明書として貼り付けます。同じ設定画面で、すべての接続にSSLを強制することもできます。</p></section><section id="s5"><h2>本番用の読み取り専用アクセス</h2><p>postgresユーザーは何でも変更・削除できます。スマートフォンから本番データをさっと確認するなら、読み取り権限だけを持つ別のロールのほうが安全です。理由は<a href="/ja/guides/edit-production-database-safely/">本番データベースを安全に編集する</a>チェックリストで説明しています。プロジェクトのSQLエディタで、次のSQLを一度だけ実行します。</p><pre><code>-- SupabaseのSQLエディタでpostgresとして一度だけ実行
 CREATE ROLE phone_readonly WITH LOGIN PASSWORD &#x27;choose-a-long-password&#x27;;
 
 GRANT USAGE ON SCHEMA public TO phone_readonly;
@@ -62,51 +64,52 @@ GRANT SELECT ON ALL TABLES IN SCHEMA public TO phone_readonly;
 
 -- postgresがあとで作るテーブルも読めるようにする
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
-  GRANT SELECT ON TABLES TO phone_readonly;</code></pre><ul><li>セッションプーラー経由で、ユーザー phone_readonly.&lt;project-ref&gt; と設定したパスワードで接続します。</li><li>行レベルセキュリティ（RLS）が有効なテーブルでは、このロールに対してポリシーが許可した行だけが返されます。該当するポリシーがなければ空に見えるので、phone_readonly用のポリシーを追加するか、それらのテーブルにはpostgresを使ってください。</li><li>あとでアクセスを取り消すには、DROP OWNED BY phone_readonly; を実行してから DROP ROLE phone_readonly; を実行します。</li></ul></section><section><h2>DB EditorでSupabaseを設定する</h2><ul><li>新しい接続を作成し、クラウドのテンプレートからSupabaseを選ぶか、「URLから接続」を選んでセッションプーラーの接続文字列を貼り付けます。</li><li>ホスト（aws-…pooler.supabase.com）、ポート5432、ユーザー postgres.&lt;project-ref&gt;、データベースpostgresを確認します。パスワードはキーチェーンに保存されます。</li><li>暗号化は「暗号化のみ」のままにするか、「証明書を検証」を選んでSupabaseの証明書を貼り付けます。</li><li>本番のプロジェクトには環境として「本番」を設定します。DB Editorが赤で表示し、読み取り専用で開きます。</li><li>「接続をテスト」をタップして保存し、テーブルを開きます。</li></ul></section><section><h2>できること</h2><p>テーブルはスプレッドシートのように開き、並べ替え、絞り込み、jsonb列用のJSONビューを使えます。SQLエディタはテーブルと列を入力候補として表示し、よく使うクエリのスニペットを40以上収録しています。ER図ではテーブル同士の関係がわかり、今日の新規登録数のようなクエリをウィジェットやアラートとして動かせます。本番以外の接続で行を編集すると、DB Editorは変更とSQLを先に表示し、1つのトランザクションで実行します。接続数の無制限、SSHトンネル、iCloud同期はDB Editor Proに含まれます。</p><p>NeonやRDSを含む一般的なPostgresの設定については、<a href="/ja/guides/connect-postgresql-iphone/">iPhoneからPostgreSQLに接続する</a>ガイドをご覧ください。ほかのアプリについては<a href="/ja/guides/best-sql-client-iphone/">SQLクライアントの比較</a>をどうぞ。</p></section>
+  GRANT SELECT ON TABLES TO phone_readonly;</code></pre><ul><li>セッションプーラー経由で、ユーザー phone_readonly.&lt;project-ref&gt; と設定したパスワードで接続します。</li><li>行レベルセキュリティ（RLS）が有効なテーブルでは、このロールに対してポリシーが許可した行だけが返されます。該当するポリシーがなければ空に見えるので、phone_readonly用のポリシーを追加するか、それらのテーブルにはpostgresを使ってください。</li><li>あとでアクセスを取り消すには、DROP OWNED BY phone_readonly; を実行してから DROP ROLE phone_readonly; を実行します。</li></ul></section><section id="db-editorsupabase"><h2>DB EditorでSupabaseを設定する</h2><ul><li>新しい接続を作成し、クラウドのテンプレートからSupabaseを選ぶか、「URLから接続」を選んでセッションプーラーの接続文字列を貼り付けます。</li><li>ホスト（aws-…pooler.supabase.com）、ポート5432、ユーザー postgres.&lt;project-ref&gt;、データベースpostgresを確認します。パスワードはキーチェーンに保存されます。</li><li>暗号化は「暗号化のみ」のままにするか、「証明書を検証」を選んでSupabaseの証明書を貼り付けます。</li><li>本番のプロジェクトには環境として「本番」を設定します。DB Editorが赤で表示し、読み取り専用で開きます。</li><li>「接続をテスト」をタップして保存し、テーブルを開きます。</li></ul></section><section id="s7"><h2>できること</h2><p>テーブルはスプレッドシートのように開き、並べ替え、絞り込み、jsonb列用のJSONビューを使えます。SQLエディタはテーブルと列を入力候補として表示し、よく使うクエリのスニペットを40以上収録しています。ER図ではテーブル同士の関係がわかり、今日の新規登録数のようなクエリをウィジェットやアラートとして動かせます。本番以外の接続で行を編集すると、DB Editorは変更とSQLを先に表示し、1つのトランザクションで実行します。接続数の無制限、SSHトンネル、iCloud同期はDB Editor Proに含まれます。</p><p>NeonやRDSを含む一般的なPostgresの設定については、<a href="/ja/guides/connect-postgresql-iphone/">iPhoneからPostgreSQLに接続する</a>ガイドをご覧ください。ほかのアプリについては<a href="/ja/guides/best-sql-client-iphone/">SQLクライアントの比較</a>をどうぞ。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/dbeditor/icon.webp" alt="DB Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/dbeditor/">DB Editor: SQLデータベース</a></h2>
         <p>データベースをポケットに。テーブルの閲覧と編集、SQLの実行、ER図、グラフ、ウィジェット。Supabase、Neon、AWS RDSなどに対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/dbeditor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPhoneからSupabaseに接続するには？</summary><p>Supabaseのプロジェクトで「Connect」をクリックし、セッションプーラーの接続文字列をコピーして、DB EditorのようなPostgresクライアントに貼り付けます。パスワードのプレースホルダーを置き換え、SSLはオンのままにします。</p></details><details><summary>Supabaseのダイレクト接続がつながらないのはなぜですか？</summary><p>ダイレクト接続のホスト db.&lt;project-ref&gt;.supabase.co は、IPv4アドオンがない限りIPv6アドレスに解決されます。IPv6が使えないネットワークでは失敗するので、代わりにポート5432のセッションプーラーを使ってください。</p></details><details><summary>Supabaseではポート5432と6543のどちらを使えばいいですか？</summary><p>プーラーのホストのポート5432はセッションモードで、クライアントアプリにはこちらが適しています。ポート6543はサーバーレス関数向けのトランザクションモードで、プリペアドステートメントやセッションの状態には対応していません。</p></details><details><summary>Supabaseのプーラーのユーザー名は？</summary><p>postgres.&lt;project-ref&gt; で、たとえば postgres.abcdefghijklmnop です。独自のロールも phone_readonly.&lt;project-ref&gt; のように同じ形式になります。</p></details><details><summary>Supabaseのデータベースパスワードはどこで確認できますか？</summary><p>プロジェクト作成後は再表示されません。「Connect」ダイアログかデータベース設定でリセットしてください。古いパスワードを使っている既存の接続は使えなくなります。</p></details><details><summary>スマートフォンでSupabaseのテーブルを編集できますか？</summary><p>できます。DB Editorではセルや行を編集し、保存前に生成されるSQLを確認でき、すべてが1つのトランザクションで実行されます。本番に設定した接続は、オフにするまで読み取り専用です。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="DB Editor">
-    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/dbeditor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/dbeditor/">DB Editor</a>
     <p>PostgreSQL, MySQL &amp; SQLite</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/connect-postgresql-iphone/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>iPhoneからPostgreSQLデータベースに接続する方法</h3>
   <p>iPhone・iPadからPostgreSQLに接続する方法。URLの形式、sslmode、Neon・AWS RDS・自前サーバーのファイアウォール設定、よくあるエラーを解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/database-connection-string/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>データベースの接続文字列：URLの組み立て方</h3>
   <p>データベース接続文字列をわかりやすく解説。PostgreSQL・MySQL・SQLiteのURL形式、特殊文字を含むパスワードのURLエンコード、パラメータと例を紹介します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/best-sql-client-iphone/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>iPhoneに合うSQLクライアントはどれ？ 8つのアプリを比較</h3>
   <p>iPhone・iPadで使えるSQLクライアントアプリ8本を比較。DB Editor、TablePlus、SQLPro Studioなど、対応データベース、SSH、無料版の範囲をまとめました。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/database-monitoring-widget/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>SQLウィジェットとアラートで、データベースの指標をiPhoneで見守る</h3>
   <p>新規登録数、決済の失敗、遅いクエリをiPhoneで監視。1つの数値を返すSQL、ホーム画面ウィジェット、アラート、ダッシュボードの設定方法を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener">
-  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/dbeditor/icon.webp" alt="" width="40" height="40"><span><b>DB Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/markdown-checklist/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/markdown-checkliste/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/checklist-markdown/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/liste-de-taches-markdown/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/markdown-checklist/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,23 +48,25 @@
   <article>
     <p class="kicker">Markdown Editorのガイド</p>
     <h1>Markdownのチェックリストとタスクリストを解説</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>Markdownのチェックリストは、ハイフンの後に角括弧を付けたリスト項目です。未完了のタスクは「- [ ]」、完了したタスクは「- [x]」と書きます。この記法はGitHub Flavored Markdown（GFM）由来で、GitHubやほとんどのMarkdownアプリで使えます。iPhoneとiPadでは、<a class="app-mention" href="/ja/markdown-editor/">Markdown Editor</a>の書式バーからワンタップでチェックリスト項目を挿入でき、プレビューにチェックボックスが表示されます。</p><p>多くの人が戸惑うのはその先です。ボックスをクリックできる場所もあれば、表示されるだけの場所もあります。これはMarkdownではなく、ファイルを表示するアプリ次第です。</p><p>このガイドでは、正確な記法、チェックリストが表示されなくなるミス、入れ子のタスク、タスク内のコードブロック、チェックを付けられる場所を解説します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/markdown-editor/icon.png" alt="Markdown Editor app icon" width="56" height="56">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/markdown-editor/">Markdown Editor: マークダウン</a><p>メモを書いてmdファイルをプレビュー</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>記法</h2><p>普通のリスト項目を書き、未完了のタスクなら中に半角スペースを入れた[ ]、完了したタスクなら[x]を付けます。閉じ括弧の後に半角スペースを入れてからテキストを書きます。GFMの仕様では、ハイフン、アスタリスク、プラス記号、番号付きリストが使えます。ただし、番号付きリストにボックスを表示しないアプリもあります。たとえばMarkdown Editorでボックスが表示されるのは、-、*、+の項目だけです。</p><pre><code>- [ ] 未完了のタスク
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">記法</a></li><li><a href="#markdown">チェックリストは標準のMarkdown？</a></li><li><a href="#s3">チェックリストが表示されない原因：よくあるミス</a></li><li><a href="#s4">入れ子のタスク</a></li><li><a href="#s5">チェックリスト内のコードブロックと取り消し線</a></li><li><a href="#s6">チェックボックスをクリックできる場所、できない場所</a></li><li><a href="#iphoneipadmarkdown-editor">iPhoneとiPadのMarkdown Editorでチェックリスト</a></li><li><a href="#s8">活用例</a></li><li><a href="#s9">ヒント：長いチェックリストを読みやすく保つ</a></li></ol></details>
+    <section id="s1"><h2>記法</h2><p>普通のリスト項目を書き、未完了のタスクなら中に半角スペースを入れた[ ]、完了したタスクなら[x]を付けます。閉じ括弧の後に半角スペースを入れてからテキストを書きます。GFMの仕様では、ハイフン、アスタリスク、プラス記号、番号付きリストが使えます。ただし、番号付きリストにボックスを表示しないアプリもあります。たとえばMarkdown Editorでボックスが表示されるのは、-、*、+の項目だけです。</p><pre><code>- [ ] 未完了のタスク
 - [x] 完了したタスク
 - [X] これも完了（大文字のXも可）
 
 1. [ ] 番号付きリストでも使える
-2. [x] 2つ目の手順は完了</code></pre></section><section><h2>チェックリストは標準のMarkdown？</h2><p>厳密にはそうではありません。タスクリストは元のMarkdownにもCommonMarkにも含まれていません。表や取り消し線と同じく、GFMの仕様で追加された拡張です。GitHubが広めたおかげで、今ではほとんどのエディタと静的サイトジェネレーターが対応しています。GFM非対応のレンダラーでは、「- [ ] タスク」は括弧が文字のまま残った普通の箇条書きになります。</p><p>リスト、強調、コードなどその他の基本は<a href="/ja/guides/markdown-cheat-sheet/">Markdown記法チートシート</a>にまとめています。</p></section><section><h2>チェックリストが表示されない原因：よくあるミス</h2><ul><li>括弧の間にスペースがない：「- [] タスク」は文字のままです。「- [ ] タスク」と書きます。</li><li>xの前後にスペースがある：「- [ x ]」は無効です。[x]か[X]を使います。</li><li>閉じ括弧の後にスペースがない：「- [ ]タスク」は多くのレンダラーで認識されません。</li><li>リスト記号がない：行頭の「[ ] タスク」はただのテキストです。ハイフン（または番号）が必要です。</li><li>☐や☑のようなUnicodeの記号はただの文字で、チェックボックスではありません。</li><li>[-]や[?]のような別の記号はGFMにはありません。対応するアプリもありますが、ほとんどは文字として表示します。</li></ul></section><section><h2>入れ子のタスク</h2><p>サブタスクは親項目のテキストの位置に揃えてインデントします。「- [ ]」の下なら半角スペース2つ、「1. [ ]」の下なら3つです。サブタスクは独立しています。すべてのサブタスクにチェックを付けても、親には自動でチェックが付かないので、自分で付けてください。</p><p>どの階層でも、チェックボックスと普通のリスト項目を混在させられます。</p><pre><code>- [ ] 旅行の計画
+2. [x] 2つ目の手順は完了</code></pre></section><section id="markdown"><h2>チェックリストは標準のMarkdown？</h2><p>厳密にはそうではありません。タスクリストは元のMarkdownにもCommonMarkにも含まれていません。表や取り消し線と同じく、GFMの仕様で追加された拡張です。GitHubが広めたおかげで、今ではほとんどのエディタと静的サイトジェネレーターが対応しています。GFM非対応のレンダラーでは、「- [ ] タスク」は括弧が文字のまま残った普通の箇条書きになります。</p><p>リスト、強調、コードなどその他の基本は<a href="/ja/guides/markdown-cheat-sheet/">Markdown記法チートシート</a>にまとめています。</p></section><section id="s3"><h2>チェックリストが表示されない原因：よくあるミス</h2><ul><li>括弧の間にスペースがない：「- [] タスク」は文字のままです。「- [ ] タスク」と書きます。</li><li>xの前後にスペースがある：「- [ x ]」は無効です。[x]か[X]を使います。</li><li>閉じ括弧の後にスペースがない：「- [ ]タスク」は多くのレンダラーで認識されません。</li><li>リスト記号がない：行頭の「[ ] タスク」はただのテキストです。ハイフン（または番号）が必要です。</li><li>☐や☑のようなUnicodeの記号はただの文字で、チェックボックスではありません。</li><li>[-]や[?]のような別の記号はGFMにはありません。対応するアプリもありますが、ほとんどは文字として表示します。</li></ul></section><section id="s4"><h2>入れ子のタスク</h2><p>サブタスクは親項目のテキストの位置に揃えてインデントします。「- [ ]」の下なら半角スペース2つ、「1. [ ]」の下なら3つです。サブタスクは独立しています。すべてのサブタスクにチェックを付けても、親には自動でチェックが付かないので、自分で付けてください。</p><p>どの階層でも、チェックボックスと普通のリスト項目を混在させられます。</p><pre><code>- [ ] 旅行の計画
   - [x] 新幹線を予約
   - [ ] ホテルを予約
     - [ ] 料金を比較
 - [ ] 荷造り
-  - 間にメモを普通のリスト項目として入れてもよい</code></pre></section><a class="guide-strip" href="/ja/markdown-editor/"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Markdown Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>チェックリスト内のコードブロックと取り消し線</h2><p>タスクの下にコードブロックを置くには、空行を入れてから、フェンスをタスクのテキストと同じ位置までインデントします。そうしないとコードブロックでリストが終わり、次のタスクから新しいリストになります。~~による取り消し線もGFMの機能で、完了ではなく取りやめたタスクに便利です。</p><pre><code>## リリース前チェックリスト
+  - 間にメモを普通のリスト項目として入れてもよい</code></pre></section><a class="guide-strip" href="/ja/markdown-editor/"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Markdown Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>チェックリスト内のコードブロックと取り消し線</h2><p>タスクの下にコードブロックを置くには、空行を入れてから、フェンスをタスクのテキストと同じ位置までインデントします。そうしないとコードブロックでリストが終わり、次のタスクから新しいリストになります。~~による取り消し線もGFMの機能で、完了ではなく取りやめたタスクに便利です。</p><pre><code>## リリース前チェックリスト
 
 - [x] バージョン番号を更新
 - [ ] 依存関係をインストール
@@ -79,7 +81,7 @@
   npm test
   ```
 
-- [ ] ~~ブログ記事を書く~~（来週に延期）</code></pre></section><section><h2>チェックボックスをクリックできる場所、できない場所</h2><p>GFMの仕様が定めているのは、[ ]と[x]がチェックボックスになることだけです。クリックできるかどうかは決めていないので、各アプリが独自に判断します。クリックできる場合、アプリはテキスト中の[ ]を[x]に書き換えているだけです。</p><div class="table-wrap"><table><thead><tr><th>場所</th><th>チェックボックスとして表示</th><th>クリック</th></tr></thead><tbody><tr><td>GitHubのIssue、プルリクエスト、コメント</td><td>はい</td><td>はい（テキストの編集権限があれば）</td></tr><tr><td>GitHub：リポジトリ内のREADMEなどの.mdファイル</td><td>はい</td><td>いいえ（表示のみ）</td></tr><tr><td>Obsidian</td><td>はい</td><td>はい（閲覧ビューとライブプレビューで）</td></tr><tr><td>一般的な変換ツールで書き出したHTML</td><td>はい</td><td>たいていは不可（無効化されたチェックボックス）</td></tr><tr><td>GFM非対応のレンダラー</td><td>いいえ（ただの文字）</td><td>いいえ</td></tr><tr><td>Markdown Editor（iPhone、iPad）</td><td>はい（プレビューで）</td><td>いいえ（表示のみ。括弧の間にxを入力）</td></tr></tbody></table></div></section><section><h2>iPhoneとiPadのMarkdown Editorでチェックリスト</h2><p>キーボード上の書式バーにチェックリストボタンがあるので、記号キーボードで括弧を探す必要はありません。チェックリスト項目の最後でReturnを押すと、次の行が新しい空の「- [ ]」で始まります。空の項目でReturnを押すとリストが終わります。目のアイコンをタップすると、入れ子のリストやコードブロックも含めて、チェックリストがボックス付きで表示されます。iPadではテキストとライブプレビューが左右に並ぶので、xを入力した瞬間にチェックが表示されます。</p><p>チェックリストは「ファイル」App内の普通の.mdファイルなので、同じリストをGitHub、VS Code、Obsidianでも開けます。すべてのドキュメントを対象にした全文検索で、未完了のタスクもすぐに見つかります。Markdown Editor Proなら、チェックリストを整形済みのPDFに書き出せるので、持ち物リストを印刷するのにも便利です。アプリについて詳しくは<a href="/ja/guides/markdown-on-iphone/">iPhoneとiPadでMarkdownを書く</a>をご覧ください。</p></section><section><h2>活用例</h2><pre><code># 勉強計画：統計学の試験
+- [ ] ~~ブログ記事を書く~~（来週に延期）</code></pre></section><section id="s6"><h2>チェックボックスをクリックできる場所、できない場所</h2><p>GFMの仕様が定めているのは、[ ]と[x]がチェックボックスになることだけです。クリックできるかどうかは決めていないので、各アプリが独自に判断します。クリックできる場合、アプリはテキスト中の[ ]を[x]に書き換えているだけです。</p><div class="table-wrap"><table><thead><tr><th>場所</th><th>チェックボックスとして表示</th><th>クリック</th></tr></thead><tbody><tr><td>GitHubのIssue、プルリクエスト、コメント</td><td>はい</td><td>はい（テキストの編集権限があれば）</td></tr><tr><td>GitHub：リポジトリ内のREADMEなどの.mdファイル</td><td>はい</td><td>いいえ（表示のみ）</td></tr><tr><td>Obsidian</td><td>はい</td><td>はい（閲覧ビューとライブプレビューで）</td></tr><tr><td>一般的な変換ツールで書き出したHTML</td><td>はい</td><td>たいていは不可（無効化されたチェックボックス）</td></tr><tr><td>GFM非対応のレンダラー</td><td>いいえ（ただの文字）</td><td>いいえ</td></tr><tr><td>Markdown Editor（iPhone、iPad）</td><td>はい（プレビューで）</td><td>いいえ（表示のみ。括弧の間にxを入力）</td></tr></tbody></table></div></section><section id="iphoneipadmarkdown-editor"><h2>iPhoneとiPadのMarkdown Editorでチェックリスト</h2><p>キーボード上の書式バーにチェックリストボタンがあるので、記号キーボードで括弧を探す必要はありません。チェックリスト項目の最後でReturnを押すと、次の行が新しい空の「- [ ]」で始まります。空の項目でReturnを押すとリストが終わります。目のアイコンをタップすると、入れ子のリストやコードブロックも含めて、チェックリストがボックス付きで表示されます。iPadではテキストとライブプレビューが左右に並ぶので、xを入力した瞬間にチェックが表示されます。</p><p>チェックリストは「ファイル」App内の普通の.mdファイルなので、同じリストをGitHub、VS Code、Obsidianでも開けます。すべてのドキュメントを対象にした全文検索で、未完了のタスクもすぐに見つかります。Markdown Editor Proなら、チェックリストを整形済みのPDFに書き出せるので、持ち物リストを印刷するのにも便利です。アプリについて詳しくは<a href="/ja/guides/markdown-on-iphone/">iPhoneとiPadでMarkdownを書く</a>をご覧ください。</p></section><section id="s8"><h2>活用例</h2><pre><code># 勉強計画：統計学の試験
 
 ## 1週目
 - [x] 講義ノート1〜3
@@ -87,51 +89,52 @@
 
 ## 2週目
 - [ ] 模擬試験
-- [ ] 演習の時間に聞く質問</code></pre><ul><li>週ごとに見出しを付けた勉強計画や試験対策。</li><li>最後にToDoをまとめた議事録。</li><li>ファイルとして同期できる持ち物リストや買い物リスト。</li><li>プロジェクトのREADMEにあるロードマップやToDoのセクション。</li><li>各手順のすぐ下にコマンドを書いたリリース前チェックリスト。</li></ul></section><section><h2>ヒント：長いチェックリストを読みやすく保つ</h2><p>延々と続く1つのリストではなく、見出しの下にタスクをグループ分けしましょう。完了したセクションはファイルの末尾や別のドキュメントに移すとすっきりします。日付や担当者を書いた行が増えてきたら、<a href="/ja/guides/markdown-tables/">Markdownの表</a>のほうが向いているかもしれません。</p></section>
+- [ ] 演習の時間に聞く質問</code></pre><ul><li>週ごとに見出しを付けた勉強計画や試験対策。</li><li>最後にToDoをまとめた議事録。</li><li>ファイルとして同期できる持ち物リストや買い物リスト。</li><li>プロジェクトのREADMEにあるロードマップやToDoのセクション。</li><li>各手順のすぐ下にコマンドを書いたリリース前チェックリスト。</li></ul></section><section id="s9"><h2>ヒント：長いチェックリストを読みやすく保つ</h2><p>延々と続く1つのリストではなく、見出しの下にタスクをグループ分けしましょう。完了したセクションはファイルの末尾や別のドキュメントに移すとすっきりします。日付や担当者を書いた行が増えてきたら、<a href="/ja/guides/markdown-tables/">Markdownの表</a>のほうが向いているかもしれません。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/markdown-editor/icon.png" alt="Markdown Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/markdown-editor/">Markdown Editor: マークダウン</a></h2>
         <p>シンタックスハイライト、書式バー、ライブプレビューでMarkdownを快適に。本物の.mdファイル、フォルダ、PDF・HTML書き出しに対応。アカウント登録は不要です。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/markdown-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Markdownでチェックボックスを作るには？</summary><p>括弧付きのリスト項目を書きます。空のボックスは「- [ ] タスク」、チェック済みは「- [x] タスク」です。空の括弧の中のスペースと、括弧の後のスペースは必須です。</p></details><details><summary>チェックリストがボックスではなく[ ]のまま表示されるのはなぜ？</summary><p>レンダラーがGitHub Flavored Markdownに対応していないか、記法が少し間違っています。たとえばスペースのない「- []」、余分なスペースのある「[ x ]」、ハイフンの付け忘れなどです。</p></details><details><summary>GitHubのREADMEでチェックボックスにチェックを付けられますか？</summary><p>いいえ。リポジトリで表示する.mdファイルでは、ボックスは表示されますがクリックできません。ファイル内の[ ]を[x]に書き換えます。Issue、プルリクエスト、コメントではクリックできます。</p></details><details><summary>Markdownでタスクを入れ子にするには？</summary><p>サブタスクを親のテキストの位置に揃えてインデントします。「- [ ]」の下ならふつうは半角スペース2つです。親とサブタスクのチェックは別々に付けます。</p></details><details><summary>完了タスクはXとxのどちらが正しい？</summary><p>どちらも正しいです。GFMでは括弧の間の小文字のxも大文字のXも使えます。小文字を使う人が多数派です。</p></details><details><summary>iPhoneでチェックリストを作れますか？</summary><p>はい。Markdown Editorでは書式バーからワンタップでチェックリスト項目を挿入でき、プレビューにボックスが表示されます。リストは「ファイル」App内の普通の.mdファイルのままです。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Markdown Editor">
-    <img src="/assets/apps/markdown-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/markdown-editor/">Markdown Editor</a>
     <p>メモを書いてmdファイルをプレビュー</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/markdown-cheat-sheet/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdown記法チートシート：すべての書き方を一覧で</h3>
   <p>Markdownの書き方を一覧で。見出し、太字、斜体、リンク、画像、リスト、コード、引用に加え、GFMの表、タスクリスト、取り消し線まで。ブックマークしてコピーして使えます。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/markdown-on-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>iPhoneとiPadでMarkdownを書く</h3>
   <p>iPhoneとiPadでMarkdownを使う方法。「ファイル」Appの.mdファイルを開き、記号をすばやく入力し、ライブプレビューで確認してPDFやHTMLに書き出すまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/markdown-tables/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdownで表を作る方法</h3>
   <p>Markdownの表をかんたんに。縦棒と見出し行、コロンでの列の揃え、|のエスケープ、セル内の書式と改行、できないことまで、例を交えて解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/best-markdown-apps-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.png" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>iPhoneとiPadのおすすめMarkdownアプリを比較</h3>
   <p>Markdown EditorならiPhoneで.mdファイルをすぐに開いて編集でき、保管庫もアカウントも不要。Obsidian、iA Writer、Bear、Drafts、1Writerと比較します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener">
-  <img src="/assets/apps/markdown-editor/icon.png" alt="" width="40" height="40"><span><b>Markdown Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="40" height="40"><span><b>Markdown Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

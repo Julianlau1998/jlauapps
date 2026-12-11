@@ -38,7 +38,7 @@
   <nav>
     <a href="/es/#apps">Apps</a>
     <a href="/es/guias/">Guías</a>
-    <a href="/es/#contact">Contacto</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
     <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/pandas-on-ipad/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/pandas-auf-dem-ipad/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/pandas-ipad/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/pandas-ipad-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/pandas-on-ipad/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Guías sobre Python Editor</p>
     <h1>pandas en iPad y iPhone: análisis de datos con Python</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">Actualizado: diciembre 2026</time></p>
     <div class="guide-intro"><p>pandas es la biblioteca que usa casi todo el mundo para analizar datos en Python: tablas, filtros, sumas por grupo y gráficas rápidas. En un iPad no puedes instalarla con pip, pero sí puedes usarla en una app que ejecuta Python en el dispositivo y carga pandas por ti.</p><p>Esta guía explica cómo llega pandas a tu iPad o iPhone y luego recorre un pequeño análisis de un archivo de gastos: leerlo, echarle un vistazo, filtrar, agrupar, ordenar y dibujar una gráfica.</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="56" height="56">
       <div><p class="kicker">La app para esto</p><a class="name" href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Código offline, Jupyter e IA</p></div>
-      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
     </div>
-    <section><h2>Por qué no hay pip en el iPad y cómo llega pandas igualmente</h2><p>iOS y iPadOS no dejan que las apps instalen programas como hace pip en un ordenador. Por eso, las apps que ejecutan Python traen su propio intérprete y una colección fija de paquetes compilados para él.</p><p><a class="app-mention" href="/es/python-editor/">Python Editor</a> ejecuta Python 3 en el dispositivo con Pyodide. numpy y matplotlib vienen incluidos y funcionan sin conexión. pandas, scipy, sympy y el resto de paquetes de la colección de Pyodide se descargan automáticamente la primera vez que un programa los importa y luego se guardan en el dispositivo. Así que necesitas conexión a internet una vez, y después pandas también funciona sin conexión. No todos los paquetes de PyPI están en esa colección, y no hay pip para añadir otros.</p></section><section><h2>Pon un archivo CSV junto a tu script</h2><p>En Python Editor cada carpeta es un proyecto, y un programa se ejecuta en la carpeta de su archivo. Crea un proyecto con dos archivos: analysis.py para el código y expenses.csv con este contenido. También puedes abrir una carpeta de la app Archivos o de iCloud Drive justo donde está.</p><pre><code>date,category,amount
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#por-que-no-hay-pip-en-el-ipad-y-como-llega-pandas-igualmente">Por qué no hay pip en el iPad y cómo llega pandas igualmente</a></li><li><a href="#pon-un-archivo-csv-junto-a-tu-script">Pon un archivo CSV junto a tu script</a></li><li><a href="#lee-y-revisa-los-datos">Lee y revisa los datos</a></li><li><a href="#filtrar-y-ordenar">Filtrar y ordenar</a></li><li><a href="#agrupar-y-resumir">Agrupar y resumir</a></li><li><a href="#dibuja-una-grafica-con-matplotlib">Dibuja una gráfica con matplotlib</a></li><li><a href="#guardar-resultados">Guardar resultados</a></li><li><a href="#pandas-en-un-notebook-de-jupyter">pandas en un notebook de Jupyter</a></li><li><a href="#los-comandos-que-mas-vas-a-usar">Los comandos que más vas a usar</a></li></ol></details>
+    <section id="por-que-no-hay-pip-en-el-ipad-y-como-llega-pandas-igualmente"><h2>Por qué no hay pip en el iPad y cómo llega pandas igualmente</h2><p>iOS y iPadOS no dejan que las apps instalen programas como hace pip en un ordenador. Por eso, las apps que ejecutan Python traen su propio intérprete y una colección fija de paquetes compilados para él.</p><p><a class="app-mention" href="/es/python-editor/">Python Editor</a> ejecuta Python 3 en el dispositivo con Pyodide. numpy y matplotlib vienen incluidos y funcionan sin conexión. pandas, scipy, sympy y el resto de paquetes de la colección de Pyodide se descargan automáticamente la primera vez que un programa los importa y luego se guardan en el dispositivo. Así que necesitas conexión a internet una vez, y después pandas también funciona sin conexión. No todos los paquetes de PyPI están en esa colección, y no hay pip para añadir otros.</p></section><section id="pon-un-archivo-csv-junto-a-tu-script"><h2>Pon un archivo CSV junto a tu script</h2><p>En Python Editor cada carpeta es un proyecto, y un programa se ejecuta en la carpeta de su archivo. Crea un proyecto con dos archivos: analysis.py para el código y expenses.csv con este contenido. También puedes abrir una carpeta de la app Archivos o de iCloud Drive justo donde está.</p><pre><code>date,category,amount
 2026-11-02,Supermercado,54.20
 2026-11-03,Transporte,12.50
 2026-11-05,Restaurantes,28.90
@@ -64,7 +66,7 @@
 2026-11-18,Supermercado,47.30
 2026-11-21,Restaurantes,35.40
 2026-11-25,Libros,24.00
-2026-11-28,Supermercado,58.10</code></pre></section><section><h2>Lee y revisa los datos</h2><p>read_csv convierte el archivo en un DataFrame, la tabla de pandas. parse_dates hace que la columna date contenga fechas de verdad en lugar de texto. Antes de analizar nada, echa un vistazo: head() muestra las primeras filas, info() las columnas y sus tipos, describe() unas estadísticas rápidas de los números.</p><pre><code>import pandas as pd
+2026-11-28,Supermercado,58.10</code></pre></section><section id="lee-y-revisa-los-datos"><h2>Lee y revisa los datos</h2><p>read_csv convierte el archivo en un DataFrame, la tabla de pandas. parse_dates hace que la columna date contenga fechas de verdad en lugar de texto. Antes de analizar nada, echa un vistazo: head() muestra las primeras filas, info() las columnas y sus tipos, describe() unas estadísticas rápidas de los números.</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
 
@@ -72,7 +74,7 @@ print(df.head())
 print()
 df.info()
 print()
-print(df.describe())</code></pre><ul><li>La primera ejecución con pandas indica que el paquete se está cargando; las siguientes arrancan al momento.</li><li>info() imprime por sí sola, así que no necesita print().</li><li>describe() muestra el recuento, la media, la desviación típica, el mínimo, los cuartiles y el máximo de la columna amount.</li></ul></section><section><h2>Filtrar y ordenar</h2><p>Una condición entre corchetes deja solo las filas en las que se cumple. Combina condiciones con &amp; (y) o | (o), cada una entre paréntesis. sort_values ordena por una columna.</p><pre><code>import pandas as pd
+print(df.describe())</code></pre><ul><li>La primera ejecución con pandas indica que el paquete se está cargando; las siguientes arrancan al momento.</li><li>info() imprime por sí sola, así que no necesita print().</li><li>describe() muestra el recuento, la media, la desviación típica, el mínimo, los cuartiles y el máximo de la columna amount.</li></ul></section><section id="filtrar-y-ordenar"><h2>Filtrar y ordenar</h2><p>Una condición entre corchetes deja solo las filas en las que se cumple. Combina condiciones con &amp; (y) o | (o), cada una entre paréntesis. sort_values ordena por una columna.</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
 
@@ -82,7 +84,7 @@ print(groceries)
 big = df[(df[&quot;amount&quot;] &gt; 30) &amp; (df[&quot;date&quot;].dt.day &gt; 15)]
 print(big)
 
-print(df.sort_values(&quot;amount&quot;, ascending=False).head(3))</code></pre></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section><h2>Agrupar y resumir</h2><p>groupby es donde pandas te ahorra más trabajo: una sola línea te da el total, la media o el recuento por categoría. agg calcula varios valores a la vez.</p><pre><code>import pandas as pd
+print(df.sort_values(&quot;amount&quot;, ascending=False).head(3))</code></pre></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section id="agrupar-y-resumir"><h2>Agrupar y resumir</h2><p>groupby es donde pandas te ahorra más trabajo: una sola línea te da el total, la media o el recuento por categoría. agg calcula varios valores a la vez.</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
 
@@ -93,7 +95,7 @@ summary = df.groupby(&quot;category&quot;)[&quot;amount&quot;].agg([&quot;count&
 print(summary.round(2))
 
 print(&quot;Total:&quot;, round(df[&quot;amount&quot;].sum(), 2))
-print(&quot;Parte del supermercado:&quot;, f&quot;{totals[&#x27;Supermercado&#x27;] / totals.sum():.0%}&quot;)</code></pre></section><section><h2>Dibuja una gráfica con matplotlib</h2><p>pandas dibuja con matplotlib, que viene incluido en Python Editor. plt.show() coloca la gráfica como imagen en la consola, y las gráficas que no has mostrado de forma explícita aparecen al final de la ejecución. Tienes más tipos de gráficas en la guía de <a href="/es/guias/matplotlib-iphone/">matplotlib en el iPhone</a>.</p><pre><code>import pandas as pd
+print(&quot;Parte del supermercado:&quot;, f&quot;{totals[&#x27;Supermercado&#x27;] / totals.sum():.0%}&quot;)</code></pre></section><section id="dibuja-una-grafica-con-matplotlib"><h2>Dibuja una gráfica con matplotlib</h2><p>pandas dibuja con matplotlib, que viene incluido en Python Editor. plt.show() coloca la gráfica como imagen en la consola, y las gráficas que no has mostrado de forma explícita aparecen al final de la ejecución. Tienes más tipos de gráficas en la guía de <a href="/es/guias/matplotlib-iphone/">matplotlib en el iPhone</a>.</p><pre><code>import pandas as pd
 import matplotlib.pyplot as plt
 
 df = pd.read_csv(&quot;expenses.csv&quot;, parse_dates=[&quot;date&quot;])
@@ -103,56 +105,57 @@ totals.plot(kind=&quot;barh&quot;, color=&quot;#C2410C&quot;)
 plt.title(&quot;Gastos de noviembre&quot;)
 plt.xlabel(&quot;Euros&quot;)
 plt.tight_layout()
-plt.show()</code></pre></section><section><h2>Guardar resultados</h2><p>En un ordenador escribirías el resultado con df.to_csv(&quot;result.csv&quot;). En Python Editor eso funciona sin error, pero el archivo solo existe en memoria mientras se ejecuta el programa. No se guarda en la carpeta de tu proyecto. Para conservar un resultado, imprímelo como CSV y cópialo de la consola a un archivo nuevo:</p><pre><code>import pandas as pd
+plt.show()</code></pre></section><section id="guardar-resultados"><h2>Guardar resultados</h2><p>En un ordenador escribirías el resultado con df.to_csv(&quot;result.csv&quot;). En Python Editor eso funciona sin error, pero el archivo solo existe en memoria mientras se ejecuta el programa. No se guarda en la carpeta de tu proyecto. Para conservar un resultado, imprímelo como CSV y cópialo de la consola a un archivo nuevo:</p><pre><code>import pandas as pd
 
 df = pd.read_csv(&quot;expenses.csv&quot;)
 totals = df.groupby(&quot;category&quot;, as_index=False)[&quot;amount&quot;].sum().round(2)
 
-print(totals.to_csv(index=False))</code></pre></section><section><h2>pandas en un notebook de Jupyter</h2><p>El análisis de datos suele hacerse paso a paso: cargas una vez y luego pruebas una pregunta tras otra. En un notebook, las celdas se ejecutan una a una y comparten sus variables, así que los datos siguen cargados entre una y otra. Python Editor abre y escribe archivos .ipynb; allí los DataFrames se muestran como tablas de texto plano, no como tablas HTML con formato como en Jupyter en un ordenador. Más en la guía de <a href="/es/guias/jupyter-notebook-ipad/">notebooks de Jupyter en el iPad</a>.</p></section><section><h2>Los comandos que más vas a usar</h2><p>Un resumen breve para tener a mano. Para leer otros formatos como JSON, mira <a href="/es/guias/python-leer-csv-json/">leer archivos CSV y JSON en Python</a>.</p><div class="table-wrap"><table><thead><tr><th>Comando</th><th>Qué hace</th></tr></thead><tbody><tr><td>pd.read_csv(&quot;file.csv&quot;)</td><td>Lee un archivo CSV en un DataFrame</td></tr><tr><td>df.head(n)</td><td>Muestra las primeras n filas (5 por defecto)</td></tr><tr><td>df.info()</td><td>Lista columnas, tipos y valores que faltan</td></tr><tr><td>df.describe()</td><td>Estadísticas de las columnas numéricas</td></tr><tr><td>df[df[&quot;col&quot;] &gt; 10]</td><td>Deja solo las filas que cumplen la condición</td></tr><tr><td>df.sort_values(&quot;col&quot;)</td><td>Ordena por una columna</td></tr><tr><td>df.groupby(&quot;col&quot;)[&quot;x&quot;].sum()</td><td>Total de x por cada valor de col</td></tr><tr><td>df[&quot;col&quot;].value_counts()</td><td>Cuántas veces aparece cada valor</td></tr></tbody></table></div></section>
+print(totals.to_csv(index=False))</code></pre></section><section id="pandas-en-un-notebook-de-jupyter"><h2>pandas en un notebook de Jupyter</h2><p>El análisis de datos suele hacerse paso a paso: cargas una vez y luego pruebas una pregunta tras otra. En un notebook, las celdas se ejecutan una a una y comparten sus variables, así que los datos siguen cargados entre una y otra. Python Editor abre y escribe archivos .ipynb; allí los DataFrames se muestran como tablas de texto plano, no como tablas HTML con formato como en Jupyter en un ordenador. Más en la guía de <a href="/es/guias/jupyter-notebook-ipad/">notebooks de Jupyter en el iPad</a>.</p></section><section id="los-comandos-que-mas-vas-a-usar"><h2>Los comandos que más vas a usar</h2><p>Un resumen breve para tener a mano. Para leer otros formatos como JSON, mira <a href="/es/guias/python-leer-csv-json/">leer archivos CSV y JSON en Python</a>.</p><div class="table-wrap"><table><thead><tr><th>Comando</th><th>Qué hace</th></tr></thead><tbody><tr><td>pd.read_csv(&quot;file.csv&quot;)</td><td>Lee un archivo CSV en un DataFrame</td></tr><tr><td>df.head(n)</td><td>Muestra las primeras n filas (5 por defecto)</td></tr><tr><td>df.info()</td><td>Lista columnas, tipos y valores que faltan</td></tr><tr><td>df.describe()</td><td>Estadísticas de las columnas numéricas</td></tr><tr><td>df[df[&quot;col&quot;] &gt; 10]</td><td>Deja solo las filas que cumplen la condición</td></tr><tr><td>df.sort_values(&quot;col&quot;)</td><td>Ordena por una columna</td></tr><tr><td>df.groupby(&quot;col&quot;)[&quot;x&quot;].sum()</td><td>Total de x por cada valor de col</td></tr><tr><td>df[&quot;col&quot;].value_counts()</td><td>Cuántas veces aparece cada valor</td></tr></tbody></table></div></section>
     <aside class="guide-app">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">La app para esto</p>
         <h2><a href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
         <p>Nuevo: Python Editor AI explica errores y corrige tu código, además de Git y GitHub. Python 3 sin conexión con numpy, matplotlib, turtle y Jupyter.</p>
-        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
         <a class="text-link" href="/es/python-editor/">Más información →</a>
       </div>
     </aside>
     <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Puedo usar pandas en el iPad?</summary><p>Sí. En Python Editor, pandas se descarga la primera vez que tu programa lo importa y luego se guarda en el dispositivo. A partir de ahí lo usas como en un ordenador, también sin conexión.</p></details><details><summary>¿Puedo instalar paquetes con pip en el iPad o el iPhone?</summary><p>No. Las apps de iPadOS no pueden ejecutar pip. Python Editor carga en su lugar los paquetes de la colección de Pyodide (por ejemplo pandas, scipy y sympy) automáticamente con el primer import. Los paquetes que no están en esa colección no están disponibles.</p></details><details><summary>¿Necesito internet para usar pandas?</summary><p>Solo una vez, cuando pandas se descarga con su primer import. numpy y matplotlib vienen incluidos y funcionan sin conexión desde el principio.</p></details><details><summary>¿Por qué el archivo de df.to_csv no aparece en el proyecto?</summary><p>Los archivos que escribe un programa en Python Editor se quedan en memoria durante la ejecución y no se guardan en la carpeta. Imprime el resultado con print(df.to_csv(index=False)) y cópialo a un archivo.</p></details><details><summary>¿pandas es gratis en Python Editor?</summary><p>Sí. Ejecutar Python, paquetes como pandas, notebooks y proyectos es gratis. Pro es una suscripción para extras como el asistente de IA y la sincronización con iCloud.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Python Editor">
-    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/es/python-editor/">Python Editor</a>
     <p>Código offline, Jupyter e IA</p>
-    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
     <span class="fine">Gratis en el App Store</span>
   </aside>
   </div>
   <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/matplotlib-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>matplotlib en iPhone y iPad: cómo hacer gráficas con Python</h3>
   <p>Crea gráficas con matplotlib en iPhone y iPad: líneas, barras, dispersión, histogramas, sectores y subplots con etiquetas, leyendas y colores, sin conexión.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/python-leer-csv-json/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Cómo leer archivos CSV y JSON en Python</h3>
   <p>Lee archivos CSV y JSON en Python: csv.reader, DictReader, json.load, CSV de Excel en español con punto y coma, medias y pandas. También en iPhone y iPad.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/jupyter-notebook-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Jupyter Notebook en el iPad: abrir y ejecutar archivos .ipynb</h3>
   <p>Sí, puedes usar notebooks de Jupyter en el iPad: abre archivos .ipynb, ejecuta celdas de código y Markdown y crea gráficas con matplotlib, sin conexión.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/ejecutar-python-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Cómo ejecutar Python en iPhone y iPad (sin conexión)</h3>
   <p>Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.</p>
   <span class="more-link">Leer la guía →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/es/app/id6450125642" rel="noopener">
-  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

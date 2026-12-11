@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/connect-postgresql-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/postgresql-iphone-verbinden/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/conectar-postgresql-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/connexion-postgresql-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/connect-postgresql-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">DB Editorのガイド</p>
     <h1>iPhoneからPostgreSQLデータベースに接続する方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-11">更新：2026年12月</time></p>
     <div class="guide-intro"><p>iPhoneからPostgreSQLに接続するには、Postgresクライアントアプリと5つの値が必要です。ホスト、ポート（通常は5432）、データベース名、ユーザー名、パスワードで、postgresql://user:password@host:5432/database?sslmode=require のように1つのURLにまとめられていることもよくあります。サーバーはインターネットから到達できる必要があるため、ファイアウォールや許可リストでスマートフォンからの接続を許可し、接続にはTLSを使いましょう。</p><p><a class="app-mention" href="/ja/dbeditor/">DB Editor</a>: SQLデータベースなら、URLをまるごと貼り付けるだけで接続でき、Neon、AWS RDS、Supabase、PlanetScale、Railway、DigitalOcean用のテンプレートもあります。このガイドでは、URLの構成、sslmodeの値、Neon・RDS・自前サーバーでファイアウォールに何を開けるか、よくあるエラーメッセージの意味を説明します（2026年12月時点）。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="56" height="56">
+      <img src="/assets/apps/dbeditor/icon.webp" alt="DB Editor app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/dbeditor/">DB Editor: SQLデータベース</a><p>PostgreSQL, MySQL &amp; SQLite</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>PostgreSQLの接続URL</h2><p>PostgreSQLのクライアントライブラリでは、URLを postgresql://[user[:password]@][host][:port][/dbname][?param=value&amp;…] と定義しています。postgres:// でも構いません。パスワードに @、:、/ などの文字が含まれる場合はパーセントエンコードが必要です。方法は<a href="/ja/guides/database-connection-string/">データベースの接続文字列</a>のガイドで紹介しています。代表的な例は次のとおりです。</p><pre><code>postgresql://user:password@host:5432/database?sslmode=require
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#postgresqlurl">PostgreSQLの接続URL</a></li><li><a href="#sslmode">sslmode：どの値を使うか</a></li><li><a href="#verify-full">verify-fullに必要な証明書</a></li><li><a href="#neon">Neon</a></li><li><a href="#aws-rds">AWS RDS</a></li><li><a href="#s6">自前のサーバー</a></li><li><a href="#s7">よくあるエラーとその意味</a></li><li><a href="#db-editor">DB Editorで接続する</a></li></ol></details>
+    <section id="postgresqlurl"><h2>PostgreSQLの接続URL</h2><p>PostgreSQLのクライアントライブラリでは、URLを postgresql://[user[:password]@][host][:port][/dbname][?param=value&amp;…] と定義しています。postgres:// でも構いません。パスワードに @、:、/ などの文字が含まれる場合はパーセントエンコードが必要です。方法は<a href="/ja/guides/database-connection-string/">データベースの接続文字列</a>のガイドで紹介しています。代表的な例は次のとおりです。</p><pre><code>postgresql://user:password@host:5432/database?sslmode=require
 
 # Neon（プーリングあり）
 postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require&amp;channel_binding=require
@@ -63,57 +65,58 @@ postgresql://alex:AbC123dEf@ep-cool-darkness-a1b2c3d4-pooler.us-east-2.aws.neon.
 postgresql://postgres:secret@mydb.abc123xyz.eu-central-1.rds.amazonaws.com:5432/postgres?sslmode=require
 
 # 自前のサーバー
-postgresql://app:secret@db.example.com:5432/shop?sslmode=require</code></pre></section><section><h2>sslmode：どの値を使うか</h2><p>sslmodeは、接続を暗号化するか、サーバー証明書を検証するかを決めます。libpqの既定値はpreferで、TLSを試しますが、使えなければ何も知らせずに暗号化なしの接続に切り替わります。インターネット経由ではrequire以上を使いましょう。</p><div class="table-wrap"><table><thead><tr><th>sslmode</th><th>暗号化</th><th>証明書の検証</th><th>用途</th></tr></thead><tbody><tr><td><code>disable</code></td><td>なし</td><td>なし</td><td>ローカルでのテストのみ</td></tr><tr><td><code>prefer</code></td><td>サーバーが対応していれば</td><td>なし</td><td>インターネット経由では避ける</td></tr><tr><td><code>require</code></td><td>あり</td><td>なし</td><td>一般的な最低ライン</td></tr><tr><td><code>verify-ca</code></td><td>あり</td><td>発行元のみ</td><td>ホスト名が一致しない場合</td></tr><tr><td><code>verify-full</code></td><td>あり</td><td>発行元とホスト名</td><td>最も安全</td></tr></tbody></table></div></section><section><h2>verify-fullに必要な証明書</h2><p>検証するには、サーバー証明書に署名した認証局（CA）の証明書がクライアント側に必要です。Neonは一般に信頼された証明書を使っています。AWS RDSとSupabaseは独自のCAを使っているため、RDSではAWSからグローバル証明書バンドルを、Supabaseではプロジェクトのデータベース設定から証明書をダウンロードします。DB Editorでは、sslmode=requireのURLを貼り付けると「暗号化のみ」、verify-caまたはverify-fullなら「証明書を検証」が選ばれます。独自CAを使うサービス向けに、PEM形式のルート証明書を貼り付けることもできます。</p></section><section><h2>Neon</h2><p>Neonのコンソールで「Connect」をクリックし、ブランチ、データベース、ロールを選んで接続文字列をコピーします。ホストはep-で始まり、コネクションプーリングが有効なら-poolerが含まれます。クライアントアプリではそのままで問題ありません。Neonはすべての接続でTLSを必須としており、接続文字列にはsslmode=requireとchannel_binding=requireが含まれているので、そのまま貼り付けてください。既定では（無料プランでは常に）、コンピュートは5分間操作がないと休止し、次のクエリで数百ミリ秒以内に再開します。そのため、しばらく間が空いた後の最初の接続は少し時間がかかることがあります。</p></section><a class="guide-strip" href="/ja/dbeditor/"><img src="/assets/apps/dbeditor/icon.png" alt="" width="32" height="32" loading="lazy"><span>DB Editorならもっと簡単</span><b>詳しく見る →</b></a><section><h2>AWS RDS</h2><p>エンドポイントとポートはインスタンスの「接続とセキュリティ」タブに、マスターユーザー名は「設定」にあります。スマートフォンから接続するには2つの条件が必要です。インスタンスが「パブリックアクセス可能」に設定されていること、そしてセキュリティグループにあなたのIPアドレスからポート5432へのインバウンドルールがあることです。スマートフォンのアドレスはWi-Fiとモバイル回線で変わるため、1つのIPに対するルールはすぐに使えなくなります。VPC内のサーバーを経由するSSHトンネルのほうが安定します。RDS for PostgreSQL 15以降ではrds.force_sslが既定でオンになっているため、暗号化されていない接続は拒否されます。</p></section><section><h2>自前のサーバー</h2><p>PostgreSQLをインストールした直後は、たいていlocalhostでしか待ち受けていません。接続できるかどうかは3か所で決まります。postgresql.confのlisten_addresses、pg_hba.confの該当する行、そしてポート5432を許可する必要があるファイアウォールです。listen_addressesやsslを変更したらPostgreSQLを再起動します。pg_hba.confの変更ならリロードで十分です。</p><pre><code># postgresql.conf
+postgresql://app:secret@db.example.com:5432/shop?sslmode=require</code></pre></section><section id="sslmode"><h2>sslmode：どの値を使うか</h2><p>sslmodeは、接続を暗号化するか、サーバー証明書を検証するかを決めます。libpqの既定値はpreferで、TLSを試しますが、使えなければ何も知らせずに暗号化なしの接続に切り替わります。インターネット経由ではrequire以上を使いましょう。</p><div class="table-wrap"><table><thead><tr><th>sslmode</th><th>暗号化</th><th>証明書の検証</th><th>用途</th></tr></thead><tbody><tr><td><code>disable</code></td><td>なし</td><td>なし</td><td>ローカルでのテストのみ</td></tr><tr><td><code>prefer</code></td><td>サーバーが対応していれば</td><td>なし</td><td>インターネット経由では避ける</td></tr><tr><td><code>require</code></td><td>あり</td><td>なし</td><td>一般的な最低ライン</td></tr><tr><td><code>verify-ca</code></td><td>あり</td><td>発行元のみ</td><td>ホスト名が一致しない場合</td></tr><tr><td><code>verify-full</code></td><td>あり</td><td>発行元とホスト名</td><td>最も安全</td></tr></tbody></table></div></section><section id="verify-full"><h2>verify-fullに必要な証明書</h2><p>検証するには、サーバー証明書に署名した認証局（CA）の証明書がクライアント側に必要です。Neonは一般に信頼された証明書を使っています。AWS RDSとSupabaseは独自のCAを使っているため、RDSではAWSからグローバル証明書バンドルを、Supabaseではプロジェクトのデータベース設定から証明書をダウンロードします。DB Editorでは、sslmode=requireのURLを貼り付けると「暗号化のみ」、verify-caまたはverify-fullなら「証明書を検証」が選ばれます。独自CAを使うサービス向けに、PEM形式のルート証明書を貼り付けることもできます。</p></section><section id="neon"><h2>Neon</h2><p>Neonのコンソールで「Connect」をクリックし、ブランチ、データベース、ロールを選んで接続文字列をコピーします。ホストはep-で始まり、コネクションプーリングが有効なら-poolerが含まれます。クライアントアプリではそのままで問題ありません。Neonはすべての接続でTLSを必須としており、接続文字列にはsslmode=requireとchannel_binding=requireが含まれているので、そのまま貼り付けてください。既定では（無料プランでは常に）、コンピュートは5分間操作がないと休止し、次のクエリで数百ミリ秒以内に再開します。そのため、しばらく間が空いた後の最初の接続は少し時間がかかることがあります。</p></section><a class="guide-strip" href="/ja/dbeditor/"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>DB Editorならもっと簡単</span><b>詳しく見る →</b></a><section id="aws-rds"><h2>AWS RDS</h2><p>エンドポイントとポートはインスタンスの「接続とセキュリティ」タブに、マスターユーザー名は「設定」にあります。スマートフォンから接続するには2つの条件が必要です。インスタンスが「パブリックアクセス可能」に設定されていること、そしてセキュリティグループにあなたのIPアドレスからポート5432へのインバウンドルールがあることです。スマートフォンのアドレスはWi-Fiとモバイル回線で変わるため、1つのIPに対するルールはすぐに使えなくなります。VPC内のサーバーを経由するSSHトンネルのほうが安定します。RDS for PostgreSQL 15以降ではrds.force_sslが既定でオンになっているため、暗号化されていない接続は拒否されます。</p></section><section id="s6"><h2>自前のサーバー</h2><p>PostgreSQLをインストールした直後は、たいていlocalhostでしか待ち受けていません。接続できるかどうかは3か所で決まります。postgresql.confのlisten_addresses、pg_hba.confの該当する行、そしてポート5432を許可する必要があるファイアウォールです。listen_addressesやsslを変更したらPostgreSQLを再起動します。pg_hba.confの変更ならリロードで十分です。</p><pre><code># postgresql.conf
 listen_addresses = &#x27;*&#x27;
 ssl = on
 
 # pg_hba.conf: TLSのみ、このアドレスのみ、パスワードはSCRAM
 # TYPE    DATABASE  USER  ADDRESS          METHOD
-hostssl   shop      app   203.0.113.7/32   scram-sha-256</code></pre><ul><li>アドレスはできるだけ狭く指定しましょう。0.0.0.0/0にするとポートがインターネット全体に開きます。</li><li>さらに安全なのは、Postgresはlocalhostのままにして<a href="/ja/guides/ssh-tunnel-database/">SSHトンネル</a>経由で接続する方法です。開けるのはポート22だけで済みます。</li></ul></section><section><h2>よくあるエラーとその意味</h2><div class="table-wrap"><table><thead><tr><th>メッセージ</th><th>よくある原因</th><th>対処法</th></tr></thead><tbody><tr><td>could not translate host name</td><td>ホスト名の入力ミス、またはDNSが使えない</td><td>ホスト名をもう一度コピーし、ネットワークを確認する</td></tr><tr><td>Connection refused</td><td>そのポートで何も待ち受けていない</td><td>ポート、listen_addresses、サーバーが起動しているかを確認する</td></tr><tr><td>timeout</td><td>ファイアウォールやセキュリティグループが通信を破棄している</td><td>自分のIPを許可するか、SSHトンネルを使う</td></tr><tr><td>no pg_hba.conf entry for host … SSL off</td><td>TLSがオフだが、サーバーはTLSを必須にしている</td><td>sslmode=requireを設定する</td></tr><tr><td>no pg_hba.conf entry for host …</td><td>IP、ユーザー、データベースのいずれかが許可されていない</td><td>hostsslの行を追加してリロードする</td></tr><tr><td>password authentication failed for user</td><td>ユーザー名かパスワードが違う</td><td>両方を確認し、特殊文字はパーセントエンコードする</td></tr><tr><td>database … does not exist</td><td>データベース名が違う</td><td>サービスが示す名前を使う（例：neondb、postgres）</td></tr><tr><td>too many clients already</td><td>接続数の上限に達している</td><td>サービスのプーラーを使う</td></tr></tbody></table></div></section><section><h2>DB Editorで接続する</h2><p>新しい接続を作成し、クラウドのテンプレートを選ぶか「URLから接続」を選んで接続文字列を貼り付けます。DB Editorがホスト、ポート、ユーザー、パスワード、データベース、sslmodeを読み取り、パスワードはキーチェーンに保存されます。保存先はiCloudキーチェーン、このデバイスのみ、接続のたびにFace IDの中から選べます。本番データベースには環境として「本番」を設定すると、DB Editorが赤い枠付きの読み取り専用で開きます。「接続をテスト」をタップすれば、問題があるときにわかりやすいメッセージが表示されます。</p><p>接続できたら、テーブルの閲覧、入力候補と実行計画付きのSQL実行、生成されるSQLをプレビューしながらの行の編集、ER図の確認ができます。鍵認証のSSHトンネル、接続数の無制限、iCloud同期はDB Editor Proに含まれます。Supabaseをお使いなら、プーラーの詳細は<a href="/ja/guides/supabase-on-iphone/">Supabaseのガイド</a>をご覧ください。アプリを比べたいときは<a href="/ja/guides/best-sql-client-iphone/">SQLクライアントの比較</a>へどうぞ。</p></section>
+hostssl   shop      app   203.0.113.7/32   scram-sha-256</code></pre><ul><li>アドレスはできるだけ狭く指定しましょう。0.0.0.0/0にするとポートがインターネット全体に開きます。</li><li>さらに安全なのは、Postgresはlocalhostのままにして<a href="/ja/guides/ssh-tunnel-database/">SSHトンネル</a>経由で接続する方法です。開けるのはポート22だけで済みます。</li></ul></section><section id="s7"><h2>よくあるエラーとその意味</h2><div class="table-wrap"><table><thead><tr><th>メッセージ</th><th>よくある原因</th><th>対処法</th></tr></thead><tbody><tr><td>could not translate host name</td><td>ホスト名の入力ミス、またはDNSが使えない</td><td>ホスト名をもう一度コピーし、ネットワークを確認する</td></tr><tr><td>Connection refused</td><td>そのポートで何も待ち受けていない</td><td>ポート、listen_addresses、サーバーが起動しているかを確認する</td></tr><tr><td>timeout</td><td>ファイアウォールやセキュリティグループが通信を破棄している</td><td>自分のIPを許可するか、SSHトンネルを使う</td></tr><tr><td>no pg_hba.conf entry for host … SSL off</td><td>TLSがオフだが、サーバーはTLSを必須にしている</td><td>sslmode=requireを設定する</td></tr><tr><td>no pg_hba.conf entry for host …</td><td>IP、ユーザー、データベースのいずれかが許可されていない</td><td>hostsslの行を追加してリロードする</td></tr><tr><td>password authentication failed for user</td><td>ユーザー名かパスワードが違う</td><td>両方を確認し、特殊文字はパーセントエンコードする</td></tr><tr><td>database … does not exist</td><td>データベース名が違う</td><td>サービスが示す名前を使う（例：neondb、postgres）</td></tr><tr><td>too many clients already</td><td>接続数の上限に達している</td><td>サービスのプーラーを使う</td></tr></tbody></table></div></section><section id="db-editor"><h2>DB Editorで接続する</h2><p>新しい接続を作成し、クラウドのテンプレートを選ぶか「URLから接続」を選んで接続文字列を貼り付けます。DB Editorがホスト、ポート、ユーザー、パスワード、データベース、sslmodeを読み取り、パスワードはキーチェーンに保存されます。保存先はiCloudキーチェーン、このデバイスのみ、接続のたびにFace IDの中から選べます。本番データベースには環境として「本番」を設定すると、DB Editorが赤い枠付きの読み取り専用で開きます。「接続をテスト」をタップすれば、問題があるときにわかりやすいメッセージが表示されます。</p><p>接続できたら、テーブルの閲覧、入力候補と実行計画付きのSQL実行、生成されるSQLをプレビューしながらの行の編集、ER図の確認ができます。鍵認証のSSHトンネル、接続数の無制限、iCloud同期はDB Editor Proに含まれます。Supabaseをお使いなら、プーラーの詳細は<a href="/ja/guides/supabase-on-iphone/">Supabaseのガイド</a>をご覧ください。アプリを比べたいときは<a href="/ja/guides/best-sql-client-iphone/">SQLクライアントの比較</a>へどうぞ。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/dbeditor/icon.png" alt="DB Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/dbeditor/icon.webp" alt="DB Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/dbeditor/">DB Editor: SQLデータベース</a></h2>
         <p>データベースをポケットに。テーブルの閲覧と編集、SQLの実行、ER図、グラフ、ウィジェット。Supabase、Neon、AWS RDSなどに対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/dbeditor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPhoneからPostgreSQLに接続するには？</summary><p>DB EditorのようなPostgresクライアントをインストールし、接続URL（postgresql://user:password@host:5432/database?sslmode=require）を貼り付けるか各項目を入力します。サーバーのファイアウォールがスマートフォンからの接続を許可していることも確認してください。</p></details><details><summary>PostgreSQLの標準ポートは？</summary><p>5432です。DigitalOceanの25060やRailwayの独自のプロキシポートのように別のポートを使うサービスもあるので、ポートはサービスの画面からコピーしましょう。</p></details><details><summary>sslmodeはどれを使えばいいですか？</summary><p>最低でもrequireを使い、接続を暗号化しましょう。verify-fullは証明書とホスト名も検証します。AWS RDSやSupabaseでは、そのためにそれぞれのCA証明書が必要です。</p></details><details><summary>接続がタイムアウトするのはなぜですか？</summary><p>タイムアウトは、ほとんどの場合ファイアウォールやセキュリティグループが通信を破棄していることが原因です。現在のIPアドレスを許可するか、SSHトンネル経由で接続してください。</p></details><details><summary>「no pg_hba.conf entry for host」とはどういう意味ですか？</summary><p>あなたのアドレス、ユーザー、データベースの組み合わせを許可するルールがサーバーにないという意味です。メッセージの最後が「SSL off」なら、サーバーはTLSを必須にしているので、sslmode=requireを設定します。そうでなければ、pg_hba.confに該当するhostsslの行を追加してください。</p></details><details><summary>iPhoneからNeonを使えますか？</summary><p>使えます。Neonの「Connect」ダイアログから接続文字列をコピーし、DB Editorに貼り付けます。数分間アイドル状態が続くとコンピュートが休止するため、最初のクエリは少し時間がかかることがあります。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="DB Editor">
-    <img src="/assets/apps/dbeditor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/dbeditor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/dbeditor/">DB Editor</a>
     <p>PostgreSQL, MySQL &amp; SQLite</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/supabase-on-iphone/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>iPhone、iPad、MacからSupabaseのデータベースを管理する方法</h3>
   <p>iPhone・iPad・MacからSupabaseのPostgresデータベースに接続する方法。接続文字列の場所、ダイレクト接続とプーラーの違い、SSL、読み取り専用アクセスを解説。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/database-connection-string/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>データベースの接続文字列：URLの組み立て方</h3>
   <p>データベース接続文字列をわかりやすく解説。PostgreSQL・MySQL・SQLiteのURL形式、特殊文字を含むパスワードのURLエンコード、パラメータと例を紹介します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/mysql-client-iphone/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>iPhoneでMySQLとMariaDBを使う：接続、暗号化、エラー対処</h3>
   <p>iPhone・iPadでMySQLやMariaDBを使う方法。PlanetScale、AWS RDS、DigitalOceanへの接続、ssl-modeでのTLS設定、よくあるエラーの対処法を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/best-sql-client-iphone/" style="--accent:#3b82f6">
-  <span class="genre"><img src="/assets/apps/dbeditor/icon.png" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
   <h3>iPhoneに合うSQLクライアントはどれ？ 8つのアプリを比較</h3>
   <p>iPhone・iPadで使えるSQLクライアントアプリ8本を比較。DB Editor、TablePlus、SQLPro Studioなど、対応データベース、SSH、無料版の範囲をまとめました。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6842928753" rel="noopener">
-  <img src="/assets/apps/dbeditor/icon.png" alt="" width="40" height="40"><span><b>DB Editor</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/dbeditor/icon.webp" alt="" width="40" height="40"><span><b>DB Editor</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

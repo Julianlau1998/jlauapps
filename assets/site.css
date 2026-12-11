@@ -468,6 +468,8 @@ h1, h2, h3, .lead { text-wrap: balance; }
 .contact-text p { color: var(--muted); }
 .contact .mail a { color: color-mix(in srgb, var(--accent) 50%, white); font-weight: 600; }
 .contact .sent { color: #7ee2a8; font-weight: 600; }
+.contact .send-error { color: #ff9a8a; font-weight: 600; }
+.contact-form button:disabled { opacity: .6; cursor: wait; }
 .contact form { display: grid; gap: 16px; }
 .contact label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); font-weight: 600; }
 .contact input, .contact textarea {
@@ -679,12 +681,20 @@ picture { display: contents; }
   .contact { grid-template-columns: 1fr; padding: 28px; }
 }
 
+@media (max-width: 380px) {
+  .brand span { display: none; }
+}
+
 @media (max-width: 560px) {
   .guide-app { flex-direction: column; padding: 22px; }
   .guide td:first-child { white-space: normal; }
   body { font-size: 16px; }
   main { padding: 0 18px; }
-  .topbar nav > a { display: none; }
+  /* Apps and guides stay reachable on phones; contact is on the home page. */
+  .topbar { padding: 0 6px 0 10px; gap: 8px; }
+  .topbar nav { gap: 0; }
+  .topbar nav > a { padding: 8px 10px; font-size: 0.9rem; }
+  .topbar nav > a.nav-contact { display: none; }
   .lang-menu .lang-name { display: none; }
   .lang-menu summary { padding: 9px 10px; }
   .grid { grid-template-columns: 1fr; }
@@ -902,7 +912,7 @@ picture { display: contents; }
    faint dot grid and a glow behind the phone), the text centered beside it with check bullets. */
 .feature.feature-row, .feature-row:nth-child(even) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 0; padding: 0; align-items: stretch;
-  min-height: 430px;
+  min-height: 380px;
   border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
   background:
     radial-gradient(520px 260px at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
@@ -948,7 +958,7 @@ picture { display: contents; }
   .feature.feature-row, .feature-row:nth-child(even) { grid-template-columns: 1fr; min-height: 0; }
   .feature-row:nth-child(even) .feature-device { order: 0; border-right: 0; }
   .feature-row .feature-text { padding: 30px 24px 26px; }
-  .feature-row .feature-device { border-left: 0; border-top: 1px solid var(--line); height: 330px; padding-top: 32px; }
+  .feature-row .feature-device { border-left: 0; border-top: 1px solid var(--line); height: 270px; padding-top: 28px; }
   .feature-row .feature-device .iphone { width: min(62%, 240px); }
 }
 @media (prefers-reduced-motion: reduce) { .feature-row .feature-device .iphone { transition: none; } }
@@ -975,3 +985,50 @@ picture { display: contents; }
   .feature-row .feature-device { height: 280px; min-height: 0; }
   .feature-row .feature-device .iphone { top: 26px; width: min(54%, 200px); }
 }
+
+/* Guides index search */
+.guide-search { margin: 0 0 18px; }
+.guide-search input {
+  width: 100%; max-width: 520px; padding: 13px 18px; border-radius: 999px; font: inherit; color: var(--text);
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--line); outline: none;
+}
+.guide-search input:focus { border-color: color-mix(in srgb, #8b5cf6 60%, var(--line)); background: rgba(255, 255, 255, .09); }
+.guide-card[hidden], .guides-block[hidden] { display: none; }
+.guide-none { color: var(--muted); padding: 24px 0 60px; }
+
+/* Guides: byline, table of contents, author box */
+.byline { color: var(--muted); font-size: 0.9rem; margin: -6px 0 18px; }
+.toc { margin: 26px 0 8px; padding: 16px 22px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.toc summary { cursor: pointer; font-weight: 700; font-size: .95rem; }
+.toc ol { margin: 12px 0 2px; padding-left: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 34px; }
+.toc li { color: var(--muted); font-size: .94rem; }
+.toc a { color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--text); text-decoration: underline; }
+.guide section[id] { scroll-margin-top: 90px; }
+.author { display: flex; gap: 16px; align-items: flex-start; margin: 40px 0 10px; padding: 20px 22px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); }
+.author img { flex: none; border-radius: 50%; background: rgba(255,255,255,.06); padding: 6px; }
+.author p { margin: 0 0 6px; color: var(--muted); font-size: .95rem; }
+.author p strong { color: var(--text); }
+@media (max-width: 640px) { .toc ol { grid-template-columns: 1fr; } }
+
+/* Home: popular apps with a direct download */
+.featured { margin: 10px 0 34px; }
+.featured h2 { font-size: 1.2rem; margin-bottom: 14px; }
+.featured-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.featured-app {
+  display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), var(--glass);
+}
+.featured-info { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; text-decoration: none; color: var(--text); }
+.featured-info img { flex: none; border-radius: 13px; }
+.featured-info span { display: grid; min-width: 0; }
+.featured-info b { font-size: 1rem; }
+.featured-info small { color: var(--muted); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.featured-get {
+  flex: none; padding: 7px 14px; border-radius: 999px; font-weight: 700; font-size: .85rem; text-decoration: none;
+  color: #fff; background: color-mix(in srgb, var(--accent) 75%, #6d4aff);
+}
+.featured-get:hover { filter: brightness(1.12); }
+@media (max-width: 1100px) { .featured-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .featured-row { grid-template-columns: 1fr; } }

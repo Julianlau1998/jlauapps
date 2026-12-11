@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/responsive-website-test-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/responsive-website-testen-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/probar-web-responsive-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/tester-site-responsive-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/responsive-website-test-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">コードエディタのガイド</p>
     <h1>iPhoneとiPadでレスポンシブWebサイトをテストする方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>ほとんどの人は、あなたのWebサイトをまずスマートフォンで見ます。ノートパソコンではきれいなページも、幅390ピクセルの画面では崩れることがあります。文字が小さすぎる、ボタン同士が近すぎる、画像がはみ出して全体が横にずれる。レスポンシブデザインとは、どの幅にも合わせて変わる1つのページのこと。テストとは、その幅を意識して確認することです。</p><p>このガイドでは、ページをレスポンシブにするための基本、確認すべき画面幅、モバイルファーストの小さなCSSの例、公開前に使えるチェックリストを紹介します。すべてiPhoneやiPadだけでできます。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="56" height="56">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a><p>Webサイトもスクリプトもどこでも</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>レスポンシブとは何か</h2><p>レスポンシブなページは、どの画面にも1つのHTMLファイルと1組のスタイルを使います。固定の幅の代わりに、伸び縮みする単位、列の数が変わるグリッド、入れ物に合わせて縮む画像でレイアウトを組みます。画面が十分に広くなると、CSSのメディアクエリが別のレイアウトに切り替えます。</p><p>テストで大事なのは、思い浮かべていた3つのサイズだけでなく、その間の幅です。390ピクセルと1280ピクセルでうまくいくレイアウトも、600ピクセルでは妙に見えることがあります。よく使われる幅を確認したら、プレビューを狭くしたり広くしたりして、どこから崩れ始めるかを見ましょう。</p></section><section><h2>まずviewportのmetaタグ</h2><p>ページのheadにこの1行がないと、iPhoneとiPadはページを約980ピクセルのパソコンの幅で描画して縮小表示します。すべてが小さく見え、メディアクエリも効きません。index.htmlだけでなく、すべてのページに必要です。</p><pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre></section><section><h2>min-widthのメディアクエリでモバイルファースト</h2><p>まず、いちばん小さな画面用のスタイルをメディアクエリなしで書きます。そのうえで、広い画面用のルールをmin-widthで追加します。こうすればスマートフォンには最もシンプルなCSSが届き、各段階では大きな画面に必要なものだけを足すことになります。この例では、カードのグリッドがスマートフォンでは1列、タブレットでは2列、ノートパソコンでは3列になり、ノートパソコンではそれ以上広がらずに中央にそろいます。</p><pre><code>/* Base styles: phones */
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">レスポンシブとは何か</a></li><li><a href="#viewportmeta">まずviewportのmetaタグ</a></li><li><a href="#min-width">min-widthのメディアクエリでモバイルファースト</a></li><li><a href="#s4">テストすべき画面幅</a></li><li><a href="#code-editor">Code Editorのプレビューサイズ</a></li><li><a href="#s6">タップ領域、文字、フォーム</a></li><li><a href="#s7">横スクロールの原因を見つける</a></li><li><a href="#s8">公開前のチェックリスト</a></li><li><a href="#s9">公開後：本番のサイトをテストする</a></li></ol></details>
+    <section id="s1"><h2>レスポンシブとは何か</h2><p>レスポンシブなページは、どの画面にも1つのHTMLファイルと1組のスタイルを使います。固定の幅の代わりに、伸び縮みする単位、列の数が変わるグリッド、入れ物に合わせて縮む画像でレイアウトを組みます。画面が十分に広くなると、CSSのメディアクエリが別のレイアウトに切り替えます。</p><p>テストで大事なのは、思い浮かべていた3つのサイズだけでなく、その間の幅です。390ピクセルと1280ピクセルでうまくいくレイアウトも、600ピクセルでは妙に見えることがあります。よく使われる幅を確認したら、プレビューを狭くしたり広くしたりして、どこから崩れ始めるかを見ましょう。</p></section><section id="viewportmeta"><h2>まずviewportのmetaタグ</h2><p>ページのheadにこの1行がないと、iPhoneとiPadはページを約980ピクセルのパソコンの幅で描画して縮小表示します。すべてが小さく見え、メディアクエリも効きません。index.htmlだけでなく、すべてのページに必要です。</p><pre><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></pre></section><section id="min-width"><h2>min-widthのメディアクエリでモバイルファースト</h2><p>まず、いちばん小さな画面用のスタイルをメディアクエリなしで書きます。そのうえで、広い画面用のルールをmin-widthで追加します。こうすればスマートフォンには最もシンプルなCSSが届き、各段階では大きな画面に必要なものだけを足すことになります。この例では、カードのグリッドがスマートフォンでは1列、タブレットでは2列、ノートパソコンでは3列になり、ノートパソコンではそれ以上広がらずに中央にそろいます。</p><pre><code>/* Base styles: phones */
 .cards {
   display: grid;
   gap: 1rem;
@@ -80,7 +82,7 @@ img {
     max-width: 1100px;
     margin: 0 auto;
   }
-}</code></pre></section><section><h2>テストすべき画面幅</h2><p>CSSの幅はCSSピクセルで、画面の物理的なピクセルではありません。幅1179ピクセルのディスプレイのiPhoneは、CSSピクセルでは約390です。次の3つのサイズでほとんどの訪問者をカバーできます。横向きも確認しましょう。スマートフォンを横にすると、多くのブレークポイントより急に広くなるからです。</p><div class="table-wrap"><table><thead><tr><th>サイズ</th><th>幅（CSS px）</th><th>確認すること</th></tr></thead><tbody><tr><td>スマートフォン</td><td>390</td><td>1列、読みやすい文字、横スクロールなし、タップしやすいボタン</td></tr><tr><td>スマートフォン横向き</td><td>約844</td><td>高さが低い：固定ヘッダーや画面いっぱいの高さのセクションが内容を隠すことがある</td></tr><tr><td>タブレット縦向き</td><td>820</td><td>タブレット用のレイアウトに切り替わり、1列の文章が横幅いっぱいに引き伸ばされていない</td></tr><tr><td>ノートパソコン</td><td>1280</td><td>内容が片側に寄らず、ほどよい幅で中央にそろっている</td></tr></tbody></table></div></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section><h2>Code Editorのプレビューサイズ</h2><p>Code Editorでは、ページのプレビューの左下に丸いサイズボタンがあります。選んだデバイスの実際のCSS幅をページに与え、使える領域に収まるように縮小表示するので、メディアクエリはそのデバイスと同じように動きます。縮小されたページでもタップやスクロールは使え、横のフルスクリーンボタンで表示領域を広げられます。選択はすべてのページで保持されるので、一度「タブレット」にすればそのまま作業を続けられます。</p><p>レイアウトを変えた後にコンソールにエラーが出たら、タップしてその行へジャンプしましょう。よくあるメッセージは<a href="/ja/guides/javascript-console-iphone/">iPhoneのJavaScriptコンソール</a>のガイドで説明しています。</p><ul><li>スペースに合わせる（初期設定）：ページがプレビュー領域いっぱいに表示されます。iPhoneでは、プレビューがすでにスマートフォンのサイズなので、この項目は「スマートフォン」という名前になります。</li><li>スマートフォン：幅390ピクセル。iPadとMacで使えます。</li><li>タブレット：820 × 1180。</li><li>コンピュータ：1280 × 800。</li><li>横向き：スマートフォンやタブレットを横向きにします。</li><li>ページを再読み込み：アニメーションやスクリプトをやり直すときなどに、ページを読み込み直します。</li></ul></section><section><h2>タップ領域、文字、フォーム</h2><p>スマートフォンでは指がマウスポインタの代わりになり、ホバーはありません。ボタンやリンクは高さも幅も最低44ピクセル程度にし、間隔を空けましょう。本文の文字は16ピクセル前後以上に。フォームの入力欄には特に注意が必要です。入力欄の文字サイズが16ピクセル未満だと、タップした瞬間にiPhoneのSafariがページを拡大し、訪問者は手で縮小し直さなければなりません。</p><pre><code>input,
+}</code></pre></section><section id="s4"><h2>テストすべき画面幅</h2><p>CSSの幅はCSSピクセルで、画面の物理的なピクセルではありません。幅1179ピクセルのディスプレイのiPhoneは、CSSピクセルでは約390です。次の3つのサイズでほとんどの訪問者をカバーできます。横向きも確認しましょう。スマートフォンを横にすると、多くのブレークポイントより急に広くなるからです。</p><div class="table-wrap"><table><thead><tr><th>サイズ</th><th>幅（CSS px）</th><th>確認すること</th></tr></thead><tbody><tr><td>スマートフォン</td><td>390</td><td>1列、読みやすい文字、横スクロールなし、タップしやすいボタン</td></tr><tr><td>スマートフォン横向き</td><td>約844</td><td>高さが低い：固定ヘッダーや画面いっぱいの高さのセクションが内容を隠すことがある</td></tr><tr><td>タブレット縦向き</td><td>820</td><td>タブレット用のレイアウトに切り替わり、1列の文章が横幅いっぱいに引き伸ばされていない</td></tr><tr><td>ノートパソコン</td><td>1280</td><td>内容が片側に寄らず、ほどよい幅で中央にそろっている</td></tr></tbody></table></div></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section id="code-editor"><h2>Code Editorのプレビューサイズ</h2><p>Code Editorでは、ページのプレビューの左下に丸いサイズボタンがあります。選んだデバイスの実際のCSS幅をページに与え、使える領域に収まるように縮小表示するので、メディアクエリはそのデバイスと同じように動きます。縮小されたページでもタップやスクロールは使え、横のフルスクリーンボタンで表示領域を広げられます。選択はすべてのページで保持されるので、一度「タブレット」にすればそのまま作業を続けられます。</p><p>レイアウトを変えた後にコンソールにエラーが出たら、タップしてその行へジャンプしましょう。よくあるメッセージは<a href="/ja/guides/javascript-console-iphone/">iPhoneのJavaScriptコンソール</a>のガイドで説明しています。</p><ul><li>スペースに合わせる（初期設定）：ページがプレビュー領域いっぱいに表示されます。iPhoneでは、プレビューがすでにスマートフォンのサイズなので、この項目は「スマートフォン」という名前になります。</li><li>スマートフォン：幅390ピクセル。iPadとMacで使えます。</li><li>タブレット：820 × 1180。</li><li>コンピュータ：1280 × 800。</li><li>横向き：スマートフォンやタブレットを横向きにします。</li><li>ページを再読み込み：アニメーションやスクリプトをやり直すときなどに、ページを読み込み直します。</li></ul></section><section id="s6"><h2>タップ領域、文字、フォーム</h2><p>スマートフォンでは指がマウスポインタの代わりになり、ホバーはありません。ボタンやリンクは高さも幅も最低44ピクセル程度にし、間隔を空けましょう。本文の文字は16ピクセル前後以上に。フォームの入力欄には特に注意が必要です。入力欄の文字サイズが16ピクセル未満だと、タップした瞬間にiPhoneのSafariがページを拡大し、訪問者は手で縮小し直さなければなりません。</p><pre><code>input,
 select,
 textarea {
   font-size: 16px;
@@ -90,54 +92,55 @@ button,
 .nav a {
   min-height: 44px;
   padding: 0.75rem 1rem;
-}</code></pre></section><section><h2>横スクロールの原因を見つける</h2><p>スマートフォンでページを横にドラッグできてしまうなら、どこかの要素が画面より広くなっています。よくある原因は、max-width: 100%のない画像や動画、width: 600pxのような固定幅、長い単語やURL、表やコードブロック、マイナスのマージンで押し出された要素です。</p><p>犯人を手早く見つけるには、すべての要素に一時的にアウトラインを付けます。下のルールを追加し、プレビューでスマートフォンのサイズを見て、右にはみ出している箱を探しましょう。終わったら削除します。</p><pre><code>/* Temporary: shows every box */
+}</code></pre></section><section id="s7"><h2>横スクロールの原因を見つける</h2><p>スマートフォンでページを横にドラッグできてしまうなら、どこかの要素が画面より広くなっています。よくある原因は、max-width: 100%のない画像や動画、width: 600pxのような固定幅、長い単語やURL、表やコードブロック、マイナスのマージンで押し出された要素です。</p><p>犯人を手早く見つけるには、すべての要素に一時的にアウトラインを付けます。下のルールを追加し、プレビューでスマートフォンのサイズを見て、右にはみ出している箱を探しましょう。終わったら削除します。</p><pre><code>/* Temporary: shows every box */
 * {
   outline: 1px solid red;
-}</code></pre></section><section><h2>公開前のチェックリスト</h2><p>このリストを、スマートフォン、タブレット、コンピュータのサイズで、さらに横向きでも1回確認しましょう。仮の文章ではなく実際の内容を使ってください。実際の名前、長い見出し、本物の画像は、短いサンプル文では隠れてしまうレイアウトの崩れを表に出します。</p><ul><li>すべてのページのheadにviewportのmetaタグがある。</li><li>390ピクセルで横スクロールが発生しない。</li><li>拡大しなくても文字が読め、広い画面で1行が長すぎない。</li><li>ボタンとリンクは最低44ピクセル程度で、詰め込まれていない。</li><li>フォームの入力欄の文字サイズが16ピクセル以上。</li><li>画像が縮小され、縦横比が保たれている。</li><li>ホバーなしでナビゲーションが使える。たとえばスマートフォンではメニューボタン。</li><li>スマートフォンの横向き：固定ヘッダーの裏に重要なものが隠れていない。</li><li>ダークモード：CSSが対応しているなら、デバイスをダークモードにして色を確認する。</li><li>コンソールにエラーが出ていない。</li></ul></section><section><h2>公開後：本番のサイトをテストする</h2><p>ページを公開したら（たとえば<a href="/ja/guides/publish-website-github-pages/">GitHub Pages</a>で）、iPhoneとiPadのSafariで開き、ほかのデバイスを持っている何人かにリンクを送りましょう。実際のブラウザには独自のツールバーがあり、そのぶんページの高さが減ります。</p><p>Macがあれば、Safariのレスポンシブ・デザイン・モード（「開発」メニュー）で多くのデバイスサイズでページを表示でき、Webインスペクタでどの要素のCSSでも確認できます。iPhoneをつなげば、MacのSafariからiPhoneで動いているページを調べることもできます。まだ始めたばかりなら、<a href="/ja/guides/html-on-ipad/">iPadでHTMLを書く</a>ガイドで最初のページを一通り作れます。</p></section>
+}</code></pre></section><section id="s8"><h2>公開前のチェックリスト</h2><p>このリストを、スマートフォン、タブレット、コンピュータのサイズで、さらに横向きでも1回確認しましょう。仮の文章ではなく実際の内容を使ってください。実際の名前、長い見出し、本物の画像は、短いサンプル文では隠れてしまうレイアウトの崩れを表に出します。</p><ul><li>すべてのページのheadにviewportのmetaタグがある。</li><li>390ピクセルで横スクロールが発生しない。</li><li>拡大しなくても文字が読め、広い画面で1行が長すぎない。</li><li>ボタンとリンクは最低44ピクセル程度で、詰め込まれていない。</li><li>フォームの入力欄の文字サイズが16ピクセル以上。</li><li>画像が縮小され、縦横比が保たれている。</li><li>ホバーなしでナビゲーションが使える。たとえばスマートフォンではメニューボタン。</li><li>スマートフォンの横向き：固定ヘッダーの裏に重要なものが隠れていない。</li><li>ダークモード：CSSが対応しているなら、デバイスをダークモードにして色を確認する。</li><li>コンソールにエラーが出ていない。</li></ul></section><section id="s9"><h2>公開後：本番のサイトをテストする</h2><p>ページを公開したら（たとえば<a href="/ja/guides/publish-website-github-pages/">GitHub Pages</a>で）、iPhoneとiPadのSafariで開き、ほかのデバイスを持っている何人かにリンクを送りましょう。実際のブラウザには独自のツールバーがあり、そのぶんページの高さが減ります。</p><p>Macがあれば、Safariのレスポンシブ・デザイン・モード（「開発」メニュー）で多くのデバイスサイズでページを表示でき、Webインスペクタでどの要素のCSSでも確認できます。iPhoneをつなげば、MacのSafariからiPhoneで動いているページを調べることもできます。まだ始めたばかりなら、<a href="/ja/guides/html-on-ipad/">iPadでHTMLを書く</a>ガイドで最初のページを一通り作れます。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a></h2>
         <p>Code Editor AIがプロジェクトの中で一緒にコードを書き、変更します。ライブプレビュー、コンソール、オフラインのPython、20以上の言語に対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/code-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPhoneでレスポンシブWebサイトをテストするには？</summary><p>ページにviewportのmetaタグがあることを確かめ、スマートフォンの幅、横向き、より大きなサイズで表示してみます。Code Editorでは、ページのプレビューのサイズボタンで、スマートフォン、タブレット、コンピュータの幅を画面に収まるように縮小して切り替えられます。</p></details><details><summary>どの画面幅をテストすればいいですか？</summary><p>最低限の目安は、スマートフォンで約390ピクセル、縦向きのタブレットで820ピクセル、ノートパソコンで1280ピクセル、それにスマートフォンの横向きです。間の幅も試して、どこからレイアウトが崩れ始めるかを見ましょう。</p></details><details><summary>iPhoneでページがとても小さく表示されるのはなぜ？</summary><p>たいていはviewportのmetaタグがないのが原因です。これがないとiPhoneはパソコンの幅でページを描画して縮小表示し、小さい画面用のメディアクエリが適用されません。</p></details><details><summary>フォームの入力欄をタップするとSafariが拡大するのはなぜ？</summary><p>iPhoneのSafariは、input、select、textareaの文字サイズが16ピクセル未満だと拡大します。フォームの入力欄の文字サイズを16px以上にすれば、拡大されなくなります。</p></details><details><summary>CSSはモバイルファーストとデスクトップファーストのどちらで書くべき？</summary><p>たいていはモバイルファーストのほうが簡単です。スマートフォン用の基本スタイルを書き、大きな画面向けに列や余白を足すmin-widthのメディアクエリを加えます。スマートフォンには最もシンプルなCSSが届き、ルールを打ち消す必要もめったにありません。</p></details><details><summary>縮小表示のプレビューは実機と同じですか？</summary><p>デバイスのCSS幅を使うので、メディアクエリとレイアウトは同じように動きます。ただし実際のブラウザには独自のツールバーや文字の設定があるので、公開したサイトは実機でも確認しましょう。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="コードエディタ">
-    <img src="/assets/apps/code-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/code-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/code-editor/">コードエディタ</a>
     <p>Webサイトもスクリプトもどこでも</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/html-on-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでHTML、CSS、JavaScriptを書く方法</h3>
   <p>iPadやiPhoneでHTML、CSS、JavaScriptを書く方法。完成したサンプルページ、ライブプレビュー、プロジェクトフォルダ、スマホでのテスト、公開まで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/publish-website-github-pages/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法</h3>
   <p>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法。費用、URL、相対リンク、よくある落とし穴まで。あなたのサイトを今すぐ公開しましょう。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/javascript-console-iphone/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneでJavaScriptをデバッグする：コンソールの使い方</h3>
   <p>iPhoneやiPadでconsole.logやJavaScriptのエラーを見る方法。SafariのWebインスペクタ、内蔵コンソール、よくあるエラーメッセージと直し方を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/ai-coding-assistant/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでAIコーディングアシスタントを使う：Claude、ChatGPT、Gemini</h3>
   <p>iPadとiPhoneでAIを使ってコーディング。内蔵のCode Editor AIか、自分のAPIキーでClaude、ChatGPT、Gemini。プロンプトのコツ、変更の確認、プライバシーまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener">
-  <img src="/assets/apps/code-editor/icon.png" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/code-editor/icon.webp" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

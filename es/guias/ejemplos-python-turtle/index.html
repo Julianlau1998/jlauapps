@@ -38,7 +38,7 @@
   <nav>
     <a href="/es/#apps">Apps</a>
     <a href="/es/guias/">Guías</a>
-    <a href="/es/#contact">Contacto</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
     <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/python-turtle-examples/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-turtle-beispiele/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/ejemplos-python-turtle/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/exemples-python-turtle/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-turtle-examples/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Guías sobre Python Editor</p>
     <h1>Gráficos con Python turtle: 5 ejemplos para empezar</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-11-10">Actualizado: noviembre 2026</time></p>
     <div class="guide-intro"><p>El módulo turtle es una de las formas más amables de empezar a programar. Le das órdenes a una pequeña tortuga (avanza, gira a la izquierda, cambia de color) y va dibujando una línea por donde pasa. De repente, los bucles, las funciones e incluso la recursión se vuelven visibles.</p><p>Aquí tienes cinco programas cortos, desde un simple cuadrado hasta un árbol recursivo. Todos funcionan tal cual, y cada uno enseña una idea nueva.</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="56" height="56">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="56" height="56">
       <div><p class="kicker">La app para esto</p><a class="name" href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a><p>Código offline, Jupyter e IA</p></div>
-      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
     </div>
-    <section><h2>Las órdenes básicas</h2><p>Todos los ejemplos usan el mismo puñado de órdenes. La tortuga empieza en el centro de la pantalla, mirando a la derecha. Las distancias van en píxeles y los ángulos en grados.</p><ul><li>forward(distancia) y backward(distancia): moverse y dibujar</li><li>left(ángulo) y right(ángulo): girar sin moverse</li><li>penup() y pendown(): dejar de dibujar y volver a dibujar</li><li>color(), pencolor() y pensize(): cambiar el aspecto de las líneas</li><li>speed(0): dibujar lo más rápido posible</li><li>turtle.done(): terminar el dibujo</li></ul></section><section><h2>Ejemplo 1: un cuadrado</h2><p>Un cuadrado son cuatro lados iguales con un giro de 90 grados después de cada uno. En lugar de escribir forward y left cuatro veces, un bucle for los repite. El guion bajo es un nombre habitual para una variable de bucle que no necesitas.</p><pre><code>import turtle
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#las-ordenes-basicas">Las órdenes básicas</a></li><li><a href="#ejemplo-1-un-cuadrado">Ejemplo 1: un cuadrado</a></li><li><a href="#ejemplo-2-una-estrella-rellena">Ejemplo 2: una estrella rellena</a></li><li><a href="#ejemplo-3-una-espiral-de-colores">Ejemplo 3: una espiral de colores</a></li><li><a href="#ejemplo-4-un-anillo-de-circulos">Ejemplo 4: un anillo de círculos</a></li><li><a href="#ejemplo-5-un-arbol-con-recursion">Ejemplo 5: un árbol con recursión</a></li><li><a href="#ideas-para-seguir">Ideas para seguir</a></li><li><a href="#errores-habituales">Errores habituales</a></li><li><a href="#turtle-en-iphone-y-ipad">turtle en iPhone y iPad</a></li></ol></details>
+    <section id="las-ordenes-basicas"><h2>Las órdenes básicas</h2><p>Todos los ejemplos usan el mismo puñado de órdenes. La tortuga empieza en el centro de la pantalla, mirando a la derecha. Las distancias van en píxeles y los ángulos en grados.</p><ul><li>forward(distancia) y backward(distancia): moverse y dibujar</li><li>left(ángulo) y right(ángulo): girar sin moverse</li><li>penup() y pendown(): dejar de dibujar y volver a dibujar</li><li>color(), pencolor() y pensize(): cambiar el aspecto de las líneas</li><li>speed(0): dibujar lo más rápido posible</li><li>turtle.done(): terminar el dibujo</li></ul></section><section id="ejemplo-1-un-cuadrado"><h2>Ejemplo 1: un cuadrado</h2><p>Un cuadrado son cuatro lados iguales con un giro de 90 grados después de cada uno. En lugar de escribir forward y left cuatro veces, un bucle for los repite. El guion bajo es un nombre habitual para una variable de bucle que no necesitas.</p><pre><code>import turtle
 
 t = turtle.Turtle()
 t.pensize(3)
@@ -64,7 +66,7 @@ for _ in range(4):
     t.forward(150)
     t.left(90)
 
-turtle.done()</code></pre></section><section><h2>Ejemplo 2: una estrella rellena</h2><p>Para una estrella de cinco puntas, la tortuga gira 144 grados en cada punta. Después de cinco giros ha girado 720 grados en total (dos vueltas) y vuelve al punto de partida. color() con dos valores fija el color de la línea y el del relleno; todo lo que se dibuja entre begin_fill() y end_fill() se rellena.</p><pre><code>import turtle
+turtle.done()</code></pre></section><section id="ejemplo-2-una-estrella-rellena"><h2>Ejemplo 2: una estrella rellena</h2><p>Para una estrella de cinco puntas, la tortuga gira 144 grados en cada punta. Después de cinco giros ha girado 720 grados en total (dos vueltas) y vuelve al punto de partida. color() con dos valores fija el color de la línea y el del relleno; todo lo que se dibuja entre begin_fill() y end_fill() se rellena.</p><pre><code>import turtle
 
 t = turtle.Turtle()
 t.color(&quot;orange&quot;, &quot;gold&quot;)
@@ -74,7 +76,7 @@ for _ in range(5):
     t.right(144)
 t.end_fill()
 
-turtle.done()</code></pre></section><section><h2>Ejemplo 3: una espiral de colores</h2><p>Aquí la línea se alarga en cada paso porque la distancia depende del contador del bucle i. Girar 59 grados en lugar de 60 hace que el hexágono se desplace un poco en cada vuelta, y así se forma la espiral. i % 6 va eligiendo por turnos el siguiente de los seis colores.</p><pre><code>import turtle
+turtle.done()</code></pre></section><section id="ejemplo-3-una-espiral-de-colores"><h2>Ejemplo 3: una espiral de colores</h2><p>Aquí la línea se alarga en cada paso porque la distancia depende del contador del bucle i. Girar 59 grados en lugar de 60 hace que el hexágono se desplace un poco en cada vuelta, y así se forma la espiral. i % 6 va eligiendo por turnos el siguiente de los seis colores.</p><pre><code>import turtle
 
 t = turtle.Turtle()
 t.speed(0)
@@ -85,7 +87,7 @@ for i in range(120):
     t.forward(i * 2)
     t.left(59)
 
-turtle.done()</code></pre></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section><h2>Ejemplo 4: un anillo de círculos</h2><p>circle(80) dibuja un círculo de 80 píxeles de radio, empezando en la posición de la tortuga. Girar 360 dividido entre el número de colores después de cada círculo los reparte por igual alrededor del centro. Añade más colores a la lista y el dibujo se adapta solo.</p><pre><code>import turtle
+turtle.done()</code></pre></section><a class="guide-strip" href="/es/python-editor/"><img src="/assets/apps/python-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Hazlo con Python Editor</span><b>Más información →</b></a><section id="ejemplo-4-un-anillo-de-circulos"><h2>Ejemplo 4: un anillo de círculos</h2><p>circle(80) dibuja un círculo de 80 píxeles de radio, empezando en la posición de la tortuga. Girar 360 dividido entre el número de colores después de cada círculo los reparte por igual alrededor del centro. Añade más colores a la lista y el dibujo se adapta solo.</p><pre><code>import turtle
 
 t = turtle.Turtle()
 t.speed(0)
@@ -97,7 +99,7 @@ for color in colors:
     t.circle(80)
     t.left(360 / len(colors))
 
-turtle.done()</code></pre></section><section><h2>Ejemplo 5: un árbol con recursión</h2><p>Un árbol es una rama con dos árboles más pequeños encima. Esa frase es toda la idea de la recursión: la función tree() se llama a sí misma para cada rama más pequeña hasta que depth llega a 0. La parte importante es el final de la función: después de dibujar las dos subramas, la tortuga gira de vuelta y retrocede, así que termina exactamente donde empezó. Sin eso, las ramas acabarían en sitios equivocados.</p><p>Prueba a cambiar el ángulo de 25 grados, el factor 0.7 o la profundidad. Cambios pequeños dan árboles muy distintos. No te pases con depth: cada nivel extra duplica el número de ramas.</p><pre><code>import turtle
+turtle.done()</code></pre></section><section id="ejemplo-5-un-arbol-con-recursion"><h2>Ejemplo 5: un árbol con recursión</h2><p>Un árbol es una rama con dos árboles más pequeños encima. Esa frase es toda la idea de la recursión: la función tree() se llama a sí misma para cada rama más pequeña hasta que depth llega a 0. La parte importante es el final de la función: después de dibujar las dos subramas, la tortuga gira de vuelta y retrocede, así que termina exactamente donde empezó. Sin eso, las ramas acabarían en sitios equivocados.</p><p>Prueba a cambiar el ángulo de 25 grados, el factor 0.7 o la profundidad. Cambios pequeños dan árboles muy distintos. No te pases con depth: cada nivel extra duplica el número de ramas.</p><pre><code>import turtle
 
 t = turtle.Turtle()
 t.speed(0)
@@ -120,51 +122,52 @@ def tree(length, depth):
     t.backward(length)
 
 tree(120, 7)
-turtle.done()</code></pre></section><section><h2>Ideas para seguir</h2><p>Cuando te funcionen, cambia una cosa cada vez y piensa qué va a pasar antes de ejecutar el código. Ese hábito es lo que convierte copiar en entender.</p><ul><li>Convierte el cuadrado en una función square(size) y dibuja varios tamaños.</li><li>Pide el número de puntas de la estrella con input(). Un número impar n funciona con un ángulo de 180 − 180 / n.</li><li>Dibuja una casa con un cuadrado y un triángulo.</li><li>Usa penup() y goto(x, y) para colocar varios dibujos uno al lado de otro.</li></ul></section><section><h2>Errores habituales</h2><p>La mayoría de los problemas con turtle se reducen a unos pocos clásicos. Si un dibujo sale mal, revisa esto primero.</p><ul><li>Llamar a tu propio archivo turtle.py: Python importa entonces tu archivo en lugar del módulo, y turtle.Turtle deja de existir. Elige otro nombre.</li><li>Olvidar pendown() después de penup(): la tortuga se mueve pero no dibuja nada.</li><li>Confundir left y right: la figura sale reflejada o no llega a cerrarse.</li><li>Ángulos que no cuadran: una figura cerrada necesita giros que sumen un múltiplo de 360 grados.</li></ul></section><section><h2>turtle en iPhone y iPad</h2><p>En un ordenador, turtle abre su propia ventana. En un iPhone o un iPad necesitas una app compatible con el módulo. <a class="app-mention" href="/es/python-editor/">Python Editor</a> lo es: puedes ver cómo la tortuga dibuja estrellas, espirales y casas, igual que en clase de informática, y también funciona sin conexión. Uno de sus 20 ejemplos incluidos es una espiral de colores que puedes abrir y modificar. ¿Es tu primera vez con Python en el móvil? Aquí tienes <a href="/es/guias/ejecutar-python-iphone/">cómo ejecutar Python en iPhone y iPad</a>.</p></section>
+turtle.done()</code></pre></section><section id="ideas-para-seguir"><h2>Ideas para seguir</h2><p>Cuando te funcionen, cambia una cosa cada vez y piensa qué va a pasar antes de ejecutar el código. Ese hábito es lo que convierte copiar en entender.</p><ul><li>Convierte el cuadrado en una función square(size) y dibuja varios tamaños.</li><li>Pide el número de puntas de la estrella con input(). Un número impar n funciona con un ángulo de 180 − 180 / n.</li><li>Dibuja una casa con un cuadrado y un triángulo.</li><li>Usa penup() y goto(x, y) para colocar varios dibujos uno al lado de otro.</li></ul></section><section id="errores-habituales"><h2>Errores habituales</h2><p>La mayoría de los problemas con turtle se reducen a unos pocos clásicos. Si un dibujo sale mal, revisa esto primero.</p><ul><li>Llamar a tu propio archivo turtle.py: Python importa entonces tu archivo en lugar del módulo, y turtle.Turtle deja de existir. Elige otro nombre.</li><li>Olvidar pendown() después de penup(): la tortuga se mueve pero no dibuja nada.</li><li>Confundir left y right: la figura sale reflejada o no llega a cerrarse.</li><li>Ángulos que no cuadran: una figura cerrada necesita giros que sumen un múltiplo de 360 grados.</li></ul></section><section id="turtle-en-iphone-y-ipad"><h2>turtle en iPhone y iPad</h2><p>En un ordenador, turtle abre su propia ventana. En un iPhone o un iPad necesitas una app compatible con el módulo. <a class="app-mention" href="/es/python-editor/">Python Editor</a> lo es: puedes ver cómo la tortuga dibuja estrellas, espirales y casas, igual que en clase de informática, y también funciona sin conexión. Uno de sus 20 ejemplos incluidos es una espiral de colores que puedes abrir y modificar. ¿Es tu primera vez con Python en el móvil? Aquí tienes <a href="/es/guias/ejecutar-python-iphone/">cómo ejecutar Python en iPhone y iPad</a>.</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/python-editor/icon.png" alt="Python Editor app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Python Editor app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">La app para esto</p>
         <h2><a href="/es/python-editor/">Python Editor: IDE &amp; Notebooks</a></h2>
         <p>Nuevo: Python Editor AI explica errores y corrige tu código, además de Git y GitHub. Python 3 sin conexión con numpy, matplotlib, turtle y Jupyter.</p>
-        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
         <a class="text-link" href="/es/python-editor/">Más información →</a>
       </div>
     </aside>
     <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Por qué la ventana de turtle se cierra enseguida en mi ordenador?</summary><p>Cuando el programa termina, la ventana puede cerrarse con él. turtle.done() al final la mantiene abierta hasta que la cierres tú.</p></details><details><summary>¿Cómo hago que la tortuga dibuje más rápido?</summary><p>Llama a speed(0) en tu tortuga antes de dibujar. Los valores de 1 a 10 van de lento a rápido; 0 significa lo más rápido posible.</p></details><details><summary>¿Cómo dibujo un círculo con Python turtle?</summary><p>Usa circle(radio), por ejemplo t.circle(80). El círculo empieza en la posición de la tortuga y se curva hacia la izquierda; con un radio negativo se curva hacia la derecha.</p></details><details><summary>¿Cómo oculto la tortuga?</summary><p>Llama a t.hideturtle(). El dibujo se queda y solo desaparece la tortuga. t.showturtle() la vuelve a mostrar.</p></details><details><summary>¿Puedo usar Python turtle en el iPad?</summary><p>Sí, con una app compatible con el módulo turtle. En Python Editor, la tortuga dibuja directamente en el dispositivo, también sin conexión.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: noviembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Python Editor">
-    <img src="/assets/apps/python-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/es/python-editor/">Python Editor</a>
     <p>Código offline, Jupyter e IA</p>
-    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
     <span class="fine">Gratis en el App Store</span>
   </aside>
   </div>
   <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/ejecutar-python-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Cómo ejecutar Python en iPhone y iPad (sin conexión)</h3>
   <p>Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/jupyter-notebook-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Jupyter Notebook en el iPad: abrir y ejecutar archivos .ipynb</h3>
   <p>Sí, puedes usar notebooks de Jupyter en el iPad: abre archivos .ipynb, ejecuta celdas de código y Markdown y crea gráficas con matplotlib, sin conexión.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/matplotlib-iphone/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>matplotlib en iPhone y iPad: cómo hacer gráficas con Python</h3>
   <p>Crea gráficas con matplotlib en iPhone y iPad: líneas, barras, dispersión, histogramas, sectores y subplots con etiquetas, leyendas y colores, sin conexión.</p>
   <span class="more-link">Leer la guía →</span>
 </a><a class="guide-card" href="/es/guias/pandas-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.png" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>pandas en iPad y iPhone: análisis de datos con Python</h3>
   <p>Usa pandas y numpy en iPad y iPhone: lee un CSV, revísalo con head y describe, filtra, agrupa, ordena y dibuja con matplotlib. Haz tu primer análisis.</p>
   <span class="more-link">Leer la guía →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/es/app/id6450125642" rel="noopener">
-  <img src="/assets/apps/python-editor/icon.png" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Python Editor</b><small>Gratis en el App Store</small></span><em>Obtener</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

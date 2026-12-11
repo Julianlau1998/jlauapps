@@ -38,7 +38,7 @@
   <nav>
     <a href="/fr/#apps">Apps</a>
     <a href="/fr/guides/">Guides</a>
-    <a href="/fr/#contact">Contact</a>
+    <a class="nav-contact" href="/fr/#contact">Contact</a>
     <details class="lang-menu"><summary aria-label="Langue: Français"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Français</span></summary><ul><li><a href="/guides/latex-matrix/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/latex-matrix/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/matrices-latex/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/matrice-latex/" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/ja/guides/latex-matrix/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,13 +48,15 @@
   <article>
     <p class="kicker">Guides pour Texlet</p>
     <h1>Comment écrire des matrices et des équations alignées en LaTeX</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">Mis à jour : décembre 2026</time></p>
     <div class="guide-intro"><p>Pour écrire une matrice en LaTeX, chargez le package amsmath et utilisez pmatrix pour des parenthèses ou bmatrix pour des crochets, par exemple \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}. &amp; sépare les colonnes, et \\ termine une ligne.</p><p>Matrices, calculs sur plusieurs lignes et systèmes d’équations suivent tous la même logique en LaTeX : un environnement organise le contenu en lignes et en colonnes, &amp; sépare les colonnes, et \\ termine une ligne. Une fois ce principe acquis, pmatrix, align et cases deviennent simples.</p><p>À part array, intégré à LaTeX, tous les environnements de ce guide viennent du package amsmath. Dans un document complet, ajoutez \usepackage{amsmath} au préambule ; sans lui, vous obtenez des erreurs comme « Environment pmatrix undefined ».</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="56" height="56">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
       <div><p class="kicker">L’app qu’il vous faut</p><a class="name" href="/fr/latex-editor/">Texlet: éditeur LaTeX &amp; maths</a><p>Formules et équations en TeX</p></div>
-      <a class="store-badge" href="https://apps.apple.com/fr/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+      <a class="store-badge" href="https://apps.apple.com/fr/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-fr-fr.svg" width="171" height="54" alt="Télécharger dans l’App Store"></a>
     </div>
-    <section><h2>Les environnements de matrices</h2><p>amsmath propose un environnement de matrice par type de délimiteur. Le contenu s’écrit toujours de la même façon, seuls les délimiteurs changent. Tous s’utilisent en mode mathématique, par exemple dans \[ … \].</p><div class="table-wrap"><table><thead><tr><th>Délimiteurs</th><th>Environnement</th></tr></thead><tbody><tr><td>Aucun</td><td><code>matrix</code></td></tr><tr><td>Parenthèses ( )</td><td><code>pmatrix</code></td></tr><tr><td>Crochets [ ]</td><td><code>bmatrix</code></td></tr><tr><td>Accolades { }</td><td><code>Bmatrix</code></td></tr><tr><td>Barres simples | | (déterminant)</td><td><code>vmatrix</code></td></tr><tr><td>Doubles barres ‖ ‖ (norme)</td><td><code>Vmatrix</code></td></tr><tr><td>Petite, pour les maths en ligne</td><td><code>smallmatrix</code></td></tr></tbody></table></div></section><section><h2>pmatrix, bmatrix et vmatrix en pratique</h2><p>Écrivez les coefficients ligne par ligne. Séparez les colonnes par &amp; et terminez chaque ligne sauf la dernière par \\. Une vmatrix est la façon habituelle d’écrire un déterminant.</p><pre><code>\begin{pmatrix}
+    <details class="toc" open><summary>Sur cette page</summary><ol><li><a href="#les-environnements-de-matrices">Les environnements de matrices</a></li><li><a href="#pmatrix-bmatrix-et-vmatrix-en-pratique">pmatrix, bmatrix et vmatrix en pratique</a></li><li><a href="#grandes-matrices-avec-points-de-suspension">Grandes matrices avec points de suspension</a></li><li><a href="#matrices-augmentees-et-petites-matrices-en-ligne">Matrices augmentées et petites matrices en ligne</a></li><li><a href="#aligner-des-equations-avec-align">Aligner des équations avec align</a></li><li><a href="#disjonction-de-cas-avec-cases">Disjonction de cas avec cases</a></li><li><a href="#systemes-dequations">Systèmes d’équations</a></li><li><a href="#erreurs-frequentes">Erreurs fréquentes</a></li><li><a href="#ecrire-des-matrices-sur-iphone-et-ipad">Écrire des matrices sur iPhone et iPad</a></li></ol></details>
+    <section id="les-environnements-de-matrices"><h2>Les environnements de matrices</h2><p>amsmath propose un environnement de matrice par type de délimiteur. Le contenu s’écrit toujours de la même façon, seuls les délimiteurs changent. Tous s’utilisent en mode mathématique, par exemple dans \[ … \].</p><div class="table-wrap"><table><thead><tr><th>Délimiteurs</th><th>Environnement</th></tr></thead><tbody><tr><td>Aucun</td><td><code>matrix</code></td></tr><tr><td>Parenthèses ( )</td><td><code>pmatrix</code></td></tr><tr><td>Crochets [ ]</td><td><code>bmatrix</code></td></tr><tr><td>Accolades { }</td><td><code>Bmatrix</code></td></tr><tr><td>Barres simples | | (déterminant)</td><td><code>vmatrix</code></td></tr><tr><td>Doubles barres ‖ ‖ (norme)</td><td><code>Vmatrix</code></td></tr><tr><td>Petite, pour les maths en ligne</td><td><code>smallmatrix</code></td></tr></tbody></table></div></section><section id="pmatrix-bmatrix-et-vmatrix-en-pratique"><h2>pmatrix, bmatrix et vmatrix en pratique</h2><p>Écrivez les coefficients ligne par ligne. Séparez les colonnes par &amp; et terminez chaque ligne sauf la dernière par \\. Une vmatrix est la façon habituelle d’écrire un déterminant.</p><pre><code>\begin{pmatrix}
   a &amp; b \\
   c &amp; d
 \end{pmatrix}
@@ -68,15 +70,15 @@
 \det(A) = \begin{vmatrix}
   a &amp; b \\
   c &amp; d
-\end{vmatrix} = ad - bc</code></pre></section><section><h2>Grandes matrices avec points de suspension</h2><p>Pour une matrice générale m × n, \cdots trace des points horizontaux centrés, \vdots des points verticaux et \ddots des points en diagonale. Par défaut, les matrices d’amsmath acceptent jusqu’à 10 colonnes ; au-delà, ajoutez \setcounter{MaxMatrixCols}{20} au préambule. Les commandes pour les coefficients eux-mêmes, comme les lettres grecques, les fractions et les indices, sont dans l’<a href="/fr/guides/aide-memoire-symboles-maths-latex/">aide-mémoire LaTeX pour les maths</a>.</p><pre><code>A = \begin{pmatrix}
+\end{vmatrix} = ad - bc</code></pre></section><section id="grandes-matrices-avec-points-de-suspension"><h2>Grandes matrices avec points de suspension</h2><p>Pour une matrice générale m × n, \cdots trace des points horizontaux centrés, \vdots des points verticaux et \ddots des points en diagonale. Par défaut, les matrices d’amsmath acceptent jusqu’à 10 colonnes ; au-delà, ajoutez \setcounter{MaxMatrixCols}{20} au préambule. Les commandes pour les coefficients eux-mêmes, comme les lettres grecques, les fractions et les indices, sont dans l’<a href="/fr/guides/aide-memoire-symboles-maths-latex/">aide-mémoire LaTeX pour les maths</a>.</p><pre><code>A = \begin{pmatrix}
   a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
   a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\
   \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
   a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
-\end{pmatrix}</code></pre></section><section><h2>Matrices augmentées et petites matrices en ligne</h2><p>Les environnements de matrice ne savent pas tracer de trait vertical. Pour une matrice augmentée, utilisez l’environnement array avec une spécification de colonnes comme {cc|c} et entourez-le de \left( … \right). Chaque lettre désigne une colonne centrée et | trace le trait.</p><p>Dans le texte courant, une pmatrix normale est trop haute. Utilisez smallmatrix et ajoutez vous-même les parenthèses, par exemple $\bigl(\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\bigr)$.</p><pre><code>\left(\begin{array}{cc|c}
+\end{pmatrix}</code></pre></section><section id="matrices-augmentees-et-petites-matrices-en-ligne"><h2>Matrices augmentées et petites matrices en ligne</h2><p>Les environnements de matrice ne savent pas tracer de trait vertical. Pour une matrice augmentée, utilisez l’environnement array avec une spécification de colonnes comme {cc|c} et entourez-le de \left( … \right). Chaque lettre désigne une colonne centrée et | trace le trait.</p><p>Dans le texte courant, une pmatrix normale est trop haute. Utilisez smallmatrix et ajoutez vous-même les parenthèses, par exemple $\bigl(\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\bigr)$.</p><pre><code>\left(\begin{array}{cc|c}
   1 &amp; 2 &amp; 5 \\
   3 &amp; 4 &amp; 6
-\end{array}\right)</code></pre></section><a class="guide-strip" href="/fr/latex-editor/"><img src="/assets/apps/latex-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>Le faire avec Texlet</span><b>En savoir plus →</b></a><section><h2>Aligner des équations avec align</h2><p>align place plusieurs équations les unes sous les autres et les aligne sur le &amp;, qui se met généralement juste avant le signe égal. Chaque ligne reçoit un numéro ; align* supprime les numéros, et \notag retire le numéro d’une seule ligne.</p><p>align est un environnement display à part entière. Ne le mettez pas dans \[ … \] ou equation : cela provoque une erreur. Si vous avez besoin d’un bloc aligné dans une formule centrée existante, utilisez plutôt aligned.</p><pre><code>\begin{align}
+\end{array}\right)</code></pre></section><a class="guide-strip" href="/fr/latex-editor/"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>Le faire avec Texlet</span><b>En savoir plus →</b></a><section id="aligner-des-equations-avec-align"><h2>Aligner des équations avec align</h2><p>align place plusieurs équations les unes sous les autres et les aligne sur le &amp;, qui se met généralement juste avant le signe égal. Chaque ligne reçoit un numéro ; align* supprime les numéros, et \notag retire le numéro d’une seule ligne.</p><p>align est un environnement display à part entière. Ne le mettez pas dans \[ … \] ou equation : cela provoque une erreur. Si vous avez besoin d’un bloc aligné dans une formule centrée existante, utilisez plutôt aligned.</p><pre><code>\begin{align}
   f(x) &amp;= (x + 1)^2 \\
        &amp;= x^2 + 2x + 1
 \end{align}
@@ -91,59 +93,60 @@
     (a + b)^2 &amp;= (a + b)(a + b) \\
               &amp;= a^2 + 2ab + b^2
   \end{aligned}
-\]</code></pre></section><section><h2>Disjonction de cas avec cases</h2><p>cases place une accolade à gauche avec deux colonnes : la valeur et la condition, séparées par &amp;. \text{…} garde les mots droits et avec un espacement normal.</p><pre><code>|x| = \begin{cases}
+\]</code></pre></section><section id="disjonction-de-cas-avec-cases"><h2>Disjonction de cas avec cases</h2><p>cases place une accolade à gauche avec deux colonnes : la valeur et la condition, séparées par &amp;. \text{…} garde les mots droits et avec un espacement normal.</p><pre><code>|x| = \begin{cases}
   x  &amp; \text{si } x \geq 0 \\
   -x &amp; \text{si } x &lt; 0
-\end{cases}</code></pre></section><section><h2>Systèmes d’équations</h2><p>Pour un système d’équations linéaires, combinez aligned avec une accolade à gauche. \right. est le partenaire invisible dont \left\{ a besoin. Grâce au &amp;, les signes égal s’alignent proprement. Si vous préférez la forme matricielle, écrivez le système comme une matrice augmentée, comme ci-dessus.</p><pre><code>\left\{
+\end{cases}</code></pre></section><section id="systemes-dequations"><h2>Systèmes d’équations</h2><p>Pour un système d’équations linéaires, combinez aligned avec une accolade à gauche. \right. est le partenaire invisible dont \left\{ a besoin. Grâce au &amp;, les signes égal s’alignent proprement. Si vous préférez la forme matricielle, écrivez le système comme une matrice augmentée, comme ci-dessus.</p><pre><code>\left\{
 \begin{aligned}
   2x + 3y &amp;= 7 \\
    x -  y &amp;= 1
 \end{aligned}
-\right.</code></pre></section><section><h2>Erreurs fréquentes</h2><ul><li>« Misplaced alignment tab character &amp; » : un &amp; en dehors d’un environnement matrix, align, cases ou array (par exemple dans un simple equation), ou un &amp; dans le texte qui devrait s’écrire \&amp;.</li><li>« Environment pmatrix undefined » : amsmath n’est pas chargé.</li><li>Chaque \begin{…} a besoin d’un \end{…} portant exactement le même nom.</li><li>Pas de \\ après la dernière ligne, car il peut ajouter une ligne vide ou un espace en trop.</li><li>Un \right. manquant après \left\{ empêche l’affichage de la formule.</li></ul></section><section><h2>Écrire des matrices sur iPhone et iPad</h2><p>Taper &amp; et \\ sur un clavier tactile est fastidieux. <a class="app-mention" href="/fr/latex-editor/">Texlet</a> propose au-dessus du clavier des blocs pour les matrices et les environnements, et Retour après \begin{…} ajoute le \end{…} correspondant, ce qui évite l’erreur la plus fréquente de cette liste. L’aperçu en direct compose matrices et cases pendant la saisie, hors ligne aussi, et vous voyez tout de suite s’il manque un coefficient dans une ligne. Avec Texlet Pro, vous pouvez exporter le résultat en PDF ou PNG, ou le copier en image. D’autres astuces pour l’écran tactile : <a href="/fr/guides/latex-sur-ipad/">comment écrire du LaTeX sur iPad et iPhone</a>.</p></section>
+\right.</code></pre></section><section id="erreurs-frequentes"><h2>Erreurs fréquentes</h2><ul><li>« Misplaced alignment tab character &amp; » : un &amp; en dehors d’un environnement matrix, align, cases ou array (par exemple dans un simple equation), ou un &amp; dans le texte qui devrait s’écrire \&amp;.</li><li>« Environment pmatrix undefined » : amsmath n’est pas chargé.</li><li>Chaque \begin{…} a besoin d’un \end{…} portant exactement le même nom.</li><li>Pas de \\ après la dernière ligne, car il peut ajouter une ligne vide ou un espace en trop.</li><li>Un \right. manquant après \left\{ empêche l’affichage de la formule.</li></ul></section><section id="ecrire-des-matrices-sur-iphone-et-ipad"><h2>Écrire des matrices sur iPhone et iPad</h2><p>Taper &amp; et \\ sur un clavier tactile est fastidieux. <a class="app-mention" href="/fr/latex-editor/">Texlet</a> propose au-dessus du clavier des blocs pour les matrices et les environnements, et Retour après \begin{…} ajoute le \end{…} correspondant, ce qui évite l’erreur la plus fréquente de cette liste. L’aperçu en direct compose matrices et cases pendant la saisie, hors ligne aussi, et vous voyez tout de suite s’il manque un coefficient dans une ligne. Avec Texlet Pro, vous pouvez exporter le résultat en PDF ou PNG, ou le copier en image. D’autres astuces pour l’écran tactile : <a href="/fr/guides/latex-sur-ipad/">comment écrire du LaTeX sur iPad et iPhone</a>.</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/latex-editor/icon.png" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">L’app qu’il vous faut</p>
         <h2><a href="/fr/latex-editor/">Texlet: éditeur LaTeX &amp; maths</a></h2>
         <p>Tapez du LaTeX, voyez-le composé aussitôt : aperçu en direct, blocs au-dessus du clavier, hors ligne. Avec Texlet Pro : formules en image, export PDF et PNG.</p>
-        <a class="store-badge" href="https://apps.apple.com/fr/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+        <a class="store-badge" href="https://apps.apple.com/fr/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-fr-fr.svg" width="171" height="54" alt="Télécharger dans l’App Store"></a>
         <a class="text-link" href="/fr/latex-editor/">En savoir plus →</a>
       </div>
     </aside>
     <section class="faq"><h2>Questions fréquentes</h2><div class="faq-list"><details><summary>Quelle différence entre pmatrix et bmatrix ?</summary><p>Uniquement les délimiteurs : pmatrix utilise des parenthèses, bmatrix des crochets. vmatrix utilise des barres verticales, comme pour les déterminants. Les trois font partie d’amsmath.</p></details><details><summary>Comment écrire un vecteur colonne en LaTeX ?</summary><p>Utilisez une matrice à une colonne et terminez chaque coefficient sauf le dernier par \\, par exemple \begin{pmatrix} x \\ y \\ z \end{pmatrix}.</p></details><details><summary>Comment écrire la transposée d’une matrice ?</summary><p>Écrivez A^T ou, plus propre typographiquement, A^\top. Avec amssymb, vous pouvez aussi utiliser A^\intercal.</p></details><details><summary>Pourquoi ai-je une erreur en mettant align dans \[ … \] ?</summary><p>align crée déjà sa propre formule centrée. Dans \[ … \] ou equation, utilisez plutôt aligned, qui produit un bloc aligné à l’intérieur d’une formule existante.</p></details><details><summary>Comment écrire un système d’équations en LaTeX ?</summary><p>Utilisez \left\{ \begin{aligned} … \end{aligned} \right. et placez &amp; avant chaque signe égal. Pour une fonction définie par morceaux, utilisez l’environnement cases.</p></details><details><summary>Comment faire une matrice de plus de 10 colonnes ?</summary><p>Les matrices d’amsmath acceptent 10 colonnes par défaut. Ajoutez \setcounter{MaxMatrixCols}{20} (ou un nombre plus élevé) au préambule, ou utilisez l’environnement array.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Mis à jour : décembre 2026</p><p>Julian Lau est un développeur indépendant basé à Bonn, en Allemagne. Il crée les apps de ce site et écrit lui-même ces guides.</p><a class="text-link" href="/fr/#apps">Toutes les apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Texlet">
-    <img src="/assets/apps/latex-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/latex-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/fr/latex-editor/">Texlet</a>
     <p>Formules et équations en TeX</p>
-    <a class="store-badge" href="https://apps.apple.com/fr/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Télécharger dans l’App Store"></a>
+    <a class="store-badge" href="https://apps.apple.com/fr/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-fr-fr.svg" width="171" height="54" alt="Télécharger dans l’App Store"></a>
     <span class="fine">Gratuit sur l’App Store</span>
   </aside>
   </div>
   <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/aide-memoire-symboles-maths-latex/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>Aide-mémoire LaTeX pour les maths : fractions, racines, intégrales, lettres grecques</h3>
   <p>Aide-mémoire des symboles maths LaTeX : fractions, racines, sommes, intégrales, lettres grecques, relations, flèches et parenthèses en tableaux, notes amsmath.</p>
   <span class="more-link">Lire le guide →</span>
 </a><a class="guide-card" href="/fr/guides/latex-sur-ipad/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>Comment écrire du LaTeX sur iPad et iPhone</h3>
   <p>Écrivez du LaTeX sur iPad et iPhone avec un aperçu en direct, sans installer TeX ni connexion Internet. Bases du document, mode maths, export et Overleaf.</p>
   <span class="more-link">Lire le guide →</span>
 </a><a class="guide-card" href="/fr/guides/meilleures-apps-latex-ipad/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>Quelle app LaTeX choisir pour votre iPad ?</h3>
   <p>Texlet écrit du LaTeX sur iPad avec aperçu en direct, hors ligne et sans compte. Comparé à Overleaf dans Safari, Texifier et VerbTeX : packages et PDF.</p>
   <span class="more-link">Lire le guide →</span>
 </a><a class="guide-card" href="/fr/guides/aligner-equations-latex/" style="--accent:#f43f6b">
-  <span class="genre"><img src="/assets/apps/latex-editor/icon.png" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>Comment aligner des équations sur plusieurs lignes en LaTeX</h3>
   <p>Aligner des équations en LaTeX avec align, align*, aligned, gather et cases : &amp; et \\, numérotation, \tag, \label et erreurs fréquentes, avec code à copier.</p>
   <span class="more-link">Lire le guide →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/fr/app/id1621591035" rel="noopener">
-  <img src="/assets/apps/latex-editor/icon.png" alt="" width="40" height="40"><span><b>Texlet</b><small>Gratuit sur l’App Store</small></span><em>Obtenir</em>
+  <img src="/assets/apps/latex-editor/icon.webp" alt="" width="40" height="40"><span><b>Texlet</b><small>Gratuit sur l’App Store</small></span><em>Obtenir</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>

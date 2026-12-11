@@ -38,7 +38,7 @@
   <nav>
     <a href="/ja/#apps">アプリ</a>
     <a href="/ja/guides/">ガイド</a>
-    <a href="/ja/#contact">お問い合わせ</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
     <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/git-github-ipad/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/git-und-github-auf-dem-ipad/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/git-github-ipad-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/git-github-ipad-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/git-github-ipad/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
   </nav>
 </header>
@@ -48,61 +48,64 @@
   <article>
     <p class="kicker">コードエディタのガイド</p>
     <h1>iPadとiPhoneでGitとGitHub：クローン、コミット、プッシュ、マージ</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>Gitはコードの履歴を管理します。保存したすべての段階、別ブランチでの試行錯誤、そしてほかのデバイスやほかの人が取り込めるGitHub上のコピー。長いあいだ、それにはパソコンのターミナルが必要でした。今では日々のGit作業をiPadやiPhoneでもこなせます。</p><p>このガイドでは、Gitの基本（リポジトリ、コミット、プッシュとプル、ブランチ、マージと競合）をやさしい言葉で説明し、リポジトリのクローンからマージの完了まで、タッチデバイスでの典型的な作業の流れを紹介します。</p></div>
     <div class="guide-app-inline">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="56" height="56">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a><p>Webサイトもスクリプトもどこでも</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
-    <section><h2>5分でわかるGit：必要な用語</h2><p>Gitはバージョン管理システムです。保存するたびにフォルダのコピーを取るのではなく、自分で決めたタイミングのスナップショットを、短いメッセージ付きで記録します。GitHubはGitリポジトリをホスティングするWebサイトで、履歴が別の場所にも保存され、ほかの人と一緒に作業できます。</p><p>よく出てくる用語は次のとおりです。</p><ul><li>リポジトリ（repo）：Gitが追跡しているプロジェクトフォルダ。すべての履歴を含みます。</li><li>コミット：変更のスナップショット。&quot;Add contact form&quot;のようなメッセージを付けます。</li><li>リモート／origin：サーバー上にあるリポジトリのコピー。クローン元にはふつうoriginという名前が付きます。</li><li>プッシュ：新しいコミットをリモートに送ること。プル：リモートの新しいコミットを取ってきて自分のコピーに加えること。</li><li>ブランチ：mainに手を触れずに進める別の作業の流れ。たとえば新機能の開発。</li><li>マージ：あるブランチのコミットを別のブランチに取り込むこと。</li><li>競合（コンフリクト）：両側で同じ行が別々に変更され、Gitがどちらが正しいか判断できない状態。</li><li>.gitignore：ビルドの出力やシステムファイルなど、Gitに無視させるファイルの一覧。</li></ul></section><section><h2>iPadとiPhoneのGit：できること</h2><p>iOSにはターミナルがないので、gitのコマンドラインツールはインストールできません。代わりに必要なのは、Gitを内蔵したアプリです。Code Editorには、多くのデスクトップツールが使っているGitライブラリlibgit2が組み込まれていて、クローン、コミット、ブランチ、マージ、プッシュ、プルをすべてデバイス上で行います（GitとGitHubはCode Editor Proの機能です）。</p><p>知っておきたい制限が1つあります。Code EditorはGitHubとHTTPSでのみ通信します。SSHキーには対応しておらず、代わりにGitHubアカウントでサインインします。公開リポジトリならサインインなしでクローンできます。</p></section><section><h2>GitHubからリポジトリをクローンする</h2><p>クローンとは、リポジトリをすべての履歴ごとデバイスにコピーすることです。Code Editorで「開く」メニューから「GitHubからクローン…」を選びます。https://github.com/user/projectのようなリポジトリのURLを貼り付けるか、GitHubでサインインして自分のリポジトリを一覧から選びます。</p><p>サインインはGitHub自身のページで行うので、アプリがパスワードを見ることはありません。アクセストークンはキーチェーンに保存されます。クローンしたリポジトリは、ほかのフォルダと同じく、ファイル一覧、タブ、検索付きのプロジェクトになります。</p><ul><li>クローンは常にアプリのローカルの「Projects」フォルダに保存され、iCloud Driveには置かれません。</li><li>理由：Gitは.gitフォルダに小さなファイルを大量に保存し、iCloudがそれをバックグラウンドで同期するとリポジトリが壊れることがあるからです。同期にはGitそのものを使います。片方のデバイスでプッシュし、もう片方でプルします。</li><li>リポジトリがiCloud Driveにある場合、Code Editorは「ソース管理」に警告を表示します。</li></ul></section><section><h2>毎日の流れ：変更、コミット、プッシュ</h2><p>プロジェクトで「その他」メニューを開き、「ソース管理」を選びます（Macでは「ソース管理」メニューもあり、⌥⌘Cで開けます）。変更されたファイルがすべて一覧表示されます。ファイルをタップすると差分が表示され、削除された行は赤、追加された行は緑です。下の欄にコミットメッセージを入力してコミットします。メッセージが思いつかなければ、✨ボタンでCode Editor AIが変更内容から1行のメッセージを提案します。</p><p>プッシュでコミットをGitHubに送ります。その前にCode Editorは、送信するコミットと変更されるファイルの確認画面を表示するので、何がオンラインに上がるのか正確にわかります。ブランチ名の横の矢印は、リモートより何コミット進んでいるか、遅れているかを示します。プルでリモートの新しいコミットを取り込みます。</p><p>どのデバイスでも役立つ習慣：</p><ul><li>作業を始める前にプルする。パソコンも使っているならなおさらです。</li><li>関連する小さな変更ごとに、何をなぜ変えたかがわかるメッセージでコミットする。</li><li>ひと区切りついたらプッシュし、ほかのデバイスでプルできるようにする。</li><li>「ソース管理」で履歴を確認し、いつ何があったかを把握する。</li></ul></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.png" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section><h2>ブランチを使う</h2><p>ブランチを使えば、main上の動いているバージョンを危険にさらさずに何かを試せます。機能ごとにブランチを作ってそこでコミットし、完成したらmainにマージします。アイデアがうまくいかなければ、ブランチを削除するだけです。</p><p>Code Editorの「ソース管理」にあるブランチメニューでは、ブランチの切り替え、新規作成、GitHubにしかないブランチ（リモートブランチ）のチェックアウト、別のブランチの現在のブランチへのマージができます。コミットしていない変更があるまま切り替えると、アプリはまず確認します。変更を破棄するか、別のブランチに持っていくか。素のGitは黙って変更を持っていくので、同じ編集が突然別のブランチに現れて驚く人がよくいます。</p></section><section><h2>マージの競合を解決する</h2><p>競合は、同じ行が両側で別々に変更されたときに起こります。たとえば、iPadで見出しを編集し、パソコンでも同じ見出しを変更していて、そこでプルしたような場合です。Gitはファイル内の該当箇所にこのような印を付けます。</p><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#5git">5分でわかるGit：必要な用語</a></li><li><a href="#ipadiphonegit">iPadとiPhoneのGit：できること</a></li><li><a href="#github">GitHubからリポジトリをクローンする</a></li><li><a href="#s4">毎日の流れ：変更、コミット、プッシュ</a></li><li><a href="#s5">ブランチを使う</a></li><li><a href="#s6">マージの競合を解決する</a></li><li><a href="#code-editor">Code Editorでの競合の解決</a></li><li><a href="#s8">既存のプロジェクトをGitHubに置く</a></li></ol></details>
+    <section id="5git"><h2>5分でわかるGit：必要な用語</h2><p>Gitはバージョン管理システムです。保存するたびにフォルダのコピーを取るのではなく、自分で決めたタイミングのスナップショットを、短いメッセージ付きで記録します。GitHubはGitリポジトリをホスティングするWebサイトで、履歴が別の場所にも保存され、ほかの人と一緒に作業できます。</p><p>よく出てくる用語は次のとおりです。</p><ul><li>リポジトリ（repo）：Gitが追跡しているプロジェクトフォルダ。すべての履歴を含みます。</li><li>コミット：変更のスナップショット。&quot;Add contact form&quot;のようなメッセージを付けます。</li><li>リモート／origin：サーバー上にあるリポジトリのコピー。クローン元にはふつうoriginという名前が付きます。</li><li>プッシュ：新しいコミットをリモートに送ること。プル：リモートの新しいコミットを取ってきて自分のコピーに加えること。</li><li>ブランチ：mainに手を触れずに進める別の作業の流れ。たとえば新機能の開発。</li><li>マージ：あるブランチのコミットを別のブランチに取り込むこと。</li><li>競合（コンフリクト）：両側で同じ行が別々に変更され、Gitがどちらが正しいか判断できない状態。</li><li>.gitignore：ビルドの出力やシステムファイルなど、Gitに無視させるファイルの一覧。</li></ul></section><section id="ipadiphonegit"><h2>iPadとiPhoneのGit：できること</h2><p>iOSにはターミナルがないので、gitのコマンドラインツールはインストールできません。代わりに必要なのは、Gitを内蔵したアプリです。Code Editorには、多くのデスクトップツールが使っているGitライブラリlibgit2が組み込まれていて、クローン、コミット、ブランチ、マージ、プッシュ、プルをすべてデバイス上で行います（GitとGitHubはCode Editor Proの機能です）。</p><p>知っておきたい制限が1つあります。Code EditorはGitHubとHTTPSでのみ通信します。SSHキーには対応しておらず、代わりにGitHubアカウントでサインインします。公開リポジトリならサインインなしでクローンできます。</p></section><section id="github"><h2>GitHubからリポジトリをクローンする</h2><p>クローンとは、リポジトリをすべての履歴ごとデバイスにコピーすることです。Code Editorで「開く」メニューから「GitHubからクローン…」を選びます。https://github.com/user/projectのようなリポジトリのURLを貼り付けるか、GitHubでサインインして自分のリポジトリを一覧から選びます。</p><p>サインインはGitHub自身のページで行うので、アプリがパスワードを見ることはありません。アクセストークンはキーチェーンに保存されます。クローンしたリポジトリは、ほかのフォルダと同じく、ファイル一覧、タブ、検索付きのプロジェクトになります。</p><ul><li>クローンは常にアプリのローカルの「Projects」フォルダに保存され、iCloud Driveには置かれません。</li><li>理由：Gitは.gitフォルダに小さなファイルを大量に保存し、iCloudがそれをバックグラウンドで同期するとリポジトリが壊れることがあるからです。同期にはGitそのものを使います。片方のデバイスでプッシュし、もう片方でプルします。</li><li>リポジトリがiCloud Driveにある場合、Code Editorは「ソース管理」に警告を表示します。</li></ul></section><section id="s4"><h2>毎日の流れ：変更、コミット、プッシュ</h2><p>プロジェクトで「その他」メニューを開き、「ソース管理」を選びます（Macでは「ソース管理」メニューもあり、⌥⌘Cで開けます）。変更されたファイルがすべて一覧表示されます。ファイルをタップすると差分が表示され、削除された行は赤、追加された行は緑です。下の欄にコミットメッセージを入力してコミットします。メッセージが思いつかなければ、✨ボタンでCode Editor AIが変更内容から1行のメッセージを提案します。</p><p>プッシュでコミットをGitHubに送ります。その前にCode Editorは、送信するコミットと変更されるファイルの確認画面を表示するので、何がオンラインに上がるのか正確にわかります。ブランチ名の横の矢印は、リモートより何コミット進んでいるか、遅れているかを示します。プルでリモートの新しいコミットを取り込みます。</p><p>どのデバイスでも役立つ習慣：</p><ul><li>作業を始める前にプルする。パソコンも使っているならなおさらです。</li><li>関連する小さな変更ごとに、何をなぜ変えたかがわかるメッセージでコミットする。</li><li>ひと区切りついたらプッシュし、ほかのデバイスでプルできるようにする。</li><li>「ソース管理」で履歴を確認し、いつ何があったかを把握する。</li></ul></section><a class="guide-strip" href="/ja/code-editor/"><img src="/assets/apps/code-editor/icon.webp" alt="" width="32" height="32" loading="lazy"><span>コードエディタならもっと簡単</span><b>詳しく見る →</b></a><section id="s5"><h2>ブランチを使う</h2><p>ブランチを使えば、main上の動いているバージョンを危険にさらさずに何かを試せます。機能ごとにブランチを作ってそこでコミットし、完成したらmainにマージします。アイデアがうまくいかなければ、ブランチを削除するだけです。</p><p>Code Editorの「ソース管理」にあるブランチメニューでは、ブランチの切り替え、新規作成、GitHubにしかないブランチ（リモートブランチ）のチェックアウト、別のブランチの現在のブランチへのマージができます。コミットしていない変更があるまま切り替えると、アプリはまず確認します。変更を破棄するか、別のブランチに持っていくか。素のGitは黙って変更を持っていくので、同じ編集が突然別のブランチに現れて驚く人がよくいます。</p></section><section id="s6"><h2>マージの競合を解決する</h2><p>競合は、同じ行が両側で別々に変更されたときに起こります。たとえば、iPadで見出しを編集し、パソコンでも同じ見出しを変更していて、そこでプルしたような場合です。Gitはファイル内の該当箇所にこのような印を付けます。</p><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
 &lt;h1&gt;Welcome to my site&lt;/h1&gt;
 =======
 &lt;h1&gt;Hello and welcome&lt;/h1&gt;
-&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</code></pre></section><section><h2>Code Editorでの競合の解決</h2><p>「ソース管理」に競合しているファイルが一覧表示されるので、タップして開きます。エディタでは競合している各ブロックに色が付き（緑がこのデバイスの版、青がもう一方）、コードの上のバーで競合から競合へジャンプできます。カーソル位置の競合について「あなたの版を残す」「もう一方を採用」「両方を残す」を選ぶか、「ソース管理」のファイルのメニューからファイル全体に同じ選択を適用します。</p><p>両方の版に残したい内容があるときは、「AIで統合」でファイルをCode Editor AIに渡すと、1つの版にまとめてくれます。それをあなたが確認します。競合がなくなると「ソース管理」にそう表示されるので、コミットすればマージは完了です。</p><ul><li>選ぶ前に両方の版を読む。新しいほうが正しいとは限りません。</li><li>解決したら、コミットする前にプレビューを見るかコードを実行する。</li><li>こまめにプルする。小さく頻繁なマージなら競合はめったに起きません。</li></ul></section><section><h2>既存のプロジェクトをGitHubに置く</h2><p>まだGitリポジトリになっていないプロジェクトも、1ステップでGitHubに置けます。「ソース管理」の「GitHubに公開」を使うと、あなたのアカウントにリポジトリを作り、.gitignore付きで最初のコミットをしてプッシュします。今はまだすべてをデバイス上に置いておきたいなら、代わりにローカルリポジトリにしておくこともできます。あとから公開することも可能です。</p><p>コミットにはGitHubの名前と、GitHubが用意する非公開のnoreplyアドレスが記録されるので、本当のメールアドレスが公開の履歴に残ることはありません。どちらも「設定」›「GitHub」で変更できます。プロジェクトがWebサイトなら、GitHub Pagesで無料で公開できます。<a href="/ja/guides/publish-website-github-pages/">GitHub PagesでWebサイトを公開する</a>をご覧ください。</p></section>
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</code></pre></section><section id="code-editor"><h2>Code Editorでの競合の解決</h2><p>「ソース管理」に競合しているファイルが一覧表示されるので、タップして開きます。エディタでは競合している各ブロックに色が付き（緑がこのデバイスの版、青がもう一方）、コードの上のバーで競合から競合へジャンプできます。カーソル位置の競合について「あなたの版を残す」「もう一方を採用」「両方を残す」を選ぶか、「ソース管理」のファイルのメニューからファイル全体に同じ選択を適用します。</p><p>両方の版に残したい内容があるときは、「AIで統合」でファイルをCode Editor AIに渡すと、1つの版にまとめてくれます。それをあなたが確認します。競合がなくなると「ソース管理」にそう表示されるので、コミットすればマージは完了です。</p><ul><li>選ぶ前に両方の版を読む。新しいほうが正しいとは限りません。</li><li>解決したら、コミットする前にプレビューを見るかコードを実行する。</li><li>こまめにプルする。小さく頻繁なマージなら競合はめったに起きません。</li></ul></section><section id="s8"><h2>既存のプロジェクトをGitHubに置く</h2><p>まだGitリポジトリになっていないプロジェクトも、1ステップでGitHubに置けます。「ソース管理」の「GitHubに公開」を使うと、あなたのアカウントにリポジトリを作り、.gitignore付きで最初のコミットをしてプッシュします。今はまだすべてをデバイス上に置いておきたいなら、代わりにローカルリポジトリにしておくこともできます。あとから公開することも可能です。</p><p>コミットにはGitHubの名前と、GitHubが用意する非公開のnoreplyアドレスが記録されるので、本当のメールアドレスが公開の履歴に残ることはありません。どちらも「設定」›「GitHub」で変更できます。プロジェクトがWebサイトなら、GitHub Pagesで無料で公開できます。<a href="/ja/guides/publish-website-github-pages/">GitHub PagesでWebサイトを公開する</a>をご覧ください。</p></section>
     <aside class="guide-app">
-      <img src="/assets/apps/code-editor/icon.png" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
+      <img src="/assets/apps/code-editor/icon.webp" alt="コードエディタ app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/code-editor/">コードエディタ: HTML, Python, JS</a></h2>
         <p>Code Editor AIがプロジェクトの中で一緒にコードを書き、変更します。ライブプレビュー、コンソール、オフラインのPython、20以上の言語に対応。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/code-editor/">詳しく見る →</a>
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>パソコンなしでiPadでGitを使えますか？</summary><p>はい、Gitを内蔵したアプリを使えば可能です。iOSにはgitコマンド用のターミナルはありませんが、Code EditorのようなアプリはGitライブラリを内蔵していて、クローン、コミット、ブランチ、マージ、プッシュ、プルをデバイス上で行います。</p></details><details><summary>リポジトリをクローンするのにGitHubアカウントは必要ですか？</summary><p>公開リポジトリなら不要です。URLを貼り付けてクローンするだけです。非公開リポジトリや、自分のコミットをプッシュするにはGitHubでサインインします。</p></details><details><summary>Code EditorはSSHキーに対応していますか？</summary><p>いいえ。GitHubとはHTTPSで接続し、SSHキーの代わりにGitHubのサインインを使います。</p></details><details><summary>GitリポジトリをiCloud Driveに置いてもいいですか？</summary><p>おすすめしません。iCloudはバックグラウンドでファイルを同期するため、リポジトリの.gitフォルダが壊れた状態になることがあります。リポジトリはデバイス上に置き、デバイス間の作業の受け渡しにはプッシュとプルを使いましょう。</p></details><details><summary>コミットとプッシュの違いは？</summary><p>コミットは、ローカルのリポジトリにスナップショットを保存することです。プッシュは、新しいコミットをGitHubなどのリモートにアップロードすることです。プッシュするまで、あなたのコミットはほかの誰にも見えません。</p></details><details><summary>Code EditorのGitは無料ですか？</summary><p>GitとGitHubはCode Editor Proの機能です。無料版では、Gitなしのプロジェクトでコードの編集、プレビュー、実行ができます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="コードエディタ">
-    <img src="/assets/apps/code-editor/icon.png" alt="" width="64" height="64">
+    <img src="/assets/apps/code-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/code-editor/">コードエディタ</a>
     <p>Webサイトもスクリプトもどこでも</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
   <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/publish-website-github-pages/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法</h3>
   <p>iPhoneやiPadからGitHub Pagesで無料でWebサイトを公開する方法。費用、URL、相対リンク、よくある落とし穴まで。あなたのサイトを今すぐ公開しましょう。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/html-on-ipad/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでHTML、CSS、JavaScriptを書く方法</h3>
   <p>iPadやiPhoneでHTML、CSS、JavaScriptを書く方法。完成したサンプルページ、ライブプレビュー、プロジェクトフォルダ、スマホでのテスト、公開まで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/ai-coding-assistant/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでAIコーディングアシスタントを使う：Claude、ChatGPT、Gemini</h3>
   <p>iPadとiPhoneでAIを使ってコーディング。内蔵のCode Editor AIか、自分のAPIキーでClaude、ChatGPT、Gemini。プロンプトのコツ、変更の確認、プライバシーまで解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/javascript-console-iphone/" style="--accent:#fb6b3c">
-  <span class="genre"><img src="/assets/apps/code-editor/icon.png" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
+  <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPhoneでJavaScriptをデバッグする：コンソールの使い方</h3>
   <p>iPhoneやiPadでconsole.logやJavaScriptのエラーを見る方法。SafariのWebインスペクタ、内蔵コンソール、よくあるエラーメッセージと直し方を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
 <a class="guide-bar" href="https://apps.apple.com/jp/app/id6448794019" rel="noopener">
-  <img src="/assets/apps/code-editor/icon.png" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
+  <img src="/assets/apps/code-editor/icon.webp" alt="" width="40" height="40"><span><b>コードエディタ</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
   <div><img src="/assets/logo.svg" alt="" width="28" height="28"><span>© 2026 Julian Lau</span></div>
