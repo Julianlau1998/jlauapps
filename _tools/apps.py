@@ -7,19 +7,9 @@ import os
 
 DOCS = os.path.expanduser("~/Documents")
 
-# Order on the home page; `group` decides the section. `feature_screens` pairs a feature (its index
+# Order on the home page (within each group); `group` decides the section, GROUPS their order. `feature_screens` pairs a feature (its index
 # in the store description) with a plain app screen from the app's raw/ captures ("<lang>-iphone-<name>.png").
 APPS = [
-    dict(slug="howlnight", id=6829856365, accent="#8b5cf6", group="play",
-         texts=f"{DOCS}/StoreScreenshots HowlNight/App Store Texte.md",
-         shots=f"{DOCS}/StoreScreenshots HowlNight/iPhone 6.9",
-         feature_screens={0: "werewolf", 1: "impostor", 2: "bomb", 3: "explain"},
-         category="GameApplication", genre={"en": "Party game", "de": "Partyspiel"}),
-    dict(slug="cardfox", id=6826939608, accent="#f97316", group="play",
-         texts=f"{DOCS}/StoreScreenshots Cardfox/App Store Texte.md",
-         shots=f"{DOCS}/StoreScreenshots Cardfox/iPhone 6.9",
-         feature_screens={0: "scan", 1: "study", 5: "stats", 6: "design"},
-         category="EducationalApplication", genre={"en": "Learning", "de": "Lernen"}),
     dict(slug="code-editor", id=6448794019, accent="#fb6b3c", group="create",
          texts=f"{DOCS}/StoreScreenshots Code Editor/App Store Texte.md",
          shots=f"{DOCS}/StoreScreenshots Code Editor/iPhone 6.9",
@@ -50,6 +40,16 @@ APPS = [
          shots=f"{DOCS}/StoreScreenshots txt Editor/iPhone 6.9",
          feature_screens={0: "editor", 1: "home"},
          category="ProductivityApplication", genre={"en": "Notes", "de": "Notizen"}),
+    dict(slug="cardfox", id=6826939608, accent="#f97316", group="play",
+         texts=f"{DOCS}/StoreScreenshots Cardfox/App Store Texte.md",
+         shots=f"{DOCS}/StoreScreenshots Cardfox/iPhone 6.9",
+         feature_screens={0: "scan", 1: "study", 5: "stats", 6: "design"},
+         category="EducationalApplication", genre={"en": "Learning", "de": "Lernen"}),
+    dict(slug="howlnight", id=6829856365, accent="#8b5cf6", group="play",
+         texts=f"{DOCS}/StoreScreenshots HowlNight/App Store Texte.md",
+         shots=f"{DOCS}/StoreScreenshots HowlNight/iPhone 6.9",
+         feature_screens={0: "werewolf", 1: "impostor", 2: "bomb", 3: "explain"},
+         category="GameApplication", genre={"en": "Party game", "de": "Partyspiel"}),
     dict(slug="adnumbers", id=6826622598, accent="#f5a524", group="money",
          texts=f"{DOCS}/StoreScreenshots AdNumbers/App Store Texte.md",
          shots=f"{DOCS}/StoreScreenshots AdNumbers/iPhone 6.9",
@@ -124,8 +124,8 @@ EXTERNAL = [
 ]
 
 GROUPS = {
-    "play": {"en": "Play & learn", "de": "Spielen & lernen"},
     "create": {"en": "Write & code", "de": "Schreiben & programmieren"},
+    "play": {"en": "Play & learn", "de": "Spielen & lernen"},
     "money": {"en": "Money & business", "de": "Geld & Business"},
     "health": {"en": "Health & fitness", "de": "Gesundheit & Fitness"},
     "everyday": {"en": "Everyday calculators", "de": "Rechner für den Alltag"},

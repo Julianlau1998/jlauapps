@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from apps import APPS, ETF_TEXTS, EXTERNAL, GROUPS  # noqa: E402
+from apps import APPS, DOCS, ETF_TEXTS, EXTERNAL, GROUPS  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://jlauapps.com"
@@ -521,14 +521,27 @@ def home(lang, data, external_icons, external_shots):
     t = UI[lang]
     groups = ""
     for key, label in GROUPS.items():
-        cards = [app_card(app, lang, data[app["slug"]]) for app in APPS if app["group"] == key]
-        cards += [external_card(item, lang, external_icons[item["slug"]]) for item in EXTERNAL if item["group"] == key]
+        # Apps with their own website (YarnSpace) lead their group.
+        cards = [external_card(item, lang, external_icons[item["slug"]]) for item in EXTERNAL if item["group"] == key]
+        cards += [app_card(app, lang, data[app["slug"]]) for app in APPS if app["group"] == key]
         cards += [upcoming_card(app, lang) for app in UPCOMING if app.get("group") == key]
         groups += f'<section class="group"><h2>{label[lang]}</h2><div class="grid">{"".join(cards)}</div></section>\n'
 
-    # YarnSpace on the left (where Cardfox was), HowlNight big in the middle, Owlvest on the right.
-    shots = [external_shots["yarnspace"][lang], data["howlnight"]["shots"][lang][0], (data["etf-calculator"]["shots"][lang] or [None])[0]]
-    showcase = "".join(f'<img src="{u}" alt="" loading="lazy" width="320" height="695">' for u in shots if u)
+    # Plain app screens (no store captions) in drawn iPhones, like on yarnspace.app: YarnSpace on
+    # the left, Cardfox (its home screen) big in the middle, Owlvest on the right.
+    screens = [(f"{DOCS}/StoreScreenshots/raw", "yarnspace", "project"),
+               (f"{DOCS}/StoreScreenshots Cardfox/raw", "cardfox", "home"),
+               (f"{DOCS}/StoreScreenshots ETF Calculator/raw", "etf-calculator", "calculator")]
+    showcase = ""
+    for folder, slug, name in screens:
+        src = os.path.join(folder, f"{lang}-iphone-{name}.png")
+        url = f"/assets/apps/{slug}/home-{lang}-{name}.jpg"
+        if os.path.exists(src):
+            resize(src, os.path.join(ROOT, url.lstrip("/")), 1400)
+        if os.path.exists(os.path.join(ROOT, url.lstrip("/"))):
+            pic = picture(url, 'alt="" width="644" height="1400"')
+            showcase += f'<div class="iphone">{pic}<span class="side"></span></div>'
+
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}{path_for(lang, app['slug'])}",
               "name": short_name(data[app["slug"]]["texts"][lang]["name"])} for i, app in enumerate(APPS)]
     ld = [
@@ -557,7 +570,7 @@ def home(lang, data, external_icons, external_shots):
 </main>
 {footer(lang)}"""
     write(path_for(lang), page(lang, head(lang, t["site_title"], t["site_description"], path_for(lang), alternates,
-                                          extra=extra, image=data["howlnight"]["shots"][lang][0]), body, body_class="home"))
+                                          extra=extra, image=data["cardfox"]["shots"][lang][2]), body, body_class="home"))
 
 
 def feature_screen(app, lang, index):
