@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Lire un fichier CSV ou JSON en Python (iPhone et iPad)">
 <meta property="og:description" content="Lire des fichiers CSV et JSON en Python : csv.reader, DictReader, json.load, CSV d’Excel avec points-virgules, moyennes et pandas. Marche aussi sur iPhone.">
 <meta property="og:url" content="https://jlauapps.com/fr/guides/lire-fichier-csv-json-python/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6450125642">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comment lire des fichiers CSV et JSON en Python", "description": "Lire des fichiers CSV et JSON en Python : csv.reader, DictReader, json.load, CSV d’Excel avec points-virgules, moyennes et pandas. Marche aussi sur iPhone.", "inLanguage": "fr", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/fr/guides/lire-fichier-csv-json-python/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/fr/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comment lire des fichiers CSV et JSON en Python", "description": "Lire des fichiers CSV et JSON en Python : csv.reader, DictReader, json.load, CSV d’Excel avec points-virgules, moyennes et pandas. Marche aussi sur iPhone.", "inLanguage": "fr", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/fr/guides/lire-fichier-csv-json-python/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/fr/python-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Comment lire des fichiers CSV et JSON en Python", "item": "https://jlauapps.com/fr/guides/lire-fichier-csv-json-python/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment lire un fichier CSV en Python ?", "acceptedAnswer": {"@type": "Answer", "text": "Utilisez le module csv de la bibliothèque standard : ouvrez le fichier avec open(\"data.csv\", newline=\"\", encoding=\"utf-8\") dans un bloc with et passez-le à csv.reader pour obtenir des listes, ou à csv.DictReader pour des dictionnaires dont les clés viennent de l’en-tête."}}, {"@type": "Question", "name": "Comment lire un fichier CSV avec des points-virgules ?", "acceptedAnswer": {"@type": "Answer", "text": "Passez delimiter=\";\" à csv.reader ou csv.DictReader, ou sep=\";\" à pandas.read_csv. Les nombres au format français comme 1 234,56 doivent être convertis : retirez les espaces, remplacez la virgule par un point, puis utilisez float(), ou laissez pandas gérer la virgule avec decimal=\",\"."}}, {"@type": "Question", "name": "Peut-on lire des fichiers CSV en Python sur iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Dans Python Editor, placez le fichier CSV à côté de votre script dans le même projet, et open(\"data.csv\") le lit, directement sur l’appareil et même hors ligne. Les modules csv et json font partie de la bibliothèque standard."}}, {"@type": "Question", "name": "Quelle différence entre json.load et json.loads ?", "acceptedAnswer": {"@type": "Answer", "text": "json.load lit du JSON depuis un fichier ouvert, json.loads analyse du JSON depuis une chaîne. Même chose pour json.dump (vers un fichier) et json.dumps (vers une chaîne)."}}, {"@type": "Question", "name": "Mon programme peut-il enregistrer des fichiers dans Python Editor ?", "acceptedAnswer": {"@type": "Answer", "text": "L’écriture fonctionne pendant l’exécution, mais les fichiers ne sont pas enregistrés dans le dossier de votre projet. Pour garder un résultat, affichez-le et copiez le texte dans un fichier de votre projet."}}]}</script>
 </head>
@@ -145,7 +146,12 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=False garde les accent
     <span class="fine">Gratuit sur l’App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/pandas-ipad-iphone/" style="--accent:#4f8cff">
+  <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/jupyter-notebook-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Jupyter Notebook sur iPad : ouvrir et exécuter des fichiers .ipynb</h3>
+  <p>Oui, Jupyter fonctionne sur iPad : ouvrez des fichiers .ipynb, exécutez cellules de code et Markdown, tracez avec matplotlib, sur l’appareil et hors ligne.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/pandas-ipad-iphone/" style="--accent:#4f8cff">
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>pandas sur iPad et iPhone : analyser des données avec Python</h3>
   <p>Utilisez pandas et numpy sur iPad et iPhone : lire un CSV, l’examiner avec head et describe, filtrer, grouper, trier et tracer avec matplotlib. À vous de jouer.</p>
@@ -159,11 +165,6 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=False garde les accent
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Comment exécuter du Python sur iPhone et iPad (hors ligne)</h3>
   <p>Exécuter du Python sur iPhone et iPad : une app avec son propre Python 3, un script, un toucher. Gratuit, hors ligne, avec input(), numpy et matplotlib.</p>
-  <span class="more-link">Lire le guide →</span>
-</a><a class="guide-card" href="/fr/guides/exemples-python-turtle/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
-  <h3>Python turtle : 5 exemples pour commencer</h3>
-  <p>Cinq exemples Python turtle courts, prêts à lancer : un carré, une étoile remplie, une spirale colorée, une rosace de cercles et un arbre récursif.</p>
   <span class="more-link">Lire le guide →</span>
 </a></div></section>
 </main>

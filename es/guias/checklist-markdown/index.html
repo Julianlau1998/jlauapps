@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Checklist en Markdown: tareas con «- [ ]» y «- [x]»">
 <meta property="og:description" content="Cómo hacer una checklist en Markdown: sintaxis de listas de tareas, tareas anidadas, código dentro de tareas y dónde se marcan las casillas o solo se ven.">
 <meta property="og:url" content="https://jlauapps.com/es/guias/checklist-markdown/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1617814051">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Checklists y listas de tareas en Markdown, explicadas", "description": "Cómo hacer una checklist en Markdown: sintaxis de listas de tareas, tareas anidadas, código dentro de tareas y dónde se marcan las casillas o solo se ven.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/es/guias/checklist-markdown/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor y Visor", "url": "https://jlauapps.com/es/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Checklists y listas de tareas en Markdown, explicadas", "description": "Cómo hacer una checklist en Markdown: sintaxis de listas de tareas, tareas anidadas, código dentro de tareas y dónde se marcan las casillas o solo se ven.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/es/guias/checklist-markdown/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor y Visor", "url": "https://jlauapps.com/es/markdown-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Checklists y listas de tareas en Markdown, explicadas", "item": "https://jlauapps.com/es/guias/checklist-markdown/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo hago una casilla de verificación en Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe un elemento de lista con corchetes: «- [ ] Tarea» para una casilla vacía y «- [x] Tarea» para una marcada. El espacio dentro de los corchetes vacíos y el espacio después son obligatorios."}}, {"@type": "Question", "name": "¿Por qué mi checklist de Markdown muestra [ ] en vez de una casilla?", "acceptedAnswer": {"@type": "Answer", "text": "O el renderizador no admite GitHub Flavored Markdown, o la sintaxis tiene un pequeño fallo, por ejemplo «- []» sin espacio, [ x ] con espacios de más o falta el guion."}}, {"@type": "Question", "name": "¿Puedo marcar casillas en un README de GitHub?", "acceptedAnswer": {"@type": "Answer", "text": "No. En los archivos .md que ves en un repositorio, GitHub muestra las casillas pero no puedes pulsarlas. Tienes que cambiar [ ] por [x] en el archivo. En issues, pull requests y comentarios las casillas sí se pueden marcar."}}, {"@type": "Question", "name": "¿Cómo anido tareas en Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Sangra la subtarea para que quede alineada con el texto de la tarea padre, normalmente dos espacios bajo «- [ ]». La tarea padre y las subtareas se marcan por separado."}}, {"@type": "Question", "name": "¿Es correcto X o x para una tarea hecha?", "acceptedAnswer": {"@type": "Answer", "text": "Las dos. GFM acepta una x minúscula o mayúscula entre los corchetes. La mayoría usa la minúscula."}}, {"@type": "Question", "name": "¿Puedo hacer checklists en el iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. En Markdown Editor la barra de formato inserta una casilla de verificación con un toque, y la vista previa muestra las casillas. La lista sigue siendo un archivo .md normal en la app Archivos."}}]}</script>
 </head>
@@ -111,7 +112,12 @@
     <span class="fine">Gratis en el App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/chuleta-markdown/" style="--accent:#6d7cff">
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/crear-archivo-txt-iphone/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor de texto y notas</span>
+  <h3>Cómo crear y editar un archivo .txt en el iPhone y el iPad</h3>
+  <p>Crea un archivo .txt en el iPhone o el iPad en 3 pasos: abre un editor de texto, escribe y encuéntralo en Archivos. Y cómo hacerlo en Mac y Windows.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/chuleta-markdown/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor y Visor</span>
   <h3>Chuleta de Markdown: toda la sintaxis de un vistazo</h3>
   <p>Chuleta de Markdown: títulos, negrita, cursiva, enlaces, imágenes, listas, código y citas, más tablas GFM, listas de tareas y tachado. Guárdala y copia.</p>
@@ -125,11 +131,6 @@
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor y Visor</span>
   <h3>Cómo hacer tablas en Markdown</h3>
   <p>Tablas en Markdown: barras y fila de encabezado, alinear columnas con dos puntos, escapar |, formato y saltos de línea en celdas, y sus límites. Con ejemplos.</p>
-  <span class="more-link">Leer la guía →</span>
-</a><a class="guide-card" href="/es/guias/mejores-apps-markdown-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor y Visor</span>
-  <h3>Las mejores apps de Markdown para iPhone y iPad, comparadas</h3>
-  <p>Markdown Editor abre y edita archivos .md en el iPhone al momento, sin bóveda ni cuenta. Comparado con Obsidian, iA Writer, Bear, Drafts y 1Writer.</p>
   <span class="more-link">Leer la guía →</span>
 </a></div></section>
 </main>

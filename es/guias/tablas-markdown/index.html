@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Tablas en Markdown: crearlas, alinearlas y darles formato">
 <meta property="og:description" content="Tablas en Markdown: barras y fila de encabezado, alinear columnas con dos puntos, escapar |, formato y saltos de línea en celdas, y sus límites. Con ejemplos.">
 <meta property="og:url" content="https://jlauapps.com/es/guias/tablas-markdown/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1617814051">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo hacer tablas en Markdown", "description": "Tablas en Markdown: barras y fila de encabezado, alinear columnas con dos puntos, escapar |, formato y saltos de línea en celdas, y sus límites. Con ejemplos.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-11-10", "mainEntityOfPage": "https://jlauapps.com/es/guias/tablas-markdown/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor y Visor", "url": "https://jlauapps.com/es/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo hacer tablas en Markdown", "description": "Tablas en Markdown: barras y fila de encabezado, alinear columnas con dos puntos, escapar |, formato y saltos de línea en celdas, y sus límites. Con ejemplos.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-12", "mainEntityOfPage": "https://jlauapps.com/es/guias/tablas-markdown/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor y Visor", "url": "https://jlauapps.com/es/markdown-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Cómo hacer tablas en Markdown", "item": "https://jlauapps.com/es/guias/tablas-markdown/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo alineo una columna en una tabla de Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Pon dos puntos en la fila separadora: :--- para la izquierda, :---: para centrar y ---: para la derecha. La alineación se aplica a toda la columna."}}, {"@type": "Question", "name": "¿Puedo hacer una tabla de Markdown sin fila de encabezado?", "acceptedAnswer": {"@type": "Answer", "text": "No. GFM exige una fila de encabezado y la fila separadora debajo. Un truco habitual es un encabezado con celdas vacías, pero muchos renderizadores lo siguen dibujando como una línea vacía."}}, {"@type": "Question", "name": "¿Puedo combinar celdas en una tabla de Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "No. Las tablas de Markdown no tienen colspan ni rowspan. Si necesitas celdas combinadas, usa una tabla HTML en un renderizador que permita HTML."}}, {"@type": "Question", "name": "¿Cómo pongo un | dentro de una celda?", "acceptedAnswer": {"@type": "Answer", "text": "Escápalo con una barra invertida: \\|. En GitHub Flavored Markdown también funciona dentro del código en línea de la tabla."}}, {"@type": "Question", "name": "¿Cómo añado un salto de línea dentro de una celda?", "acceptedAnswer": {"@type": "Answer", "text": "Cada fila tiene que estar en una sola línea del código. Donde se permite HTML, como en GitHub, escribe <br> en el punto donde debe saltar la línea."}}, {"@type": "Question", "name": "¿Las tablas de Markdown funcionan en todas partes?", "acceptedAnswer": {"@type": "Answer", "text": "No en todas. Las tablas vienen de GitHub Flavored Markdown, así que funcionan en GitHub y en la mayoría de editores y generadores de sitios modernos, pero no en renderizadores que solo admiten CommonMark estricto o el Markdown original."}}]}</script>
 </head>
@@ -48,7 +49,7 @@
   <article>
     <p class="kicker">Guías sobre Markdown Editor y Visor</p>
     <h1>Cómo hacer tablas en Markdown</h1>
-    <p class="byline">Julian Lau · <time datetime="2026-11-10">Actualizado: noviembre 2026</time></p>
+    <p class="byline">Julian Lau · <time datetime="2026-12-12">Actualizado: diciembre 2026</time></p>
     <div class="guide-intro"><p>Las tablas no forman parte del Markdown original ni de CommonMark. Vienen de GitHub Flavored Markdown (GFM) y, como GitHub las popularizó, casi todos los editores de Markdown y generadores de sitios modernos admiten la misma sintaxis con barras verticales.</p><p>Esta guía explica la estructura básica, la alineación de columnas, cómo escapar caracteres y dar formato dentro de las celdas, y los límites con los que te toparás tarde o temprano.</p></div>
     <div class="guide-app-inline">
       <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor y Visor app icon" width="56" height="56">
@@ -81,7 +82,7 @@ Linus | Editor</code></pre><ul><li>La fila de encabezado es obligatoria. GFM no 
       </div>
     </aside>
     <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cómo alineo una columna en una tabla de Markdown?</summary><p>Pon dos puntos en la fila separadora: :--- para la izquierda, :---: para centrar y ---: para la derecha. La alineación se aplica a toda la columna.</p></details><details><summary>¿Puedo hacer una tabla de Markdown sin fila de encabezado?</summary><p>No. GFM exige una fila de encabezado y la fila separadora debajo. Un truco habitual es un encabezado con celdas vacías, pero muchos renderizadores lo siguen dibujando como una línea vacía.</p></details><details><summary>¿Puedo combinar celdas en una tabla de Markdown?</summary><p>No. Las tablas de Markdown no tienen colspan ni rowspan. Si necesitas celdas combinadas, usa una tabla HTML en un renderizador que permita HTML.</p></details><details><summary>¿Cómo pongo un | dentro de una celda?</summary><p>Escápalo con una barra invertida: \|. En GitHub Flavored Markdown también funciona dentro del código en línea de la tabla.</p></details><details><summary>¿Cómo añado un salto de línea dentro de una celda?</summary><p>Cada fila tiene que estar en una sola línea del código. Donde se permite HTML, como en GitHub, escribe &lt;br&gt; en el punto donde debe saltar la línea.</p></details><details><summary>¿Las tablas de Markdown funcionan en todas partes?</summary><p>No en todas. Las tablas vienen de GitHub Flavored Markdown, así que funcionan en GitHub y en la mayoría de editores y generadores de sitios modernos, pero no en renderizadores que solo admiten CommonMark estricto o el Markdown original.</p></details></div></section>
-    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: noviembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Markdown Editor y Visor">
     <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="64" height="64">
@@ -91,7 +92,12 @@ Linus | Editor</code></pre><ul><li>La fila de encabezado es obligatoria. GFM no 
     <span class="fine">Gratis en el App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/chuleta-markdown/" style="--accent:#6d7cff">
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/crear-archivo-txt-iphone/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor de texto y notas</span>
+  <h3>Cómo crear y editar un archivo .txt en el iPhone y el iPad</h3>
+  <p>Crea un archivo .txt en el iPhone o el iPad en 3 pasos: abre un editor de texto, escribe y encuéntralo en Archivos. Y cómo hacerlo en Mac y Windows.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/chuleta-markdown/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor y Visor</span>
   <h3>Chuleta de Markdown: toda la sintaxis de un vistazo</h3>
   <p>Chuleta de Markdown: títulos, negrita, cursiva, enlaces, imágenes, listas, código y citas, más tablas GFM, listas de tareas y tachado. Guárdala y copia.</p>
@@ -105,11 +111,6 @@ Linus | Editor</code></pre><ul><li>La fila de encabezado es obligatoria. GFM no 
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor y Visor</span>
   <h3>Las mejores apps de Markdown para iPhone y iPad, comparadas</h3>
   <p>Markdown Editor abre y edita archivos .md en el iPhone al momento, sin bóveda ni cuenta. Comparado con Obsidian, iA Writer, Bear, Drafts y 1Writer.</p>
-  <span class="more-link">Leer la guía →</span>
-</a><a class="guide-card" href="/es/guias/checklist-markdown/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor y Visor</span>
-  <h3>Checklists y listas de tareas en Markdown, explicadas</h3>
-  <p>Cómo hacer una checklist en Markdown: sintaxis de listas de tareas, tareas anidadas, código dentro de tareas y dónde se marcan las casillas o solo se ven.</p>
   <span class="more-link">Leer la guía →</span>
 </a></div></section>
 </main>

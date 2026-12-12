@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="LaTeXで行列を書く：pmatrix・bmatrix">
 <meta property="og:description" content="LaTeXで行列を書く方法。pmatrix、bmatrix、vmatrix、インラインの行列と拡大係数行列、align、cases、連立方程式まで、コピーして使えるコード付きで解説します。">
 <meta property="og:url" content="https://jlauapps.com/ja/guides/latex-matrix/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1621591035">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LaTeXで行列と揃えた数式を書く方法", "description": "LaTeXで行列を書く方法。pmatrix、bmatrix、vmatrix、インラインの行列と拡大係数行列、align、cases、連立方程式まで、コピーして使えるコード付きで解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/ja/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LaTeXで行列と揃えた数式を書く方法", "description": "LaTeXで行列を書く方法。pmatrix、bmatrix、vmatrix、インラインの行列と拡大係数行列、align、cases、連立方程式まで、コピーして使えるコード付きで解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-12", "mainEntityOfPage": "https://jlauapps.com/ja/guides/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/ja/latex-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "LaTeXで行列と揃えた数式を書く方法", "item": "https://jlauapps.com/ja/guides/latex-matrix/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "pmatrixとbmatrixの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "括弧だけです。pmatrixは丸括弧、bmatrixは角括弧を使います。vmatrixは行列式で使う縦棒です。3つともamsmathに含まれています。"}}, {"@type": "Question", "name": "LaTeXで列ベクトルを書くには？", "acceptedAnswer": {"@type": "Answer", "text": "1列の行列を使い、最後以外の成分を\\\\で終えます。たとえば\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}です。"}}, {"@type": "Question", "name": "転置行列はどう書く？", "acceptedAnswer": {"@type": "Answer", "text": "A^Tと書くか、組版としてよりきれいなA^\\topを使います。amssymbがあればA^\\intercalも使えます。"}}, {"@type": "Question", "name": "\\[ … \\]の中にalignを入れるとエラーになるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "alignはそれ自体で独立した数式を作るからです。\\[ … \\]やequationの中では、既存の数式内に揃えたブロックを作るalignedを使いましょう。"}}, {"@type": "Question", "name": "LaTeXで連立方程式を書くには？", "acceptedAnswer": {"@type": "Answer", "text": "\\left\\{ \\begin{aligned} … \\end{aligned} \\right.を使い、各等号の前に&を置きます。区分的に定義された関数にはcases環境を使います。"}}, {"@type": "Question", "name": "10列を超える行列を作るには？", "acceptedAnswer": {"@type": "Answer", "text": "amsmathの行列は標準で10列までです。プリアンブルに\\setcounter{MaxMatrixCols}{20}（またはもっと大きな数）を追加するか、array環境を使います。"}}]}</script>
 </head>
@@ -48,7 +49,7 @@
   <article>
     <p class="kicker">Texletのガイド</p>
     <h1>LaTeXで行列と揃えた数式を書く方法</h1>
-    <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
+    <p class="byline">Julian Lau · <time datetime="2026-12-12">更新：2026年12月</time></p>
     <div class="guide-intro"><p>LaTeXで行列を書くには、amsmathパッケージを読み込み、丸括弧ならpmatrix、角括弧ならbmatrixを使います。たとえば\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}です。&amp;で列を区切り、\\で行を終えます。</p><p>行列、複数行の式変形、連立方程式は、LaTeXではどれも同じ考え方です。環境が内容を行と列に並べ、&amp;で列を区切り、\\で行を終えます。これがわかれば、pmatrix、align、casesは簡単です。</p><p>LaTeXに組み込まれているarrayを除き、このガイドの環境はすべてamsmathパッケージのものです。文書全体を書くときは、プリアンブルに\usepackage{amsmath}を追加しましょう。ないと「Environment pmatrix undefined」のようなエラーになります。</p></div>
     <div class="guide-app-inline">
       <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">

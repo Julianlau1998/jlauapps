@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="How to Read CSV and JSON Files in Python (iPhone &amp; iPad)">
 <meta property="og:description" content="Read CSV and JSON files in Python: csv.reader, DictReader, json.load, German CSV with semicolons, averages and pandas. Works on iPhone and iPad too. Try it now.">
 <meta property="og:url" content="https://jlauapps.com/guides/python-read-csv-json/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6450125642">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to read CSV and JSON files in Python", "description": "Read CSV and JSON files in Python: csv.reader, DictReader, json.load, German CSV with semicolons, averages and pandas. Works on iPhone and iPad too. Try it now.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/python-read-csv-json/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to read CSV and JSON files in Python", "description": "Read CSV and JSON files in Python: csv.reader, DictReader, json.load, German CSV with semicolons, averages and pandas. Works on iPhone and iPad too. Try it now.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/python-read-csv-json/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/python-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to read CSV and JSON files in Python", "item": "https://jlauapps.com/guides/python-read-csv-json/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I read a CSV file in Python?", "acceptedAnswer": {"@type": "Answer", "text": "Use the csv module from the standard library: open the file with open(\"data.csv\", newline=\"\", encoding=\"utf-8\") in a with block and pass it to csv.reader for lists or csv.DictReader for dictionaries keyed by the header line."}}, {"@type": "Question", "name": "How do I read a CSV file with semicolons?", "acceptedAnswer": {"@type": "Answer", "text": "Pass delimiter=\";\" to csv.reader or csv.DictReader, or sep=\";\" to pandas.read_csv. German numbers like 1.234,56 need converting: remove the dots, replace the comma with a point, then use float(), or let pandas do it with decimal=\",\" and thousands=\".\"."}}, {"@type": "Question", "name": "Can I read CSV files in Python on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Python Editor, put the CSV file next to your script in the same project, and open(\"data.csv\") reads it, right on the device and offline too. The csv and json modules are part of the standard library."}}, {"@type": "Question", "name": "What's the difference between json.load and json.loads?", "acceptedAnswer": {"@type": "Answer", "text": "json.load reads JSON from an open file, json.loads parses JSON from a string. The same goes for json.dump (into a file) and json.dumps (into a string)."}}, {"@type": "Question", "name": "Can my program save files in Python Editor?", "acceptedAnswer": {"@type": "Answer", "text": "Writing works while the program runs, but the files are not saved back into your project folder. To keep a result, print it and copy the text into a file of your project."}}]}</script>
 </head>
@@ -143,7 +144,12 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=False keeps umlauts re
     <span class="fine">Free on the App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/pandas-on-ipad/" style="--accent:#4f8cff">
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Jupyter Notebook on iPad: open and run .ipynb files</h3>
+  <p>Yes, you can run Jupyter notebooks on iPad: open .ipynb files, run code and Markdown cells and plot with matplotlib, right on the device and offline.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/pandas-on-ipad/" style="--accent:#4f8cff">
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>pandas on iPad and iPhone: data analysis with Python</h3>
   <p>Use pandas and numpy on iPad and iPhone: read a CSV, inspect it with head and describe, filter, group, sort and plot with matplotlib. Start your first analysis.</p>
@@ -157,11 +163,6 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=False keeps umlauts re
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>How to run Python on iPhone and iPad (offline)</h3>
   <p>Run Python on iPhone and iPad: get an app with its own Python 3, write a script and run it with one tap. Free, offline, with input(), numpy and matplotlib.</p>
-  <span class="more-link">Read guide →</span>
-</a><a class="guide-card" href="/guides/python-turtle-examples/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
-  <h3>Python turtle graphics: 5 examples to start with</h3>
-  <p>Five short, runnable Python turtle examples for beginners: a square, a filled star, a colorful spiral, a ring of circles and a recursive tree. Try them now.</p>
   <span class="more-link">Read guide →</span>
 </a></div></section>
 </main>

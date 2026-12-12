@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Fix Text File Encoding: Broken Umlauts and BOM Explained">
 <meta property="og:description" content="Text file shows Ã¤ or � instead of ä? Learn what UTF-8, ANSI and BOM mean and how to fix the encoding on iPhone, Mac (TextEdit) and Windows PCs.">
 <meta property="og:url" content="https://jlauapps.com/guides/fix-text-file-encoding/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6447488397">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix garbled umlauts and special characters in a text file", "description": "Text file shows Ã¤ or � instead of ä? Learn what UTF-8, ANSI and BOM mean and how to fix the encoding on iPhone, Mac (TextEdit) and Windows PCs.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/fix-text-file-encoding/", "image": "https://jlauapps.com/assets/apps/txt-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "txt Editor", "url": "https://jlauapps.com/txt-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to fix garbled umlauts and special characters in a text file", "description": "Text file shows Ã¤ or � instead of ä? Learn what UTF-8, ANSI and BOM mean and how to fix the encoding on iPhone, Mac (TextEdit) and Windows PCs.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/fix-text-file-encoding/", "image": "https://jlauapps.com/assets/apps/txt-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "txt Editor", "url": "https://jlauapps.com/txt-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to fix garbled umlauts and special characters in a text file", "item": "https://jlauapps.com/guides/fix-text-file-encoding/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does ä show up as Ã¤?", "acceptedAnswer": {"@type": "Answer", "text": "The file is UTF-8, which stores ä as two bytes, but the app read it as Windows-1252, where each of those bytes is a separate character: Ã and ¤. Open the file with UTF-8 as the encoding and the umlauts come back."}}, {"@type": "Question", "name": "What does the � symbol mean?", "acceptedAnswer": {"@type": "Answer", "text": "It’s the Unicode replacement character. An app shows it when bytes aren’t valid in the encoding it expects, typically when a Windows-1252 (ANSI) file is read as UTF-8. Reopen the file as Windows-1252 or Western (Windows Latin 1) and save it as UTF-8."}}, {"@type": "Question", "name": "What does ANSI mean in Notepad?", "acceptedAnswer": {"@type": "Answer", "text": "ANSI is Windows’ name for the system’s legacy code page. On Western European and US systems that is Windows-1252. It can store umlauts and accents, but not most other scripts or emoji, which is why UTF-8 is the better choice today."}}, {"@type": "Question", "name": "Should I save as UTF-8 with or without BOM?", "acceptedAnswer": {"@type": "Answer", "text": "Without BOM for almost everything: notes, code, config files and web content. With BOM mainly for CSV files that will be opened by double-clicking in Excel, because Excel uses the BOM to recognize UTF-8."}}, {"@type": "Question", "name": "Can I change a text file’s encoding on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "txt Editor recognizes UTF-8, UTF-16 with BOM, Windows-1252, ISO Latin-1 and Mac Roman when opening and keeps the file’s encoding when saving. To convert a file to UTF-8, copy its text into a new txt Editor document. Apps like Textastic also let you work with specific encodings."}}, {"@type": "Question", "name": "Why do umlauts look fine on my Mac but broken on Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Mac and iPhone apps save UTF-8 by default, while some Windows programs, especially Excel and older tools, assume ANSI. Save the file as UTF-8 with BOM for Excel, or open it on Windows with an editor that lets you pick UTF-8."}}]}</script>
 </head>
@@ -85,7 +86,12 @@ with open(&quot;fixed.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f
     <span class="fine">Free on the App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/create-txt-file-on-iphone/" style="--accent:#14b8a6">
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/what-is-a-text-file/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
+  <h3>What is a text file? Plain text and .txt explained</h3>
+  <p>A text file (plain text file) contains only characters, no formatting. What’s inside, .txt vs Word, RTF and PDF, and how to open one on any device.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/create-txt-file-on-iphone/" style="--accent:#14b8a6">
   <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
   <h3>How to create and edit a .txt file on iPhone and iPad</h3>
   <p>Create a .txt file on iPhone or iPad in 3 steps: open a text editor, type, find it in the Files app. Plus how to make a text file on Mac and Windows.</p>
@@ -99,11 +105,6 @@ with open(&quot;fixed.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f
   <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
   <h3>How to get a Windows-style Notepad on your iPhone</h3>
   <p>There is no Windows Notepad for iPhone. Here is how to get the same thing: a plain .txt editor, where Notepad’s features live, and how to move files from a PC.</p>
-  <span class="more-link">Read guide →</span>
-</a><a class="guide-card" href="/guides/plain-text-notes/" style="--accent:#14b8a6">
-  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
-  <h3>Plain-text notes: why .txt beats locked-in note apps</h3>
-  <p>Why plain-text notes stay readable, portable and searchable for years, and how to organize .txt notes with folders, file names, simple Markdown and sync.</p>
   <span class="more-link">Read guide →</span>
 </a></div></section>
 </main>

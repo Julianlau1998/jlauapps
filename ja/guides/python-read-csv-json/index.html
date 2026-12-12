@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="PythonでCSVとJSONを読み込む方法">
 <meta property="og:description" content="PythonでCSVとJSONを読み込む方法。csv.reader、DictReader、json.load、ExcelのShift_JISのCSV、平均の計算、pandasまで。iPhoneとiPadでも動きます。">
 <meta property="og:url" content="https://jlauapps.com/ja/guides/python-read-csv-json/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6450125642">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PythonでCSVファイルとJSONファイルを読み込む方法", "description": "PythonでCSVとJSONを読み込む方法。csv.reader、DictReader、json.load、ExcelのShift_JISのCSV、平均の計算、pandasまで。iPhoneとiPadでも動きます。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/python-read-csv-json/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/ja/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PythonでCSVファイルとJSONファイルを読み込む方法", "description": "PythonでCSVとJSONを読み込む方法。csv.reader、DictReader、json.load、ExcelのShift_JISのCSV、平均の計算、pandasまで。iPhoneとiPadでも動きます。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/python-read-csv-json/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/ja/python-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "PythonでCSVファイルとJSONファイルを読み込む方法", "item": "https://jlauapps.com/ja/guides/python-read-csv-json/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "PythonでCSVファイルを読み込むには？", "acceptedAnswer": {"@type": "Answer", "text": "標準ライブラリのcsvモジュールを使います。withブロックでopen(\"data.csv\", newline=\"\", encoding=\"utf-8\")としてファイルを開き、リストで受け取るならcsv.reader、見出し行をキーにした辞書で受け取るならcsv.DictReaderに渡します。"}}, {"@type": "Question", "name": "ExcelのCSVを読み込むと文字化けやエラーになるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "日本語版Excelの「CSV（コンマ区切り）」はShift_JISで保存されるためです。いちばん確実なのは「CSV UTF-8（コンマ区切り）」で保存し直し、csv.readerやpandas.read_csvでencoding=\"utf-8-sig\"を指定することです。Shift_JISのまま読むなら、環境が対応していればencoding=\"cp932\"を指定します。1,234のような桁区切りはカンマを取り除いてからfloat()を使うか、pandasでthousands=\",\"を指定します。"}}, {"@type": "Question", "name": "iPhoneのPythonでCSVファイルを読み込めますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Python Editorでは、同じプロジェクトのスクリプトの隣にCSVファイルを置けば、open(\"data.csv\")で読み込めます。端末上で、オフラインでも動きます。csvモジュールとjsonモジュールは標準ライブラリに含まれています。"}}, {"@type": "Question", "name": "json.loadとjson.loadsの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "json.loadは開いたファイルからJSONを読み込み、json.loadsは文字列のJSONを解析します。json.dump（ファイルへ）とjson.dumps（文字列へ）も同じ関係です。"}}, {"@type": "Question", "name": "Python Editorでプログラムからファイルを保存できますか？", "acceptedAnswer": {"@type": "Answer", "text": "書き出しは実行中は動きますが、ファイルはプロジェクトのフォルダには保存されません。結果を残すには、出力してそのテキストをプロジェクトのファイルにコピーしましょう。"}}]}</script>
 </head>
@@ -143,7 +144,12 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=Falseを指定する�
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/pandas-on-ipad/" style="--accent:#4f8cff">
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>iPadでJupyter Notebook：.ipynbファイルを開いて実行する</h3>
+  <p>iPadでもJupyterノートブックは使えます。.ipynbファイルを開き、コードとMarkdownのセルを実行し、matplotlibでグラフを描く。すべて端末上でオフラインで。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/pandas-on-ipad/" style="--accent:#4f8cff">
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPadとiPhoneでpandas：Pythonでデータ分析</h3>
   <p>iPadとiPhoneでpandasとnumpyを使う方法。CSVを読み込み、headとdescribeで確認し、絞り込み、集計、並べ替え、matplotlibでグラフ化まで。</p>
@@ -157,11 +163,6 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=Falseを指定する�
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPhoneとiPadでPythonを実行する方法（オフライン）</h3>
   <p>iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。</p>
-  <span class="more-link">ガイドを読む →</span>
-</a><a class="guide-card" href="/ja/guides/python-turtle-examples/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
-  <h3>Pythonのturtleグラフィックス：最初に試したい5つのサンプル</h3>
-  <p>初心者向けに、すぐ動かせるPythonのturtleサンプルを5つ紹介。正方形、塗りつぶした星、カラフルならせん、円の輪、再帰で描く木まで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>

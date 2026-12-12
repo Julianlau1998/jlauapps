@@ -34,7 +34,7 @@ CONTACT_EMAIL = "jlauapps@gmail.com"
 # Cloudflare Worker (../jlauapps-contact) that mails the contact form through Resend.
 CONTACT_ENDPOINT = "https://jlauapps-contact.stitchcompanion.workers.dev/"
 DEVELOPER_URL = "https://apps.apple.com/developer/julian-lau/id1603050262"
-SAME_AS = [DEVELOPER_URL, "https://github.com/Julianlau1998", "https://yarnspace.app/"]
+SAME_AS = [DEVELOPER_URL, "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]
 GUIDES_PUBLISHED = "2026-11-09"
 
 # FAQ per app and the guide articles, written from the store texts and the apps' code.
@@ -551,6 +551,7 @@ def head(lang, title, description, canonical_path, alternates, extra="", image=N
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
         '<link rel="stylesheet" href="/assets/site.css">',
         '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="JL Apps">',
         f'<meta property="og:title" content="{e(title)}">',
         f'<meta property="og:description" content="{e(description)}">',
         f'<meta property="og:url" content="{SITE}{canonical_path}">',
@@ -800,6 +801,13 @@ def home(lang, data, external_icons, external_shots):
         {"@context": "https://schema.org", "@type": "Person", "name": "Julian Lau", "url": SITE + "/",
          "email": CONTACT_EMAIL, "address": {"@type": "PostalAddress", "addressCountry": "DE"}, "sameAs": SAME_AS},
         {"@context": "https://schema.org", "@type": "ItemList", "name": t["apps"], "itemListElement": items},
+        # The site name Google shows in results and uses for brand searches ("JL Apps", "jlauapps").
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "JL Apps",
+         "alternateName": ["JL Apps by Julian Lau", "jlauapps", "jlauapps.com"], "url": SITE + "/",
+         "inLanguage": lang, "publisher": {"@id": SITE + "/#org"}},
+        {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "JL Apps",
+         "alternateName": "JL Apps by Julian Lau", "url": SITE + "/", "logo": SITE + "/apple-touch-icon.png",
+         "email": CONTACT_EMAIL, "founder": {"@type": "Person", "name": "Julian Lau"}, "sameAs": SAME_AS},
     ]
     extra = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     alternates = lang_alternates({code: path_for(code) for code in LANGS})
@@ -1208,8 +1216,11 @@ def store_badge(lang, label):
 
 def cell(text):
     """A table cell; one wrapped in backticks is shown as code (LaTeX/Markdown syntax in the cheat sheets)."""
-    if len(text) > 1 and text.startswith("`") and text.endswith("`"):
+    if len(text) > 1 and text.startswith("`") and text.endswith("`") and text.count("`") == 2:
         return f"<code>{e(text[1:-1])}</code>"
+    parts = text.split("`")
+    if len(parts) > 2 and len(parts) % 2:  # inline code spans inside a cell: `\\vdots`, `\\ddots`
+        return "".join(f"<code>{e(x)}</code>" if i % 2 else e(x) for i, x in enumerate(parts))
     return e(text)
 
 

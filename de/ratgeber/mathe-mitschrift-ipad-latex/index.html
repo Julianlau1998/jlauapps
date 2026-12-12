@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Mathe-Mitschrift auf dem iPad mit LaTeX: So klappt’s">
 <meta property="og:description" content="Mathe-Vorlesung auf dem iPad in LaTeX mitschreiben: Vorlage zum Kopieren, Makros gegen Tipparbeit, Kürzel und ein Ablauf für Lücken nach der Vorlesung.">
 <meta property="og:url" content="https://jlauapps.com/de/ratgeber/mathe-mitschrift-ipad-latex/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1621591035">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mathe-Vorlesungen auf dem iPad in LaTeX mitschreiben", "description": "Mathe-Vorlesung auf dem iPad in LaTeX mitschreiben: Vorlage zum Kopieren, Makros gegen Tipparbeit, Kürzel und ein Ablauf für Lücken nach der Vorlesung.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/mathe-mitschrift-ipad-latex/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mathe-Vorlesungen auf dem iPad in LaTeX mitschreiben", "description": "Mathe-Vorlesung auf dem iPad in LaTeX mitschreiben: Vorlage zum Kopieren, Makros gegen Tipparbeit, Kürzel und ein Ablauf für Lücken nach der Vorlesung.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/mathe-mitschrift-ipad-latex/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Mathe-Vorlesungen auf dem iPad in LaTeX mitschreiben", "item": "https://jlauapps.com/de/ratgeber/mathe-mitschrift-ipad-latex/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kann ich in der Mathe-Vorlesung live in LaTeX mitschreiben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, sobald du die gängigen Befehle auswendig kannst. Nutz Makros, schreib nur die wichtigen Schritte mit und markier Lücken mit % TODO. Viele Studierende tippen ein paar Wochen lang nach der Vorlesung ab, bevor sie live mitschreiben."}}, {"@type": "Question", "name": "Welche App eignet sich für LaTeX-Mitschriften auf dem iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Texlet zeigt beim Tippen eine Live-Vorschau, funktioniert offline und unterstützt eigene \\newcommand-Makros, Abschnitte, Listen und nummerierte Gleichungen. Für ein komplettes Skript mit Paketen und Literaturverzeichnis passen Overleaf oder Texifier besser."}}, {"@type": "Question", "name": "Brauche ich Internet für LaTeX-Mitschriften auf dem iPad?", "acceptedAnswer": {"@type": "Answer", "text": "Mit Texlet nicht. Die Vorschau wird direkt auf dem Gerät gesetzt, das WLAN im Hörsaal spielt also keine Rolle."}}, {"@type": "Question", "name": "Wie zeichne ich Graphen und Skizzen in meiner Mitschrift?", "acceptedAnswer": {"@type": "Answer", "text": "Texlet stellt kein TikZ dar. Skizzier Diagramme auf Papier oder in einer Handschrift-App und behalte Formeln und Text in LaTeX."}}, {"@type": "Question", "name": "Funktioniert \\newcommand in Texlet?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Eigene \\newcommand-Makros funktionieren in der Vorschau, zum Beispiel \\newcommand{\\R}{\\mathbb{R}}. Definier sie oben in jeder Datei."}}, {"@type": "Question", "name": "Wie mache ich aus meiner Mitschrift ein PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Druck aus Texlet und teil die Vorschau im Druckdialog von iOS als PDF, oder exportier in Texlet direkt ein Vektor-PDF (Pro)."}}]}</script>
 </head>
@@ -105,8 +106,8 @@ für alle $n \ge N$.
   </div>
   <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/latex-formeln-spickzettel/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
-  <h3>LaTeX Formeln: Spickzettel für Brüche, Wurzeln, Integrale</h3>
-  <p>LaTeX Symbole und Formeln im Spickzettel: Bruch, Wurzel, Summe, Integral, griechische Buchstaben, Pfeile und Klammern, mit amsmath-Hinweisen. Zum Nachschlagen.</p>
+  <h3>LaTeX Formeln: Spickzettel für Wurzel, Integral, Summe und Bruch</h3>
+  <p>LaTeX Spickzettel: Wurzel, Integral mit Grenzen, Summe, Produkt, Limes, Bruch, griechische Buchstaben und Pfeile in Tabellen zum Kopieren.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/beste-latex-apps-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
@@ -116,12 +117,12 @@ für alle $n \ge N$.
 </a><a class="guide-card" href="/de/ratgeber/latex-auf-dem-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeX auf dem iPad schreiben</h3>
-  <p>LaTeX auf dem iPad und iPhone schreiben, mit Live-Vorschau: ohne TeX-Installation und ohne Internet. Dazu Grundaufbau, Formeln, Export und Overleaf.</p>
+  <p>LaTeX auf dem iPad und iPhone schreiben: Overleaf in Safari und Offline-Apps im Vergleich, dazu Grundaufbau, Formeln und Export. Ohne TeX-Installation.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/latex-matrix/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
-  <h3>Matrix, Gleichungssystem und Fallunterscheidung in LaTeX</h3>
-  <p>Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.</p>
+  <h3>Matrix in LaTeX schreiben</h3>
+  <p>Matrix in LaTeX schreiben: alle Matrix-Umgebungen, Matrix im Text, große und erweiterte Matrizen, Determinanten und häufige Fehler, mit Code zum Kopieren.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a></div></section>
 </main>

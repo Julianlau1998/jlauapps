@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Python: CSV- und JSON-Dateien einlesen, auch am iPhone">
 <meta property="og:description" content="CSV- und JSON-Dateien in Python einlesen: csv.reader, DictReader, json.load, deutsche CSV mit Semikolon, Durchschnitt, pandas, auch am iPhone. Probier es aus!">
 <meta property="og:url" content="https://jlauapps.com/de/ratgeber/python-csv-json-dateien-lesen/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6450125642">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CSV- und JSON-Dateien in Python einlesen", "description": "CSV- und JSON-Dateien in Python einlesen: csv.reader, DictReader, json.load, deutsche CSV mit Semikolon, Durchschnitt, pandas, auch am iPhone. Probier es aus!", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/python-csv-json-dateien-lesen/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/de/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CSV- und JSON-Dateien in Python einlesen", "description": "CSV- und JSON-Dateien in Python einlesen: csv.reader, DictReader, json.load, deutsche CSV mit Semikolon, Durchschnitt, pandas, auch am iPhone. Probier es aus!", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/python-csv-json-dateien-lesen/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/de/python-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "CSV- und JSON-Dateien in Python einlesen", "item": "https://jlauapps.com/de/ratgeber/python-csv-json-dateien-lesen/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie lese ich eine CSV-Datei in Python ein?", "acceptedAnswer": {"@type": "Answer", "text": "Mit dem Modul csv aus der Standardbibliothek: Öffne die Datei mit open(\"data.csv\", newline=\"\", encoding=\"utf-8\") in einem with-Block und gib sie an csv.reader für Listen oder an csv.DictReader für Dictionaries mit den Spaltennamen als Schlüssel."}}, {"@type": "Question", "name": "Wie lese ich eine CSV-Datei mit Semikolon ein?", "acceptedAnswer": {"@type": "Answer", "text": "Gib delimiter=\";\" an csv.reader oder csv.DictReader, oder sep=\";\" an pandas.read_csv. Deutsche Zahlen wie 1.234,56 musst du umwandeln: Punkte entfernen, Komma durch Punkt ersetzen, dann float(). Oder pandas erledigt das mit decimal=\",\" und thousands=\".\"."}}, {"@type": "Question", "name": "Kann ich am iPhone CSV-Dateien mit Python lesen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Leg die CSV-Datei in Python Editor neben dein Skript ins selbe Projekt, dann liest open(\"data.csv\") sie ein, direkt auf dem Gerät und auch offline. Die Module csv und json gehören zur Standardbibliothek."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen json.load und json.loads?", "acceptedAnswer": {"@type": "Answer", "text": "json.load liest JSON aus einer geöffneten Datei, json.loads aus einem String. Genauso schreibt json.dump in eine Datei und json.dumps in einen String."}}, {"@type": "Question", "name": "Kann mein Programm in Python Editor Dateien speichern?", "acceptedAnswer": {"@type": "Answer", "text": "Schreiben funktioniert, solange das Programm läuft, aber die Dateien werden nicht in deinen Projektordner zurückgespeichert. Willst du ein Ergebnis behalten, gib es mit print() aus und kopier den Text in eine Datei deines Projekts."}}]}</script>
 </head>
@@ -143,7 +144,12 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=False lässt Umlaute l
     <span class="fine">Gratis im App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/pandas-auf-dem-ipad/" style="--accent:#4f8cff">
+  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/jupyter-notebook-auf-dem-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>Jupyter Notebook auf dem iPad nutzen</h3>
+  <p>Ja, Jupyter Notebooks laufen auch auf dem iPad: .ipynb öffnen, Code- und Markdown-Zellen ausführen, Diagramme mit matplotlib. Alles offline auf dem Gerät.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/pandas-auf-dem-ipad/" style="--accent:#4f8cff">
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>pandas auf dem iPad und iPhone: Datenanalyse mit Python</h3>
   <p>pandas und numpy auf iPad und iPhone: CSV einlesen, mit head und describe ansehen, filtern, gruppieren, sortieren und mit matplotlib zeichnen. Leg gleich los!</p>
@@ -157,11 +163,6 @@ print(buffer.getvalue())</code></pre><ul><li>ensure_ascii=False lässt Umlaute l
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>Python auf dem iPhone und iPad ausführen, auch offline</h3>
   <p>Python auf dem iPhone oder iPad ausführen: App mit eigenem Python 3 laden, Skript schreiben, mit einem Tipp starten. Kostenlos, offline, mit numpy.</p>
-  <span class="more-link">Zum Ratgeber →</span>
-</a><a class="guide-card" href="/de/ratgeber/python-turtle-beispiele/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
-  <h3>Python Turtle: 5 Beispiele für den Einstieg</h3>
-  <p>Fünf kurze, lauffähige Python-Turtle-Beispiele für Einsteiger: Quadrat, gefüllter Stern, bunte Spirale, Kreisring und rekursiver Baum. Code kopieren, loslegen!</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a></div></section>
 </main>

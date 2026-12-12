@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Checklist Markdown : cases à cocher avec - [ ] et - [x]">
 <meta property="og:description" content="Faire une checklist en Markdown : syntaxe des listes de tâches, tâches imbriquées, code dans une tâche, et où les cases sont cliquables ou juste affichées.">
 <meta property="og:url" content="https://jlauapps.com/fr/guides/liste-de-taches-markdown/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1617814051">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Checklists et listes de tâches en Markdown, expliquées", "description": "Faire une checklist en Markdown : syntaxe des listes de tâches, tâches imbriquées, code dans une tâche, et où les cases sont cliquables ou juste affichées.", "inLanguage": "fr", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/fr/guides/liste-de-taches-markdown/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor & Visionneuse", "url": "https://jlauapps.com/fr/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Checklists et listes de tâches en Markdown, expliquées", "description": "Faire une checklist en Markdown : syntaxe des listes de tâches, tâches imbriquées, code dans une tâche, et où les cases sont cliquables ou juste affichées.", "inLanguage": "fr", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/fr/guides/liste-de-taches-markdown/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor & Visionneuse", "url": "https://jlauapps.com/fr/markdown-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Checklists et listes de tâches en Markdown, expliquées", "item": "https://jlauapps.com/fr/guides/liste-de-taches-markdown/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment faire une case à cocher en Markdown ?", "acceptedAnswer": {"@type": "Answer", "text": "Écrivez un élément de liste avec des crochets : - [ ] Tâche pour une case vide et - [x] Tâche pour une case cochée. L’espace dans les crochets vides et l’espace après eux sont obligatoires."}}, {"@type": "Question", "name": "Pourquoi ma checklist Markdown affiche-t-elle [ ] au lieu d’une case ?", "acceptedAnswer": {"@type": "Answer", "text": "Soit le moteur de rendu ne gère pas GitHub Flavored Markdown, soit la syntaxe est légèrement fausse, par exemple - [] sans espace, [ x ] avec des espaces en trop, ou un tiret manquant."}}, {"@type": "Question", "name": "Peut-on cocher les cases dans un README GitHub ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Dans les fichiers .md affichés dans un dépôt, GitHub montre les cases mais on ne peut pas cliquer dessus. Vous remplacez [ ] par [x] dans le fichier. Dans les issues, pull requests et commentaires, les cases sont cliquables."}}, {"@type": "Question", "name": "Comment imbriquer des tâches en Markdown ?", "acceptedAnswer": {"@type": "Answer", "text": "Indentez la sous-tâche pour qu’elle s’aligne sur le texte du parent, généralement deux espaces sous - [ ]. Parent et sous-tâches se cochent indépendamment."}}, {"@type": "Question", "name": "X ou x pour une tâche terminée ?", "acceptedAnswer": {"@type": "Answer", "text": "Les deux. GFM accepte un x minuscule ou majuscule entre les crochets. La plupart des gens utilisent la minuscule."}}, {"@type": "Question", "name": "Peut-on faire des checklists sur iPhone ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Dans Markdown Editor, la barre de mise en forme insère une case à cocher d’un toucher, et l’aperçu affiche les cases. La liste reste un fichier .md normal dans l’app Fichiers."}}]}</script>
 </head>
@@ -111,7 +112,12 @@
     <span class="fine">Gratuit sur l’App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/aide-memoire-markdown/" style="--accent:#6d7cff">
+  <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/creer-fichier-txt-iphone/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
+  <h3>Comment créer et modifier un fichier .txt sur iPhone et iPad</h3>
+  <p>Créer un fichier .txt sur iPhone ou iPad en 3 étapes : ouvrir un éditeur de texte, écrire, le retrouver dans Fichiers. Et comment faire sur Mac et Windows.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/aide-memoire-markdown/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Visionneuse</span>
   <h3>Aide-mémoire Markdown : toute la syntaxe en un coup d’œil</h3>
   <p>Aide-mémoire Markdown : titres, gras, italique, liens, images, listes, code et citations, plus tableaux GFM, listes de tâches et texte barré.</p>
@@ -125,11 +131,6 @@
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Visionneuse</span>
   <h3>Comment faire des tableaux en Markdown</h3>
   <p>Les tableaux Markdown simplement : barres verticales et ligne d’en-tête, alignement avec deux-points, échapper |, mise en forme et retours à la ligne, limites.</p>
-  <span class="more-link">Lire le guide →</span>
-</a><a class="guide-card" href="/fr/guides/meilleures-apps-markdown-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Visionneuse</span>
-  <h3>Les meilleures apps Markdown pour iPhone et iPad, comparées</h3>
-  <p>Markdown Editor ouvre et modifie vos fichiers .md sur iPhone tout de suite, sans coffre ni compte. Comparé à Obsidian, iA Writer, Bear, Drafts et 1Writer.</p>
   <span class="more-link">Lire le guide →</span>
 </a></div></section>
 </main>

@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Markdownの表の書き方：作成・揃え・書式">
 <meta property="og:description" content="Markdownの表をかんたんに。縦棒と見出し行、コロンでの列の揃え、|のエスケープ、セル内の書式と改行、できないことまで、例を交えて解説します。">
 <meta property="og:url" content="https://jlauapps.com/ja/guides/markdown-tables/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1617814051">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdownで表を作る方法", "description": "Markdownの表をかんたんに。縦棒と見出し行、コロンでの列の揃え、|のエスケープ、セル内の書式と改行、できないことまで、例を交えて解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-11-10", "mainEntityOfPage": "https://jlauapps.com/ja/guides/markdown-tables/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor", "url": "https://jlauapps.com/ja/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdownで表を作る方法", "description": "Markdownの表をかんたんに。縦棒と見出し行、コロンでの列の揃え、|のエスケープ、セル内の書式と改行、できないことまで、例を交えて解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-12", "mainEntityOfPage": "https://jlauapps.com/ja/guides/markdown-tables/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor", "url": "https://jlauapps.com/ja/markdown-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "Markdownで表を作る方法", "item": "https://jlauapps.com/ja/guides/markdown-tables/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Markdownの表で列を揃えるには？", "acceptedAnswer": {"@type": "Answer", "text": "区切り行にコロンを付けます。左揃えは:---、中央揃えは:---:、右揃えは---:です。揃えは列全体に適用されます。"}}, {"@type": "Question", "name": "見出し行のないMarkdownの表は作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "作れません。GFMでは見出し行とその下の区切り行が必須です。よくある回避策は空のセルだけの見出し行ですが、多くのレンダラーでは空の行として表示されます。"}}, {"@type": "Question", "name": "Markdownの表でセルを結合できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できません。Markdownの表にはcolspanもrowspanもありません。セルの結合が必要なら、HTMLが使えるレンダラーでHTMLの表を使いましょう。"}}, {"@type": "Question", "name": "表のセルに|を入れるには？", "acceptedAnswer": {"@type": "Answer", "text": "バックスラッシュでエスケープして\\|と書きます。GitHub Flavored Markdownでは、表の中のコードスパンでも使えます。"}}, {"@type": "Question", "name": "表のセル内で改行するには？", "acceptedAnswer": {"@type": "Answer", "text": "各行はソースの1行に収める必要があります。GitHubのようにHTMLが使える環境なら、改行したい位置に<br>と書きます。"}}, {"@type": "Question", "name": "Markdownの表はどこでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "どこでもではありません。表はGitHub Flavored Markdown由来なので、GitHubや最近のほとんどのエディタ、サイトジェネレーターでは使えますが、厳密なCommonMarkや元のMarkdownにしか対応していないレンダラーでは使えません。"}}]}</script>
 </head>
@@ -48,7 +49,7 @@
   <article>
     <p class="kicker">Markdown Editorのガイド</p>
     <h1>Markdownで表を作る方法</h1>
-    <p class="byline">Julian Lau · <time datetime="2026-11-10">更新：2026年11月</time></p>
+    <p class="byline">Julian Lau · <time datetime="2026-12-12">更新：2026年12月</time></p>
     <div class="guide-intro"><p>表は元のMarkdownにもCommonMarkにも含まれていません。GitHub Flavored Markdown（GFM）由来の機能で、GitHubが広めたおかげで、最近のMarkdownエディタやサイトジェネレーターのほぼすべてが同じ縦棒（パイプ）の記法に対応しています。</p><p>このガイドでは、基本の構造、列の揃え、セル内のエスケープと書式、そして遅かれ早かれぶつかる制限を解説します。</p></div>
     <div class="guide-app-inline">
       <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="56" height="56">
@@ -81,7 +82,7 @@ Linus | 編集者</code></pre><ul><li>見出し行は必須です。GFMには見
       </div>
     </aside>
     <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Markdownの表で列を揃えるには？</summary><p>区切り行にコロンを付けます。左揃えは:---、中央揃えは:---:、右揃えは---:です。揃えは列全体に適用されます。</p></details><details><summary>見出し行のないMarkdownの表は作れますか？</summary><p>作れません。GFMでは見出し行とその下の区切り行が必須です。よくある回避策は空のセルだけの見出し行ですが、多くのレンダラーでは空の行として表示されます。</p></details><details><summary>Markdownの表でセルを結合できますか？</summary><p>できません。Markdownの表にはcolspanもrowspanもありません。セルの結合が必要なら、HTMLが使えるレンダラーでHTMLの表を使いましょう。</p></details><details><summary>表のセルに|を入れるには？</summary><p>バックスラッシュでエスケープして\|と書きます。GitHub Flavored Markdownでは、表の中のコードスパンでも使えます。</p></details><details><summary>表のセル内で改行するには？</summary><p>各行はソースの1行に収める必要があります。GitHubのようにHTMLが使える環境なら、改行したい位置に&lt;br&gt;と書きます。</p></details><details><summary>Markdownの表はどこでも使えますか？</summary><p>どこでもではありません。表はGitHub Flavored Markdown由来なので、GitHubや最近のほとんどのエディタ、サイトジェネレーターでは使えますが、厳密なCommonMarkや元のMarkdownにしか対応していないレンダラーでは使えません。</p></details></div></section>
-    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年11月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Markdown Editor">
     <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="64" height="64">
@@ -91,7 +92,12 @@ Linus | 編集者</code></pre><ul><li>見出し行は必須です。GFMには見
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/markdown-cheat-sheet/" style="--accent:#6d7cff">
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/create-txt-file-on-iphone/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
+  <h3>iPhoneとiPadで.txtファイルを作成・編集する方法</h3>
+  <p>iPhoneやiPadで.txtファイルを作る3ステップ：テキストエディタを開き、入力し、「ファイル」Appで確認。MacやWindowsでの作り方も紹介します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/markdown-cheat-sheet/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdown記法チートシート：すべての書き方を一覧で</h3>
   <p>Markdownの書き方を一覧で。見出し、太字、斜体、リンク、画像、リスト、コード、引用に加え、GFMの表、タスクリスト、取り消し線まで。ブックマークしてコピーして使えます。</p>
@@ -105,11 +111,6 @@ Linus | 編集者</code></pre><ul><li>見出し行は必須です。GFMには見
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>iPhoneとiPadのおすすめMarkdownアプリを比較</h3>
   <p>Markdown EditorならiPhoneで.mdファイルをすぐに開いて編集でき、保管庫もアカウントも不要。Obsidian、iA Writer、Bear、Drafts、1Writerと比較します。</p>
-  <span class="more-link">ガイドを読む →</span>
-</a><a class="guide-card" href="/ja/guides/markdown-checklist/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
-  <h3>Markdownのチェックリストとタスクリストを解説</h3>
-  <p>Markdownのチェックリスト（タスクリスト）の書き方。- [ ]と- [x]の記法、入れ子のタスク、タスク内のコードブロック、チェックボックスがクリックできる場所を解説します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>

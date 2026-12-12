@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Markdown-Checkliste: Aufgabenlisten mit - [ ] und - [x]">
 <meta property="og:description" content="So erstellst du eine Checkliste in Markdown: Syntax, verschachtelte Aufgaben, Codeblöcke in Aufgaben und wo die Kästchen anklickbar sind und wo nicht.">
 <meta property="og:url" content="https://jlauapps.com/de/ratgeber/markdown-checkliste/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1617814051">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Checklisten und Aufgabenlisten in Markdown", "description": "So erstellst du eine Checkliste in Markdown: Syntax, verschachtelte Aufgaben, Codeblöcke in Aufgaben und wo die Kästchen anklickbar sind und wo nicht.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/markdown-checkliste/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor & Viewer", "url": "https://jlauapps.com/de/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Checklisten und Aufgabenlisten in Markdown", "description": "So erstellst du eine Checkliste in Markdown: Syntax, verschachtelte Aufgaben, Codeblöcke in Aufgaben und wo die Kästchen anklickbar sind und wo nicht.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/markdown-checkliste/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor & Viewer", "url": "https://jlauapps.com/de/markdown-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Checklisten und Aufgabenlisten in Markdown", "item": "https://jlauapps.com/de/ratgeber/markdown-checkliste/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie erstelle ich ein Kästchen in Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Schreib einen Listenpunkt mit Klammern: - [ ] Aufgabe für ein leeres und - [x] Aufgabe für ein abgehaktes Kästchen. Das Leerzeichen in den leeren Klammern und das danach sind Pflicht."}}, {"@type": "Question", "name": "Warum zeigt meine Checkliste [ ] statt eines Kästchens?", "acceptedAnswer": {"@type": "Answer", "text": "Entweder unterstützt der Renderer kein GitHub Flavored Markdown, oder die Syntax stimmt nicht ganz, zum Beispiel - [] ohne Leerzeichen, [ x ] mit zusätzlichen Leerzeichen oder ein fehlender Strich."}}, {"@type": "Question", "name": "Kann ich Kästchen in einer GitHub-README abhaken?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. In .md-Dateien im Repository zeigt GitHub die Kästchen nur an. Du änderst [ ] in der Datei zu [x]. In Issues, Pull Requests und Kommentaren sind die Kästchen anklickbar."}}, {"@type": "Question", "name": "Wie verschachtle ich Aufgaben in Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Rück die Unteraufgabe so weit ein, dass sie bündig mit dem Text darüber steht, meist zwei Leerzeichen unter - [ ]. Über- und Unteraufgaben hakst du unabhängig voneinander ab."}}, {"@type": "Question", "name": "Ist X oder x richtig für erledigte Aufgaben?", "acceptedAnswer": {"@type": "Answer", "text": "Beides. GFM akzeptiert ein kleines oder großes x zwischen den Klammern. Üblich ist das kleine."}}, {"@type": "Question", "name": "Kann ich Checklisten auf dem iPhone schreiben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. In Markdown Editor fügt die Formatierungsleiste einen Checklistenpunkt mit einem Tipp ein, und die Vorschau zeigt die Kästchen. Die Liste bleibt eine normale .md-Datei in der Dateien-App."}}]}</script>
 </head>
@@ -111,7 +112,12 @@
     <span class="fine">Gratis im App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/markdown-spickzettel/" style="--accent:#6d7cff">
+  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/txt-datei-auf-dem-iphone-erstellen/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
+  <h3>Textdatei (.txt) auf dem iPhone erstellen und bearbeiten</h3>
+  <p>Textdatei auf dem iPhone oder iPad erstellen in 3 Schritten: Editor öffnen, schreiben, in der Dateien-App finden. Plus: .txt-Datei am Mac und PC erstellen.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/markdown-spickzettel/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
   <h3>Markdown Spickzettel: alle Befehle auf einen Blick</h3>
   <p>Markdown-Spickzettel: Überschriften, fett, kursiv, Links, Bilder, Listen, Code, Zitate, dazu GFM-Tabellen, Checklisten und Durchstreichen. Zum Nachschlagen.</p>
@@ -119,17 +125,12 @@
 </a><a class="guide-card" href="/de/ratgeber/markdown-auf-dem-iphone/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
   <h3>Markdown auf dem iPhone und iPad schreiben</h3>
-  <p>Markdown auf dem iPhone und iPad: .md-Dateien aus der Dateien-App öffnen, Zeichen schnell tippen, Vorschau ansehen und als PDF oder HTML exportieren.</p>
+  <p>Markdown auf dem iPhone und iPad: Warum iOS keinen Markdown-Editor mitbringt, wie du .md-Dateien öffnest, mit Vorschau schreibst und als PDF teilst.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/markdown-tabelle-erstellen/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
   <h3>Tabelle in Markdown erstellen</h3>
-  <p>Markdown Tabelle erstellen: Kopfzeile und senkrechte Striche, Spalten mit Doppelpunkten ausrichten, | maskieren, Zeilenumbrüche in Zellen. Mit Beispielen.</p>
-  <span class="more-link">Zum Ratgeber →</span>
-</a><a class="guide-card" href="/de/ratgeber/beste-markdown-apps-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
-  <h3>Markdown-Apps für iPhone und iPad im Vergleich</h3>
-  <p>Markdown Editor öffnet und bearbeitet .md-Dateien auf dem iPhone sofort, ohne Vault und Konto. Im Vergleich mit Obsidian, iA Writer, Bear, Drafts und 1Writer.</p>
+  <p>Markdown Tabelle erstellen: Vorlage zum Kopieren, Spalten ausrichten, | und Zeilenumbrüche in Zellen, Tabellen auf GitHub, Titel, verbundene Zellen, Excel.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a></div></section>
 </main>

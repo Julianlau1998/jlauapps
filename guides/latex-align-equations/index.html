@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Align Equations in LaTeX: align, aligned, cases, gather">
 <meta property="og:description" content="How to align equations in LaTeX with align, align*, aligned, gather and cases: &amp; and \\, numbering, \tag, \label and common errors, with code to copy.">
 <meta property="og:url" content="https://jlauapps.com/guides/latex-align-equations/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1621591035">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to align multi-line equations in LaTeX", "description": "How to align equations in LaTeX with align, align*, aligned, gather and cases: & and \\\\, numbering, \\tag, \\label and common errors, with code to copy.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/latex-align-equations/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to align multi-line equations in LaTeX", "description": "How to align equations in LaTeX with align, align*, aligned, gather and cases: & and \\\\, numbering, \\tag, \\label and common errors, with code to copy.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/guides/latex-align-equations/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/latex-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to align multi-line equations in LaTeX", "item": "https://jlauapps.com/guides/latex-align-equations/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between align and aligned?", "acceptedAnswer": {"@type": "Answer", "text": "align is a display environment of its own and numbers every line. aligned goes inside equation or \\[ … \\] and produces one aligned block with at most one number for the whole block."}}, {"@type": "Question", "name": "How do I align equations without numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Use align* instead of align. To remove the number from just one line, put \\nonumber or \\notag at the end of that line."}}, {"@type": "Question", "name": "Where do I put the & in align?", "acceptedAnswer": {"@type": "Answer", "text": "Directly before the character you want to line up, usually the equals sign: x &= 2. Putting it before the = gives correct spacing around the sign."}}, {"@type": "Question", "name": "Which environments need amsmath?", "acceptedAnswer": {"@type": "Answer", "text": "align, align*, aligned, gather, multline, split, alignat and cases all come from amsmath, as do \\eqref, \\tag and \\intertext. equation and eqnarray are part of core LaTeX."}}, {"@type": "Question", "name": "How do I left-align equations in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Put the & at the start of each line, for example &x = 1. For the whole document, load amsmath with the option fleqn: \\usepackage[fleqn]{amsmath}."}}, {"@type": "Question", "name": "Should I use eqnarray?", "acceptedAnswer": {"@type": "Answer", "text": "No. eqnarray puts too much space around the equals sign and has numbering quirks. align from amsmath does the same job without those problems."}}]}</script>
 </head>
@@ -130,13 +131,13 @@ As \eqref{eq:energy} shows, …</code></pre></section><section id="several-colum
   </div>
   <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/latex-matrix/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
-  <h3>How to write matrices and aligned equations in LaTeX</h3>
-  <p>How to write a matrix in LaTeX: pmatrix, bmatrix and vmatrix, inline and augmented matrices, align, cases and systems of equations, with code to copy.</p>
+  <h3>How to write a matrix in LaTeX</h3>
+  <p>How to write a matrix in LaTeX: all matrix environments, inline, augmented and large matrices, determinants, spacing and error fixes, with code to copy.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/latex-math-cheat-sheet/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
-  <h3>LaTeX math cheat sheet: fractions, roots, integrals, Greek letters</h3>
-  <p>LaTeX math symbols cheat sheet: fractions, roots, sums, integrals, Greek letters, relations, arrows and brackets in tables, with amsmath notes. Copy and go.</p>
+  <h3>LaTeX math cheat sheet: integrals, sums, roots, fractions, Greek letters</h3>
+  <p>LaTeX math cheat sheet: integrals with limits, sums, products, roots, fractions, Greek letters and arrows in copyable tables, with amsmath notes.</p>
   <span class="more-link">Read guide →</span>
 </a><a class="guide-card" href="/guides/latex-formula-as-image/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
@@ -146,7 +147,7 @@ As \eqref{eq:energy} shows, …</code></pre></section><section id="several-colum
 </a><a class="guide-card" href="/guides/latex-on-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>How to write LaTeX on iPad and iPhone</h3>
-  <p>Write LaTeX on iPad and iPhone with a live preview: no TeX install and no internet needed. Plus document basics, math mode, export and Overleaf.</p>
+  <p>How to write LaTeX on iPad and iPhone: Overleaf in Safari vs. offline apps compared, plus document basics, math mode and a touch-screen workflow.</p>
   <span class="more-link">Read guide →</span>
 </a></div></section>
 </main>

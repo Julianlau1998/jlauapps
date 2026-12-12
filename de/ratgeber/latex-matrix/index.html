@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Matrix in LaTeX: pmatrix, bmatrix &amp; Gleichungssystem</title>
-<meta name="description" content="Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.">
+<meta name="description" content="Matrix in LaTeX schreiben: alle Matrix-Umgebungen, Matrix im Text, große und erweiterte Matrizen, Determinanten und häufige Fehler, mit Code zum Kopieren.">
 <link rel="canonical" href="https://jlauapps.com/de/ratgeber/latex-matrix/">
 <link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/latex-matrix/">
 <link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/latex-matrix/">
@@ -19,8 +19,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Matrix in LaTeX: pmatrix, bmatrix &amp; Gleichungssystem">
-<meta property="og:description" content="Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.">
+<meta property="og:description" content="Matrix in LaTeX schreiben: alle Matrix-Umgebungen, Matrix im Text, große und erweiterte Matrizen, Determinanten und häufige Fehler, mit Code zum Kopieren.">
 <meta property="og:url" content="https://jlauapps.com/de/ratgeber/latex-matrix/">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,9 +29,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1621591035">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Matrix, Gleichungssystem und Fallunterscheidung in LaTeX", "description": "Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Matrix, Gleichungssystem und Fallunterscheidung in LaTeX", "item": "https://jlauapps.com/de/ratgeber/latex-matrix/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist der Unterschied zwischen pmatrix und bmatrix?", "acceptedAnswer": {"@type": "Answer", "text": "Nur die Klammern: pmatrix setzt runde, bmatrix eckige Klammern. vmatrix setzt senkrechte Striche wie bei Determinanten. Alle drei gehören zu amsmath."}}, {"@type": "Question", "name": "Wie schreibe ich einen Spaltenvektor in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einer Matrix aus einer Spalte, bei der jeder Eintrag außer dem letzten mit \\\\ endet, zum Beispiel \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}."}}, {"@type": "Question", "name": "Wie schreibe ich eine transponierte Matrix?", "acceptedAnswer": {"@type": "Answer", "text": "Mit A^T oder typografisch sauberer mit A^\\top. Mit amssymb geht auch A^\\intercal."}}, {"@type": "Question", "name": "Warum gibt align innerhalb von \\[ … \\] einen Fehler?", "acceptedAnswer": {"@type": "Answer", "text": "align erzeugt bereits eine eigene abgesetzte Formel. Innerhalb von \\[ … \\] oder equation nimmst du stattdessen aligned, das einen ausgerichteten Block in einer bestehenden Formel setzt."}}, {"@type": "Question", "name": "Wie schreibe ich ein Gleichungssystem in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Mit \\left\\{ \\begin{aligned} … \\end{aligned} \\right. und einem & vor jedem Gleichheitszeichen. Für abschnittsweise definierte Funktionen nimmst du die Umgebung cases."}}, {"@type": "Question", "name": "Wie bekomme ich eine Matrix mit mehr als 10 Spalten?", "acceptedAnswer": {"@type": "Answer", "text": "amsmath-Matrizen erlauben standardmäßig 10 Spalten. Ergänze \\setcounter{MaxMatrixCols}{20} (oder eine höhere Zahl) in der Präambel oder nimm die Umgebung array."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Matrix in LaTeX schreiben", "description": "Matrix in LaTeX schreiben: alle Matrix-Umgebungen, Matrix im Text, große und erweiterte Matrizen, Determinanten und häufige Fehler, mit Code zum Kopieren.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-12", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/latex-matrix/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Matrix in LaTeX schreiben", "item": "https://jlauapps.com/de/ratgeber/latex-matrix/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie schreibe ich eine Matrix in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Lade amsmath mit \\usepackage{amsmath} und schreib die Matrix im Mathemodus: \\[ \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\]. & trennt die Spalten, \\\\ beendet eine Zeile. Für eckige Klammern nimmst du bmatrix statt pmatrix."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen pmatrix und bmatrix?", "acceptedAnswer": {"@type": "Answer", "text": "Nur die Klammern: pmatrix setzt runde, bmatrix eckige Klammern. vmatrix setzt senkrechte Striche wie bei Determinanten. Alle drei gehören zu amsmath."}}, {"@type": "Question", "name": "Wie schreibe ich eine Matrix im Fließtext?", "acceptedAnswer": {"@type": "Answer", "text": "Mit smallmatrix innerhalb von $ … $, die Klammern ergänzt du selbst, zum Beispiel $\\bigl(\\begin{smallmatrix} a & b \\\\ c & d \\end{smallmatrix}\\bigr)$. Mit mathtools bringen psmallmatrix und bsmallmatrix die Klammern gleich mit."}}, {"@type": "Question", "name": "Wie schreibe ich einen Spaltenvektor in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Mit einer Matrix aus einer Spalte, bei der jeder Eintrag außer dem letzten mit \\\\ endet, zum Beispiel \\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}."}}, {"@type": "Question", "name": "Wie mache ich einen senkrechten Strich in eine Matrix?", "acceptedAnswer": {"@type": "Answer", "text": "Mit der Umgebung array und einem | in der Spaltenangabe, die Klammern setzt du mit \\left( und \\right), zum Beispiel \\left(\\begin{array}{cc|c} 1 & 2 & 5 \\\\ 3 & 4 & 6 \\end{array}\\right). So schreibst du eine erweiterte Koeffizientenmatrix."}}, {"@type": "Question", "name": "Wie bekomme ich eine Matrix mit mehr als 10 Spalten?", "acceptedAnswer": {"@type": "Answer", "text": "amsmath-Matrizen erlauben standardmäßig 10 Spalten, eine elfte führt zu „Extra alignment tab has been changed to \\cr“. Ergänze \\setcounter{MaxMatrixCols}{20} (oder eine höhere Zahl) in der Präambel oder nimm die Umgebung array."}}, {"@type": "Question", "name": "Wie richte ich die Einträge einer Matrix rechtsbündig aus?", "acceptedAnswer": {"@type": "Answer", "text": "Lade mathtools und nimm die Sternvariante mit Option, zum Beispiel \\begin{pmatrix*}[r] … \\end{pmatrix*}. Ohne mathtools geht es mit \\left(\\begin{array}{rrr} … \\end{array}\\right)."}}, {"@type": "Question", "name": "Wie schreibe ich eine transponierte Matrix?", "acceptedAnswer": {"@type": "Answer", "text": "Mit A^T oder typografisch sauberer mit A^\\top. Mit amssymb geht auch A^\\intercal."}}, {"@type": "Question", "name": "Wie schreibe ich ein Gleichungssystem in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Als Gleichungen mit \\left\\{ \\begin{aligned} … \\end{aligned} \\right. und einem & vor jedem Gleichheitszeichen. In Matrixform schreibst du Koeffizientenmatrix, Vektor der Unbekannten und rechte Seite als drei pmatrix-Umgebungen oder alles als erweiterte Koeffizientenmatrix mit array."}}]}</script>
 </head>
 <body class="guide-page" style="--accent:#f43f6b">
 <header class="topbar">
@@ -47,61 +48,177 @@
   <div class="guide-layout">
   <article>
     <p class="kicker">Ratgeber zu Texlet</p>
-    <h1>Matrix, Gleichungssystem und Fallunterscheidung in LaTeX</h1>
-    <p class="byline">Julian Lau · <time datetime="2026-12-08">Stand: Dezember 2026</time></p>
-    <div class="guide-intro"><p>Eine Matrix schreibst du in LaTeX mit dem Paket amsmath: pmatrix für runde Klammern, bmatrix für eckige, zum Beispiel \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}. &amp; trennt die Spalten, \\ beendet eine Zeile.</p><p>Matrizen, mehrzeilige Umformungen und Gleichungssysteme folgen in LaTeX derselben Idee: Eine Umgebung ordnet den Inhalt in Zeilen und Spalten, &amp; trennt die Spalten, und \\ beendet eine Zeile. Wenn du das einmal verinnerlicht hast, sind pmatrix, align und cases kein Problem mehr.</p><p>Bis auf array, das zum LaTeX-Kern gehört, stammen alle Umgebungen in dieser Anleitung aus dem Paket amsmath. In einem vollständigen Dokument ergänzt du \usepackage{amsmath} in der Präambel; ohne das Paket bekommst du Fehler wie „Environment pmatrix undefined“.</p></div>
+    <h1>Matrix in LaTeX schreiben</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-12">Stand: Dezember 2026</time></p>
+    <div class="guide-intro"><p>Eine Matrix schreibst du in LaTeX mit dem Paket amsmath: pmatrix für runde Klammern, bmatrix für eckige, zum Beispiel \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}. &amp; trennt die Spalten, \\ beendet eine Zeile.</p><p>Jede Matrix in LaTeX funktioniert nach diesem Prinzip: Eine Umgebung ordnet die Einträge in Zeilen und Spalten, und der Name der Umgebung legt fest, welche Klammern du bekommst. Hier findest du alle Varianten, die du im Studium und in der Schule brauchst, jeweils mit Code, den du direkt in dein Dokument kopieren kannst: Matrizen im Fließtext, große Matrizen mit Punkten, erweiterte Koeffizientenmatrizen, Blockmatrizen, Determinanten, Abstände und die häufigsten Fehlermeldungen.</p><p>Bis auf array, das zum LaTeX-Kern gehört, stammen die Matrix-Umgebungen aus dem Paket amsmath. In einem vollständigen Dokument ergänzt du \usepackage{amsmath} in der Präambel; ohne das Paket bekommst du Fehler wie „Environment pmatrix undefined“. In Markdown mit MathJax oder KaTeX, etwa in Jupyter oder Obsidian, klappt es auch ohne \usepackage.</p></div>
     <div class="guide-app-inline">
       <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
       <div><p class="kicker">Die passende App</p><a class="name" href="/de/latex-editor/">Texlet: LaTeX &amp; Mathe Editor</a><p>Formeln, Gleichungen &amp; Physik</p></div>
       <a class="store-badge" href="https://apps.apple.com/de/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
     </div>
-    <details class="toc" open><summary>Auf dieser Seite</summary><ol><li><a href="#die-matrix-umgebungen">Die Matrix-Umgebungen</a></li><li><a href="#pmatrix-bmatrix-und-vmatrix-in-der-praxis">pmatrix, bmatrix und vmatrix in der Praxis</a></li><li><a href="#groe-matrizen-mit-punktchen">Große Matrizen mit Pünktchen</a></li><li><a href="#erweiterte-koeffizientenmatrix-und-kleine-matrizen-im-text">Erweiterte Koeffizientenmatrix und kleine Matrizen im Text</a></li><li><a href="#gleichungen-mit-align-ausrichten">Gleichungen mit align ausrichten</a></li><li><a href="#fallunterscheidungen-mit-cases">Fallunterscheidungen mit cases</a></li><li><a href="#gleichungssysteme">Gleichungssysteme</a></li><li><a href="#haufige-fehler">Häufige Fehler</a></li><li><a href="#matrizen-auf-dem-iphone-und-ipad-schreiben">Matrizen auf dem iPhone und iPad schreiben</a></li></ol></details>
-    <section id="die-matrix-umgebungen"><h2>Die Matrix-Umgebungen</h2><p>amsmath hat für jede Klammerart eine eigene Matrix-Umgebung. Der Inhalt wird immer gleich geschrieben, nur die Klammern ändern sich. Alle stehen im Mathemodus, zum Beispiel innerhalb von \[ … \].</p><div class="table-wrap"><table><thead><tr><th>Klammern</th><th>Umgebung</th></tr></thead><tbody><tr><td>Ohne Klammern</td><td><code>matrix</code></td></tr><tr><td>Runde Klammern ( )</td><td><code>pmatrix</code></td></tr><tr><td>Eckige Klammern [ ]</td><td><code>bmatrix</code></td></tr><tr><td>Geschweifte Klammern { }</td><td><code>Bmatrix</code></td></tr><tr><td>Einfache Striche | | (Determinante)</td><td><code>vmatrix</code></td></tr><tr><td>Doppelte Striche ‖ ‖ (Norm)</td><td><code>Vmatrix</code></td></tr><tr><td>Klein, für Formeln im Text</td><td><code>smallmatrix</code></td></tr></tbody></table></div></section><section id="pmatrix-bmatrix-und-vmatrix-in-der-praxis"><h2>pmatrix, bmatrix und vmatrix in der Praxis</h2><p>Schreib die Einträge Zeile für Zeile. Spalten trennst du mit &amp;, jede Zeile außer der letzten beendest du mit \\. Mit vmatrix schreibst du üblicherweise eine Determinante.</p><pre><code>\begin{pmatrix}
-  a &amp; b \\
-  c &amp; d
+    <details class="toc" open><summary>Auf dieser Seite</summary><ol><li><a href="#kurze-antwort-ein-minimalbeispiel">Kurze Antwort: ein Minimalbeispiel</a></li><li><a href="#alle-matrix-umgebungen-im-uberblick">Alle Matrix-Umgebungen im Überblick</a></li><li><a href="#matrix-im-flietext">Matrix im Fließtext</a></li><li><a href="#groe-matrizen-mit-punkten">Große Matrizen mit Punkten</a></li><li><a href="#einheitsmatrix-nullmatrix-und-diagonalmatrix">Einheitsmatrix, Nullmatrix und Diagonalmatrix</a></li><li><a href="#erweiterte-koeffizientenmatrix-mit-senkrechtem-strich">Erweiterte Koeffizientenmatrix mit senkrechtem Strich</a></li><li><a href="#spalten-ausrichten-zahlen-rechtsbundig">Spalten ausrichten: Zahlen rechtsbündig</a></li><li><a href="#blockmatrizen">Blockmatrizen</a></li><li><a href="#determinanten">Determinanten</a></li><li><a href="#matrizen-multiplizieren-und-gleichungssysteme">Matrizen multiplizieren und Gleichungssysteme</a></li><li><a href="#abstande-spaltenabstand-und-zeilenhohe">Abstände: Spaltenabstand und Zeilenhöhe</a></li><li><a href="#haufige-fehler-und-wie-du-sie-behebst">Häufige Fehler und wie du sie behebst</a></li><li><a href="#matrizen-auf-dem-iphone-und-ipad-schreiben">Matrizen auf dem iPhone und iPad schreiben</a></li></ol></details>
+    <section id="kurze-antwort-ein-minimalbeispiel"><h2>Kurze Antwort: ein Minimalbeispiel</h2><p>Dieses Dokument lässt sich genau so kompilieren. Eine Matrix steht immer im Mathemodus, hier in einer abgesetzten Formel zwischen \[ und \]. Du schreibst die Einträge Zeile für Zeile, setzt &amp; zwischen zwei Einträge und \\ ans Ende jeder Zeile außer der letzten.</p><pre><code>\documentclass{article}
+\usepackage{amsmath}
+
+\begin{document}
+
+\[
+A = \begin{pmatrix}
+  1 &amp; 2 \\
+  3 &amp; 4
 \end{pmatrix}
-
-\begin{bmatrix}
-  1 &amp; 0 &amp; 0 \\
-  0 &amp; 1 &amp; 0 \\
-  0 &amp; 0 &amp; 1
+\qquad
+B = \begin{bmatrix}
+  1 &amp; 0 \\
+  0 &amp; 1
 \end{bmatrix}
+\]
 
-\det(A) = \begin{vmatrix}
-  a &amp; b \\
-  c &amp; d
-\end{vmatrix} = ad - bc</code></pre></section><section id="groe-matrizen-mit-punktchen"><h2>Große Matrizen mit Pünktchen</h2><p>Für allgemeine m × n-Matrizen setzt \cdots waagerechte Punkte auf Mitte, \vdots senkrechte und \ddots diagonale Punkte. Standardmäßig erlauben die amsmath-Matrizen bis zu 10 Spalten; für mehr schreibst du \setcounter{MaxMatrixCols}{20} in die Präambel. Befehle für die Einträge selbst, etwa griechische Buchstaben, Brüche und Indizes, stehen im <a href="/de/ratgeber/latex-formeln-spickzettel/">LaTeX-Spickzettel</a>.</p><pre><code>A = \begin{pmatrix}
+\end{document}</code></pre></section><section id="alle-matrix-umgebungen-im-uberblick"><h2>Alle Matrix-Umgebungen im Überblick</h2><p>Der Inhalt sieht in jeder Umgebung gleich aus, nur die Klammern ändern sich. Willst du eckige statt runder Klammern, tauschst du pmatrix in \begin und \end gegen bmatrix, mehr nicht. Ein Spaltenvektor ist eine Matrix mit einer Spalte, ein Zeilenvektor eine mit einer Zeile.</p><pre><code>\[
+\begin{matrix}  a &amp; b \\ c &amp; d \end{matrix}  \quad
+\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} \quad
+\begin{bmatrix} a &amp; b \\ c &amp; d \end{bmatrix} \quad
+\begin{Bmatrix} a &amp; b \\ c &amp; d \end{Bmatrix} \quad
+\begin{vmatrix} a &amp; b \\ c &amp; d \end{vmatrix} \quad
+\begin{Vmatrix} a &amp; b \\ c &amp; d \end{Vmatrix}
+\]
+
+\[
+\vec{v} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}
+\qquad
+w = \begin{pmatrix} 1 &amp; 2 &amp; 3 \end{pmatrix}
+\]</code></pre><div class="table-wrap"><table><thead><tr><th>Umgebung</th><th>Klammern</th><th>Wofür</th><th>Paket</th></tr></thead><tbody><tr><td><code>matrix</code></td><td>keine</td><td>Raster ohne Klammern oder mit eigenen Klammern</td><td>amsmath</td></tr><tr><td><code>pmatrix</code></td><td>( )</td><td>Matrizen und Vektoren, die übliche Wahl</td><td>amsmath</td></tr><tr><td><code>bmatrix</code></td><td>[ ]</td><td>Matrizen, wie in vielen Lehrbüchern zur linearen Algebra</td><td>amsmath</td></tr><tr><td><code>Bmatrix</code></td><td>{ }</td><td>selten, etwa für Mengen</td><td>amsmath</td></tr><tr><td><code>vmatrix</code></td><td>| |</td><td>Determinanten</td><td>amsmath</td></tr><tr><td><code>Vmatrix</code></td><td>‖ ‖</td><td>Normen</td><td>amsmath</td></tr><tr><td><code>smallmatrix</code></td><td>keine</td><td>kleine Matrizen im Fließtext</td><td>amsmath</td></tr><tr><td><code>pmatrix*</code>, <code>bmatrix*</code> …</td><td>wie ohne *</td><td>rechts- oder linksbündige Spalten mit <code>[r]</code> oder <code>[l]</code></td><td>mathtools</td></tr><tr><td><code>psmallmatrix</code>, <code>bsmallmatrix</code> …</td><td>( ), [ ] …</td><td>kleine Matrizen im Text, mit Klammern</td><td>mathtools</td></tr><tr><td><code>array</code></td><td>selbst mit <code>\left( … \right)</code></td><td>senkrechte Linien, erweiterte und Blockmatrizen</td><td>LaTeX selbst</td></tr></tbody></table></div></section><section id="matrix-im-flietext"><h2>Matrix im Fließtext</h2><p>Mitten im Satz ist eine normale pmatrix zu hoch und drückt die Zeilen auseinander. smallmatrix setzt die Einträge kleiner, sodass die Matrix in die Zeile passt. Klammern bringt sie nicht mit: Die ergänzt du mit \bigl( und \bigr) oder mit \left( und \right), wenn sie mitwachsen sollen.</p><p>Mit dem Paket mathtools haben psmallmatrix und bsmallmatrix die Klammern schon eingebaut. mathtools lädt amsmath selbst, ein \usepackage{mathtools} genügt also.</p><pre><code>Die Matrix $\bigl(\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\bigr)$
+ist invertierbar, wenn $ad - bc \neq 0$ gilt.
+
+Mit Klammern, die automatisch mitwachsen:
+$\left[\begin{smallmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{smallmatrix}\right]$
+
+% Präambel: \usepackage{mathtools}
+Der Vektor $\begin{psmallmatrix} x \\ y \end{psmallmatrix}$ liegt in der Ebene.</code></pre></section><section id="groe-matrizen-mit-punkten"><h2>Große Matrizen mit Punkten</h2><p>Für allgemeine m × n-Matrizen setzt \cdots waagerechte Punkte auf Mitte, \vdots senkrechte und \ddots diagonale. Jeder davon belegt eine eigene Zelle und bekommt &amp; davor und dahinter wie jeder andere Eintrag. \hdotsfor{4} aus amsmath füllt eine ganze Zeile über vier Spalten mit Punkten.</p><p>amsmath-Matrizen erlauben höchstens 10 Spalten. Für breitere schreibst du \setcounter{MaxMatrixCols}{20} in die Präambel, nach \usepackage{amsmath}. Befehle für die Einträge selbst, also griechische Buchstaben, Brüche und Indizes, findest du im <a href="/de/ratgeber/latex-formeln-spickzettel/">LaTeX-Formeln-Spickzettel</a>.</p><pre><code>\[
+A = \begin{pmatrix}
   a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\
   a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\
   \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
   a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn}
-\end{pmatrix}</code></pre></section><section id="erweiterte-koeffizientenmatrix-und-kleine-matrizen-im-text"><h2>Erweiterte Koeffizientenmatrix und kleine Matrizen im Text</h2><p>Die Matrix-Umgebungen können keinen senkrechten Strich zeichnen. Für eine erweiterte Koeffizientenmatrix nimmst du die Umgebung array mit einer Spaltenangabe wie {cc|c} und setzt sie in \left( … \right). Jeder Buchstabe steht für eine zentrierte Spalte, | zeichnet den Strich.</p><p>Im Fließtext ist eine normale pmatrix zu hoch. Dafür gibt es smallmatrix, die Klammern setzt du selbst, zum Beispiel $\bigl(\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\bigr)$.</p><pre><code>\left(\begin{array}{cc|c}
-  1 &amp; 2 &amp; 5 \\
-  3 &amp; 4 &amp; 6
-\end{array}\right)</code></pre></section><a class="guide-feature" href="/de/latex-editor/" style="--accent:#f43f6b"><span class="gf-phone"><picture><source srcset="/assets/apps/latex-editor/card-de-home.webp" type="image/webp"><img src="/assets/apps/latex-editor/card-de-home.jpg" alt="Texlet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Mit Texlet geht&#x27;s einfacher</b><small>Formeln, Gleichungen &amp; Physik</small><em>Mehr erfahren →</em></span></a><section id="gleichungen-mit-align-ausrichten"><h2>Gleichungen mit align ausrichten</h2><p>align setzt mehrere Gleichungen untereinander und richtet sie am &amp; aus, meist direkt vor dem Gleichheitszeichen. Jede Zeile bekommt eine Nummer; align* lässt die Nummern weg, \notag entfernt die Nummer einer einzelnen Zeile.</p><p>align ist selbst eine abgesetzte Umgebung. Setz sie nicht in \[ … \] oder equation, das ergibt einen Fehler. Brauchst du einen ausgerichteten Block innerhalb einer bestehenden Formel, nimmst du aligned.</p><pre><code>\begin{align}
-  f(x) &amp;= (x + 1)^2 \\
-       &amp;= x^2 + 2x + 1
-\end{align}
-
-\begin{align*}
-  a &amp;= b + c \\
-  d &amp;= e - f
-\end{align*}
+\end{pmatrix}
+\]
 
 \[
-  \begin{aligned}
-    (a + b)^2 &amp;= (a + b)(a + b) \\
-              &amp;= a^2 + 2ab + b^2
-  \end{aligned}
-\]</code></pre></section><section id="fallunterscheidungen-mit-cases"><h2>Fallunterscheidungen mit cases</h2><p>cases setzt eine geschweifte Klammer links und zwei Spalten: den Wert und die Bedingung, getrennt durch &amp;. \text{…} hält Wörter aufrecht und mit normalen Abständen.</p><pre><code>|x| = \begin{cases}
-  x  &amp; \text{für } x \geq 0 \\
-  -x &amp; \text{für } x &lt; 0
-\end{cases}</code></pre></section><section id="gleichungssysteme"><h2>Gleichungssysteme</h2><p>Für ein lineares Gleichungssystem kombinierst du aligned mit einer geschweiften Klammer links. \right. ist der unsichtbare Partner, den \left\{ braucht. Dank &amp; stehen die Gleichheitszeichen sauber untereinander. Lieber in Matrixform? Dann schreib das System wie oben als erweiterte Koeffizientenmatrix.</p><pre><code>\left\{
+B = \begin{pmatrix}
+  b_{11} &amp; b_{12} &amp; \cdots &amp; b_{1n} \\
+  \hdotsfor{4} \\
+  b_{m1} &amp; b_{m2} &amp; \cdots &amp; b_{mn}
+\end{pmatrix}
+\]</code></pre></section><section id="einheitsmatrix-nullmatrix-und-diagonalmatrix"><h2>Einheitsmatrix, Nullmatrix und Diagonalmatrix</h2><p>Einen eigenen Befehl für die Einheitsmatrix gibt es nicht: Du schreibst sie aus oder nimmst für den n × n-Fall Punkte. In einer Diagonalmatrix darfst du Zellen leer lassen. Zwei &amp; direkt hintereinander sind kein Fehler, die Zelle bleibt einfach frei.</p><pre><code>\[
+I_3 = \begin{pmatrix}
+  1 &amp; 0 &amp; 0 \\
+  0 &amp; 1 &amp; 0 \\
+  0 &amp; 0 &amp; 1
+\end{pmatrix}
+\qquad
+0_{2 \times 3} = \begin{pmatrix}
+  0 &amp; 0 &amp; 0 \\
+  0 &amp; 0 &amp; 0
+\end{pmatrix}
+\]
+
+\[
+I_n = \begin{pmatrix}
+  1      &amp; 0      &amp; \cdots &amp; 0      \\
+  0      &amp; 1      &amp; \cdots &amp; 0      \\
+  \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+  0      &amp; 0      &amp; \cdots &amp; 1
+\end{pmatrix}
+\qquad
+D = \begin{pmatrix}
+  \lambda_1 &amp;        &amp;           \\
+            &amp; \ddots &amp;           \\
+            &amp;        &amp; \lambda_n
+\end{pmatrix}
+\]</code></pre></section><section id="erweiterte-koeffizientenmatrix-mit-senkrechtem-strich"><h2>Erweiterte Koeffizientenmatrix mit senkrechtem Strich</h2><p>Die Matrix-Umgebungen können keine senkrechte Linie ziehen. Für eine erweiterte Koeffizientenmatrix nimmst du array mit einer Spaltenangabe wie {cc|c}: Jedes c ist eine zentrierte Spalte, | zieht den Strich. \left( und \right) setzen runde Klammern, \left[ und \right] eckige.</p><p class="callout note"><strong>Hinweis</strong>Das @{} an beiden Enden der Spaltenangabe entfernt den zusätzlichen Rand, den array links und rechts einfügt. So sitzen die Klammern so eng an den Einträgen wie bei pmatrix. Die Zahl der Buchstaben muss zur Zahl der Spalten passen, sonst kommt „Extra alignment tab has been changed to \cr“.</p><pre><code>\[
+\left(\begin{array}{@{}cc|c@{}}
+  2 &amp; 3  &amp; 7 \\
+  1 &amp; -1 &amp; 1
+\end{array}\right)
+\qquad
+\left[\begin{array}{@{}ccc|c@{}}
+  1 &amp; 2 &amp; 3 &amp; 4 \\
+  0 &amp; 1 &amp; 5 &amp; 6 \\
+  0 &amp; 0 &amp; 1 &amp; 7
+\end{array}\right]
+\]</code></pre></section><a class="guide-feature" href="/de/latex-editor/" style="--accent:#f43f6b"><span class="gf-phone"><picture><source srcset="/assets/apps/latex-editor/card-de-home.webp" type="image/webp"><img src="/assets/apps/latex-editor/card-de-home.jpg" alt="Texlet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Mit Texlet geht&#x27;s einfacher</b><small>Formeln, Gleichungen &amp; Physik</small><em>Mehr erfahren →</em></span></a><section id="spalten-ausrichten-zahlen-rechtsbundig"><h2>Spalten ausrichten: Zahlen rechtsbündig</h2><p>Einträge stehen zentriert, und das sieht bei negativen oder unterschiedlich langen Zahlen unruhig aus. Die Sternvarianten aus mathtools nehmen eine Ausrichtung als Option: pmatrix*[r] richtet alle Spalten rechts aus, [l] links. Ohne mathtools erreichst du dasselbe mit array und r-Spalten.</p><pre><code>% Präambel: \usepackage{mathtools}
+\[
+\begin{pmatrix*}[r]
+    1 &amp; -2 &amp;  3 \\
+  -10 &amp;  5 &amp; -6 \\
+    7 &amp; 18 &amp; -9
+\end{pmatrix*}
+\]
+
+% ohne mathtools: array mit r-Spalten
+\[
+\left(\begin{array}{@{}rrr@{}}
+    1 &amp; -2 &amp;  3 \\
+  -10 &amp;  5 &amp; -6 \\
+    7 &amp; 18 &amp; -9
+\end{array}\right)
+\]</code></pre></section><section id="blockmatrizen"><h2>Blockmatrizen</h2><p>Bestehen die Blöcke aus benannten Matrizen, reicht eine normale pmatrix mit A, B, C und D als Einträgen. Willst du die Blöcke in einer konkreten Matrix sichtbar machen, nimm array: | zieht eine senkrechte Linie zwischen Spalten, \hline eine waagerechte zwischen Zeilen.</p><pre><code>\[
+M = \begin{pmatrix}
+  A &amp; B \\
+  C &amp; D
+\end{pmatrix}
+\]
+
+\[
+M = \left(\begin{array}{@{}cc|c@{}}
+  a &amp; b &amp; e \\
+  c &amp; d &amp; f \\
+  \hline
+  0 &amp; 0 &amp; 1
+\end{array}\right)
+\]</code></pre></section><section id="determinanten"><h2>Determinanten</h2><p>vmatrix setzt die senkrechten Striche einer Determinante. \det ist der aufrechte Operatorname. Schreib also \det(A) statt det(A), denn sonst setzt LaTeX die Buchstaben kursiv wie ein Produkt aus drei Variablen. Kleinere Determinanten innerhalb einer Formel, wie bei der Entwicklung nach der ersten Zeile unten, sind ganz normale vmatrix-Umgebungen.</p><pre><code>\[
+\det(A) = \begin{vmatrix}
+  a &amp; b \\
+  c &amp; d
+\end{vmatrix} = ad - bc
+\]
+
+\[
+\begin{vmatrix}
+  a &amp; b &amp; c \\
+  d &amp; e &amp; f \\
+  g &amp; h &amp; i
+\end{vmatrix}
+= a \begin{vmatrix} e &amp; f \\ h &amp; i \end{vmatrix}
+- b \begin{vmatrix} d &amp; f \\ g &amp; i \end{vmatrix}
++ c \begin{vmatrix} d &amp; e \\ g &amp; h \end{vmatrix}
+\]</code></pre></section><section id="matrizen-multiplizieren-und-gleichungssysteme"><h2>Matrizen multiplizieren und Gleichungssysteme</h2><p>Stehen zwei Matrizen nebeneinander, setzt LaTeX sie als Produkt, ein eigener Befehl ist nicht nötig. \cdot brauchst du nur, wo ein sichtbarer Punkt stehen soll, etwa zwischen Zahlen. Ein lineares Gleichungssystem kannst du in Matrixform A x = b schreiben, als erweiterte Koeffizientenmatrix (siehe oben) oder als Gleichungen mit geschweifter Klammer.</p><p>Für die Klammerform kombinierst du aligned mit \left\{ und \right. Dabei ist \right. der unsichtbare Partner, den \left\{ braucht, und &amp; vor jedem Gleichheitszeichen sorgt dafür, dass sie untereinander stehen. Mehr zu aligned, align und cases steht in der Anleitung <a href="/de/ratgeber/latex-gleichungen-ausrichten/">Gleichungen in LaTeX ausrichten</a>.</p><pre><code>\[
+\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}
+\begin{pmatrix} 5 \\ 6 \end{pmatrix}
+= \begin{pmatrix} 1 \cdot 5 + 2 \cdot 6 \\ 3 \cdot 5 + 4 \cdot 6 \end{pmatrix}
+= \begin{pmatrix} 17 \\ 39 \end{pmatrix}
+\]
+
+\[
+\begin{pmatrix} 2 &amp; 3 \\ 1 &amp; -1 \end{pmatrix}
+\begin{pmatrix} x \\ y \end{pmatrix}
+= \begin{pmatrix} 7 \\ 1 \end{pmatrix}
+\qquad
+\left\{
 \begin{aligned}
   2x + 3y &amp;= 7 \\
    x -  y &amp;= 1
 \end{aligned}
-\right.</code></pre></section><section id="haufige-fehler"><h2>Häufige Fehler</h2><ul><li>„Misplaced alignment tab character &amp;“: ein &amp; außerhalb einer Matrix-, align-, cases- oder array-Umgebung (etwa in einer normalen equation) oder ein &amp; im Fließtext, das als \&amp; geschrieben werden muss.</li><li>„Environment pmatrix undefined“: amsmath ist nicht geladen.</li><li>Jedes \begin{…} braucht ein \end{…} mit genau demselben Namen.</li><li>Kein \\ nach der letzten Zeile, denn das kann eine leere Zeile oder zusätzlichen Abstand erzeugen.</li><li>Ein fehlendes \right. nach \left\{ verhindert, dass die Formel gesetzt wird.</li></ul></section><section id="matrizen-auf-dem-iphone-und-ipad-schreiben"><h2>Matrizen auf dem iPhone und iPad schreiben</h2><p>&amp; und \\ auf der Bildschirmtastatur zu tippen, ist mühsam. <a class="app-mention" href="/de/latex-editor/">Texlet</a> hat über der Tastatur Bausteine für Matrizen und Umgebungen, und Return nach \begin{…} ergänzt das passende \end{…}. Damit entfällt der häufigste Fehler dieser Liste. Die Live-Vorschau setzt Matrizen und Fallunterscheidungen schon beim Tippen, auch offline, sodass du sofort siehst, ob in einer Zeile ein Eintrag fehlt. Mit Texlet Pro exportierst du das Ergebnis als PDF oder PNG oder kopierst es als Bild. Weitere Tipps für den Touchscreen: <a href="/de/ratgeber/latex-auf-dem-ipad/">LaTeX auf dem iPad schreiben</a>.</p></section>
+\right.
+\]</code></pre></section><section id="abstande-spaltenabstand-und-zeilenhohe"><h2>Abstände: Spaltenabstand und Zeilenhöhe</h2><p>Der Abstand zwischen zwei Spalten ist doppelt so groß wie \arraycolsep, das in den Standardklassen 5pt beträgt. Mit \setlength{\arraycolsep}{2pt} rücken die Spalten enger zusammen. \renewcommand{\arraystretch}{1.5} macht alle Zeilen 1,5-mal so hoch, praktisch bei Brüchen. \\[6pt] nach einer einzelnen Zeile fügt nur unter dieser Zeile 6pt Abstand ein.</p><p>Setz die Änderung wie im Beispiel in geschweifte Klammern, dann gilt sie nur für diese eine Matrix. In der Präambel gilt sie für alle Matrizen im Dokument.</p><pre><code>\[
+{\setlength{\arraycolsep}{2pt}
+\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}}
+\qquad
+{\renewcommand{\arraystretch}{1.5}
+\begin{bmatrix} \frac{1}{2} &amp; 0 \\ 0 &amp; \frac{1}{3} \end{bmatrix}}
+\qquad
+\begin{pmatrix} a &amp; b \\[6pt] c &amp; d \end{pmatrix}
+\]</code></pre></section><section id="haufige-fehler-und-wie-du-sie-behebst"><h2>Häufige Fehler und wie du sie behebst</h2><p class="callout note"><strong>Tipp</strong>Ein \\ nach der letzten Zeile führt zu keiner Fehlermeldung, kann aber eine leere Zeile oder zusätzlichen Abstand unten erzeugen. Lass es bei der letzten Zeile einfach weg.</p><div class="table-wrap"><table><thead><tr><th>Fehlermeldung</th><th>Ursache</th><th>Lösung</th></tr></thead><tbody><tr><td>Environment pmatrix undefined</td><td>amsmath ist nicht geladen</td><td><code>\usepackage{amsmath}</code> in die Präambel</td></tr><tr><td>Environment pmatrix* undefined</td><td>Stern- und small-Varianten brauchen mathtools</td><td><code>\usepackage{mathtools}</code> ergänzen</td></tr><tr><td>Missing $ inserted</td><td>die Matrix steht außerhalb des Mathemodus</td><td>zwischen <code>\[ … \]</code> oder <code>$ … $</code> setzen</td></tr><tr><td>Extra alignment tab has been changed to \cr</td><td>mehr als 10 Spalten in einer Matrix oder mehr Spalten, als die array-Angabe erlaubt</td><td><code>\setcounter{MaxMatrixCols}{20}</code> in die Präambel oder Buchstaben ergänzen, etwa <code>{cccc}</code></td></tr><tr><td>Misplaced alignment tab character &amp;</td><td>ein &amp; außerhalb einer Matrix-, array- oder align-Umgebung oder ein &amp; im Fließtext</td><td>Umgebung prüfen, im Text <code>\&amp;</code> schreiben</td></tr><tr><td>\begin{pmatrix} … ended by \end{bmatrix}</td><td>\begin und \end haben verschiedene Namen</td><td>in beiden denselben Namen verwenden</td></tr><tr><td>Missing \right. inserted</td><td>\left ohne passendes \right</td><td><code>\right)</code> oder das unsichtbare <code>\right.</code> ergänzen</td></tr></tbody></table></div></section><section id="matrizen-auf-dem-iphone-und-ipad-schreiben"><h2>Matrizen auf dem iPhone und iPad schreiben</h2><p>&amp; und \\ auf der Bildschirmtastatur zu tippen, ist mühsam. <a class="app-mention" href="/de/latex-editor/">Texlet</a> hat über der Tastatur Bausteine für Matrizen und Umgebungen, und Return nach \begin{…} ergänzt das passende \end{…}. Damit passieren falsch benannte Umgebungen aus der Tabelle oben gar nicht erst. Die Live-Vorschau setzt Matrizen schon beim Tippen, auch offline, sodass du sofort siehst, ob in einer Zeile ein Eintrag fehlt. Weitere Tipps für den Touchscreen: <a href="/de/ratgeber/latex-auf-dem-ipad/">LaTeX auf dem iPad schreiben</a>.</p></section>
     <aside class="guide-app">
       <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="72" height="72" loading="lazy">
       <div>
@@ -112,7 +229,7 @@
         <a class="text-link" href="/de/latex-editor/">Mehr erfahren →</a>
       </div>
     </aside>
-    <section class="faq"><h2>Häufige Fragen</h2><div class="faq-list"><details><summary>Was ist der Unterschied zwischen pmatrix und bmatrix?</summary><p>Nur die Klammern: pmatrix setzt runde, bmatrix eckige Klammern. vmatrix setzt senkrechte Striche wie bei Determinanten. Alle drei gehören zu amsmath.</p></details><details><summary>Wie schreibe ich einen Spaltenvektor in LaTeX?</summary><p>Mit einer Matrix aus einer Spalte, bei der jeder Eintrag außer dem letzten mit \\ endet, zum Beispiel \begin{pmatrix} x \\ y \\ z \end{pmatrix}.</p></details><details><summary>Wie schreibe ich eine transponierte Matrix?</summary><p>Mit A^T oder typografisch sauberer mit A^\top. Mit amssymb geht auch A^\intercal.</p></details><details><summary>Warum gibt align innerhalb von \[ … \] einen Fehler?</summary><p>align erzeugt bereits eine eigene abgesetzte Formel. Innerhalb von \[ … \] oder equation nimmst du stattdessen aligned, das einen ausgerichteten Block in einer bestehenden Formel setzt.</p></details><details><summary>Wie schreibe ich ein Gleichungssystem in LaTeX?</summary><p>Mit \left\{ \begin{aligned} … \end{aligned} \right. und einem &amp; vor jedem Gleichheitszeichen. Für abschnittsweise definierte Funktionen nimmst du die Umgebung cases.</p></details><details><summary>Wie bekomme ich eine Matrix mit mehr als 10 Spalten?</summary><p>amsmath-Matrizen erlauben standardmäßig 10 Spalten. Ergänze \setcounter{MaxMatrixCols}{20} (oder eine höhere Zahl) in der Präambel oder nimm die Umgebung array.</p></details></div></section>
+    <section class="faq"><h2>Häufige Fragen</h2><div class="faq-list"><details><summary>Wie schreibe ich eine Matrix in LaTeX?</summary><p>Lade amsmath mit \usepackage{amsmath} und schreib die Matrix im Mathemodus: \[ \begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix} \]. &amp; trennt die Spalten, \\ beendet eine Zeile. Für eckige Klammern nimmst du bmatrix statt pmatrix.</p></details><details><summary>Was ist der Unterschied zwischen pmatrix und bmatrix?</summary><p>Nur die Klammern: pmatrix setzt runde, bmatrix eckige Klammern. vmatrix setzt senkrechte Striche wie bei Determinanten. Alle drei gehören zu amsmath.</p></details><details><summary>Wie schreibe ich eine Matrix im Fließtext?</summary><p>Mit smallmatrix innerhalb von $ … $, die Klammern ergänzt du selbst, zum Beispiel $\bigl(\begin{smallmatrix} a &amp; b \\ c &amp; d \end{smallmatrix}\bigr)$. Mit mathtools bringen psmallmatrix und bsmallmatrix die Klammern gleich mit.</p></details><details><summary>Wie schreibe ich einen Spaltenvektor in LaTeX?</summary><p>Mit einer Matrix aus einer Spalte, bei der jeder Eintrag außer dem letzten mit \\ endet, zum Beispiel \begin{pmatrix} x \\ y \\ z \end{pmatrix}.</p></details><details><summary>Wie mache ich einen senkrechten Strich in eine Matrix?</summary><p>Mit der Umgebung array und einem | in der Spaltenangabe, die Klammern setzt du mit \left( und \right), zum Beispiel \left(\begin{array}{cc|c} 1 &amp; 2 &amp; 5 \\ 3 &amp; 4 &amp; 6 \end{array}\right). So schreibst du eine erweiterte Koeffizientenmatrix.</p></details><details><summary>Wie bekomme ich eine Matrix mit mehr als 10 Spalten?</summary><p>amsmath-Matrizen erlauben standardmäßig 10 Spalten, eine elfte führt zu „Extra alignment tab has been changed to \cr“. Ergänze \setcounter{MaxMatrixCols}{20} (oder eine höhere Zahl) in der Präambel oder nimm die Umgebung array.</p></details><details><summary>Wie richte ich die Einträge einer Matrix rechtsbündig aus?</summary><p>Lade mathtools und nimm die Sternvariante mit Option, zum Beispiel \begin{pmatrix*}[r] … \end{pmatrix*}. Ohne mathtools geht es mit \left(\begin{array}{rrr} … \end{array}\right).</p></details><details><summary>Wie schreibe ich eine transponierte Matrix?</summary><p>Mit A^T oder typografisch sauberer mit A^\top. Mit amssymb geht auch A^\intercal.</p></details><details><summary>Wie schreibe ich ein Gleichungssystem in LaTeX?</summary><p>Als Gleichungen mit \left\{ \begin{aligned} … \end{aligned} \right. und einem &amp; vor jedem Gleichheitszeichen. In Matrixform schreibst du Koeffizientenmatrix, Vektor der Unbekannten und rechte Seite als drei pmatrix-Umgebungen oder alles als erweiterte Koeffizientenmatrix mit array.</p></details></div></section>
     <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Stand: Dezember 2026</p><p>Julian Lau ist unabhängiger Entwickler aus Bonn. Er baut die Apps auf dieser Seite und schreibt diese Ratgeber selbst.</p><a class="text-link" href="/de/#apps">Alle Apps →</a></div></aside>
   </article>
   <aside class="guide-side" aria-label="Texlet">
@@ -125,13 +242,13 @@
   </div>
   <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/latex-formeln-spickzettel/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
-  <h3>LaTeX Formeln: Spickzettel für Brüche, Wurzeln, Integrale</h3>
-  <p>LaTeX Symbole und Formeln im Spickzettel: Bruch, Wurzel, Summe, Integral, griechische Buchstaben, Pfeile und Klammern, mit amsmath-Hinweisen. Zum Nachschlagen.</p>
+  <h3>LaTeX Formeln: Spickzettel für Wurzel, Integral, Summe und Bruch</h3>
+  <p>LaTeX Spickzettel: Wurzel, Integral mit Grenzen, Summe, Produkt, Limes, Bruch, griechische Buchstaben und Pfeile in Tabellen zum Kopieren.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/latex-auf-dem-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeX auf dem iPad schreiben</h3>
-  <p>LaTeX auf dem iPad und iPhone schreiben, mit Live-Vorschau: ohne TeX-Installation und ohne Internet. Dazu Grundaufbau, Formeln, Export und Overleaf.</p>
+  <p>LaTeX auf dem iPad und iPhone schreiben: Overleaf in Safari und Offline-Apps im Vergleich, dazu Grundaufbau, Formeln und Export. Ohne TeX-Installation.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/beste-latex-apps-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>

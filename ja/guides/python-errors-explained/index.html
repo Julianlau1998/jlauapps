@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Pythonのエラーメッセージの意味と対処法">
 <meta property="og:description" content="Pythonのエラーメッセージを初心者向けに解説。トレースバックの読み方と、SyntaxError、NameError、TypeError、KeyErrorなどよくあるエラーの直し方。">
 <meta property="og:url" content="https://jlauapps.com/ja/guides/python-errors-explained/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6450125642">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "初心者向け：Pythonのエラーメッセージの読み方と直し方", "description": "Pythonのエラーメッセージを初心者向けに解説。トレースバックの読み方と、SyntaxError、NameError、TypeError、KeyErrorなどよくあるエラーの直し方。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/python-errors-explained/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/ja/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "初心者向け：Pythonのエラーメッセージの読み方と直し方", "description": "Pythonのエラーメッセージを初心者向けに解説。トレースバックの読み方と、SyntaxError、NameError、TypeError、KeyErrorなどよくあるエラーの直し方。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/python-errors-explained/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/ja/python-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "初心者向け：Pythonのエラーメッセージの読み方と直し方", "item": "https://jlauapps.com/ja/guides/python-errors-explained/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Pythonのトレースバックとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "トレースバックは、プログラムがどこで、なぜ止まったかをPythonが報告するものです。下から読みましょう。最後の行にエラーとメッセージがあり、その上の行にファイル、行番号、そこに至ったコードが表示されます。"}}, {"@type": "Question", "name": "PythonのNameErrorはどう直せばいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "名前のタイプミスと大文字小文字を確認し、変数を使う前に値が入っているか確かめ、使っているモジュールをimportしましょう。NameErrorの原因は、ほぼ必ずこの3つのどれかです。"}}, {"@type": "Question", "name": "SyntaxErrorの行番号がおかしく見えるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "閉じていない括弧のように、Pythonが次の行になってはじめて気づく間違いがあるからです。表示された行に問題がなさそうなら、1行上を確認しましょう。"}}, {"@type": "Question", "name": "TypeErrorとValueErrorの違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "TypeErrorは、テキストと数値を足すように、型が操作に合っていないという意味です。ValueErrorは、int(\"abc\")のように、型は正しいが値が正しくないという意味です。"}}, {"@type": "Question", "name": "Python Editorはエラーを説明してくれますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Python Editorはエラーの下に、わかりやすい言葉で短いヒントを表示します。Proでは、Python Editor AIがエラーを詳しく説明し、修正案を出すこともできます。最初のメッセージは無料です。"}}]}</script>
 </head>
@@ -118,7 +119,12 @@ print(average([3, 4, 5]))</code></pre></section><section id="modulenotfounderror
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/run-python-on-iphone/" style="--accent:#4f8cff">
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>iPadでJupyter Notebook：.ipynbファイルを開いて実行する</h3>
+  <p>iPadでもJupyterノートブックは使えます。.ipynbファイルを開き、コードとMarkdownのセルを実行し、matplotlibでグラフを描く。すべて端末上でオフラインで。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/run-python-on-iphone/" style="--accent:#4f8cff">
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPhoneとiPadでPythonを実行する方法（オフライン）</h3>
   <p>iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。</p>
@@ -132,11 +138,6 @@ print(average([3, 4, 5]))</code></pre></section><section id="modulenotfounderror
   <span class="genre"><img src="/assets/apps/code-editor/icon.webp" alt="" width="22" height="22" loading="lazy">コードエディタ</span>
   <h3>iPadとiPhoneでAIコーディングアシスタントを使う：Claude、ChatGPT、Gemini</h3>
   <p>iPadとiPhoneでAIを使ってコーディング。内蔵のCode Editor AIか、自分のAPIキーでClaude、ChatGPT、Gemini。プロンプトのコツ、変更の確認、プライバシーまで解説します。</p>
-  <span class="more-link">ガイドを読む →</span>
-</a><a class="guide-card" href="/ja/guides/python-turtle-examples/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
-  <h3>Pythonのturtleグラフィックス：最初に試したい5つのサンプル</h3>
-  <p>初心者向けに、すぐ動かせるPythonのturtleサンプルを5つ紹介。正方形、塗りつぶした星、カラフルならせん、円の輪、再帰で描く木まで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>

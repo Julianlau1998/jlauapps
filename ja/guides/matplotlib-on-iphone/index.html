@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="iPhone・iPadでmatplotlib：Pythonでグラフ作成">
 <meta property="og:description" content="iPhoneとiPadでmatplotlibのグラフを作る方法。折れ線、棒、散布図、ヒストグラム、円グラフ、subplotsにラベル、凡例、色まで、オフラインでも。">
 <meta property="og:url" content="https://jlauapps.com/ja/guides/matplotlib-on-iphone/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6450125642">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhoneとiPadでmatplotlib：Pythonでグラフを作る", "description": "iPhoneとiPadでmatplotlibのグラフを作る方法。折れ線、棒、散布図、ヒストグラム、円グラフ、subplotsにラベル、凡例、色まで、オフラインでも。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/matplotlib-on-iphone/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/ja/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhoneとiPadでmatplotlib：Pythonでグラフを作る", "description": "iPhoneとiPadでmatplotlibのグラフを作る方法。折れ線、棒、散布図、ヒストグラム、円グラフ、subplotsにラベル、凡例、色まで、オフラインでも。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/matplotlib-on-iphone/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Python Editor", "url": "https://jlauapps.com/ja/python-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "iPhoneとiPadでmatplotlib：Pythonでグラフを作る", "item": "https://jlauapps.com/ja/guides/matplotlib-on-iphone/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iPhoneでmatplotlibは使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Python Editorにはmatplotlibとnumpyが内蔵されています。plt.show()でグラフが画像としてコンソールに表示されます。"}}, {"@type": "Question", "name": "グラフを作るのにインターネット接続は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。Python Editorでは、numpyとmatplotlibはオフラインで動きます。pandasなどほかのパッケージだけは、最初にimportしたときに一度ダウンロードされます。"}}, {"@type": "Question", "name": "plt.savefig()でファイルが作られないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "Python Editorでは、プログラムが書き出したファイルは実行中のメモリにだけ残り、フォルダには保存されません。グラフはplt.show()でコンソールに表示しましょう。"}}, {"@type": "Question", "name": "plt.show()を書き忘れたらどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "作成したのに表示しなかったグラフも、実行の最後に表示されます。自分でplt.show()を呼ぶと、出力のどの位置にグラフを出すかを決められます。"}}, {"@type": "Question", "name": "複数のグラフを一度に作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。plt.subplots()で1つの図に格子状に並べるか、グラフごとにplt.show()を呼んで、複数の画像を順に表示できます。"}}, {"@type": "Question", "name": "無料で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Python Editorでは、Pythonの実行、numpy、matplotlib、その他のパッケージ、ノートブックは無料です。Proでは、AIアシスタントやiCloud同期などが、月額または年額のサブスクリプションで加わります。"}}]}</script>
 </head>
@@ -158,7 +159,12 @@ plt.show()</code></pre></section><section id="s8"><h2>保存せずに表示す�
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/pandas-on-ipad/" style="--accent:#4f8cff">
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
+  <h3>iPadでJupyter Notebook：.ipynbファイルを開いて実行する</h3>
+  <p>iPadでもJupyterノートブックは使えます。.ipynbファイルを開き、コードとMarkdownのセルを実行し、matplotlibでグラフを描く。すべて端末上でオフラインで。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/pandas-on-ipad/" style="--accent:#4f8cff">
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPadとiPhoneでpandas：Pythonでデータ分析</h3>
   <p>iPadとiPhoneでpandasとnumpyを使う方法。CSVを読み込み、headとdescribeで確認し、絞り込み、集計、並べ替え、matplotlibでグラフ化まで。</p>
@@ -167,11 +173,6 @@ plt.show()</code></pre></section><section id="s8"><h2>保存せずに表示す�
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
   <h3>iPhoneとiPadでPythonを実行する方法（オフライン）</h3>
   <p>iPhoneとiPadでPythonを実行する方法。Python 3を内蔵したアプリでスクリプトを書き、ワンタップで実行。無料、オフラインでinput()、numpy、matplotlibも。</p>
-  <span class="more-link">ガイドを読む →</span>
-</a><a class="guide-card" href="/ja/guides/jupyter-notebook-on-ipad/" style="--accent:#4f8cff">
-  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>
-  <h3>iPadでJupyter Notebook：.ipynbファイルを開いて実行する</h3>
-  <p>iPadでもJupyterノートブックは使えます。.ipynbファイルを開き、コードとMarkdownのセルを実行し、matplotlibでグラフを描く。すべて端末上でオフラインで。</p>
   <span class="more-link">ガイドを読む →</span>
 </a><a class="guide-card" href="/ja/guides/python-turtle-examples/" style="--accent:#4f8cff">
   <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Python Editor</span>

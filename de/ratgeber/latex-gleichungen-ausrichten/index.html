@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Gleichungen in LaTeX ausrichten: align, aligned, cases">
 <meta property="og:description" content="Gleichungen in LaTeX ausrichten mit align, align*, aligned, gather und cases: &amp; und \\, Nummerierung, \tag, \label und typische Fehler, mit Code zum Kopieren.">
 <meta property="og:url" content="https://jlauapps.com/de/ratgeber/latex-gleichungen-ausrichten/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1621591035">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mehrzeilige Gleichungen in LaTeX untereinander ausrichten", "description": "Gleichungen in LaTeX ausrichten mit align, align*, aligned, gather und cases: & und \\\\, Nummerierung, \\tag, \\label und typische Fehler, mit Code zum Kopieren.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/latex-gleichungen-ausrichten/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Mehrzeilige Gleichungen in LaTeX untereinander ausrichten", "description": "Gleichungen in LaTeX ausrichten mit align, align*, aligned, gather und cases: & und \\\\, Nummerierung, \\tag, \\label und typische Fehler, mit Code zum Kopieren.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/latex-gleichungen-ausrichten/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Mehrzeilige Gleichungen in LaTeX untereinander ausrichten", "item": "https://jlauapps.com/de/ratgeber/latex-gleichungen-ausrichten/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist der Unterschied zwischen align und aligned?", "acceptedAnswer": {"@type": "Answer", "text": "align ist eine eigene abgesetzte Umgebung und nummeriert jede Zeile. aligned steht innerhalb von equation oder \\[ … \\] und erzeugt einen ausgerichteten Block mit höchstens einer Nummer für alles."}}, {"@type": "Question", "name": "Wie richte ich Gleichungen ohne Nummern aus?", "acceptedAnswer": {"@type": "Answer", "text": "Mit align* statt align. Willst du nur bei einer Zeile die Nummer weglassen, schreibst du \\nonumber oder \\notag ans Ende dieser Zeile."}}, {"@type": "Question", "name": "Wohin kommt das & bei align?", "acceptedAnswer": {"@type": "Answer", "text": "Direkt vor das Zeichen, das untereinanderstehen soll, meist das Gleichheitszeichen: x &= 2. Steht es vor dem =, stimmen die Abstände um das Zeichen."}}, {"@type": "Question", "name": "Welche Umgebungen brauchen amsmath?", "acceptedAnswer": {"@type": "Answer", "text": "align, align*, aligned, gather, multline, split, alignat und cases stammen aus amsmath, ebenso \\eqref, \\tag und \\intertext. equation und eqnarray gehören zum LaTeX-Kern."}}, {"@type": "Question", "name": "Wie setze ich Gleichungen linksbündig?", "acceptedAnswer": {"@type": "Answer", "text": "Setz das & an den Anfang jeder Zeile, etwa &x = 1. Für das ganze Dokument lädst du amsmath mit der Option fleqn: \\usepackage[fleqn]{amsmath}."}}, {"@type": "Question", "name": "Soll ich eqnarray benutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. eqnarray setzt zu viel Abstand um das Gleichheitszeichen und hat Macken bei der Nummerierung. align aus amsmath erledigt dasselbe ohne diese Probleme."}}]}</script>
 </head>
@@ -130,13 +131,13 @@ Wie \eqref{eq:energy} zeigt, …</code></pre></section><section id="mehrere-spal
   </div>
   <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/latex-matrix/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
-  <h3>Matrix, Gleichungssystem und Fallunterscheidung in LaTeX</h3>
-  <p>Matrix in LaTeX schreiben: pmatrix, bmatrix, vmatrix, Matrix im Text, erweiterte Koeffizientenmatrix, Gleichungssystem, align und cases, mit Code zum Kopieren.</p>
+  <h3>Matrix in LaTeX schreiben</h3>
+  <p>Matrix in LaTeX schreiben: alle Matrix-Umgebungen, Matrix im Text, große und erweiterte Matrizen, Determinanten und häufige Fehler, mit Code zum Kopieren.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/latex-formeln-spickzettel/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
-  <h3>LaTeX Formeln: Spickzettel für Brüche, Wurzeln, Integrale</h3>
-  <p>LaTeX Symbole und Formeln im Spickzettel: Bruch, Wurzel, Summe, Integral, griechische Buchstaben, Pfeile und Klammern, mit amsmath-Hinweisen. Zum Nachschlagen.</p>
+  <h3>LaTeX Formeln: Spickzettel für Wurzel, Integral, Summe und Bruch</h3>
+  <p>LaTeX Spickzettel: Wurzel, Integral mit Grenzen, Summe, Produkt, Limes, Bruch, griechische Buchstaben und Pfeile in Tabellen zum Kopieren.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a><a class="guide-card" href="/de/ratgeber/latex-formel-als-bild/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
@@ -146,7 +147,7 @@ Wie \eqref{eq:energy} zeigt, …</code></pre></section><section id="mehrere-spal
 </a><a class="guide-card" href="/de/ratgeber/latex-auf-dem-ipad/" style="--accent:#f43f6b">
   <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
   <h3>LaTeX auf dem iPad schreiben</h3>
-  <p>LaTeX auf dem iPad und iPhone schreiben, mit Live-Vorschau: ohne TeX-Installation und ohne Internet. Dazu Grundaufbau, Formeln, Export und Overleaf.</p>
+  <p>LaTeX auf dem iPad und iPhone schreiben: Overleaf in Safari und Offline-Apps im Vergleich, dazu Grundaufbau, Formeln und Export. Ohne TeX-Installation.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a></div></section>
 </main>

@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Umlaute in Textdatei reparieren: Kodierung und BOM erklärt">
 <meta property="og:description" content="Statt ä steht Ã¤ oder � in deiner Textdatei? Hier erfährst du, was UTF-8, ANSI und BOM bedeuten und wie du die Kodierung auf iPhone, Mac und PC reparierst.">
 <meta property="og:url" content="https://jlauapps.com/de/ratgeber/umlaute-in-textdatei-reparieren/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=6447488397">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kaputte Umlaute in einer Textdatei reparieren", "description": "Statt ä steht Ã¤ oder � in deiner Textdatei? Hier erfährst du, was UTF-8, ANSI und BOM bedeuten und wie du die Kodierung auf iPhone, Mac und PC reparierst.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/umlaute-in-textdatei-reparieren/", "image": "https://jlauapps.com/assets/apps/txt-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "txt Editor", "url": "https://jlauapps.com/de/txt-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Kaputte Umlaute in einer Textdatei reparieren", "description": "Statt ä steht Ã¤ oder � in deiner Textdatei? Hier erfährst du, was UTF-8, ANSI und BOM bedeuten und wie du die Kodierung auf iPhone, Mac und PC reparierst.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/umlaute-in-textdatei-reparieren/", "image": "https://jlauapps.com/assets/apps/txt-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "txt Editor", "url": "https://jlauapps.com/de/txt-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Kaputte Umlaute in einer Textdatei reparieren", "item": "https://jlauapps.com/de/ratgeber/umlaute-in-textdatei-reparieren/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Warum wird aus ä plötzlich Ã¤?", "acceptedAnswer": {"@type": "Answer", "text": "Die Datei ist UTF-8 und speichert ä als zwei Bytes, die App hat sie aber als Windows-1252 gelesen. Dort ist jedes dieser Bytes ein eigenes Zeichen: Ã und ¤. Öffne die Datei mit UTF-8 als Kodierung, dann sind die Umlaute zurück."}}, {"@type": "Question", "name": "Was bedeutet das Zeichen �?", "acceptedAnswer": {"@type": "Answer", "text": "Das ist das Unicode-Ersatzzeichen. Eine App zeigt es, wenn Bytes in der erwarteten Kodierung ungültig sind, typischerweise wenn eine Windows-1252-Datei (ANSI) als UTF-8 gelesen wird. Öffne die Datei als Windows-1252 (in TextEdit die westeuropäische Kodierung Windows Latin 1) und speichere sie als UTF-8."}}, {"@type": "Question", "name": "Was heißt ANSI im Windows-Editor?", "acceptedAnswer": {"@type": "Answer", "text": "ANSI ist der Windows-Name für die alte Codepage des Systems. Auf deutschen und westeuropäischen Systemen ist das Windows-1252. Sie kennt Umlaute und ß, aber keine anderen Schriften und keine Emojis, deshalb ist UTF-8 heute die bessere Wahl."}}, {"@type": "Question", "name": "UTF-8 mit oder ohne BOM speichern?", "acceptedAnswer": {"@type": "Answer", "text": "Ohne BOM für fast alles: Notizen, Code, Konfigurationsdateien und Webinhalte. Mit BOM vor allem für CSV-Dateien, die per Doppelklick in Excel geöffnet werden, weil Excel UTF-8 an der BOM erkennt."}}, {"@type": "Question", "name": "Kann ich die Kodierung einer Textdatei auf dem iPhone ändern?", "acceptedAnswer": {"@type": "Answer", "text": "txt Editor erkennt beim Öffnen UTF-8, UTF-16 mit BOM, Windows-1252, ISO Latin-1 und Mac Roman und behält die Kodierung beim Speichern bei. Um eine Datei in UTF-8 umzuwandeln, kopierst du ihren Text in ein neues txt-Editor-Dokument. Apps wie Textastic lassen dich auch gezielt mit bestimmten Kodierungen arbeiten."}}, {"@type": "Question", "name": "Warum stimmen die Umlaute am Mac, aber nicht unter Windows?", "acceptedAnswer": {"@type": "Answer", "text": "Mac- und iPhone-Apps speichern standardmäßig UTF-8, während manche Windows-Programme, vor allem Excel und ältere Tools, ANSI annehmen. Speichere die Datei für Excel als UTF-8 mit BOM oder öffne sie unter Windows mit einem Editor, in dem du UTF-8 wählen kannst."}}]}</script>
 </head>
@@ -85,7 +86,12 @@ with open(&quot;repariert.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) 
     <span class="fine">Gratis im App Store</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/txt-datei-auf-dem-iphone-erstellen/" style="--accent:#14b8a6">
+  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/was-ist-eine-textdatei/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
+  <h3>Was ist eine Textdatei? Reiner Text und .txt-Datei erklärt</h3>
+  <p>Eine Textdatei enthält nur Zeichen, keine Formatierung. Was drinsteckt, .txt im Vergleich zu Word, RTF und PDF und wie du sie auf jedem Gerät öffnest.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/txt-datei-auf-dem-iphone-erstellen/" style="--accent:#14b8a6">
   <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
   <h3>Textdatei (.txt) auf dem iPhone erstellen und bearbeiten</h3>
   <p>Textdatei auf dem iPhone oder iPad erstellen in 3 Schritten: Editor öffnen, schreiben, in der Dateien-App finden. Plus: .txt-Datei am Mac und PC erstellen.</p>
@@ -99,11 +105,6 @@ with open(&quot;repariert.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) 
   <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
   <h3>So bekommst du einen Windows-Editor wie Notepad aufs iPhone</h3>
   <p>Notepad gibt es nicht fürs iPhone. So bekommst du dasselbe: einen .txt-Editor, wo Notepads Funktionen stecken und wie Dateien vom PC aufs iPhone kommen.</p>
-  <span class="more-link">Zum Ratgeber →</span>
-</a><a class="guide-card" href="/de/ratgeber/notizen-als-textdatei/" style="--accent:#14b8a6">
-  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
-  <h3>Notizen als Textdatei: Warum reiner Text die bessere Wahl ist</h3>
-  <p>Warum Notizen als .txt-Dateien jahrelang lesbar, übertragbar und durchsuchbar bleiben. Dazu Tipps zu Ordnern, Dateinamen, Sync und einfachem Markdown.</p>
   <span class="more-link">Zum Ratgeber →</span>
 </a></div></section>
 </main>

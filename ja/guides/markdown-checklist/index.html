@@ -19,6 +19,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/site.css">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
 <meta property="og:title" content="Markdownでチェックリストを作る方法">
 <meta property="og:description" content="Markdownのチェックリスト（タスクリスト）の書き方。- [ ]と- [x]の記法、入れ子のタスク、タスク内のコードブロック、チェックボックスがクリックできる場所を解説します。">
 <meta property="og:url" content="https://jlauapps.com/ja/guides/markdown-checklist/">
@@ -28,7 +29,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="apple-itunes-app" content="app-id=1617814051">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdownのチェックリストとタスクリストを解説", "description": "Markdownのチェックリスト（タスクリスト）の書き方。- [ ]と- [x]の記法、入れ子のタスク、タスク内のコードブロック、チェックボックスがクリックできる場所を解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/markdown-checklist/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor", "url": "https://jlauapps.com/ja/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdownのチェックリストとタスクリストを解説", "description": "Markdownのチェックリスト（タスクリスト）の書き方。- [ ]と- [x]の記法、入れ子のタスク、タスク内のコードブロック、チェックボックスがクリックできる場所を解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-08", "mainEntityOfPage": "https://jlauapps.com/ja/guides/markdown-checklist/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor", "url": "https://jlauapps.com/ja/markdown-editor/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "Markdownのチェックリストとタスクリストを解説", "item": "https://jlauapps.com/ja/guides/markdown-checklist/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Markdownでチェックボックスを作るには？", "acceptedAnswer": {"@type": "Answer", "text": "括弧付きのリスト項目を書きます。空のボックスは「- [ ] タスク」、チェック済みは「- [x] タスク」です。空の括弧の中のスペースと、括弧の後のスペースは必須です。"}}, {"@type": "Question", "name": "チェックリストがボックスではなく[ ]のまま表示されるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "レンダラーがGitHub Flavored Markdownに対応していないか、記法が少し間違っています。たとえばスペースのない「- []」、余分なスペースのある「[ x ]」、ハイフンの付け忘れなどです。"}}, {"@type": "Question", "name": "GitHubのREADMEでチェックボックスにチェックを付けられますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。リポジトリで表示する.mdファイルでは、ボックスは表示されますがクリックできません。ファイル内の[ ]を[x]に書き換えます。Issue、プルリクエスト、コメントではクリックできます。"}}, {"@type": "Question", "name": "Markdownでタスクを入れ子にするには？", "acceptedAnswer": {"@type": "Answer", "text": "サブタスクを親のテキストの位置に揃えてインデントします。「- [ ]」の下ならふつうは半角スペース2つです。親とサブタスクのチェックは別々に付けます。"}}, {"@type": "Question", "name": "完了タスクはXとxのどちらが正しい？", "acceptedAnswer": {"@type": "Answer", "text": "どちらも正しいです。GFMでは括弧の間の小文字のxも大文字のXも使えます。小文字を使う人が多数派です。"}}, {"@type": "Question", "name": "iPhoneでチェックリストを作れますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Markdown Editorでは書式バーからワンタップでチェックリスト項目を挿入でき、プレビューにボックスが表示されます。リストは「ファイル」App内の普通の.mdファイルのままです。"}}]}</script>
 </head>
@@ -111,7 +112,12 @@
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
-  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/markdown-cheat-sheet/" style="--accent:#6d7cff">
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/create-txt-file-on-iphone/" style="--accent:#14b8a6">
+  <span class="genre"><img src="/assets/apps/txt-editor/icon.webp" alt="" width="22" height="22" loading="lazy">txt Editor</span>
+  <h3>iPhoneとiPadで.txtファイルを作成・編集する方法</h3>
+  <p>iPhoneやiPadで.txtファイルを作る3ステップ：テキストエディタを開き、入力し、「ファイル」Appで確認。MacやWindowsでの作り方も紹介します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/markdown-cheat-sheet/" style="--accent:#6d7cff">
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdown記法チートシート：すべての書き方を一覧で</h3>
   <p>Markdownの書き方を一覧で。見出し、太字、斜体、リンク、画像、リスト、コード、引用に加え、GFMの表、タスクリスト、取り消し線まで。ブックマークしてコピーして使えます。</p>
@@ -125,11 +131,6 @@
   <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
   <h3>Markdownで表を作る方法</h3>
   <p>Markdownの表をかんたんに。縦棒と見出し行、コロンでの列の揃え、|のエスケープ、セル内の書式と改行、できないことまで、例を交えて解説します。</p>
-  <span class="more-link">ガイドを読む →</span>
-</a><a class="guide-card" href="/ja/guides/best-markdown-apps-iphone/" style="--accent:#6d7cff">
-  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
-  <h3>iPhoneとiPadのおすすめMarkdownアプリを比較</h3>
-  <p>Markdown EditorならiPhoneで.mdファイルをすぐに開いて編集でき、保管庫もアカウントも不要。Obsidian、iA Writer、Bear、Drafts、1Writerと比較します。</p>
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
