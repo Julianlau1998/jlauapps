@@ -5,7 +5,7 @@
  "title": "Fixa teckenkodning i textfil: trasiga å, ä, ö och BOM",
  "description": "Visar textfilen Ã¤ eller � i stället för ä? Så fungerar UTF-8, ANSI och BOM, och så rättar du kodningen på iPhone, Mac (TextEdit) och Windows.",
  "h1": "Så fixar du trasiga å, ä, ö och specialtecken i en textfil",
- "intro": "Om en textfil visar Ã¤ i stället för ä har en UTF-8-fil lästs som Windows-1252 (den kodning som Anteckningar i Windows kallar ANSI). Ett � eller en tom ruta betyder det omvända: en äldre Windows-fil har lästs som UTF-8. Lösningen är att öppna filen med rätt kodning och spara den som UTF-8. txt Editor på iPhone och iPad känner igen de vanliga kodningarna själv, och på datorn kan du välja kodning manuellt i TextEdit, Anteckningar och VS Code.\n\nDen här guiden visar hur du tolkar symptomen, vad UTF-8, ANSI och BOM faktiskt är, hur du rättar steg för steg på iPhone, Mac och Windows, vad du gör med CSV-filer i Excel och hur du reparerar text som redan har sparats i trasig form.",
+ "intro": "Om en textfil visar Ã¤ i stället för ä har en UTF-8-fil lästs som Windows-1252 (den kodning som Anteckningar i Windows kallar ANSI). Ett � eller en tom ruta betyder det omvända: en äldre Windows-fil har lästs som UTF-8. Lösningen är att öppna filen med rätt kodning och spara den som UTF-8. Texta på iPhone och iPad känner igen de vanliga kodningarna själv, och på datorn kan du välja kodning manuellt i TextEdit, Anteckningar och VS Code.\n\nDen här guiden visar hur du tolkar symptomen, vad UTF-8, ANSI och BOM faktiskt är, hur du rättar steg för steg på iPhone, Mac och Windows, vad du gör med CSV-filer i Excel och hur du reparerar text som redan har sparats i trasig form.",
  "sections": [
   {
    "h2": "Vad de konstiga tecknen avslöjar",
@@ -75,12 +75,12 @@
   {
    "h2": "Fixa det på iPhone och iPad",
    "paragraphs": [
-    "Förhandsvisningen i appen Filer kan inte ändra hur en fil avkodas. Öppna filen i en textredigerare i stället. txt Editor kontrollerar varje fil den öppnar: först respekteras en eventuell BOM, sedan läses filen som UTF-8, och om det misslyckas provas de äldre kodningar man faktiskt stöter på, nämligen Windows-1252, ISO Latin-1 och Mac Roman. En ANSI-fil från Anteckningar visar alltså oftast å, ä och ö rätt utan att du behöver göra något.",
-    "När du redigerar en sådan fil sparar txt Editor den i originalkodningen, så att datorn den kom ifrån fortfarande kan läsa den. Skriver du ett tecken som den gamla kodningen inte kan lagra, till exempel en emoji, sparas filen som UTF-8 i stället. En UTF-8-fil som hade BOM sparas som UTF-8 utan BOM. Det finns ingen meny för att välja kodning manuellt. Behöver du det på iPhone nämner Textastic i sin App Store-beskrivning stöd för kodningar som UTF-8, UTF-16 och ISO-8859-1.",
-    "Så gör du om en gammal fil till UTF-8 med txt Editor:"
+    "Förhandsvisningen i appen Filer kan inte ändra hur en fil avkodas. Öppna filen i en textredigerare i stället. Texta kontrollerar varje fil den öppnar: först respekteras en eventuell BOM, sedan läses filen som UTF-8, och om det misslyckas provas de äldre kodningar man faktiskt stöter på, nämligen Windows-1252, ISO Latin-1 och Mac Roman. En ANSI-fil från Anteckningar visar alltså oftast å, ä och ö rätt utan att du behöver göra något.",
+    "När du redigerar en sådan fil sparar Texta den i originalkodningen, så att datorn den kom ifrån fortfarande kan läsa den. Skriver du ett tecken som den gamla kodningen inte kan lagra, till exempel en emoji, sparas filen som UTF-8 i stället. En UTF-8-fil som hade BOM sparas som UTF-8 utan BOM. Det finns ingen meny för att välja kodning manuellt. Behöver du det på iPhone nämner Textastic i sin App Store-beskrivning stöd för kodningar som UTF-8, UTF-16 och ISO-8859-1.",
+    "Så gör du om en gammal fil till UTF-8 med Texta:"
    ],
    "list": [
-    "Steg 1: Tryck på Öppna i txt Editor och välj filen från iCloud Drive eller På min iPhone. Kontrollera att å, ä och ö ser rätt ut.",
+    "Steg 1: Tryck på Öppna i Texta och välj filen från iCloud Drive eller På min iPhone. Kontrollera att å, ä och ö ser rätt ut.",
     "Steg 2: Markera all text och kopiera den.",
     "Steg 3: Tryck på Nytt dokument och klistra in. Nya dokument sparas alltid som UTF-8.",
     "Steg 4: Byt namn på den nya filen om du vill, och dela eller flytta den dit den ska. Grunderna om filer och mappar hittar du i [skapa en .txt-fil på iPhone](guide:create-txt-file-on-iphone)."
@@ -131,7 +131,7 @@
    "h2": "Reparera text som redan har sparats trasig",
    "paragraphs": [
     "Ibland har fel version sparats, så att filen nu faktiskt innehåller Ã¤ som två tecken. Då hjälper det inte längre att öppna den med en annan kodning, eftersom filen är giltig UTF-8 igen, bara med fel text i.",
-    "För några enstaka ställen räcker sök och ersätt. Öppna Sök och ersätt i txt Editor och ersätt Ã¥ med å, Ã¤ med ä och Ã¶ med ö, och sedan versalerna, till exempel Ã… med Å och Ã„ med Ä. För hela filer på en dator vänder ett kort Python-skript på misstaget genom att göra om texten till de ursprungliga bytena och avkoda dem rätt. Skriptet avbryts med ett fel om filen blandar trasig och korrekt text, eller innehåller tecken som Windows-1252 saknar. Då är open source-biblioteket ftfy ett bra nästa steg."
+    "För några enstaka ställen räcker sök och ersätt. Öppna Sök och ersätt i Texta och ersätt Ã¥ med å, Ã¤ med ä och Ã¶ med ö, och sedan versalerna, till exempel Ã… med Å och Ã„ med Ä. För hela filer på en dator vänder ett kort Python-skript på misstaget genom att göra om texten till de ursprungliga bytena och avkoda dem rätt. Skriptet avbryts med ett fel om filen blandar trasig och korrekt text, eller innehåller tecken som Windows-1252 saknar. Då är open source-biblioteket ftfy ett bra nästa steg."
    ],
    "code": "# Python 3: repair text that was decoded as Windows-1252 and saved again\nwith open(\"broken.txt\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nfixed = text.encode(\"cp1252\").decode(\"utf-8\")\n\nwith open(\"fixed.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(fixed)"
   },
@@ -141,7 +141,7 @@
     "De flesta kodningsproblem kommer från gamla filer eller från verktyg med gamla standardinställningar. Några vanor förebygger dem:"
    ],
    "list": [
-    "Spara nya textfiler som UTF-8 utan BOM. Det är standard i txt Editor, TextEdit, VS Code och aktuella Anteckningar.",
+    "Spara nya textfiler som UTF-8 utan BOM. Det är standard i Texta, TextEdit, VS Code och aktuella Anteckningar.",
     "När du skickar en CSV till Excel-användare: spara den som UTF-8 med BOM eller be dem använda importdialogen.",
     "Spara aldrig en fil medan tecknen ser trasiga ut. Så länge du inte sparar får du tillbaka allt genom att öppna filen med rätt kodning.",
     "Spara anteckningar som ska hålla länge som vanliga UTF-8-filer. Varför formatet åldras så väl förklaras i [anteckningar som ren text](guide:plain-text-notes).",
@@ -168,7 +168,7 @@
   },
   {
    "q": "Kan jag ändra en textfils kodning på iPhone?",
-   "a": "txt Editor känner igen UTF-8, UTF-16 med BOM, Windows-1252, ISO Latin-1 och Mac Roman när filen öppnas och behåller filens kodning när den sparas. Vill du göra om en fil till UTF-8 kopierar du texten till ett nytt dokument i txt Editor. Appar som Textastic låter dig också arbeta med specifika kodningar."
+   "a": "Texta känner igen UTF-8, UTF-16 med BOM, Windows-1252, ISO Latin-1 och Mac Roman när filen öppnas och behåller filens kodning när den sparas. Vill du göra om en fil till UTF-8 kopierar du texten till ett nytt dokument i Texta. Appar som Textastic låter dig också arbeta med specifika kodningar."
   },
   {
    "q": "Varför ser å, ä, ö rätt ut på min Mac men trasiga i Windows?",

@@ -10,7 +10,7 @@
   {
    "h2": "Preparar la clase: sin instalación y sin cuenta",
    "paragraphs": [
-    "En un iPad no puedes instalar Python como en un ordenador. Lo que haces es usar una app que trae Python consigo. Python Editor ejecuta Python 3 directamente en el dispositivo, en iPhone, iPad y Mac, y no necesita cuenta. Los alumnos abren la app y pueden empezar enseguida.",
+    "En un iPad no puedes instalar Python como en un ordenador. Lo que haces es usar una app que trae Python consigo. Pylet ejecuta Python 3 directamente en el dispositivo, en iPhone, iPad y Mac, y no necesita cuenta. Los alumnos abren la app y pueden empezar enseguida.",
     "Como el código se ejecuta en el propio iPad, la clase no se para cuando el wifi va lento. Ejecutar Python, numpy, matplotlib, los gráficos con turtle y los ejemplos funciona sin conexión. Solo los paquetes adicionales, como pandas, se descargan una vez, la primera vez que un programa los importa, y después se quedan en el dispositivo. Si vas a usarlos, haz que la clase los importe una vez mientras la conexión funciona. Para lo básico sobre ejecutar código, mira [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone)."
    ],
    "list": [
@@ -22,7 +22,7 @@
   {
    "h2": "Variables, entrada y condiciones",
    "paragraphs": [
-    "Las primeras clases suelen tratar variables, input() e if. En Python Editor, input() pide la respuesta en un cuadro de diálogo y print() escribe en una consola como la de un terminal, así que los programas interactivos funcionan igual que en un ordenador."
+    "Las primeras clases suelen tratar variables, input() e if. En Pylet, input() pide la respuesta en un cuadro de diálogo y print() escribe en una consola como la de un terminal, así que los programas interactivos funcionan igual que en un ordenador."
    ],
    "code": "age = int(input(\"¿Cuántos años tienes? \"))\n\nif age >= 18:\n    print(\"Eres mayor de edad.\")\nelif age >= 13:\n    print(\"Eres adolescente.\")\nelse:\n    print(\"Eres un niño.\")\n\nprint(\"Dentro de diez años tendrás\", age + 10)",
    "list": [
@@ -46,14 +46,14 @@
   {
    "h2": "Gráficos con turtle para principiantes",
    "paragraphs": [
-    "Los gráficos con turtle hacen visibles los bucles, y por eso son tan populares en clase. En Python Editor, el módulo turtle dibuja directamente en la consola, animado paso a paso. Los eventos de teclado y de clic, como onkey u onclick, no se disparan, así que mejor quédate con dibujos y no con juegos. Tienes más ideas en estos [ejemplos de Python turtle](guide:python-turtle-examples)."
+    "Los gráficos con turtle hacen visibles los bucles, y por eso son tan populares en clase. En Pylet, el módulo turtle dibuja directamente en la consola, animado paso a paso. Los eventos de teclado y de clic, como onkey u onclick, no se disparan, así que mejor quédate con dibujos y no con juegos. Tienes más ideas en estos [ejemplos de Python turtle](guide:python-turtle-examples)."
    ],
    "code": "import turtle\n\nt = turtle.Turtle()\nt.speed(0)\ncolors = [\"red\", \"orange\", \"green\", \"blue\", \"purple\"]\n\nfor i in range(60):\n    t.pencolor(colors[i % len(colors)])\n    t.forward(i * 4)\n    t.left(91)\n\nturtle.done()"
   },
   {
    "h2": "Listas, archivos y datos",
    "paragraphs": [
-    "Más adelante, las clases pasan a las listas y al trabajo con datos. En Python Editor cada carpeta es un proyecto con lista de archivos y pestañas, y un programa se ejecuta en la carpeta de su archivo. Así que si notas.csv está junto al script, open(\"notas.csv\") lo lee, y también puedes importar tus propios módulos. Pon junto a este script un archivo notas.csv con la línea de cabecera name,grade y filas como Mia,8:"
+    "Más adelante, las clases pasan a las listas y al trabajo con datos. En Pylet cada carpeta es un proyecto con lista de archivos y pestañas, y un programa se ejecuta en la carpeta de su archivo. Así que si notas.csv está junto al script, open(\"notas.csv\") lo lee, y también puedes importar tus propios módulos. Pon junto a este script un archivo notas.csv con la línea de cabecera name,grade y filas como Mia,8:"
    ],
    "code": "import csv\n\nwith open(\"notas.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n\ngrades = [int(row[\"grade\"]) for row in rows]\nprint(\"Alumnos:\", len(grades))\nprint(\"Media:\", round(sum(grades) / len(grades), 2))\nprint(\"Mejor nota:\", max(grades))",
    "list": [
@@ -72,13 +72,13 @@
   {
    "h2": "Notebooks como fichas de ejercicios",
    "paragraphs": [
-    "Los notebooks de Jupyter (.ipynb) van muy bien como fichas de ejercicios: explicaciones y enunciados en celdas de Markdown, y código en celdas que los alumnos completan y ejecutan una a una. Las celdas comparten sus variables, así que un ejercicio puede apoyarse en el anterior. Python Editor abre y escribe notebooks, de modo que un profesor puede preparar uno y cada alumno trabaja en su propia copia. Las tablas de pandas se ven ahí como texto plano. Más en la guía de [notebooks de Jupyter en el iPad](guide:jupyter-notebook-on-ipad)."
+    "Los notebooks de Jupyter (.ipynb) van muy bien como fichas de ejercicios: explicaciones y enunciados en celdas de Markdown, y código en celdas que los alumnos completan y ejecutan una a una. Las celdas comparten sus variables, así que un ejercicio puede apoyarse en el anterior. Pylet abre y escribe notebooks, de modo que un profesor puede preparar uno y cada alumno trabaja en su propia copia. Las tablas de pandas se ven ahí como texto plano. Más en la guía de [notebooks de Jupyter en el iPad](guide:jupyter-notebook-on-ipad)."
    ]
   },
   {
    "h2": "Compartir y entregar trabajos",
    "paragraphs": [
-    "Python Editor trabaja con archivos de verdad, y los archivos y carpetas de la app Archivos y de iCloud Drive se abren justo donde están. Eso da varias formas de compartir el trabajo:"
+    "Pylet trabaja con archivos de verdad, y los archivos y carpetas de la app Archivos y de iCloud Drive se abren justo donde están. Eso da varias formas de compartir el trabajo:"
    ],
    "list": [
     "Desde la app Archivos: comparte un archivo .py o .ipynb por AirDrop o súbelo a la plataforma del centro.",
@@ -89,20 +89,20 @@
   {
    "h2": "Consejos para escribir y teclados",
    "paragraphs": [
-    "Escribir código sobre el cristal requiere algo de práctica. Python Editor sangra automáticamente después de los dos puntos, cierra paréntesis y comillas, sugiere nombres mientras escribes para Python, math, random, turtle, numpy y más, y tiene una barra sobre el teclado con Tab, símbolos y bloques como if, for, def, class, try y with open. Con un teclado externo también funcionan los atajos de teclado, y el iPad se acerca mucho a un portátil para escribir código."
+    "Escribir código sobre el cristal requiere algo de práctica. Pylet sangra automáticamente después de los dos puntos, cierra paréntesis y comillas, sugiere nombres mientras escribes para Python, math, random, turtle, numpy y más, y tiene una barra sobre el teclado con Tab, símbolos y bloques como if, for, def, class, try y with open. Con un teclado externo también funcionan los atajos de teclado, y el iPad se acerca mucho a un portátil para escribir código."
    ]
   },
   {
    "h2": "Exámenes y pruebas: lo que decide el profesor",
    "paragraphs": [
-    "Si los alumnos pueden usar un editor en un examen, y de qué forma, lo deciden el profesor y el centro. Ten en cuenta que Python Editor muestra una pista breve en palabras sencillas debajo de cada error, algo que ayuda a aprender pero que también puede desvelar parte de una respuesta. Con Pro, Python Editor AI puede explicar errores y escribir código. Si un examen debe hacerse sin esa ayuda, deja las normas claras y usa los ajustes del dispositivo o las herramientas de examen que ya tenga tu centro. La app no tiene modo examen."
+    "Si los alumnos pueden usar un editor en un examen, y de qué forma, lo deciden el profesor y el centro. Ten en cuenta que Pylet muestra una pista breve en palabras sencillas debajo de cada error, algo que ayuda a aprender pero que también puede desvelar parte de una respuesta. Con Pro, Pylet AI puede explicar errores y escribir código. Si un examen debe hacerse sin esa ayuda, deja las normas claras y usa los ajustes del dispositivo o las herramientas de examen que ya tenga tu centro. La app no tiene modo examen."
    ]
   }
  ],
  "faq": [
   {
    "q": "¿Los alumnos necesitan una cuenta para usar Python en el iPad?",
-   "a": "No. Python Editor no necesita cuenta. Los alumnos abren la app y pueden escribir y ejecutar Python 3 al momento."
+   "a": "No. Pylet no necesita cuenta. Los alumnos abren la app y pueden escribir y ejecutar Python 3 al momento."
   },
   {
    "q": "¿Python funciona en el iPad sin internet en clase?",
@@ -110,7 +110,7 @@
   },
   {
    "q": "¿turtle funciona en el iPad?",
-   "a": "Sí. En Python Editor, el módulo turtle dibuja en la consola, con animación. Los eventos de teclado y de clic, como onkey y onclick, no se disparan, así que va mejor para dibujos que para juegos."
+   "a": "Sí. En Pylet, el módulo turtle dibuja en la consola, con animación. Los eventos de teclado y de clic, como onkey y onclick, no se disparan, así que va mejor para dibujos que para juegos."
   },
   {
    "q": "¿Cómo entregan los alumnos sus archivos de Python?",
@@ -118,10 +118,10 @@
   },
   {
    "q": "¿Pueden los profesores gestionar la clase desde la app?",
-   "a": "No. Python Editor no tiene funciones de gestión del aula, como repartir o recoger tareas. Para eso usa las herramientas que ya tenga tu centro."
+   "a": "No. Pylet no tiene funciones de gestión del aula, como repartir o recoger tareas. Para eso usa las herramientas que ya tenga tu centro."
   },
   {
-   "q": "¿Python Editor es gratis para clase?",
+   "q": "¿Pylet es gratis para clase?",
    "a": "Sí. Ejecutar Python, los paquetes, los notebooks, los ejemplos, los proyectos y turtle es gratis. Pro añade funciones como el asistente de IA, Git y GitHub y la sincronización con iCloud."
   }
  ]

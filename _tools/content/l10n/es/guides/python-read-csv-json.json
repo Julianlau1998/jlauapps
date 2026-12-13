@@ -11,7 +11,7 @@
    "h2": "Dónde tiene que estar tu archivo de datos",
    "paragraphs": [
     "open(\"data.csv\") usa una ruta relativa: Python busca el archivo en la carpeta en la que se ejecuta el programa. Si el archivo está en otro sitio, obtienes un FileNotFoundError.",
-    "En Python Editor cada carpeta es un proyecto, y un programa se ejecuta en la carpeta de su propio archivo. Así que pon data.csv junto a main.py en el mismo proyecto y open(\"data.csv\") lo encontrará. Puedes crear y editar archivos CSV y JSON directamente en la app, con resaltado de sintaxis, o abrir una carpeta de la app Archivos o de iCloud Drive justo donde está. Si es la primera vez que ejecutas Python en el móvil, empieza por [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone)."
+    "En Pylet cada carpeta es un proyecto, y un programa se ejecuta en la carpeta de su propio archivo. Así que pon data.csv junto a main.py en el mismo proyecto y open(\"data.csv\") lo encontrará. Puedes crear y editar archivos CSV y JSON directamente en la app, con resaltado de sintaxis, o abrir una carpeta de la app Archivos o de iCloud Drive justo donde está. Si es la primera vez que ejecutas Python en el móvil, empieza por [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone)."
    ],
    "list": [
     "Abre siempre los archivos con un bloque with. Cierra el archivo por ti, incluso después de un error.",
@@ -39,7 +39,7 @@
    "list": [
     "list(...) lo lee todo mientras el archivo está abierto, así que puedes usar rows después del bloque with.",
     "Las claves salen de la cabecera tal cual están escritas: un espacio en \"points \" hace que row[\"points\"] falle con un KeyError.",
-    "Entre los ejemplos incluidos en Python Editor hay uno de notas desde un archivo CSV. Ábrelo con Ejemplos… o «Ver ejemplos» y adáptalo a lo tuyo."
+    "Entre los ejemplos incluidos en Pylet hay uno de notas desde un archivo CSV. Ábrelo con Ejemplos… o «Ver ejemplos» y adáptalo a lo tuyo."
    ]
   },
   {
@@ -71,7 +71,7 @@
   {
    "h2": "pandas.read_csv como alternativa",
    "paragraphs": [
-    "Para tablas más grandes, agrupaciones o estadísticas, pandas te ahorra mucho código. read_csv lee el formato español con tres argumentos. En Python Editor, pandas se descarga automáticamente la primera vez que lo importas y después se queda en el dispositivo. Esa primera vez necesitas conexión a internet. Más en la guía de [pandas en el iPad](guide:pandas-on-ipad)."
+    "Para tablas más grandes, agrupaciones o estadísticas, pandas te ahorra mucho código. read_csv lee el formato español con tres argumentos. En Pylet, pandas se descarga automáticamente la primera vez que lo importas y después se queda en el dispositivo. Esa primera vez necesitas conexión a internet. Más en la guía de [pandas en el iPad](guide:pandas-on-ipad)."
    ],
    "code": "import pandas as pd\n\ndf = pd.read_csv(\"ventas.csv\", sep=\";\", decimal=\",\", thousands=\".\", encoding=\"utf-8-sig\")\n\nprint(df.head())\nprint(\"Media:\", round(df[\"Importe\"].mean(), 2))",
    "list": [
@@ -83,7 +83,7 @@
    "h2": "Escribir archivos CSV y JSON",
    "paragraphs": [
     "Escribir funciona al revés: json.dump escribe datos en un archivo abierto y csv.writer escribe filas. En Python estándar en un ordenador, esto crea el archivo en la carpeta del programa.",
-    "Una limitación que conviene saber: en Python Editor, los archivos que escribe tu programa no se guardan en la carpeta del proyecto. Solo existen en memoria mientras se ejecuta el programa. Para conservar un resultado, imprímelo y copia el texto en un archivo de tu proyecto. json.dumps e io.StringIO producen el mismo texto que escribirías en un archivo:"
+    "Una limitación que conviene saber: en Pylet, los archivos que escribe tu programa no se guardan en la carpeta del proyecto. Solo existen en memoria mientras se ejecuta el programa. Para conservar un resultado, imprímelo y copia el texto en un archivo de tu proyecto. json.dumps e io.StringIO producen el mismo texto que escribirías en un archivo:"
    ],
    "code": "import csv\nimport io\nimport json\n\nresult = {\"entries\": 3, \"average\": 43.0}\n\n# En un ordenador: escribe result.json en la carpeta\n# with open(\"result.json\", \"w\", encoding=\"utf-8\") as f:\n#     json.dump(result, f, indent=2, ensure_ascii=False)\n\nprint(json.dumps(result, indent=2, ensure_ascii=False))\n\nbuffer = io.StringIO()\nwriter = csv.writer(buffer)\nwriter.writerow([\"name\", \"points\"])\nwriter.writerow([\"Ada\", 42])\nprint(buffer.getvalue())",
    "list": [
@@ -94,7 +94,7 @@
   {
    "h2": "Errores habituales al leer archivos",
    "paragraphs": [
-    "Python Editor muestra cada error con su número de línea y, debajo, una pista breve en palabras sencillas. Estos son los que más vas a ver con archivos de datos. Tienes más en [errores de Python explicados](guide:python-errors-explained). Para ideas sobre qué construir con tus datos, mira estos [proyectos de Python para principiantes](guide:python-projects-for-beginners)."
+    "Pylet muestra cada error con su número de línea y, debajo, una pista breve en palabras sencillas. Estos son los que más vas a ver con archivos de datos. Tienes más en [errores de Python explicados](guide:python-errors-explained). Para ideas sobre qué construir con tus datos, mira estos [proyectos de Python para principiantes](guide:python-projects-for-beginners)."
    ],
    "table": {
     "head": [
@@ -137,14 +137,14 @@
   },
   {
    "q": "¿Puedo leer archivos CSV con Python en el iPhone?",
-   "a": "Sí. En Python Editor, pon el archivo CSV junto a tu script en el mismo proyecto y open(\"data.csv\") lo lee, directamente en el dispositivo y también sin conexión. Los módulos csv y json forman parte de la biblioteca estándar."
+   "a": "Sí. En Pylet, pon el archivo CSV junto a tu script en el mismo proyecto y open(\"data.csv\") lo lee, directamente en el dispositivo y también sin conexión. Los módulos csv y json forman parte de la biblioteca estándar."
   },
   {
    "q": "¿Qué diferencia hay entre json.load y json.loads?",
    "a": "json.load lee JSON de un archivo abierto, y json.loads analiza JSON a partir de una cadena. Lo mismo vale para json.dump (a un archivo) y json.dumps (a una cadena)."
   },
   {
-   "q": "¿Mi programa puede guardar archivos en Python Editor?",
+   "q": "¿Mi programa puede guardar archivos en Pylet?",
    "a": "Escribir funciona mientras se ejecuta el programa, pero los archivos no se guardan en la carpeta del proyecto. Para conservar un resultado, imprímelo y copia el texto en un archivo de tu proyecto."
   }
  ]

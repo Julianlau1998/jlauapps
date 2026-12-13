@@ -257,7 +257,26 @@ def strip_ads(intro, sections):
 def app_sections(app, lang, texts):
     """Intro and feature sections: parsed from the store description (English, German), or the
     translated ones (other languages), which follow the English sections one to one. Without ads."""
-    return strip_ads(*app_sections_raw(app, lang, texts))
+    intro, sections = strip_ads(*app_sections_raw(app, lang, texts))
+    return with_term(app, lang, texts, intro), sections
+
+
+def with_term(app, lang, texts, intro):
+    """Apps with a brand name (Texta, Pylet): say what the app is at its first mention in the intro,
+    so the search term ("txt editor", "Python editor") stays in the first paragraph."""
+    term = app.get("term", {}).get(lang)
+    if not term:
+        return intro
+    brand = short_name(texts["name"])
+    out, done = [], False
+    for p in intro:
+        if not done and brand in p:
+            new = (p.replace(f"{brand}は", f"{brand}（{term}）は", 1) if lang == "ja"
+                   else re.sub(rf"\b{re.escape(brand)}\b(?= )", f"{brand}, {term},", p, count=1))
+            done = new != p
+            p = new
+        out.append(p)
+    return out
 
 
 def app_sections_raw(app, lang, texts):
@@ -928,7 +947,7 @@ def app_page(app, lang, data):
 
     ld = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": short,
-        "alternateName": name, "description": description, "applicationCategory": app["category"],
+        "alternateName": [name, app["former"]] if app.get("former") else name, "description": description, "applicationCategory": app["category"],
         "operatingSystem": ", ".join({"iPhone": "iOS", "iPad": "iPadOS", "Mac": "macOS", "Apple Watch": "watchOS"}[p] for p in plats),
         "url": f"{SITE}{path_for(lang, app['slug'])}", "downloadUrl": store_url(app, lang),
         "image": f"{SITE}/assets/apps/{app['slug']}/icon-512.png", "screenshot": [f"{SITE}{u}" for u in d["shots"][lang]],

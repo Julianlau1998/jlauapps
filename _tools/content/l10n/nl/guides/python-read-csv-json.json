@@ -11,7 +11,7 @@
    "h2": "Waar je databestand moet staan",
    "paragraphs": [
     "open(\"data.csv\") gebruikt een relatief pad: Python zoekt het bestand in de map waarin het programma draait. Staat het bestand ergens anders, dan krijg je een FileNotFoundError.",
-    "In Python Editor is elke map een project, en een programma draait in de map van zijn eigen bestand. Zet data.csv dus naast main.py in hetzelfde project, en open(\"data.csv\") vindt het. Je kunt CSV- en JSON-bestanden direct in de app maken en bewerken, met syntax highlighting, of een map openen uit de Bestanden-app of iCloud Drive, waar hij staat. Ben je nieuw met Python op een telefoon, begin dan met [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone)."
+    "In Pylet is elke map een project, en een programma draait in de map van zijn eigen bestand. Zet data.csv dus naast main.py in hetzelfde project, en open(\"data.csv\") vindt het. Je kunt CSV- en JSON-bestanden direct in de app maken en bewerken, met syntax highlighting, of een map openen uit de Bestanden-app of iCloud Drive, waar hij staat. Ben je nieuw met Python op een telefoon, begin dan met [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone)."
    ],
    "list": [
     "Open bestanden altijd met een with-blok. Dat sluit het bestand voor je, ook na een fout.",
@@ -39,7 +39,7 @@
    "list": [
     "list(...) leest alles in zolang het bestand open is, zodat je rijen na het with-blok kunt gebruiken.",
     "De sleutels komen precies zo uit de kopregel als ze er staan: een spatie in \"punten \" laat rij[\"punten\"] mislukken met een KeyError.",
-    "Bij de ingebouwde voorbeelden van Python Editor zitten cijfers uit een CSV-bestand. Open ze via de voorbeelden en maak er je eigen versie van."
+    "Bij de ingebouwde voorbeelden van Pylet zitten cijfers uit een CSV-bestand. Open ze via de voorbeelden en maak er je eigen versie van."
    ]
   },
   {
@@ -71,7 +71,7 @@
   {
    "h2": "pandas.read_csv als alternatief",
    "paragraphs": [
-    "Voor grotere tabellen, groeperen of statistiek bespaart pandas je veel code. read_csv kan het Nederlandse formaat aan met drie argumenten. In Python Editor wordt pandas automatisch gedownload als je het voor het eerst importeert en blijft het daarna op het apparaat. Die eerste keer heb je een internetverbinding nodig. Meer in de gids over [pandas op de iPad](guide:pandas-on-ipad)."
+    "Voor grotere tabellen, groeperen of statistiek bespaart pandas je veel code. read_csv kan het Nederlandse formaat aan met drie argumenten. In Pylet wordt pandas automatisch gedownload als je het voor het eerst importeert en blijft het daarna op het apparaat. Die eerste keer heb je een internetverbinding nodig. Meer in de gids over [pandas op de iPad](guide:pandas-on-ipad)."
    ],
    "code": "import pandas as pd\n\ndf = pd.read_csv(\"omzet.csv\", sep=\";\", decimal=\",\", thousands=\".\", encoding=\"utf-8-sig\")\n\nprint(df.head())\nprint(\"Gemiddelde:\", round(df[\"Bedrag\"].mean(), 2))",
    "list": [
@@ -83,7 +83,7 @@
    "h2": "CSV- en JSON-bestanden schrijven",
    "paragraphs": [
     "Schrijven werkt andersom: json.dump schrijft gegevens naar een geopend bestand, csv.writer schrijft regels. In standaard-Python op een computer maakt dat het bestand aan in de map van het programma.",
-    "Een eerlijke beperking: in Python Editor worden bestanden die je programma schrijft niet in je projectmap opgeslagen. Ze bestaan alleen in het geheugen zolang het programma draait. Wil je een resultaat bewaren, print het dan en kopieer de tekst naar een bestand in je project. json.dumps en io.StringIO maken dezelfde tekst die je anders naar een bestand zou schrijven:"
+    "Een eerlijke beperking: in Pylet worden bestanden die je programma schrijft niet in je projectmap opgeslagen. Ze bestaan alleen in het geheugen zolang het programma draait. Wil je een resultaat bewaren, print het dan en kopieer de tekst naar een bestand in je project. json.dumps en io.StringIO maken dezelfde tekst die je anders naar een bestand zou schrijven:"
    ],
    "code": "import csv\nimport io\nimport json\n\nresultaat = {\"regels\": 3, \"gemiddelde\": 43.0}\n\n# Op een computer: schrijft resultaat.json in de map\n# with open(\"resultaat.json\", \"w\", encoding=\"utf-8\") as f:\n#     json.dump(resultaat, f, indent=2, ensure_ascii=False)\n\nprint(json.dumps(resultaat, indent=2, ensure_ascii=False))\n\nbuffer = io.StringIO()\nwriter = csv.writer(buffer)\nwriter.writerow([\"naam\", \"punten\"])\nwriter.writerow([\"Ada\", 42])\nprint(buffer.getvalue())",
    "list": [
@@ -94,7 +94,7 @@
   {
    "h2": "Veelvoorkomende fouten bij het lezen van bestanden",
    "paragraphs": [
-    "Python Editor toont elke fout met het regelnummer en daaronder een korte, begrijpelijke uitleg. Dit zijn de fouten die je bij databestanden het vaakst ziet. Meer vind je in [Python-foutmeldingen uitgelegd](guide:python-errors-explained). Voor ideeën over wat je met je gegevens kunt bouwen, zie deze [Python-projecten voor beginners](guide:python-projects-for-beginners)."
+    "Pylet toont elke fout met het regelnummer en daaronder een korte, begrijpelijke uitleg. Dit zijn de fouten die je bij databestanden het vaakst ziet. Meer vind je in [Python-foutmeldingen uitgelegd](guide:python-errors-explained). Voor ideeën over wat je met je gegevens kunt bouwen, zie deze [Python-projecten voor beginners](guide:python-projects-for-beginners)."
    ],
    "table": {
     "head": [
@@ -137,14 +137,14 @@
   },
   {
    "q": "Kan ik CSV-bestanden lezen in Python op de iPhone?",
-   "a": "Ja. Zet het CSV-bestand in Python Editor naast je script in hetzelfde project, en open(\"data.csv\") leest het, direct op het apparaat en ook offline. De modules csv en json horen bij de standaardbibliotheek."
+   "a": "Ja. Zet het CSV-bestand in Pylet naast je script in hetzelfde project, en open(\"data.csv\") leest het, direct op het apparaat en ook offline. De modules csv en json horen bij de standaardbibliotheek."
   },
   {
    "q": "Wat is het verschil tussen json.load en json.loads?",
    "a": "json.load leest JSON uit een geopend bestand, json.loads verwerkt JSON uit een string. Hetzelfde geldt voor json.dump (naar een bestand) en json.dumps (naar een string)."
   },
   {
-   "q": "Kan mijn programma bestanden opslaan in Python Editor?",
+   "q": "Kan mijn programma bestanden opslaan in Pylet?",
    "a": "Schrijven werkt zolang het programma draait, maar de bestanden worden niet in je projectmap opgeslagen. Wil je een resultaat bewaren, print het dan en kopieer de tekst naar een bestand in je project."
   }
  ]

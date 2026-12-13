@@ -11,13 +11,13 @@
    "h2": "Hvorfor der ikke er pip på iPad, og hvordan pandas alligevel kommer derover",
    "paragraphs": [
     "iOS og iPadOS lader ikke apps installere programmer, som pip gør på en computer. Apps, der kører Python, har derfor deres egen fortolker med og en fast samling pakker, der er bygget til den.",
-    "Python Editor kører Python 3 på enheden med Pyodide. numpy og matplotlib er indbygget og virker offline. pandas, scipy, sympy og de andre pakker i Pyodides samling hentes automatisk, første gang et program importerer dem, og gemmes derefter på enheden. Du skal altså bruge internet én gang, og derefter virker pandas også offline. Ikke alle pakker fra PyPI findes i den samling, og der er ingen pip til at tilføje andre."
+    "Pylet kører Python 3 på enheden med Pyodide. numpy og matplotlib er indbygget og virker offline. pandas, scipy, sympy og de andre pakker i Pyodides samling hentes automatisk, første gang et program importerer dem, og gemmes derefter på enheden. Du skal altså bruge internet én gang, og derefter virker pandas også offline. Ikke alle pakker fra PyPI findes i den samling, og der er ingen pip til at tilføje andre."
    ]
   },
   {
    "h2": "Læg en CSV-fil ved siden af dit script",
    "paragraphs": [
-    "I Python Editor er hver mappe et projekt, og et program kører i sin fils mappe. Opret et projekt med to filer: analyse.py til koden og udgifter.csv med dette indhold. Du kan også åbne en mappe fra appen Arkiver eller iCloud Drive, dér hvor den allerede ligger."
+    "I Pylet er hver mappe et projekt, og et program kører i sin fils mappe. Opret et projekt med to filer: analyse.py til koden og udgifter.csv med dette indhold. Du kan også åbne en mappe fra appen Arkiver eller iCloud Drive, dér hvor den allerede ligger."
    ],
    "code": "dato,kategori,beløb\n2026-11-02,Dagligvarer,412.50\n2026-11-03,Transport,24.00\n2026-11-05,Restaurant,215.00\n2026-11-08,Dagligvarer,468.75\n2026-11-12,Bøger,149.95\n2026-11-15,Transport,24.00\n2026-11-18,Dagligvarer,356.30\n2026-11-21,Restaurant,265.00\n2026-11-25,Bøger,179.00\n2026-11-28,Dagligvarer,437.10"
   },
@@ -50,21 +50,21 @@
   {
    "h2": "Tegn et diagram med matplotlib",
    "paragraphs": [
-    "pandas tegner med matplotlib, som er indbygget i Python Editor. plt.show() sætter diagrammet ind i konsollen som et billede, og diagrammer, du ikke har vist eksplicit, vises til sidst i kørslen. Flere diagramtyper finder du i guiden til [matplotlib på iPhone](guide:matplotlib-on-iphone)."
+    "pandas tegner med matplotlib, som er indbygget i Pylet. plt.show() sætter diagrammet ind i konsollen som et billede, og diagrammer, du ikke har vist eksplicit, vises til sidst i kørslen. Flere diagramtyper finder du i guiden til [matplotlib på iPhone](guide:matplotlib-on-iphone)."
    ],
    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"udgifter.csv\", parse_dates=[\"dato\"])\ntotals = df.groupby(\"kategori\")[\"beløb\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Udgifter i november\")\nplt.xlabel(\"Kroner\")\nplt.tight_layout()\nplt.show()"
   },
   {
    "h2": "Gem resultater",
    "paragraphs": [
-    "På en computer ville du skrive resultatet med df.to_csv(\"resultat.csv\"). I Python Editor virker det uden fejl, men filen findes kun i hukommelsen, mens programmet kører. Den gemmes ikke i din projektmappe. Vil du beholde et resultat, så udskriv det som CSV og kopiér det fra konsollen over i en ny fil:"
+    "På en computer ville du skrive resultatet med df.to_csv(\"resultat.csv\"). I Pylet virker det uden fejl, men filen findes kun i hukommelsen, mens programmet kører. Den gemmes ikke i din projektmappe. Vil du beholde et resultat, så udskriv det som CSV og kopiér det fra konsollen over i en ny fil:"
    ],
    "code": "import pandas as pd\n\ndf = pd.read_csv(\"udgifter.csv\")\ntotals = df.groupby(\"kategori\", as_index=False)[\"beløb\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
   },
   {
    "h2": "pandas i en Jupyter-notebook",
    "paragraphs": [
-    "Dataanalyse foregår tit trin for trin: indlæs én gang, og prøv så det ene spørgsmål efter det andet. I en notebook kører cellerne én ad gangen og deler deres variabler, så data forbliver indlæst mellem dem. Python Editor åbner og skriver .ipynb-filer; DataFrames vises der som almindelige teksttabeller, ikke som formaterede HTML-tabeller som i Jupyter på en computer. Mere i guiden til [Jupyter-notebooks på iPad](guide:jupyter-notebook-on-ipad)."
+    "Dataanalyse foregår tit trin for trin: indlæs én gang, og prøv så det ene spørgsmål efter det andet. I en notebook kører cellerne én ad gangen og deler deres variabler, så data forbliver indlæst mellem dem. Pylet åbner og skriver .ipynb-filer; DataFrames vises der som almindelige teksttabeller, ikke som formaterede HTML-tabeller som i Jupyter på en computer. Mere i guiden til [Jupyter-notebooks på iPad](guide:jupyter-notebook-on-ipad)."
    ]
   },
   {
@@ -117,11 +117,11 @@
  "faq": [
   {
    "q": "Kan jeg bruge pandas på iPad?",
-   "a": "Ja. I Python Editor hentes pandas, første gang dit program importerer det, og gemmes derefter på enheden. Derefter bruger du det som på en computer, også offline."
+   "a": "Ja. I Pylet hentes pandas, første gang dit program importerer det, og gemmes derefter på enheden. Derefter bruger du det som på en computer, også offline."
   },
   {
    "q": "Kan jeg installere pakker med pip på iPad eller iPhone?",
-   "a": "Nej. Apps på iPadOS kan ikke køre pip. Python Editor henter i stedet pakker fra Pyodides samling (f.eks. pandas, scipy og sympy) automatisk ved første import. Pakker uden for samlingen er ikke tilgængelige."
+   "a": "Nej. Apps på iPadOS kan ikke køre pip. Pylet henter i stedet pakker fra Pyodides samling (f.eks. pandas, scipy og sympy) automatisk ved første import. Pakker uden for samlingen er ikke tilgængelige."
   },
   {
    "q": "Skal jeg have internet til pandas?",
@@ -129,10 +129,10 @@
   },
   {
    "q": "Hvorfor ligger min fil fra df.to_csv ikke i projektet?",
-   "a": "Filer, som et program skriver i Python Editor, bliver i hukommelsen under kørslen og gemmes ikke i mappen. Udskriv i stedet resultatet med print(df.to_csv(index=False)), og kopiér det over i en fil."
+   "a": "Filer, som et program skriver i Pylet, bliver i hukommelsen under kørslen og gemmes ikke i mappen. Udskriv i stedet resultatet med print(df.to_csv(index=False)), og kopiér det over i en fil."
   },
   {
-   "q": "Er pandas gratis i Python Editor?",
+   "q": "Er pandas gratis i Pylet?",
    "a": "Ja. Det er gratis at køre Python, pakker som pandas, notebooks og projekter. Pro er et abonnement med ekstra funktioner som AI-assistenten, iCloud-synk og ingen reklamer."
   }
  ]

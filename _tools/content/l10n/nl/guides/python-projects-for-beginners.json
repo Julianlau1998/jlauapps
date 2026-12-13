@@ -5,7 +5,7 @@
  "title": "Python-projecten voor beginners: 8 kleine programma’s",
  "description": "8 Python-projecten voor beginners met volledige code: raad het getal, steen-papier-schaar, rekenmachine, quiz, wachtwoordgenerator en meer. Begin meteen.",
  "h1": "Python-projecten voor beginners: 8 kleine programma’s met volledige code",
- "intro": "Lezen over lussen en lijsten brengt je maar tot een bepaald punt. Python leer je door kleine programma’s te schrijven die iets doen, ze kapot te maken en weer te repareren. Elk project hieronder past op één scherm, gebruikt alleen de standaardbibliotheek en leert je een of twee nieuwe ideeën.\n\nAlle projecten draaien in standaard Python 3 op een computer, en op een iPhone of iPad met een app als Python Editor, waar input() in een klein venster om je antwoord vraagt en het in de console toont. Heb je dat nog niet ingesteld, begin dan met [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone).",
+ "intro": "Lezen over lussen en lijsten brengt je maar tot een bepaald punt. Python leer je door kleine programma’s te schrijven die iets doen, ze kapot te maken en weer te repareren. Elk project hieronder past op één scherm, gebruikt alleen de standaardbibliotheek en leert je een of twee nieuwe ideeën.\n\nAlle projecten draaien in standaard Python 3 op een computer, en op een iPhone of iPad met een app als Pylet, waar input() in een klein venster om je antwoord vraagt en het in de console toont. Heb je dat nog niet ingesteld, begin dan met [Python uitvoeren op iPhone en iPad](guide:run-python-on-iphone).",
  "sections": [
   {
    "h2": "1. Raad het getal",
@@ -73,7 +73,7 @@
    "h2": "6. Takenlijst in de console",
    "paragraphs": [
     "Een klein programma met een menu: taken toevoegen, tonen en afvinken. Een goede oefening om gegevens in een lijst bij te houden en invoer te controleren voordat je hem gebruikt.",
-    "De lijst staat in het geheugen en is weg als het programma stopt. Op een computer zou de volgende stap zijn om hem met json in een bestand op te slaan. In Python Editor kan je programma bestanden uit zijn map lezen, maar bestanden die het schrijft worden niet in de map opgeslagen. Ze bestaan alleen zolang het draait."
+    "De lijst staat in het geheugen en is weg als het programma stopt. Op een computer zou de volgende stap zijn om hem met json in een bestand op te slaan. In Pylet kan je programma bestanden uit zijn map lezen, maar bestanden die het schrijft worden niet in de map opgeslagen. Ze bestaan alleen zolang het draait."
    ],
    "code": "taken = []\n\ndef toon():\n    if not taken:\n        print(\"Niets te doen.\")\n    for nummer, taak in enumerate(taken, start=1):\n        print(f\"{nummer}. {taak}\")\n\nwhile True:\n    opdracht = input(\"nieuw, klaar, lijst of stop: \").strip().lower()\n    if opdracht == \"nieuw\":\n        taken.append(input(\"Taak: \"))\n    elif opdracht == \"klaar\":\n        toon()\n        nummer = input(\"Nummer van de afgeronde taak: \")\n        if nummer.isdigit() and 1 <= int(nummer) <= len(taken):\n            print(\"Afgerond:\", taken.pop(int(nummer) - 1))\n        else:\n            print(\"Er is geen taak met dat nummer.\")\n    elif opdracht == \"lijst\":\n        toon()\n    elif opdracht == \"stop\":\n        break\n    else:\n        print(\"Onbekende opdracht.\")",
    "list": [
@@ -111,7 +111,7 @@
    "h2": "Hoe je verder gaat",
    "paragraphs": [
     "Werken deze projecten, pas ze dan aan: nieuwe regels, meer vragen, een betere score. Combineer daarna wat je geleerd hebt met gegevens uit bestanden. [CSV en JSON lezen in Python](guide:python-read-csv-json) is een goede volgende stap.",
-    "Python Editor heeft 20 ingebouwde voorbeelden in zes onderwerpen: basis, spelletjes, getallen, turtle, data en grafieken, bestanden en klassen. Daar zitten raad het getal, steen-papier-schaar en priemgetallen bij, maar ook een kleurrijke turtle-spiraal, cijfers uit een CSV-bestand en een quiz uit JSON. Je opent ze via de voorbeelden in het menu voor nieuwe bestanden; elk voorbeeld wordt je eigen bestand om aan te passen."
+    "Pylet heeft 20 ingebouwde voorbeelden in zes onderwerpen: basis, spelletjes, getallen, turtle, data en grafieken, bestanden en klassen. Daar zitten raad het getal, steen-papier-schaar en priemgetallen bij, maar ook een kleurrijke turtle-spiraal, cijfers uit een CSV-bestand en een quiz uit JSON. Je opent ze via de voorbeelden in het menu voor nieuwe bestanden; elk voorbeeld wordt je eigen bestand om aan te passen."
    ]
   }
  ],
@@ -126,15 +126,15 @@
   },
   {
    "q": "Kan ik deze projecten op een iPhone of iPad doen?",
-   "a": "Ja. Python Editor draait Python 3 op het apparaat, ook offline, en input() vraagt in een klein venster om je antwoord en toont het in de console. De balk boven het toetsenbord heeft Tab, symbolen en bouwstenen zoals if, for en def."
+   "a": "Ja. Pylet draait Python 3 op het apparaat, ook offline, en input() vraagt in een klein venster om je antwoord en toont het in de console. De balk boven het toetsenbord heeft Tab, symbolen en bouwstenen zoals if, for en def."
   },
   {
    "q": "Waarom crasht mijn programma als ik een woord typ in plaats van een getal?",
-   "a": "int() en float() geven een ValueError bij tekst die geen getal is. Vang die op met try en except, zoals de rekenmachine doet, of controleer de invoer eerst met isdigit(). Python Editor toont onder zulke fouten een korte, begrijpelijke uitleg."
+   "a": "int() en float() geven een ValueError bij tekst die geen getal is. Vang die op met try en except, zoals de rekenmachine doet, of controleer de invoer eerst met isdigit(). Pylet toont onder zulke fouten een korte, begrijpelijke uitleg."
   },
   {
-   "q": "Is Python Editor gratis?",
-   "a": "Ja. Python uitvoeren, de 20 voorbeelden, projecten, notebooks en de uitleg bij fouten zijn gratis. Pro voegt dingen toe zoals de AI-assistent Python Editor AI, iCloud-synchronisatie en geen advertenties, als maand- of jaarabonnement."
+   "q": "Is Pylet gratis?",
+   "a": "Ja. Python uitvoeren, de 20 voorbeelden, projecten, notebooks en de uitleg bij fouten zijn gratis. Pro voegt dingen toe zoals de AI-assistent Pylet AI, iCloud-synchronisatie en geen advertenties, als maand- of jaarabonnement."
   }
  ]
 }

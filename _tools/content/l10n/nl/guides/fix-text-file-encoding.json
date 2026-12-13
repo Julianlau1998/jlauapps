@@ -5,7 +5,7 @@
  "title": "Codering van tekstbestand herstellen: Ã« en BOM uitgelegd",
  "description": "Toont je tekstbestand Ã« of � in plaats van ë? Lees wat UTF-8, ANSI en een BOM zijn en hoe je de codering herstelt op iPhone, Mac (Teksteditor) en Windows.",
  "h1": "Zo herstel je verminkte accenten en speciale tekens in een tekstbestand",
- "intro": "Toont een tekstbestand Ã« in plaats van ë, dan is een UTF-8-bestand gelezen als Windows-1252 (de codering die Windows Kladblok ANSI noemt). Een � of een leeg vakje betekent het omgekeerde: een ouder Windows-bestand is gelezen als UTF-8. De oplossing is het bestand openen met de juiste codering en het als UTF-8 bewaren; txt Editor op iPhone en iPad herkent de gangbare coderingen vanzelf, en op een computer laten Teksteditor, Kladblok en VS Code je de codering zelf kiezen.\n\nDeze gids laat zien hoe je de symptomen leest, wat UTF-8, ANSI en een BOM eigenlijk zijn, hoe je het stap voor stap oplost op iPhone, Mac en Windows, wat je doet met CSV-bestanden in Excel, en hoe je tekst repareert die al in kapotte vorm is bewaard.",
+ "intro": "Toont een tekstbestand Ã« in plaats van ë, dan is een UTF-8-bestand gelezen als Windows-1252 (de codering die Windows Kladblok ANSI noemt). Een � of een leeg vakje betekent het omgekeerde: een ouder Windows-bestand is gelezen als UTF-8. De oplossing is het bestand openen met de juiste codering en het als UTF-8 bewaren; Texta op iPhone en iPad herkent de gangbare coderingen vanzelf, en op een computer laten Teksteditor, Kladblok en VS Code je de codering zelf kiezen.\n\nDeze gids laat zien hoe je de symptomen leest, wat UTF-8, ANSI en een BOM eigenlijk zijn, hoe je het stap voor stap oplost op iPhone, Mac en Windows, wat je doet met CSV-bestanden in Excel, en hoe je tekst repareert die al in kapotte vorm is bewaard.",
  "sections": [
   {
    "h2": "Wat de verminkte tekens je vertellen",
@@ -70,12 +70,12 @@
   {
    "h2": "Oplossen op iPhone en iPad",
    "paragraphs": [
-    "De voorvertoning in de Bestanden-app kan niet veranderen hoe een bestand gelezen wordt. Open het bestand daarom in een teksteditor. txt Editor controleert elk bestand dat het opent: eerst wordt een BOM gevolgd, daarna wordt het bestand als UTF-8 gelezen, en als dat mislukt, probeert het de oudere coderingen die je in de praktijk tegenkomt, namelijk Windows-1252, ISO Latin-1 en Mac Roman. Een Kladblok-bestand in ANSI toont zijn accenten dus meestal goed zonder dat je iets hoeft te doen.",
-    "Bewerk je zo’n bestand, dan bewaart txt Editor het in de oorspronkelijke codering, zodat de pc waar het vandaan kwam het nog steeds kan lezen. Typ je een teken dat de oude codering niet kan opslaan, bijvoorbeeld een emoji, dan wordt het bestand in plaats daarvan als UTF-8 bewaard. Een UTF-8-bestand met BOM wordt bewaard als UTF-8 zonder BOM. Er is geen menu om zelf een codering te kiezen; heb je dat nodig op de iPhone, dan noemt de App Store-pagina van Textastic ondersteuning voor coderingen zoals UTF-8, UTF-16 en ISO-8859-1.",
-    "Zo zet je met txt Editor een oud bestand om naar UTF-8:"
+    "De voorvertoning in de Bestanden-app kan niet veranderen hoe een bestand gelezen wordt. Open het bestand daarom in een teksteditor. Texta controleert elk bestand dat het opent: eerst wordt een BOM gevolgd, daarna wordt het bestand als UTF-8 gelezen, en als dat mislukt, probeert het de oudere coderingen die je in de praktijk tegenkomt, namelijk Windows-1252, ISO Latin-1 en Mac Roman. Een Kladblok-bestand in ANSI toont zijn accenten dus meestal goed zonder dat je iets hoeft te doen.",
+    "Bewerk je zo’n bestand, dan bewaart Texta het in de oorspronkelijke codering, zodat de pc waar het vandaan kwam het nog steeds kan lezen. Typ je een teken dat de oude codering niet kan opslaan, bijvoorbeeld een emoji, dan wordt het bestand in plaats daarvan als UTF-8 bewaard. Een UTF-8-bestand met BOM wordt bewaard als UTF-8 zonder BOM. Er is geen menu om zelf een codering te kiezen; heb je dat nodig op de iPhone, dan noemt de App Store-pagina van Textastic ondersteuning voor coderingen zoals UTF-8, UTF-16 en ISO-8859-1.",
+    "Zo zet je met Texta een oud bestand om naar UTF-8:"
    ],
    "list": [
-    "Stap 1: Tik in txt Editor op ‘Open’ en kies het bestand uit iCloud Drive of ‘Op mijn iPhone’. Controleer of de accenten er goed uitzien.",
+    "Stap 1: Tik in Texta op ‘Open’ en kies het bestand uit iCloud Drive of ‘Op mijn iPhone’. Controleer of de accenten er goed uitzien.",
     "Stap 2: Selecteer alle tekst en kopieer hem.",
     "Stap 3: Tik op ‘Nieuw document’ en plak. Nieuwe documenten worden altijd als UTF-8 bewaard.",
     "Stap 4: Hernoem het nieuwe bestand als je wilt, en deel of verplaats het naar waar het moet staan. De basis van bestanden en mappen vind je in [een .txt-bestand maken op je iPhone](guide:create-txt-file-on-iphone)."
@@ -126,7 +126,7 @@
    "h2": "Tekst repareren die al kapot is bewaard",
    "paragraphs": [
     "Soms is de verkeerde versie bewaard, en dan staat er in het bestand echt Ã« als twee tekens. Opnieuw openen met een andere codering helpt dan niet meer, want het bestand is weer geldige UTF-8, alleen met de verkeerde tekst erin.",
-    "Voor een paar plekken volstaat zoeken en vervangen. Open in txt Editor ‘Zoeken en vervangen’ en vervang Ã« door ë, Ã© door é, Ã¯ door ï, Ã¨ door è en Ã¼ door ü, en daarna de hoofdletters, bijvoorbeeld Ã‰ door É en Ã‹ door Ë. Voor hele bestanden op een computer draait een kort Python-script de fout terug door de tekst weer in de oorspronkelijke bytes om te zetten en die correct te lezen. Het stopt met een foutmelding als het bestand kapotte en correcte tekst door elkaar bevat, of tekens die Windows-1252 niet kent; in dat geval is de opensourcebibliotheek ftfy een goede volgende stap."
+    "Voor een paar plekken volstaat zoeken en vervangen. Open in Texta ‘Zoeken en vervangen’ en vervang Ã« door ë, Ã© door é, Ã¯ door ï, Ã¨ door è en Ã¼ door ü, en daarna de hoofdletters, bijvoorbeeld Ã‰ door É en Ã‹ door Ë. Voor hele bestanden op een computer draait een kort Python-script de fout terug door de tekst weer in de oorspronkelijke bytes om te zetten en die correct te lezen. Het stopt met een foutmelding als het bestand kapotte en correcte tekst door elkaar bevat, of tekens die Windows-1252 niet kent; in dat geval is de opensourcebibliotheek ftfy een goede volgende stap."
    ],
    "code": "# Python 3: tekst repareren die als Windows-1252 is gelezen en opnieuw is bewaard\nwith open(\"broken.txt\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nfixed = text.encode(\"cp1252\").decode(\"utf-8\")\n\nwith open(\"fixed.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(fixed)"
   },
@@ -136,7 +136,7 @@
     "De meeste problemen met codering komen van oude bestanden of van tools met oude standaardinstellingen. Een paar gewoontes voorkomen ze:"
    ],
    "list": [
-    "Bewaar nieuwe tekstbestanden als UTF-8 zonder BOM. Dat is de standaard in txt Editor, Teksteditor, VS Code en het huidige Kladblok.",
+    "Bewaar nieuwe tekstbestanden als UTF-8 zonder BOM. Dat is de standaard in Texta, Teksteditor, VS Code en het huidige Kladblok.",
     "Stuur je een CSV naar mensen die Excel gebruiken, bewaar hem dan als UTF-8 met BOM of vraag ze het importvenster te gebruiken.",
     "Bewaar een bestand niet terwijl de tekens er kapot uitzien. Zolang je niet bewaart, brengt opnieuw openen met de juiste codering alles terug.",
     "Bewaar notities die lang mee moeten als gewone UTF-8-bestanden. Waarom dat formaat zo goed houdbaar is, lees je in [notities als platte tekst](guide:plain-text-notes).",
@@ -163,7 +163,7 @@
   },
   {
    "q": "Kan ik de codering van een tekstbestand op de iPhone veranderen?",
-   "a": "txt Editor herkent bij het openen UTF-8, UTF-16 met BOM, Windows-1252, ISO Latin-1 en Mac Roman en houdt de codering van het bestand aan bij het bewaren. Om een bestand naar UTF-8 om te zetten, kopieer je de tekst naar een nieuw document in txt Editor. Apps zoals Textastic laten je ook met specifieke coderingen werken."
+   "a": "Texta herkent bij het openen UTF-8, UTF-16 met BOM, Windows-1252, ISO Latin-1 en Mac Roman en houdt de codering van het bestand aan bij het bewaren. Om een bestand naar UTF-8 om te zetten, kopieer je de tekst naar een nieuw document in Texta. Apps zoals Textastic laten je ook met specifieke coderingen werken."
   },
   {
    "q": "Waarom zien accenten er op mijn Mac goed uit, maar onder Windows kapot?",

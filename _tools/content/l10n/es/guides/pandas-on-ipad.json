@@ -11,13 +11,13 @@
    "h2": "Por qué no hay pip en el iPad y cómo llega pandas igualmente",
    "paragraphs": [
     "iOS y iPadOS no dejan que las apps instalen programas como hace pip en un ordenador. Por eso, las apps que ejecutan Python traen su propio intérprete y una colección fija de paquetes compilados para él.",
-    "Python Editor ejecuta Python 3 en el dispositivo con Pyodide. numpy y matplotlib vienen incluidos y funcionan sin conexión. pandas, scipy, sympy y el resto de paquetes de la colección de Pyodide se descargan automáticamente la primera vez que un programa los importa y luego se guardan en el dispositivo. Así que necesitas conexión a internet una vez, y después pandas también funciona sin conexión. No todos los paquetes de PyPI están en esa colección, y no hay pip para añadir otros."
+    "Pylet ejecuta Python 3 en el dispositivo con Pyodide. numpy y matplotlib vienen incluidos y funcionan sin conexión. pandas, scipy, sympy y el resto de paquetes de la colección de Pyodide se descargan automáticamente la primera vez que un programa los importa y luego se guardan en el dispositivo. Así que necesitas conexión a internet una vez, y después pandas también funciona sin conexión. No todos los paquetes de PyPI están en esa colección, y no hay pip para añadir otros."
    ]
   },
   {
    "h2": "Pon un archivo CSV junto a tu script",
    "paragraphs": [
-    "En Python Editor cada carpeta es un proyecto, y un programa se ejecuta en la carpeta de su archivo. Crea un proyecto con dos archivos: analysis.py para el código y expenses.csv con este contenido. También puedes abrir una carpeta de la app Archivos o de iCloud Drive justo donde está."
+    "En Pylet cada carpeta es un proyecto, y un programa se ejecuta en la carpeta de su archivo. Crea un proyecto con dos archivos: analysis.py para el código y expenses.csv con este contenido. También puedes abrir una carpeta de la app Archivos o de iCloud Drive justo donde está."
    ],
    "code": "date,category,amount\n2026-11-02,Supermercado,54.20\n2026-11-03,Transporte,12.50\n2026-11-05,Restaurantes,28.90\n2026-11-08,Supermercado,61.75\n2026-11-12,Libros,19.99\n2026-11-15,Transporte,12.50\n2026-11-18,Supermercado,47.30\n2026-11-21,Restaurantes,35.40\n2026-11-25,Libros,24.00\n2026-11-28,Supermercado,58.10"
   },
@@ -50,21 +50,21 @@
   {
    "h2": "Dibuja una gráfica con matplotlib",
    "paragraphs": [
-    "pandas dibuja con matplotlib, que viene incluido en Python Editor. plt.show() coloca la gráfica como imagen en la consola, y las gráficas que no has mostrado de forma explícita aparecen al final de la ejecución. Tienes más tipos de gráficas en la guía de [matplotlib en el iPhone](guide:matplotlib-on-iphone)."
+    "pandas dibuja con matplotlib, que viene incluido en Pylet. plt.show() coloca la gráfica como imagen en la consola, y las gráficas que no has mostrado de forma explícita aparecen al final de la ejecución. Tienes más tipos de gráficas en la guía de [matplotlib en el iPhone](guide:matplotlib-on-iphone)."
    ],
    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Gastos de noviembre\")\nplt.xlabel(\"Euros\")\nplt.tight_layout()\nplt.show()"
   },
   {
    "h2": "Guardar resultados",
    "paragraphs": [
-    "En un ordenador escribirías el resultado con df.to_csv(\"result.csv\"). En Python Editor eso funciona sin error, pero el archivo solo existe en memoria mientras se ejecuta el programa. No se guarda en la carpeta de tu proyecto. Para conservar un resultado, imprímelo como CSV y cópialo de la consola a un archivo nuevo:"
+    "En un ordenador escribirías el resultado con df.to_csv(\"result.csv\"). En Pylet eso funciona sin error, pero el archivo solo existe en memoria mientras se ejecuta el programa. No se guarda en la carpeta de tu proyecto. Para conservar un resultado, imprímelo como CSV y cópialo de la consola a un archivo nuevo:"
    ],
    "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\")\ntotals = df.groupby(\"category\", as_index=False)[\"amount\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
   },
   {
    "h2": "pandas en un notebook de Jupyter",
    "paragraphs": [
-    "El análisis de datos suele hacerse paso a paso: cargas una vez y luego pruebas una pregunta tras otra. En un notebook, las celdas se ejecutan una a una y comparten sus variables, así que los datos siguen cargados entre una y otra. Python Editor abre y escribe archivos .ipynb; allí los DataFrames se muestran como tablas de texto plano, no como tablas HTML con formato como en Jupyter en un ordenador. Más en la guía de [notebooks de Jupyter en el iPad](guide:jupyter-notebook-on-ipad)."
+    "El análisis de datos suele hacerse paso a paso: cargas una vez y luego pruebas una pregunta tras otra. En un notebook, las celdas se ejecutan una a una y comparten sus variables, así que los datos siguen cargados entre una y otra. Pylet abre y escribe archivos .ipynb; allí los DataFrames se muestran como tablas de texto plano, no como tablas HTML con formato como en Jupyter en un ordenador. Más en la guía de [notebooks de Jupyter en el iPad](guide:jupyter-notebook-on-ipad)."
    ]
   },
   {
@@ -117,11 +117,11 @@
  "faq": [
   {
    "q": "¿Puedo usar pandas en el iPad?",
-   "a": "Sí. En Python Editor, pandas se descarga la primera vez que tu programa lo importa y luego se guarda en el dispositivo. A partir de ahí lo usas como en un ordenador, también sin conexión."
+   "a": "Sí. En Pylet, pandas se descarga la primera vez que tu programa lo importa y luego se guarda en el dispositivo. A partir de ahí lo usas como en un ordenador, también sin conexión."
   },
   {
    "q": "¿Puedo instalar paquetes con pip en el iPad o el iPhone?",
-   "a": "No. Las apps de iPadOS no pueden ejecutar pip. Python Editor carga en su lugar los paquetes de la colección de Pyodide (por ejemplo pandas, scipy y sympy) automáticamente con el primer import. Los paquetes que no están en esa colección no están disponibles."
+   "a": "No. Las apps de iPadOS no pueden ejecutar pip. Pylet carga en su lugar los paquetes de la colección de Pyodide (por ejemplo pandas, scipy y sympy) automáticamente con el primer import. Los paquetes que no están en esa colección no están disponibles."
   },
   {
    "q": "¿Necesito internet para usar pandas?",
@@ -129,10 +129,10 @@
   },
   {
    "q": "¿Por qué el archivo de df.to_csv no aparece en el proyecto?",
-   "a": "Los archivos que escribe un programa en Python Editor se quedan en memoria durante la ejecución y no se guardan en la carpeta. Imprime el resultado con print(df.to_csv(index=False)) y cópialo a un archivo."
+   "a": "Los archivos que escribe un programa en Pylet se quedan en memoria durante la ejecución y no se guardan en la carpeta. Imprime el resultado con print(df.to_csv(index=False)) y cópialo a un archivo."
   },
   {
-   "q": "¿pandas es gratis en Python Editor?",
+   "q": "¿pandas es gratis en Pylet?",
    "a": "Sí. Ejecutar Python, paquetes como pandas, notebooks y proyectos es gratis. Pro es una suscripción para extras como el asistente de IA y la sincronización con iCloud."
   }
  ]

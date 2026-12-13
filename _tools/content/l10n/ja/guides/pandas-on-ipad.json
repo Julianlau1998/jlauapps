@@ -11,13 +11,13 @@
    "h2": "iPadにpipがない理由と、それでもpandasが使える仕組み",
    "paragraphs": [
     "iOSとiPadOSでは、パソコンのpipのようにアプリがプログラムをインストールすることはできません。そのため、Pythonを実行するアプリは独自のインタプリタと、それ向けにビルドされた決まったパッケージ群を持っています。",
-    "Python Editorは、Pyodideを使ってPython 3を端末上で実行します。numpyとmatplotlibは内蔵されていてオフラインで動きます。pandas、scipy、sympyなどPyodideのパッケージ群に含まれるものは、プログラムが最初にimportしたときに自動でダウンロードされ、その後は端末に保存されます。つまりインターネット接続が必要なのは一度だけで、それ以降はpandasもオフラインで使えます。PyPIのすべてのパッケージがこのパッケージ群にあるわけではなく、ほかのものを追加するpipもありません。"
+    "Pyletは、Pyodideを使ってPython 3を端末上で実行します。numpyとmatplotlibは内蔵されていてオフラインで動きます。pandas、scipy、sympyなどPyodideのパッケージ群に含まれるものは、プログラムが最初にimportしたときに自動でダウンロードされ、その後は端末に保存されます。つまりインターネット接続が必要なのは一度だけで、それ以降はpandasもオフラインで使えます。PyPIのすべてのパッケージがこのパッケージ群にあるわけではなく、ほかのものを追加するpipもありません。"
    ]
   },
   {
    "h2": "スクリプトの隣にCSVファイルを置く",
    "paragraphs": [
-    "Python Editorではフォルダがそれぞれ1つのプロジェクトになり、プログラムは自分のファイルがあるフォルダで実行されます。2つのファイルを含むプロジェクトを作りましょう。コード用のanalysis.pyと、次の内容のexpenses.csvです。「ファイル」AppやiCloud Driveにあるフォルダを、その場所のまま開くこともできます。"
+    "Pyletではフォルダがそれぞれ1つのプロジェクトになり、プログラムは自分のファイルがあるフォルダで実行されます。2つのファイルを含むプロジェクトを作りましょう。コード用のanalysis.pyと、次の内容のexpenses.csvです。「ファイル」AppやiCloud Driveにあるフォルダを、その場所のまま開くこともできます。"
    ],
    "code": "date,category,amount\n2026-11-02,Groceries,54.20\n2026-11-03,Transport,12.50\n2026-11-05,Eating out,28.90\n2026-11-08,Groceries,61.75\n2026-11-12,Books,19.99\n2026-11-15,Transport,12.50\n2026-11-18,Groceries,47.30\n2026-11-21,Eating out,35.40\n2026-11-25,Books,24.00\n2026-11-28,Groceries,58.10"
   },
@@ -50,21 +50,21 @@
   {
    "h2": "matplotlibでグラフを描く",
    "paragraphs": [
-    "pandasはmatplotlibでグラフを描きます。matplotlibはPython Editorに内蔵されています。plt.show()でグラフが画像としてコンソールに表示され、明示的に表示しなかったグラフは実行の最後に表示されます。ほかのグラフの種類は[iPhoneでmatplotlibを使う方法](guide:matplotlib-on-iphone)で紹介しています。"
+    "pandasはmatplotlibでグラフを描きます。matplotlibはPyletに内蔵されています。plt.show()でグラフが画像としてコンソールに表示され、明示的に表示しなかったグラフは実行の最後に表示されます。ほかのグラフの種類は[iPhoneでmatplotlibを使う方法](guide:matplotlib-on-iphone)で紹介しています。"
    ],
    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"expenses.csv\", parse_dates=[\"date\"])\ntotals = df.groupby(\"category\")[\"amount\"].sum().sort_values()\n\ntotals.plot(kind=\"barh\", color=\"#C2410C\")\nplt.title(\"Expenses in November\")\nplt.xlabel(\"Euro\")\nplt.tight_layout()\nplt.show()"
   },
   {
    "h2": "結果を保存する",
    "paragraphs": [
-    "パソコンならdf.to_csv(\"result.csv\")で結果を書き出します。Python Editorでもエラーにはなりませんが、ファイルはプログラムの実行中にメモリ上にあるだけで、プロジェクトのフォルダには保存されません。結果を残すには、CSV形式で出力し、コンソールから新しいファイルにコピーしましょう。"
+    "パソコンならdf.to_csv(\"result.csv\")で結果を書き出します。Pyletでもエラーにはなりませんが、ファイルはプログラムの実行中にメモリ上にあるだけで、プロジェクトのフォルダには保存されません。結果を残すには、CSV形式で出力し、コンソールから新しいファイルにコピーしましょう。"
    ],
    "code": "import pandas as pd\n\ndf = pd.read_csv(\"expenses.csv\")\ntotals = df.groupby(\"category\", as_index=False)[\"amount\"].sum().round(2)\n\nprint(totals.to_csv(index=False))"
   },
   {
    "h2": "Jupyterノートブックでpandasを使う",
    "paragraphs": [
-    "データ分析は少しずつ進めることが多いものです。データを一度読み込み、質問を1つずつ試していきます。ノートブックではセルを1つずつ実行でき、セル同士で変数を共有するので、データは読み込んだままになります。Python Editorは.ipynbファイルを開いて書けます。DataFrameはパソコンのJupyterのような整形されたHTMLの表ではなく、プレーンテキストの表として表示されます。詳しくは[iPadでJupyterノートブックを使う方法](guide:jupyter-notebook-on-ipad)へ。"
+    "データ分析は少しずつ進めることが多いものです。データを一度読み込み、質問を1つずつ試していきます。ノートブックではセルを1つずつ実行でき、セル同士で変数を共有するので、データは読み込んだままになります。Pyletは.ipynbファイルを開いて書けます。DataFrameはパソコンのJupyterのような整形されたHTMLの表ではなく、プレーンテキストの表として表示されます。詳しくは[iPadでJupyterノートブックを使う方法](guide:jupyter-notebook-on-ipad)へ。"
    ]
   },
   {
@@ -117,11 +117,11 @@
  "faq": [
   {
    "q": "iPadでpandasは使えますか？",
-   "a": "はい。Python Editorでは、プログラムが最初にimportしたときにpandasがダウンロードされ、端末に保存されます。その後はパソコンと同じように、オフラインでも使えます。"
+   "a": "はい。Pyletでは、プログラムが最初にimportしたときにpandasがダウンロードされ、端末に保存されます。その後はパソコンと同じように、オフラインでも使えます。"
   },
   {
    "q": "iPadやiPhoneでpipを使ってパッケージをインストールできますか？",
-   "a": "いいえ。iPadOSのアプリではpipを実行できません。その代わりPython Editorは、Pyodideのパッケージ群（pandas、scipy、sympyなど）を最初のimport時に自動で読み込みます。パッケージ群に含まれないものは使えません。"
+   "a": "いいえ。iPadOSのアプリではpipを実行できません。その代わりPyletは、Pyodideのパッケージ群（pandas、scipy、sympyなど）を最初のimport時に自動で読み込みます。パッケージ群に含まれないものは使えません。"
   },
   {
    "q": "pandasにインターネットは必要ですか？",
@@ -129,10 +129,10 @@
   },
   {
    "q": "df.to_csvで書き出したファイルがプロジェクトにないのはなぜですか？",
-   "a": "Python Editorでプログラムが書き出したファイルは、実行中のメモリにだけ残り、フォルダには保存されません。代わりにprint(df.to_csv(index=False))で結果を出力し、ファイルにコピーしましょう。"
+   "a": "Pyletでプログラムが書き出したファイルは、実行中のメモリにだけ残り、フォルダには保存されません。代わりにprint(df.to_csv(index=False))で結果を出力し、ファイルにコピーしましょう。"
   },
   {
-   "q": "Python Editorのpandasは無料ですか？",
+   "q": "Pyletのpandasは無料ですか？",
    "a": "はい。Pythonの実行、pandasなどのパッケージ、ノートブック、プロジェクトは無料です。Proは、AIアシスタントやiCloud同期などの追加機能のためのサブスクリプションです。"
   }
  ]

@@ -5,7 +5,7 @@
  "title": "Proyectos de Python para principiantes: 8 programas",
  "description": "8 proyectos de Python para principiantes con el código completo: adivina el número, piedra, papel o tijera, calculadora, quiz, generador de contraseñas y más.",
  "h1": "Proyectos de Python para principiantes: 8 programas pequeños con el código completo",
- "intro": "Leer sobre bucles y listas solo te lleva hasta cierto punto. Python se aprende escribiendo programas pequeños que hacen algo, rompiéndolos y volviéndolos a arreglar. Cada proyecto de esta lista cabe en una pantalla, usa solo la biblioteca estándar y enseña una o dos ideas nuevas.\n\nTodos funcionan en Python 3 estándar en un ordenador, y también en un iPhone o un iPad con una app como Python Editor, donde input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. Si todavía no lo tienes preparado, empieza por [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone).",
+ "intro": "Leer sobre bucles y listas solo te lleva hasta cierto punto. Python se aprende escribiendo programas pequeños que hacen algo, rompiéndolos y volviéndolos a arreglar. Cada proyecto de esta lista cabe en una pantalla, usa solo la biblioteca estándar y enseña una o dos ideas nuevas.\n\nTodos funcionan en Python 3 estándar en un ordenador, y también en un iPhone o un iPad con una app como Pylet, donde input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. Si todavía no lo tienes preparado, empieza por [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone).",
  "sections": [
   {
    "h2": "1. Adivina el número",
@@ -74,7 +74,7 @@
    "h2": "6. Lista de tareas en la consola",
    "paragraphs": [
     "Un pequeño programa con menú: añadir tareas, verlas y marcarlas como hechas. Es un buen ejercicio para guardar datos en una lista y comprobar la entrada antes de usarla.",
-    "La lista vive en memoria y desaparece cuando termina el programa. En un ordenador, el siguiente paso sería guardarla en un archivo con json. En Python Editor tu programa puede leer archivos de su carpeta, pero los archivos que escribe no se guardan en la carpeta. Solo existen mientras se ejecuta."
+    "La lista vive en memoria y desaparece cuando termina el programa. En un ordenador, el siguiente paso sería guardarla en un archivo con json. En Pylet tu programa puede leer archivos de su carpeta, pero los archivos que escribe no se guardan en la carpeta. Solo existen mientras se ejecuta."
    ],
    "code": "todos = []\n\ndef show():\n    if not todos:\n        print(\"No hay nada pendiente.\")\n    for number, task in enumerate(todos, start=1):\n        print(f\"{number}. {task}\")\n\nwhile True:\n    command = input(\"añadir, hecha, lista o salir: \").strip().lower()\n    if command == \"añadir\":\n        todos.append(input(\"Tarea: \"))\n    elif command == \"hecha\":\n        show()\n        number = input(\"Número de la tarea terminada: \")\n        if number.isdigit() and 1 <= int(number) <= len(todos):\n            print(\"Hecha:\", todos.pop(int(number) - 1))\n        else:\n            print(\"No hay ninguna tarea con ese número.\")\n    elif command == \"lista\":\n        show()\n    elif command == \"salir\":\n        break\n    else:\n        print(\"Comando desconocido.\")",
    "list": [
@@ -112,7 +112,7 @@
    "h2": "Cómo seguir",
    "paragraphs": [
     "Cuando te funcionen, cámbialos: reglas nuevas, más preguntas, una puntuación mejor. Después combina lo que has aprendido con datos de archivos. [Leer CSV y JSON en Python](guide:python-read-csv-json) es un buen siguiente paso.",
-    "Python Editor incluye 20 ejemplos en seis temas: lo básico, juegos, números, turtle, datos y gráficas, y archivos y clases. Entre ellos están adivina el número, piedra, papel o tijera y números primos, pero también una espiral de colores con turtle, notas desde un archivo CSV y un quiz desde JSON. Ábrelos con Ejemplos… en el menú Nuevo o con «Ver ejemplos»; cada uno se convierte en un archivo propio que puedes modificar."
+    "Pylet incluye 20 ejemplos en seis temas: lo básico, juegos, números, turtle, datos y gráficas, y archivos y clases. Entre ellos están adivina el número, piedra, papel o tijera y números primos, pero también una espiral de colores con turtle, notas desde un archivo CSV y un quiz desde JSON. Ábrelos con Ejemplos… en el menú Nuevo o con «Ver ejemplos»; cada uno se convierte en un archivo propio que puedes modificar."
    ]
   }
  ],
@@ -127,15 +127,15 @@
   },
   {
    "q": "¿Puedo hacer estos proyectos en un iPhone o un iPad?",
-   "a": "Sí. Python Editor ejecuta Python 3 en el dispositivo, también sin conexión, e input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. La barra sobre el teclado tiene Tab, símbolos y bloques como if, for y def."
+   "a": "Sí. Pylet ejecuta Python 3 en el dispositivo, también sin conexión, e input() te pide la respuesta en un pequeño cuadro de diálogo y la muestra en la consola. La barra sobre el teclado tiene Tab, símbolos y bloques como if, for y def."
   },
   {
    "q": "¿Por qué mi programa falla cuando escribo una palabra en lugar de un número?",
-   "a": "int() y float() lanzan un ValueError con un texto que no es un número. Captúralo con try y except, como hace la calculadora, o comprueba antes la entrada con isdigit(). Python Editor muestra una pista breve en palabras sencillas debajo de esos errores."
+   "a": "int() y float() lanzan un ValueError con un texto que no es un número. Captúralo con try y except, como hace la calculadora, o comprueba antes la entrada con isdigit(). Pylet muestra una pista breve en palabras sencillas debajo de esos errores."
   },
   {
-   "q": "¿Python Editor es gratis?",
-   "a": "Sí. Ejecutar Python, los 20 ejemplos, los proyectos, los notebooks y las pistas de error es gratis. Pro añade extras como el asistente Python Editor AI y la sincronización con iCloud."
+   "q": "¿Pylet es gratis?",
+   "a": "Sí. Ejecutar Python, los 20 ejemplos, los proyectos, los notebooks y las pistas de error es gratis. Pro añade extras como el asistente Pylet AI y la sincronización con iCloud."
   }
  ]
 }

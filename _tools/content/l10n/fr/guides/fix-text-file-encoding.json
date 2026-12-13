@@ -5,7 +5,7 @@
  "title": "Corriger l’encodage d’un fichier texte : accents et BOM",
  "description": "Votre fichier texte affiche Ã© ou � au lieu de é ? Comprendre UTF-8, ANSI et BOM, et corriger l’encodage sur iPhone, sur Mac (TextEdit) et sur PC Windows.",
  "h1": "Comment réparer les accents et caractères spéciaux illisibles dans un fichier texte",
- "intro": "Si un fichier texte affiche Ã© au lieu de é, c’est qu’un fichier UTF-8 a été lu en Windows-1252 (l’encodage que le Bloc-notes de Windows appelle ANSI). Un � ou un carré vide signifie l’inverse : un ancien fichier Windows a été lu en UTF-8. La solution consiste à ouvrir le fichier avec le bon encodage et à l’enregistrer en UTF-8 ; txt Editor sur iPhone et iPad reconnaît tout seul les encodages courants, et sur ordinateur, TextEdit, le Bloc-notes et VS Code vous laissent choisir l’encodage à la main.\n\nCe guide montre comment lire les symptômes, ce que sont vraiment UTF-8, ANSI et un BOM, comment corriger pas à pas sur iPhone, Mac et Windows, que faire des fichiers CSV dans Excel, et comment réparer un texte déjà enregistré sous sa forme abîmée.",
+ "intro": "Si un fichier texte affiche Ã© au lieu de é, c’est qu’un fichier UTF-8 a été lu en Windows-1252 (l’encodage que le Bloc-notes de Windows appelle ANSI). Un � ou un carré vide signifie l’inverse : un ancien fichier Windows a été lu en UTF-8. La solution consiste à ouvrir le fichier avec le bon encodage et à l’enregistrer en UTF-8 ; Texta sur iPhone et iPad reconnaît tout seul les encodages courants, et sur ordinateur, TextEdit, le Bloc-notes et VS Code vous laissent choisir l’encodage à la main.\n\nCe guide montre comment lire les symptômes, ce que sont vraiment UTF-8, ANSI et un BOM, comment corriger pas à pas sur iPhone, Mac et Windows, que faire des fichiers CSV dans Excel, et comment réparer un texte déjà enregistré sous sa forme abîmée.",
  "sections": [
   {
    "h2": "Ce que disent les caractères illisibles",
@@ -70,12 +70,12 @@
   {
    "h2": "Corriger sur iPhone et iPad",
    "paragraphs": [
-    "L’aperçu de l’app Fichiers ne permet pas de changer la façon dont un fichier est décodé. Ouvrez plutôt le fichier dans un éditeur de texte. txt Editor vérifie chaque fichier qu’il ouvre : un BOM est pris en compte en priorité, puis le fichier est lu en UTF-8, et si cela échoue, il essaie les anciens encodages que l’on rencontre vraiment, à savoir Windows-1252, ISO Latin-1 et Mac Roman. Un fichier du Bloc-notes en ANSI affiche donc en général ses accents correctement sans que vous ayez rien à faire.",
-    "Quand vous modifiez un tel fichier, txt Editor le réenregistre dans son encodage d’origine, pour que le PC d’où il vient puisse toujours le lire. Si vous tapez un caractère que l’ancien encodage ne peut pas stocker, par exemple un emoji, le fichier est enregistré en UTF-8. Un fichier UTF-8 qui avait un BOM est enregistré en UTF-8 sans BOM. Il n’y a pas de menu pour choisir un encodage à la main ; si vous en avez besoin sur iPhone, la fiche App Store de Textastic mentionne la prise en charge d’encodages comme UTF-8, UTF-16 et ISO-8859-1.",
-    "Pour convertir un ancien fichier en UTF-8 avec txt Editor :"
+    "L’aperçu de l’app Fichiers ne permet pas de changer la façon dont un fichier est décodé. Ouvrez plutôt le fichier dans un éditeur de texte. Texta vérifie chaque fichier qu’il ouvre : un BOM est pris en compte en priorité, puis le fichier est lu en UTF-8, et si cela échoue, il essaie les anciens encodages que l’on rencontre vraiment, à savoir Windows-1252, ISO Latin-1 et Mac Roman. Un fichier du Bloc-notes en ANSI affiche donc en général ses accents correctement sans que vous ayez rien à faire.",
+    "Quand vous modifiez un tel fichier, Texta le réenregistre dans son encodage d’origine, pour que le PC d’où il vient puisse toujours le lire. Si vous tapez un caractère que l’ancien encodage ne peut pas stocker, par exemple un emoji, le fichier est enregistré en UTF-8. Un fichier UTF-8 qui avait un BOM est enregistré en UTF-8 sans BOM. Il n’y a pas de menu pour choisir un encodage à la main ; si vous en avez besoin sur iPhone, la fiche App Store de Textastic mentionne la prise en charge d’encodages comme UTF-8, UTF-16 et ISO-8859-1.",
+    "Pour convertir un ancien fichier en UTF-8 avec Texta :"
    ],
    "list": [
-    "Étape 1 : dans txt Editor, touchez Ouvrir et choisissez le fichier dans iCloud Drive ou Sur mon iPhone. Vérifiez que les accents s’affichent bien.",
+    "Étape 1 : dans Texta, touchez Ouvrir et choisissez le fichier dans iCloud Drive ou Sur mon iPhone. Vérifiez que les accents s’affichent bien.",
     "Étape 2 : sélectionnez tout le texte et copiez-le.",
     "Étape 3 : touchez Nouveau document et collez. Les nouveaux documents sont toujours enregistrés en UTF-8.",
     "Étape 4 : renommez le nouveau fichier si vous voulez, puis partagez-le ou déplacez-le là où il doit aller. Les bases des fichiers et des dossiers sont dans [créer un fichier .txt sur iPhone](guide:create-txt-file-on-iphone)."
@@ -126,7 +126,7 @@
    "h2": "Réparer un texte déjà enregistré abîmé",
    "paragraphs": [
     "Parfois, c’est la mauvaise version qui a été enregistrée : le fichier contient alors vraiment Ã© sous forme de deux caractères. Le rouvrir avec un autre encodage ne sert plus à rien, car le fichier est redevenu de l’UTF-8 valide, simplement avec le mauvais texte dedans.",
-    "Pour quelques endroits, Rechercher et remplacer suffit. Dans txt Editor, ouvrez Rechercher et remplacer et remplacez Ã© par é, Ã¨ par è, Ãª par ê et Ã§ par ç, puis les autres cas, par exemple Ã´ par ô et Ã‰ par É. Pour des fichiers entiers sur ordinateur, un court script Python annule l’erreur en retransformant le texte en octets d’origine puis en les décodant correctement. Il s’arrête avec une erreur si le fichier mélange texte abîmé et texte correct, ou contient des caractères que Windows-1252 ne connaît pas ; dans ce cas, la bibliothèque open source ftfy est une bonne étape suivante."
+    "Pour quelques endroits, Rechercher et remplacer suffit. Dans Texta, ouvrez Rechercher et remplacer et remplacez Ã© par é, Ã¨ par è, Ãª par ê et Ã§ par ç, puis les autres cas, par exemple Ã´ par ô et Ã‰ par É. Pour des fichiers entiers sur ordinateur, un court script Python annule l’erreur en retransformant le texte en octets d’origine puis en les décodant correctement. Il s’arrête avec une erreur si le fichier mélange texte abîmé et texte correct, ou contient des caractères que Windows-1252 ne connaît pas ; dans ce cas, la bibliothèque open source ftfy est une bonne étape suivante."
    ],
    "code": "# Python 3 : répare un texte décodé en Windows-1252 puis réenregistré\nwith open(\"broken.txt\", encoding=\"utf-8\") as f:\n    text = f.read()\n\nfixed = text.encode(\"cp1252\").decode(\"utf-8\")\n\nwith open(\"fixed.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(fixed)"
   },
@@ -136,7 +136,7 @@
     "La plupart des problèmes d’encodage viennent d’anciens fichiers ou d’outils aux réglages par défaut d’un autre temps. Quelques habitudes suffisent à les éviter :"
    ],
    "list": [
-    "Enregistrez les nouveaux fichiers texte en UTF-8 sans BOM. C’est le réglage par défaut de txt Editor, TextEdit, VS Code et du Bloc-notes actuel.",
+    "Enregistrez les nouveaux fichiers texte en UTF-8 sans BOM. C’est le réglage par défaut de Texta, TextEdit, VS Code et du Bloc-notes actuel.",
     "Quand vous envoyez un CSV à des utilisateurs d’Excel, enregistrez-le en UTF-8 avec BOM ou dites-leur de passer par la fenêtre d’importation.",
     "N’enregistrez pas un fichier tant que ses caractères s’affichent mal. Tant que vous n’enregistrez pas, rouvrir avec le bon encodage fait tout revenir.",
     "Gardez les notes que vous voulez conserver longtemps en simples fichiers UTF-8. Pourquoi ce format vieillit si bien, c’est expliqué dans [les notes en texte brut](guide:plain-text-notes).",
@@ -163,7 +163,7 @@
   },
   {
    "q": "Puis-je changer l’encodage d’un fichier texte sur iPhone ?",
-   "a": "txt Editor reconnaît à l’ouverture UTF-8, UTF-16 avec BOM, Windows-1252, ISO Latin-1 et Mac Roman, et conserve l’encodage du fichier à l’enregistrement. Pour convertir un fichier en UTF-8, copiez son texte dans un nouveau document txt Editor. Des apps comme Textastic permettent aussi de travailler avec des encodages précis."
+   "a": "Texta reconnaît à l’ouverture UTF-8, UTF-16 avec BOM, Windows-1252, ISO Latin-1 et Mac Roman, et conserve l’encodage du fichier à l’enregistrement. Pour convertir un fichier en UTF-8, copiez son texte dans un nouveau document Texta. Des apps comme Textastic permettent aussi de travailler avec des encodages précis."
   },
   {
    "q": "Pourquoi les accents s’affichent-ils bien sur mon Mac mais pas sous Windows ?",
