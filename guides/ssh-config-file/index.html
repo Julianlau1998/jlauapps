@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSH Config File (~/.ssh/config) Explained with Examples</title>
+<meta name="description" content="How ~/.ssh/config works: Host, HostName, User, Port, IdentityFile, ProxyJump and wildcards, with copyable examples, a full sample file and common mistakes.">
+<link rel="canonical" href="https://jlauapps.com/guides/ssh-config-file/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/ssh-config-file/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-config-datei/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/ssh-config-file/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="SSH Config File (~/.ssh/config) Explained with Examples">
+<meta property="og:description" content="How ~/.ssh/config works: Host, HostName, User, Port, IdentityFile, ProxyJump and wildcards, with copyable examples, a full sample file and common mistakes.">
+<meta property="og:url" content="https://jlauapps.com/guides/ssh-config-file/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-ssh-config-file.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The SSH config file explained: ~/.ssh/config with examples", "description": "How ~/.ssh/config works: Host, HostName, User, Port, IdentityFile, ProxyJump and wildcards, with copyable examples, a full sample file and common mistakes.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/guides/ssh-config-file/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "The SSH config file explained: ~/.ssh/config with examples", "item": "https://jlauapps.com/guides/ssh-config-file/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where is the SSH config file located?", "acceptedAnswer": {"@type": "Answer", "text": "In your home folder at ~/.ssh/config on macOS and Linux, and at %USERPROFILE%\\.ssh\\config on Windows. It does not exist by default: create it and set the permissions with chmod 600 ~/.ssh/config."}}, {"@type": "Question", "name": "What is the difference between ssh_config and sshd_config?", "acceptedAnswer": {"@type": "Answer", "text": "ssh_config and ~/.ssh/config configure the client, the computer you connect from. sshd_config configures the SSH server you connect to. Options like PermitRootLogin or PasswordAuthentication belong in sshd_config."}}, {"@type": "Question", "name": "Does the order in the SSH config file matter?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For each option ssh uses the first value it finds among all matching Host blocks. Put specific hosts first and Host * with general defaults at the end."}}, {"@type": "Question", "name": "How do I use a specific SSH key for one host?", "acceptedAnswer": {"@type": "Answer", "text": "Add IdentityFile with the path to the private key and IdentitiesOnly yes to that Host block. ssh then offers only that key to this server."}}, {"@type": "Question", "name": "What is ProxyJump in the SSH config?", "acceptedAnswer": {"@type": "Answer", "text": "ProxyJump connects to a jump host first and from there to the target server. ProxyJump bastion in a Host block is the same as ssh -J bastion on the command line. Several jump hosts are separated by commas."}}, {"@type": "Question", "name": "How do I use two GitHub accounts with the SSH config?", "acceptedAnswer": {"@type": "Answer", "text": "Create a Host alias such as github-work with HostName github.com, User git, the second key in IdentityFile and IdentitiesOnly yes. Then clone with git clone git@github-work:company/repo.git."}}, {"@type": "Question", "name": "How can I check which settings ssh uses for a host?", "acceptedAnswer": {"@type": "Answer", "text": "Run ssh -G hostname. It prints the final configuration after all Host blocks, Includes and defaults are applied, without connecting."}}, {"@type": "Question", "name": "Why does ssh ignore my config file?", "acceptedAnswer": {"@type": "Answer", "text": "Common causes: the alias in Host does not match what you typed, an earlier block (often Host *) already set the option, the file has the wrong permissions, or it is named config.txt. ssh -G and ssh -v show what is read."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a class="nav-contact" href="/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">English</span></summary><ul><li><a href="/guides/ssh-config-file/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/de/ratgeber/ssh-config-datei/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for Serverline</p>
+    <h1>The SSH config file explained: ~/.ssh/config with examples</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Updated December 2026</time></p>
+    <div class="guide-intro"><p>The SSH config file at ~/.ssh/config stores connection settings per server, so that `ssh web` replaces `ssh -p 2222 -i ~/.ssh/id_ed25519_web deploy@203.0.113.10`. Each `Host` block holds the settings for one alias or pattern. For every option ssh uses the first value it finds, so specific hosts go at the top and a `Host *` block with defaults goes at the end.</p><p>Below you find every option you need day to day (Host, HostName, User, Port, IdentityFile, IdentitiesOnly, ProxyJump, ServerAliveInterval), how wildcards and the order work, Include, the required file permissions, a complete example file and the mistakes that cost the most time.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/serverline/">Serverline: SSH Client &amp; SFTP</a><p>Terminal, tmux, server widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <details class="toc" open><summary>On this page</summary><ol><li><a href="#where-is-the-ssh-config-file">Where is the SSH config file?</a></li><li><a href="#a-minimal-example">A minimal example</a></li><li><a href="#the-most-important-options">The most important options</a></li><li><a href="#identityfile-and-identitiesonly-use-the-right-key">IdentityFile and IdentitiesOnly: use the right key</a></li><li><a href="#proxyjump-connect-through-a-jump-host">ProxyJump: connect through a jump host</a></li><li><a href="#keep-connections-alive-with-serveraliveinterval">Keep connections alive with ServerAliveInterval</a></li><li><a href="#wildcards-and-order-the-first-match-wins">Wildcards and order: the first match wins</a></li><li><a href="#split-the-config-with-include">Split the config with Include</a></li><li><a href="#file-permissions">File permissions</a></li><li><a href="#complete-example-file">Complete example file</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#use-your-ssh-config-on-iphone-and-ipad">Use your SSH config on iPhone and iPad</a></li></ol></details>
+    <section id="where-is-the-ssh-config-file"><h2>Where is the SSH config file?</h2><p>The file does not exist by default. You create it yourself in the .ssh folder of your home directory. Options given on the command line win over the user file, and the user file wins over the system-wide file.</p><pre><code>mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+touch ~/.ssh/config &amp;&amp; chmod 600 ~/.ssh/config
+nano ~/.ssh/config</code></pre><div class="table-wrap"><table><thead><tr><th>File</th><th>Applies to</th></tr></thead><tbody><tr><td><code>~/.ssh/config</code></td><td>Your user on macOS and Linux</td></tr><tr><td><code>%USERPROFILE%\.ssh\config</code></td><td>Your user on Windows (built-in OpenSSH client)</td></tr><tr><td><code>/etc/ssh/ssh_config</code></td><td>All users of the machine, read after your own file</td></tr><tr><td><code>/etc/ssh/sshd_config</code></td><td>Not the client: this is the SSH server&#x27;s configuration</td></tr></tbody></table></div></section><section id="a-minimal-example"><h2>A minimal example</h2><p>Host is the alias you type, HostName is the real address. Indentation is optional but makes the blocks readable. After saving, the alias works for ssh, scp, sftp, rsync and git, because they all read the same file.</p><pre><code>Host web
+    HostName 203.0.113.10
+    User deploy
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519_web
+
+# now these are equivalent:
+ssh web
+ssh -p 2222 -i ~/.ssh/id_ed25519_web deploy@203.0.113.10
+
+# and the alias works everywhere
+scp backup.tar.gz web:/tmp/
+sftp web
+rsync -av site/ web:/var/www/site/</code></pre></section><section id="the-most-important-options"><h2>The most important options</h2><p>Keywords are not case-sensitive, values (paths, user names) are. You can write `Port 2222` or `Port=2222`.</p><div class="table-wrap"><table><thead><tr><th>Option</th><th>What it does</th><th>Example</th></tr></thead><tbody><tr><td><code>Host</code></td><td>Starts a block. Alias or pattern that you type after ssh</td><td><code>Host web</code></td></tr><tr><td><code>HostName</code></td><td>Real host name or IP address to connect to</td><td><code>HostName 203.0.113.10</code></td></tr><tr><td><code>User</code></td><td>Login user</td><td><code>User deploy</code></td></tr><tr><td><code>Port</code></td><td>SSH port of the server (default 22)</td><td><code>Port 2222</code></td></tr><tr><td><code>IdentityFile</code></td><td>Private key to use</td><td><code>IdentityFile ~/.ssh/id_ed25519_web</code></td></tr><tr><td><code>IdentitiesOnly</code></td><td>Only try the keys named in IdentityFile, not every key in the agent</td><td><code>IdentitiesOnly yes</code></td></tr><tr><td><code>ProxyJump</code></td><td>Connect through a jump host first</td><td><code>ProxyJump bastion</code></td></tr><tr><td><code>ServerAliveInterval</code></td><td>Send a keepalive after this many seconds without data</td><td><code>ServerAliveInterval 60</code></td></tr><tr><td><code>ServerAliveCountMax</code></td><td>Disconnect after this many unanswered keepalives (default 3)</td><td><code>ServerAliveCountMax 3</code></td></tr><tr><td><code>LocalForward</code></td><td>Port forwarding like ssh -L</td><td><code>LocalForward 5433 127.0.0.1:5432</code></td></tr><tr><td><code>AddKeysToAgent</code></td><td>Add the key to ssh-agent after first use</td><td><code>AddKeysToAgent yes</code></td></tr><tr><td><code>UseKeychain</code></td><td>macOS only: store the key passphrase in the Keychain</td><td><code>UseKeychain yes</code></td></tr><tr><td><code>StrictHostKeyChecking</code></td><td>accept-new trusts unknown hosts, but still refuses changed keys</td><td><code>StrictHostKeyChecking accept-new</code></td></tr><tr><td><code>Include</code></td><td>Read more config files</td><td><code>Include config.d/*</code></td></tr></tbody></table></div></section><section id="identityfile-and-identitiesonly-use-the-right-key"><h2>IdentityFile and IdentitiesOnly: use the right key</h2><p>IdentityFile tells ssh which private key to offer. Without IdentitiesOnly, ssh also offers every key loaded in ssh-agent, one after another. With many keys, the server gives up before the right one is tried and you see &quot;Too many authentication failures&quot; (the server allows 6 attempts by default). IdentitiesOnly yes fixes that.</p><p>Point IdentityFile at the private key, not the .pub file. Paths with ~ work. If a path contains spaces, put it in double quotes.</p><pre><code>Host web
+    HostName 203.0.113.10
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519_web
+    IdentitiesOnly yes</code></pre></section><section id="proxyjump-connect-through-a-jump-host"><h2>ProxyJump: connect through a jump host</h2><p>Servers in a private network are often only reachable through one SSH server, the bastion or jump host. ProxyJump makes ssh connect to the bastion first and from there to the target, end to end encrypted. Your private key stays on your machine; nothing has to be copied to the bastion.</p><p>On the command line the same is `ssh -J`. Several hops are separated by commas and visited in order. The older `ProxyCommand ssh -W %h:%p bastion` still works, but ProxyJump is shorter. Do not set both for the same host: whichever comes first wins. How to forward ports through the jump host, for example to a database, is in <a href="/guides/ssh-port-forwarding/">SSH port forwarding</a>.</p><pre><code>Host bastion
+    HostName bastion.example.com
+    User admin
+
+Host db
+    HostName 10.0.1.20
+    User admin
+    ProxyJump bastion
+
+# ssh db is now the same as
+ssh -J admin@bastion.example.com admin@10.0.1.20
+
+# two hops
+ssh -J admin@bastion1,admin@bastion2 admin@10.0.2.5</code></pre></section><section id="keep-connections-alive-with-serveraliveinterval"><h2>Keep connections alive with ServerAliveInterval</h2><p>Routers, mobile networks and firewalls drop idle connections. With ServerAliveInterval 60 the client sends a small keepalive every 60 seconds without traffic. If the server does not answer ServerAliveCountMax times in a row (default 3), ssh closes the connection after about three minutes instead of hanging forever.</p><p class="callout note"><strong>Tip</strong>Keepalives do not save a session when the network really goes away. For that, run long jobs inside tmux and reattach: see the <a href="/guides/tmux-cheat-sheet/">tmux cheat sheet</a>.</p><pre><code>Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 3</code></pre></section><a class="guide-feature" href="/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Do it with Serverline</b><small>Terminal, tmux, server widgets</small><em>Learn more →</em></span></a><section id="wildcards-and-order-the-first-match-wins"><h2>Wildcards and order: the first match wins</h2><p>Host accepts several names and patterns: `*` matches any characters, `?` exactly one, and `!` excludes a pattern. ssh reads the file from top to bottom and uses every block that matches the name you typed. For each option, the first value found is the one that counts. Later blocks only fill in options that are still unset. A few options add up instead of being replaced: every matching IdentityFile and LocalForward line is used.</p><p>That is why `Host *` belongs at the end. Put `Host *` with `User root` at the top, and every later `User` line is ignored. To see what ssh will actually use for a host, print the final configuration with `ssh -G`.</p><pre><code>Host *.example.com !legacy.example.com
+    User admin
+    IdentityFile ~/.ssh/id_ed25519_work
+
+Host 10.0.1.?
+    ProxyJump bastion
+
+Host *
+    ServerAliveInterval 60
+
+# show the effective settings for one host
+ssh -G web | grep -E &#x27;^(hostname|user|port|identityfile|proxyjump) &#x27;</code></pre></section><section id="split-the-config-with-include"><h2>Split the config with Include</h2><p>Include reads other files, for example one per project or client. Relative paths are resolved from ~/.ssh, and wildcards are allowed. Put Include at the top of the file, before the first Host line: an Include below a Host line only applies inside that block.</p><pre><code># first line of ~/.ssh/config
+Include config.d/*
+
+# ~/.ssh/config.d/work
+Host work-*
+    User admin
+    IdentityFile ~/.ssh/id_ed25519_work</code></pre></section><section id="file-permissions"><h2>File permissions</h2><p>ssh refuses a config file that other users can write to and stops with &quot;Bad owner or permissions on ~/.ssh/config&quot;. The file must belong to you and be writable only by you. The same care applies to the folder and your private keys.</p><pre><code>chmod 700 ~/.ssh
+chmod 600 ~/.ssh/config ~/.ssh/id_ed25519
+chmod 644 ~/.ssh/id_ed25519.pub
+ls -la ~/.ssh</code></pre></section><section id="complete-example-file"><h2>Complete example file</h2><p>This file covers the typical cases: a VPS with its own port and key, a Raspberry Pi in the home network, servers behind a bastion host with a database tunnel, a second GitHub account and sensible defaults. db, app1 and app2 get ProxyJump and the work key from their shared block, and their HostName from their own block. IgnoreUnknown keeps the macOS-only UseKeychain from breaking the file on Linux.</p><pre><code># ~/.ssh/config
+# Specific hosts first, general defaults at the end: the first value wins.
+
+Include config.d/*
+
+Host web
+    HostName 203.0.113.10
+    User deploy
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519_web
+    IdentitiesOnly yes
+
+Host pi
+    HostName raspberrypi.local
+    User pi
+    IdentityFile ~/.ssh/id_ed25519
+
+# bastion and servers in the private network behind it
+Host bastion
+    HostName bastion.example.com
+    User admin
+    IdentityFile ~/.ssh/id_ed25519_work
+    IdentitiesOnly yes
+
+Host db app1 app2
+    User admin
+    ProxyJump bastion
+    IdentityFile ~/.ssh/id_ed25519_work
+    IdentitiesOnly yes
+
+Host db
+    HostName 10.0.1.20
+    LocalForward 5433 127.0.0.1:5432
+
+Host app1
+    HostName 10.0.1.31
+
+Host app2
+    HostName 10.0.1.32
+
+# second GitHub account
+Host github-work
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_work
+    IdentitiesOnly yes
+
+# defaults for everything else
+Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+    AddKeysToAgent yes
+    IgnoreUnknown UseKeychain
+    UseKeychain yes
+</code></pre></section><section id="common-mistakes"><h2>Common mistakes</h2><ul><li>Host and HostName mixed up: Host is the name you type, HostName the address ssh connects to.</li><li>`Host *` at the top: its values win over everything below. Move it to the end.</li><li>Include below a Host line: it then only applies to that host. Put it at the very top.</li><li>IdentityFile pointing to the .pub file instead of the private key.</li><li>&quot;Too many authentication failures&quot;: add `IdentitiesOnly yes`.</li><li>`UseKeychain` on Linux gives &quot;Bad configuration option&quot;. Put `IgnoreUnknown UseKeychain` before it or remove it.</li><li>Comments after a value on the same line: write comments on their own line starting with #.</li><li>Wrong permissions: &quot;Bad owner or permissions&quot; means `chmod 600 ~/.ssh/config`.</li><li>Editing /etc/ssh/sshd_config when you meant the client: server options like PermitRootLogin do nothing in ~/.ssh/config.</li></ul></section><section id="use-your-ssh-config-on-iphone-and-ipad"><h2>Use your SSH config on iPhone and iPad</h2><p>iOS has no ~/.ssh folder, but you do not have to type your servers again. <a class="app-mention" href="/serverline/">Serverline</a> imports your ~/.ssh/config, sorts servers into folders and, if you like, syncs them through your iCloud. Keys are generated or imported in the app and stay in the Keychain. Jump hosts and port forwarding are part of Serverline Pro; the free version covers up to 3 servers with the full terminal and keys. More in <a href="/guides/ssh-on-iphone/">SSH on iPhone and iPad</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/serverline/">Serverline: SSH Client &amp; SFTP</a></h2>
+        <p>Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when something goes down.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/serverline/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>Where is the SSH config file located?</summary><p>In your home folder at ~/.ssh/config on macOS and Linux, and at %USERPROFILE%\.ssh\config on Windows. It does not exist by default: create it and set the permissions with chmod 600 ~/.ssh/config.</p></details><details><summary>What is the difference between ssh_config and sshd_config?</summary><p>ssh_config and ~/.ssh/config configure the client, the computer you connect from. sshd_config configures the SSH server you connect to. Options like PermitRootLogin or PasswordAuthentication belong in sshd_config.</p></details><details><summary>Does the order in the SSH config file matter?</summary><p>Yes. For each option ssh uses the first value it finds among all matching Host blocks. Put specific hosts first and Host * with general defaults at the end.</p></details><details><summary>How do I use a specific SSH key for one host?</summary><p>Add IdentityFile with the path to the private key and IdentitiesOnly yes to that Host block. ssh then offers only that key to this server.</p></details><details><summary>What is ProxyJump in the SSH config?</summary><p>ProxyJump connects to a jump host first and from there to the target server. ProxyJump bastion in a Host block is the same as ssh -J bastion on the command line. Several jump hosts are separated by commas.</p></details><details><summary>How do I use two GitHub accounts with the SSH config?</summary><p>Create a Host alias such as github-work with HostName github.com, User git, the second key in IdentityFile and IdentitiesOnly yes. Then clone with git clone git@github-work:company/repo.git.</p></details><details><summary>How can I check which settings ssh uses for a host?</summary><p>Run ssh -G hostname. It prints the final configuration after all Host blocks, Includes and defaults are applied, without connecting.</p></details><details><summary>Why does ssh ignore my config file?</summary><p>Common causes: the alias in Host does not match what you typed, an earlier block (often Host *) already set the option, the file has the wrong permissions, or it is named config.txt. ssh -G and ssh -v show what is read.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Updated December 2026</p><p>Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.</p><a class="text-link" href="/#apps">All apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/serverline/">Serverline</a>
+    <p>Terminal, tmux, server widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/ssh-port-forwarding/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH port forwarding explained: local, remote and dynamic tunnels</h3>
+  <p>SSH port forwarding and tunnels explained: local (-L), remote (-R) and dynamic SOCKS (-D) with copyable commands, -N -f, jump hosts and security tips.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-key-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH key on iPhone and iPad: create it, add it to your server, turn off passwords</h3>
+  <p>Generate an SSH key on iPhone or iPad (Ed25519 or Secure Enclave), add it to authorized_keys with the right permissions, then turn off password login.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-permission-denied-publickey/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to fix SSH &quot;Permission denied (publickey)&quot;</h3>
+  <p>Fix &quot;Permission denied (publickey)&quot; in SSH: wrong user, key not in authorized_keys, file permissions, wrong key offered, ssh -v debugging, sshd config.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to SSH from your iPhone or iPad</h3>
+  <p>How to SSH from iPhone or iPad: pick an SSH client, enter host, user and port, check the host key, log in with a key and keep sessions alive with tmux.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Write & code</h3><ul><li><a href="/code-editor/">Code Editor</a></li><li><a href="/python-editor/">Pylet</a></li><li><a href="/dbeditor/">DB Editor</a></li><li><a href="/serverline/">Serverline</a></li><li><a href="/latex-editor/">Texlet</a></li><li><a href="/markdown-editor/">Markdown Editor and Viewer</a></li><li><a href="/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Play & learn</h3><ul><li><a href="https://yarnspace.app/">YarnSpace</a></li><li><a href="/cardfox/">Cardfox</a></li><li><a href="/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Money & business</h3><ul><li><a href="/adnumbers/">AdNumbers</a></li><li><a href="/connect-insights/">Connect Insights</a></li><li><a href="/ranktutor/">RankTutor</a></li><li><a href="/netora/">Netora</a></li><li><a href="/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Health & fitness</h3><ul><li><a href="/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Everyday calculators</h3><ul><li><a href="/finance-tracker/">Finance Tracker</a></li><li><a href="/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/mwst-rechner/">VAT Calculator</a></li><li><a href="/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/guides/">Guides</a></li><li><a href="/#contact">Contact</a></li><li><a href="/imprint/">Imprint</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Language"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

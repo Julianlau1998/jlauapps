@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSH Connection Refused on Port 22: How to Fix It</title>
+<meta name="description" content="Fix &quot;ssh: connect to host port 22: Connection refused&quot; and &quot;Connection timed out&quot;: sshd not running, wrong port, ufw, cloud firewall, fail2ban ban.">
+<link rel="canonical" href="https://jlauapps.com/guides/ssh-connection-refused/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/ssh-connection-refused/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-connection-refused/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/ssh-connection-refused/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="SSH Connection Refused on Port 22: How to Fix It">
+<meta property="og:description" content="Fix &quot;ssh: connect to host port 22: Connection refused&quot; and &quot;Connection timed out&quot;: sshd not running, wrong port, ufw, cloud firewall, fail2ban ban.">
+<meta property="og:url" content="https://jlauapps.com/guides/ssh-connection-refused/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-ssh-connection-refused.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SSH \"Connection refused\" and \"Connection timed out\": how to fix them", "description": "Fix \"ssh: connect to host port 22: Connection refused\" and \"Connection timed out\": sshd not running, wrong port, ufw, cloud firewall, fail2ban ban.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/guides/ssh-connection-refused/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "SSH \"Connection refused\" and \"Connection timed out\": how to fix them", "item": "https://jlauapps.com/guides/ssh-connection-refused/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does \"ssh: connect to host port 22: Connection refused\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "The host is reachable, but nothing accepted a connection on port 22. The SSH server is not running or not installed, it listens on another port, or a firewall or fail2ban rejects your IP."}}, {"@type": "Question", "name": "How do I fix \"Connection refused\" on port 22?", "acceptedAnswer": {"@type": "Answer", "text": "Test the port with nc -vz host 22. Then, via the provider's web console, check systemctl status ssh (or sshd), install openssh-server if needed, run sshd -t for config errors, check the port with ss -tlnp, and allow SSH in ufw or firewalld."}}, {"@type": "Question", "name": "What is the difference between Connection refused and Connection timed out?", "acceptedAnswer": {"@type": "Answer", "text": "Refused means the host actively said no, so the machine is up and the problem is on it (service, port, REJECT rule). Timed out means no answer came back: wrong IP, server down, or a firewall or cloud security group dropping the packets."}}, {"@type": "Question", "name": "Why does SSH say \"Connection timed out\"?", "acceptedAnswer": {"@type": "Answer", "text": "Your packets never got an answer. Check that the IP address is current, the server is running, and port 22 is allowed in the cloud provider's firewall (AWS security group, Azure NSG, Hetzner or DigitalOcean Cloud Firewall) and in ufw on the server."}}, {"@type": "Question", "name": "SSH worked before and now says Connection refused. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Most often fail2ban banned your IP after failed logins, sshd failed to start after a config change or update, or the port was changed. Try from another network, then check sudo fail2ban-client status sshd and sudo sshd -t from the web console."}}, {"@type": "Question", "name": "How do I connect to SSH on a different port?", "acceptedAnswer": {"@type": "Answer", "text": "Use ssh -p 2222 user@host, or add Port 2222 under the host in ~/.ssh/config. For scp the option is a capital -P."}}, {"@type": "Question", "name": "How do I enable SSH on Ubuntu?", "acceptedAnswer": {"@type": "Answer", "text": "Install and start the server with sudo apt install openssh-server and sudo systemctl enable --now ssh. If ufw is active, run sudo ufw allow OpenSSH. Check with systemctl status ssh."}}, {"@type": "Question", "name": "Why do I get Connection refused on my Raspberry Pi?", "acceptedAnswer": {"@type": "Answer", "text": "SSH is disabled by default on Raspberry Pi OS. Enable it in Raspberry Pi Imager when you flash the card, or with sudo raspi-config under Interface Options. Also make sure you use the Pi's current IP address."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a class="nav-contact" href="/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">English</span></summary><ul><li><a href="/guides/ssh-connection-refused/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/de/ratgeber/ssh-connection-refused/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for Serverline</p>
+    <h1>SSH &quot;Connection refused&quot; and &quot;Connection timed out&quot;: how to fix them</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Updated December 2026</time></p>
+    <div class="guide-intro"><p>&quot;ssh: connect to host example.com port 22: Connection refused&quot; means your computer reached the host, but nothing accepted the connection on that port. Either the SSH server is not installed or not running, it listens on a different port, or a firewall actively rejects you (fail2ban bans often look like this). &quot;Connection timed out&quot; means you got no answer at all: wrong IP address, the server is down, or a firewall or cloud security group silently drops the packets.</p><p>The two messages lead to different places, so this guide starts with a quick test that tells them apart, then goes through each cause with the commands to check and fix it: the SSH service, the port, ufw and firewalld, cloud firewalls, fail2ban, and home networks with a Raspberry Pi or a Mac.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/serverline/">Serverline: SSH Client &amp; SFTP</a><p>Terminal, tmux, server widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <details class="toc" open><summary>On this page</summary><ol><li><a href="#refused-timed-out-no-route-what-each-message-means">Refused, timed out, no route: what each message means</a></li><li><a href="#step-1-test-the-port-from-your-computer">Step 1: Test the port from your computer</a></li><li><a href="#step-2-is-the-ssh-server-installed-and-running">Step 2: Is the SSH server installed and running?</a></li><li><a href="#step-3-is-ssh-listening-on-the-port-you-use">Step 3: Is SSH listening on the port you use?</a></li><li><a href="#step-4-firewall-on-the-server">Step 4: Firewall on the server</a></li><li><a href="#step-5-cloud-firewalls-and-security-groups">Step 5: Cloud firewalls and security groups</a></li><li><a href="#step-6-banned-by-fail2ban">Step 6: Banned by fail2ban</a></li><li><a href="#home-network-raspberry-pi-mac-and-port-forwarding">Home network: Raspberry Pi, Mac and port forwarding</a></li><li><a href="#connection-refused-from-iphone-or-ipad">Connection refused from iPhone or iPad</a></li><li><a href="#checklist-in-order">Checklist in order</a></li></ol></details>
+    <section id="refused-timed-out-no-route-what-each-message-means"><h2>Refused, timed out, no route: what each message means</h2><p>Read the exact wording first: each message points to a different cause. If the connection itself works and only the login fails, see <a href="/guides/ssh-permission-denied-publickey/">Permission denied (publickey)</a> instead.</p><div class="table-wrap"><table><thead><tr><th>Message</th><th>What happened</th><th>Check first</th></tr></thead><tbody><tr><td><code>Connection refused</code></td><td>Host answered, but rejected the connection on that port</td><td>sshd running? Right port? fail2ban, firewall with REJECT</td></tr><tr><td><code>Connection timed out</code> (macOS: <code>Operation timed out</code>)</td><td>No answer at all</td><td>IP address, server up? Cloud security group, firewall with DROP</td></tr><tr><td><code>No route to host</code></td><td>The network says the host cannot be reached</td><td>Host off, wrong subnet, firewall rejecting with ICMP</td></tr><tr><td><code>Could not resolve hostname</code></td><td>DNS lookup failed</td><td>Typo in the host name, DNS, <code>HostName</code> in ~/.ssh/config</td></tr><tr><td><code>kex_exchange_identification: Connection closed by remote host</code></td><td>TCP connected, but the server closed it before SSH started</td><td>Too many parallel logins (MaxStartups), TCP wrappers, something else on that port</td></tr><tr><td><code>Permission denied (publickey)</code></td><td>Connection works, login was rejected</td><td>User and key; see the separate guide</td></tr></tbody></table></div></section><section id="step-1-test-the-port-from-your-computer"><h2>Step 1: Test the port from your computer</h2><p>nc (netcat) checks whether a TCP port answers, without SSH in the way. It is built into macOS and most Linux systems. The result tells you which half of this guide applies to you.</p><pre><code># from your computer: is the port open?
+nc -vz -w 5 203.0.113.10 22
+#   succeeded / open        -&gt; port reachable, look at SSH itself
+#   Connection refused      -&gt; host answers, nothing listens or a firewall rejects
+#   timed out (no answer)   -&gt; wrong IP, host down or a firewall drops packets
+
+# SSH on another port
+ssh -p 2222 deploy@203.0.113.10
+
+# details of the connection attempt
+ssh -v deploy@203.0.113.10</code></pre></section><section id="step-2-is-the-ssh-server-installed-and-running"><h2>Step 2: Is the SSH server installed and running?</h2><p>On a fresh server this is the most common cause of Connection refused. Many desktop installations of Ubuntu and Debian do not include openssh-server, and Raspberry Pi OS ships with SSH switched off. You need another way in for these commands: the web console of your hosting provider, or a keyboard and screen.</p><p>If the service fails to start, the reason is almost always a typo in /etc/ssh/sshd_config or a file under /etc/ssh/sshd_config.d/. sshd -t prints the line with the error.</p><pre><code># Debian, Ubuntu (the service is called ssh)
+sudo systemctl status ssh
+sudo apt install openssh-server        # if it is not installed
+sudo systemctl enable --now ssh
+
+# Fedora, RHEL, Rocky, Alma (the service is called sshd)
+sudo systemctl status sshd
+sudo dnf install openssh-server
+sudo systemctl enable --now sshd
+
+# service does not start? test the config and read the log
+sudo sshd -t
+sudo journalctl -u ssh -n 30 --no-pager   # or -u sshd</code></pre></section><section id="step-3-is-ssh-listening-on-the-port-you-use"><h2>Step 3: Is SSH listening on the port you use?</h2><p>If someone changed the port, port 22 refuses and you need ssh -p with the new port (or Port in your <a href="/guides/ssh-config-file/">~/.ssh/config</a>). Also check ListenAddress: sshd bound to 127.0.0.1 or a private IP only refuses connections from outside.</p><p>Ubuntu 22.10 and later start SSH through ssh.socket. A new Port in sshd_config only takes effect after systemctl daemon-reload and a restart of ssh.socket. Restarting ssh.service alone leaves the old port in place, which often looks like a refused connection on the new port.</p><pre><code># which port and address does sshd listen on?
+sudo ss -tlnp | grep -E &#x27;sshd|systemd&#x27;
+sudo sshd -T | grep -E &#x27;^(port|listenaddress) &#x27;
+
+# Ubuntu 22.10 and later use socket activation (ssh.socket).
+# After changing Port in sshd_config:
+sudo systemctl daemon-reload
+sudo systemctl restart ssh.socket</code></pre></section><section id="step-4-firewall-on-the-server"><h2>Step 4: Firewall on the server</h2><p>A firewall rule with REJECT produces Connection refused, a rule with DROP (the default policy of ufw for incoming traffic) produces a timeout. Allow SSH before you enable a firewall, and allow the new port before you change it.</p><p class="callout warn"><strong>Important</strong>run ufw allow OpenSSH before ufw enable. Enabling ufw over SSH without that rule locks you out the moment the rule set loads.</p><pre><code># ufw (Ubuntu, Debian)
+sudo ufw status verbose
+sudo ufw allow OpenSSH          # port 22
+sudo ufw allow 2222/tcp         # if SSH runs on another port
+
+# firewalld (Fedora, RHEL, Rocky, Alma)
+sudo firewall-cmd --list-all
+sudo firewall-cmd --permanent --add-service=ssh
+sudo firewall-cmd --permanent --add-port=2222/tcp
+sudo firewall-cmd --reload
+
+# plain iptables / nftables rules
+sudo iptables -L INPUT -n --line-numbers
+sudo nft list ruleset</code></pre></section><a class="guide-feature" href="/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Do it with Serverline</b><small>Terminal, tmux, server widgets</small><em>Learn more →</em></span></a><section id="step-5-cloud-firewalls-and-security-groups"><h2>Step 5: Cloud firewalls and security groups</h2><p>Cloud providers filter traffic before it reaches your server. If nc times out but the server is running, check the provider&#x27;s firewall in the web console. These rules usually drop packets, so you get Connection timed out, not refused.</p><ul><li>If you limited SSH to &quot;My IP&quot;, the rule breaks as soon as your home or mobile IP address changes.</li><li>A changed public IP after stopping and starting an instance is another classic: check the current address in the console.</li></ul><div class="table-wrap"><table><thead><tr><th>Provider</th><th>Where to allow TCP 22</th></tr></thead><tbody><tr><td>AWS EC2</td><td>Security group of the instance, inbound rule SSH (TCP 22) from your IP</td></tr><tr><td>Google Cloud</td><td>VPC firewall rule for TCP 22 (the default network has <code>default-allow-ssh</code>)</td></tr><tr><td>Azure</td><td>Network security group (NSG) of the VM or subnet</td></tr><tr><td>Oracle Cloud</td><td>Security list or network security group of the subnet, plus the firewall inside the image</td></tr><tr><td>Hetzner Cloud</td><td>Cloud Firewall attached to the server, if you created one</td></tr><tr><td>DigitalOcean</td><td>Cloud Firewall attached to the Droplet, if you created one</td></tr></tbody></table></div></section><section id="step-6-banned-by-fail2ban"><h2>Step 6: Banned by fail2ban</h2><p>If SSH worked a minute ago and now refuses, or works from your phone&#x27;s mobile data but not from home, fail2ban has probably banned your IP after several failed logins. With the usual defaults that is 5 failures within 10 minutes and a ban of 10 minutes. Depending on the ban action, a banned address sees Connection refused or a timeout.</p><p>Wait out the ban, or unban yourself from another IP or the web console. Add your static IP to ignoreip if you have one.</p><pre><code># on the server (via web console or from another IP)
+sudo fail2ban-client status sshd
+sudo fail2ban-client set sshd unbanip 198.51.100.7
+
+# never ban your own address again: /etc/fail2ban/jail.local
+[DEFAULT]
+ignoreip = 127.0.0.1/8 ::1 198.51.100.7</code></pre></section><section id="home-network-raspberry-pi-mac-and-port-forwarding"><h2>Home network: Raspberry Pi, Mac and port forwarding</h2><p>Devices at home add a few causes of their own. Our guide to <a href="/guides/raspberry-pi-ssh-iphone/">SSH into a Raspberry Pi from iPhone</a> covers the Pi setup step by step.</p><ul><li>Raspberry Pi OS: SSH is off by default. Enable it in Raspberry Pi Imager before flashing, or on the Pi with sudo raspi-config under Interface Options.</li><li>Mac: turn on Remote Login in System Settings &gt; General &gt; Sharing. Until then, port 22 refuses.</li><li>Local IP changed: routers hand out new addresses. Check the current IP in the router, or give the device a fixed address (DHCP reservation).</li><li>From outside: a 192.168.x.x address only works inside your network. Reaching it from mobile data needs a VPN such as WireGuard or Tailscale, or a port forwarding in the router. Many internet connections use carrier-grade NAT, where port forwarding is not possible at all.</li></ul></section><section id="connection-refused-from-iphone-or-ipad"><h2>Connection refused from iPhone or iPad</h2><p>The causes are the same as on a computer, plus two that are specific to the phone. First, an iOS app needs permission to reach devices in your home network. If you denied it, connections to 192.168.x.x addresses fail; turn the app on again under Settings &gt; Privacy &amp; Security &gt; Local Network. Second, on mobile data a private address from your home network is unreachable, as described above.</p><p><a class="app-mention" href="/serverline/">Serverline</a>: SSH Client &amp; SFTP lets you set the port per server and import your existing ~/.ssh/config, so a non-standard port or host name carries over. Our guide to <a href="/guides/ssh-on-iphone/">SSH on iPhone</a> explains the first connection.</p></section><section id="checklist-in-order"><h2>Checklist in order</h2><div class="table-wrap"><table><thead><tr><th>#</th><th>Check</th><th>Command or place</th></tr></thead><tbody><tr><td>1</td><td>Right IP or host name?</td><td><code>ping host</code>, provider console</td></tr><tr><td>2</td><td>Port answers?</td><td><code>nc -vz -w 5 host 22</code></td></tr><tr><td>3</td><td>sshd running?</td><td><code>systemctl status ssh</code> / <code>sshd</code></td></tr><tr><td>4</td><td>Config valid?</td><td><code>sudo sshd -t</code></td></tr><tr><td>5</td><td>Listening on that port and address?</td><td><code>sudo ss -tlnp</code>, <code>sshd -T</code></td></tr><tr><td>6</td><td>Server firewall allows it?</td><td><code>ufw status</code>, <code>firewall-cmd --list-all</code></td></tr><tr><td>7</td><td>Cloud firewall allows it?</td><td>Security group, NSG, Cloud Firewall</td></tr><tr><td>8</td><td>IP banned?</td><td><code>fail2ban-client status sshd</code></td></tr></tbody></table></div></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/serverline/">Serverline: SSH Client &amp; SFTP</a></h2>
+        <p>Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when something goes down.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/serverline/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>What does &quot;ssh: connect to host port 22: Connection refused&quot; mean?</summary><p>The host is reachable, but nothing accepted a connection on port 22. The SSH server is not running or not installed, it listens on another port, or a firewall or fail2ban rejects your IP.</p></details><details><summary>How do I fix &quot;Connection refused&quot; on port 22?</summary><p>Test the port with nc -vz host 22. Then, via the provider&#x27;s web console, check systemctl status ssh (or sshd), install openssh-server if needed, run sshd -t for config errors, check the port with ss -tlnp, and allow SSH in ufw or firewalld.</p></details><details><summary>What is the difference between Connection refused and Connection timed out?</summary><p>Refused means the host actively said no, so the machine is up and the problem is on it (service, port, REJECT rule). Timed out means no answer came back: wrong IP, server down, or a firewall or cloud security group dropping the packets.</p></details><details><summary>Why does SSH say &quot;Connection timed out&quot;?</summary><p>Your packets never got an answer. Check that the IP address is current, the server is running, and port 22 is allowed in the cloud provider&#x27;s firewall (AWS security group, Azure NSG, Hetzner or DigitalOcean Cloud Firewall) and in ufw on the server.</p></details><details><summary>SSH worked before and now says Connection refused. Why?</summary><p>Most often fail2ban banned your IP after failed logins, sshd failed to start after a config change or update, or the port was changed. Try from another network, then check sudo fail2ban-client status sshd and sudo sshd -t from the web console.</p></details><details><summary>How do I connect to SSH on a different port?</summary><p>Use ssh -p 2222 user@host, or add Port 2222 under the host in ~/.ssh/config. For scp the option is a capital -P.</p></details><details><summary>How do I enable SSH on Ubuntu?</summary><p>Install and start the server with sudo apt install openssh-server and sudo systemctl enable --now ssh. If ufw is active, run sudo ufw allow OpenSSH. Check with systemctl status ssh.</p></details><details><summary>Why do I get Connection refused on my Raspberry Pi?</summary><p>SSH is disabled by default on Raspberry Pi OS. Enable it in Raspberry Pi Imager when you flash the card, or with sudo raspi-config under Interface Options. Also make sure you use the Pi&#x27;s current IP address.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Updated December 2026</p><p>Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.</p><a class="text-link" href="/#apps">All apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/serverline/">Serverline</a>
+    <p>Terminal, tmux, server widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/ssh-permission-denied-publickey/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to fix SSH &quot;Permission denied (publickey)&quot;</h3>
+  <p>Fix &quot;Permission denied (publickey)&quot; in SSH: wrong user, key not in authorized_keys, file permissions, wrong key offered, ssh -v debugging, sshd config.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-broken-pipe/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH &quot;Broken pipe&quot; and timeouts: how to fix them</h3>
+  <p>Fix &quot;client_loop: send disconnect: Broken pipe&quot; and SSH timeouts: ServerAliveInterval, ClientAliveInterval, NAT, mobile networks, sleep, tmux, mosh.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/secure-ssh-server/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to secure an SSH server: a hardening checklist</h3>
+  <p>SSH hardening checklist: key-only login, no root login, AllowUsers, ufw, fail2ban for SSH, automatic updates and sshd -t checks, in a safe order.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to SSH from your iPhone or iPad</h3>
+  <p>How to SSH from iPhone or iPad: pick an SSH client, enter host, user and port, check the host key, log in with a key and keep sessions alive with tmux.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Write & code</h3><ul><li><a href="/code-editor/">Code Editor</a></li><li><a href="/python-editor/">Pylet</a></li><li><a href="/dbeditor/">DB Editor</a></li><li><a href="/serverline/">Serverline</a></li><li><a href="/latex-editor/">Texlet</a></li><li><a href="/markdown-editor/">Markdown Editor and Viewer</a></li><li><a href="/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Play & learn</h3><ul><li><a href="https://yarnspace.app/">YarnSpace</a></li><li><a href="/cardfox/">Cardfox</a></li><li><a href="/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Money & business</h3><ul><li><a href="/adnumbers/">AdNumbers</a></li><li><a href="/connect-insights/">Connect Insights</a></li><li><a href="/ranktutor/">RankTutor</a></li><li><a href="/netora/">Netora</a></li><li><a href="/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Health & fitness</h3><ul><li><a href="/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Everyday calculators</h3><ul><li><a href="/finance-tracker/">Finance Tracker</a></li><li><a href="/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/mwst-rechner/">VAT Calculator</a></li><li><a href="/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/guides/">Guides</a></li><li><a href="/#contact">Contact</a></li><li><a href="/imprint/">Imprint</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Language"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

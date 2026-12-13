@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Serverline: SSH Client &amp; SFTP – JL Apps</title>
+<meta name="description" content="Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when…">
+<meta name="keywords" content="shell,linux,devops,sysadmin,console,docker,monitor,vps,htop,keys,raspberry,pi,remote,ubuntu,bash">
+<link rel="canonical" href="https://jlauapps.com/serverline/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/serverline/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/serverline/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/serverline/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/serverline/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/serverline/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/serverline/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Serverline: SSH Client &amp; SFTP – JL Apps">
+<meta property="og:description" content="Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when…">
+<meta property="og:url" content="https://jlauapps.com/serverline/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/app-en-serverline.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Serverline", "alternateName": "Serverline: SSH Client & SFTP", "description": "Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when…", "applicationCategory": "DeveloperApplication", "operatingSystem": "iOS, iPadOS, macOS", "url": "https://jlauapps.com/serverline/", "downloadUrl": "https://apps.apple.com/us/app/id6845231191", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "screenshot": ["https://jlauapps.com/assets/apps/serverline/en-1.jpg", "https://jlauapps.com/assets/apps/serverline/en-2.jpg", "https://jlauapps.com/assets/apps/serverline/en-3.jpg", "https://jlauapps.com/assets/apps/serverline/en-4.jpg", "https://jlauapps.com/assets/apps/serverline/en-5.jpg", "https://jlauapps.com/assets/apps/serverline/en-6.jpg"], "inLanguage": "en", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Serverline free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Serverline is free to download and needs no account. The free version covers up to 3 servers with the full terminal, SSH keys, two-factor login and command history. Serverline Pro, a monthly or yearly subscription with a 7-day free trial, adds unlimited servers, tmux resume, SFTP and the editor, widgets and alerts, Live Activities, jump hosts, port forwarding, snippets and iCloud sync."}}, {"@type": "Question", "name": "Does Serverline keep my SSH session when I switch apps?", "acceptedAnswer": {"@type": "Answer", "text": "iOS closes network connections of apps in the background. Serverline reconnects automatically, and with tmux you continue exactly where you left off, even in the middle of a running command. Long commands keep running in tmux and report their exit code when they finish."}}, {"@type": "Question", "name": "Which SSH keys does Serverline support?", "acceptedAnswer": {"@type": "Answer", "text": "You can create or import Ed25519, ECDSA and RSA keys, and create keys in the Secure Enclave that never leave the device. Passwords and keys are stored only in the Keychain, optionally protected with Face ID."}}, {"@type": "Question", "name": "Can I use my existing ~/.ssh/config?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Serverline imports your ~/.ssh/config, so your hosts, users, ports and jump hosts are set up in seconds. You can sort servers into folders and sync them through iCloud."}}]}</script>
+</head>
+<body class="app" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a class="nav-contact" href="/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">English</span></summary><ul><li><a href="/serverline/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/de/serverline/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/serverline/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/serverline/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/serverline/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main>
+  <section class="hero app-hero">
+    <div class="hero-text">
+      <div class="app-id">
+        <img class="hero-icon" src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72">
+        <p class="kicker">Developer tools</p>
+      </div>
+      <h1>Serverline: SSH Client &amp; SFTP</h1>
+      <p class="lead strong">Terminal, tmux, server widgets</p>
+      <p>Serverline is a native SSH client for iPhone, iPad and Mac. Connect to your Linux servers, Raspberry Pis and VPS, edit files over SFTP and keep an eye on CPU, memory and disk with widgets. Made for developers, admins and homelab fans.</p>
+      <div class="actions">
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        
+        
+      </div>
+      <div class="chips" aria-label="for"><span class="chip">iPhone</span><span class="chip">iPad</span><span class="chip">Mac</span><span class="chip">Free</span></div>
+    </div>
+    <div class="phone fan devices"><div class="iphone left"><picture><source srcset="/assets/apps/serverline/hero-en-terminal.webp" type="image/webp"><img src="/assets/apps/serverline/hero-en-terminal.jpg" alt="Serverline: SSH Client &amp; SFTP – screenshot 2" width="644" height="1400"></picture><span class="side"></span></div><div class="iphone middle"><picture><source srcset="/assets/apps/serverline/hero-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/hero-en-home.jpg" alt="Serverline: SSH Client &amp; SFTP – screenshot 1" width="644" height="1400"></picture><span class="side"></span></div><div class="iphone right"><picture><source srcset="/assets/apps/serverline/hero-en-status.webp" type="image/webp"><img src="/assets/apps/serverline/hero-en-status.jpg" alt="Serverline: SSH Client &amp; SFTP – screenshot 3" width="644" height="1400"></picture><span class="side"></span></div></div>
+  </section>
+
+  
+
+  <section class="devices-section"><h2>Also on iPad and Mac</h2><div class="device-stage"><div class="mac"><div class="screen"><div class="wallpaper"><picture><source srcset="/assets/apps/serverline/mac-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/mac-en-home.png" alt="Serverline on a Mac" loading="lazy" width="1600" height="1000"></picture></div></div><div class="base"></div></div><div class="ipad"><picture><source srcset="/assets/apps/serverline/ipad-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/ipad-en-home.jpg" alt="Serverline on iPad" loading="lazy" width="1400" height="1050"></picture></div><div class="iphone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline on iPhone" loading="lazy" width="600" height="1304"></picture><span class="side"></span></div></div></section>
+
+  <section class="features">
+    <h2>Features</h2>
+    <div class="feature-rows"><article class="feature feature-row"><div class="feature-text"><h3>A REAL TERMINAL</h3><div class="feature-body"><ul class=""><li>Full color: htop, vim, nano and tmux work just like on your computer</li><li>Key bar with Esc, Ctrl, Tab and arrow keys, plus full hardware keyboard support</li><li>Multiple sessions in tabs, side by side or in separate windows on iPad and Mac</li><li>13 color themes, pinch to change the font size</li><li>Command history per server and snippets with placeholders</li></ul></div></div><div class="feature-device"><div class="iphone"><picture><source srcset="/assets/apps/serverline/screen-en-terminal.webp" type="image/webp"><img src="/assets/apps/serverline/screen-en-terminal.jpg" alt="Serverline – A Real Terminal" loading="lazy" width="700" height="1521"></picture><span class="side"></span></div></div></article><article class="feature feature-row"><div class="feature-text"><h3>SESSIONS THAT KEEP RUNNING</h3><div class="feature-body"><p>iOS drops connections in the background. Serverline reconnects automatically, and with tmux you continue exactly where you left off, even in the middle of a running command. Long commands like deployments or backups keep running in tmux and show their runtime and latest output as a Live Activity on the Lock Screen. When the command finishes, you get a notification with its exit code.</p></div></div><div class="feature-device"><div class="iphone"><picture><source srcset="/assets/apps/serverline/screen-en-jobs.webp" type="image/webp"><img src="/assets/apps/serverline/screen-en-jobs.jpg" alt="Serverline – Sessions That Keep Running" loading="lazy" width="700" height="1521"></picture><span class="side"></span></div></div></article><article class="feature feature-row"><div class="feature-text"><h3>SERVER MONITORING</h3><div class="feature-body"><ul class=""><li>Home Screen widgets with CPU, memory, disk and status</li><li>Watch systemd services and Docker containers</li><li>Custom metrics from read-only commands</li><li>Alerts when a server goes down, a disk fills up or a service stops</li><li>History of the last 30 days, and the menu bar on the Mac</li></ul></div></div><div class="feature-device"><div class="iphone"><picture><source srcset="/assets/apps/serverline/screen-en-status.webp" type="image/webp"><img src="/assets/apps/serverline/screen-en-status.jpg" alt="Serverline – Server Monitoring" loading="lazy" width="700" height="1521"></picture><span class="side"></span></div></div></article><article class="feature feature-row"><div class="feature-text"><h3>FILES OVER SFTP</h3><div class="feature-body"><p>Browse folders, upload and download files, change permissions and edit configs right on the server, with syntax highlighting for YAML, Nginx, shell, Python and more. Send files from other apps straight to your server with the share sheet.</p></div></div><div class="feature-device"><div class="iphone"><picture><source srcset="/assets/apps/serverline/screen-en-editor.webp" type="image/webp"><img src="/assets/apps/serverline/screen-en-editor.jpg" alt="Serverline – Files Over Sftp" loading="lazy" width="700" height="1521"></picture><span class="side"></span></div></div></article><article class="feature feature-row"><div class="feature-text"><h3>SECURE BY DESIGN</h3><div class="feature-body"><ul class=""><li>Generate or import Ed25519, ECDSA and RSA keys</li><li>Secure Enclave keys that can never leave your device</li><li>Passwords and keys stay in the Keychain, optionally behind Face ID</li><li>Two-factor login (keyboard-interactive)</li><li>Host key verification with a clear warning when a key changes</li><li>Modern ciphers only, no outdated SHA-1 or CBC</li><li>Jump hosts and port forwarding for servers behind a bastion host</li><li>Production servers clearly marked in red</li></ul></div></div><div class="feature-device"><div class="iphone"><picture><source srcset="/assets/apps/serverline/screen-en-keys.webp" type="image/webp"><img src="/assets/apps/serverline/screen-en-keys.jpg" alt="Serverline – Secure By Design" loading="lazy" width="700" height="1521"></picture><span class="side"></span></div></div></article><article class="feature feature-row"><div class="feature-text"><h3>SET UP IN SECONDS</h3><div class="feature-body"><p>Import your ~/.ssh/config, sort servers into folders and sync them through your iCloud if you like.</p></div></div><div class="feature-device"><div class="iphone"><picture><source srcset="/assets/apps/serverline/screen-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/screen-en-home.jpg" alt="Serverline – Set Up In Seconds" loading="lazy" width="700" height="1521"></picture><span class="side"></span></div></div></article></div>
+    <div class="feature-grid"><article class="feature span-3"><h3>PRIVACY</h3><div class="feature-body"><p>No account needed. Your servers, commands and files only travel between the app and your server. The app collects anonymous usage statistics only, never content.</p><p>Serverline is built by an independent developer. If you enjoy it, a rating means a lot!</p></div></article></div>
+  </section>
+
+  <section class="cta">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="72" height="72" loading="lazy">
+    <h2>Get Serverline</h2>
+    <p>Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when something goes down.</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <p class="fine">Free · In-app purchases</p>
+  </section>
+
+  <section class="pro-offer"><article class="pro-card"><div class="pro-head"><span class="pro-badge">PRO</span><h3>FREE AND PRO</h3></div><p>Free: up to 3 servers, the full terminal, keys, two-factor login and history.</p><p>Serverline Pro unlocks unlimited servers, tmux resume, SFTP and the editor, widgets and alerts, Live Activities, jump hosts, port forwarding, snippets, all themes and iCloud sync. Monthly, or yearly with a 7-day free trial.</p></article></section>
+
+  <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>Is Serverline free?</summary><p>Yes. Serverline is free to download and needs no account. The free version covers up to 3 servers with the full terminal, SSH keys, two-factor login and command history. Serverline Pro, a monthly or yearly subscription with a 7-day free trial, adds unlimited servers, tmux resume, SFTP and the editor, widgets and alerts, Live Activities, jump hosts, port forwarding, snippets and iCloud sync.</p></details><details><summary>Does Serverline keep my SSH session when I switch apps?</summary><p>iOS closes network connections of apps in the background. Serverline reconnects automatically, and with tmux you continue exactly where you left off, even in the middle of a running command. Long commands keep running in tmux and report their exit code when they finish.</p></details><details><summary>Which SSH keys does Serverline support?</summary><p>You can create or import Ed25519, ECDSA and RSA keys, and create keys in the Secure Enclave that never leave the device. Passwords and keys are stored only in the Keychain, optionally protected with Face ID.</p></details><details><summary>Can I use my existing ~/.ssh/config?</summary><p>Yes. Serverline imports your ~/.ssh/config, so your hosts, users, ports and jump hosts are set up in seconds. You can sort servers into folders and sync them through iCloud.</p></details></div></section>
+  <section class="guides-block"><h2>Guides for Serverline</h2><div class="guide-grid"><a class="guide-card" href="/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to SSH from your iPhone or iPad</h3>
+  <p>How to SSH from iPhone or iPad: pick an SSH client, enter host, user and port, check the host key, log in with a key and keep sessions alive with tmux.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/best-ssh-client-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>The best SSH clients for iPhone and iPad compared</h3>
+  <p>The best SSH apps for iPhone and iPad compared: Termius, Blink Shell, Prompt 3, ShellFish, WebSSH, Serverline and free shells. Sync, mosh, SFTP, pricing.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/termius-alternative/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Termius alternatives for iPhone, iPad and Mac</h3>
+  <p>Looking for a Termius alternative? SSH apps for iPhone and iPad without an account, with iCloud sync or a one-time purchase, plus free options, compared.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-key-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH key on iPhone and iPad: create it, add it to your server, turn off passwords</h3>
+  <p>Generate an SSH key on iPhone or iPad (Ed25519 or Secure Enclave), add it to authorized_keys with the right permissions, then turn off password login.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/tmux-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>tmux cheat sheet: sessions, windows, panes and shortcuts</h3>
+  <p>tmux cheat sheet with every important command and shortcut: sessions, windows, panes, copy mode, scrollback and a small ~/.tmux.conf. Copyable tables.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/raspberry-pi-ssh-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Raspberry Pi SSH from iPhone and iPad: step by step</h3>
+  <p>Connect to a Raspberry Pi via SSH from iPhone or iPad: enable SSH, find the Pi&#x27;s IP or raspberrypi.local, use keys and reach it safely from outside.</p>
+  <span class="more-link">Read guide →</span>
+</a></div><p class="more-all"><a class="more-link" href="/guides/#serverline">All guides →</a></p></section>
+
+  <section class="group more"><h2>More apps</h2><div class="grid"><a class="app-card has-peek" href="/code-editor/" style="--accent:#fb6b3c">
+  <div class="peek" aria-hidden="true"><div class="iphone"><picture><source srcset="/assets/apps/code-editor/card-en-home.webp" type="image/webp"><img src="/assets/apps/code-editor/card-en-home.jpg" alt="" loading="lazy" width="600" height="1304"></picture><span class="side"></span></div></div>
+  <img class="app-icon" src="/assets/apps/code-editor/icon.webp" alt="Code Editor app icon" width="88" height="88" loading="lazy">
+  <div>
+    <span class="genre">Developer tools</span>
+    <h3>Code Editor</h3>
+    <p class="subtitle">Websites &amp; Scripts on the Go</p>
+    <p class="blurb">New: Code Editor AI writes and changes code with you, right in your projects. Plus a live preview, a console, offline Python and 20+ languages.</p>
+    <span class="more-link">Learn more →</span>
+  </div>
+</a><a class="app-card has-peek" href="/python-editor/" style="--accent:#4f8cff">
+  <div class="peek" aria-hidden="true"><div class="iphone"><picture><source srcset="/assets/apps/python-editor/card-en-editor.webp" type="image/webp"><img src="/assets/apps/python-editor/card-en-editor.jpg" alt="" loading="lazy" width="600" height="1304"></picture><span class="side"></span></div></div>
+  <img class="app-icon" src="/assets/apps/python-editor/icon.webp" alt="Pylet app icon" width="88" height="88" loading="lazy">
+  <div>
+    <span class="genre">Developer tools</span>
+    <h3>Pylet</h3>
+    <p class="subtitle">Notebooks, Offline Code &amp; AI</p>
+    <p class="blurb">New: Pylet AI explains errors and fixes your code, plus Git and GitHub. Python 3 offline with numpy, matplotlib, turtle graphics and Jupyter notebooks.</p>
+    <span class="more-link">Learn more →</span>
+  </div>
+</a><a class="app-card has-peek" href="/dbeditor/" style="--accent:#3b82f6">
+  <div class="peek" aria-hidden="true"><div class="iphone"><picture><source srcset="/assets/apps/dbeditor/card-en-home.webp" type="image/webp"><img src="/assets/apps/dbeditor/card-en-home.jpg" alt="" loading="lazy" width="600" height="1304"></picture><span class="side"></span></div></div>
+  <img class="app-icon" src="/assets/apps/dbeditor/icon.webp" alt="DB Editor app icon" width="88" height="88" loading="lazy">
+  <div>
+    <span class="genre">Developer tools</span>
+    <h3>DB Editor</h3>
+    <p class="subtitle">PostgreSQL, MySQL &amp; SQLite</p>
+    <p class="blurb">Your databases in your pocket: browse and edit tables, run SQL, see ER diagrams, charts and widgets. Works with Supabase, Neon, AWS RDS and more.</p>
+    <span class="more-link">Learn more →</span>
+  </div>
+</a></div>
+    <p class="more-all"><a class="more-link" href="/#apps">Apps →</a></p></section>
+</main>
+<a class="guide-bar app-bar" href="https://apps.apple.com/us/app/id6845231191" rel="noopener" aria-hidden="true" tabindex="-1">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Write & code</h3><ul><li><a href="/code-editor/">Code Editor</a></li><li><a href="/python-editor/">Pylet</a></li><li><a href="/dbeditor/">DB Editor</a></li><li><a href="/serverline/">Serverline</a></li><li><a href="/latex-editor/">Texlet</a></li><li><a href="/markdown-editor/">Markdown Editor and Viewer</a></li><li><a href="/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Play & learn</h3><ul><li><a href="https://yarnspace.app/">YarnSpace</a></li><li><a href="/cardfox/">Cardfox</a></li><li><a href="/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Money & business</h3><ul><li><a href="/adnumbers/">AdNumbers</a></li><li><a href="/connect-insights/">Connect Insights</a></li><li><a href="/ranktutor/">RankTutor</a></li><li><a href="/netora/">Netora</a></li><li><a href="/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Health & fitness</h3><ul><li><a href="/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Everyday calculators</h3><ul><li><a href="/finance-tracker/">Finance Tracker</a></li><li><a href="/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/mwst-rechner/">VAT Calculator</a></li><li><a href="/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/guides/">Guides</a></li><li><a href="/#contact">Contact</a></li><li><a href="/imprint/">Imprint</a></li><li><a href="/ssh-editor/privacy/">Privacy Policy</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Language"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

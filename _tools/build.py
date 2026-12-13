@@ -193,7 +193,7 @@ def parse_description(text):
 def nice_title(title, lang):
     """UPPERCASE store headings → readable headings (keeps brand words)."""
     words = title.split()
-    keep = {"AI", "KI", "PRO", "LIVE", "PDF", "PNG", "HTML", "CSS", "JS", "CSV", "ETF", "FSRS", "API", "IOS", "IPAD", "MAC"}
+    keep = {"AI", "KI", "PRO", "LIVE", "PDF", "PNG", "HTML", "CSS", "JS", "CSV", "ETF", "FSRS", "API", "IOS", "IPAD", "MAC", "SFTP", "SSH", "CPU", "RAM"}
     out = []
     for i, word in enumerate(words):
         bare = re.sub(r"[^A-Za-zÄÖÜ]", "", word.upper())
@@ -234,10 +234,16 @@ AD_PHRASES = [
 ]
 
 
+AD_SENTENCE = re.compile(r"\b(ads|ad-free|AdMob|Werbung|werbefrei|anuncios|publicités?)\b|広告", re.I)
+
+
 def without_ads(text):
     for pattern, repl in AD_PHRASES:
         text = re.sub(pattern, repl, text)
-    return text
+    # Whole sentences about ads ("The free version shows ads, Pro is ad-free.") are dropped.
+    sentences = re.split(r"(?<=[.!?。])\s*", text)
+    kept = [x for x in sentences if not AD_SENTENCE.search(x)]
+    return " ".join(x for x in kept if x).replace("。 ", "。") if len(kept) != len(sentences) else text
 
 
 def strip_ads(intro, sections):

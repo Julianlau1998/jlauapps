@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keep a Process Running After SSH Disconnect: 5 Ways</title>
+<meta name="description" content="Keep a command running after you log out of SSH: tmux, screen, nohup, disown and systemd-run compared, with copyable commands for Linux servers.">
+<link rel="canonical" href="https://jlauapps.com/guides/run-command-after-logout/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/run-command-after-logout/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/befehl-nach-logout-weiterlaufen/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/run-command-after-logout/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Keep a Process Running After SSH Disconnect: 5 Ways">
+<meta property="og:description" content="Keep a command running after you log out of SSH: tmux, screen, nohup, disown and systemd-run compared, with copyable commands for Linux servers.">
+<meta property="og:url" content="https://jlauapps.com/guides/run-command-after-logout/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-run-command-after-logout.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to keep a command running after SSH disconnects", "description": "Keep a command running after you log out of SSH: tmux, screen, nohup, disown and systemd-run compared, with copyable commands for Linux servers.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/guides/run-command-after-logout/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to keep a command running after SSH disconnects", "item": "https://jlauapps.com/guides/run-command-after-logout/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I keep a process running after an SSH disconnect?", "acceptedAnswer": {"@type": "Answer", "text": "Run it inside tmux or screen: start tmux new -s job, run the command, detach with Ctrl-b d and log out. Reattach later with tmux attach -t job. Alternatively start it with nohup cmd > log 2>&1 & if you only need a log file."}}, {"@type": "Question", "name": "How do I run a command in the background in Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Append & to the command, for example ./script.sh &. That gives you your prompt back, but the job still ends when the SSH connection drops. To keep it running after logout, combine it with nohup (nohup ./script.sh > script.log 2>&1 &) or use tmux."}}, {"@type": "Question", "name": "What does \"nohup: ignoring input and appending output to 'nohup.out'\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is an information message, not an error. nohup tells you that the command's output goes to the file nohup.out in the current directory because you did not redirect it. Use nohup cmd > mylog.log 2>&1 & to choose the file and silence the message."}}, {"@type": "Question", "name": "Is tmux better than nohup?", "acceptedAnswer": {"@type": "Answer", "text": "For interactive or long work, yes: with tmux you can reattach, see the live output and type into the program. nohup is simpler for a script that only has to run to the end and write a log, but you cannot get back to it."}}, {"@type": "Question", "name": "How do I keep a command running that I already started?", "acceptedAnswer": {"@type": "Answer", "text": "Press Ctrl-Z to pause it, type bg to continue it in the background, then disown -h %1 so the shell does not send it SIGHUP when you log out. It works best for commands with little output, because the terminal they write to disappears."}}, {"@type": "Question", "name": "How do I check if my nohup job is still running?", "acceptedAnswer": {"@type": "Answer", "text": "Use pgrep -af with part of the command name, or ps -p with the process ID that echo $! printed right after starting it. tail -f on the log file shows its progress."}}, {"@type": "Question", "name": "Does a tmux session survive a server reboot?", "acceptedAnswer": {"@type": "Answer", "text": "No. tmux sessions live in memory and end when the server restarts. For things that must run again after a reboot, use a systemd service or an @reboot cron job."}}, {"@type": "Question", "name": "Why is my tmux session gone after I log out?", "acceptedAnswer": {"@type": "Answer", "text": "Most likely systemd-logind is set to KillUserProcesses=yes, which ends all processes of a session at logout. Set it to no, or start tmux with loginctl enable-linger and systemd-run --scope --user tmux new -s main."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a class="nav-contact" href="/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">English</span></summary><ul><li><a href="/guides/run-command-after-logout/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/de/ratgeber/befehl-nach-logout-weiterlaufen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for Serverline</p>
+    <h1>How to keep a command running after SSH disconnects</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Updated December 2026</time></p>
+    <div class="guide-intro"><p>Start the command inside tmux (`tmux new -s job`, run the command, press Ctrl-b then d) and it keeps running on the server when your SSH connection closes. Later you reconnect and run `tmux attach -t job` to see the live output. If you only need it to run and write a log, `nohup ./script.sh &gt; script.log 2&gt;&amp;1 &amp;` works too, and for a command that is already running, press Ctrl-Z, then type `bg` and `disown -h %1`.</p><p>This guide compares all common ways (tmux, screen, nohup, disown and systemd-run), explains why commands die when SSH drops, and covers the cases where even tmux gets killed.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/serverline/">Serverline: SSH Client &amp; SFTP</a><p>Terminal, tmux, server widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <details class="toc" open><summary>On this page</summary><ol><li><a href="#which-method-should-you-use">Which method should you use?</a></li><li><a href="#why-does-a-command-stop-when-ssh-disconnects">Why does a command stop when SSH disconnects?</a></li><li><a href="#tmux-the-reliable-way">tmux: the reliable way</a></li><li><a href="#screen-the-older-alternative">screen: the older alternative</a></li><li><a href="#nohup-and-run-a-command-in-the-background-with-a-log">nohup and &amp;: run a command in the background with a log</a></li><li><a href="#already-started-it-ctrl-z-bg-and-disown">Already started it? Ctrl-Z, bg and disown</a></li><li><a href="#systemd-run-background-jobs-with-logs-and-exit-codes">systemd-run: background jobs with logs and exit codes</a></li><li><a href="#when-even-tmux-gets-killed-at-logout">When even tmux gets killed at logout</a></li><li><a href="#commands-that-must-run-all-the-time-or-after-a-reboot">Commands that must run all the time or after a reboot</a></li><li><a href="#keeping-commands-running-when-you-ssh-from-an-iphone">Keeping commands running when you SSH from an iPhone</a></li></ol></details>
+    <section id="which-method-should-you-use"><h2>Which method should you use?</h2><p>For most people the answer is tmux: you can come back to the command, watch its output and type into it. The other methods are for scripts that only need a log file, for rescuing a job you already started, or for jobs that systemd should supervise.</p><div class="table-wrap"><table><thead><tr><th>Method</th><th>See live output later</th><th>For an already running command</th><th>Survives a reboot</th><th>Best for</th></tr></thead><tbody><tr><td><code>tmux</code></td><td>Yes, <code>tmux attach</code></td><td>No</td><td>No</td><td>Long interactive work: upgrades, builds, migrations</td></tr><tr><td><code>screen</code></td><td>Yes, <code>screen -r</code></td><td>No</td><td>No</td><td>Same as tmux, on servers where screen is installed</td></tr><tr><td><code>nohup cmd &amp;</code></td><td>No, read the log file</td><td>No</td><td>No</td><td>One-off scripts that write a log</td></tr><tr><td>Ctrl-Z, <code>bg</code>, <code>disown -h</code></td><td>No</td><td>Yes</td><td>No</td><td>Rescuing a job you forgot to start in tmux</td></tr><tr><td><code>systemd-run</code></td><td>Via <code>journalctl -u</code></td><td>No</td><td>No</td><td>Jobs with clean logs, status and exit code</td></tr><tr><td>systemd service or <code>@reboot</code> cron</td><td>Via logs</td><td>No</td><td>Yes</td><td>Things that must always run</td></tr></tbody></table></div></section><section id="why-does-a-command-stop-when-ssh-disconnects"><h2>Why does a command stop when SSH disconnects?</h2><p>When the connection closes, the server side of the terminal goes away and the shell receives SIGHUP (hang up). An interactive bash then sends SIGHUP to all its jobs, running or stopped, and the default action of SIGHUP is to end the process. A program that survives the signal can still crash later when it tries to write to the terminal that no longer exists.</p><p>So there are two ways out: run the command in a terminal that does not belong to your SSH session (tmux, screen), or detach it from the terminal completely, ignore SIGHUP and send its output to a file (nohup, disown, systemd-run).</p><p class="callout note"><strong>Note</strong>Typing `exit` behaves differently from a dropped connection. By default bash does not send SIGHUP to background jobs on a normal exit (the shell option huponexit is off), so a job started with `&amp;` sometimes survives `exit` but not a lost Wi-Fi connection. Do not rely on that.</p></section><section id="tmux-the-reliable-way"><h2>tmux: the reliable way</h2><p>tmux runs a terminal session on the server that lives on without you. Start a named session, run your command, detach with Ctrl-b and then d, and log out. The command keeps running even if the connection drops without warning, because tmux, not your SSH session, owns the terminal.</p><p>Add `; echo &quot;exit code: $?&quot;` after the command, and when you come back you can see at a glance whether it succeeded. All shortcuts are in our <a href="/guides/tmux-cheat-sheet/">tmux cheat sheet</a>.</p><pre><code>sudo apt install tmux          # Debian, Ubuntu (dnf install tmux on Fedora/RHEL)
+
+tmux new -s upgrade            # new session called upgrade
+sudo apt full-upgrade; echo &quot;exit code: $?&quot;
+# press Ctrl-b, then d to detach, then log out
+
+# later, after reconnecting:
+tmux ls                        # list sessions
+tmux attach -t upgrade         # back to the live output
+
+# start a script in a detached session right away
+tmux new -d -s backup &#x27;./backup.sh &gt; backup.log 2&gt;&amp;1&#x27;</code></pre></section><section id="screen-the-older-alternative"><h2>screen: the older alternative</h2><p>GNU screen does the same job and is still preinstalled on some systems. The prefix key is Ctrl-a instead of Ctrl-b.</p><pre><code>screen -S backup               # new session called backup
+./backup.sh
+# press Ctrl-a, then d to detach
+
+screen -ls                     # list sessions
+screen -r backup               # reattach
+screen -dmS backup ./backup.sh # start detached right away</code></pre></section><section id="nohup-and-run-a-command-in-the-background-with-a-log"><h2>nohup and &amp;: run a command in the background with a log</h2><p>`nohup` starts a command that ignores SIGHUP, and `&amp;` puts it in the background so you get your prompt back. If you do not redirect the output yourself, nohup writes it to nohup.out in the current directory (or ~/nohup.out if that is not writable) and prints the message `nohup: ignoring input and appending output to &#x27;nohup.out&#x27;`. That message is normal, not an error.</p><p>Redirect the output to a named log file, note the process ID, and you can log out. You cannot reattach to the process later, but you can follow the log and check whether it is still running.</p><pre><code>nohup ./backup.sh &gt; backup.log 2&gt;&amp;1 &amp;
+echo $!                        # process ID of the job
+
+tail -f backup.log             # follow the output (Ctrl-C stops tail, not the job)
+pgrep -af backup.sh            # still running?
+kill &lt;PID&gt;                     # stop it</code></pre><ul><li>`nohup` without `&amp;` blocks your terminal until the command ends. Use both.</li><li>`2&gt;&amp;1` sends errors to the same log. Without it you miss the most important lines.</li><li>A command that waits for keyboard input will not work under nohup, because its input is redirected away. Use tmux for anything interactive.</li></ul></section><a class="guide-feature" href="/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Do it with Serverline</b><small>Terminal, tmux, server widgets</small><em>Learn more →</em></span></a><section id="already-started-it-ctrl-z-bg-and-disown"><h2>Already started it? Ctrl-Z, bg and disown</h2><p>You started a long command in a plain SSH session and only then remembered tmux. Pause it with Ctrl-Z, continue it in the background with `bg`, then tell bash not to send it SIGHUP with `disown -h`. After that you can log out.</p><p>The catch: the job still writes to your terminal. When the terminal is gone, a program that writes a lot of output can fail with an I/O error. It works well for quiet commands such as a large `cp`, `rsync -q` or a database import, less so for chatty ones.</p><pre><code># command is running in the foreground
+# press Ctrl-Z to pause it
+bg                             # continue in the background
+jobs                           # shows [1]+ Running ...
+disown -h %1                   # do not send SIGHUP to job 1
+# now it is safe to log out</code></pre><ul><li>`disown -h %1` keeps the job in the job list but protects it from SIGHUP. Plain `disown %1` removes it from the list completely, so `jobs` and `fg` no longer see it.</li><li>To pull a running process into tmux after all, the tool reptyr can move it to a new terminal (`sudo apt install reptyr`, then `reptyr &lt;PID&gt;` inside tmux). On Ubuntu you may need sudo for that, because the kernel restricts attaching to other processes by default.</li></ul></section><section id="systemd-run-background-jobs-with-logs-and-exit-codes"><h2>systemd-run: background jobs with logs and exit codes</h2><p>On any server with systemd you can start a command as a temporary service. It runs completely outside your login session, its output goes to the journal, and `systemctl status` shows whether it is still running and with which exit code it ended.</p><p>Without root, use `--user`. Your user&#x27;s service manager normally stops when your last session ends, so turn on lingering once with `loginctl enable-linger`, otherwise the job is stopped at logout. More on units and the journal is in the <a href="/guides/systemctl-cheat-sheet/">systemctl cheat sheet</a>.</p><pre><code># as a system service (root)
+sudo systemd-run --unit=backup /usr/local/bin/backup.sh
+systemctl status backup
+journalctl -u backup -f
+
+# as your own user
+loginctl enable-linger
+systemd-run --user --unit=build make -C ~/project
+journalctl --user -u build -f</code></pre></section><section id="when-even-tmux-gets-killed-at-logout"><h2>When even tmux gets killed at logout</h2><p>systemd-logind has a setting KillUserProcesses in /etc/systemd/logind.conf. When it is set to yes, logging out ends every process in your session, tmux and screen included. Debian and Ubuntu ship with `no`, but some distributions and hardened images turn it on.</p><p>If your tmux sessions vanish after logout, check the setting. Either an admin sets it back to `no`, or you start tmux outside your session scope as a user unit, with lingering turned on so your user&#x27;s service manager keeps running.</p><pre><code>grep -i KillUserProcesses /etc/systemd/logind.conf /etc/systemd/logind.conf.d/*.conf 2&gt;/dev/null
+
+loginctl enable-linger
+systemd-run --scope --user tmux new -s main</code></pre></section><section id="commands-that-must-run-all-the-time-or-after-a-reboot"><h2>Commands that must run all the time or after a reboot</h2><p>None of the methods above survive a reboot. For a service that should always run, write a systemd unit with `Restart=on-failure` and enable it with `systemctl enable --now`. For a script that should run on a schedule or once at boot, use cron, for example an `@reboot` line. Our <a href="/guides/crontab-examples/">crontab examples</a> show both.</p></section><section id="keeping-commands-running-when-you-ssh-from-an-iphone"><h2>Keeping commands running when you SSH from an iPhone</h2><p>On a phone the problem is bigger than on a laptop: iOS pauses apps in the background, so switching apps or locking the screen drops the SSH connection within moments. Anything long belongs in tmux. If your connection drops often for other reasons too, see <a href="/guides/ssh-broken-pipe/">SSH broken pipe and timeouts</a>.</p><p><a class="app-mention" href="/serverline/">Serverline</a>: SSH Client &amp; SFTP for iPhone, iPad and Mac reconnects automatically after iOS drops the connection. With Serverline Pro it resumes your tmux session on its own, and long commands such as deployments or backups that run in tmux show their runtime and latest output as a Live Activity on the Lock Screen. When the command finishes, you get a notification with its exit code.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/serverline/">Serverline: SSH Client &amp; SFTP</a></h2>
+        <p>Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when something goes down.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/serverline/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>How do I keep a process running after an SSH disconnect?</summary><p>Run it inside tmux or screen: start tmux new -s job, run the command, detach with Ctrl-b d and log out. Reattach later with tmux attach -t job. Alternatively start it with nohup cmd &gt; log 2&gt;&amp;1 &amp; if you only need a log file.</p></details><details><summary>How do I run a command in the background in Linux?</summary><p>Append &amp; to the command, for example ./script.sh &amp;. That gives you your prompt back, but the job still ends when the SSH connection drops. To keep it running after logout, combine it with nohup (nohup ./script.sh &gt; script.log 2&gt;&amp;1 &amp;) or use tmux.</p></details><details><summary>What does &quot;nohup: ignoring input and appending output to &#x27;nohup.out&#x27;&quot; mean?</summary><p>It is an information message, not an error. nohup tells you that the command&#x27;s output goes to the file nohup.out in the current directory because you did not redirect it. Use nohup cmd &gt; mylog.log 2&gt;&amp;1 &amp; to choose the file and silence the message.</p></details><details><summary>Is tmux better than nohup?</summary><p>For interactive or long work, yes: with tmux you can reattach, see the live output and type into the program. nohup is simpler for a script that only has to run to the end and write a log, but you cannot get back to it.</p></details><details><summary>How do I keep a command running that I already started?</summary><p>Press Ctrl-Z to pause it, type bg to continue it in the background, then disown -h %1 so the shell does not send it SIGHUP when you log out. It works best for commands with little output, because the terminal they write to disappears.</p></details><details><summary>How do I check if my nohup job is still running?</summary><p>Use pgrep -af with part of the command name, or ps -p with the process ID that echo $! printed right after starting it. tail -f on the log file shows its progress.</p></details><details><summary>Does a tmux session survive a server reboot?</summary><p>No. tmux sessions live in memory and end when the server restarts. For things that must run again after a reboot, use a systemd service or an @reboot cron job.</p></details><details><summary>Why is my tmux session gone after I log out?</summary><p>Most likely systemd-logind is set to KillUserProcesses=yes, which ends all processes of a session at logout. Set it to no, or start tmux with loginctl enable-linger and systemd-run --scope --user tmux new -s main.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Updated December 2026</p><p>Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.</p><a class="text-link" href="/#apps">All apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/serverline/">Serverline</a>
+    <p>Terminal, tmux, server widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/tmux-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>tmux cheat sheet: sessions, windows, panes and shortcuts</h3>
+  <p>tmux cheat sheet with every important command and shortcut: sessions, windows, panes, copy mode, scrollback and a small ~/.tmux.conf. Copyable tables.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-broken-pipe/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH &quot;Broken pipe&quot; and timeouts: how to fix them</h3>
+  <p>Fix &quot;client_loop: send disconnect: Broken pipe&quot; and SSH timeouts: ServerAliveInterval, ClientAliveInterval, NAT, mobile networks, sleep, tmux, mosh.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/systemctl-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>systemctl and journalctl cheat sheet</h3>
+  <p>systemctl and journalctl commands: status, restart, enable --now, --failed, daemon-reload, journalctl -u -f --since, plus how to create a systemd service.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to SSH from your iPhone or iPad</h3>
+  <p>How to SSH from iPhone or iPad: pick an SSH client, enter host, user and port, check the host key, log in with a key and keep sessions alive with tmux.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Write & code</h3><ul><li><a href="/code-editor/">Code Editor</a></li><li><a href="/python-editor/">Pylet</a></li><li><a href="/dbeditor/">DB Editor</a></li><li><a href="/serverline/">Serverline</a></li><li><a href="/latex-editor/">Texlet</a></li><li><a href="/markdown-editor/">Markdown Editor and Viewer</a></li><li><a href="/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Play & learn</h3><ul><li><a href="https://yarnspace.app/">YarnSpace</a></li><li><a href="/cardfox/">Cardfox</a></li><li><a href="/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Money & business</h3><ul><li><a href="/adnumbers/">AdNumbers</a></li><li><a href="/connect-insights/">Connect Insights</a></li><li><a href="/ranktutor/">RankTutor</a></li><li><a href="/netora/">Netora</a></li><li><a href="/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Health & fitness</h3><ul><li><a href="/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Everyday calculators</h3><ul><li><a href="/finance-tracker/">Finance Tracker</a></li><li><a href="/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/mwst-rechner/">VAT Calculator</a></li><li><a href="/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/guides/">Guides</a></li><li><a href="/#contact">Contact</a></li><li><a href="/imprint/">Imprint</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Language"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

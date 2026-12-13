@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REMOTE HOST IDENTIFICATION HAS CHANGED: Fix SSH Error</title>
+<meta name="description" content="Fix &quot;WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!&quot; and &quot;Host key verification failed&quot;: check the new fingerprint, then run ssh-keygen -R host.">
+<link rel="canonical" href="https://jlauapps.com/guides/ssh-host-key-changed/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/ssh-host-key-changed/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-host-key-geaendert/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/ssh-host-key-changed/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="REMOTE HOST IDENTIFICATION HAS CHANGED: Fix SSH Error">
+<meta property="og:description" content="Fix &quot;WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!&quot; and &quot;Host key verification failed&quot;: check the new fingerprint, then run ssh-keygen -R host.">
+<meta property="og:url" content="https://jlauapps.com/guides/ssh-host-key-changed/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-ssh-host-key-changed.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SSH \"REMOTE HOST IDENTIFICATION HAS CHANGED\": what it means and how to fix it", "description": "Fix \"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!\" and \"Host key verification failed\": check the new fingerprint, then run ssh-keygen -R host.", "inLanguage": "en", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/guides/ssh-host-key-changed/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "SSH \"REMOTE HOST IDENTIFICATION HAS CHANGED\": what it means and how to fix it", "item": "https://jlauapps.com/guides/ssh-host-key-changed/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix \"REMOTE HOST IDENTIFICATION HAS CHANGED\"?", "acceptedAnswer": {"@type": "Answer", "text": "Check that the new fingerprint matches the one on the server (via the provider's console or ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub on the server). Then run ssh-keygen -R hostname, connect again and accept the new key."}}, {"@type": "Question", "name": "What does \"Host key verification failed\" mean?", "acceptedAnswer": {"@type": "Answer", "text": "SSH refused the connection because it could not confirm the server's identity. Either the stored key does not match (you also see the big warning above it), or the host is unknown and SSH could not ask you, for example in a script, git or CI."}}, {"@type": "Question", "name": "Is \"remote host identification has changed\" a hack?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Reinstalled servers, reused IP addresses and rebuilt VMs cause most cases. It can be a man-in-the-middle attack, though, so compare the fingerprint before you trust the new key, especially on public Wi-Fi."}}, {"@type": "Question", "name": "How do I remove a host from known_hosts?", "acceptedAnswer": {"@type": "Answer", "text": "Run ssh-keygen -R hostname, or ssh-keygen -R \"[hostname]:port\" for a server on another port than 22. It also removes hashed entries and saves a backup as ~/.ssh/known_hosts.old."}}, {"@type": "Question", "name": "Why does the warning come back after ssh-keygen -R?", "acceptedAnswer": {"@type": "Answer", "text": "The entry is stored under another name: the IP address, an alias or the [host]:port form for a non-standard port. Remove that form too, or delete the line number shown in the Offending key line."}}, {"@type": "Question", "name": "Can I just delete the whole known_hosts file?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but then every server is new again and you lose the protection for all of them until you check each fingerprint anew. Removing the single entry is safer."}}, {"@type": "Question", "name": "Should I set StrictHostKeyChecking to no?", "acceptedAnswer": {"@type": "Answer", "text": "No. It makes SSH trust any server, including an attacker's. For automation use StrictHostKeyChecking accept-new, which trusts only the first key it sees and still refuses changed keys."}}, {"@type": "Question", "name": "Where do I find a server's host key fingerprint?", "acceptedAnswer": {"@type": "Answer", "text": "On the server, run ssh-keygen -lf on the files /etc/ssh/ssh_host_*_key.pub. Many cloud providers also show the fingerprints in the instance's boot log or web console."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/#apps">Apps</a>
+    <a href="/guides/">Guides</a>
+    <a class="nav-contact" href="/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">English</span></summary><ul><li><a href="/guides/ssh-host-key-changed/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/de/ratgeber/ssh-host-key-geaendert/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">JL Apps</a> › <a href="/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides for Serverline</p>
+    <h1>SSH &quot;REMOTE HOST IDENTIFICATION HAS CHANGED&quot;: what it means and how to fix it</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Updated December 2026</time></p>
+    <div class="guide-intro"><p>&quot;WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!&quot; means the server sent a different host key than the one SSH saved in ~/.ssh/known_hosts the last time you connected. Usually the server was reinstalled or its IP address now belongs to a new machine, but it can also be a man-in-the-middle attack. Check the new fingerprint on the server itself, and only if it matches, remove the old entry with ssh-keygen -R hostname and connect again.</p><p>&quot;Host key verification failed.&quot; is the line that follows when SSH refuses to connect. It also appears on its own when a script, git or CI job connects to a host it has never seen. This guide shows the full message, the usual causes, how to verify the new key, the exact fix for every case (including servers on other ports) and why you should not switch off the check.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">The app for this</p><a class="name" href="/serverline/">Serverline: SSH Client &amp; SFTP</a><p>Terminal, tmux, server widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    </div>
+    <details class="toc" open><summary>On this page</summary><ol><li><a href="#the-full-error-message">The full error message</a></li><li><a href="#why-the-host-key-changes">Why the host key changes</a></li><li><a href="#changed-key-or-real-attack-how-to-tell">Changed key or real attack: how to tell</a></li><li><a href="#how-to-verify-the-new-fingerprint">How to verify the new fingerprint</a></li><li><a href="#fix-remove-the-old-key-with-ssh-keygen-r">Fix: remove the old key with ssh-keygen -R</a></li><li><a href="#servers-on-other-ports-the-host-port-form">Servers on other ports: the [host]:port form</a></li><li><a href="#alternative-delete-the-line-by-number">Alternative: delete the line by number</a></li><li><a href="#known-hosts-explained">known_hosts explained</a></li><li><a href="#host-key-verification-failed-without-the-big-warning">&quot;Host key verification failed&quot; without the big warning</a></li><li><a href="#stricthostkeychecking-why-you-should-not-turn-it-off">StrictHostKeyChecking: why you should not turn it off</a></li><li><a href="#changed-host-keys-in-iphone-and-ipad-ssh-apps">Changed host keys in iPhone and iPad SSH apps</a></li></ol></details>
+    <section id="the-full-error-message"><h2>The full error message</h2><p>This is what OpenSSH prints when the stored key and the received key differ. The lines that matter are the fingerprint the server sent now, the file and line number of the old entry (known_hosts:7) and the last line, which tells you that SSH stopped the connection.</p><pre><code>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519 key sent by the remote host is
+SHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE.
+Please contact your system administrator.
+Add correct host key in /home/anna/.ssh/known_hosts to get rid of this message.
+Offending ED25519 key in /home/anna/.ssh/known_hosts:7
+Host key for server.example.com has changed and you have requested strict checking.
+Host key verification failed.</code></pre><ul><li>On Debian and Ubuntu the message usually ends with a ready-made remove with: ssh-keygen -f ... -R ... line that you can copy.</li><li>If StrictHostKeyChecking is set to no, the same warning appears, but SSH connects anyway with password login and forwarding switched off. That is not a fix.</li></ul></section><section id="why-the-host-key-changes"><h2>Why the host key changes</h2><p>Every SSH server has its own key pair, created when OpenSSH is installed. Your client stores the public half on the first connection and checks it every time after. If the key is different, SSH cannot tell a harmless change from an attack, so it stops. Most of the time the reason is boring:</p><div class="table-wrap"><table><thead><tr><th>Cause</th><th>Typical situation</th><th>Expected?</th></tr></thead><tbody><tr><td>Server reinstalled or rebuilt</td><td>New OS image on a VPS, rebuilt droplet, re-flashed Raspberry Pi SD card</td><td>Yes, if you did it</td></tr><tr><td>IP address reused</td><td>You deleted a cloud server and the provider gave its IP to a new one, or DHCP gave a home server&#x27;s IP to another device</td><td>Yes, common in clouds and home networks</td></tr><tr><td>DNS name points elsewhere</td><td>Domain moved to a new server, load balancer with several backends that have different keys</td><td>Yes, after a migration</td></tr><tr><td>Host keys regenerated</td><td>Admin deleted /etc/ssh/ssh_host_* or a cloned VM got fresh keys</td><td>Ask the admin</td></tr><tr><td>Same local port, different machine</td><td>Several VMs or containers forwarded to localhost:2222 one after the other</td><td>Yes, in development setups</td></tr><tr><td>Man-in-the-middle</td><td>Nothing changed on the server, you are on public Wi-Fi or an unknown network</td><td>No: do not connect</td></tr></tbody></table></div></section><section id="changed-key-or-real-attack-how-to-tell"><h2>Changed key or real attack: how to tell</h2><p>Ask yourself whether anything happened to that server. If you reinstalled it yesterday, the warning is expected. If nothing changed and you are on a hotel or café network, treat it as hostile: disconnect and check from another network.</p><p class="callout warn"><strong>Important</strong>the only reliable test is to compare the fingerprint in the warning with the real one from the server, obtained through a channel that does not go through the same network path. Never type a password into a connection that showed this warning before you have checked.</p></section><section id="how-to-verify-the-new-fingerprint"><h2>How to verify the new fingerprint</h2><p>Read the server&#x27;s own fingerprints through your hosting provider&#x27;s web console (Hetzner, DigitalOcean, AWS and others offer a browser console) or ask the person who runs the server. Compare the key type and the SHA256 value with the one in the warning. They must match character for character.</p><pre><code># on the server (via the provider&#x27;s web console, not via SSH)
+for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf &quot;$f&quot;; done
+# 256 SHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE root@server (ED25519)
+# 3072 SHA256:k9Lr0...                                   root@server (RSA)
+
+# from another network you trust, without logging in
+ssh-keyscan -t ed25519 server.example.com | ssh-keygen -lf -</code></pre><ul><li>Many cloud images print the host key fingerprints to the boot log on first start. On AWS you see them under Get system log for the instance, between lines marked BEGIN SSH HOST KEY FINGERPRINTS.</li><li>For GitHub, GitLab and similar services, compare with the fingerprints they publish in their documentation. GitHub replaced its RSA host key in March 2023, which triggered this exact warning for many people.</li></ul></section><section id="fix-remove-the-old-key-with-ssh-keygen-r"><h2>Fix: remove the old key with ssh-keygen -R</h2><p>Once the fingerprint checks out, delete the old entry. ssh-keygen -R removes all keys for that host from ~/.ssh/known_hosts, also from hashed lines, and keeps a backup in known_hosts.old. Then connect again: SSH asks once whether to trust the new key, and you answer yes.</p><pre><code># remove every stored key for this host name
+ssh-keygen -R server.example.com
+
+# old entries may also be stored under the IP address
+ssh-keygen -R 203.0.113.10
+
+# server on a non-standard port: brackets and port, in quotes
+ssh-keygen -R &quot;[server.example.com]:2222&quot;
+
+# connect again, compare the fingerprint, then answer yes
+ssh server.example.com</code></pre></section><a class="guide-feature" href="/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Do it with Serverline</b><small>Terminal, tmux, server widgets</small><em>Learn more →</em></span></a><section id="servers-on-other-ports-the-host-port-form"><h2>Servers on other ports: the [host]:port form</h2><p>For any port other than 22, OpenSSH stores the host as [name]:port. ssh-keygen -R server.example.com does not touch that entry, so the warning keeps coming back. Use the bracket form and put it in quotes, because zsh and some other shells treat square brackets as a pattern.</p><pre><code>ssh-keygen -R &quot;[server.example.com]:2222&quot;
+ssh-keygen -R &quot;[localhost]:2222&quot;         # typical for Vagrant or Docker
+ssh-keygen -R &quot;[192.168.1.50]:2222&quot;</code></pre></section><section id="alternative-delete-the-line-by-number"><h2>Alternative: delete the line by number</h2><p>The warning names the exact line, for example known_hosts:7. You can delete that line directly. This is handy when ssh-keygen -R does not find the entry because it was written for an alias or an old IP.</p><pre><code># Linux
+sed -i &#x27;7d&#x27; ~/.ssh/known_hosts
+
+# macOS (BSD sed needs an empty argument after -i)
+sed -i &#x27;&#x27; &#x27;7d&#x27; ~/.ssh/known_hosts</code></pre></section><section id="known-hosts-explained"><h2>known_hosts explained</h2><p>~/.ssh/known_hosts is a plain text file with one line per host and key type: the host name (or [name]:port), the key type and the public key. A system-wide file at /etc/ssh/ssh_known_hosts can add entries for all users. On Debian and Ubuntu, HashKnownHosts is on by default, so the host names are stored as hashes starting with |1| and you cannot find them with grep. Use ssh-keygen -F instead.</p><pre><code># one line per host and key type
+server.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...
+[server.example.com]:2222 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...
+|1|kU9sYq...=|3bXr...= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYA...
+
+# find the entry for a host (works with hashed lines too)
+ssh-keygen -F server.example.com</code></pre><ul><li>One host can have several lines, one per key type (Ed25519, ECDSA, RSA). The warning only appears when a key of the same type differs.</li><li>If your client meets a key type it has not stored yet, you get the normal first-connection question with the note that keys of a different type are already known for this host. Check that fingerprint the same way.</li><li>Since OpenSSH 8.5 the client also learns additional keys that a server announces after a successful login (UpdateHostKeys), which makes key rotations smoother.</li></ul></section><section id="host-key-verification-failed-without-the-big-warning"><h2>&quot;Host key verification failed&quot; without the big warning</h2><p>If you only see Host key verification failed., SSH could not ask you. That happens when the host is unknown and there is no terminal to answer the question: git push, rsync or scp in a script, a cron job, a CI pipeline or ssh -o BatchMode=yes. It also happens when you answered no to the fingerprint question.</p><p>Fix it by adding the host key once, after checking it. For a CI job, store the verified known_hosts line as a secret or in the repository instead of scanning on every run, because a scan inside the pipeline would trust whatever answers.</p><pre><code># connect once by hand and answer yes after comparing the fingerprint
+ssh git@github.com
+
+# or add the key and check its fingerprint before relying on it
+ssh-keyscan -t ed25519 github.com &gt;&gt; ~/.ssh/known_hosts
+ssh-keygen -lf ~/.ssh/known_hosts | grep -i github</code></pre></section><section id="stricthostkeychecking-why-you-should-not-turn-it-off"><h2>StrictHostKeyChecking: why you should not turn it off</h2><p>Many forum answers suggest StrictHostKeyChecking no or UserKnownHostsFile /dev/null. That makes the message go away by making SSH trust every server, including an attacker&#x27;s. The host key check is the only thing that proves you are talking to your server and not to someone in between.</p><pre><code># ~/.ssh/config: a safe choice for automation
+Host build-*
+    StrictHostKeyChecking accept-new</code></pre><div class="table-wrap"><table><thead><tr><th>Value</th><th>New host</th><th>Changed key</th><th>Use it for</th></tr></thead><tbody><tr><td><code>ask</code> (default)</td><td>Asks you</td><td>Refuses</td><td>Interactive use</td></tr><tr><td><code>accept-new</code></td><td>Saves it silently</td><td>Refuses</td><td>Scripts and automation, where first contact is trusted</td></tr><tr><td><code>yes</code></td><td>Refuses</td><td>Refuses</td><td>Strict setups with a managed known_hosts file</td></tr><tr><td><code>no</code></td><td>Saves it silently</td><td>Warns, connects with restrictions</td><td>Avoid</td></tr></tbody></table></div></section><section id="changed-host-keys-in-iphone-and-ipad-ssh-apps"><h2>Changed host keys in iPhone and iPad SSH apps</h2><p>SSH apps on iOS keep their own list of known hosts inside the app, separate from ~/.ssh/known_hosts on your Mac or PC. So a reinstalled server can trigger the warning in the app even after you fixed it on your computer, and the fix is to confirm or reset the key in the app after checking the fingerprint.</p><p><a class="app-mention" href="/serverline/">Serverline</a>: SSH Client &amp; SFTP checks the host key on every connection and shows a clear warning when a key changes, so you can compare the fingerprint before anything else happens. Our guide on <a href="/guides/ssh-on-iphone/">SSH from iPhone and iPad</a> covers the first connection, and the guide to <a href="/guides/ssh-config-file/">~/.ssh/config</a> explains host aliases and per-host options.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">The app for this</p>
+        <h2><a href="/serverline/">Serverline: SSH Client &amp; SFTP</a></h2>
+        <p>Your servers in your pocket: a real terminal, tmux that survives dropped connections, an SFTP editor, widgets for CPU, RAM and disk, and alerts when something goes down.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <a class="text-link" href="/serverline/">Learn more →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Frequently asked questions</h2><div class="faq-list"><details><summary>How do I fix &quot;REMOTE HOST IDENTIFICATION HAS CHANGED&quot;?</summary><p>Check that the new fingerprint matches the one on the server (via the provider&#x27;s console or ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub on the server). Then run ssh-keygen -R hostname, connect again and accept the new key.</p></details><details><summary>What does &quot;Host key verification failed&quot; mean?</summary><p>SSH refused the connection because it could not confirm the server&#x27;s identity. Either the stored key does not match (you also see the big warning above it), or the host is unknown and SSH could not ask you, for example in a script, git or CI.</p></details><details><summary>Is &quot;remote host identification has changed&quot; a hack?</summary><p>Usually not. Reinstalled servers, reused IP addresses and rebuilt VMs cause most cases. It can be a man-in-the-middle attack, though, so compare the fingerprint before you trust the new key, especially on public Wi-Fi.</p></details><details><summary>How do I remove a host from known_hosts?</summary><p>Run ssh-keygen -R hostname, or ssh-keygen -R &quot;[hostname]:port&quot; for a server on another port than 22. It also removes hashed entries and saves a backup as ~/.ssh/known_hosts.old.</p></details><details><summary>Why does the warning come back after ssh-keygen -R?</summary><p>The entry is stored under another name: the IP address, an alias or the [host]:port form for a non-standard port. Remove that form too, or delete the line number shown in the Offending key line.</p></details><details><summary>Can I just delete the whole known_hosts file?</summary><p>You can, but then every server is new again and you lose the protection for all of them until you check each fingerprint anew. Removing the single entry is safer.</p></details><details><summary>Should I set StrictHostKeyChecking to no?</summary><p>No. It makes SSH trust any server, including an attacker&#x27;s. For automation use StrictHostKeyChecking accept-new, which trusts only the first key it sees and still refuses changed keys.</p></details><details><summary>Where do I find a server&#x27;s host key fingerprint?</summary><p>On the server, run ssh-keygen -lf on the files /etc/ssh/ssh_host_*_key.pub. Many cloud providers also show the fingerprints in the instance&#x27;s boot log or web console.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Updated December 2026</p><p>Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.</p><a class="text-link" href="/#apps">All apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/serverline/">Serverline</a>
+    <p>Terminal, tmux, server widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/us/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-en-us.svg" width="162" height="54" alt="Download on the App Store"></a>
+    <span class="fine">Free on the App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>More guides</h2><div class="guide-grid"><a class="guide-card" href="/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to SSH from your iPhone or iPad</h3>
+  <p>How to SSH from iPhone or iPad: pick an SSH client, enter host, user and port, check the host key, log in with a key and keep sessions alive with tmux.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-config-file/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>The SSH config file explained: ~/.ssh/config with examples</h3>
+  <p>How ~/.ssh/config works: Host, HostName, User, Port, IdentityFile, ProxyJump and wildcards, with copyable examples, a full sample file and common mistakes.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/ssh-permission-denied-publickey/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>How to fix SSH &quot;Permission denied (publickey)&quot;</h3>
+  <p>Fix &quot;Permission denied (publickey)&quot; in SSH: wrong user, key not in authorized_keys, file permissions, wrong key offered, ssh -v debugging, sshd config.</p>
+  <span class="more-link">Read guide →</span>
+</a><a class="guide-card" href="/guides/best-ssh-client-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>The best SSH clients for iPhone and iPad compared</h3>
+  <p>The best SSH apps for iPhone and iPad compared: Termius, Blink Shell, Prompt 3, ShellFish, WebSSH, Serverline and free shells. Sync, mosh, SFTP, pricing.</p>
+  <span class="more-link">Read guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/us/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Free on the App Store</small></span><em>Get</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Write & code</h3><ul><li><a href="/code-editor/">Code Editor</a></li><li><a href="/python-editor/">Pylet</a></li><li><a href="/dbeditor/">DB Editor</a></li><li><a href="/serverline/">Serverline</a></li><li><a href="/latex-editor/">Texlet</a></li><li><a href="/markdown-editor/">Markdown Editor and Viewer</a></li><li><a href="/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Play & learn</h3><ul><li><a href="https://yarnspace.app/">YarnSpace</a></li><li><a href="/cardfox/">Cardfox</a></li><li><a href="/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Money & business</h3><ul><li><a href="/adnumbers/">AdNumbers</a></li><li><a href="/connect-insights/">Connect Insights</a></li><li><a href="/ranktutor/">RankTutor</a></li><li><a href="/netora/">Netora</a></li><li><a href="/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Health & fitness</h3><ul><li><a href="/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Everyday calculators</h3><ul><li><a href="/finance-tracker/">Finance Tracker</a></li><li><a href="/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/mwst-rechner/">VAT Calculator</a></li><li><a href="/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/guides/">Guides</a></li><li><a href="/#contact">Contact</a></li><li><a href="/imprint/">Imprint</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Language"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

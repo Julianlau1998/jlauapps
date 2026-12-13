@@ -1143,3 +1143,9 @@ picture { display: contents; }
     background: radial-gradient(closest-side, rgba(139, 92, 246, .45), transparent); filter: blur(20px);
   }
 }
+
+/* Guide tables: long commands wrap instead of pushing the other columns out of view */
+.guide td code { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .guide td:first-child { white-space: normal; min-width: 7.5em; }
+}
