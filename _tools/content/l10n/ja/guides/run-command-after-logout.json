@@ -1,0 +1,181 @@
+{
+ "source": "run-command-after-logout",
+ "app": "serverline",
+ "slug": "run-command-after-logout",
+ "title": "SSH切断後もコマンドを実行し続ける5つの方法",
+ "description": "SSHからログアウトしてもコマンドを動かし続ける方法。tmux、screen、nohup、disown、systemd-runを比較し、Linuxサーバ用のコマンドを紹介します。",
+ "h1": "SSHが切断されてもコマンドを実行し続ける方法",
+ "intro": "コマンドをtmuxの中で起動すれば（`tmux new -s job` でセッションを作り、コマンドを実行して、Ctrl-bのあとにdを押す）、SSH接続が切れてもサーバ上で動き続けます。あとで再接続して `tmux attach -t job` を実行すれば、ライブの出力が見られます。実行してログを書くだけでよければ `nohup ./script.sh > script.log 2>&1 &` でも構いません。すでに動いているコマンドなら、Ctrl-Zを押してから `bg`、`disown -h %1` と入力します。\n\nこのガイドでは、よく使われる方法（tmux、screen、nohup、disown、systemd-run）をすべて比較し、SSHが切れるとコマンドが止まる理由と、tmuxさえ終了させられてしまうケースを説明します。",
+ "sections": [
+  {
+   "h2": "どの方法を使うべき？",
+   "paragraphs": [
+    "ほとんどの人にとって答えはtmuxです。コマンドに戻って出力を見たり、入力したりできます。ほかの方法は、ログファイルだけあればよいスクリプト、すでに起動したジョブの救出、systemdに管理させたいジョブのためのものです。"
+   ],
+   "table": {
+    "head": [
+     "方法",
+     "あとでライブ出力を見る",
+     "実行中のコマンドに使える",
+     "再起動後も残る",
+     "向いている用途"
+    ],
+    "rows": [
+     [
+      "`tmux`",
+      "可能（`tmux attach`）",
+      "不可",
+      "不可",
+      "長い対話的な作業：アップグレード、ビルド、マイグレーション"
+     ],
+     [
+      "`screen`",
+      "可能（`screen -r`）",
+      "不可",
+      "不可",
+      "tmuxと同じ。screenが入っているサーバで"
+     ],
+     [
+      "`nohup cmd &`",
+      "不可。ログファイルを読む",
+      "不可",
+      "不可",
+      "ログを書く1回きりのスクリプト"
+     ],
+     [
+      "Ctrl-Z、`bg`、`disown -h`",
+      "不可",
+      "可能",
+      "不可",
+      "tmuxで始め忘れたジョブの救出"
+     ],
+     [
+      "`systemd-run`",
+      "`journalctl -u` で",
+      "不可",
+      "不可",
+      "ログ、状態、終了コードをきちんと残したいジョブ"
+     ],
+     [
+      "systemdサービスまたは `@reboot` のcron",
+      "ログで",
+      "不可",
+      "可能",
+      "常に動いていなければならないもの"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "SSHが切れるとコマンドが止まるのはなぜ？",
+   "paragraphs": [
+    "接続が閉じると、サーバ側の端末がなくなり、シェルはSIGHUP（ハングアップ）を受け取ります。対話型のbashは、実行中か停止中かにかかわらず、すべてのジョブにSIGHUPを送ります。SIGHUPのデフォルトの動作はプロセスの終了です。シグナルを生き延びたプログラムも、もう存在しない端末に書き込もうとしてあとでクラッシュすることがあります。",
+    "解決策は2つです。SSHセッションに属さない端末でコマンドを動かす（tmux、screen）か、コマンドを端末から完全に切り離し、SIGHUPを無視させ、出力をファイルに送る（nohup、disown、systemd-run）かです。",
+    "注意：`exit` と入力した場合は、接続が切れた場合とは挙動が違います。bashはデフォルトでは、通常のexitでバックグラウンドジョブにSIGHUPを送りません（シェルオプションのhuponexitがオフ）。そのため `&` で始めたジョブが、`exit` では生き残ってもWi-Fiの切断では止まることがあります。これを当てにしてはいけません。"
+   ]
+  },
+  {
+   "h2": "tmux：確実な方法",
+   "paragraphs": [
+    "tmuxはサーバ上で端末セッションを動かし、あなたがいなくても続きます。名前付きのセッションを始め、コマンドを実行し、Ctrl-bのあとにdを押してデタッチし、ログアウトします。端末を持っているのはSSHセッションではなくtmuxなので、接続が突然切れてもコマンドは動き続けます。",
+    "コマンドの後ろに `; echo \"exit code: $?\"` を付けておけば、戻ってきたときに成功したかどうかがひと目でわかります。ショートカットはすべて[tmuxチートシート](guide:tmux-cheat-sheet)にまとめています。"
+   ],
+   "code": "sudo apt install tmux          # Debian、Ubuntu（Fedora/RHELでは dnf install tmux）\n\ntmux new -s upgrade            # upgradeという名前の新しいセッション\nsudo apt full-upgrade; echo \"exit code: $?\"\n# Ctrl-bのあとにdを押してデタッチし、ログアウト\n\n# あとで再接続してから：\ntmux ls                        # セッションを一覧表示\ntmux attach -t upgrade         # ライブの出力に戻る\n\n# デタッチしたセッションでスクリプトをすぐに起動\ntmux new -d -s backup './backup.sh > backup.log 2>&1'"
+  },
+  {
+   "h2": "screen：昔からある代替手段",
+   "paragraphs": [
+    "GNU screenも同じことができ、今でも一部のシステムにはプリインストールされています。プレフィックスキーはCtrl-bではなくCtrl-aです。"
+   ],
+   "code": "screen -S backup               # backupという名前の新しいセッション\n./backup.sh\n# Ctrl-aのあとにdを押してデタッチ\n\nscreen -ls                     # セッションを一覧表示\nscreen -r backup               # 再アタッチ\nscreen -dmS backup ./backup.sh # デタッチした状態ですぐに起動"
+  },
+  {
+   "h2": "nohupと&：ログ付きでコマンドをバックグラウンド実行",
+   "paragraphs": [
+    "`nohup` はSIGHUPを無視するコマンドを起動し、`&` はそれをバックグラウンドに回してプロンプトを返します。出力を自分でリダイレクトしなければ、nohupは現在のディレクトリのnohup.out（書き込めなければ~/nohup.out）に書き出し、`nohup: ignoring input and appending output to 'nohup.out'` というメッセージを表示します。このメッセージは正常で、エラーではありません。",
+    "出力を名前付きのログファイルにリダイレクトし、プロセスIDを控えておけば、ログアウトして大丈夫です。あとでプロセスに再アタッチすることはできませんが、ログを追ったり、まだ動いているか確認したりはできます。"
+   ],
+   "code": "nohup ./backup.sh > backup.log 2>&1 &\necho $!                        # ジョブのプロセスID\n\ntail -f backup.log             # 出力を追う（Ctrl-Cで止まるのはtailで、ジョブではない）\npgrep -af backup.sh            # まだ動いている？\nkill <PID>                     # 停止する",
+   "list": [
+    "`&` なしの `nohup` は、コマンドが終わるまで端末をふさぎます。両方を使いましょう。",
+    "`2>&1` はエラーも同じログに送ります。これがないと、いちばん重要な行を見逃します。",
+    "キーボード入力を待つコマンドは、入力がリダイレクトされるためnohupでは動きません。対話的なものにはtmuxを使いましょう。"
+   ]
+  },
+  {
+   "h2": "すでに起動してしまった？ Ctrl-Z、bg、disown",
+   "paragraphs": [
+    "普通のSSHセッションで長いコマンドを始めてから、tmuxのことを思い出した。そんなときは、Ctrl-Zで一時停止し、`bg` でバックグラウンドで再開し、`disown -h` でbashがSIGHUPを送らないようにします。そのあとはログアウトして大丈夫です。",
+    "ただし、ジョブはまだ自分の端末に書き込んでいます。端末がなくなると、大量に出力するプログラムはI/Oエラーで失敗することがあります。大きな `cp`、`rsync -q`、データベースのインポートのような出力の少ないコマンドには向いていますが、出力の多いものにはあまり向いていません。"
+   ],
+   "code": "# コマンドがフォアグラウンドで動いている\n# Ctrl-Zを押して一時停止\nbg                             # バックグラウンドで再開\njobs                           # [1]+ Running ... と表示される\ndisown -h %1                   # ジョブ1にSIGHUPを送らない\n# これでログアウトしても安全",
+   "list": [
+    "`disown -h %1` はジョブをジョブ一覧に残したまま、SIGHUPから守ります。単なる `disown %1` は一覧から完全に削除するので、`jobs` や `fg` からは見えなくなります。",
+    "動いているプロセスをやはりtmuxに移したいときは、reptyrというツールで新しい端末に移せます（`sudo apt install reptyr` のあと、tmuxの中で `reptyr <PID>`）。Ubuntuでは、カーネルがデフォルトでほかのプロセスへのアタッチを制限しているため、sudoが必要になることがあります。"
+   ]
+  },
+  {
+   "h2": "systemd-run：ログと終了コード付きのバックグラウンドジョブ",
+   "paragraphs": [
+    "systemdのあるサーバなら、コマンドを一時的なサービスとして起動できます。ログインセッションの完全に外で動き、出力はjournalに残り、`systemctl status` でまだ動いているか、どの終了コードで終わったかがわかります。",
+    "rootでなければ `--user` を使います。ユーザーのサービスマネージャーは通常、最後のセッションが終わると停止するので、`loginctl enable-linger` で一度lingeringを有効にしておきます。そうしないとログアウト時にジョブが止まります。ユニットとjournalについては[systemctlチートシート](guide:systemctl-cheat-sheet)で詳しく説明しています。"
+   ],
+   "code": "# システムサービスとして（root）\nsudo systemd-run --unit=backup /usr/local/bin/backup.sh\nsystemctl status backup\njournalctl -u backup -f\n\n# 自分のユーザーとして\nloginctl enable-linger\nsystemd-run --user --unit=build make -C ~/project\njournalctl --user -u build -f"
+  },
+  {
+   "h2": "ログアウト時にtmuxまで終了してしまう場合",
+   "paragraphs": [
+    "systemd-logindには、/etc/systemd/logind.confにKillUserProcessesという設定があります。これがyesだと、ログアウト時にセッション内のすべてのプロセスが終了し、tmuxやscreenも例外ではありません。DebianとUbuntuは `no` で出荷されていますが、一部のディストリビューションやセキュリティを強化したイメージではオンになっています。",
+    "ログアウト後にtmuxのセッションが消えるなら、この設定を確認しましょう。管理者に `no` に戻してもらうか、lingeringを有効にしてユーザーのサービスマネージャーが動き続けるようにしたうえで、tmuxをユーザーユニットとしてセッションのスコープ外で起動します。"
+   ],
+   "code": "grep -i KillUserProcesses /etc/systemd/logind.conf /etc/systemd/logind.conf.d/*.conf 2>/dev/null\n\nloginctl enable-linger\nsystemd-run --scope --user tmux new -s main"
+  },
+  {
+   "h2": "常に動かしたい、再起動後も動かしたいコマンド",
+   "paragraphs": [
+    "ここまでの方法はどれも再起動を越えられません。常に動いているべきサービスには、`Restart=on-failure` を付けたsystemdユニットを書き、`systemctl enable --now` で有効にします。決まった時刻や起動時に1回動かすスクリプトにはcronを使います（例えば `@reboot` の行）。[crontabの例](guide:crontab-examples)で両方を紹介しています。"
+   ]
+  },
+  {
+   "h2": "iPhoneからSSHするときにコマンドを動かし続ける",
+   "paragraphs": [
+    "スマートフォンでは、ノートパソコンより問題が大きくなります。iOSはバックグラウンドのアプリを一時停止するため、アプリを切り替えたり画面をロックしたりすると、SSH接続はすぐに切れてしまいます。時間のかかるものはすべてtmuxで実行しましょう。ほかの理由でもよく接続が切れるなら、[SSHのbroken pipeとタイムアウト](guide:ssh-broken-pipe)をご覧ください。",
+    "iPhone、iPad、Mac向けのServerline: SSHクライアント&SFTPは、iOSが接続を切ったあと自動的に再接続します。Serverline Proなら、tmuxセッションを自動で再開し、tmux内で動くデプロイやバックアップなどの長時間コマンドの実行時間と最新の出力を、ロック画面のライブアクティビティに表示します。コマンドが終了すると、終了コード付きの通知が届きます。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "SSH切断後もプロセスを動かし続けるには？",
+   "a": "tmuxかscreenの中で実行します。tmux new -s jobでセッションを始め、コマンドを実行し、Ctrl-b dでデタッチしてログアウトします。あとでtmux attach -t jobで再アタッチできます。ログファイルだけあればよいなら、nohup cmd > log 2>&1 &で起動する方法もあります。"
+  },
+  {
+   "q": "Linuxでコマンドをバックグラウンドで実行するには？",
+   "a": "コマンドの後ろに&を付けます。例：./script.sh &。プロンプトは戻ってきますが、SSH接続が切れるとジョブも終了します。ログアウト後も動かし続けるには、nohupと組み合わせる（nohup ./script.sh > script.log 2>&1 &）か、tmuxを使います。"
+  },
+  {
+   "q": "「nohup: ignoring input and appending output to 'nohup.out'」とはどういう意味？",
+   "a": "エラーではなく、お知らせのメッセージです。出力をリダイレクトしなかったので、コマンドの出力が現在のディレクトリのnohup.outに書き込まれることをnohupが伝えています。nohup cmd > mylog.log 2>&1 &とすれば、ファイルを指定でき、メッセージも出なくなります。"
+  },
+  {
+   "q": "tmuxとnohupはどちらがよい？",
+   "a": "対話的な作業や長い作業ならtmuxです。再アタッチしてライブの出力を見たり、プログラムに入力したりできます。最後まで実行してログを書くだけのスクリプトならnohupのほうが簡単ですが、あとでそのプロセスに戻ることはできません。"
+  },
+  {
+   "q": "すでに起動したコマンドを動かし続けるには？",
+   "a": "Ctrl-Zで一時停止し、bgと入力してバックグラウンドで再開し、disown -h %1でログアウト時にシェルがSIGHUPを送らないようにします。書き込み先の端末がなくなるので、出力の少ないコマンドに最も向いています。"
+  },
+  {
+   "q": "nohupのジョブがまだ動いているか確認するには？",
+   "a": "コマンド名の一部を指定してpgrep -afを使うか、起動直後にecho $!で表示されたプロセスIDをps -pで確認します。ログファイルにtail -fを使えば進み具合がわかります。"
+  },
+  {
+   "q": "tmuxのセッションはサーバの再起動後も残りますか？",
+   "a": "残りません。tmuxのセッションはメモリ上にあり、サーバが再起動すると終了します。再起動後も動かす必要があるものには、systemdサービスか@rebootのcronジョブを使いましょう。"
+  },
+  {
+   "q": "ログアウトするとtmuxのセッションが消えるのはなぜ？",
+   "a": "おそらくsystemd-logindがKillUserProcesses=yesに設定されていて、ログアウト時にセッションの全プロセスが終了しています。noに変更するか、loginctl enable-lingerとsystemd-run --scope --user tmux new -s mainでtmuxを起動しましょう。"
+  }
+ ]
+}

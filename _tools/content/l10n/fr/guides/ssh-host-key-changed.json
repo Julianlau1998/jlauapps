@@ -1,0 +1,208 @@
+{
+ "source": "ssh-host-key-changed",
+ "app": "serverline",
+ "slug": "ssh-remote-host-identification-has-changed",
+ "title": "REMOTE HOST IDENTIFICATION HAS CHANGED : corriger l’erreur",
+ "description": "Corriger « WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! » et « Host key verification failed » : vérifier l’empreinte, puis ssh-keygen -R hôte.",
+ "h1": "SSH « REMOTE HOST IDENTIFICATION HAS CHANGED » : ce que cela signifie et comment corriger",
+ "intro": "« WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED! » signifie que le serveur a envoyé une autre clé d’hôte que celle que SSH a enregistrée dans ~/.ssh/known_hosts lors de votre dernière connexion. En général, le serveur a été réinstallé ou son adresse IP appartient désormais à une nouvelle machine, mais il peut aussi s’agir d’une attaque de l’homme du milieu. Vérifiez la nouvelle empreinte sur le serveur lui-même et, seulement si elle correspond, supprimez l’ancienne entrée avec ssh-keygen -R nom_d_hote puis reconnectez-vous.\n\n« Host key verification failed. » est la ligne qui suit quand SSH refuse de se connecter. Elle apparaît aussi seule quand un script, git ou un job de CI se connecte à un hôte jamais vu. Ce guide montre le message complet, les causes habituelles, comment vérifier la nouvelle clé, la correction exacte pour chaque cas (y compris les serveurs sur d’autres ports) et pourquoi il ne faut pas désactiver la vérification.",
+ "sections": [
+  {
+   "h2": "Le message d’erreur complet",
+   "paragraphs": [
+    "Voici ce qu’affiche OpenSSH quand la clé enregistrée et la clé reçue diffèrent. Les lignes importantes sont l’empreinte envoyée maintenant par le serveur, le fichier et le numéro de ligne de l’ancienne entrée (known_hosts:7) et la dernière ligne, qui vous indique que SSH a arrêté la connexion."
+   ],
+   "code": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the ED25519 key sent by the remote host is\nSHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE.\nPlease contact your system administrator.\nAdd correct host key in /home/anna/.ssh/known_hosts to get rid of this message.\nOffending ED25519 key in /home/anna/.ssh/known_hosts:7\nHost key for server.example.com has changed and you have requested strict checking.\nHost key verification failed.",
+   "list": [
+    "Sous Debian et Ubuntu, le message se termine en général par une ligne toute prête remove with: ssh-keygen -f ... -R ... que vous pouvez copier.",
+    "Si StrictHostKeyChecking vaut no, le même avertissement apparaît, mais SSH se connecte quand même, avec la connexion par mot de passe et les redirections désactivées. Ce n’est pas une solution."
+   ]
+  },
+  {
+   "h2": "Pourquoi la clé d’hôte change",
+   "paragraphs": [
+    "Chaque serveur SSH a sa propre paire de clés, créée à l’installation d’OpenSSH. Votre client enregistre la moitié publique à la première connexion et la vérifie à chaque fois ensuite. Si la clé est différente, SSH ne peut pas distinguer un changement anodin d’une attaque : il s’arrête. La plupart du temps, la raison est banale :"
+   ],
+   "table": {
+    "head": [
+     "Cause",
+     "Situation typique",
+     "Attendu ?"
+    ],
+    "rows": [
+     [
+      "Serveur réinstallé ou reconstruit",
+      "Nouvelle image système sur un VPS, droplet reconstruit, carte SD de Raspberry Pi reflashée",
+      "Oui, si c’est vous"
+     ],
+     [
+      "Adresse IP réattribuée",
+      "Vous avez supprimé un serveur cloud et le fournisseur a donné son IP à un nouveau, ou le DHCP a donné l’IP d’un serveur maison à un autre appareil",
+      "Oui, courant dans le cloud et les réseaux domestiques"
+     ],
+     [
+      "Le nom DNS pointe ailleurs",
+      "Domaine migré vers un nouveau serveur, répartiteur de charge avec plusieurs backends aux clés différentes",
+      "Oui, après une migration"
+     ],
+     [
+      "Clés d’hôte régénérées",
+      "L’admin a supprimé /etc/ssh/ssh_host_* ou une VM clonée a reçu de nouvelles clés",
+      "Demandez à l’admin"
+     ],
+     [
+      "Même port local, autre machine",
+      "Plusieurs VM ou conteneurs redirigés tour à tour vers localhost:2222",
+      "Oui, en environnement de développement"
+     ],
+     [
+      "Homme du milieu",
+      "Rien n’a changé sur le serveur, vous êtes sur un Wi-Fi public ou un réseau inconnu",
+      "Non : ne vous connectez pas"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Clé changée ou vraie attaque : comment savoir",
+   "paragraphs": [
+    "Demandez-vous s’il s’est passé quelque chose sur ce serveur. Si vous l’avez réinstallé hier, l’avertissement est normal. Si rien n’a changé et que vous êtes sur le réseau d’un hôtel ou d’un café, considérez-le comme hostile : déconnectez-vous et vérifiez depuis un autre réseau.",
+    "Important : le seul test fiable consiste à comparer l’empreinte de l’avertissement avec la vraie empreinte du serveur, obtenue par un canal qui ne passe pas par le même chemin réseau. Ne tapez jamais de mot de passe dans une connexion qui a affiché cet avertissement avant d’avoir vérifié."
+   ]
+  },
+  {
+   "h2": "Comment vérifier la nouvelle empreinte",
+   "paragraphs": [
+    "Lisez les empreintes du serveur via la console web de votre hébergeur (OVHcloud, Scaleway, Hetzner, DigitalOcean, AWS et d’autres proposent une console dans le navigateur) ou demandez à la personne qui gère le serveur. Comparez le type de clé et la valeur SHA256 avec ceux de l’avertissement. Ils doivent correspondre caractère pour caractère."
+   ],
+   "code": "# sur le serveur (via la console web de l'hébergeur, pas via SSH)\nfor f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done\n# 256 SHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE root@server (ED25519)\n# 3072 SHA256:k9Lr0...                                   root@server (RSA)\n\n# depuis un autre réseau de confiance, sans se connecter\nssh-keyscan -t ed25519 server.example.com | ssh-keygen -lf -",
+   "list": [
+    "Beaucoup d’images cloud écrivent les empreintes des clés d’hôte dans le journal de démarrage au premier lancement. Sur AWS, vous les trouvez sous Get system log pour l’instance, entre les lignes marquées BEGIN SSH HOST KEY FINGERPRINTS.",
+    "Pour GitHub, GitLab et les services similaires, comparez avec les empreintes publiées dans leur documentation. GitHub a remplacé sa clé d’hôte RSA en mars 2023, ce qui a déclenché exactement cet avertissement chez beaucoup de monde."
+   ]
+  },
+  {
+   "h2": "Correction : supprimer l’ancienne clé avec ssh-keygen -R",
+   "paragraphs": [
+    "Une fois l’empreinte validée, supprimez l’ancienne entrée. ssh-keygen -R retire toutes les clés de cet hôte de ~/.ssh/known_hosts, y compris des lignes hachées, et garde une copie dans known_hosts.old. Reconnectez-vous ensuite : SSH demande une fois s’il faut faire confiance à la nouvelle clé, et vous répondez yes."
+   ],
+   "code": "# supprimer toutes les clés enregistrées pour ce nom d'hôte\nssh-keygen -R server.example.com\n\n# d'anciennes entrées peuvent aussi exister sous l'adresse IP\nssh-keygen -R 203.0.113.10\n\n# serveur sur un port non standard : crochets et port, entre guillemets\nssh-keygen -R \"[server.example.com]:2222\"\n\n# se reconnecter, comparer l'empreinte, puis répondre yes\nssh server.example.com"
+  },
+  {
+   "h2": "Serveurs sur d’autres ports : la forme [hôte]:port",
+   "paragraphs": [
+    "Pour tout port autre que 22, OpenSSH enregistre l’hôte sous la forme [nom]:port. ssh-keygen -R server.example.com ne touche pas à cette entrée, et l’avertissement revient. Utilisez la forme avec crochets et mettez-la entre guillemets, car zsh et d’autres shells interprètent les crochets comme un motif."
+   ],
+   "code": "ssh-keygen -R \"[server.example.com]:2222\"\nssh-keygen -R \"[localhost]:2222\"         # typique avec Vagrant ou Docker\nssh-keygen -R \"[192.168.1.50]:2222\""
+  },
+  {
+   "h2": "Autre méthode : supprimer la ligne par son numéro",
+   "paragraphs": [
+    "L’avertissement indique la ligne exacte, par exemple known_hosts:7. Vous pouvez supprimer cette ligne directement. C’est pratique quand ssh-keygen -R ne trouve pas l’entrée parce qu’elle a été écrite pour un alias ou une ancienne IP."
+   ],
+   "code": "# Linux\nsed -i '7d' ~/.ssh/known_hosts\n\n# macOS (le sed BSD veut un argument vide après -i)\nsed -i '' '7d' ~/.ssh/known_hosts"
+  },
+  {
+   "h2": "known_hosts expliqué",
+   "paragraphs": [
+    "~/.ssh/known_hosts est un simple fichier texte avec une ligne par hôte et par type de clé : le nom d’hôte (ou [nom]:port), le type de clé et la clé publique. Un fichier système, /etc/ssh/ssh_known_hosts, peut ajouter des entrées pour tous les utilisateurs. Sous Debian et Ubuntu, HashKnownHosts est actif par défaut : les noms d’hôte sont enregistrés sous forme de hachages qui commencent par |1| et grep ne les trouve pas. Utilisez plutôt ssh-keygen -F."
+   ],
+   "code": "# une ligne par hôte et par type de clé\nserver.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...\n[server.example.com]:2222 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...\n|1|kU9sYq...=|3bXr...= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYA...\n\n# trouver l'entrée d'un hôte (fonctionne aussi avec les lignes hachées)\nssh-keygen -F server.example.com",
+   "list": [
+    "Un hôte peut avoir plusieurs lignes, une par type de clé (Ed25519, ECDSA, RSA). L’avertissement n’apparaît que quand une clé du même type diffère.",
+    "Si votre client rencontre un type de clé qu’il n’a pas encore enregistré, vous obtenez la question habituelle de première connexion, avec la mention que des clés d’un autre type sont déjà connues pour cet hôte. Vérifiez cette empreinte de la même façon.",
+    "Depuis OpenSSH 8.5, le client apprend aussi les clés supplémentaires qu’un serveur annonce après une connexion réussie (UpdateHostKeys), ce qui facilite le renouvellement des clés."
+   ]
+  },
+  {
+   "h2": "« Host key verification failed » sans le grand avertissement",
+   "paragraphs": [
+    "Si vous voyez seulement Host key verification failed., SSH n’a pas pu vous poser la question. Cela arrive quand l’hôte est inconnu et qu’aucun terminal ne permet de répondre : git push, rsync ou scp dans un script, une tâche cron, un pipeline de CI ou ssh -o BatchMode=yes. Cela arrive aussi quand vous avez répondu no à la question sur l’empreinte.",
+    "Corrigez en ajoutant la clé d’hôte une fois, après l’avoir vérifiée. Pour un job de CI, enregistrez la ligne known_hosts vérifiée comme secret ou dans le dépôt plutôt que de scanner à chaque exécution, car un scan dans le pipeline ferait confiance à n’importe qui répond."
+   ],
+   "code": "# se connecter une fois à la main et répondre yes après avoir comparé l'empreinte\nssh git@github.com\n\n# ou ajouter la clé et vérifier son empreinte avant de s'y fier\nssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts\nssh-keygen -lf ~/.ssh/known_hosts | grep -i github"
+  },
+  {
+   "h2": "StrictHostKeyChecking : pourquoi ne pas le désactiver",
+   "paragraphs": [
+    "Beaucoup de réponses de forums conseillent StrictHostKeyChecking no ou UserKnownHostsFile /dev/null. Le message disparaît, mais parce que SSH fait alors confiance à tous les serveurs, y compris celui d’un attaquant. La vérification de la clé d’hôte est la seule chose qui prouve que vous parlez à votre serveur et pas à quelqu’un placé entre les deux."
+   ],
+   "table": {
+    "head": [
+     "Valeur",
+     "Nouvel hôte",
+     "Clé changée",
+     "À utiliser pour"
+    ],
+    "rows": [
+     [
+      "`ask` (par défaut)",
+      "Vous demande",
+      "Refuse",
+      "Usage interactif"
+     ],
+     [
+      "`accept-new`",
+      "L’enregistre sans rien dire",
+      "Refuse",
+      "Scripts et automatisation, quand le premier contact est jugé fiable"
+     ],
+     [
+      "`yes`",
+      "Refuse",
+      "Refuse",
+      "Environnements stricts avec un fichier known_hosts géré"
+     ],
+     [
+      "`no`",
+      "L’enregistre sans rien dire",
+      "Avertit, se connecte avec restrictions",
+      "À éviter"
+     ]
+    ]
+   },
+   "code": "# ~/.ssh/config : un choix sûr pour l'automatisation\nHost build-*\n    StrictHostKeyChecking accept-new"
+  },
+  {
+   "h2": "Clés d’hôte modifiées dans les apps SSH pour iPhone et iPad",
+   "paragraphs": [
+    "Les apps SSH sur iOS gardent leur propre liste d’hôtes connus dans l’app, séparée du ~/.ssh/known_hosts de votre Mac ou PC. Un serveur réinstallé peut donc déclencher l’avertissement dans l’app même après correction sur votre ordinateur, et la solution consiste à confirmer ou réinitialiser la clé dans l’app après avoir vérifié l’empreinte.",
+    "Serverline: Client SSH et SFTP vérifie la clé d’hôte à chaque connexion et affiche un avertissement clair quand une clé change : vous pouvez comparer l’empreinte avant toute autre chose. Notre guide [SSH depuis l’iPhone et l’iPad](guide:ssh-on-iphone) couvre la première connexion, et le guide du [fichier ~/.ssh/config](guide:ssh-config-file) explique les alias d’hôtes et les options par hôte."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment corriger « REMOTE HOST IDENTIFICATION HAS CHANGED » ?",
+   "a": "Vérifiez que la nouvelle empreinte correspond à celle du serveur (via la console de l’hébergeur ou ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub sur le serveur). Lancez ensuite ssh-keygen -R nom_d_hote, reconnectez-vous et acceptez la nouvelle clé."
+  },
+  {
+   "q": "Que signifie « Host key verification failed » ?",
+   "a": "SSH a refusé la connexion faute de pouvoir confirmer l’identité du serveur. Soit la clé enregistrée ne correspond pas (vous voyez aussi le grand avertissement au-dessus), soit l’hôte est inconnu et SSH n’a pas pu vous demander, par exemple dans un script, git ou une CI."
+  },
+  {
+   "q": "« Remote host identification has changed », est-ce un piratage ?",
+   "a": "En général non. Les serveurs réinstallés, les adresses IP réattribuées et les VM reconstruites expliquent la plupart des cas. Il peut toutefois s’agir d’une attaque de l’homme du milieu : comparez donc l’empreinte avant de faire confiance à la nouvelle clé, surtout sur un Wi-Fi public."
+  },
+  {
+   "q": "Comment supprimer un hôte de known_hosts ?",
+   "a": "Lancez ssh-keygen -R nom_d_hote, ou ssh-keygen -R \"[nom_d_hote]:port\" pour un serveur sur un autre port que 22. La commande retire aussi les entrées hachées et garde une copie dans ~/.ssh/known_hosts.old."
+  },
+  {
+   "q": "Pourquoi l’avertissement revient-il après ssh-keygen -R ?",
+   "a": "L’entrée est enregistrée sous un autre nom : l’adresse IP, un alias ou la forme [hôte]:port pour un port non standard. Supprimez aussi cette forme, ou effacez le numéro de ligne indiqué dans la ligne Offending key."
+  },
+  {
+   "q": "Puis-je simplement supprimer tout le fichier known_hosts ?",
+   "a": "Oui, mais tous les serveurs redeviennent alors inconnus et vous perdez la protection pour chacun d’eux jusqu’à ce que vous vérifiiez à nouveau chaque empreinte. Supprimer la seule entrée concernée est plus sûr."
+  },
+  {
+   "q": "Faut-il mettre StrictHostKeyChecking à no ?",
+   "a": "Non. SSH ferait alors confiance à n’importe quel serveur, y compris celui d’un attaquant. Pour l’automatisation, utilisez StrictHostKeyChecking accept-new, qui ne fait confiance qu’à la première clé vue et refuse toujours les clés modifiées."
+  },
+  {
+   "q": "Où trouver l’empreinte de la clé d’hôte d’un serveur ?",
+   "a": "Sur le serveur, lancez ssh-keygen -lf sur les fichiers /etc/ssh/ssh_host_*_key.pub. Beaucoup de fournisseurs cloud affichent aussi les empreintes dans le journal de démarrage de l’instance ou dans la console web."
+  }
+ ]
+}

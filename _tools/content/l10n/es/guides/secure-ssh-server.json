@@ -1,0 +1,266 @@
+{
+ "source": "secure-ssh-server",
+ "app": "serverline",
+ "slug": "proteger-servidor-ssh",
+ "title": "Proteger un servidor SSH: checklist de seguridad y fail2ban",
+ "description": "Checklist para proteger SSH: solo claves, sin root, AllowUsers, ufw, fail2ban, actualizaciones automáticas y comprobación con sshd -t, en un orden seguro.",
+ "h1": "Cómo proteger un servidor SSH: checklist de bastionado",
+ "intro": "Para proteger un servidor SSH, permite solo el acceso con clave (PasswordAuthentication no), prohíbe el acceso de root (PermitRootLogin no), limita SSH a los usuarios que lo necesitan (AllowUsers), abre solo el puerto SSH en un firewall como ufw, bloquea los inicios de sesión fallidos repetidos con fail2ban e instala las actualizaciones de seguridad automáticamente. Esos seis pasos frenan casi todos los ataques reales contra SSH. Todo lo demás es ajuste fino.\n\nEsta checklist recorre cada paso en un orden seguro, con los ajustes exactos de sshd_config y los comandos para comprobarlos. La regla más importante va primero: mantén abierta una segunda sesión y ejecuta sshd -t antes de cada recarga, para que una errata nunca te deje fuera de tu propio servidor. Al final tienes un archivo de bastionado completo para copiar y una lista corta de consejos populares que te puedes saltar.",
+ "sections": [
+  {
+   "h2": "La checklist de seguridad SSH de un vistazo",
+   "table": {
+    "head": [
+     "Paso",
+     "Ajuste o comando",
+     "Qué frena"
+    ],
+    "rows": [
+     [
+      "1. Solo claves",
+      "`PasswordAuthentication no`",
+      "Adivinar contraseñas, contraseñas reutilizadas o filtradas"
+     ],
+     [
+      "2. Sin acceso de root",
+      "`PermitRootLogin no`",
+      "Ataques contra el único nombre de usuario que tienen todos los servidores"
+     ],
+     [
+      "3. Lista de permitidos",
+      "`AllowUsers deploy`",
+      "Accesos a través de cuentas olvidadas o de servicio"
+     ],
+     [
+      "4. Menos superficie de ataque",
+      "`MaxAuthTries 3`, `X11Forwarding no`",
+      "Sesiones largas de prueba y error, funciones que no usas"
+     ],
+     [
+      "5. Firewall",
+      "`ufw allow OpenSSH`, `ufw enable`",
+      "Acceso a cualquier otro puerto"
+     ],
+     [
+      "6. fail2ban",
+      "`[sshd] enabled = true`",
+      "Ruido en los logs e intentos repetidos desde una IP"
+     ],
+     [
+      "7. Actualizaciones",
+      "`unattended-upgrades`",
+      "Agujeros conocidos en OpenSSH y en el sistema"
+     ],
+     [
+      "8. Opcional: 2FA",
+      "`AuthenticationMethods publickey,keyboard-interactive`",
+      "Una clave robada ya no basta por sí sola"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Antes de cambiar nada: cómo no quedarte fuera",
+   "paragraphs": [
+    "Cualquier error en sshd_config puede costarte el acceso al servidor. Cuatro hábitos hacen seguro el bastionado: mantén abierta la sesión actual y abre una segunda de reserva, comprueba el archivo con sshd -t tras cada cambio, aplícalo con reload en lugar de reiniciar el servidor y prueba con una conexión nueva antes de cerrar las antiguas. Recargar o reiniciar sshd no termina las sesiones ya abiertas, así que tu sesión de reserva sigue sirviendo aunque los ajustes nuevos estén mal.",
+    "Importante: averigua antes de empezar cómo llegar a tu servidor sin SSH. Casi todos los proveedores tienen una consola web o un sistema de rescate (Hetzner, DigitalOcean, AWS EC2 Serial Console, Oracle Cloud Console Connection). En una Raspberry Pi o un servidor en casa, eso es un teclado y una pantalla."
+   ],
+   "code": "# 1. mantén esta sesión abierta, abre una SEGUNDA y quédate conectado también ahí\n# 2. tras cada cambio: comprobar la sintaxis\nsudo sshd -t && echo OK\n# 3. aplicar sin cortar las sesiones existentes\nsudo systemctl reload ssh      # Debian, Ubuntu\nsudo systemctl reload sshd     # Fedora, RHEL, Rocky, Alma, Arch\n# 4. probar con una conexión NUEVA antes de cerrar las antiguas\nssh deploy@203.0.113.10"
+  },
+  {
+   "h2": "Dónde poner tus ajustes: sshd_config.d y «gana el primer valor»",
+   "paragraphs": [
+    "En Debian, Ubuntu, Fedora y RHEL, /etc/ssh/sshd_config empieza con Include /etc/ssh/sshd_config.d/*.conf. Para la mayoría de las opciones, sshd usa el primer valor que lee, así que un archivo de sshd_config.d gana a cualquier cosa que esté más abajo en el archivo principal. Por eso cambiar PasswordAuthentication en el archivo principal a veces no tiene efecto: las imágenes cloud suelen traer /etc/ssh/sshd_config.d/50-cloud-init.conf con PasswordAuthentication yes.",
+    "Lo limpio es un archivo propio que vaya antes que todos los demás por orden alfabético, por ejemplo 00-hardening.conf. Se lee primero, sobrevive a las actualizaciones de paquetes y reúne tus cambios en un solo sitio. sshd -T muestra qué valor gana de verdad."
+   ],
+   "code": "# ¿qué archivos adicionales hay y qué ajustan?\nls /etc/ssh/sshd_config.d/\ngrep -r . /etc/ssh/sshd_config.d/\n\n# ¿está la línea Include al principio del archivo principal?\ngrep -n Include /etc/ssh/sshd_config\n\n# crea tu propio archivo, que se lee primero\nsudo nano /etc/ssh/sshd_config.d/00-hardening.conf"
+  },
+  {
+   "h2": "Paso 1: permite solo el acceso con clave SSH",
+   "paragraphs": [
+    "Las contraseñas se pueden adivinar, reutilizar o filtrar. Una clave SSH no se puede adivinar, así que desactivar el acceso con contraseña elimina el principal objetivo de los bots que escanean internet todo el día. Asegúrate antes de que tu acceso con clave funciona: entra con la clave en una ventana nueva y solo entonces desactiva las contraseñas. Si el acceso con clave falla, nuestra guía sobre [Permission denied (publickey)](guide:ssh-permission-denied-publickey) repasa todas las causas.",
+    "KbdInteractiveAuthentication no también importa: con UsePAM yes, keyboard-interactive puede pedir la contraseña a través de PAM, lo que sería una segunda forma de entrar con contraseña. Déjalo activado solo si añades verificación en dos pasos (paso 8)."
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-hardening.conf\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no"
+  },
+  {
+   "h2": "Paso 2: desactiva el acceso de root por SSH",
+   "paragraphs": [
+    "Todo servidor Linux tiene un usuario llamado root, así que los bots lo prueban primero. Entra como usuario normal y usa sudo. El valor por defecto de OpenSSH es PermitRootLogin prohibit-password, que sigue permitiendo root con clave. PermitRootLogin no cierra también eso, y cada acción de administración aparece en el log con un nombre de usuario personal.",
+    "En muchos VPS al principio solo tienes root. Crea tu propio usuario antes de cambiar el ajuste, copia la clave y prueba el acceso y sudo en una segunda ventana."
+   ],
+   "code": "# en el servidor, como root: crear un usuario con permisos de sudo\nadduser deploy\nusermod -aG sudo deploy        # Debian, Ubuntu\n# usermod -aG wheel deploy     # Fedora, RHEL, Rocky, Alma\n\n# dar al nuevo usuario la misma clave SSH que usa root\nmkdir -p /home/deploy/.ssh\ncp /root/.ssh/authorized_keys /home/deploy/.ssh/\nchown -R deploy:deploy /home/deploy/.ssh\nchmod 700 /home/deploy/.ssh\nchmod 600 /home/deploy/.ssh/authorized_keys\n\n# probar en una ventana nueva: el acceso y sudo tienen que funcionar\nssh deploy@203.0.113.10\nsudo whoami                    # muestra: root"
+  },
+  {
+   "h2": "Paso 3: permite SSH solo a los usuarios que lo necesitan",
+   "paragraphs": [
+    "AllowUsers convierte SSH en una lista de permitidos: solo pueden entrar los usuarios de la lista, y a todos los demás se les rechaza aunque tengan una clave válida. Eso te protege de cuentas de servicio o usuarios antiguos de los que te habías olvidado. Un patrón como usuario@198.51.100.0/24 permite a un usuario solo desde una red. AllowGroups funciona igual con nombres de grupo y es más cómodo cuando varios administradores comparten un servidor.",
+    "Importante: pon tu propio usuario en la lista. Si defines AllowUsers y te olvidas de ti, el siguiente acceso falla. Mantén abierta la sesión de reserva hasta que hayas probado un acceso nuevo."
+   ],
+   "code": "# solo estos usuarios pueden entrar por SSH\nAllowUsers deploy ana\n\n# deploy solo desde la red de la oficina, ana desde cualquier sitio\nAllowUsers deploy@198.51.100.0/24 ana\n\n# o por grupo: añade usuarios con  sudo usermod -aG sshusers ana\nAllowGroups sshusers"
+  },
+  {
+   "h2": "Paso 4: reduce la superficie de ataque",
+   "paragraphs": [
+    "Estos ajustes son mejoras pequeñas. Desactiva lo que no usas y mantén lo que sí: si usas túneles SSH para bases de datos o interfaces web, deja activado AllowTcpForwarding."
+   ],
+   "table": {
+    "head": [
+     "Opción",
+     "Por defecto",
+     "Recomendado",
+     "Nota"
+    ],
+    "rows": [
+     [
+      "`MaxAuthTries`",
+      "6",
+      "3",
+      "Demasiado bajo provoca «Too many authentication failures» si tu agente tiene muchas claves"
+     ],
+     [
+      "`LoginGraceTime`",
+      "120",
+      "30",
+      "Segundos para completar el inicio de sesión"
+     ],
+     [
+      "`X11Forwarding`",
+      "no (Debian/Ubuntu ponen yes)",
+      "no",
+      "Solo hace falta para apps gráficas por SSH"
+     ],
+     [
+      "`AllowAgentForwarding`",
+      "yes",
+      "no",
+      "Salvo que uses ssh -A a propósito"
+     ],
+     [
+      "`AllowTcpForwarding`",
+      "yes",
+      "no o mantener",
+      "Necesario para túneles SSH y redirección de puertos"
+     ],
+     [
+      "`PermitEmptyPasswords`",
+      "no",
+      "no",
+      "No lo cambies nunca"
+     ],
+     [
+      "`DisableForwarding`",
+      "no",
+      "yes para usuarios restringidos",
+      "Desactiva toda redirección de una vez"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Aplicar y comprobar: sshd -t, sshd -T y reload",
+   "paragraphs": [
+    "sshd -t solo comprueba la sintaxis. sshd -T muestra la configuración efectiva, tras todos los archivos Include y los valores por defecto, y es la única respuesta fiable a «¿de verdad está desactivado el acceso con contraseña?». Después recarga y prueba desde fuera: un intento con contraseña tiene que acabar en Permission denied (publickey)."
+   ],
+   "code": "# 1. comprobar la sintaxis (sin salida = todo bien)\nsudo sshd -t\n\n# 2. los ajustes que sshd usa de verdad, tras todos los Include\nsudo sshd -T | grep -iE '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|allowusers|allowgroups|maxauthtries|x11forwarding)'\n\n# 3. aplicar\nsudo systemctl reload ssh      # Debian, Ubuntu (sshd en otras distribuciones)\n\n# 4. desde tu ordenador: ahora se debe rechazar el acceso con contraseña\nssh -o PubkeyAuthentication=no -o PreferredAuthentications=password deploy@203.0.113.10\n# resultado esperado: deploy@203.0.113.10: Permission denied (publickey)."
+  },
+  {
+   "h2": "Paso 5: firewall con ufw",
+   "paragraphs": [
+    "Un firewall garantiza que solo se pueda llegar a los puertos que tú quieres. En Debian y Ubuntu, ufw es la opción más sencilla. Permite SSH primero y solo después activa el firewall: ufw te avisa cuando lo activas por SSH, porque una regla que faltara te dejaría fuera.",
+    "ufw limit bloquea una IP que abre 6 o más conexiones en 30 segundos. Es una alternativa ligera a fail2ban, pero también te afecta a ti si abres muchas sesiones seguidas, por ejemplo con scripts.",
+    "Nota: los servidores en la nube suelen tener un segundo firewall en el panel del proveedor (grupos de seguridad de AWS, Hetzner Cloud Firewall, listas de seguridad de Oracle). Los dos tienen que permitir el puerto 22. Si SSH deja de funcionar tras un cambio en el firewall, te ayuda nuestra guía sobre [Connection refused y timeouts](guide:ssh-connection-refused)."
+   ],
+   "code": "sudo apt install ufw\nsudo ufw app list              # muestra el perfil \"OpenSSH\"\n\n# permitir SSH ANTES de activar el firewall\nsudo ufw allow OpenSSH         # o: sudo ufw allow 22/tcp\n# opcional en su lugar: bloquear IP con 6+ conexiones en 30 segundos\n# sudo ufw limit OpenSSH\n\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw enable\nsudo ufw status verbose"
+  },
+  {
+   "h2": "Paso 6: fail2ban para SSH",
+   "paragraphs": [
+    "fail2ban lee el log de SSH y bloquea las direcciones IP que fallan demasiado, por defecto durante 10 minutos tras 5 fallos en 10 minutos. Con acceso solo por clave los bots no pueden entrar de todos modos, pero fail2ban mantiene el log legible y frena a quien insiste mucho. Pon tus ajustes en /etc/fail2ban/jail.local, nunca en jail.conf.",
+    "Debian 12 y posteriores no escriben /var/log/auth.log por defecto, así que la jail sshd no arranca y da «Have not found any log file for sshd jail». backend = systemd hace que fail2ban lea el journal de systemd. Añade tu propia IP a ignoreip para que unas cuantas erratas no te dejen fuera."
+   ],
+   "code": "sudo apt install fail2ban\n\n# /etc/fail2ban/jail.local  (no edites nunca jail.conf, las actualizaciones lo sobrescriben)\n[DEFAULT]\nbantime  = 1h\nfindtime = 10m\nmaxretry = 5\n# los reincidentes reciben bloqueos más largos\nbantime.increment = true\nbantime.maxtime   = 1w\n# no bloquearte nunca a ti (la IP de tu casa u oficina)\nignoreip = 127.0.0.1/8 ::1 198.51.100.7\n\n[sshd]\nenabled = true\n# Debian 12 y posteriores registran en el journal, no en /var/log/auth.log\nbackend = systemd"
+  },
+  {
+   "h2": "Comandos de fail2ban que vas a necesitar",
+   "code": "sudo systemctl enable --now fail2ban\nsudo systemctl restart fail2ban          # tras cambiar jail.local\n\nsudo fail2ban-client status sshd         # intentos fallidos e IP bloqueadas\nsudo fail2ban-client set sshd unbanip 198.51.100.7\nsudo journalctl -u fail2ban -n 50        # errores al arrancar"
+  },
+  {
+   "h2": "Paso 7: instala las actualizaciones de seguridad automáticamente",
+   "paragraphs": [
+    "La mayoría de las intrusiones aprovechan agujeros conocidos que ya tienen parche. unattended-upgrades instala las actualizaciones de seguridad cada día. Ubuntu Server lo trae activado por defecto; en Debian lo activas con dos comandos. Algunas actualizaciones (kernel, OpenSSL) solo surten efecto tras un reinicio, así que comprueba de vez en cuando si hay alguno pendiente."
+   ],
+   "code": "# Debian (Ubuntu Server ya lo tiene instalado y activado)\nsudo apt install unattended-upgrades\nsudo dpkg-reconfigure -plow unattended-upgrades\n\n# comprobar que funciona\nsystemctl status unattended-upgrades\nsudo unattended-upgrade --dry-run --debug | tail\n\n# Ubuntu: ¿necesita el servidor un reinicio tras las actualizaciones?\nls /var/run/reboot-required 2>/dev/null && echo \"hace falta reiniciar\""
+  },
+  {
+   "h2": "Paso 8 (opcional): verificación en dos pasos",
+   "paragraphs": [
+    "Con AuthenticationMethods publickey,keyboard-interactive, sshd pide después de la clave un código de un solo uso de una app de autenticación. Un portátil robado o una clave copiada ya no bastan por sí solos. Merece la pena en servidores a los que pueden acceder varias personas o que guardan datos sensibles. Cómo configurarlo sin quedarte fuera está en nuestra guía de [autenticación en dos pasos para SSH](guide:ssh-two-factor-authentication)."
+   ]
+  },
+  {
+   "h2": "Comprueba el resultado: logs y ssh-audit",
+   "paragraphs": [
+    "El log muestra si los bots fallan ahora en el punto correcto: con acceso solo por clave ves líneas como Connection closed by authenticating user o Invalid user, pero ya no fallos de contraseña. ssh-audit (paquete ssh-audit en Debian y Ubuntu) revisa el servidor desde fuera y lista los algoritmos débiles, si los hay. Las versiones actuales de OpenSSH usan valores por defecto seguros, así que normalmente no encontrarás nada que arreglar."
+   ],
+   "code": "# inicios de sesión fallidos hoy (la unidad es \"ssh\" en Debian/Ubuntu, \"sshd\" en otras)\nsudo journalctl -u ssh --since today | grep -iE 'failed|invalid user'\n\n# inicios de sesión correctos\nsudo journalctl -u ssh --since today | grep Accepted\n\n# auditar desde tu ordenador los algoritmos y ajustes del servidor\nssh-audit 203.0.113.10"
+  },
+  {
+   "h2": "Lo que no hace falta que te preocupe",
+   "list": [
+    "Cambiar el puerto SSH: reduce el ruido en los logs, pero no es una protección, porque los escáneres de puertos lo encuentran en segundos. Si lo haces, abre antes el puerto nuevo en todos los firewalls. En Ubuntu 22.10 y posteriores, sshd arranca a través de ssh.socket, así que un Port nuevo también requiere sudo systemctl daemon-reload y sudo systemctl restart ssh.socket.",
+    "Listas propias de Ciphers, MACs y KexAlgorithms: los valores por defecto de OpenSSH son modernos. Las listas copiadas de entradas de blog antiguas a menudo quitan algoritmos buenos o rompen clientes más antiguos.",
+    "Port knocking y bloquear países enteros: mucho esfuerzo y, con acceso solo por clave, casi no aporta nada.",
+    "Bloqueos muy largos o permanentes: los bots cambian de IP constantemente. Una hora con bantime.increment es suficiente.",
+    "OpenSSH 9.8 y posteriores (Debian 13, Fedora recientes) traen integrado PerSourcePenalties y frenan las direcciones que fallan una y otra vez. fail2ban sigue siendo útil encima, pero ahí es menos urgente."
+   ]
+  },
+  {
+   "h2": "Archivo de bastionado completo para copiar",
+   "paragraphs": [
+    "Ajusta AllowUsers a tus nombres de usuario, guarda el archivo, ejecuta sudo sshd -t, recarga y prueba en una ventana nueva mientras la sesión antigua sigue abierta."
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-hardening.conf\n# Comprobar con: sudo sshd -t && sudo sshd -T\n\n# Acceso: solo claves, sin root\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no\nPermitRootLogin no\n\n# Quién puede entrar\nAllowUsers deploy ana\n\n# Menos oportunidades para adivinar y conexiones colgadas\nMaxAuthTries 3\nLoginGraceTime 30\n\n# Desactiva lo que no usas\nX11Forwarding no\nAllowAgentForwarding no\n# AllowTcpForwarding no      # solo si nunca usas túneles SSH"
+  },
+  {
+   "h2": "Gestionar un servidor protegido desde iPhone, iPad o Mac",
+   "paragraphs": [
+    "El acceso solo con clave y la 2FA funcionan igual de bien en el móvil. Serverline: Cliente SSH y SFTP para iPhone, iPad y Mac puede generar claves Ed25519, ECDSA y RSA o guardar una clave en el Secure Enclave, de modo que nunca pueda salir del dispositivo. El inicio de sesión en dos pasos (keyboard-interactive) forma parte de la versión gratuita, y la app te avisa claramente cuando cambia la clave de host de un servidor. Nuestra guía sobre [claves SSH en el iPhone](guide:ssh-key-iphone) muestra cómo añadir la clave a un servidor antes de desactivar las contraseñas."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo protejo mi servidor SSH?",
+   "a": "Permite solo el acceso con clave (PasswordAuthentication no), desactiva el acceso de root (PermitRootLogin no), limita los usuarios con AllowUsers, permite solo el puerto SSH en un firewall, usa fail2ban y activa las actualizaciones de seguridad automáticas. Comprueba cada cambio con sudo sshd -t y mantén abierta una segunda sesión mientras pruebas."
+  },
+  {
+   "q": "¿Qué es el bastionado (hardening) de SSH?",
+   "a": "Bastionar SSH significa cambiar los ajustes por defecto del servidor SSH para que funcionen menos ataques: sin contraseñas, sin acceso de root, menos usuarios y funciones permitidos, más un firewall, fail2ban y actualizaciones alrededor."
+  },
+  {
+   "q": "¿Sigo necesitando fail2ban si el acceso con contraseña está desactivado?",
+   "a": "Ya no es imprescindible, porque los bots no pueden adivinar una clave. Aun así, fail2ban mantiene los logs legibles, bloquea pronto a los escáneres y protege otros servicios que añadas más adelante. En un servidor pequeño casi no cuesta nada."
+  },
+  {
+   "q": "¿Por qué fail2ban no arranca la jail sshd en Debian 12?",
+   "a": "Debian 12 y posteriores registran SSH en el journal de systemd y no tienen /var/log/auth.log salvo que instales rsyslog. Pon backend = systemd en la sección [sshd] de /etc/fail2ban/jail.local y reinicia fail2ban."
+  },
+  {
+   "q": "He puesto PasswordAuthentication no, pero las contraseñas siguen funcionando. ¿Por qué?",
+   "a": "Otro archivo lo define antes. sshd usa el primer valor que lee, y los archivos de /etc/ssh/sshd_config.d/, como 50-cloud-init.conf, van antes que el resto del archivo principal. Ejecuta sudo sshd -T | grep passwordauthentication y pon tu ajuste en un archivo como 00-hardening.conf."
+  },
+  {
+   "q": "¿Debo cambiar el puerto SSH del 22?",
+   "a": "Es opcional. Otro puerto significa menos líneas de bots en el log, pero ninguna protección real. El acceso solo con clave importa mucho más. Si lo cambias, permite primero el puerto nuevo en todos los firewalls y prueba antes de cerrar tu sesión."
+  },
+  {
+   "q": "¿Reiniciar sshd corta mi sesión SSH actual?",
+   "a": "No. Recargar o reiniciar el servicio SSH mantiene abiertas las sesiones existentes; solo los nuevos inicios de sesión usan los ajustes nuevos. Por eso pruebas con una segunda conexión mientras la primera sigue abierta."
+  },
+  {
+   "q": "¿Cómo desbloqueo mi propia IP en fail2ban?",
+   "a": "Entra desde otra red o a través de la consola de tu proveedor y ejecuta sudo fail2ban-client set sshd unbanip TU_IP. Añade tu IP a ignoreip en jail.local para que no vuelva a pasar."
+  }
+ ]
+}

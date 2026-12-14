@@ -1,0 +1,257 @@
+{
+ "source": "ssh-two-factor-authentication",
+ "app": "serverline",
+ "slug": "autenticacion-dos-factores-ssh",
+ "title": "Autenticación en dos pasos para SSH con Google Authenticator",
+ "description": "Configura 2FA en SSH con Google Authenticator: libpam-google-authenticator, PAM, AuthenticationMethods publickey,keyboard-interactive, pruebas y recuperación.",
+ "h1": "Autenticación en dos pasos para SSH con Google Authenticator (TOTP)",
+ "intro": "Para añadir verificación en dos pasos a SSH, instala libpam-google-authenticator, ejecuta google-authenticator con tu usuario y escanea el secreto con una app de autenticación, añade auth required pam_google_authenticator.so a /etc/pam.d/sshd y pon KbdInteractiveAuthentication yes y AuthenticationMethods publickey,keyboard-interactive en sshd_config. A partir de ahí, sshd te pide un código de 6 cifras después de tu clave SSH. Mantén abierta tu sesión actual hasta que funcione un acceso nuevo con clave y código.\n\nEsta guía recorre cada paso en Debian y Ubuntu, explica las dos variantes de PAM (clave más código, o clave más contraseña más código), muestra cómo probar sin riesgo, cómo eximir a tu red de casa o a los scripts de copia de seguridad y qué hacer si pierdes el móvil. Sirve cualquier app TOTP: Google Authenticator, Microsoft Authenticator, 2FAS, Aegis o la app Contraseñas del iPhone.",
+ "sections": [
+  {
+   "h2": "Cómo funciona la 2FA en SSH",
+   "paragraphs": [
+    "OpenSSH no tiene soporte propio para TOTP. Delega el segundo paso en PAM mediante la autenticación keyboard-interactive: sshd comprueba primero tu clave, luego PAM pide el código, y pam_google_authenticator lo compara con el código calculado a partir del secreto de ~/.google_authenticator. Pese al nombre, el módulo no tiene nada que ver con tu cuenta de Google y funciona totalmente sin conexión. AuthenticationMethods publickey,keyboard-interactive le dice a sshd que hacen falta los dos pasos, en ese orden."
+   ]
+  },
+  {
+   "h2": "Opciones de 2FA para SSH comparadas",
+   "table": {
+    "head": [
+     "Método",
+     "Qué necesitas",
+     "Ideal para",
+     "Límites"
+    ],
+    "rows": [
+     [
+      "Clave + código TOTP",
+      "`libpam-google-authenticator`, app de autenticación",
+      "La mayoría de los servidores, cualquier cliente SSH con keyboard-interactive",
+      "Teclear el código en cada acceso, rompe la automatización simple"
+     ],
+     [
+      "Contraseña + código TOTP",
+      "Lo mismo, `common-auth` sigue activo",
+      "Servidores donde las claves no son una opción",
+      "Más débil que una clave, las contraseñas pueden filtrarse"
+     ],
+     [
+      "Llave de seguridad FIDO2",
+      "Clave `ed25519-sk`, OpenSSH 8.2+ en ambos lados, YubiKey o similar",
+      "2FA por hardware en un solo paso, se confirma tocando",
+      "Necesita un cliente que admita claves sk"
+     ],
+     [
+      "Clave ligada al hardware del dispositivo",
+      "Clave en Secure Enclave o TPM, opcionalmente tras Face ID",
+      "Móviles y portátiles, la clave no se puede copiar",
+      "Protege contra el robo de la clave, no es un segundo factor en el servidor"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Antes de empezar: no quedarte fuera",
+   "list": [
+    "El acceso con clave SSH funciona para todos los usuarios que van a tener 2FA. Si no, arregla eso primero con nuestra guía sobre [Permission denied (publickey)](guide:ssh-permission-denied-publickey).",
+    "Una sesión se queda abierta todo el tiempo y pruebas en una segunda ventana.",
+    "Sabes cómo llegar al servidor sin SSH: consola web del proveedor, sistema de rescate o teclado y pantalla.",
+    "El reloj del servidor está sincronizado. Un reloj desfasado más de uno o dos minutos hace fallar todos los códigos.",
+    "Tienes una app de autenticación instalada en el móvil."
+   ],
+   "code": "# ¿funciona el acceso con clave? (desde tu ordenador, no debe pedir contraseña)\nssh deploy@203.0.113.10\n\n# ¿reloj sincronizado? Los códigos TOTP dependen de la hora\ntimedatectl            # busca: System clock synchronized: yes"
+  },
+  {
+   "h2": "Paso 1: instala libpam-google-authenticator",
+   "paragraphs": [
+    "El paquete contiene el módulo PAM y el comando google-authenticator, que crea el secreto."
+   ],
+   "code": "# Debian, Ubuntu, Raspberry Pi OS\nsudo apt install libpam-google-authenticator\n\n# Fedora (RHEL, Rocky, Alma: activa antes EPEL)\nsudo dnf install google-authenticator"
+  },
+  {
+   "h2": "Paso 2: crea el secreto para tu usuario",
+   "paragraphs": [
+    "Ejecuta google-authenticator con el usuario que inicia sesión, no con sudo; si no, el archivo acaba en el directorio personal de root. Con las opciones de abajo no hace ninguna pregunta. Sin opciones, las hace una a una: puedes responder que sí a los códigos basados en tiempo, a actualizar el archivo, a impedir la reutilización y a limitar los intentos, y que no a la ventana de tiempo más amplia.",
+    "Muestra un código QR, una clave secreta y varios códigos de emergencia (scratch codes). Guarda los códigos de emergencia en un sitio seguro, por ejemplo en tu gestor de contraseñas o en papel: cada uno te permite entrar una vez sin el móvil.",
+    "Consejo: si ejecutas esto desde el terminal de tu iPhone, no puedes escanear un QR en la misma pantalla. Copia la clave secreta y añádela a mano en tu app de autenticación («introducir clave de configuración»). La app Contraseñas del iPhone también puede guardar el código: abre la entrada, elige Configurar código de verificación e introduce la clave."
+   ],
+   "code": "# con el usuario que entra por SSH, NO con sudo\ngoogle-authenticator -t -d -f -r 3 -R 30 -w 3\n\n# el archivo que escribe (solo lo puedes leer tú)\nls -l ~/.google_authenticator",
+   "table": {
+    "head": [
+     "Opción",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "`-t`",
+      "Códigos basados en tiempo (TOTP), un código nuevo cada 30 segundos"
+     ],
+     [
+      "`-d`",
+      "Cada código solo se puede usar una vez"
+     ],
+     [
+      "`-f`",
+      "Escribe ~/.google_authenticator sin preguntar"
+     ],
+     [
+      "`-r 3 -R 30`",
+      "Como máximo 3 accesos cada 30 segundos"
+     ],
+     [
+      "`-w 3`",
+      "Acepta el código actual más uno anterior y uno posterior (desfase del reloj)"
+     ],
+     [
+      "`-e N`",
+      "Número de códigos de emergencia (máx. 10)"
+     ],
+     [
+      "`-s ARCHIVO`",
+      "Guarda el secreto en otro sitio (añade entonces secret= a la línea de PAM)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Paso 3: configura PAM",
+   "paragraphs": [
+    "En Debian y Ubuntu, /etc/pam.d/sshd empieza con @include common-auth, que pide la contraseña de Unix. Tú eliges qué pide el segundo paso:",
+    "Variante A, clave más código: comenta @include common-auth y añade debajo la línea de pam_google_authenticator. Tras la clave, sshd solo pide el código de verificación. Es la configuración habitual.",
+    "Variante B, clave más contraseña más código: deja activo @include common-auth y añade la línea debajo. sshd pide entonces la contraseña y luego el código. Tres factores, pero más que teclear.",
+    "Importante: la variante A solo tiene sentido junto con AuthenticationMethods publickey,keyboard-interactive y PasswordAuthentication no (paso 4). Si no, la pila de PAM dejaría de pedir contraseña alguna para otros métodos de acceso."
+   ],
+   "code": "# /etc/pam.d/sshd  (Debian, Ubuntu)\n\n# Variante A: clave SSH + código. Comenta la petición de contraseña:\n# @include common-auth\n\n# ... y añade esta línea justo debajo:\nauth required pam_google_authenticator.so"
+  },
+  {
+   "h2": "Paso 4: configura sshd",
+   "paragraphs": [
+    "Ubuntu y Debian traen sshd_config con KbdInteractiveAuthentication no, lo que bloquea la petición del código. Pon tus ajustes en un archivo de /etc/ssh/sshd_config.d/ para que se lean primero y ganen. Las guías antiguas usan ChallengeResponseAuthentication yes: es el nombre antiguo y obsoleto de la misma opción y sigue funcionando, pero usa el nuevo.",
+    "Para la variante B, usa el mismo archivo. Solo cambia la parte de PAM."
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-2fa.conf\nUsePAM yes\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication yes\nAuthenticationMethods publickey,keyboard-interactive"
+  },
+  {
+   "h2": "Paso 5: prueba sin cerrar tu sesión",
+   "paragraphs": [
+    "Comprueba la sintaxis, recarga y entra desde una segunda ventana. Con ssh -v ves los dos pasos: la clave da un éxito parcial y luego llega la petición del código. Solo cuando funcione un acceso con clave y código cierras la sesión antigua."
+   ],
+   "code": "# en el servidor, en la sesión que mantienes abierta\nsudo sshd -t && sudo systemctl reload ssh     # sshd en Fedora/RHEL\n\n# desde tu ordenador, en una ventana NUEVA\nssh -v deploy@203.0.113.10\n...\ndebug1: Authenticated using \"publickey\" with partial success.\ndebug1: Authentications that can continue: keyboard-interactive\ndebug1: Next authentication method: keyboard-interactive\nVerification code:"
+  },
+  {
+   "h2": "Excepciones: red de casa, scripts de copia de seguridad y Git",
+   "paragraphs": [
+    "Los scripts, las tareas cron, las copias con rsync y los pipelines de CI no pueden teclear un código. Dales un usuario propio con acceso solo por clave mediante un bloque Match, o sáltate la 2FA desde una red de confianza. Los bloques Match prevalecen sobre el AuthenticationMethods global y van al final del sshd_config principal, porque todo lo que sigue a una línea Match pertenece a ese bloque."
+   ],
+   "code": "# al FINAL de /etc/ssh/sshd_config (los bloques Match llegan hasta el final del archivo)\n\n# sin código desde la red de casa\nMatch Address 192.168.1.0/24\n    AuthenticationMethods publickey\n\n# usuario de copias para scripts: solo clave, sin redirecciones\nMatch User backup\n    AuthenticationMethods publickey\n    DisableForwarding yes"
+  },
+  {
+   "h2": "Acceso de root y 2FA",
+   "paragraphs": [
+    "Con el valor por defecto PermitRootLogin prohibit-password, sshd desactiva para root el acceso con contraseña y con keyboard-interactive. Así que root no puede superar el paso del código y ya no puede entrar en absoluto. Eso es bueno: entra con tu usuario normal con clave y código, y luego usa sudo. Si root de verdad tiene que entrar directamente, necesita su propio /root/.google_authenticator y PermitRootLogin yes, algo que no recomendamos."
+   ]
+  },
+  {
+   "h2": "¿Has perdido el móvil? Opciones de recuperación",
+   "list": [
+    "Usa un código de emergencia en lugar del código TOTP. Cada código funciona una vez.",
+    "Restaura la app de autenticación desde su copia de seguridad (la mayoría pueden sincronizar o exportar), o vuelve a añadir el secreto: es la primera línea de ~/.google_authenticator.",
+    "Si nada funciona, entra por la consola del proveedor y aparta el archivo del secreto del usuario o desactiva la 2FA; luego vuelve a configurarla con google-authenticator."
+   ],
+   "code": "# desde la consola web del proveedor o el sistema de rescate:\n# desactivar la 2FA para un usuario apartando el secreto\nsudo mv /home/deploy/.google_authenticator /home/deploy/.google_authenticator.off\n\n# o desactivarla para todos: quita o renombra el archivo adicional\nsudo mv /etc/ssh/sshd_config.d/00-2fa.conf /root/00-2fa.conf.off\nsudo sshd -t && sudo systemctl reload ssh"
+  },
+  {
+   "h2": "Problemas habituales",
+   "table": {
+    "head": [
+     "Síntoma",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "Se rechazan todos los códigos",
+      "El reloj del servidor va desfasado",
+      "`timedatectl`, activa NTP: `sudo timedatectl set-ntp true`"
+     ],
+     [
+      "No aparece ninguna petición de código",
+      "KbdInteractiveAuthentication está en no en algún sitio",
+      "`sudo sshd -T | grep kbdinteractive`, revisa sshd_config.d"
+     ],
+     [
+      "Pide contraseña y código",
+      "`@include common-auth` sigue activo",
+      "Variante A: coméntalo"
+     ],
+     [
+      "Permission denied tras la clave",
+      "Falta ~/.google_authenticator o está mal",
+      "Ejecuta google-authenticator con ese usuario; el archivo debe pertenecerle"
+     ],
+     [
+      "Root ya no puede entrar",
+      "PermitRootLogin prohibit-password bloquea keyboard-interactive",
+      "Entra con un usuario normal y usa sudo"
+     ],
+     [
+      "scp, rsync o git push se quedan colgados",
+      "Un cliente no interactivo no puede responder",
+      "Bloque Match con acceso solo por clave para ese usuario"
+     ],
+     [
+      "El código funciona una vez y luego falla",
+      "`-d` impide reutilizarlo en 30 segundos",
+      "Espera al siguiente código"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Funciona la 2FA con SFTP, scp y redirección de puertos?",
+   "paragraphs": [
+    "Sí, siempre que el cliente pueda mostrar la petición keyboard-interactive. sftp, scp y ssh -L desde un terminal piden el código igual que un acceso normal. Para no teclear el código en cada conexión, ControlMaster en ~/.ssh/config reutiliza una conexión autenticada para varias sesiones. Mira nuestra guía del [archivo de configuración de SSH](guide:ssh-config-file)."
+   ]
+  },
+  {
+   "h2": "2FA para SSH en iPhone, iPad y Mac",
+   "paragraphs": [
+    "No todas las apps gestionan bien keyboard-interactive. Serverline: Cliente SSH y SFTP admite el inicio de sesión en dos pasos (keyboard-interactive) en la versión gratuita en iPhone, iPad y Mac: entra con tu clave y luego muestra la petición de código del servidor. Las claves pueden guardarse en el Llavero, opcionalmente protegidas con Face ID, o en el Secure Enclave, de donde no se pueden copiar fuera del dispositivo. Para el resto de pasos de bastionado, lee nuestra checklist para [proteger un servidor SSH](guide:secure-ssh-server)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo configuro la autenticación en dos pasos para SSH?",
+   "a": "Instala libpam-google-authenticator, ejecuta google-authenticator con tu usuario y añade el secreto a una app de autenticación, añade auth required pam_google_authenticator.so a /etc/pam.d/sshd y pon KbdInteractiveAuthentication yes y AuthenticationMethods publickey,keyboard-interactive. Ejecuta sudo sshd -t, recarga y prueba en una segunda ventana."
+  },
+  {
+   "q": "¿La 2FA de SSH con Google Authenticator necesita una cuenta de Google?",
+   "a": "No. El módulo PAM y la app usan el estándar abierto TOTP y funcionan sin conexión. Sirve cualquier app TOTP, por ejemplo Microsoft Authenticator, 2FAS, Aegis o la app Contraseñas del iPhone."
+  },
+  {
+   "q": "¿Puedo combinar una clave SSH con un código 2FA?",
+   "a": "Sí, es la configuración recomendada: AuthenticationMethods publickey,keyboard-interactive exige primero la clave y después el código. Comenta @include common-auth en /etc/pam.d/sshd para que no se pida ninguna contraseña entre medias."
+  },
+  {
+   "q": "¿Qué es la autenticación keyboard-interactive?",
+   "a": "Un método genérico de acceso SSH en el que el servidor envía preguntas y el cliente se las muestra al usuario, por ejemplo «Verification code:». sshd pasa estas preguntas a PAM, y así es como los códigos TOTP, los tokens OTP y métodos parecidos llegan a SSH."
+  },
+  {
+   "q": "¿Qué pasa si pierdo el móvil?",
+   "a": "Usa uno de los códigos de emergencia que mostró google-authenticator. Si no te queda ninguno, entra por la consola de tu proveedor, aparta ~/.google_authenticator y vuelve a ejecutar google-authenticator."
+  },
+  {
+   "q": "¿Por qué mi código 2FA siempre es incorrecto?",
+   "a": "Casi siempre es el reloj del servidor. Los códigos TOTP cambian cada 30 segundos, así que un reloj desfasado un minuto o más falla. Revisa timedatectl y activa la sincronización de hora con sudo timedatectl set-ntp true."
+  },
+  {
+   "q": "¿Cómo me salto la 2FA para scripts o para mi red local?",
+   "a": "Añade un bloque Match al final de sshd_config, por ejemplo Match User backup o Match Address 192.168.1.0/24, con AuthenticationMethods publickey debajo. Así el código solo se exige en el resto de casos."
+  },
+  {
+   "q": "¿Una llave de seguridad FIDO2 es mejor que TOTP para SSH?",
+   "a": "Resiste mejor el phishing y solo hay que tocarla, y funciona sin cambios en PAM mediante claves ed25519-sk (OpenSSH 8.2 y posteriores). La pega es que tu cliente SSH tiene que admitir claves sk. TOTP funciona con casi cualquier cliente."
+  }
+ ]
+}

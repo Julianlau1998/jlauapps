@@ -1,0 +1,204 @@
+{
+ "source": "create-txt-file-on-mac",
+ "app": "txt-editor",
+ "slug": "creer-fichier-txt-mac",
+ "title": "Créer un fichier .txt sur Mac : TextEdit, Finder, Terminal",
+ "description": "Créer un fichier texte sur Mac : un .txt dans TextEdit, un fichier vide dans un dossier du Finder ou via Terminal. Et que faire contre le .rtf.",
+ "h1": "Comment créer un fichier texte (.txt) sur Mac",
+ "intro": "En bref : ouvrez TextEdit, choisissez Format › Convertir au format texte (Maj-Cmd-T), tapez votre texte puis Fichier › Enregistrer. Le fichier est enregistré avec l’extension .txt. S’il vous faut seulement un fichier vide, tapez touch notes.txt dans Terminal : il apparaît dans le dossier courant.\n\nDeux choses piègent souvent : TextEdit ouvre chaque nouveau document en texte enrichi, vous obtenez donc un fichier .rtf si vous ne changez rien, et le Finder n’a aucune commande « Nouveau fichier texte ». Ce guide détaille TextEdit pas à pas, comment faire du texte brut le format par défaut, trois façons de créer un fichier vide dans un dossier du Finder, des commandes Terminal à copier, l’encodage et les fins de ligne, les problèmes courants et comment ouvrir ensuite le fichier sur iPhone ou iPad.",
+ "sections": [
+  {
+   "h2": "Créer un fichier .txt avec TextEdit en 5 étapes",
+   "paragraphs": [
+    "TextEdit est installé sur chaque Mac (dossier Applications, ou Cmd-Espace puis tapez TextEdit). Ces étapes valent pour les versions actuelles de macOS :"
+   ],
+   "list": [
+    "Étape 1 : ouvrez TextEdit. Si iCloud Drive est activé pour TextEdit, une fenêtre d’ouverture s’affiche d’abord : cliquez sur Nouveau document. Si TextEdit est déjà ouvert, choisissez Fichier › Nouveau.",
+    "Étape 2 : choisissez Format › Convertir au format texte (Maj-Cmd-T). La barre de mise en forme disparaît. Si le menu propose plutôt Convertir au format RTF, le document est déjà en texte brut.",
+    "Étape 3 : tapez ou collez votre texte.",
+    "Étape 4 : choisissez Fichier › Enregistrer (Cmd-S), saisissez un nom et choisissez un dossier, par exemple Bureau, Documents ou iCloud Drive.",
+    "Étape 5 : dans la fenêtre d’enregistrement, laissez l’encodage sur Unicode (UTF-8) et gardez cochée l’option qui ajoute .txt quand aucune extension n’est indiquée. Cliquez sur Enregistrer."
+   ]
+  },
+  {
+   "h2": "Faire du texte brut le format par défaut de TextEdit",
+   "paragraphs": [
+    "Si vous écrivez souvent des fichiers texte, réglez TextEdit une fois sur le texte brut et sautez l’étape 2 à l’avenir. Choisissez TextEdit › Réglages (Préférences sur les anciennes versions de macOS) puis l’onglet Nouveau document. Sous Format, sélectionnez Texte.",
+    "Dans l’onglet Ouvrir et enregistrer, deux autres réglages comptent pour les fichiers .txt :"
+   ],
+   "list": [
+    "« Ajouter l’extension .txt aux fichiers en texte brut » : laissez cette option activée, pour que chaque fichier texte soit enregistré sous nom.txt.",
+    "Encodage des fichiers en texte brut : réglez l’enregistrement sur Unicode (UTF-8). Pour l’ouverture, Automatique convient à la plupart des fichiers ; choisissez un encodage précis seulement si un fichier s’ouvre avec des caractères illisibles.",
+    "Tant que vous y êtes : l’option qui affiche les fichiers HTML sous forme de code plutôt que de texte mis en forme est utile si vous voulez modifier des fichiers .html comme du texte."
+   ]
+  },
+  {
+   "h2": "Créer un fichier texte vide dans un dossier du Finder",
+   "paragraphs": [
+    "Windows propose clic droit › Nouveau › Document texte. macOS n’a pas d’équivalent intégré : le Finder sait créer un nouveau dossier, mais pas un nouveau fichier. Il existe trois solutions de contournement.",
+    "1. Enregistrer dans le dossier depuis TextEdit. Créez le fichier dans TextEdit comme ci-dessus et choisissez le dossier dans la fenêtre d’enregistrement. Astuce : faites glisser un dossier du Finder sur la fenêtre d’enregistrement pour y aller directement.",
+    "2. Passer par Terminal. Tapez cd suivi d’une espace, faites glisser le dossier du Finder dans la fenêtre de Terminal (cela insère son chemin), appuyez sur Entrée, puis lancez touch avec un nom de fichier :"
+   ],
+   "code": "cd ~/Documents/Projets\ntouch notes.txt\nopen -e notes.txt   # ouvre le nouveau fichier dans TextEdit"
+  },
+  {
+   "h2": "Ajouter une action rapide « Nouveau fichier texte » au Finder",
+   "paragraphs": [
+    "3. Créez une action rapide une fois pour toutes et utilisez-la ensuite depuis le menu du clic droit. Dans Automator, choisissez Fichier › Nouveau, puis Action rapide, réglez « Le processus reçoit » sur dossiers dans Finder, ajoutez l’action Exécuter un script shell, réglez « Transmettre l’entrée » sur comme arguments et collez le script ci-dessous. Enregistrez-le sous « Nouveau fichier texte ». Ensuite, faites un clic droit sur un dossier dans le Finder et choisissez Actions rapides › Nouveau fichier texte : un fichier vide untitled.txt apparaît dedans, et le script ajoute un numéro si ce nom est déjà pris.",
+    "L’app Raccourcis sait faire la même chose : activez « Utiliser comme action rapide » pour le Finder dans les détails du raccourci et ajoutez une action Exécuter un script shell avec la même commande touch. Si vous ne voulez rien construire, des extensions Finder du Mac App Store ajoutent un élément « Nouveau fichier » au menu du clic droit."
+   ],
+   "code": "for dir in \"$@\"; do\n  f=\"$dir/untitled.txt\"; n=2\n  while [ -e \"$f\" ]; do f=\"$dir/untitled $n.txt\"; n=$((n+1)); done\n  touch \"$f\"\ndone"
+  },
+  {
+   "h2": "Créer un fichier texte dans Terminal",
+   "paragraphs": [
+    "Terminal (Applications › Utilitaires) est la voie la plus rapide quand vous connaissez le nom du fichier. Chaque commande agit dans le dossier courant ; pwd indique lequel, et open . l’affiche dans le Finder."
+   ],
+   "table": {
+    "head": [
+     "Commande",
+     "Ce qu’elle fait"
+    ],
+    "rows": [
+     [
+      "`touch notes.txt`",
+      "Crée un fichier vide. Si le fichier existe, seule sa date change, le contenu reste."
+     ],
+     [
+      "`echo \"Bonjour\" > notes.txt`",
+      "Crée le fichier avec une ligne de texte. Attention : > écrase un fichier existant."
+     ],
+     [
+      "`echo \"Suite\" >> notes.txt`",
+      "Ajoute une ligne à la fin sans rien effacer."
+     ],
+     [
+      "`nano notes.txt`",
+      "Ouvre un éditeur simple dans Terminal. Ctrl-O enregistre, Ctrl-X quitte."
+     ],
+     [
+      "`open -e notes.txt`",
+      "Ouvre le fichier dans TextEdit."
+     ],
+     [
+      "`cat notes.txt`",
+      "Affiche le contenu dans Terminal."
+     ],
+     [
+      "`file -I notes.txt`",
+      "Indique le type et l’encodage du fichier, par exemple text/plain; charset=utf-8."
+     ]
+    ]
+   },
+   "code": "cd ~/Desktop\necho \"Liste de courses\" > liste.txt\necho \"- lait\" >> liste.txt\ncat liste.txt"
+  },
+  {
+   "h2": "Autres éditeurs de texte pour Mac",
+   "paragraphs": [
+    "TextEdit suffit pour des notes et des listes. Pour du code, des fichiers de configuration, de gros logs ou de nombreux fichiers à la fois, un éditeur dédié est plus confortable. Tous ceux-ci enregistrent en texte brut avec le choix de l’encodage et des fins de ligne :"
+   ],
+   "list": [
+    "CotEditor : gratuit et open source, conçu pour le texte brut sur macOS, avec l’encodage et les fins de ligne affichés dans la fenêtre. Disponible sur le Mac App Store.",
+    "BBEdit : un éditeur de texte Mac de longue date. Ses fonctions de base restent gratuites après l’essai ; les fonctions avancées demandent un achat ou un abonnement.",
+    "Visual Studio Code : l’éditeur de code gratuit de Microsoft. L’encodage (UTF-8) et les fins de ligne (LF ou CRLF) s’affichent dans la barre d’état en bas et se changent d’un clic."
+   ]
+  },
+  {
+   "h2": "Encodage et fins de ligne",
+   "paragraphs": [
+    "Enregistrez vos fichiers texte en UTF-8. Cet encodage couvre toutes les langues, les accents, le ç et les emoji, et c’est ce qu’attendent aujourd’hui les autres Mac, les iPhone, Windows, Linux et les sites web. TextEdit l’utilise quand vous choisissez Unicode (UTF-8) dans la fenêtre d’enregistrement ou dans les réglages.",
+    "Fins de ligne : macOS, iOS et Linux terminent une ligne par un saut de ligne (LF), Windows utilise traditionnellement un retour chariot suivi d’un saut de ligne (CRLF). Les éditeurs actuels lisent les deux sur tous les systèmes. Cela ne compte que pour certains scripts et outils ; VS Code, BBEdit et CotEditor vous laissent choisir.",
+    "Si un fichier venu d’un PC Windows affiche « Ã© » au lieu de « é », il a été enregistré dans un ancien encodage comme Windows-1252. Le [guide pour réparer l’encodage](guide:fix-text-file-encoding) montre comment le rouvrir avec le bon encodage dans TextEdit et l’enregistrer en UTF-8."
+   ]
+  },
+  {
+   "h2": "Problèmes courants et solutions",
+   "table": {
+    "head": [
+     "Problème",
+     "Cause",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "Le fichier est enregistré en .rtf",
+      "Le document était encore en texte enrichi",
+      "Format › Convertir au format texte, puis enregistrer à nouveau. Choisir Texte par défaut sous TextEdit › Réglages › Nouveau document."
+     ],
+     [
+      "Le fichier s’appelle notes.txt.rtf",
+      "Vous avez tapé .txt dans le nom d’un document en texte enrichi et choisi de garder les deux extensions",
+      "Convertir d’abord en texte brut, puis enregistrer sous notes.txt. Supprimer la copie .txt.rtf."
+     ],
+     [
+      "Aucun .txt visible dans le nom",
+      "macOS masque les extensions",
+      "Finder › Réglages › Avancés › Afficher toutes les extensions de fichier, ou sélectionner le fichier, appuyer sur Cmd-I et décocher Masquer l’extension sous Nom et extension."
+     ],
+     [
+      "Le menu de format ne propose pas .txt",
+      "Un document en texte enrichi ne peut pas être enregistré en .txt depuis la fenêtre d’enregistrement",
+      "Convertir avec Format › Convertir au format texte avant d’enregistrer."
+     ],
+     [
+      "Accents illisibles",
+      "Mauvais encodage à l’ouverture",
+      "Ouvrir via Fichier › Ouvrir, choisir l’encodage dans la fenêtre (cliquer sur Options si le menu est masqué), puis enregistrer en UTF-8."
+     ],
+     [
+      "Un .rtf renommé en .txt est plein de codes",
+      "Renommer ne convertit pas le contenu",
+      "Ouvrir le .rtf dans TextEdit, convertir au format texte, enregistrer comme nouveau fichier."
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ouvrir le fichier texte sur iPhone et iPad",
+   "paragraphs": [
+    "Le plus simple est iCloud Drive. Enregistrez le fichier dans iCloud Drive sur votre Mac (il figure dans la barre latérale du Finder). Sur iPhone ou iPad, ouvrez l’app Fichiers et allez dans Parcourir › iCloud Drive : le fichier y apparaît quelques instants plus tard. Les documents enregistrés dans le dossier TextEdit d’iCloud Drive se trouvent dans un dossier nommé TextEdit. Pour un seul fichier, AirDrop fonctionne aussi : clic droit sur le fichier dans le Finder, puis Partager › AirDrop.",
+    "Toucher un fichier .txt dans l’app Fichiers n’en affiche qu’un aperçu. Pour le modifier en déplacement, ouvrez-le dans une app d’édition de texte. Texta pour iPhone et iPad ouvre les fichiers texte depuis iCloud Drive et les modifie là où ils se trouvent : vos changements atterrissent dans le même fichier que celui de votre Mac. Les fichiers créés directement sur l’iPhone sont traités dans [comment créer un fichier .txt sur iPhone](guide:create-txt-file-on-iphone)."
+   ]
+  },
+  {
+   "h2": "En résumé",
+   "paragraphs": [
+    "Sur Mac, TextEdit avec Format › Convertir au format texte est le chemin le plus court vers un fichier .txt, et choisir Texte comme format par défaut vous épargne cette étape pour de bon. Pour un fichier vide dans un dossier précis, utilisez touch dans Terminal ou une petite action rapide. Enregistrez en UTF-8, affichez les extensions dans le Finder et placez le fichier dans iCloud Drive si vous le voulez sur votre iPhone ou iPad. Pour des notes que vous gardez des années, voyez pourquoi les [notes en texte brut](guide:plain-text-notes) sont une bonne habitude."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment créer un fichier txt sur Mac ?",
+   "a": "Ouvrez TextEdit, choisissez Format › Convertir au format texte (Maj-Cmd-T), tapez votre texte et enregistrez avec Fichier › Enregistrer. Le fichier reçoit l’extension .txt. Dans Terminal, touch notes.txt crée un fichier texte vide dans le dossier courant."
+  },
+  {
+   "q": "Comment créer un nouveau fichier texte dans un dossier du Finder ?",
+   "a": "Le Finder n’a pas de commande Nouveau fichier. Enregistrez depuis TextEdit dans ce dossier, lancez touch nom.txt dans Terminal à l’intérieur du dossier, ou créez avec Automator ou Raccourcis une action rapide qui ajoute « Nouveau fichier texte » au menu du clic droit."
+  },
+  {
+   "q": "Pourquoi TextEdit enregistre-t-il mon fichier en .rtf ?",
+   "a": "TextEdit crée du texte enrichi par défaut. Choisissez Format › Convertir au format texte avant d’enregistrer, ou sélectionnez Texte sous TextEdit › Réglages › Nouveau document pour que chaque nouveau document démarre en texte brut."
+  },
+  {
+   "q": "Y a-t-il un Bloc-notes sur Mac ?",
+   "a": "Pas sous ce nom. TextEdit est l’équivalent intégré du Bloc-notes de Windows. Passé en texte brut, il enregistre des fichiers .txt comme le Bloc-notes."
+  },
+  {
+   "q": "Comment voir l’extension .txt sur Mac ?",
+   "a": "Dans le Finder, choisissez Finder › Réglages › Avancés et activez Afficher toutes les extensions de fichier. Pour un seul fichier, appuyez sur Cmd-I et décochez Masquer l’extension."
+  },
+  {
+   "q": "Quel encodage utiliser pour un fichier texte sur Mac ?",
+   "a": "Unicode (UTF-8). Choisissez-le dans la fenêtre d’enregistrement de TextEdit ou sous TextEdit › Réglages › Ouvrir et enregistrer › Encodage des fichiers en texte brut."
+  },
+  {
+   "q": "Comment créer un fichier texte dans Terminal sur Mac ?",
+   "a": "touch notes.txt crée un fichier vide, echo \"texte\" > notes.txt un fichier avec du contenu, et nano notes.txt permet d’écrire dans le terminal et d’enregistrer avec Ctrl-O."
+  },
+  {
+   "q": "Comment transférer un fichier texte du Mac vers l’iPhone ?",
+   "a": "Enregistrez-le dans iCloud Drive et ouvrez-le dans l’app Fichiers de l’iPhone sous iCloud Drive, ou envoyez-le par AirDrop. Pour le modifier sur l’iPhone, ouvrez-le dans une app d’édition de texte."
+  }
+ ]
+}

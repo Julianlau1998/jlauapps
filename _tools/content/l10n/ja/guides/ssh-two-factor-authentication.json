@@ -1,0 +1,257 @@
+{
+ "source": "ssh-two-factor-authentication",
+ "app": "serverline",
+ "slug": "ssh-two-factor-authentication",
+ "title": "SSHの2要素認証：Google Authenticator",
+ "description": "Google AuthenticatorでSSHの2要素認証を設定。libpam-google-authenticator、PAM、AuthenticationMethods、テストと復旧方法を解説します。",
+ "h1": "Google Authenticator（TOTP）でSSHに2要素認証を設定する方法",
+ "intro": "SSHに2要素認証を追加するには、libpam-google-authenticatorをインストールし、自分のユーザーでgoogle-authenticatorを実行してシークレットを認証アプリで読み取り、/etc/pam.d/sshd に auth required pam_google_authenticator.so を追加し、sshd_configで KbdInteractiveAuthentication yes と AuthenticationMethods publickey,keyboard-interactive を設定します。すると、sshdはSSH鍵のあとに6桁のコードを求めるようになります。鍵とコードでの新しいログインが成功するまで、今のセッションは開いたままにしておいてください。\n\nこのガイドでは、DebianとUbuntuでの手順をひとつずつ説明し、PAMの2つのパターン（鍵とコード、または鍵とパスワードとコード）、安全なテストの方法、自宅のネットワークやバックアップ用スクリプトを例外にする方法、スマートフォンをなくしたときの対処を紹介します。TOTPアプリなら何でも使えます。Google Authenticator、Microsoft Authenticator、2FAS、Aegis、iPhoneの「パスワード」Appなどです。",
+ "sections": [
+  {
+   "h2": "SSHの2要素認証のしくみ",
+   "paragraphs": [
+    "OpenSSH自体にはTOTPの機能がありません。2つ目のステップは、keyboard-interactive認証を通じてPAMに任せます。sshdはまず鍵を確認し、次にPAMがコードを尋ね、pam_google_authenticatorが ~/.google_authenticator のシークレットから計算したコードと照合します。名前とは違い、このモジュールはGoogleアカウントとは関係がなく、完全にオフラインで動きます。AuthenticationMethods publickey,keyboard-interactive は、両方のステップがこの順番で必要だとsshdに伝える設定です。"
+   ]
+  },
+  {
+   "h2": "SSHの2要素認証の方法を比較",
+   "table": {
+    "head": [
+     "方法",
+     "必要なもの",
+     "向いている用途",
+     "制限"
+    ],
+    "rows": [
+     [
+      "鍵＋TOTPコード",
+      "`libpam-google-authenticator`、認証アプリ",
+      "ほとんどのサーバ、keyboard-interactiveに対応したSSHクライアント",
+      "ログインのたびにコード入力が必要。単純な自動化は動かなくなる"
+     ],
+     [
+      "パスワード＋TOTPコード",
+      "同上、`common-auth`は有効のまま",
+      "鍵が使えないサーバ",
+      "鍵より弱い。パスワードは漏えいすることがある"
+     ],
+     [
+      "FIDO2セキュリティキー",
+      "`ed25519-sk`鍵、両側でOpenSSH 8.2以降、YubiKeyなど",
+      "ハードウェアによる2要素を1ステップで。タッチで確認",
+      "sk鍵に対応したクライアントが必要"
+     ],
+     [
+      "デバイスに紐づいたハードウェア鍵",
+      "Secure EnclaveやTPMの鍵、Face IDでの保護も可能",
+      "スマートフォンとノートパソコン。鍵はコピーできない",
+      "鍵の盗難は防げるが、サーバ側の2つ目の要素ではない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "始める前に：締め出されないための準備",
+   "list": [
+    "2要素認証を設定するすべてのユーザーで、SSH鍵でのログインができること。できない場合は、[Permission denied (publickey)](guide:ssh-permission-denied-publickey)のガイドで先に直してください。",
+    "作業中はずっと1つのセッションを開いたままにし、テストは2つ目のウインドウで行うこと。",
+    "SSHを使わずにサーバに入る方法を知っていること：事業者のWebコンソール、レスキューシステム、またはキーボードとディスプレイ。",
+    "サーバの時計が同期していること。1〜2分以上ずれていると、どのコードも通りません。",
+    "スマートフォンに認証アプリがインストールされていること。"
+   ],
+   "code": "# 鍵でログインできる？（手元のパソコンから実行。パスワードを聞かれなければOK）\nssh deploy@203.0.113.10\n\n# 時計は同期している？TOTPコードは時刻に依存する\ntimedatectl            # 確認: System clock synchronized: yes"
+  },
+  {
+   "h2": "ステップ1：libpam-google-authenticatorをインストールする",
+   "paragraphs": [
+    "このパッケージには、PAMモジュールと、シークレットを作成するgoogle-authenticatorコマンドが入っています。"
+   ],
+   "code": "# Debian, Ubuntu, Raspberry Pi OS\nsudo apt install libpam-google-authenticator\n\n# Fedora（RHEL, Rocky, Almaでは先にEPELを有効にする）\nsudo dnf install google-authenticator"
+  },
+  {
+   "h2": "ステップ2：自分のユーザーのシークレットを作成する",
+   "paragraphs": [
+    "google-authenticatorは、ログインするユーザーで実行してください。sudoを付けると、ファイルがrootのホームディレクトリにできてしまいます。下のオプションを付ければ何も質問されません。オプションなしだと質問が1つずつ表示されます。時間ベースのトークン、ファイルの更新、再利用の禁止、回数制限にはyes、時間の許容幅を広げる質問にはnoと答えてかまいません。",
+    "QRコード、シークレットキー、そして複数の緊急用スクラッチコードが表示されます。スクラッチコードはパスワードマネージャーや紙など、安全な場所に保管してください。1つにつき1回、スマートフォンなしでログインできます。",
+    "ヒント：iPhoneのターミナルからこのコマンドを実行すると、同じ画面のQRコードは読み取れません。代わりにシークレットキーをコピーし、認証アプリに手動で追加してください（「セットアップキーを入力」など）。iPhoneの「パスワード」Appでもコードを管理できます。項目を開いて「確認コードを設定」を選び、キーを入力します。"
+   ],
+   "code": "# SSHでログインするユーザーとして実行。sudoは付けない\ngoogle-authenticator -t -d -f -r 3 -R 30 -w 3\n\n# 書き出されたファイル（自分だけが読める）\nls -l ~/.google_authenticator",
+   "table": {
+    "head": [
+     "オプション",
+     "意味"
+    ],
+    "rows": [
+     [
+      "`-t`",
+      "時間ベースのコード（TOTP）。30秒ごとに新しいコード"
+     ],
+     [
+      "`-d`",
+      "各コードは1回しか使えない"
+     ],
+     [
+      "`-f`",
+      "確認なしで~/.google_authenticatorを書き込む"
+     ],
+     [
+      "`-r 3 -R 30`",
+      "30秒あたり最大3回のログイン"
+     ],
+     [
+      "`-w 3`",
+      "現在のコードと、その前後1つずつを受け付ける（時計のずれ対策）"
+     ],
+     [
+      "`-e N`",
+      "緊急用コードの数（最大10）"
+     ],
+     [
+      "`-s FILE`",
+      "シークレットを別の場所に保存（その場合はPAMの行にsecret=を追加）"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ステップ3：PAMを設定する",
+   "paragraphs": [
+    "DebianとUbuntuでは、/etc/pam.d/sshd の先頭に @include common-auth があり、Unixのパスワードを尋ねます。2つ目のステップで何を尋ねるかを選びます。",
+    "パターンA、鍵＋コード：@include common-auth をコメントアウトし、その下にpam_google_authenticatorの行を追加します。鍵のあと、sshdは確認コードだけを尋ねます。一般的な構成です。",
+    "パターンB、鍵＋パスワード＋コード：@include common-auth は有効のままにし、その下に行を追加します。sshdはパスワードを尋ね、次にコードを尋ねます。3つの要素になりますが、入力は増えます。",
+    "重要：パターンAは、AuthenticationMethods publickey,keyboard-interactive と PasswordAuthentication no（ステップ4）とセットでなければ意味がありません。そうしないと、ほかのログイン方法でPAMがパスワードをまったく尋ねなくなってしまいます。"
+   ],
+   "code": "# /etc/pam.d/sshd（Debian, Ubuntu）\n\n# パターンA：SSH鍵＋コード。パスワードの入力をコメントアウト：\n# @include common-auth\n\n# ……そしてそのすぐ下にこの行を追加：\nauth required pam_google_authenticator.so"
+  },
+  {
+   "h2": "ステップ4：sshdを設定する",
+   "paragraphs": [
+    "UbuntuとDebianのsshd_configには KbdInteractiveAuthentication no が入っていて、コードの入力画面が出なくなっています。設定は /etc/ssh/sshd_config.d/ 内のファイルに書きましょう。先に読み込まれるので、そちらが優先されます。古いガイドでは ChallengeResponseAuthentication yes が使われています。これは同じオプションの非推奨の旧名で、今も動きますが、新しい名前を使いましょう。",
+    "パターンBでも同じファイルを使います。違うのはPAM側だけです。"
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-2fa.conf\nUsePAM yes\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication yes\nAuthenticationMethods publickey,keyboard-interactive"
+  },
+  {
+   "h2": "ステップ5：セッションを閉じずにテストする",
+   "paragraphs": [
+    "構文をチェックしてリロードし、2つ目のウインドウからログインします。ssh -vを使うと2つのステップが見えます。鍵で部分的に成功（partial success）し、続いてコードの入力が求められます。鍵とコードでのログインが成功してから、古いセッションを閉じてください。"
+   ],
+   "code": "# サーバ上で、開いたままにしておくセッションで\nsudo sshd -t && sudo systemctl reload ssh     # Fedora/RHELではsshd\n\n# 手元のパソコンから、新しいウインドウで\nssh -v deploy@203.0.113.10\n...\ndebug1: Authenticated using \"publickey\" with partial success.\ndebug1: Authentications that can continue: keyboard-interactive\ndebug1: Next authentication method: keyboard-interactive\nVerification code:"
+  },
+  {
+   "h2": "例外：自宅のネットワーク、バックアップ用スクリプト、Git",
+   "paragraphs": [
+    "スクリプト、cronジョブ、rsyncによるバックアップ、CIパイプラインはコードを入力できません。Matchブロックで鍵だけでログインできる専用のユーザーを用意するか、信頼できるネットワークからは2要素認証を省略します。Matchブロックはグローバルの AuthenticationMethods を上書きします。Matchの行より後ろはすべてそのブロックに属するため、メインのsshd_configの末尾に書いてください。"
+   ],
+   "code": "# /etc/ssh/sshd_config の末尾に（Matchブロックはファイルの最後まで続く）\n\n# 自宅のネットワークからはコード不要\nMatch Address 192.168.1.0/24\n    AuthenticationMethods publickey\n\n# スクリプト用のバックアップユーザー：鍵のみ、転送なし\nMatch User backup\n    AuthenticationMethods publickey\n    DisableForwarding yes"
+  },
+  {
+   "h2": "rootログインと2要素認証",
+   "paragraphs": [
+    "デフォルトの PermitRootLogin prohibit-password では、sshdはrootのパスワードとkeyboard-interactiveでのログインを無効にします。そのためrootはコードのステップを通過できず、まったくログインできなくなります。これは良いことです。通常のユーザーで鍵とコードを使ってログインし、sudoを使いましょう。どうしてもrootで直接ログインする必要がある場合は、専用の /root/.google_authenticator と PermitRootLogin yes が必要ですが、おすすめしません。"
+   ]
+  },
+  {
+   "h2": "スマートフォンをなくしたら：復旧の方法",
+   "list": [
+    "TOTPコードの代わりに緊急用スクラッチコードを使います。各コードは1回だけ使えます。",
+    "認証アプリをバックアップから復元するか（多くのアプリは同期や書き出しに対応しています）、シークレットを追加し直します。シークレットは ~/.google_authenticator の1行目です。",
+    "どれもうまくいかない場合は、事業者のコンソールからログインしてユーザーのシークレットファイルを移動するか2要素認証をオフにし、google-authenticatorで設定し直します。"
+   ],
+   "code": "# 事業者のWebコンソールやレスキューシステムから：\n# シークレットを移動して、1人のユーザーの2要素認証をオフにする\nsudo mv /home/deploy/.google_authenticator /home/deploy/.google_authenticator.off\n\n# または全体でオフにする：ドロップインファイルを削除するか名前を変える\nsudo mv /etc/ssh/sshd_config.d/00-2fa.conf /root/00-2fa.conf.off\nsudo sshd -t && sudo systemctl reload ssh"
+  },
+  {
+   "h2": "よくある問題",
+   "table": {
+    "head": [
+     "症状",
+     "原因",
+     "解決方法"
+    ],
+    "rows": [
+     [
+      "どのコードも拒否される",
+      "サーバの時計がずれている",
+      "`timedatectl`、NTPを有効に: `sudo timedatectl set-ntp true`"
+     ],
+     [
+      "コードの入力画面が出ない",
+      "どこかでKbdInteractiveAuthenticationがnoになっている",
+      "`sudo sshd -T | grep kbdinteractive`、sshd_config.dを確認"
+     ],
+     [
+      "パスワードとコードの両方を聞かれる",
+      "`@include common-auth`が有効のまま",
+      "パターンA：コメントアウトする"
+     ],
+     [
+      "鍵のあとにPermission denied",
+      "~/.google_authenticatorがない、または間違っている",
+      "そのユーザーでgoogle-authenticatorを実行。ファイルはそのユーザーの所有であること"
+     ],
+     [
+      "rootでログインできなくなった",
+      "PermitRootLogin prohibit-passwordがkeyboard-interactiveをブロック",
+      "通常のユーザーでログインしてsudoを使う"
+     ],
+     [
+      "scp、rsync、Git pushが止まる",
+      "非対話型のクライアントは応答できない",
+      "そのユーザー用に鍵のみのMatchブロックを設定"
+     ],
+     [
+      "コードが1回通ったあと失敗する",
+      "`-d`により30秒以内の再利用が禁止されている",
+      "次のコードを待つ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "SFTP、scp、ポートフォワーディングでも2要素認証は使える？",
+   "paragraphs": [
+    "はい。クライアントがkeyboard-interactiveの入力画面を表示できれば使えます。ターミナルからのsftp、scp、ssh -Lは、通常のログインと同じようにコードを尋ねます。接続のたびにコードを入力したくない場合は、~/.ssh/configのControlMasterで、認証済みの1つの接続を複数のセッションで使い回せます。[SSHのconfigファイル](guide:ssh-config-file)のガイドを参照してください。"
+   ]
+  },
+  {
+   "h2": "iPhone、iPad、MacでのSSH 2要素認証",
+   "paragraphs": [
+    "keyboard-interactiveにきちんと対応していないアプリもあります。Serverline: SSHクライアント&SFTPは、iPhone、iPad、Macの無料版で2要素認証ログイン（keyboard-interactive）に対応しています。鍵でサインインし、続いてサーバからのコード入力画面を表示します。鍵はキーチェーン（Face IDでの保護も可能）か、デバイスの外にコピーできないSecure Enclaveに保管できます。そのほかのセキュリティ強化については、[SSHサーバを安全にする](guide:secure-ssh-server)チェックリストをご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "SSHに2要素認証を設定するには？",
+   "a": "libpam-google-authenticatorをインストールし、自分のユーザーでgoogle-authenticatorを実行してシークレットを認証アプリに追加し、/etc/pam.d/sshd に auth required pam_google_authenticator.so を追加して、KbdInteractiveAuthentication yes と AuthenticationMethods publickey,keyboard-interactive を設定します。sudo sshd -t を実行してリロードし、2つ目のウインドウでテストしてください。"
+  },
+  {
+   "q": "Google AuthenticatorでのSSH 2要素認証にGoogleアカウントは必要ですか？",
+   "a": "いいえ。PAMモジュールとアプリはオープンなTOTP規格を使い、オフラインで動きます。Microsoft Authenticator、2FAS、Aegis、iPhoneの「パスワード」Appなど、どのTOTPアプリでも使えます。"
+  },
+  {
+   "q": "SSH鍵と2要素認証のコードを組み合わせられますか？",
+   "a": "はい、それがおすすめの構成です。AuthenticationMethods publickey,keyboard-interactive で、まず鍵、次にコードが必要になります。途中でパスワードを聞かれないよう、/etc/pam.d/sshd の @include common-auth をコメントアウトしてください。"
+  },
+  {
+   "q": "keyboard-interactive認証とは何ですか？",
+   "a": "サーバが質問を送り、クライアントがそれをユーザーに表示する、汎用的なSSHのログイン方法です（たとえば「Verification code:」）。sshdはこの質問をPAMに渡し、TOTPコードやOTPトークンなどはこのしくみでSSHに組み込まれます。"
+  },
+  {
+   "q": "スマートフォンをなくしたらどうなりますか？",
+   "a": "google-authenticatorが表示した緊急用スクラッチコードを1つ使います。残っていない場合は、事業者のコンソールからログインし、~/.google_authenticator を移動してから、google-authenticatorをもう一度実行します。"
+  },
+  {
+   "q": "2要素認証のコードがいつも間違いになるのはなぜですか？",
+   "a": "ほとんどの場合、サーバの時計が原因です。TOTPコードは30秒ごとに変わるので、1分以上ずれていると通りません。timedatectlで確認し、sudo timedatectl set-ntp true で時刻の同期を有効にしてください。"
+  },
+  {
+   "q": "スクリプトやローカルネットワークでは2要素認証を省略するには？",
+   "a": "sshd_configの末尾に、Match User backup や Match Address 192.168.1.0/24 などのMatchブロックを追加し、その下に AuthenticationMethods publickey を書きます。すると、コードはそれ以外の場合だけ求められます。"
+  },
+  {
+   "q": "SSHではTOTPよりFIDO2セキュリティキーのほうが良いですか？",
+   "a": "フィッシングに強く、タッチするだけで済み、ed25519-sk鍵（OpenSSH 8.2以降）を使えばPAMを変更せずに使えます。ただし、SSHクライアントがsk鍵に対応している必要があります。TOTPはほぼどのクライアントでも使えます。"
+  }
+ ]
+}

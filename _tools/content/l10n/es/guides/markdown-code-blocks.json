@@ -1,0 +1,216 @@
+{
+ "source": "markdown-code-blocks",
+ "app": "markdown-editor",
+ "slug": "bloques-de-codigo-markdown",
+ "title": "Bloque de código en Markdown: backticks, lenguajes, escape",
+ "description": "Cómo hacer un bloque de código en Markdown: código en línea, bloques con ```, resaltado de sintaxis, backticks dentro del código, bloques diff y errores.",
+ "h1": "Bloques de código en Markdown",
+ "intro": "Para hacer un bloque de código en Markdown, pon tres acentos graves o backticks (```) en una línea antes del código y otros tres después. Escribe el lenguaje justo después de los backticks de apertura, por ejemplo ```python, para tener resaltado de sintaxis. Para código dentro de una frase, enciérralo entre backticks simples: `npm install`.\n\nEsta guía cubre los detalles que vienen después: qué nombres de lenguaje funcionan, cómo mostrar backticks dentro del código, bloques de código en listas, bloques diff y Mermaid en GitHub, el antiguo estilo con sangría y por qué a veces un bloque de código se traga el resto del documento.",
+ "sections": [
+  {
+   "h2": "Código en línea y bloques de código de un vistazo",
+   "table": {
+    "head": [
+     "Qué",
+     "Sintaxis",
+     "Para qué"
+    ],
+    "rows": [
+     [
+      "Código en línea",
+      "un backtick a cada lado del código",
+      "Comandos, nombres de archivo, fragmentos cortos dentro de una frase"
+     ],
+     [
+      "Código en línea que contiene un backtick",
+      "dos backticks a cada lado",
+      "Código que a su vez lleva un backtick"
+     ],
+     [
+      "Bloque de código delimitado",
+      "tres backticks en su propia línea antes y después",
+      "Cualquier código de varias líneas"
+     ],
+     [
+      "Bloque delimitado con resaltado",
+      "tres backticks seguidos de `python`, `js`, `bash`…",
+      "Código con colores de sintaxis"
+     ],
+     [
+      "Bloque delimitado con virgulillas",
+      "`~~~` antes y después",
+      "Igual que con backticks; útil cuando el código contiene ```"
+     ],
+     [
+      "Bloque de código con sangría",
+      "cada línea con una sangría de cuatro espacios",
+      "Documentos antiguos; no admite lenguaje"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Bloques de código delimitados",
+   "paragraphs": [
+    "Un delimitador (fence) son al menos tres backticks o tres virgulillas (~) en una línea propia. El delimitador de cierre debe usar el mismo carácter y ser al menos igual de largo que el de apertura. Todo lo que queda en medio se muestra tal cual: sin negrita, sin enlaces, sin HTML. Las líneas en blanco dentro del bloque no dan problemas.",
+    "Si olvidas el delimitador de cierre, CommonMark mantiene el bloque abierto hasta el final del documento, así que el resto de tu texto aparece como código. Es la causa más frecuente de un archivo Markdown «roto»."
+   ],
+   "code": "```python\ndef saludar(nombre):\n    return f\"¡Hola, {nombre}!\"\n\nprint(saludar(\"mundo\"))\n```\n\n~~~bash\necho \"Las virgulillas funcionan igual\"\n~~~"
+  },
+  {
+   "h2": "Resaltado de sintaxis: nombres de lenguaje",
+   "paragraphs": [
+    "La palabra que va tras el delimitador de apertura se llama info string. Markdown solo la pasa, y es la app o la web la que decide si colorea el código y cómo. GitHub usa su lista de lenguajes Linguist y Obsidian usa Prism. Ambos entienden los nombres completos de abajo; las formas cortas de la última columna son las que acepta GitHub. Usa text (o nada) para salida sin formato, como líneas de log."
+   ],
+   "table": {
+    "head": [
+     "Lenguaje",
+     "Info string",
+     "Formas cortas que también funcionan en GitHub"
+    ],
+    "rows": [
+     [
+      "Python",
+      "`python`",
+      "`py`"
+     ],
+     [
+      "JavaScript",
+      "`javascript`",
+      "`js`"
+     ],
+     [
+      "TypeScript",
+      "`typescript`",
+      "`ts`"
+     ],
+     [
+      "Shell / Terminal",
+      "`bash`",
+      "`sh`, `shell`, `zsh`"
+     ],
+     [
+      "JSON",
+      "`json`",
+      "ninguna"
+     ],
+     [
+      "YAML",
+      "`yaml`",
+      "`yml`"
+     ],
+     [
+      "HTML / CSS",
+      "`html` / `css`",
+      "ninguna"
+     ],
+     [
+      "SQL",
+      "`sql`",
+      "ninguna"
+     ],
+     [
+      "Swift / Kotlin",
+      "`swift` / `kotlin`",
+      "ninguna"
+     ],
+     [
+      "Markdown",
+      "`markdown`",
+      "`md`"
+     ],
+     [
+      "Cambios (líneas +/-)",
+      "`diff`",
+      "ninguna"
+     ],
+     [
+      "Sin resaltado",
+      "`text`",
+      "ninguna"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Backticks dentro del código",
+   "paragraphs": [
+    "En línea: si tu código contiene un backtick, enciérralo entre dos backticks en lugar de uno. Si el código empieza o termina con un backtick, añade un espacio a cada lado; CommonMark quita un espacio en cada extremo.",
+    "En bloque: para mostrar un bloque de código dentro de otro (por ejemplo, en un tutorial de Markdown), haz más largo el delimitador exterior, cuatro backticks alrededor de tres, o usa virgulillas fuera y backticks dentro."
+   ],
+   "code": "Usa `` `código` `` para código en línea.\n\n````markdown\n```js\nconsole.log(\"bloque interior\");\n```\n````"
+  },
+  {
+   "h2": "Bloques de código con sangría",
+   "paragraphs": [
+    "La sintaxis original de Markdown para el código era sangrar cada línea cuatro espacios (o un tabulador), con una línea en blanco antes. CommonMark la sigue admitiendo, pero no puedes indicar el lenguaje, y dentro de listas la sangría se confunde fácilmente con el anidado de la lista. Para todo lo nuevo, usa delimitadores."
+   ],
+   "code": "Párrafo normal.\n\n    Esta línea es código\n    porque tiene una sangría de cuatro espacios."
+  },
+  {
+   "h2": "Bloques de código dentro de listas",
+   "paragraphs": [
+    "Para que un bloque de código quede dentro de una lista numerada o con viñetas, sangra el delimitador para que se alinee con el texto del elemento: tres espacios bajo «1.», dos bajo un guion. Deja una línea en blanco antes y después del bloque. Si el delimitador empieza en el margen izquierdo, la lista termina ahí y la numeración vuelve a empezar en 1 después del bloque. En la [guía de listas de tareas en Markdown](guide:markdown-checklist) tienes una checklist de publicación con comandos bajo cada tarea."
+   ],
+   "code": "1. Instala las dependencias:\n\n   ```bash\n   npm install\n   ```\n\n2. Arranca el servidor de desarrollo:\n\n   ```bash\n   npm run dev\n   ```"
+  },
+  {
+   "h2": "Bloques diff, Mermaid y math en GitHub",
+   "paragraphs": [
+    "GitHub da un significado especial a algunos info strings. diff colorea en verde las líneas que empiezan con + y en rojo las que empiezan con -, útil para mostrar un cambio en un issue. mermaid convierte el bloque en un diagrama, algo que Obsidian también admite. math muestra una fórmula de LaTeX. En otros sitios, estos bloques aparecen como código normal."
+   ],
+   "code": "```diff\n- const timeout = 30;\n+ const timeout = 60;\n```\n\n```mermaid\ngraph LR\n  A[Escribir] --> B[Vista previa] --> C[Compartir]\n```"
+  },
+  {
+   "h2": "Problemas habituales",
+   "list": [
+    "El resto del documento sale como código: falta un delimitador de cierre, o es más corto que el de apertura.",
+    "No hay colores: el nombre del lenguaje está mal escrito, la app no lo conoce o va separado por un espacio de los backticks en un renderizador estricto con eso. Escribe ```python sin espacio y te ahorras problemas.",
+    "El delimitador aparece como texto: hay más de tres espacios delante o los caracteres no son backticks de verdad. En el móvil, ´ (acento agudo) o ‘ se parecen, pero no funcionan.",
+    "El bloque de código rompe la lista: sangra el delimitador hasta el texto del elemento, como se explica arriba.",
+    "Código dentro de una celda de tabla: ahí solo funciona el código en línea. Escapa una barra vertical del código como \\|.",
+    "Números de línea: Markdown no tiene sintaxis para ellos. Algunos generadores de sitios y apps los añaden con sus propias opciones."
+   ]
+  },
+  {
+   "h2": "Bloques de código en iPhone y iPad",
+   "paragraphs": [
+    "El backtick cuesta encontrarlo en un teclado táctil: en muchas distribuciones hay que mantener pulsada la tecla del apóstrofo y elegir ` entre las opciones. En Markdown Editor, la barra de formato sobre el teclado tiene un botón de código, y el editor resalta el código mientras escribes. La vista previa muestra los bloques de código ya formateados, en el iPad junto a tu texto. El resto de la sintaxis está en la [chuleta de Markdown](guide:markdown-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo hago un bloque de código en Markdown?",
+   "a": "Pon tres backticks en una línea antes del código y otros tres en una línea después. Añade el lenguaje tras los backticks de apertura, por ejemplo ```python, para tener resaltado de sintaxis."
+  },
+  {
+   "q": "¿Cómo escribo código en línea en Markdown?",
+   "a": "Encierra el código entre backticks simples: `git status`. Si el código contiene un backtick, usa dos backticks a cada lado."
+  },
+  {
+   "q": "¿Cómo añado resaltado de sintaxis a un bloque de código Markdown?",
+   "a": "Escribe el nombre del lenguaje justo después del delimitador de apertura: ```js, ```bash, ```json. Que aparezcan colores depende de la app o la web; GitHub, GitLab, Obsidian y VS Code lo admiten."
+  },
+  {
+   "q": "¿Cómo muestro tres backticks dentro de un bloque de código?",
+   "a": "Usa un delimitador exterior más largo: cuatro backticks alrededor de un bloque que contiene tres, o virgulillas (~~~) fuera y backticks dentro."
+  },
+  {
+   "q": "¿Por qué mi bloque de código no termina?",
+   "a": "Falta el delimitador de cierre, usa otro carácter o es más corto que el de apertura. Entonces CommonMark trata todo hasta el final del documento como código."
+  },
+  {
+   "q": "¿Qué diferencia hay entre ``` y ~~~?",
+   "a": "En el resultado, ninguna. Los dos abren un bloque de código delimitado. Las virgulillas vienen bien cuando el propio código contiene backticks."
+  },
+  {
+   "q": "¿Cómo meto un bloque de código dentro de una lista?",
+   "a": "Sangra el delimitador para que se alinee con el texto del elemento de la lista y deja una línea en blanco antes y después. Si no, la lista termina en el bloque de código."
+  },
+  {
+   "q": "¿Cómo muestro un diff en Markdown?",
+   "a": "Usa un bloque de código con el lenguaje diff y empieza las líneas cambiadas con + o -. GitHub y muchos otros renderizadores las colorean en verde y rojo."
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "source": "ssh-config-file",
+ "app": "serverline",
+ "slug": "fichier-config-ssh",
+ "title": "Fichier de config SSH (~/.ssh/config) expliqué, exemples",
+ "description": "Le fichier ~/.ssh/config : Host, HostName, User, Port, IdentityFile, ProxyJump et jokers, avec exemples à copier, un fichier complet et les erreurs courantes.",
+ "h1": "Le fichier de configuration SSH expliqué : ~/.ssh/config avec exemples",
+ "intro": "Le fichier de configuration SSH ~/.ssh/config enregistre les paramètres de connexion par serveur : `ssh web` remplace alors `ssh -p 2222 -i ~/.ssh/id_ed25519_web deploy@203.0.113.10`. Chaque bloc `Host` contient les réglages d’un alias ou d’un motif. Pour chaque option, ssh utilise la première valeur trouvée : les hôtes précis vont donc en haut, et un bloc `Host *` avec les valeurs par défaut à la fin.\n\nVous trouverez ci-dessous toutes les options utiles au quotidien (Host, HostName, User, Port, IdentityFile, IdentitiesOnly, ProxyJump, ServerAliveInterval), le fonctionnement des jokers et de l’ordre, Include, les droits de fichier requis, un fichier d’exemple complet et les erreurs qui font perdre le plus de temps.",
+ "sections": [
+  {
+   "h2": "Où se trouve le fichier de configuration SSH ?",
+   "paragraphs": [
+    "Le fichier n’existe pas par défaut. Vous le créez vous-même dans le dossier .ssh de votre dossier personnel. Les options passées en ligne de commande l’emportent sur le fichier utilisateur, qui l’emporte sur le fichier système."
+   ],
+   "table": {
+    "head": [
+     "Fichier",
+     "S’applique à"
+    ],
+    "rows": [
+     [
+      "`~/.ssh/config`",
+      "Votre utilisateur sous macOS et Linux"
+     ],
+     [
+      "`%USERPROFILE%\\.ssh\\config`",
+      "Votre utilisateur sous Windows (client OpenSSH intégré)"
+     ],
+     [
+      "`/etc/ssh/ssh_config`",
+      "Tous les utilisateurs de la machine, lu après votre propre fichier"
+     ],
+     [
+      "`/etc/ssh/sshd_config`",
+      "Pas le client : c’est la configuration du serveur SSH"
+     ]
+    ]
+   },
+   "code": "mkdir -p ~/.ssh && chmod 700 ~/.ssh\ntouch ~/.ssh/config && chmod 600 ~/.ssh/config\nnano ~/.ssh/config"
+  },
+  {
+   "h2": "Un exemple minimal",
+   "paragraphs": [
+    "Host est l’alias que vous tapez, HostName la vraie adresse. L’indentation est facultative mais rend les blocs lisibles. Après enregistrement, l’alias fonctionne pour ssh, scp, sftp, rsync et git, car ils lisent tous le même fichier."
+   ],
+   "code": "Host web\n    HostName 203.0.113.10\n    User deploy\n    Port 2222\n    IdentityFile ~/.ssh/id_ed25519_web\n\n# ces deux commandes sont désormais équivalentes :\nssh web\nssh -p 2222 -i ~/.ssh/id_ed25519_web deploy@203.0.113.10\n\n# et l'alias fonctionne partout\nscp backup.tar.gz web:/tmp/\nsftp web\nrsync -av site/ web:/var/www/site/"
+  },
+  {
+   "h2": "Les options les plus importantes",
+   "paragraphs": [
+    "Les mots clés ne sont pas sensibles à la casse, les valeurs (chemins, noms d’utilisateur) si. Vous pouvez écrire `Port 2222` ou `Port=2222`."
+   ],
+   "table": {
+    "head": [
+     "Option",
+     "Rôle",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "`Host`",
+      "Ouvre un bloc. Alias ou motif que vous tapez après ssh",
+      "`Host web`"
+     ],
+     [
+      "`HostName`",
+      "Vrai nom d’hôte ou adresse IP à joindre",
+      "`HostName 203.0.113.10`"
+     ],
+     [
+      "`User`",
+      "Utilisateur de connexion",
+      "`User deploy`"
+     ],
+     [
+      "`Port`",
+      "Port SSH du serveur (22 par défaut)",
+      "`Port 2222`"
+     ],
+     [
+      "`IdentityFile`",
+      "Clé privée à utiliser",
+      "`IdentityFile ~/.ssh/id_ed25519_web`"
+     ],
+     [
+      "`IdentitiesOnly`",
+      "N’essayer que les clés indiquées dans IdentityFile, pas toutes celles de l’agent",
+      "`IdentitiesOnly yes`"
+     ],
+     [
+      "`ProxyJump`",
+      "Passer d’abord par un hôte de rebond",
+      "`ProxyJump bastion`"
+     ],
+     [
+      "`ServerAliveInterval`",
+      "Envoyer un keepalive après ce nombre de secondes sans données",
+      "`ServerAliveInterval 60`"
+     ],
+     [
+      "`ServerAliveCountMax`",
+      "Couper après ce nombre de keepalives sans réponse (3 par défaut)",
+      "`ServerAliveCountMax 3`"
+     ],
+     [
+      "`LocalForward`",
+      "Redirection de port comme ssh -L",
+      "`LocalForward 5433 127.0.0.1:5432`"
+     ],
+     [
+      "`AddKeysToAgent`",
+      "Ajouter la clé à ssh-agent après la première utilisation",
+      "`AddKeysToAgent yes`"
+     ],
+     [
+      "`UseKeychain`",
+      "macOS uniquement : enregistrer la phrase secrète dans le trousseau",
+      "`UseKeychain yes`"
+     ],
+     [
+      "`StrictHostKeyChecking`",
+      "accept-new fait confiance aux hôtes inconnus mais refuse toujours les clés modifiées",
+      "`StrictHostKeyChecking accept-new`"
+     ],
+     [
+      "`Include`",
+      "Lire d’autres fichiers de configuration",
+      "`Include config.d/*`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "IdentityFile et IdentitiesOnly : utiliser la bonne clé",
+   "paragraphs": [
+    "IdentityFile indique à ssh quelle clé privée proposer. Sans IdentitiesOnly, ssh propose aussi toutes les clés chargées dans ssh-agent, l’une après l’autre. Avec beaucoup de clés, le serveur abandonne avant que la bonne soit essayée et vous voyez « Too many authentication failures » (le serveur autorise 6 tentatives par défaut). IdentitiesOnly yes règle le problème.",
+    "Faites pointer IdentityFile vers la clé privée, pas vers le fichier .pub. Les chemins avec ~ fonctionnent. Si un chemin contient des espaces, mettez-le entre guillemets doubles."
+   ],
+   "code": "Host web\n    HostName 203.0.113.10\n    User deploy\n    IdentityFile ~/.ssh/id_ed25519_web\n    IdentitiesOnly yes"
+  },
+  {
+   "h2": "ProxyJump : passer par un hôte de rebond",
+   "paragraphs": [
+    "Les serveurs d’un réseau privé ne sont souvent joignables que par un seul serveur SSH, le bastion ou hôte de rebond (jump host). Avec ProxyJump, ssh se connecte d’abord au bastion, puis de là à la cible, chiffré de bout en bout. Votre clé privée reste sur votre machine ; rien n’est copié sur le bastion.",
+    "En ligne de commande, l’équivalent est `ssh -J`. Plusieurs rebonds se séparent par des virgules et sont parcourus dans l’ordre. L’ancien `ProxyCommand ssh -W %h:%p bastion` fonctionne encore, mais ProxyJump est plus court. Ne définissez pas les deux pour le même hôte : le premier trouvé l’emporte. Pour rediriger des ports via l’hôte de rebond, par exemple vers une base de données, voir [la redirection de port SSH](guide:ssh-port-forwarding)."
+   ],
+   "code": "Host bastion\n    HostName bastion.example.com\n    User admin\n\nHost db\n    HostName 10.0.1.20\n    User admin\n    ProxyJump bastion\n\n# ssh db équivaut désormais à\nssh -J admin@bastion.example.com admin@10.0.1.20\n\n# deux rebonds\nssh -J admin@bastion1,admin@bastion2 admin@10.0.2.5"
+  },
+  {
+   "h2": "Garder les connexions en vie avec ServerAliveInterval",
+   "paragraphs": [
+    "Box, réseaux mobiles et pare-feux coupent les connexions inactives. Avec ServerAliveInterval 60, le client envoie un petit keepalive toutes les 60 secondes sans trafic. Si le serveur ne répond pas ServerAliveCountMax fois de suite (3 par défaut), ssh ferme la connexion au bout d’environ trois minutes au lieu de rester bloqué indéfiniment.",
+    "Astuce : les keepalives ne sauvent pas une session quand le réseau disparaît vraiment. Pour cela, lancez les tâches longues dans tmux et rattachez-vous : voir l'[aide-mémoire tmux](guide:tmux-cheat-sheet)."
+   ],
+   "code": "Host *\n    ServerAliveInterval 60\n    ServerAliveCountMax 3"
+  },
+  {
+   "h2": "Jokers et ordre : la première correspondance l’emporte",
+   "paragraphs": [
+    "Host accepte plusieurs noms et motifs : `*` correspond à n’importe quels caractères, `?` à exactement un, et `!` exclut un motif. ssh lit le fichier de haut en bas et utilise chaque bloc qui correspond au nom tapé. Pour chaque option, c’est la première valeur trouvée qui compte. Les blocs suivants ne complètent que les options encore non définies. Quelques options s’additionnent au lieu d’être remplacées : chaque ligne IdentityFile et LocalForward correspondante est utilisée.",
+    "C’est pourquoi `Host *` va à la fin. Mettez `Host *` avec `User root` en haut, et toutes les lignes `User` suivantes sont ignorées. Pour voir ce que ssh utilisera réellement pour un hôte, affichez la configuration finale avec `ssh -G`."
+   ],
+   "code": "Host *.example.com !legacy.example.com\n    User admin\n    IdentityFile ~/.ssh/id_ed25519_work\n\nHost 10.0.1.?\n    ProxyJump bastion\n\nHost *\n    ServerAliveInterval 60\n\n# afficher les réglages effectifs pour un hôte\nssh -G web | grep -E '^(hostname|user|port|identityfile|proxyjump) '"
+  },
+  {
+   "h2": "Découper la config avec Include",
+   "paragraphs": [
+    "Include lit d’autres fichiers, par exemple un par projet ou par client. Les chemins relatifs partent de ~/.ssh, et les jokers sont autorisés. Placez Include en haut du fichier, avant la première ligne Host : un Include placé sous une ligne Host ne s’applique qu’à l’intérieur de ce bloc."
+   ],
+   "code": "# première ligne de ~/.ssh/config\nInclude config.d/*\n\n# ~/.ssh/config.d/work\nHost work-*\n    User admin\n    IdentityFile ~/.ssh/id_ed25519_work"
+  },
+  {
+   "h2": "Droits des fichiers",
+   "paragraphs": [
+    "ssh refuse un fichier de configuration modifiable par d’autres utilisateurs et s’arrête avec « Bad owner or permissions on ~/.ssh/config ». Le fichier doit vous appartenir et n’être modifiable que par vous. Le même soin vaut pour le dossier et vos clés privées."
+   ],
+   "code": "chmod 700 ~/.ssh\nchmod 600 ~/.ssh/config ~/.ssh/id_ed25519\nchmod 644 ~/.ssh/id_ed25519.pub\nls -la ~/.ssh"
+  },
+  {
+   "h2": "Fichier d’exemple complet",
+   "paragraphs": [
+    "Ce fichier couvre les cas typiques : un VPS avec son propre port et sa clé, un Raspberry Pi sur le réseau local, des serveurs derrière un bastion avec un tunnel vers une base de données, un second compte GitHub et des valeurs par défaut raisonnables. db, app1 et app2 reçoivent ProxyJump et la clé de travail de leur bloc commun, et leur HostName de leur propre bloc. IgnoreUnknown empêche l’option UseKeychain, propre à macOS, de casser le fichier sous Linux."
+   ],
+   "code": "# ~/.ssh/config\n# Hôtes précis d'abord, valeurs générales à la fin : la première valeur l'emporte.\n\nInclude config.d/*\n\nHost web\n    HostName 203.0.113.10\n    User deploy\n    Port 2222\n    IdentityFile ~/.ssh/id_ed25519_web\n    IdentitiesOnly yes\n\nHost pi\n    HostName raspberrypi.local\n    User pi\n    IdentityFile ~/.ssh/id_ed25519\n\n# bastion et serveurs du réseau privé derrière lui\nHost bastion\n    HostName bastion.example.com\n    User admin\n    IdentityFile ~/.ssh/id_ed25519_work\n    IdentitiesOnly yes\n\nHost db app1 app2\n    User admin\n    ProxyJump bastion\n    IdentityFile ~/.ssh/id_ed25519_work\n    IdentitiesOnly yes\n\nHost db\n    HostName 10.0.1.20\n    LocalForward 5433 127.0.0.1:5432\n\nHost app1\n    HostName 10.0.1.31\n\nHost app2\n    HostName 10.0.1.32\n\n# second compte GitHub\nHost github-work\n    HostName github.com\n    User git\n    IdentityFile ~/.ssh/id_ed25519_github_work\n    IdentitiesOnly yes\n\n# valeurs par défaut pour tout le reste\nHost *\n    ServerAliveInterval 60\n    ServerAliveCountMax 3\n    AddKeysToAgent yes\n    IgnoreUnknown UseKeychain\n    UseKeychain yes\n"
+  },
+  {
+   "h2": "Erreurs courantes",
+   "list": [
+    "Host et HostName confondus : Host est le nom que vous tapez, HostName l’adresse à laquelle ssh se connecte.",
+    "`Host *` en haut : ses valeurs l’emportent sur tout ce qui suit. Déplacez-le à la fin.",
+    "Include sous une ligne Host : il ne s’applique alors qu’à cet hôte. Placez-le tout en haut.",
+    "IdentityFile qui pointe vers le fichier .pub au lieu de la clé privée.",
+    "« Too many authentication failures » : ajoutez `IdentitiesOnly yes`.",
+    "`UseKeychain` sous Linux donne « Bad configuration option ». Placez `IgnoreUnknown UseKeychain` avant, ou supprimez-le.",
+    "Commentaires après une valeur sur la même ligne : écrivez les commentaires sur leur propre ligne, commençant par #.",
+    "Mauvais droits : « Bad owner or permissions » appelle `chmod 600 ~/.ssh/config`.",
+    "Modifier /etc/ssh/sshd_config alors que vous visiez le client : les options serveur comme PermitRootLogin n’ont aucun effet dans ~/.ssh/config."
+   ]
+  },
+  {
+   "h2": "Utiliser votre config SSH sur iPhone et iPad",
+   "paragraphs": [
+    "iOS n’a pas de dossier ~/.ssh, mais inutile de retaper vos serveurs. Serverline importe votre ~/.ssh/config, classe les serveurs dans des dossiers et, si vous le souhaitez, les synchronise via votre iCloud. Les clés sont générées ou importées dans l’app et restent dans le trousseau. Les hôtes de rebond et la redirection de port font partie de Serverline Pro ; la version gratuite couvre jusqu’à 3 serveurs avec le terminal complet et les clés. Plus de détails dans [SSH sur iPhone et iPad](guide:ssh-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Où se trouve le fichier de configuration SSH ?",
+   "a": "Dans votre dossier personnel, sous ~/.ssh/config sur macOS et Linux, et sous %USERPROFILE%\\.ssh\\config sur Windows. Il n’existe pas par défaut : créez-le et réglez les droits avec chmod 600 ~/.ssh/config."
+  },
+  {
+   "q": "Quelle différence entre ssh_config et sshd_config ?",
+   "a": "ssh_config et ~/.ssh/config configurent le client, l’ordinateur depuis lequel vous vous connectez. sshd_config configure le serveur SSH auquel vous vous connectez. Des options comme PermitRootLogin ou PasswordAuthentication vont dans sshd_config."
+  },
+  {
+   "q": "L’ordre compte-t-il dans le fichier de configuration SSH ?",
+   "a": "Oui. Pour chaque option, ssh utilise la première valeur trouvée parmi tous les blocs Host correspondants. Mettez les hôtes précis en premier et Host * avec les valeurs générales à la fin."
+  },
+  {
+   "q": "Comment utiliser une clé SSH précise pour un hôte ?",
+   "a": "Ajoutez IdentityFile avec le chemin de la clé privée et IdentitiesOnly yes dans ce bloc Host. ssh ne propose alors que cette clé à ce serveur."
+  },
+  {
+   "q": "Qu’est-ce que ProxyJump dans la config SSH ?",
+   "a": "ProxyJump se connecte d’abord à un hôte de rebond, puis de là au serveur cible. ProxyJump bastion dans un bloc Host équivaut à ssh -J bastion en ligne de commande. Plusieurs hôtes de rebond se séparent par des virgules."
+  },
+  {
+   "q": "Comment utiliser deux comptes GitHub avec la config SSH ?",
+   "a": "Créez un alias Host comme github-work avec HostName github.com, User git, la seconde clé dans IdentityFile et IdentitiesOnly yes. Clonez ensuite avec git clone git@github-work:entreprise/depot.git."
+  },
+  {
+   "q": "Comment vérifier quels réglages ssh utilise pour un hôte ?",
+   "a": "Lancez ssh -G nom_d_hote. La commande affiche la configuration finale après application de tous les blocs Host, Include et valeurs par défaut, sans se connecter."
+  },
+  {
+   "q": "Pourquoi ssh ignore-t-il mon fichier de configuration ?",
+   "a": "Causes fréquentes : l’alias de Host ne correspond pas à ce que vous avez tapé, un bloc précédent (souvent Host *) a déjà défini l’option, le fichier a de mauvais droits, ou il s’appelle config.txt. ssh -G et ssh -v montrent ce qui est lu."
+  }
+ ]
+}

@@ -1,0 +1,352 @@
+{
+ "source": "python-loops-and-lists",
+ "app": "python-editor",
+ "slug": "boucle-for-listes-python",
+ "title": "Boucle for et listes en Python expliquées avec exemples",
+ "description": "Boucle for et listes en Python pour débutants : for, while, range(), enumerate, méthodes de liste, compréhensions de liste et 8 exercices corrigés.",
+ "h1": "Boucles for et listes en Python : explications, exemples et exercices",
+ "intro": "Une boucle for en Python répète un bloc une fois pour chaque élément d’une liste, d’une chaîne ou d’un range() : for name in names: exécute les lignes indentées avec name valant tour à tour chaque élément. Une liste est une collection ordonnée et modifiable, écrite entre crochets, comme [3, 1, 2]. Boucles et listes vont ensemble, car la plupart des boucles parcourent une liste.\n\nCe guide couvre for et while, range(), break et continue, enumerate() et zip(), les méthodes de liste utiles, le slicing et les compréhensions de liste. Il se termine par huit exercices classiques de cours, avec leurs corrigés. Chaque exemple tourne en Python 3.",
+ "sections": [
+  {
+   "h2": "Comment fonctionne une boucle for",
+   "paragraphs": [
+    "La ligne du for se termine par deux-points. Tout ce qui est indenté en dessous forme le corps de la boucle et s’exécute une fois par élément. La première ligne qui n’est plus indentée s’exécute une fois la boucle terminée."
+   ],
+   "code": "names = [\"Ada\", \"Linus\", \"Grace\"]\n\nfor name in names:\n    print(\"Hello\", name)\n\nfor letter in \"abc\":\n    print(letter)\n\nprint(\"done\")   # not indented: runs once, after the loop"
+  },
+  {
+   "h2": "Compter avec range()",
+   "paragraphs": [
+    "range() produit des nombres entiers à la volée. La valeur de fin n’est jamais incluse : range(1, 11) donne 1 à 10. Un troisième nombre fixe le pas, et un pas négatif compte à rebours."
+   ],
+   "code": "for i in range(5):          # 0 1 2 3 4\n    print(i, end=\" \")\nprint()\n\nfor i in range(1, 11):      # 1 to 10\n    print(i, end=\" \")\nprint()\n\nfor i in range(0, 21, 5):   # 0 5 10 15 20\n    print(i, end=\" \")\nprint()\n\nfor i in range(10, 0, -1):  # countdown 10 to 1\n    print(i, end=\" \")\nprint()",
+   "table": {
+    "head": [
+     "Appel",
+     "Produit",
+     "Pour"
+    ],
+    "rows": [
+     [
+      "`range(5)`",
+      "0, 1, 2, 3, 4",
+      "répéter 5 fois"
+     ],
+     [
+      "`range(1, 6)`",
+      "1, 2, 3, 4, 5",
+      "compter à partir de 1 ; la fin n’est pas incluse"
+     ],
+     [
+      "`range(0, 10, 2)`",
+      "0, 2, 4, 6, 8",
+      "un nombre sur deux"
+     ],
+     [
+      "`range(5, 0, -1)`",
+      "5, 4, 3, 2, 1",
+      "compter à rebours"
+     ],
+     [
+      "`range(len(lst))`",
+      "de 0 à `len(lst) - 1`",
+      "les indices d’une liste"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "La boucle while",
+   "paragraphs": [
+    "while répète tant que sa condition est vraie. Utilisez-la quand vous ne savez pas à l’avance combien de tours il faudra, par exemple pour redemander jusqu’à ce que la saisie soit valide. Veillez à ce que quelque chose dans la boucle fasse changer la condition, sinon elle tourne à l’infini."
+   ],
+   "code": "total = 0\nn = 1\nwhile total < 100:\n    total += n\n    n += 1\nprint(f\"Added 1 to {n - 1} to pass 100: total {total}\")\n\n# ask until the input is valid\nwhile True:\n    answer = input(\"Type yes or no: \").strip().lower()\n    if answer in (\"yes\", \"no\"):\n        break\n    print(\"Please type yes or no.\")\nprint(\"You said\", answer)"
+  },
+  {
+   "h2": "for ou while : laquelle choisir ?",
+   "table": {
+    "head": [
+     "",
+     "for",
+     "while"
+    ],
+    "rows": [
+     [
+      "Répète",
+      "une fois par élément ou par nombre",
+      "tant qu’une condition est vraie"
+     ],
+     [
+      "Nombre de tours connu ?",
+      "oui, ou vous avez une liste",
+      "non, il dépend d’une saisie ou d’un résultat"
+     ],
+     [
+      "Usage typique",
+      "parcourir une liste, compter avec range()",
+      "menus, contrôle des saisies, jeux"
+     ],
+     [
+      "Risque",
+      "quasi aucun",
+      "boucle infinie si la condition ne devient jamais fausse"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "break, continue et else",
+   "paragraphs": [
+    "break quitte immédiatement la boucle. continue saute le reste du tour en cours. Une boucle peut aussi avoir un bloc else, qui ne s’exécute que si la boucle s’est terminée sans break. C’est pratique pour les recherches."
+   ],
+   "code": "numbers = [4, 7, 12, 15, 20]\n\nfor n in numbers:\n    if n % 2 == 1:\n        continue            # skip odd numbers\n    if n > 15:\n        break               # stop completely\n    print(n)                # 4, 12\n\nfor n in numbers:\n    if n > 100:\n        print(\"found a big one\")\n        break\nelse:\n    print(\"no number over 100\")   # runs when the loop did not break"
+  },
+  {
+   "h2": "enumerate() et zip()",
+   "paragraphs": [
+    "Si vous avez besoin de la position en plus de l’élément, utilisez enumerate() plutôt que range(len(...)). zip() parcourt deux listes côte à côte et s’arrête à la plus courte."
+   ],
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprices = [0.5, 0.25, 3.0]\n\nfor i, fruit in enumerate(fruits, start=1):\n    print(f\"{i}. {fruit}\")\n\nfor fruit, price in zip(fruits, prices):\n    print(f\"{fruit}: {price:.2f}\")\n\nfor i in range(len(fruits)):      # works, but enumerate is clearer\n    print(i, fruits[i])"
+  },
+  {
+   "h2": "Les listes Python : créer, lire, modifier",
+   "paragraphs": [
+    "Les listes peuvent contenir n’importe quelles valeurs, même de types mélangés. Les indices commencent à 0, et -1 désigne le dernier élément. Lire un indice qui n’existe pas lève une IndexError."
+   ],
+   "code": "grades = [2, 1, 3, 2]\nempty = []\nmixed = [\"text\", 42, 3.5, True]\n\nprint(grades[0])      # first item: 2\nprint(grades[-1])     # last item: 2\nprint(grades[1:3])    # items 1 and 2: [1, 3]\nprint(grades[::-1])   # reversed copy: [2, 3, 1, 2]\n\ngrades[0] = 1         # change an item\ngrades.append(4)      # add at the end\nprint(grades, len(grades))\nprint(3 in grades)    # True",
+   "table": {
+    "head": [
+     "Slice (s = [10, 20, 30, 40, 50])",
+     "Résultat"
+    ],
+    "rows": [
+     [
+      "`s[0]`",
+      "10"
+     ],
+     [
+      "`s[-1]`",
+      "50"
+     ],
+     [
+      "`s[1:3]`",
+      "[20, 30]"
+     ],
+     [
+      "`s[:2]`",
+      "[10, 20]"
+     ],
+     [
+      "`s[2:]`",
+      "[30, 40, 50]"
+     ],
+     [
+      "`s[::2]`",
+      "[10, 30, 50]"
+     ],
+     [
+      "`s[::-1]`",
+      "[50, 40, 30, 20, 10]"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Méthodes de liste",
+   "paragraphs": [
+    "Les méthodes comme append() et sort() modifient la liste elle-même et renvoient None. Les fonctions comme sorted() laissent la liste intacte et en renvoient une nouvelle."
+   ],
+   "table": {
+    "head": [
+     "Méthode",
+     "Ce qu’elle fait",
+     "Exemple (lst = [3, 1, 2])"
+    ],
+    "rows": [
+     [
+      "`append(x)`",
+      "ajoute à la fin",
+      "`lst.append(4)` donne [3, 1, 2, 4]"
+     ],
+     [
+      "`insert(i, x)`",
+      "insère à la position i",
+      "`lst.insert(0, 9)` donne [9, 3, 1, 2]"
+     ],
+     [
+      "`extend(other)`",
+      "ajoute plusieurs éléments",
+      "`lst.extend([7, 8])`"
+     ],
+     [
+      "`remove(x)`",
+      "retire le premier x",
+      "`lst.remove(1)` donne [3, 2]"
+     ],
+     [
+      "`pop()`, `pop(i)`",
+      "retire et renvoie",
+      "`lst.pop()` renvoie 2"
+     ],
+     [
+      "`sort()`",
+      "trie sur place",
+      "`lst.sort()` donne [1, 2, 3]"
+     ],
+     [
+      "`sorted(lst)`",
+      "nouvelle liste triée",
+      "`sorted(lst, reverse=True)`"
+     ],
+     [
+      "`reverse()`",
+      "inverse sur place",
+      "`lst.reverse()` donne [2, 1, 3]"
+     ],
+     [
+      "`index(x)`",
+      "position de x",
+      "`lst.index(1)` renvoie 1"
+     ],
+     [
+      "`count(x)`",
+      "nombre d’occurrences de x",
+      "`lst.count(3)` renvoie 1"
+     ],
+     [
+      "`len(lst)`",
+      "nombre d’éléments",
+      "`len(lst)` renvoie 3"
+     ],
+     [
+      "`sum()`, `min()`, `max()`",
+      "somme, plus petit, plus grand",
+      "`sum(lst)` renvoie 6"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les compréhensions de liste",
+   "paragraphs": [
+    "Une compréhension de liste construit une nouvelle liste en une ligne : [expression for item in list if condition]. Elle fait exactement ce que fait la boucle en dessous. Utilisez-la pour de courtes transformations et des filtres ; pour tout ce qui est plus long, une boucle classique se lit plus facilement."
+   ],
+   "code": "numbers = [3, 8, 1, 6, 5]\n\nsquares = [n * n for n in numbers]\nevens = [n for n in numbers if n % 2 == 0]\nlabels = [\"even\" if n % 2 == 0 else \"odd\" for n in numbers]\n\nprint(squares)   # [9, 64, 1, 36, 25]\nprint(evens)     # [8, 6]\nprint(labels)\n\n# the same as the first line, written as a normal loop\nsquares = []\nfor n in numbers:\n    squares.append(n * n)"
+  },
+  {
+   "h2": "Listes imbriquées et boucles imbriquées",
+   "paragraphs": [
+    "Une liste de listes fonctionne comme un tableau : le premier indice choisit la ligne, le second la colonne. Pour créer une grille, utilisez une compréhension. [[0] * 3] * 3 crée trois références à la même ligne : modifier une case modifie alors toutes les lignes."
+   ],
+   "code": "grid = [\n    [1, 2, 3],\n    [4, 5, 6],\n]\nprint(grid[1][0])            # row 1, column 0: 4\n\nfor row in grid:\n    for value in row:\n        print(value, end=\" \")\n    print()\n\n# create a 3 x 3 grid of zeros: do it like this\nboard = [[0] * 3 for _ in range(3)]\nboard[0][0] = 1\nprint(board)                 # only the first row changes"
+  },
+  {
+   "h2": "Erreurs fréquentes avec les boucles et les listes",
+   "paragraphs": [
+    "Ces trois-là causent la plupart des surprises. Pour les messages d’erreur eux-mêmes, voir [les messages d’erreur Python expliqués](guide:python-errors-explained)."
+   ],
+   "code": "# 1. Copy vs. second name\na = [1, 2, 3]\nb = a            # b is the SAME list\nb.append(4)\nprint(a)         # [1, 2, 3, 4]\nc = a.copy()     # a real copy\nc.append(5)\nprint(a)         # still [1, 2, 3, 4]\n\n# 2. sort() returns None\nnums = [3, 1, 2]\nresult = nums.sort()\nprint(result, nums)          # None [1, 2, 3]\n\n# 3. Removing items while looping: loop over a copy or build a new list\nnums = [1, 2, 2, 3]\nnums = [n for n in nums if n != 2]\nprint(nums)                  # [1, 3]",
+   "list": [
+    "IndexError: list index out of range signifie en général une erreur d’un cran (off-by-one). range(len(lst)) s’arrête déjà au dernier indice valide.",
+    "Des deux-points oubliés après for ou while donnent une SyntaxError ; une indentation manquante donne une IndentationError.",
+    "Une boucle while infinie signifie que la condition ne devient jamais fausse. Vérifiez que la variable de la condition change bien dans la boucle."
+   ]
+  },
+  {
+   "h2": "Exercice 1 : somme et moyenne",
+   "paragraphs": [
+    "Additionnez tous les nombres d’une liste sans utiliser sum(), puis affichez la moyenne."
+   ],
+   "code": "numbers = [4, 8, 15, 16, 23, 42]\ntotal = 0\nfor n in numbers:\n    total += n\nprint(\"Sum:\", total)            # 108\nprint(\"Average:\", total / len(numbers))"
+  },
+  {
+   "h2": "Exercice 2 : trouver le plus grand nombre",
+   "paragraphs": [
+    "Trouvez le plus grand nombre sans max(). Partez du premier élément et remplacez-le chaque fois que vous en trouvez un plus grand."
+   ],
+   "code": "numbers = [4, 8, 15, 16, 23, 42]\nlargest = numbers[0]\nfor n in numbers:\n    if n > largest:\n        largest = n\nprint(\"Largest:\", largest)      # 42"
+  },
+  {
+   "h2": "Exercice 3 : compter les nombres pairs",
+   "paragraphs": [
+    "Comptez combien de nombres de la liste sont pairs. Un nombre est pair quand n % 2 == 0."
+   ],
+   "code": "numbers = [4, 8, 15, 16, 23, 42]\ncount = 0\nfor n in numbers:\n    if n % 2 == 0:\n        count += 1\nprint(count, \"even numbers\")    # 4 even numbers"
+  },
+  {
+   "h2": "Exercice 4 : inverser un mot",
+   "paragraphs": [
+    "Inversez une chaîne avec une boucle. (La version courte est word[::-1].)"
+   ],
+   "code": "word = \"Python\"\nresult = \"\"\nfor letter in word:\n    result = letter + result\nprint(result)                   # nohtyP"
+  },
+  {
+   "h2": "Exercice 5 : table de multiplication",
+   "paragraphs": [
+    "Affichez la table de 7. Les formats :2 et :3 alignent les nombres."
+   ],
+   "code": "n = 7\nfor i in range(1, 11):\n    print(f\"{i:2} x {n} = {i * n:3}\")"
+  },
+  {
+   "h2": "Exercice 6 : FizzBuzz",
+   "paragraphs": [
+    "Affichez les nombres de 1 à 20, mais Fizz pour les multiples de 3, Buzz pour les multiples de 5 et FizzBuzz pour les deux. Testez 15 en premier, sinon c’est Fizz qui l’emporte."
+   ],
+   "code": "for i in range(1, 21):\n    if i % 15 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)"
+  },
+  {
+   "h2": "Exercice 7 : supprimer les doublons",
+   "paragraphs": [
+    "Construisez une nouvelle liste qui contient chaque valeur une seule fois, en gardant l’ordre. (list(dict.fromkeys(items)) fait la même chose en une ligne.)"
+   ],
+   "code": "items = [3, 1, 3, 2, 1, 4]\nunique = []\nfor x in items:\n    if x not in unique:\n        unique.append(x)\nprint(unique)                   # [3, 1, 2, 4], order kept"
+  },
+  {
+   "h2": "Exercice 8 : nombres premiers avec for et else",
+   "paragraphs": [
+    "Trouvez tous les nombres premiers inférieurs à 50. La boucle intérieure essaie les diviseurs jusqu’à la racine carrée ; son bloc else ne s’exécute que si aucun diviseur n’a été trouvé."
+   ],
+   "code": "primes = []\nfor n in range(2, 50):\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            break\n    else:\n        primes.append(n)\nprint(primes)"
+  },
+  {
+   "h2": "S’entraîner sur iPhone ou iPad",
+   "paragraphs": [
+    "Les boucles se comprennent le mieux quand on change un nombre et qu’on relance le code. Pylet exécute Python 3 sur iPhone et iPad, hors ligne, et sa barre au-dessus du clavier propose Tab et des blocs comme for et if. Les lignes s’indentent toutes seules après les deux-points. Pour des programmes plus conséquents qui utilisent boucles et listes, essayez ces [projets Python pour débutants](guide:python-projects-for-beginners), et gardez l’[aide-mémoire Python](guide:python-cheat-sheet) ouvert pour la syntaxe."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment écrire une boucle for en Python ?",
+   "a": "Écrivez for, un nom de variable, in et ce qu’il faut parcourir, puis deux-points : for n in [1, 2, 3]:. Indentez de 4 espaces les lignes à répéter. Pour répéter quelque chose 10 fois, utilisez for i in range(10):."
+  },
+  {
+   "q": "Comment parcourir une liste avec l’indice ?",
+   "a": "Utilisez enumerate() : for i, item in enumerate(my_list): vous donne la position et l’élément. Ajoutez start=1 si vous voulez compter à partir de 1."
+  },
+  {
+   "q": "Pourquoi range(1, 10) s’arrête-t-il à 9 ?",
+   "a": "La valeur de fin de range() n’est jamais incluse. range(1, 10) donne 1 à 9 ; écrivez range(1, 11) pour obtenir 1 à 10."
+  },
+  {
+   "q": "Comment ajouter un élément à une liste en Python ?",
+   "a": "append(x) ajoute un élément à la fin, insert(i, x) le place à la position i, et extend(other_list) ajoute plusieurs éléments d’un coup."
+  },
+  {
+   "q": "Quelle différence entre sort() et sorted() ?",
+   "a": "my_list.sort() trie la liste elle-même et renvoie None. sorted(my_list) renvoie une nouvelle liste triée et laisse l’originale inchangée."
+  },
+  {
+   "q": "Qu’est-ce qu’une compréhension de liste ?",
+   "a": "Une façon courte de construire une liste à partir d’une boucle : [n * 2 for n in numbers if n > 0]. Elle fait la même chose qu’une boucle for avec append(), en une ligne."
+  },
+  {
+   "q": "Comment arrêter une boucle while ?",
+   "a": "Rendez la condition fausse, ou utilisez break dans la boucle. Si un programme reste bloqué dans une boucle infinie, arrêtez-le et vérifiez que la variable de la boucle change vraiment."
+  },
+  {
+   "q": "Comment parcourir une liste à l’envers ?",
+   "a": "Utilisez reversed() : for x in reversed(my_list):. Avec des nombres, range(10, 0, -1) compte de 10 à 1."
+  }
+ ]
+}

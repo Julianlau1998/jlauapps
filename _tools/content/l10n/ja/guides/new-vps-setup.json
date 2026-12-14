@@ -1,0 +1,212 @@
+{
+ "source": "new-vps-setup",
+ "app": "serverline",
+ "slug": "new-vps-setup",
+ "title": "VPSの初期設定：Linuxサーバの最初の手順",
+ "description": "新しいVPSを安全な順番で初期設定。アップデート、sudoユーザー、SSH鍵、rootとパスワードログインの無効化、ufw、自動更新、タイムゾーン、スワップ。",
+ "h1": "VPSの初期設定：新しいLinuxサーバで最初にやることを安全な順番で",
+ "intro": "新しいUbuntuやDebianのVPSでは、次の順番で作業します。アップデートをインストールし、sudoを使えるユーザーを作り、そのユーザーにSSH鍵を登録して2つ目のターミナルでログインをテストします。そのあとrootログインとパスワードログインを無効にし、ufwを有効にする前にファイアウォールでSSHを許可し、セキュリティ更新の自動化をオンにします。タイムゾーン、ホスト名、スワップは最後です。順番が大切です。鍵でのログインが動く前にパスワードログインを無効にしたり、SSHを許可する前にファイアウォールを有効にしたりすると、自分を締め出してしまいます。\n\n以下の各ステップには、Ubuntu 22.04/24.04とDebian 12向けのコピーできるコマンド、うまくいったかの確認方法、Fedora/RHELとの違い（ある場合）を載せています。所要時間は20分ほどです。",
+ "sections": [
+  {
+   "h2": "手順の一覧",
+   "table": {
+    "head": [
+     "ステップ",
+     "主なコマンド",
+     "理由"
+    ],
+    "rows": [
+     [
+      "1. アップデート",
+      "`apt update && apt full-upgrade`",
+      "新しいイメージはセキュリティ修正が数週間遅れていることが多い"
+     ],
+     [
+      "2. sudoユーザー",
+      "`adduser julia` + `usermod -aG sudo julia`",
+      "rootを使わずに作業し、管理コマンドの記録を残す"
+     ],
+     [
+      "3. SSH鍵",
+      "`ssh-copy-id julia@IP`",
+      "ステップ4の前に鍵でのログインが必要"
+     ],
+     [
+      "4. テスト",
+      "`ssh julia@IP` + `sudo whoami`",
+      "rootのセッションが開いているうちに、新しいログインが動くことを確認"
+     ],
+     [
+      "5. SSHを締める",
+      "`PermitRootLogin no`、`PasswordAuthentication no`",
+      "サーバへのパスワード総当たりを終わらせる"
+     ],
+     [
+      "6. ファイアウォール",
+      "`ufw allow OpenSSH`、次に`ufw enable`",
+      "選んだポートだけに外から届く"
+     ],
+     [
+      "7. 自動更新",
+      "`dpkg-reconfigure -plow unattended-upgrades`",
+      "セキュリティ修正が自動でインストールされる"
+     ],
+     [
+      "8. 時刻と名前",
+      "`timedatectl set-timezone`、`hostnamectl`",
+      "ログとcronの時刻が読みやすくなる"
+     ],
+     [
+      "9. スワップ",
+      "`fallocate -l 2G /swapfile` ...",
+      "メモリが足りなくなっても小さなVPSが落ちない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "始める前に",
+   "list": [
+    "サーバのIPアドレスと、事業者から渡された最初のログイン情報。たいていはパスワード付きのroot、またはアップロードしたSSH鍵でのrootです。イメージによっては（AWSなどでよくあります）、rootの代わりにsudoを使えるubuntuやadminといったユーザーが用意されています。その場合はステップ2を飛ばすか、そのユーザーを使ってください。",
+    "手元のパソコンのSSH鍵。持っていない場合は `ssh-keygen -t ed25519` で作れます。iPhoneやiPadの場合は、[iPhoneでSSH鍵を作る](guide:ssh-key-iphone)ガイドを参照してください。",
+    "事業者のWebコンソール（管理画面のVNCコンソールやシリアルコンソール）。SSHなしで使えるので、何かあったときに戻るための入り口になります。"
+   ]
+  },
+  {
+   "h2": "1. ログインしてアップデートをインストールする",
+   "paragraphs": [
+    "ログインしてパッケージリストを更新し、すべてのアップデートをインストールします。カーネルが更新されたら、まだ大事なものが動いていないうちにすぐ再起動しましょう。"
+   ],
+   "code": "ssh root@203.0.113.10\n\napt update && apt full-upgrade -y\n\n# Ubuntu：このファイルがあれば再起動\n[ -f /var/run/reboot-required ] && cat /var/run/reboot-required\nreboot\n\n# Fedora, RHEL, Rocky, Alma\ndnf upgrade -y"
+  },
+  {
+   "h2": "2. sudo権限を持つユーザーを作る",
+   "paragraphs": [
+    "普段は通常のユーザーで作業し、管理作業にはsudoを使います。adduserはパスワードを尋ねます。sudoで聞かれるパスワードなので、強いものを設定してください。例ではユーザー名をjuliaにしています。自分の名前に置き換えてください。"
+   ],
+   "code": "adduser julia\nusermod -aG sudo julia        # Debian, Ubuntu\n\n# Fedora, RHEL：グループ名はwheel\nuseradd -m julia && passwd julia\nusermod -aG wheel julia"
+  },
+  {
+   "h2": "3. 新しいユーザーにSSH鍵を登録する",
+   "paragraphs": [
+    "手元のパソコンから `ssh-copy-id` を実行すると、公開鍵が新しいユーザーの ~/.ssh/authorized_keys に正しいアクセス権でコピーされます。juliaのパスワードを1回だけ聞かれます。",
+    "すでにrootが自分の鍵でログインしている場合は、代わりにサーバ上でrootのauthorized_keysを新しいユーザーにコピーしてもかまいません。`install` コマンドなら、フォルダとファイルを正しい所有者とアクセス権で一度に作れます。"
+   ],
+   "code": "# 手元のパソコンで\nssh-copy-id -i ~/.ssh/id_ed25519.pub julia@203.0.113.10\n\n# またはサーバ上でrootとして：rootの鍵をjuliaにコピー\ninstall -d -m 700 -o julia -g julia /home/julia/.ssh\ninstall -m 600 -o julia -g julia /root/.ssh/authorized_keys /home/julia/.ssh/authorized_keys"
+  },
+  {
+   "h2": "4. ほかを変える前に新しいログインをテストする",
+   "paragraphs": [
+    "重要：rootのセッションは開いたままにしてください。2つ目のターミナルを開き、新しいユーザーでログインします。鍵でのログインとsudoの両方が動いてから先に進みます。sshが鍵を使わずにパスワードを尋ねてくる場合は、先にそれを直しましょう。よくある原因は[Permission denied (publickey)](guide:ssh-permission-denied-publickey)のガイドにまとめています。"
+   ],
+   "code": "# 手元のパソコンの2つ目のターミナルで\nssh julia@203.0.113.10\nsudo whoami                   # 出力が root であること"
+  },
+  {
+   "h2": "5. rootログインとパスワードログインを無効にする",
+   "paragraphs": [
+    "設定は /etc/ssh/sshd_config.d/ の下に専用のファイルを作って書きます。sshdは各設定で最初に見つけた値を使い、このフォルダのファイルはsshd_configの残りより先に、アルファベット順で読み込まれます。これはUbuntuで重要です。クラウドのイメージやインストーラーが `PasswordAuthentication yes` を含む50-cloud-init.confを作ることがあり、あとの行より優先されてしまいます。10-hardening.confという名前のファイルなら先に読まれます。",
+    "そのあと構文をチェックし、sshdが実際に使う設定を確認して、サービスを再起動します。再起動中も既存のSSHセッションは開いたままです。"
+   ],
+   "code": "sudo nano /etc/ssh/sshd_config.d/10-hardening.conf\n\n# /etc/ssh/sshd_config.d/10-hardening.conf\nPermitRootLogin no\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\n\n# 構文と実際の値を確認\nsudo sshd -t\nsudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication|kbdinteractive'\n\nsudo systemctl restart ssh    # FedoraとRHELではサービス名はsshd",
+   "list": [
+    "新しいターミナルでもう一度テストします。`ssh julia@203.0.113.10` は引き続きログインできること。",
+    "`ssh -o PubkeyAuthentication=no julia@203.0.113.10` は Permission denied (publickey) で失敗すること。",
+    "`ssh root@203.0.113.10` は拒否されること。",
+    "鍵に加えて2要素認証も使いたい場合は、[SSHの2要素認証](guide:ssh-two-factor-authentication)を参照してください。"
+   ]
+  },
+  {
+   "h2": "6. ufwでファイアウォール：先にSSHを許可してから有効にする",
+   "paragraphs": [
+    "重要：`ufw enable` の前に `ufw allow OpenSSH` を実行してください。ufwはデフォルトですべての受信接続をブロックするので、SSHのルールなしで有効にすると接続が切れます。SSHを別のポートで動かしている場合は、そのポートを許可します。",
+    "開けるのはサーバに必要なものだけにしましょう。たとえばWebサーバなら80と443です。ufwはUbuntuには最初から入っています。Debianでは先にインストールしてください。"
+   ],
+   "code": "sudo apt install ufw           # Debian\nsudo ufw default deny incoming # もともとデフォルトだが明示的に設定\nsudo ufw default allow outgoing\nsudo ufw allow OpenSSH         # または: sudo ufw allow 22/tcp（独自ポートなら2222/tcp）\nsudo ufw allow 80,443/tcp      # Webサーバの場合のみ\nsudo ufw enable\nsudo ufw status verbose",
+   "list": [
+    "多くの事業者は、管理画面にもクラウドのファイアウォールやセキュリティグループを用意しています。通信は両方で許可されている必要があります。SSHがつながらなくなったら、[SSHのConnection refused](guide:ssh-connection-refused)で説明しているように両方を確認してください。",
+    "Dockerは独自のファイアウォールルールを書き込みます。`-p` で公開したポートは、ufwで許可していなくても外から届きます。内部向けのサービスは127.0.0.1にバインドしましょう（例：`-p 127.0.0.1:5432:5432`）。",
+    "FedoraとRHELのファイアウォールはfirewalldです：`sudo firewall-cmd --permanent --add-service=ssh` と `sudo firewall-cmd --reload`。"
+   ]
+  },
+  {
+   "h2": "7. セキュリティ更新を自動化する",
+   "paragraphs": [
+    "unattended-upgradesは毎日セキュリティ更新をインストールします。Ubuntu Serverには最初から入っていて、Debianではインストールが必要です。dpkg-reconfigureのステップで毎日の実行がオンになります。カーネルの更新には再起動が必要です。ときどき自分で再起動するか、unattended-upgradesに夜間に再起動させましょう。"
+   ],
+   "code": "sudo apt install unattended-upgrades\nsudo dpkg-reconfigure -plow unattended-upgrades   # 「はい」と答える\n\n# 何もインストールせずにテスト\nsudo unattended-upgrade --dry-run --debug\n\n# 任意：夜間の自動再起動\n# /etc/apt/apt.conf.d/50unattended-upgrades に記述\nUnattended-Upgrade::Automatic-Reboot \"true\";\nUnattended-Upgrade::Automatic-Reboot-Time \"04:00\";"
+  },
+  {
+   "h2": "8. タイムゾーン、ホスト名、時刻の同期",
+   "paragraphs": [
+    "サーバは最初UTCになっていることがよくあります。それで困らない場合も多いですが、cronジョブやログの時刻を日本時間に合わせたいなら、タイムゾーンを設定しましょう。時計が同期しているかも確認してください。時計がずれていると、TLS証明書や2要素認証のコードが使えなくなります。"
+   ],
+   "code": "timedatectl                                   # 確認: System clock synchronized: yes\nsudo timedatectl set-timezone Asia/Tokyo\ntimedatectl list-timezones | grep -i asia     # 自分のタイムゾーンを探す\n\nsudo hostnamectl set-hostname web1\n# そのあと /etc/hosts の127.0.1.1の行に名前を追加"
+  },
+  {
+   "h2": "9. 小さなVPSのスワップ",
+   "paragraphs": [
+    "安いVPSの多くは、スワップなしで提供されています。RAMが1〜2 GBだと、パッケージのアップグレードやビルドでOOMキラー（out-of-memory killer）が動くことがあります。1〜2 GBのスワップファイルは、手軽な安全策です。まず、すでにスワップがあるか確認しましょう。"
+   ],
+   "code": "swapon --show && free -h      # swaponの出力が空ならスワップなし\n\nsudo fallocate -l 2G /swapfile\nsudo chmod 600 /swapfile\nsudo mkswap /swapfile\nsudo swapon /swapfile\necho '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab",
+   "list": [
+    "swaponがファイルに穴（holes）があると報告した場合は（一部のファイルシステム）、fallocateの代わりに `sudo dd if=/dev/zero of=/swapfile bs=1M count=2048` で作成してください。"
+   ]
+  },
+  {
+   "h2": "任意の次のステップ",
+   "list": [
+    "fail2ban、AllowUsersなどのセキュリティ強化設定と、手間をかけなくてよいもの：[SSHサーバを安全にする](guide:secure-ssh-server)。",
+    "手元のパソコンの ~/.ssh/config に項目を追加して、`ssh web1` だけで接続できるようにする：[SSHのconfigファイル](guide:ssh-config-file)。",
+    "CPU、RAM、ディスク、サービスの監視：[iPhoneでLinuxサーバを監視する](guide:monitor-linux-server-iphone)。",
+    "アップグレードなどの長い作業をtmuxで実行し、接続が切れても中断しないようにする：[ログアウト後もコマンドを実行し続ける](guide:run-command-after-logout)。"
+   ]
+  },
+  {
+   "h2": "締め出されたら：元に戻す方法",
+   "paragraphs": [
+    "事業者のWebコンソールからログインします。ローカルの画面と同じように動き、SSHもファイアウォールも通りません。そこで直前の変更を元に戻します。ファイアウォールが原因なら `sudo ufw disable`、そうでなければ /etc/ssh/sshd_config.d/ のファイルを移動してsshを再起動します。コンソールではユーザーのパスワードでログインするので、パスワードは安全な場所に保管しておきましょう。多くの事業者は、ディスクをマウントしてファイルを直せるレスキューモードも用意しています。"
+   ]
+  },
+  {
+   "h2": "iPhoneやiPadからVPSを設定する",
+   "paragraphs": [
+    "nano用のEsc、Ctrl、矢印キーがあるSSHアプリなら、すべてのステップをスマートフォンからでも実行できます。アプリで鍵を作り、ステップ3でその公開鍵を登録し、ステップ5の前にアプリからログインをテストしましょう。",
+    "iPhone、iPad、Mac向けのServerline: SSHクライアント&SFTPは、Ed25519鍵を生成でき、デバイスの外に決して出ないSecure Enclaveに保管することもできます。~/.ssh/configの読み込みにも対応しています。tmuxで実行した長いアップグレードは、iOSが接続を切っても動き続け、Serverline Proならロック画面にライブアクティビティとして表示され、終了すると終了コード付きの通知が届きます。設定が終わったら、ホーム画面のウィジェットで新しいサーバのCPU、メモリ、ディスクを確認できます。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "新しいVPSで最初にやることは何ですか？",
+   "a": "アップデートをインストールし（apt update && apt full-upgrade）、sudoを使えるユーザーを作り、そのユーザーにSSH鍵を登録してログインをテストします。rootログインとパスワードログインの無効化、ファイアウォールの有効化はそのあとです。"
+  },
+  {
+   "q": "締め出されずに新しいLinuxサーバを守るには、どの順番で進めればいいですか？",
+   "a": "sudoユーザーを作り、SSH鍵を登録し、rootのセッションを開いたまま2つ目のターミナルで鍵でのログインとsudoをテストします。そのあとrootログインとパスワードログインを無効にします。ファイアウォールは、ufw enable の前に ufw allow OpenSSH を実行してください。"
+  },
+  {
+   "q": "SSHでのrootログインは無効にすべきですか？",
+   "a": "はい。sudoを使える自分のユーザーで鍵ログインができるようになったら、PermitRootLogin no を設定しましょう。UbuntuとDebianのデフォルトはすでにprohibit-passwordで、rootのパスワードはブロックされますが、鍵を使えばrootでもログインできます。"
+  },
+  {
+   "q": "PasswordAuthentication noにしたのに、パスワードでログインできるのはなぜですか？",
+   "a": "たいていは、/etc/ssh/sshd_config.d/ 内の50-cloud-init.confなどのファイルが先に PasswordAuthentication yes を設定していて、sshdが最初に見つけた値を使っているためです。設定は10-hardening.confのように先に並ぶファイルに書き、sudo sshd -T で確認してください。"
+  },
+  {
+   "q": "ufwを有効にするとSSH接続が切れますか？",
+   "a": "先にSSHを許可していれば切れません。ufw enable は既存のSSH接続が切れる可能性があると警告します。有効にする前に sudo ufw allow OpenSSH（または独自のポート）を実行し、sudo ufw status で確認してください。"
+  },
+  {
+   "q": "新しいサーバにfail2banは必要ですか？",
+   "a": "パスワードログインを無効にしていれば総当たり攻撃は成功しないので、fail2banは任意です。それでもログを小さく保ち、うるさいスキャナーをブロックしてくれます。鍵認証のみ、rootログインなし、自動更新のほうが重要です。"
+  },
+  {
+   "q": "SSHのポートは変えるべきですか？",
+   "a": "ボットによるログの雑音は減りますが、本当の意味での安全性は上がりません。変える場合は、sshを再起動する前にufwと事業者のファイアウォールで新しいポートを許可し、テスト中は古いセッションを開いたままにしてください。"
+  },
+  {
+   "q": "小さなVPSにはどれくらいのスワップが必要ですか？",
+   "a": "RAMが1〜2 GBのサーバなら、1〜2 GBのスワップファイルから始めるのがよいでしょう。アップグレードやビルド中のクラッシュを防げます。既存のスワップは swapon --show で確認できます。"
+  }
+ ]
+}

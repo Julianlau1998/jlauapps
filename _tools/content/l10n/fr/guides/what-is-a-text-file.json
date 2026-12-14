@@ -1,0 +1,253 @@
+{
+ "source": "what-is-a-text-file",
+ "app": "txt-editor",
+ "slug": "qu-est-ce-qu-un-fichier-texte",
+ "title": "Qu’est-ce qu’un fichier texte ? Texte brut et .txt expliqués",
+ "description": "Un fichier texte (texte brut) ne contient que des caractères, sans mise en forme. Ce qu’il y a dedans, .txt face à Word, RTF et PDF, et comment l’ouvrir.",
+ "h1": "Qu’est-ce qu’un fichier texte ? Le texte brut et le .txt expliqués",
+ "intro": "En bref : un fichier texte, aussi appelé fichier en texte brut, ne contient rien d’autre que des caractères : lettres, chiffres, ponctuation, espaces et retours à la ligne. Pas de police, pas de gras, pas d’images, pas de mise en page. L’extension la plus courante est .txt, mais les fichiers .csv, .md, .json, .html et .log sont aussi des fichiers texte. N’importe quel éditeur de texte sur n’importe quel appareil peut les ouvrir.\n\nCette page explique ce qui est réellement stocké dans un fichier texte, en quoi il diffère des documents Word, RTF, Pages et PDF, comment en ouvrir et en créer un sur iPhone, Mac, Windows et Android, à quoi servent les fichiers texte et pourquoi les caractères se transforment parfois en charabia.",
+ "sections": [
+  {
+   "h2": "Ce que contient un fichier texte",
+   "paragraphs": [
+    "Un ordinateur stocke chaque fichier comme une suite d’octets. Dans un fichier texte, ces octets représentent des caractères et rien d’autre. Un encodage détermine quels octets correspondent à quel caractère. Aujourd’hui, c’est presque toujours l’UTF-8, qui couvre toutes les écritures du monde et les emoji.",
+    "Un retour à la ligne est lui aussi un caractère, invisible. macOS, iOS, Linux et Android utilisent un simple saut de ligne (LF) ; Windows utilise traditionnellement un retour chariot suivi d’un saut de ligne (CRLF). Les éditeurs modernes lisent les deux.",
+    "Voici à quoi ressemblent en octets UTF-8 le mot « Hé », suivi d’un retour à la ligne et du signe « € » :"
+   ],
+   "table": {
+    "head": [
+     "Caractère",
+     "Octets (hexa)",
+     "Remarque"
+    ],
+    "rows": [
+     [
+      "H",
+      "`48`",
+      "Les lettres ASCII simples occupent 1 octet"
+     ],
+     [
+      "é",
+      "`C3 A9`",
+      "2 octets en UTF-8, 1 octet (`E9`) dans l’ancien Windows-1252"
+     ],
+     [
+      "retour à la ligne (LF)",
+      "`0A`",
+      "Sous Windows souvent `0D 0A` (CRLF)"
+     ],
+     [
+      "€",
+      "`E2 82 AC`",
+      "3 octets en UTF-8"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Texte brut et .txt : beaucoup de types de fichiers sont des fichiers texte",
+   "paragraphs": [
+    "« Texte brut » décrit le contenu, « .txt » n’est qu’une extension parmi d’autres. Beaucoup de formats sont du texte brut avec quelques règles convenues en plus, vous pouvez donc tous les ouvrir et les modifier dans un éditeur de texte :"
+   ],
+   "table": {
+    "head": [
+     "Extension",
+     "Ce que c’est",
+     "Usage typique"
+    ],
+    "rows": [
+     [
+      "`.txt`",
+      "Du texte sans aucune règle",
+      "Notes, listes, fichiers lisez-moi, brouillons"
+     ],
+     [
+      "`.md`",
+      "Markdown : # pour les titres, * pour les listes",
+      "Documentation, apps de notes, README.md"
+     ],
+     [
+      "`.csv`",
+      "Valeurs séparées par des virgules ou des points-virgules",
+      "Tableaux, exports Excel, imports de fiches"
+     ],
+     [
+      "`.json`",
+      "Données structurées entre accolades et guillemets",
+      "Réglages, données d’apps et du web"
+     ],
+     [
+      "`.xml`",
+      "Données entre balises",
+      "Flux, exports, fichiers de configuration"
+     ],
+     [
+      "`.html`",
+      "Pages web entre balises",
+      "Sites web"
+     ],
+     [
+      "`.log`",
+      "Lignes d’événements horodatées",
+      "Journaux d’erreurs et de serveurs"
+     ],
+     [
+      "`.srt`",
+      "Sous-titres numérotés avec codes temporels",
+      "Sous-titres de vidéos"
+     ],
+     [
+      "`.py`, `.js`, `.css`",
+      "Code source",
+      "Programmation"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Fichier texte ou Word, RTF, Pages et PDF",
+   "paragraphs": [
+    "Les traitements de texte enregistrent la mise en forme, la mise en page et les images avec le texte. Il leur faut pour cela un format spécial, et c’est pourquoi un fichier .docx est illisible dans un éditeur de texte."
+   ],
+   "table": {
+    "head": [
+     "Format",
+     "Est-ce un fichier texte ?",
+     "Mise en forme",
+     "S’ouvre avec"
+    ],
+    "rows": [
+     [
+      "`.txt`",
+      "Oui",
+      "Aucune",
+      "N’importe quel éditeur de texte sur n’importe quel appareil"
+     ],
+     [
+      "`.rtf`",
+      "Techniquement oui, mais rempli de codes de mise en forme",
+      "Polices, gras, couleurs",
+      "TextEdit, Word, WordPad, LibreOffice"
+     ],
+     [
+      "`.docx` (Word)",
+      "Non : une archive ZIP contenant des fichiers XML",
+      "Mise en page complète, images, tableaux",
+      "Word, Pages, LibreOffice, Google Docs"
+     ],
+     [
+      "`.pages`",
+      "Non : un format de paquet d’Apple",
+      "Mise en page complète, images",
+      "Pages, export nécessaire pour les autres"
+     ],
+     [
+      "`.pdf`",
+      "Non : un format de description de pages",
+      "Mise en page figée",
+      "Lecteurs PDF, navigateurs"
+     ],
+     [
+      "`.odt`",
+      "Non : une archive ZIP (OpenDocument)",
+      "Mise en page complète, images",
+      "LibreOffice, Word"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Pourquoi on utilise des fichiers texte",
+   "list": [
+    "Ils s’ouvrent partout, sur tous les systèmes, sans app particulière, et s’ouvriront encore dans des décennies. Ils conviennent donc bien aux [notes que vous voulez garder](guide:plain-text-notes).",
+    "Ils sont minuscules : une page de texte pèse quelques kilo-octets.",
+    "Les programmes et outils les lisent : fichiers de configuration, scripts, imports CSV, sous-titres, réglages de box ou d’imprimante.",
+    "Ils fonctionnent avec la recherche, la gestion de versions et la synchronisation, car chaque modification est visible ligne par ligne.",
+    "Rien ne s’y cache : pas de macros, pas de suivi des modifications, pas d’images intégrées."
+   ]
+  },
+  {
+   "h2": "Comment ouvrir et créer un fichier texte",
+   "table": {
+    "head": [
+     "Appareil",
+     "Ouvrir",
+     "Créer"
+    ],
+    "rows": [
+     [
+      "iPhone, iPad",
+      "L’app Fichiers affiche un aperçu ; modification dans une app d’édition de texte",
+      "Une app d’édition de texte qui enregistre dans Fichiers, ou l’app Raccourcis"
+     ],
+     [
+      "Mac",
+      "Un double-clic ouvre TextEdit",
+      "TextEdit avec Format › Convertir au format texte, ou touch dans Terminal"
+     ],
+     [
+      "Windows",
+      "Un double-clic ouvre le Bloc-notes",
+      "Clic droit › Nouveau › Document texte, ou enregistrer depuis le Bloc-notes"
+     ],
+     [
+      "Android",
+      "Un gestionnaire de fichiers ou une app d’édition de texte",
+      "Une app d’édition de texte"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "Guides pas à pas : [créer un fichier .txt sur iPhone et iPad](guide:create-txt-file-on-iphone) et [créer un fichier .txt sur Mac](guide:create-txt-file-on-mac). Pour les fichiers .csv, .json et .log sur iPhone, voyez [ouvrir des fichiers CSV, JSON et log](guide:open-csv-json-log-files-iphone).",
+    "Sur iPhone et iPad, Texta enregistre chaque note comme un vrai fichier .txt dans l’app Fichiers et ouvre les fichiers .txt, .md, .csv, .json, .xml et .log depuis iCloud Drive ou d’autres apps pour les modifier là où ils se trouvent."
+   ]
+  },
+  {
+   "h2": "Quand les caractères s’affichent mal : les problèmes d’encodage",
+   "paragraphs": [
+    "Si un fichier affiche « Ã©tÃ© » au lieu de « été », ou des losanges noirs avec un point d’interrogation, le texte n’est pas abîmé : il a été lu avec le mauvais encodage. Cela arrive surtout avec d’anciens fichiers Windows enregistrés en Windows-1252 (souvent appelé ANSI) puis ouverts en UTF-8, ou l’inverse.",
+    "À noter : renommer un fichier ne change pas son contenu. Un fichier Word renommé en .txt reste un fichier Word, et un fichier texte aux caractères erronés reste cassé tant que vous ne le rouvrez pas avec le bon encodage pour l’enregistrer en UTF-8. Le [guide pour réparer l’encodage d’un fichier texte](guide:fix-text-file-encoding) montre comment faire sur iPhone, Mac, Windows et dans VS Code."
+   ]
+  },
+  {
+   "h2": "En résumé",
+   "paragraphs": [
+    "Un fichier texte, ce sont des caractères et des retours à la ligne, stockés en octets dans un encodage comme l’UTF-8, sans aucune mise en forme. .txt est l’extension classique, mais les fichiers CSV, Markdown, JSON, HTML et log sont aussi des fichiers texte. Les fichiers Word, Pages et PDF n’en sont pas. Enregistrez vos nouveaux fichiers texte en UTF-8 et tous les appareils sauront les lire."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Qu’est-ce qu’un fichier en texte brut ?",
+   "a": "Un fichier qui ne contient que des caractères, comme des lettres, des chiffres, des espaces et des retours à la ligne, sans polices, mise en forme ni images. Fichier texte et fichier en texte brut désignent la même chose ; .txt est l’extension la plus courante."
+  },
+  {
+   "q": "Qu’est-ce qu’un fichier .txt ?",
+   "a": "Un fichier en texte brut avec l’extension .txt. L’extension indique à votre appareil de l’ouvrir dans un éditeur de texte, comme le Bloc-notes sous Windows ou TextEdit sur Mac."
+  },
+  {
+   "q": "Quel programme ouvre un fichier .txt ?",
+   "a": "N’importe quel éditeur de texte : le Bloc-notes sous Windows, TextEdit sur Mac, l’aperçu de l’app Fichiers ou une app d’édition de texte sur iPhone et iPad, un gestionnaire de fichiers ou une app d’édition sur Android. Word et les navigateurs web peuvent aussi les afficher."
+  },
+  {
+   "q": "Un PDF est-il un fichier texte ?",
+   "a": "Non. Un PDF décrit des pages avec une mise en page, des polices et des images figées dans un format binaire. Il peut contenir du texte que vous pouvez copier, mais ouvert dans un éditeur de texte, il affiche surtout des données illisibles."
+  },
+  {
+   "q": "Un document Word est-il un fichier texte ?",
+   "a": "Non. Un fichier .docx est une archive ZIP qui contient des fichiers XML, des styles et des images. Pour obtenir un fichier texte, utilisez Fichier › Enregistrer sous dans Word et choisissez Texte brut (.txt)."
+  },
+  {
+   "q": "Un fichier CSV est-il un fichier texte ?",
+   "a": "Oui. Un fichier CSV est du texte brut où chaque ligne est une ligne de tableau et où des virgules ou des points-virgules séparent les colonnes. Vous pouvez l’ouvrir dans n’importe quel éditeur de texte comme dans un tableur."
+  },
+  {
+   "q": "Quelle différence entre un fichier texte et un fichier RTF ?",
+   "a": "Un fichier RTF stocke aussi les polices, le gras et les couleurs sous forme de codes, comme \\b pour le gras. Un éditeur de texte affiche ces codes, un traitement de texte affiche le texte mis en forme. Un simple fichier .txt n’a pas de tels codes."
+  },
+  {
+   "q": "Quel encodage utiliser pour un fichier texte ?",
+   "a": "L’UTF-8. Il couvre toutes les langues et les emoji, et les éditeurs actuels sur Mac, iPhone, Windows (Bloc-notes) et Linux enregistrent les nouveaux fichiers en UTF-8 par défaut."
+  }
+ ]
+}

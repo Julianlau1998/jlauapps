@@ -1,0 +1,159 @@
+{
+ "source": "markdown-footnotes",
+ "app": "markdown-editor",
+ "slug": "notes-de-bas-de-page-markdown",
+ "title": "Notes de bas de page en Markdown : syntaxe et compatibilité",
+ "description": "Ajouter une note de bas de page en Markdown avec [^1], quelles apps la gèrent (GitHub, Obsidian, Pandoc, pas CommonMark), notes en ligne et alternatives.",
+ "h1": "Les notes de bas de page en Markdown",
+ "intro": "Une note de bas de page Markdown se compose de deux parties : un appel comme [^1] dans le texte, et une ligne commençant par [^1]: n’importe où dans le document, qui contient la note. Le moteur de rendu numérote les appels, les transforme en liens en exposant et rassemble toutes les notes en bas de la page.\n\nLes notes de bas de page ne font pas partie du CommonMark standard. C’est une extension que GitHub, GitLab, Obsidian, Pandoc et beaucoup de générateurs de sites prennent en charge, alors que d’autres affichent [^1] comme du simple texte. Vous trouverez ci-dessous la syntaxe avec des exemples à copier, un tableau de compatibilité, les notes en ligne et sur plusieurs paragraphes, et des alternatives là où elles ne fonctionnent pas.",
+ "sections": [
+  {
+   "h2": "Syntaxe des notes de bas de page",
+   "paragraphs": [
+    "Placez l’appel juste après le mot ou la phrase concernés, sans espace avant. La définition commence en début de ligne avec la même étiquette, un deux-points et une espace. Elle peut se trouver n’importe où : juste sous le paragraphe, ou toutes les définitions à la fin. Les notes s’affichent toujours en bas, numérotées dans l’ordre d’apparition des appels dans le texte, avec un lien de retour vers l’endroit du texte."
+   ],
+   "code": "Markdown a été publié en 2004.[^1] La plupart des apps suivent aujourd’hui CommonMark.[^spec]\n\n[^1]: Par John Gruber, avec l’aide d’Aaron Swartz.\n[^spec]: Voir https://spec.commonmark.org pour la spécification complète."
+  },
+  {
+   "h2": "Où les notes de bas de page Markdown fonctionnent-elles ?",
+   "paragraphs": [
+    "La prise en charge dépend entièrement du moteur de rendu. Testez avec le court exemple ci-dessus avant d’écrire un long document plein de notes."
+   ],
+   "table": {
+    "head": [
+     "Où",
+     "Notes [^1]",
+     "Notes en ligne ^[...]"
+    ],
+    "rows": [
+     [
+      "CommonMark (spécification)",
+      "Non",
+      "Non"
+     ],
+     [
+      "GitHub : fichiers .md, issues, pull requests",
+      "Oui (pas dans les wikis)",
+      "Non"
+     ],
+     [
+      "Obsidian",
+      "Oui",
+      "Oui, en mode lecture"
+     ],
+     [
+      "Pandoc",
+      "Oui",
+      "Oui"
+     ],
+     [
+      "Hugo (Goldmark), Jekyll (kramdown)",
+      "Oui",
+      "Non"
+     ],
+     [
+      "Aperçu intégré de VS Code",
+      "Non, seulement avec une extension",
+      "Non"
+     ],
+     [
+      "Python-Markdown",
+      "Avec l’extension footnotes",
+      "Non"
+     ],
+     [
+      "markdown-it",
+      "Avec le plugin markdown-it-footnote",
+      "Oui, avec ce plugin"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Des étiquettes nommées plutôt que des numéros",
+   "paragraphs": [
+    "L’étiquette n’a pas besoin d’être un nombre. [^source] ou [^note-2024] aident à s’y retrouver dans un long texte. Les lecteurs voient toujours des numéros, attribués dans l’ordre d’apparition, vous n’avez donc jamais à renuméroter quoi que ce soit quand vous ajoutez une note au milieu. Les étiquettes ne peuvent pas contenir d’espaces."
+   ],
+   "code": "L’étude a montré un effet net.[^martin]\n\n[^martin]: Martin et al., 2023, page 14."
+  },
+  {
+   "h2": "Notes sur plusieurs paragraphes ou avec du code",
+   "paragraphs": [
+    "Pour prolonger une note sur plusieurs paragraphes, indentez les lignes suivantes. Pandoc et GitHub attendent quatre espaces, l’aide d’Obsidian en montre deux. Les listes et les blocs de code dans une note s’indentent de la même façon."
+   ],
+   "code": "Cette affirmation demande du contexte.[^long]\n\n[^long]: Le premier paragraphe de la note.\n\n    Un deuxième paragraphe, indenté de quatre espaces.\n\n    ```bash\n    echo \"du code dans une note\"\n    ```"
+  },
+  {
+   "h2": "Les notes en ligne",
+   "paragraphs": [
+    "Pandoc et Obsidian acceptent aussi la note directement dans le texte : ^[Texte de la note]. L’accent circonflexe se place hors des crochets. C’est rapide pour des notes courtes, mais cela ne fonctionne pas sur GitHub, où cela reste visible comme du texte. Dans Obsidian, les notes en ligne s’affichent en mode lecture, pas en Live Preview."
+   ],
+   "code": "Le texte brut dure des décennies.^[Contrairement à beaucoup de formats de notes propriétaires.]"
+  },
+  {
+   "h2": "Alternatives quand les notes ne sont pas prises en charge",
+   "paragraphs": [
+    "Si votre moteur de rendu affiche [^1] comme du texte, vous pouvez construire les notes à la main. L’option 1 utilise l’exposant HTML et des ancres, ce qui fonctionne partout où le HTML est autorisé. L’option 2 se passe totalement de HTML : des notes numérotées entre crochets et une liste à la fin. Pour des sources sur le web, un simple lien suffit souvent, voir [liens et images en Markdown](guide:markdown-links-images)."
+   ],
+   "code": "<!-- Option 1 : HTML -->\nMarkdown a été publié en 2004.<sup><a href=\"#note-1\">1</a></sup>\n\n<a name=\"note-1\"></a>1. Par John Gruber.\n\n<!-- Option 2 : texte brut -->\nMarkdown a été publié en 2004. [1]\n\n---\n[1] Par John Gruber."
+  },
+  {
+   "h2": "Pourquoi ma note de bas de page ne s’affiche-t-elle pas ?",
+   "list": [
+    "Le moteur de rendu ne gère pas les notes, voir le tableau. [^1] reste alors du texte.",
+    "Le deux-points après l’étiquette manque dans la définition : [^1] Texte au lieu de [^1]: Texte.",
+    "L’appel et la définition utilisent des étiquettes différentes, par exemple [^1] et [^01].",
+    "La définition est indentée ou se trouve dans un élément de liste ou une citation, elle n’est donc pas reconnue en début de ligne.",
+    "Il y a une espace entre l’accent circonflexe et l’étiquette : [^ 1] ne fonctionne pas.",
+    "Une définition à laquelle aucun appel ne renvoie est en général supprimée du rendu."
+   ]
+  },
+  {
+   "h2": "Notes, citations et PDF",
+   "paragraphs": [
+    "Pour les travaux universitaires, Pandoc va plus loin que les notes : il sait mettre en forme des citations comme [@martin2023] à partir d’un fichier bibliographique, dans n’importe quel style de citation. Si vous n’avez que quelques sources, des notes normales suffisent.",
+    "Quand vous exportez un fichier Markdown en PDF, les notes se retrouvent à la fin du document dans les exports basés sur HTML, et en bas de chaque page seulement avec des outils de composition comme Pandoc avec LaTeX. Pour transformer un fichier Markdown en PDF sur le téléphone, voyez [Markdown en PDF sur iPhone](guide:markdown-to-pdf-iphone)."
+   ]
+  },
+  {
+   "h2": "Écrire des notes de bas de page sur iPhone et iPad",
+   "paragraphs": [
+    "La syntaxe des notes est du texte brut, vous pouvez donc l’écrire dans n’importe quel éditeur, y compris Markdown Editor sur iPhone et iPad. Le fichier reste un fichier .md normal dans l’app Fichiers, et les notes s’affichent partout où le fichier est rendu par l’un des moteurs marqués « Oui » ci-dessus, par exemple après l’avoir poussé sur GitHub ou ouvert dans Obsidian. L’accent circonflexe ^ se trouve sur la couche de symboles du clavier iOS, derrière 123 puis #+=."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment ajouter une note de bas de page en Markdown ?",
+   "a": "Écrivez [^1] juste après le mot dans le texte et [^1]: Texte de la note sur une ligne à part, n’importe où dans le document. Les moteurs de rendu compatibles transforment l’appel en numéro en exposant et listent la note en bas."
+  },
+  {
+   "q": "GitHub gère-t-il les notes de bas de page Markdown ?",
+   "a": "Oui. GitHub affiche les notes dans les fichiers .md, les issues, les pull requests et les commentaires. Elles ne fonctionnent pas dans les wikis GitHub."
+  },
+  {
+   "q": "Les notes de bas de page font-elles partie du Markdown standard ?",
+   "a": "Non. Ni le Markdown d’origine ni CommonMark n’ont de notes de bas de page. C’est une extension prise en charge par GitHub, GitLab, Obsidian, Pandoc, Hugo, Jekyll et beaucoup d’autres."
+  },
+  {
+   "q": "Comment écrire une note en ligne ?",
+   "a": "Dans Pandoc et Obsidian, vous pouvez écrire ^[Texte de la note] directement dans la phrase. GitHub ne gère pas cette forme."
+  },
+  {
+   "q": "Les étiquettes peuvent-elles être des mots plutôt que des numéros ?",
+   "a": "Oui. [^source] fonctionne comme [^1]. Les lecteurs voient toujours des numéros consécutifs, dans l’ordre d’apparition des appels."
+  },
+  {
+   "q": "Où placer les définitions des notes ?",
+   "a": "N’importe où dans le document, du moment que chacune commence en début de ligne. Elles s’affichent toujours en bas, beaucoup de gens les placent donc juste sous le paragraphe ou toutes à la fin."
+  },
+  {
+   "q": "Pourquoi ma note affiche-t-elle [^1] comme du texte ?",
+   "a": "L’app ne gère pas les notes, ou la définition est incorrecte : vérifiez le deux-points après l’étiquette, que les étiquettes correspondent et que la définition n’est pas indentée."
+  },
+  {
+   "q": "Comment faire une note sur plusieurs paragraphes ?",
+   "a": "Indentez les paragraphes suivants de la définition, de quatre espaces pour Pandoc et GitHub. Les listes et les blocs de code dans la note s’indentent de la même façon."
+  }
+ ]
+}

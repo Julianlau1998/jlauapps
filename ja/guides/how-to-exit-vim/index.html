@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vimの終了方法（保存して終了）とnano</title>
+<meta name="description" content="Vimを終了するには、Escを押して:wqで保存して終了、:q!で保存せずに終了。nanoの保存と終了、SSHでの設定ファイル編集も解説します。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/how-to-exit-vim/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/how-to-exit-vim/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/vim-beenden/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/como-salir-de-vim/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/comment-quitter-vim/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/how-to-exit-vim/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/how-to-exit-vim/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Vimの終了方法（保存して終了）とnano">
+<meta property="og:description" content="Vimを終了するには、Escを押して:wqで保存して終了、:q!で保存せずに終了。nanoの保存と終了、SSHでの設定ファイル編集も解説します。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/how-to-exit-vim/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-how-to-exit-vim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Vimの終了方法（保存して閉じる）とnanoの基本", "description": "Vimを終了するには、Escを押して:wqで保存して終了、:q!で保存せずに終了。nanoの保存と終了、SSHでの設定ファイル編集も解説します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/ja/guides/how-to-exit-vim/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/ja/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "Vimの終了方法（保存して閉じる）とnanoの基本", "item": "https://jlauapps.com/ja/guides/how-to-exit-vim/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Vimを終了するには？", "acceptedAnswer": {"@type": "Answer", "text": "Escを押し、:q! と入力してEnterを押すと、保存せずに終了します。先に保存したいなら、代わりに :wq と入力します。何も起きない場合はたぶん挿入モードのままなので、コロンを入力する前にもう一度Escを押してください。"}}, {"@type": "Question", "name": "Vimで保存して終了するには？", "acceptedAnswer": {"@type": "Answer", "text": "Escを押してから :wq と入力し、Enterを押します。:x や ZZ も同じですが、変更があるときだけファイルを書き込みます。終了せずに保存するには :w を使います。"}}, {"@type": "Question", "name": "Vimで保存せずに終了するには？", "acceptedAnswer": {"@type": "Answer", "text": "Escを押してから :q! と入力し、Enterを押します。複数のファイルを開いているなら、:qa! ですべてを終了し、変更をすべて破棄します。ノーマルモードのZQは :q! のショートカットです。"}}, {"@type": "Question", "name": ":wqと:xの違いは？", "acceptedAnswer": {"@type": "Answer", "text": ":wq は何も変わっていなくても必ずファイルを書き込むので、更新日時も変わります。:x とZZは変更があるときだけ書き込みます。どちらもその後に終了します。"}}, {"@type": "Question", "name": "VimでE37: No write since last changeと表示されるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "保存していない変更があるのに :q で終了しようとしたからです。:wq で保存するか、:q! で破棄します。"}}, {"@type": "Question", "name": "nanoで保存するには？", "acceptedAnswer": {"@type": "Answer", "text": "Ctrl+Oを押してからEnterでファイル名を確定するか、Ctrl+Sで直接保存します。Ctrl+Xで終了します。保存していない変更があると聞かれるので、Yで保存、Nで破棄します。"}}, {"@type": "Question", "name": "nanoで保存せずに終了するには？", "acceptedAnswer": {"@type": "Answer", "text": "Ctrl+Xを押し、変更されたバッファを保存するか聞かれたらNを押します。"}}, {"@type": "Question", "name": "デフォルトのエディタをVimからnanoに変えるには？", "acceptedAnswer": {"@type": "Answer", "text": "~/.bashrcに export EDITOR=nano を追加します。DebianとUbuntuでは、select-editor でcrontab -eのエディタを、sudo update-alternatives --config editor でシステムのデフォルトを変えられます。gitなら git config --global core.editor nano を実行します。"}}, {"@type": "Question", "name": "iPhoneでVimのEscを押すには？", "acceptedAnswer": {"@type": "Answer", "text": "iOSのキーボードにはEscキーがありません。SSHアプリのキーバーにあるEscキーかハードウェアキーボードを使うか、Ctrlと[を同時に押します。VimはこれをEscとまったく同じに扱います。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/how-to-exit-vim/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/vim-beenden/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/como-salir-de-vim/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/comment-quitter-vim/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/how-to-exit-vim/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Serverlineのガイド</p>
+    <h1>Vimの終了方法（保存して閉じる）とnanoの基本</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>Vimを終了するには、Escを押してから :q! と入力してEnterを押せば保存せずに終了、:wq と入力してEnterを押せば保存して終了します。Escでノーマルモードに戻り、コロンで画面下のコマンドラインを開き、感嘆符で変更を破棄するようVimに伝えます。viやNeovimでも同じです。</p><p>nanoはもっと簡単で、Ctrl+OとEnterで保存、Ctrl+Xで終了します。変更していれば、nanoが保存するかどうかを聞いてきます。このページでは、Vimを終了するすべての方法、抜け出せなくなるエラーメッセージ、サーバの設定ファイルを編集するのに必要な十数個のVimのキー、nanoのショートカット、そして二度とVimに放り込まれないようにデフォルトのエディタを変える方法をまとめています。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a><p>ターミナル、tmux、サーバウィジェット</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#vim">Vimを終了するには？</a></li><li><a href="#s2">Vimの保存・終了コマンド一覧</a></li><li><a href="#s3">Vimが終了できないのはなぜ？ よくあるメッセージ</a></li><li><a href="#s4">設定ファイルを編集するためのVimの基本</a></li><li><a href="#nano">nano：保存と終了</a></li><li><a href="#vimnano">Vimとnano、どちらを使うべき？</a></li><li><a href="#s7">Vimが開かないように：デフォルトのエディタを変える</a></li><li><a href="#s8">システムファイルを安全に編集する</a></li><li><a href="#iphoneipadvimnano">iPhoneやiPadでVimとnanoを使う</a></li></ol></details>
+    <section id="vim"><h2>Vimを終了するには？</h2><p>Vimにはモードがあります。文字を入力しているときは挿入モードで（画面最下行に `-- INSERT --`、日本語環境では `-- 挿入 --` と表示されます）、ここで入力したものは :q も含めてすべてファイルの一部になります。まずEscを押してノーマルモードに戻ってから、コマンドを入力しましょう。入力したコマンドは最下行に表示されます。Enterを押すと実行されます。</p><pre><code>Esc        # 挿入モードを抜ける（不安なら2回押す）
+:wq        # 続けてEnter：保存して終了
+:q!        # 続けてEnter：変更をすべて破棄して終了</code></pre><ul><li>キーボードにEscキーがない？ どのターミナルでも、Ctrl-[ で同じことができます。</li><li>何か変更したかわからない？ :q と入力してみましょう。VimがE37で拒否したら、保存していない変更があります。:wq か :q! のどちらかを選びます。</li><li>Ctrl-Cを押したら :qa! と入力するよう表示された？ これは開いているすべてのファイルを保存せずに終了します。</li><li>日本語入力がオンのままだと、コロンが全角の「：」になってコマンドとして認識されません。コマンドを入力するときは、日本語入力をオフ（英数）にしてください。</li></ul></section><section id="s2"><h2>Vimの保存・終了コマンド一覧</h2><p>コロンで始まるコマンドは、最後にEnterが必要です。ZZとZQはノーマルモードで、コロンもEnterもなしで入力します。</p><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>内容</th></tr></thead><tbody><tr><td><code>:q</code></td><td>終了。保存していない変更があると拒否される</td></tr><tr><td><code>:q!</code></td><td>変更をすべて破棄して終了</td></tr><tr><td><code>:w</code></td><td>保存してVimにとどまる</td></tr><tr><td><code>:wq</code></td><td>保存して終了</td></tr><tr><td><code>:x</code></td><td>変更があるときだけ保存して終了</td></tr><tr><td><code>ZZ</code></td><td><code>:x</code> と同じ</td></tr><tr><td><code>ZQ</code></td><td><code>:q!</code> と同じ</td></tr><tr><td><code>:wq!</code></td><td>ファイルが読み取り専用でも保存して終了（書き込み権限がある場合のみ）</td></tr><tr><td><code>:qa</code> / <code>:qa!</code></td><td>開いているすべてのファイルを終了 / 変更をすべて破棄して終了</td></tr><tr><td><code>:wqa</code></td><td>すべてのファイルを保存して終了</td></tr><tr><td><code>:w newname.conf</code></td><td>別の名前で保存</td></tr><tr><td><code>:w !sudo tee %</code></td><td>sudoなしで開いたファイルを保存（Vimの定番テクニック。Neovimでは使えない）</td></tr></tbody></table></div></section><section id="s3"><h2>Vimが終了できないのはなぜ？ よくあるメッセージ</h2><div class="table-wrap"><table><thead><tr><th>表示</th><th>意味と対処法</th></tr></thead><tbody><tr><td><code>E37: No write since last change (add ! to override)</code></td><td>保存していない変更があります。<code>:wq</code> で保存、<code>:q!</code> で破棄</td></tr><tr><td><code>E45: &#x27;readonly&#x27; option is set (add ! to override)</code></td><td>ファイルが読み取り専用で開かれています。書き込んでよいなら <code>:w!</code>、そうでなければ <code>:q!</code></td></tr><tr><td><code>E212: Can&#x27;t open file for writing</code></td><td>権限がありません。たいていはsudoなしで開いたシステムファイルです。<code>:w !sudo tee %</code>、または <code>:q!</code> で終了して <code>sudoedit</code> で開き直す</td></tr><tr><td><code>E325: ATTENTION</code> ... <code>Found a swap file</code></td><td>以前にVimが異常終了したか、ファイルが別のセッションで開かれています。<code>O</code> で読み取り専用で開く、<code>R</code> で復元、<code>D</code> で古いスワップファイルを削除、<code>Q</code> で終了</td></tr><tr><td>最下行に <code>recording @q</code></td><td>ノーマルモードで <code>q</code> を押してマクロの記録が始まっています。もう一度 <code>q</code> を押すと止まります</td></tr><tr><td><code>-- INSERT --</code> が表示され、<code>:q</code> が本文に入った</td><td>挿入モードのままでした。Escを押し、<code>u</code>（元に戻す）で余計な文字を消してから <code>:q</code></td></tr><tr><td><code>Type :qa! and press &lt;Enter&gt; to abandon all changes and exit Vim</code></td><td>Ctrl-Cを押すと表示されます。そのとおりに入力するか、変更を残すなら <code>:wq</code></td></tr><tr><td>Vimが消え、シェルに <code>[1]+ Stopped vim</code></td><td>Ctrl-Zを押してVimを一時停止しました。<code>fg</code> と入力して戻り、きちんと終了します</td></tr></tbody></table></div></section><section id="s4"><h2>設定ファイルを編集するためのVimの基本</h2><p>SSHで設定ファイルの1行を変えるのに必要なキーは十数個です。ファイルを開き、設定項目を検索し、iで入力して、終わったらEsc、:wqで保存します。この表のキーはすべてノーマルモードで入力するので、不安なら先にEscを押してください。</p><pre><code>vim /etc/ssh/sshd_config   # 開く（システムファイルはsudoedit）
+/PasswordAuthentication    # 検索してEnter、nで次の一致へ
+i                          # 挿入モード、ここで入力
+Esc                        # ノーマルモードに戻る
+:wq                        # 保存して終了</code></pre><div class="table-wrap"><table><thead><tr><th>キー</th><th>操作</th></tr></thead><tbody><tr><td><code>i</code> / <code>a</code></td><td>カーソルの前 / 後ろに挿入</td></tr><tr><td><code>o</code> / <code>O</code></td><td>下 / 上に新しい行を作って挿入</td></tr><tr><td><code>Esc</code></td><td>ノーマルモードに戻る</td></tr><tr><td><code>x</code></td><td>カーソル位置の文字を削除</td></tr><tr><td><code>dd</code></td><td>行全体を削除（切り取り）</td></tr><tr><td><code>yy</code> / <code>p</code></td><td>行をコピー / 下に貼り付け</td></tr><tr><td><code>u</code> / <code>Ctrl-r</code></td><td>元に戻す / やり直し</td></tr><tr><td><code>/text</code> のあと <code>n</code> / <code>N</code></td><td>前方に検索、次 / 前の一致へ</td></tr><tr><td><code>gg</code> / <code>G</code></td><td>最初 / 最後の行へ移動</td></tr><tr><td><code>:42</code></td><td>42行目へ移動</td></tr><tr><td><code>0</code> / <code>$</code></td><td>行頭 / 行末へ</td></tr><tr><td><code>:set number</code></td><td>行番号を表示</td></tr><tr><td><code>:%s/old/new/g</code></td><td>ファイル内のoldをすべてnewに置換（<code>/gc</code> なら毎回確認）</td></tr><tr><td><code>v</code> のあと <code>d</code> または <code>y</code></td><td>テキストを選択して、切り取りまたはコピー</td></tr></tbody></table></div></section><a class="guide-feature" href="/ja/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-ja-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-ja-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Serverlineならもっと簡単</b><small>ターミナル、tmux、サーバウィジェット</small><em>詳しく見る →</em></span></a><section id="nano"><h2>nano：保存と終了</h2><p>nanoは画面下にショートカットを表示します。^はCtrl、M-はAltのことで、^XはCtrl+Xです。ターミナルでAltが効かない場合は、Escを押してからキーを押します。</p><p>保存するには：Ctrl+Oを押し、画面下のファイル名を確認してEnterを押します。nano 2.9（2017年）以降なら、Ctrl+Sで確認なしに保存できます。終了するには：Ctrl+Xです。ファイルが変更されていると、変更されたバッファを保存するか聞かれます。Yで保存（Enterでファイル名を確定）、Nで破棄、Ctrl+Cでキャンセルしてファイルに戻ります。</p><div class="table-wrap"><table><thead><tr><th>キー</th><th>操作</th></tr></thead><tbody><tr><td><code>Ctrl+O</code> のあとEnter</td><td>保存（書き込み）。ファイル名を変えることもできる</td></tr><tr><td><code>Ctrl+S</code></td><td>すぐに保存</td></tr><tr><td><code>Ctrl+X</code></td><td>終了。保存していない変更があるとY/Nを聞かれる</td></tr><tr><td><code>Ctrl+W</code></td><td>検索（次の一致は <code>Alt+W</code>）</td></tr><tr><td><code>Ctrl+\</code></td><td>検索と置換</td></tr><tr><td><code>Ctrl+K</code></td><td>現在の行を切り取り</td></tr><tr><td><code>Ctrl+U</code></td><td>貼り付け</td></tr><tr><td><code>Alt+6</code></td><td>現在の行をコピー</td></tr><tr><td><code>Alt+A</code></td><td>選択を開始（カーソルを動かしてから <code>Ctrl+K</code> か <code>Alt+6</code>）</td></tr><tr><td><code>Alt+U</code> / <code>Alt+E</code></td><td>元に戻す / やり直し</td></tr><tr><td><code>Ctrl+_</code></td><td>行番号を指定して移動</td></tr><tr><td><code>Alt+N</code></td><td>行番号の表示を切り替え（<code>nano -l file</code> で起動しても可）</td></tr><tr><td><code>Ctrl+G</code></td><td>すべてのショートカットのヘルプ</td></tr></tbody></table></div></section><section id="vimnano"><h2>Vimとnano、どちらを使うべき？</h2><p>設定ファイルの数行を変えるだけなら、nanoで十分ですし、キーも画面に表示されます。Vimは覚えるのに時間がかかりますが、慣れれば速く編集できます。vi（多くは最小構成のVim）はほぼすべてのLinuxに入っており、nanoはUbuntu、Debian、Raspberry Pi OSなど、初心者向けのディストリビューションの多くに入っています。Alpineのような小さなイメージには、viしかないこともあります。</p><div class="table-wrap"><table><thead><tr><th></th><th>Vim / vi</th><th>nano</th></tr></thead><tbody><tr><td>保存して終了</td><td>Esc、<code>:wq</code>、Enter</td><td><code>Ctrl+S</code>、<code>Ctrl+X</code></td></tr><tr><td>保存せずに終了</td><td>Esc、<code>:q!</code>、Enter</td><td><code>Ctrl+X</code> のあと <code>N</code></td></tr><tr><td>画面にショートカットを表示</td><td>なし</td><td>あり</td></tr><tr><td>モード</td><td>ノーマル、挿入、ビジュアル、コマンド</td><td>なし、そのまま入力</td></tr><tr><td>標準でインストール</td><td>ほぼどこでも（少なくともvi）</td><td>多くのデスクトップ・サーバ向けディストリビューション</td></tr><tr><td>向いている用途</td><td>頻繁な編集、大きなファイル、マクロ</td><td>ちょっとした編集</td></tr></tbody></table></div></section><section id="s7"><h2>Vimが開かないように：デフォルトのエディタを変える</h2><p>git commit、crontab -e、visudo、systemctl editなどのコマンドは、$VISUALや$EDITORのエディタを開き、設定がなければviになることがよくあります。好きなエディタを一度設定しておきましょう。</p><pre><code>export EDITOR=nano          # このセッションのみ（残すには~/.bashrcに追加）
+select-editor               # Debian/Ubuntu：crontab -eのエディタを選ぶ
+sudo update-alternatives --config editor   # Debian/Ubuntu：システムのデフォルト
+git config --global core.editor nano       # gitだけ</code></pre></section><section id="s8"><h2>システムファイルを安全に編集する</h2><p>/etcのファイルはrootの所有です。sudo vimの代わりに sudoedit /etc/ssh/sshd_config を使いましょう。ファイルをコピーし、そのコピーを自分のユーザーとしてエディタで開き、終了時に書き戻します。自分のエディタ設定がそのまま使え、エディタ自体はrootで実行されません。</p><p>重要：サービスを再起動する前に、設定をテストしましょう。タイプミス1つでログインできなくなることがあります。sudo sshd -t でSSHサーバの設定を、sudo nginx -t でnginxの設定をチェックできます。新しいSSHの設定を別のセッションでテストする間は、今のSSHセッションを開いたままにしておきます。再起動の方法は<a href="/ja/guides/systemctl-cheat-sheet/">systemctlチートシート</a>をご覧ください。</p></section><section id="iphoneipadvimnano"><h2>iPhoneやiPadでVimとnanoを使う</h2><p>iOSのキーボードには、どちらのエディタにも欠かせないEsc、Ctrl、Altキーがありません。キーバーのあるSSHアプリならこれを解決できます。VimにはEsc、nanoにはCtrl、予備としてCtrl-[が使えます。iPhone、iPad、Mac向けのSSHクライアント<a class="app-mention" href="/ja/serverline/">Serverline</a>には、Esc、Ctrl、Tab、矢印キーを備えたキーバーがあり、ハードウェアキーボードにも完全に対応しています。</p><p>ターミナルのエディタを使いたくなければ、SFTPでファイルを編集する方法もあります。<a href="/ja/guides/sftp-iphone/">iPhoneでSFTP</a>をご覧ください。Serverline Proには、YAML、Nginx、シェル、Pythonなどのシンタックスハイライトに対応したSFTPエディタがあります。長い編集や中断されては困る作業はtmuxの中で行いましょう（<a href="/ja/guides/tmux-cheat-sheet/">tmuxチートシート</a>を参照）。接続が切れても、古いスワップファイルが残らずに済みます。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a></h2>
+        <p>サーバをポケットに。本物のターミナル、接続が切れても続くtmux、SFTPエディタ、CPU・RAM・ディスクのウィジェット、そしてダウン時のアラート。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/serverline/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Vimを終了するには？</summary><p>Escを押し、:q! と入力してEnterを押すと、保存せずに終了します。先に保存したいなら、代わりに :wq と入力します。何も起きない場合はたぶん挿入モードのままなので、コロンを入力する前にもう一度Escを押してください。</p></details><details><summary>Vimで保存して終了するには？</summary><p>Escを押してから :wq と入力し、Enterを押します。:x や ZZ も同じですが、変更があるときだけファイルを書き込みます。終了せずに保存するには :w を使います。</p></details><details><summary>Vimで保存せずに終了するには？</summary><p>Escを押してから :q! と入力し、Enterを押します。複数のファイルを開いているなら、:qa! ですべてを終了し、変更をすべて破棄します。ノーマルモードのZQは :q! のショートカットです。</p></details><details><summary>:wqと:xの違いは？</summary><p>:wq は何も変わっていなくても必ずファイルを書き込むので、更新日時も変わります。:x とZZは変更があるときだけ書き込みます。どちらもその後に終了します。</p></details><details><summary>VimでE37: No write since last changeと表示されるのはなぜ？</summary><p>保存していない変更があるのに :q で終了しようとしたからです。:wq で保存するか、:q! で破棄します。</p></details><details><summary>nanoで保存するには？</summary><p>Ctrl+Oを押してからEnterでファイル名を確定するか、Ctrl+Sで直接保存します。Ctrl+Xで終了します。保存していない変更があると聞かれるので、Yで保存、Nで破棄します。</p></details><details><summary>nanoで保存せずに終了するには？</summary><p>Ctrl+Xを押し、変更されたバッファを保存するか聞かれたらNを押します。</p></details><details><summary>デフォルトのエディタをVimからnanoに変えるには？</summary><p>~/.bashrcに export EDITOR=nano を追加します。DebianとUbuntuでは、select-editor でcrontab -eのエディタを、sudo update-alternatives --config editor でシステムのデフォルトを変えられます。gitなら git config --global core.editor nano を実行します。</p></details><details><summary>iPhoneでVimのEscを押すには？</summary><p>iOSのキーボードにはEscキーがありません。SSHアプリのキーバーにあるEscキーかハードウェアキーボードを使うか、Ctrlと[を同時に押します。VimはこれをEscとまったく同じに扱います。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/serverline/">Serverline</a>
+    <p>ターミナル、tmux、サーバウィジェット</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/sftp-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneとiPadでSFTP：サーバーのファイルを転送・編集する</h3>
+  <p>iPhone・iPadでSFTPを使う方法。「ファイル」アプリで接続できない理由、使えるSFTPクライアント、root所有の設定ファイルの安全な編集、chmod、sftpコマンド。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/systemctl-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>systemctlとjournalctlのチートシート</h3>
+  <p>systemctlとjournalctlのコマンド一覧：status、restart、enable --now、--failed、daemon-reload、journalctl -u -f --since、systemdサービスの作り方。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/tmux-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>tmuxチートシート：セッション、ウィンドウ、ペイン、ショートカット</h3>
+  <p>tmuxの主要なコマンドとショートカットを一覧に。セッション、ウィンドウ、ペイン、コピーモード、スクロール、簡単な~/.tmux.confまで、コピーできる表で。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneやiPadからSSHで接続する方法</h3>
+  <p>iPhoneやiPadからSSH接続する方法。SSHクライアントを選び、ホスト・ユーザー・ポートを入力、ホスト鍵を確認し、鍵でログインしてtmuxでセッションを維持します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

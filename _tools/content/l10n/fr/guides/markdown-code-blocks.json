@@ -1,0 +1,216 @@
+{
+ "source": "markdown-code-blocks",
+ "app": "markdown-editor",
+ "slug": "bloc-de-code-markdown",
+ "title": "Bloc de code Markdown : backticks, langages, échappement",
+ "description": "Faire un bloc de code en Markdown : code en ligne, blocs délimités par ```, coloration syntaxique, backticks dans le code, blocs diff et erreurs courantes.",
+ "h1": "Les blocs de code en Markdown",
+ "intro": "Pour créer un bloc de code en Markdown, placez trois accents graves, les backticks (```), sur une ligne avant le code et trois après. Écrivez le langage juste après les backticks d’ouverture, par exemple ```python, pour obtenir la coloration syntaxique. Pour du code au milieu d’une phrase, entourez-le d’un seul backtick : `npm install`.\n\nCe guide traite des questions qui viennent ensuite : quels noms de langages fonctionnent, comment afficher des backticks dans du code, les blocs de code dans les listes, les blocs diff et Mermaid sur GitHub, l’ancien style indenté, et pourquoi un bloc de code avale parfois tout le reste du document.",
+ "sections": [
+  {
+   "h2": "Code en ligne et blocs de code en un coup d’œil",
+   "table": {
+    "head": [
+     "Quoi",
+     "Syntaxe",
+     "Usage"
+    ],
+    "rows": [
+     [
+      "Code en ligne",
+      "un backtick de chaque côté du code",
+      "Commandes, noms de fichiers, petits extraits dans une phrase"
+     ],
+     [
+      "Code en ligne contenant un backtick",
+      "deux backticks de chaque côté",
+      "Du code qui contient lui-même un backtick"
+     ],
+     [
+      "Bloc de code délimité",
+      "trois backticks sur leur propre ligne, avant et après",
+      "Tout code sur plusieurs lignes"
+     ],
+     [
+      "Bloc délimité avec coloration",
+      "trois backticks suivis de `python`, `js`, `bash`…",
+      "Du code avec coloration syntaxique"
+     ],
+     [
+      "Bloc délimité par des tildes",
+      "`~~~` avant et après",
+      "Comme les backticks, pratique quand le code contient ```"
+     ],
+     [
+      "Bloc de code indenté",
+      "chaque ligne indentée de quatre espaces",
+      "Anciens documents, pas de langage possible"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les blocs de code délimités",
+   "paragraphs": [
+    "Une clôture (fence) est faite d’au moins trois backticks ou trois tildes sur une ligne à part. La clôture fermante doit utiliser le même caractère et être au moins aussi longue que l’ouvrante. Tout ce qui se trouve entre les deux s’affiche exactement comme tapé : pas de gras, pas de liens, pas de HTML. Les lignes vides dans le bloc ne posent pas de problème.",
+    "Si vous oubliez la clôture fermante, CommonMark garde le bloc ouvert jusqu’à la fin du document, et tout le reste de votre texte s’affiche comme du code. C’est la cause la plus fréquente d’un fichier Markdown « cassé »."
+   ],
+   "code": "```python\ndef saluer(nom):\n    return f\"Bonjour, {nom} !\"\n\nprint(saluer(\"tout le monde\"))\n```\n\n~~~bash\necho \"Les tildes fonctionnent de la même façon\"\n~~~"
+  },
+  {
+   "h2": "Coloration syntaxique : les noms de langages",
+   "paragraphs": [
+    "Le mot qui suit la clôture ouvrante s’appelle la chaîne d’info (info string). Markdown se contente de la transmettre, et c’est l’app ou le site qui décide s’il colore le code et comment. GitHub utilise sa liste de langages Linguist, Obsidian utilise Prism. Les deux comprennent les noms complets ci-dessous ; les formes courtes de la dernière colonne sont celles qu’accepte GitHub. Utilisez text (ou rien) pour une sortie brute, comme des lignes de log."
+   ],
+   "table": {
+    "head": [
+     "Langage",
+     "Chaîne d’info",
+     "Formes courtes qui fonctionnent aussi sur GitHub"
+    ],
+    "rows": [
+     [
+      "Python",
+      "`python`",
+      "`py`"
+     ],
+     [
+      "JavaScript",
+      "`javascript`",
+      "`js`"
+     ],
+     [
+      "TypeScript",
+      "`typescript`",
+      "`ts`"
+     ],
+     [
+      "Shell, Terminal",
+      "`bash`",
+      "`sh`, `shell`, `zsh`"
+     ],
+     [
+      "JSON",
+      "`json`",
+      "aucune"
+     ],
+     [
+      "YAML",
+      "`yaml`",
+      "`yml`"
+     ],
+     [
+      "HTML, CSS",
+      "`html`, `css`",
+      "aucune"
+     ],
+     [
+      "SQL",
+      "`sql`",
+      "aucune"
+     ],
+     [
+      "Swift, Kotlin",
+      "`swift`, `kotlin`",
+      "aucune"
+     ],
+     [
+      "Markdown",
+      "`markdown`",
+      "`md`"
+     ],
+     [
+      "Modifications (lignes +/-)",
+      "`diff`",
+      "aucune"
+     ],
+     [
+      "Sans coloration",
+      "`text`",
+      "aucune"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Des backticks dans le code",
+   "paragraphs": [
+    "En ligne : si votre code contient un backtick, entourez-le de deux backticks au lieu d’un. Si le code commence ou finit par un backtick, ajoutez une espace de chaque côté ; CommonMark retire une espace à chaque extrémité.",
+    "En bloc : pour montrer un bloc de code dans un bloc de code (par exemple dans un tutoriel Markdown), allongez la clôture extérieure, quatre backticks autour de trois, ou utilisez des tildes à l’extérieur et des backticks à l’intérieur."
+   ],
+   "code": "Utilisez `` `code` `` pour du code en ligne.\n\n````markdown\n```js\nconsole.log(\"bloc intérieur\");\n```\n````"
+  },
+  {
+   "h2": "Les blocs de code indentés",
+   "paragraphs": [
+    "La syntaxe Markdown d’origine pour le code consistait à indenter chaque ligne de quatre espaces (ou d’une tabulation), avec une ligne vide avant. CommonMark la gère toujours, mais vous ne pouvez pas indiquer de langage, et dans les listes l’indentation se confond facilement avec l’imbrication. Utilisez des clôtures pour tout nouveau document."
+   ],
+   "code": "Paragraphe normal.\n\n    Cette ligne est du code\n    car elle est indentée de quatre espaces."
+  },
+  {
+   "h2": "Des blocs de code dans les listes",
+   "paragraphs": [
+    "Pour garder un bloc de code à l’intérieur d’une liste numérotée ou à puces, indentez la clôture pour l’aligner sur le texte de l’élément : trois espaces sous 1., deux sous un tiret. Laissez une ligne vide avant et après le bloc. Si la clôture commence à la marge gauche, la liste s’arrête là et la numérotation repart à 1 après le bloc. Une checklist de mise en production avec des commandes sous chaque tâche figure dans le [guide des checklists Markdown](guide:markdown-checklist)."
+   ],
+   "code": "1. Installez les dépendances :\n\n   ```bash\n   npm install\n   ```\n\n2. Lancez le serveur de développement :\n\n   ```bash\n   npm run dev\n   ```"
+  },
+  {
+   "h2": "Blocs diff, Mermaid et math sur GitHub",
+   "paragraphs": [
+    "GitHub donne un sens particulier à certaines chaînes d’info. diff colore en vert les lignes qui commencent par + et en rouge celles qui commencent par un signe moins, pratique pour montrer une modification dans une issue. mermaid transforme le bloc en diagramme, ce qu’Obsidian gère aussi. math affiche une formule LaTeX. Ailleurs, ces blocs apparaissent comme du code normal."
+   ],
+   "code": "```diff\n- const timeout = 30;\n+ const timeout = 60;\n```\n\n```mermaid\ngraph LR\n  A[Écrire] --> B[Aperçu] --> C[Partager]\n```"
+  },
+  {
+   "h2": "Problèmes courants",
+   "list": [
+    "Tout le reste du document est du code : une clôture fermante manque, ou elle est plus courte que l’ouvrante.",
+    "Pas de couleurs : le nom du langage est mal orthographié, inconnu de l’app, ou séparé des backticks par une espace dans un moteur de rendu strict sur ce point. Écrivez ```python sans espace pour être tranquille.",
+    "La clôture s’affiche comme du texte : il y a plus de trois espaces devant, ou les caractères ne sont pas de vrais backticks. Sur un téléphone, ´ (accent aigu) ou ‘ se ressemblent mais ne fonctionnent pas.",
+    "Le bloc de code casse la liste : indentez la clôture au niveau du texte de l’élément, voir plus haut.",
+    "Du code dans une cellule de tableau : seul le code en ligne fonctionne. Échappez une barre verticale dans le code avec \\|.",
+    "Numéros de ligne : Markdown n’a pas de syntaxe pour cela. Certains générateurs de sites et certaines apps les ajoutent via leurs propres options."
+   ]
+  },
+  {
+   "h2": "Les blocs de code sur iPhone et iPad",
+   "paragraphs": [
+    "Le backtick est difficile à trouver sur un clavier tactile : sur beaucoup de dispositions, il faut maintenir la touche apostrophe et choisir ` parmi les options. Dans Markdown Editor, la barre de mise en forme au-dessus du clavier a un bouton code, et l’éditeur colore le code pendant la saisie. L’aperçu affiche les blocs de code mis en forme, sur iPad côte à côte avec votre texte. Toute la syntaxe restante se trouve dans l’[aide-mémoire Markdown](guide:markdown-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment faire un bloc de code en Markdown ?",
+   "a": "Placez trois backticks sur une ligne avant le code et trois sur une ligne après. Ajoutez le langage après les backticks d’ouverture, par exemple ```python, pour la coloration syntaxique."
+  },
+  {
+   "q": "Comment écrire du code en ligne en Markdown ?",
+   "a": "Entourez le code d’un backtick de chaque côté : `git status`. Si le code contient un backtick, utilisez plutôt deux backticks autour."
+  },
+  {
+   "q": "Comment ajouter la coloration syntaxique à un bloc de code Markdown ?",
+   "a": "Écrivez le nom du langage juste après la clôture ouvrante : ```js, ```bash, ```json. L’affichage des couleurs dépend de l’app ou du site ; GitHub, GitLab, Obsidian et VS Code le gèrent tous."
+  },
+  {
+   "q": "Comment afficher trois backticks dans un bloc de code ?",
+   "a": "Utilisez une clôture plus longue à l’extérieur : quatre backticks autour d’un bloc qui en contient trois, ou des tildes (~~~) à l’extérieur et des backticks à l’intérieur."
+  },
+  {
+   "q": "Pourquoi mon bloc de code ne se termine-t-il pas ?",
+   "a": "La clôture fermante manque, utilise un autre caractère ou est plus courte que l’ouvrante. CommonMark traite alors tout comme du code jusqu’à la fin du document."
+  },
+  {
+   "q": "Quelle différence entre ``` et ~~~ ?",
+   "a": "Aucune dans le résultat. Les deux ouvrent un bloc de code délimité. Les tildes sont pratiques quand le code lui-même contient des backticks."
+  },
+  {
+   "q": "Comment mettre un bloc de code dans une liste ?",
+   "a": "Indentez la clôture pour l’aligner sur le texte de l’élément de liste et laissez une ligne vide avant et après. Sinon, la liste s’arrête au bloc de code."
+  },
+  {
+   "q": "Comment afficher un diff en Markdown ?",
+   "a": "Utilisez un bloc de code avec le langage diff et commencez les lignes modifiées par + ou par un signe moins. GitHub et beaucoup d’autres moteurs de rendu les colorent en vert et en rouge."
+  }
+ ]
+}

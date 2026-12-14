@@ -1,0 +1,642 @@
+{
+ "source": "python-cheat-sheet",
+ "app": "python-editor",
+ "slug": "python-cheat-sheet",
+ "title": "Pythonチートシート：基本の文法とコマンド",
+ "description": "初心者向けPythonチートシート。変数、文字列、リスト、辞書、if、ループ、関数、ファイル、エラーを表にまとめ、コピーして使えるコード例付きで紹介します。",
+ "h1": "Pythonチートシート：基本の文法を1ページで",
+ "intro": "このPythonチートシートでは、よく使うコマンドを短い例と一緒にまとめました。print()とinput()、データ型、演算子、文字列、リスト、辞書、if、forとwhile、関数、ファイル、エラー、そして便利なモジュールです。どのコードもPython 3でそのまま動きます。\n\nさっと調べたいときは表を、試したいときはコードをコピーして使ってください。もっと詳しく知りたい場合は、各セクションからそのテーマの詳しいガイドにリンクしています。",
+ "sections": [
+  {
+   "h2": "基本：変数、print()、コメント",
+   "paragraphs": [
+    "変数は値につける名前です。=で代入すると作られ、型はPythonが自動で判断します。名前は大文字と小文字を区別し、英字、数字、アンダースコアを使えますが、数字で始めることはできません。ブロックの中の行はスペース4つでインデントします。"
+   ],
+   "code": "# A comment starts with #\nname = \"Ada\"          # str\nage = 36              # int\nheight = 1.68         # float\nis_student = False    # bool\nnothing = None        # no value\n\nprint(\"Hello,\", name)\nprint(f\"{name} is {age} years old\")\nprint(type(height))   # <class 'float'>\n\nage += 1              # same as age = age + 1\na, b = 1, 2           # assign two names at once\na, b = b, a           # swap: a is 2, b is 1"
+  },
+  {
+   "h2": "input()で入力を読み込む",
+   "paragraphs": [
+    "input()はメッセージを表示して、ユーザーの入力を待ちます。返ってくるのは常にテキストなので、計算に使う前にint()やfloat()で変換しましょう。"
+   ],
+   "code": "name = input(\"Your name: \")          # always returns a str\nyear = int(input(\"Year of birth: \")) # convert to int\nprint(f\"Hi {name}, you turn {2026 - year} this year.\")"
+  },
+  {
+   "h2": "よく使う組み込み関数",
+   "table": {
+    "head": [
+     "関数",
+     "働き",
+     "例"
+    ],
+    "rows": [
+     [
+      "`print()`",
+      "出力を表示する",
+      "`print(\"Hi\", 5)`"
+     ],
+     [
+      "`input()`",
+      "ユーザーからテキストを読み込む（常にstr）",
+      "`name = input(\"Name: \")`"
+     ],
+     [
+      "`len()`",
+      "要素や文字の数",
+      "`len([1, 2, 3])`は3"
+     ],
+     [
+      "`type()`",
+      "値の型",
+      "`type(3.0)`はfloat"
+     ],
+     [
+      "`int()`, `float()`, `str()`",
+      "型を変換する",
+      "`int(\"42\")`は42"
+     ],
+     [
+      "`round()`",
+      "数値を丸める",
+      "`round(3.567, 2)`は3.57"
+     ],
+     [
+      "`range()`",
+      "整数の並び",
+      "`range(1, 4)`は1, 2, 3"
+     ],
+     [
+      "`sum()`, `min()`, `max()`",
+      "合計、最小値、最大値",
+      "`max([3, 9, 2])`は9"
+     ],
+     [
+      "`sorted()`",
+      "並べ替えた新しいリスト",
+      "`sorted([3, 1, 2])`"
+     ],
+     [
+      "`abs()`",
+      "絶対値",
+      "`abs(-7)`は7"
+     ],
+     [
+      "`enumerate()`",
+      "ループでインデックスと要素を得る",
+      "`for i, x in enumerate(lst):`"
+     ],
+     [
+      "`zip()`",
+      "2つのリストを同時にたどる",
+      "`for a, b in zip(xs, ys):`"
+     ],
+     [
+      "`isinstance()`",
+      "型を確認する",
+      "`isinstance(5, int)`はTrue"
+     ],
+     [
+      "`help()`",
+      "ドキュメントを表示する",
+      "`help(str.split)`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "データ型の一覧",
+   "paragraphs": [
+    "変更できる（ミュータブルな）型は、作ったあとで中身を変えられます。これは2つの名前が同じリストを指しているときに重要です。片方の名前で変更すると、もう片方からもその変更が見えます。"
+   ],
+   "table": {
+    "head": [
+     "型",
+     "例",
+     "変更できる？",
+     "用途"
+    ],
+    "rows": [
+     [
+      "`int`",
+      "`42`, `-7`",
+      "いいえ",
+      "整数"
+     ],
+     [
+      "`float`",
+      "`3.14`, `1e6`",
+      "いいえ",
+      "小数"
+     ],
+     [
+      "`str`",
+      "`\"text\"`, `'text'`",
+      "いいえ",
+      "テキスト"
+     ],
+     [
+      "`bool`",
+      "`True`, `False`",
+      "いいえ",
+      "はい／いいえの値"
+     ],
+     [
+      "`NoneType`",
+      "`None`",
+      "いいえ",
+      "「まだ値がない」"
+     ],
+     [
+      "`list`",
+      "`[1, 2, 3]`",
+      "はい",
+      "順番があり、変更する要素"
+     ],
+     [
+      "`tuple`",
+      "`(1, 2)`",
+      "いいえ",
+      "座標のような固定の組"
+     ],
+     [
+      "`dict`",
+      "`{\"a\": 1}`",
+      "はい",
+      "キーで値を引く"
+     ],
+     [
+      "`set`",
+      "`{1, 2, 3}`",
+      "はい",
+      "重複のない要素、inでの高速なチェック"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "演算子",
+   "paragraphs": [
+    "Pythonは一般的な計算の順序に従います。まず**、次に* / // %、最後に+と-です。迷ったらかっこを使いましょう。"
+   ],
+   "table": {
+    "head": [
+     "演算子",
+     "意味",
+     "例",
+     "結果"
+    ],
+    "rows": [
+     [
+      "`+ - *`",
+      "足し算、引き算、掛け算",
+      "`2 + 3 * 4`",
+      "14"
+     ],
+     [
+      "`/`",
+      "割り算（常にfloat）",
+      "`7 / 2`",
+      "3.5"
+     ],
+     [
+      "`//`",
+      "整数の割り算（切り捨て）",
+      "`7 // 2`",
+      "3"
+     ],
+     [
+      "`%`",
+      "余り（剰余）",
+      "`7 % 2`",
+      "1"
+     ],
+     [
+      "`**`",
+      "べき乗",
+      "`2 ** 10`",
+      "1024"
+     ],
+     [
+      "`== !=`",
+      "等しい、等しくない",
+      "`3 == 3.0`",
+      "True"
+     ],
+     [
+      "`< <= > >=`",
+      "比較",
+      "`1 < 2 < 3`",
+      "True"
+     ],
+     [
+      "`and or not`",
+      "論理演算",
+      "`True and not False`",
+      "True"
+     ],
+     [
+      "`in`, `not in`",
+      "含まれているか",
+      "`\"a\" in \"cat\"`",
+      "True"
+     ],
+     [
+      "`is`",
+      "同じオブジェクトか（Noneに使う）",
+      "`x is None`",
+      "TrueまたはFalse"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "文字列",
+   "paragraphs": [
+    "文字列は、シングルクォートまたはダブルクォートで囲んだテキストです。その場で変更することはできず、どのメソッドも新しい文字列を返します。インデックスは0から始まり、負のインデックスは末尾から数えます。"
+   ],
+   "code": "s = \"  Hello, World  \"\nprint(s.strip())              # \"Hello, World\"\nprint(s.lower(), s.upper())\nprint(\"World\" in s)           # True\nprint(s.strip().split(\", \"))  # ['Hello', 'World']\nprint(\"-\".join([\"a\", \"b\", \"c\"]))  # a-b-c\n\nword = \"Python\"\nprint(word[0], word[-1])      # P n\nprint(word[0:3])              # Pyt\nprint(len(word))              # 6\n\nprice = 3.14159\nprint(f\"{price:.2f}\")         # 3.14\nprint(f\"{42:>5}|\")            # \"   42|\"",
+   "table": {
+    "head": [
+     "メソッド",
+     "働き",
+     "例",
+     "結果"
+    ],
+    "rows": [
+     [
+      "`s.upper()`, `s.lower()`",
+      "大文字・小文字を変える",
+      "`\"Hi\".upper()`",
+      "`\"HI\"`"
+     ],
+     [
+      "`s.strip()`",
+      "両端の空白を取り除く",
+      "`\" hi \".strip()`",
+      "`\"hi\"`"
+     ],
+     [
+      "`s.split(sep)`",
+      "リストに分割する",
+      "`\"a,b\".split(\",\")`",
+      "`['a', 'b']`"
+     ],
+     [
+      "`sep.join(list)`",
+      "リストをつなげる",
+      "`\"-\".join([\"a\", \"b\"])`",
+      "`\"a-b\"`"
+     ],
+     [
+      "`s.replace(a, b)`",
+      "テキストを置き換える",
+      "`\"cat\".replace(\"c\", \"h\")`",
+      "`\"hat\"`"
+     ],
+     [
+      "`s.find(x)`",
+      "xの位置、なければ-1",
+      "`\"hello\".find(\"l\")`",
+      "`2`"
+     ],
+     [
+      "`s.count(x)`",
+      "xが出てくる回数",
+      "`\"banana\".count(\"a\")`",
+      "`3`"
+     ],
+     [
+      "`s.startswith(x)`, `s.endswith(x)`",
+      "xで始まる／終わるか",
+      "`\"file.py\".endswith(\".py\")`",
+      "`True`"
+     ],
+     [
+      "`s.isdigit()`",
+      "数字だけか",
+      "`\"123\".isdigit()`",
+      "`True`"
+     ],
+     [
+      "`s[a:b]`",
+      "aからb-1までのスライス",
+      "`\"Python\"[1:4]`",
+      "`\"yth\"`"
+     ],
+     [
+      "`f\"{x:.2f}\"`",
+      "数値を書式設定する",
+      "`f\"{2/3:.2f}\"`",
+      "`\"0.67\"`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "リスト",
+   "paragraphs": [
+    "リストは要素を順番に持ち、変更できます。リストを回すforループ、リスト内包表記、練習問題については[Pythonのforループとリスト](guide:python-loops-and-lists)を参照してください。"
+   ],
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfruits.append(\"date\")       # add at the end\nfruits.insert(0, \"kiwi\")    # add at position 0\nfruits.remove(\"banana\")     # remove by value\nlast = fruits.pop()         # remove and return the last item\nprint(fruits)               # ['kiwi', 'apple', 'cherry']\nprint(fruits[1], fruits[-1])\nprint(fruits[1:])           # slice: ['apple', 'cherry']\nprint(len(fruits), \"apple\" in fruits)\n\nnumbers = [5, 2, 9, 1]\nnumbers.sort()              # sorts in place: [1, 2, 5, 9]\nprint(sorted(numbers, reverse=True))  # new list: [9, 5, 2, 1]\nprint(sum(numbers), min(numbers), max(numbers))",
+   "table": {
+    "head": [
+     "メソッド",
+     "働き"
+    ],
+    "rows": [
+     [
+      "`lst.append(x)`",
+      "xを末尾に追加"
+     ],
+     [
+      "`lst.extend(other)`",
+      "別のリストの要素をすべて追加"
+     ],
+     [
+      "`lst.insert(i, x)`",
+      "位置iにxを挿入"
+     ],
+     [
+      "`lst.remove(x)`",
+      "最初のxを削除（なければValueError）"
+     ],
+     [
+      "`lst.pop()`, `lst.pop(i)`",
+      "最後の要素または要素iを削除して返す"
+     ],
+     [
+      "`lst.sort()`",
+      "その場で並べ替え、Noneを返す"
+     ],
+     [
+      "`lst.reverse()`",
+      "その場で逆順にする"
+     ],
+     [
+      "`lst.index(x)`",
+      "最初のxの位置"
+     ],
+     [
+      "`lst.count(x)`",
+      "xが出てくる回数"
+     ],
+     [
+      "`lst.copy()`",
+      "本当のコピー（別名ではない）"
+     ],
+     [
+      "`lst.clear()`",
+      "すべて削除"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "辞書、セット、タプル",
+   "paragraphs": [
+    "辞書は、単語とその訳のようにキーと値を対応させます。セットは各要素を1回だけ持ち、タプルは変更できないリストです。"
+   ],
+   "code": "person = {\"name\": \"Ada\", \"age\": 36}\nperson[\"city\"] = \"London\"         # add or change a key\nprint(person[\"name\"])             # Ada\nprint(person.get(\"email\", \"-\"))   # \"-\" if the key is missing\ndel person[\"age\"]\n\nfor key, value in person.items():\n    print(key, \"=\", value)\n\ncolors = {\"red\", \"green\", \"red\"}  # set: no duplicates\ncolors.add(\"blue\")\nprint(len(colors))                # 3\npoint = (3, 4)                    # tuple: cannot be changed\nx, y = point",
+   "table": {
+    "head": [
+     "コード",
+     "働き"
+    ],
+    "rows": [
+     [
+      "`d[key]`",
+      "keyの値（なければKeyError）"
+     ],
+     [
+      "`d.get(key, default)`",
+      "値またはdefault、エラーにならない"
+     ],
+     [
+      "`d[key] = value`",
+      "追加または変更"
+     ],
+     [
+      "`del d[key]`, `d.pop(key)`",
+      "キーを削除"
+     ],
+     [
+      "`key in d`",
+      "キーが存在するか"
+     ],
+     [
+      "`d.keys()`, `d.values()`, `d.items()`",
+      "ループ用のキー、値、ペア"
+     ],
+     [
+      "`d.update(other)`",
+      "別の辞書を統合"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "if、elif、else",
+   "paragraphs": [
+    "ifの下のブロックは、条件が真のときだけ実行されます。コロンとインデントを忘れないようにしましょう。比較は==、代入は=です。"
+   ],
+   "code": "points = 73\n\nif points >= 90:\n    grade = \"A\"\nelif points >= 70:\n    grade = \"B\"\nelse:\n    grade = \"C\"\nprint(grade)                      # B\n\n# one-line version (conditional expression)\nresult = \"passed\" if points >= 50 else \"failed\"\n\nif 0 < points <= 100 and grade != \"C\":\n    print(\"in range and good\")"
+  },
+  {
+   "h2": "ループ：forとwhile",
+   "paragraphs": [
+    "forはリスト、文字列、range()を順にたどります。whileは条件が真である間、繰り返します。breakでループを抜け、continueで次の回に進みます。"
+   ],
+   "code": "for fruit in [\"apple\", \"banana\"]:\n    print(fruit)\n\nfor i in range(3):               # 0, 1, 2\n    print(i)\n\nfor i, fruit in enumerate([\"a\", \"b\"], start=1):\n    print(i, fruit)              # 1 a, then 2 b\n\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\n\nfor n in range(10):\n    if n == 5:\n        break                    # leave the loop\n    if n % 2 == 0:\n        continue                 # skip to the next round\n    print(n)                     # 1, 3\n\nsquares = [n * n for n in range(5)]   # [0, 1, 4, 9, 16]"
+  },
+  {
+   "h2": "関数",
+   "paragraphs": [
+    "defで関数を定義し、returnで値を返します。returnのない関数はNoneを返します。引数、*args、**kwargs、スコープについては[Pythonの関数を解説](guide:python-functions)で詳しく説明しています。"
+   ],
+   "code": "def greet(name, greeting=\"Hello\"):\n    \"\"\"Return a greeting for name.\"\"\"\n    return f\"{greeting}, {name}!\"\n\nprint(greet(\"Ada\"))               # Hello, Ada!\nprint(greet(\"Bob\", \"Hi\"))         # Hi, Bob!\nprint(greet(greeting=\"Hey\", name=\"Cy\"))\n\ndef stats(numbers):\n    return min(numbers), max(numbers)   # returns a tuple\n\nlow, high = stats([4, 8, 1])\n\ndouble = lambda x: x * 2          # small anonymous function\nprint(sorted([\"bb\", \"a\", \"ccc\"], key=len))"
+  },
+  {
+   "h2": "ファイルの読み書き",
+   "paragraphs": [
+    "ファイルは必ずwithで開きましょう。エラーが起きても、Pythonがファイルを閉じてくれます。CSVやJSONのデータについて詳しくは、[PythonでCSVとJSONファイルを読み込む方法](guide:python-read-csv-json)をご覧ください。"
+   ],
+   "code": "# write (creates or overwrites the file)\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"first line\\n\")\n    f.write(\"second line\\n\")\n\n# append\nwith open(\"notes.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"third line\\n\")\n\n# read line by line\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.strip())\n\nimport json\ndata = {\"name\": \"Ada\", \"scores\": [90, 85]}\nwith open(\"data.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f)\nwith open(\"data.json\", encoding=\"utf-8\") as f:\n    print(json.load(f)[\"scores\"])",
+   "table": {
+    "head": [
+     "モード",
+     "意味"
+    ],
+    "rows": [
+     [
+      "`\"r\"`",
+      "読み込み（デフォルト）。ファイルがなければエラー"
+     ],
+     [
+      "`\"w\"`",
+      "書き込み。ファイルを作るか、既存のファイルを空にする"
+     ],
+     [
+      "`\"a\"`",
+      "末尾に追記"
+     ],
+     [
+      "`\"x\"`",
+      "新規作成。ファイルがすでにあればエラー"
+     ],
+     [
+      "`\"rb\"`, `\"wb\"`",
+      "バイナリ。画像などテキスト以外のファイル用"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "tryとexceptでエラーを処理する",
+   "paragraphs": [
+    "tryは失敗するかもしれないコードを実行し、exceptで特定のエラーを受け止めます。何も指定しないexceptではなく、想定するエラーの名前を書きましょう。そうすれば本当のバグは見逃しません。各メッセージの意味は[Pythonのエラーメッセージを解説](guide:python-errors-explained)にあります。"
+   ],
+   "code": "try:\n    number = int(\"abc\")\nexcept ValueError as e:\n    print(\"Not a number:\", e)\nelse:\n    print(\"runs only if there was no error\")\nfinally:\n    print(\"runs always\")\n\ndef divide(a, b):\n    if b == 0:\n        raise ValueError(\"b must not be 0\")\n    return a / b",
+   "table": {
+    "head": [
+     "エラー",
+     "よくある原因"
+    ],
+    "rows": [
+     [
+      "`SyntaxError`",
+      "コロン、かっこ、引用符の書き忘れ"
+     ],
+     [
+      "`IndentationError`",
+      "ブロック内の行のインデントがそろっていない"
+     ],
+     [
+      "`NameError`",
+      "名前のタイプミス、または設定前に使った"
+     ],
+     [
+      "`TypeError`",
+      "型が違う、例：`\"5\" + 3`"
+     ],
+     [
+      "`ValueError`",
+      "型は正しいが値が違う、例：`int(\"abc\")`"
+     ],
+     [
+      "`IndexError`",
+      "リストのインデックスが大きすぎる"
+     ],
+     [
+      "`KeyError`",
+      "辞書にキーがない"
+     ],
+     [
+      "`ZeroDivisionError`",
+      "0で割った"
+     ],
+     [
+      "`FileNotFoundError`",
+      "ファイルが想定したフォルダにない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "標準ライブラリの便利なモジュール",
+   "paragraphs": [
+    "標準ライブラリは、どのPythonにも最初から入っています。モジュールはファイルの先頭で一度インポートします。"
+   ],
+   "code": "import math\nimport random\nfrom datetime import date\n\nprint(math.sqrt(16), math.pi)     # 4.0 3.14159...\nprint(random.randint(1, 6))       # dice roll 1 to 6\nprint(random.choice([\"a\", \"b\"]))\nprint(date.today().year)",
+   "table": {
+    "head": [
+     "モジュール",
+     "用途",
+     "例"
+    ],
+    "rows": [
+     [
+      "`math`",
+      "平方根、円周率、丸め、三角関数",
+      "`math.sqrt(2)`"
+     ],
+     [
+      "`random`",
+      "乱数とランダムな選択",
+      "`random.randint(1, 6)`"
+     ],
+     [
+      "`datetime`",
+      "日付と時刻",
+      "`datetime.date.today()`"
+     ],
+     [
+      "`json`",
+      "JSONの読み書き",
+      "`json.load(f)`"
+     ],
+     [
+      "`csv`",
+      "CSVの表の読み書き",
+      "`csv.DictReader(f)`"
+     ],
+     [
+      "`collections`",
+      "Counter, defaultdict",
+      "`Counter(\"banana\")`"
+     ],
+     [
+      "`statistics`",
+      "平均、中央値",
+      "`statistics.mean([1, 2, 3])`"
+     ],
+     [
+      "`time`",
+      "一時停止と時間計測",
+      "`time.sleep(1)`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneやiPadでチートシートを試す",
+   "paragraphs": [
+    "ここにある例はすべて、PyletがあればスマホやタブレットでPython 3を実行できます。アプリ内でPython 3が動き、オフラインでも使えます。input()はターミナルのようなコンソールで動き、エラーには行番号とヒントが付きます。準備の方法は[iPhoneとiPadでPythonを実行する方法](guide:run-python-on-iphone)にあります。",
+    "ヒント：チートシートは読むだけで終わらせないでください。例の値を1つ変え、出力を予想してから実行してみましょう。そうすると文法が身につきます。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pythonのチートシートには何を入れるべきですか？",
+   "a": "基本の文法です。変数とデータ型、演算子、文字列、リスト、辞書、if/elif/else、forとwhileのループ、関数、open()によるファイル操作、try/except、そしてmathやrandomなどいくつかの標準モジュール。このページではそのすべてを例付きで扱っています。"
+  },
+  {
+   "q": "Pythonの基本的なコマンドは何ですか？",
+   "a": "出力のprint()、ユーザー入力のinput()、len()、type()、変換用のint()、float()、str()、数の並びを作るrange()、そしてif、for、while、def、return、import、try、withといったキーワードです。上の表に例付きでまとめています。"
+  },
+  {
+   "q": "Pythonのキーワードはいくつありますか？",
+   "a": "Python 3.12には35のキーワードがあります。if、else、for、while、def、return、class、import、try、except、with、True、False、Noneなどです。import keywordのあとにprint(keyword.kwlist)で一覧を表示できます。"
+  },
+  {
+   "q": "リストとタプルの違いは何ですか？",
+   "a": "リストは作ったあとで変更できます（append、remove、sort）。タプルは変更できません。座標のような固定の組にはタプルを、増えたり減ったりする集まりにはリストを使います。"
+  },
+  {
+   "q": "=と==の違いは何ですか？",
+   "a": "=は名前に値を代入します。==は2つの値を比べてTrueかFalseを返します。if x = 5:と書くとSyntaxErrorになります。"
+  },
+  {
+   "q": "input()で数値が得られないのはなぜですか？",
+   "a": "input()は常に文字列を返すからです。int(input())やfloat(input())で変換しましょう。ユーザーが数値以外を入力するとValueErrorが出るので、tryとexceptで受け止められます。"
+  },
+  {
+   "q": "Pythonでコメントを書くには？",
+   "a": "行を#で始めます。その行の#より後ろはすべて無視されます。関数の詳しい説明には、関数の中の最初の行に三重引用符でdocstringを書きます。"
+  },
+  {
+   "q": "スマホでPythonを練習できますか？",
+   "a": "はい。PyletはiPhoneとiPadでPython 3を、オフラインでもアカウントなしでも実行できるので、このチートシートの例をそのまま端末で試せます。"
+  }
+ ]
+}

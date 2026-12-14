@@ -1,0 +1,414 @@
+{
+ "source": "crontab-examples",
+ "app": "serverline",
+ "slug": "exemples-crontab",
+ "title": "Exemples crontab : toutes les 5 min, chaque jour, @reboot",
+ "description": "La syntaxe cron expliquée avec des exemples crontab à copier : toutes les 5 minutes, chaque heure, chaque jour, en semaine, @reboot, logs, PATH, timers systemd.",
+ "h1": "Exemples crontab : la syntaxe cron expliquée",
+ "intro": "Pour lancer une tâche cron toutes les 5 minutes, ouvrez votre crontab avec crontab -e et ajoutez */5 * * * * suivi de la commande, par exemple */5 * * * * /home/anna/bin/check.sh. Chaque ligne de crontab comporte cinq champs de temps (minute, heure, jour du mois, mois, jour de la semaine) puis la commande. Un * signifie « chaque », */5 signifie « toutes les 5 », et cron vérifie la liste une fois par minute, dans le fuseau horaire du serveur.\n\nCette page réunit la syntaxe dans un tableau, une longue liste d’exemples crontab à copier, les chaînes spéciales comme @reboot et @daily, la façon d’enregistrer la sortie dans un log, et les raisons pour lesquelles une tâche marche dans votre shell mais pas depuis cron. À la fin, vous trouverez les timers systemd, l’alternative moderne.",
+ "sections": [
+  {
+   "h2": "Syntaxe d’une tâche cron : les cinq champs",
+   "paragraphs": [
+    "Une ligne de crontab utilisateur se compose de cinq champs de temps séparés par des espaces, puis de la commande. La tâche s’exécute quand la minute actuelle correspond à tous les champs. Les champs que vous ne voulez pas restreindre reçoivent un *."
+   ],
+   "code": "# ┌───────────── minute           (0-59)\n# │ ┌─────────── heure            (0-23)\n# │ │ ┌───────── jour du mois     (1-31)\n# │ │ │ ┌─────── mois             (1-12 ou jan-dec)\n# │ │ │ │ ┌───── jour de semaine  (0-7 ou sun-sat, 0 et 7 = dimanche)\n# │ │ │ │ │\n  * * * * *  commande à exécuter\n\n# exemple : toutes les 5 minutes\n*/5 * * * * /home/anna/bin/check.sh",
+   "table": {
+    "head": [
+     "Champ",
+     "Valeurs autorisées",
+     "Exemple",
+     "Signification de l’exemple"
+    ],
+    "rows": [
+     [
+      "Minute",
+      "0-59",
+      "`30`",
+      "à la minute 30"
+     ],
+     [
+      "Heure",
+      "0-23",
+      "`2`",
+      "à 2 h du matin"
+     ],
+     [
+      "Jour du mois",
+      "1-31",
+      "`1`",
+      "le 1er"
+     ],
+     [
+      "Mois",
+      "1-12 ou `jan` à `dec`",
+      "`*`",
+      "chaque mois"
+     ],
+     [
+      "Jour de la semaine",
+      "0-7 ou `sun` à `sat`",
+      "`1-5`",
+      "du lundi au vendredi"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Caractères spéciaux : *, virgule, tiret et barre oblique",
+   "paragraphs": [
+    "Quatre caractères couvrent presque tous les horaires. Ils se combinent dans un même champ, par exemple 0-30/10 ou 1,15.",
+    "Important : si vous restreignez à la fois le jour du mois et le jour de la semaine, cron lance la tâche quand l’un des deux correspond, pas quand les deux correspondent. 0 9 1 * 1 s’exécute le 1er de chaque mois et aussi chaque lundi."
+   ],
+   "table": {
+    "head": [
+     "Caractère",
+     "Signification",
+     "Exemple",
+     "Résultat"
+    ],
+    "rows": [
+     [
+      "`*`",
+      "chaque valeur",
+      "`* * * * *`",
+      "chaque minute"
+     ],
+     [
+      "`,`",
+      "liste",
+      "`0 8,12,18 * * *`",
+      "à 8 h, 12 h et 18 h"
+     ],
+     [
+      "`-`",
+      "plage",
+      "`0 9-17 * * *`",
+      "toutes les heures de 9 h à 17 h"
+     ],
+     [
+      "`/`",
+      "pas",
+      "`*/15 * * * *`",
+      "toutes les 15 minutes (0, 15, 30, 45)"
+     ],
+     [
+      "`-` avec `/`",
+      "pas dans une plage",
+      "`2-59/5 * * * *`",
+      "toutes les 5 minutes, décalé de 2 (2, 7, 12…)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Exemples crontab à copier",
+   "paragraphs": [
+    "Remplacez /chemin/vers/script.sh par votre commande. Toutes les heures sont dans le fuseau horaire du serveur (vérifiez-le avec timedatectl ou date)."
+   ],
+   "table": {
+    "head": [
+     "Fréquence",
+     "Ligne crontab"
+    ],
+    "rows": [
+     [
+      "Chaque minute",
+      "`* * * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les 5 minutes",
+      "`*/5 * * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les 10 minutes",
+      "`*/10 * * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les 15 minutes",
+      "`*/15 * * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les 30 minutes",
+      "`*/30 * * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les heures, à l’heure pile",
+      "`0 * * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les 2 heures",
+      "`0 */2 * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les 6 heures",
+      "`0 */6 * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Tous les jours à minuit",
+      "`0 0 * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Tous les jours à 3 h 30",
+      "`30 3 * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Deux fois par jour, 8 h et 20 h",
+      "`0 8,20 * * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Du lundi au vendredi à 9 h",
+      "`0 9 * * 1-5 /chemin/vers/script.sh`"
+     ],
+     [
+      "Toutes les 5 minutes aux heures de bureau",
+      "`*/5 9-17 * * 1-5 /chemin/vers/script.sh`"
+     ],
+     [
+      "Chaque dimanche à 4 h",
+      "`0 4 * * 0 /chemin/vers/script.sh`"
+     ],
+     [
+      "Chaque lundi à 7 h 15",
+      "`15 7 * * mon /chemin/vers/script.sh`"
+     ],
+     [
+      "Le premier jour de chaque mois à 6 h",
+      "`0 6 1 * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Le 1er et le 15 du mois",
+      "`0 0 1,15 * * /chemin/vers/script.sh`"
+     ],
+     [
+      "Chaque trimestre (janv., avr., juil., oct.)",
+      "`0 0 1 */3 * /chemin/vers/script.sh`"
+     ],
+     [
+      "Une fois par an, le 1er janvier",
+      "`0 0 1 1 * /chemin/vers/script.sh`"
+     ],
+     [
+      "Une fois après chaque démarrage",
+      "`@reboot /chemin/vers/script.sh`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Chaînes spéciales : @reboot, @daily, @hourly",
+   "paragraphs": [
+    "À la place des cinq champs, vous pouvez écrire l’un de ces raccourcis. Ils sont pris en charge par le cron de Debian, Ubuntu, Fedora, RHEL et macOS.",
+    "@reboot s’exécute au démarrage du démon cron, c’est-à-dire normalement une fois après le boot. À ce moment, le réseau ou un disque monté ne sont pas forcément prêts ; ajoutez donc une courte pause (@reboot sleep 30 && /chemin/vers/script.sh) ou utilisez un service systemd pour tout ce qui dépend d’autres services."
+   ],
+   "table": {
+    "head": [
+     "Chaîne",
+     "Équivaut à",
+     "S’exécute"
+    ],
+    "rows": [
+     [
+      "`@reboot`",
+      "aucun équivalent",
+      "une fois au démarrage de cron"
+     ],
+     [
+      "`@hourly`",
+      "`0 * * * *`",
+      "au début de chaque heure"
+     ],
+     [
+      "`@daily` ou `@midnight`",
+      "`0 0 * * *`",
+      "tous les jours à minuit"
+     ],
+     [
+      "`@weekly`",
+      "`0 0 * * 0`",
+      "le dimanche à minuit"
+     ],
+     [
+      "`@monthly`",
+      "`0 0 1 * *`",
+      "le 1er du mois à minuit"
+     ],
+     [
+      "`@yearly` ou `@annually`",
+      "`0 0 1 1 *`",
+      "le 1er janvier à minuit"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Créer, lister et supprimer des tâches cron",
+   "paragraphs": [
+    "Chaque utilisateur a sa propre crontab. Ne modifiez jamais directement les fichiers sous /var/spool/cron : crontab -e vérifie la syntaxe et installe le fichier pour vous. L’éditeur ouvert est vi, sauf si EDITOR ou VISUAL est défini ; notre guide [comment quitter Vim](guide:how-to-exit-vim) vous aide si vous y restez coincé. Certaines versions refusent aussi d’installer une crontab dont la dernière ligne n’a pas de saut de ligne : terminez donc le fichier par une ligne vide.",
+    "Important : crontab -r supprime toute votre crontab sans demander, et le r se trouve juste à côté du e sur le clavier. Gardez une sauvegarde avec crontab -l > crontab.bak, ou utilisez crontab -i -r si votre version le permet : elle demande confirmation d’abord."
+   ],
+   "code": "crontab -e                  # modifier votre crontab (ouvre votre éditeur)\nEDITOR=nano crontab -e      # idem, mais avec nano au lieu de vi\ncrontab -l                  # lister vos tâches cron\ncrontab -l > crontab.bak    # sauvegarder avant de gros changements\ncrontab crontab.bak         # restaurer (remplace toute la crontab)\nsudo crontab -u deploy -l   # lister la crontab d’un autre utilisateur\nsudo crontab -e             # la crontab de root"
+  },
+  {
+   "h2": "Crontab système, /etc/cron.d et cron.daily",
+   "paragraphs": [
+    "Les tâches pour tout le système vont dans /etc/crontab ou dans un fichier de /etc/cron.d/. Celles-ci ont un champ de plus, le nom d’utilisateur, entre l’horaire et la commande. Les dossiers /etc/cron.hourly, cron.daily, cron.weekly et cron.monthly sont plus simples : déposez-y un script exécutable, et run-parts le lance au bon intervalle.",
+    "Sur Debian et Ubuntu, run-parts ignore les noms de fichiers contenant un point : un script nommé backup.sh dans /etc/cron.daily ne s’exécute jamais. Appelez-le backup. Les fichiers de /etc/cron.d ne doivent pas non plus contenir de point."
+   ],
+   "code": "# /etc/crontab et /etc/cron.d/* : avec un champ utilisateur après l’horaire\n*/5 * * * *  deploy  /home/deploy/bin/check.sh\n\n# les scripts déposés dans ces dossiers sont lancés par run-parts\n/etc/cron.hourly/  /etc/cron.daily/  /etc/cron.weekly/  /etc/cron.monthly/"
+  },
+  {
+   "h2": "Enregistrer la sortie de cron et vérifier que la tâche a tourné",
+   "paragraphs": [
+    "Cron n’affiche la sortie nulle part. Si un système de messagerie est installé, il l’envoie par mail à l’utilisateur, sinon elle est perdue. Redirigez la sortie et les erreurs vers un fichier pour voir ce qui s’est passé. 2>&1 envoie les erreurs dans le même fichier ; sans cela, ce sont justement les messages d’erreur que vous perdez.",
+    "Le démon cron enregistre chaque tâche qu’il lance. Si la tâche apparaît dans le log mais que rien ne s’est passé, le problème vient de la commande, pas de l’horaire."
+   ],
+   "code": "# ajouter la sortie et les erreurs à un fichier de log\n*/5 * * * * /home/anna/bin/check.sh >> /home/anna/check.log 2>&1\n\n# jeter toute la sortie (ni mail, ni log)\n0 3 * * * /home/anna/bin/backup.sh > /dev/null 2>&1\n\n# ou couper les mails de cron pour toute la crontab (ligne à mettre en haut)\nMAILTO=\"\"\n\n# cron a-t-il lancé la tâche ? Debian, Ubuntu :\ngrep CRON /var/log/syslog\njournalctl -u cron --since today\n# Fedora, RHEL, Rocky, Alma (le service s’appelle crond) :\nsudo tail /var/log/cron\njournalctl -u crond --since today"
+  },
+  {
+   "h2": "Pourquoi une tâche marche dans votre shell mais pas dans cron",
+   "paragraphs": [
+    "Cron lance les tâches avec un environnement minimal : /bin/sh comme shell, HOME réglé sur votre dossier personnel et un PATH court, souvent seulement /usr/bin:/bin. Vos fichiers .bashrc et .profile ne sont pas lus. La plupart des problèmes de « tâche cron qui ne s’exécute pas » viennent de là."
+   ],
+   "code": "# définir PATH et SHELL en haut de la crontab\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n\n# utiliser des chemins absolus et se placer soi-même dans le dossier de travail\n*/10 * * * * cd /srv/app && /usr/bin/python3 sync.py >> /srv/app/sync.log 2>&1\n\n# % doit être échappé en \\% dans une crontab\n0 2 * * * tar czf /backup/www-$(date +\\%F).tar.gz /var/www\n\n# tester la tâche avec le même environnement minimal que cron\nenv -i HOME=\"$HOME\" SHELL=/bin/sh PATH=/usr/bin:/bin /bin/sh -c '/home/anna/bin/check.sh'",
+   "table": {
+    "head": [
+     "Symptôme",
+     "Cause",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "`command not found` dans le log",
+      "Le programme est dans /usr/local/bin ou /snap/bin, pas dans le PATH de cron",
+      "Chemin absolu, ou `PATH=` en haut de la crontab"
+     ],
+     [
+      "Marche dans bash, échoue dans cron",
+      "Cron utilise /bin/sh, la syntaxe bash échoue",
+      "`SHELL=/bin/bash` ou `#!/bin/bash` dans le script"
+     ],
+     [
+      "Les fichiers atterrissent au mauvais endroit",
+      "Le dossier de travail est votre dossier personnel",
+      "`cd /dossier &&` avant la commande"
+     ],
+     [
+      "La commande est coupée à un %",
+      "Cron transforme `%` en saut de ligne",
+      "Écrire `\\%`, par ex. `date +\\%F`"
+     ],
+     [
+      "`Permission denied`",
+      "Le script n’est pas exécutable",
+      "`chmod +x script.sh` ou l’appeler avec `bash script.sh`"
+     ],
+     [
+      "Des variables comme les clés d’API manquent",
+      ".bashrc et .profile ne sont pas chargés",
+      "Les définir dans le script ou sourcer un fichier"
+     ],
+     [
+      "S’exécute à la mauvaise heure",
+      "Le fuseau horaire du serveur est UTC",
+      "Vérifier avec `timedatectl`, convertir les heures"
+     ],
+     [
+      "Dernière tâche absente ou crontab refusée",
+      "Pas de saut de ligne à la fin de la crontab",
+      "Terminer le fichier par une ligne vide"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Éviter les exécutions qui se chevauchent, et autres astuces",
+   "paragraphs": [
+    "Si une tâche prévue toutes les 5 minutes en prend parfois 7, deux copies tournent en même temps. flock -n pose un fichier de verrou et saute l’exécution si le verrou est encore pris. Cron ne descend pas sous la minute et ne connaît pas le « dernier jour du mois », mais les deux se construisent avec des éléments simples :"
+   ],
+   "code": "# sauter cette exécution si la précédente est encore en cours\n*/5 * * * * /usr/bin/flock -n /tmp/sync.lock /srv/app/sync.sh\n\n# toutes les 30 secondes (cron seul ne descend pas sous la minute)\n* * * * * /home/anna/bin/ping.sh\n* * * * * sleep 30; /home/anna/bin/ping.sh\n\n# dernier jour du mois (date GNU, comme sous Linux)\n55 23 28-31 * * [ \"$(date -d tomorrow +\\%d)\" = \"01\" ] && /home/anna/bin/report.sh"
+  },
+  {
+   "h2": "L’alternative : les timers systemd",
+   "paragraphs": [
+    "Sur les distributions Linux actuelles, les timers systemd font la même chose que cron avec quelques bonus : la sortie va automatiquement dans le journal, Persistent=true rattrape les exécutions manquées pendant que le serveur était éteint, et une tâche ne tourne jamais deux fois en même temps. Le prix : deux petits fichiers au lieu d’une ligne.",
+    "OnCalendar=*:0/5 signifie toutes les 5 minutes, et hourly ou daily fonctionnent aussi en toutes lettres. systemd-analyze calendar indique quand une expression se déclenchera la prochaine fois. D’autres commandes systemctl et journalctl se trouvent dans notre [aide-mémoire systemctl](guide:systemctl-cheat-sheet)."
+   ],
+   "code": "# /etc/systemd/system/backup.service\n[Unit]\nDescription=Sauvegarde nocturne\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/backup.sh\n\n# /etc/systemd/system/backup.timer\n[Unit]\nDescription=Lance backup.service chaque nuit à 03:00\n\n[Timer]\nOnCalendar=*-*-* 03:00:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n\n# activer et vérifier\nsudo systemctl daemon-reload\nsudo systemctl enable --now backup.timer\nsystemctl list-timers\njournalctl -u backup.service\nsystemd-analyze calendar '*:0/5'    # tester une expression : toutes les 5 minutes",
+   "table": {
+    "head": [
+     "",
+     "cron",
+     "timer systemd"
+    ],
+    "rows": [
+     [
+      "Mise en place",
+      "une ligne",
+      "un fichier service et un fichier timer"
+     ],
+     [
+      "Sortie et logs",
+      "à rediriger soi-même",
+      "automatiquement dans le journal"
+     ],
+     [
+      "Exécutions manquées (serveur éteint)",
+      "sautées (sauf si anacron est installé)",
+      "rattrapées avec `Persistent=true`"
+     ],
+     [
+      "Exécutions qui se chevauchent",
+      "utiliser `flock`",
+      "jamais deux fois en même temps"
+     ],
+     [
+      "Disponible sur",
+      "Linux, macOS, BSD",
+      "Linux avec systemd"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Modifier vos tâches cron depuis l’iPhone ou l’iPad",
+   "paragraphs": [
+    "Pour vérifier ou corriger une tâche cron, un terminal suffit : connectez-vous en SSH, lancez crontab -l, puis EDITOR=nano crontab -e s’il faut changer quelque chose. Serverline: Client SSH et SFTP vous donne un vrai terminal sur iPhone, iPad et Mac, avec une barre de touches pour Ctrl et Esc, nano et vim fonctionnent donc comme sur un ordinateur. Notre guide [SSH sur iPhone](guide:ssh-on-iphone) montre comment configurer la connexion."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment lancer une tâche cron toutes les 5 minutes ?",
+   "a": "Lancez crontab -e et ajoutez la ligne */5 * * * * /chemin/vers/script.sh. Elle s’exécute aux minutes 0, 5, 10 et ainsi de suite de chaque heure. Utilisez des chemins absolus, car le PATH de cron est très court."
+  },
+  {
+   "q": "Quelle est la syntaxe d’une tâche cron ?",
+   "a": "Cinq champs de temps, puis la commande : minute (0-59), heure (0-23), jour du mois (1-31), mois (1-12) et jour de la semaine (0-7, où 0 et 7 sont le dimanche). * signifie chaque valeur, une virgule sépare une liste, un tiret donne une plage et /n un pas."
+  },
+  {
+   "q": "Que signifie * * * * * dans une crontab ?",
+   "a": "Chaque minute de chaque heure de chaque jour. C’est la fréquence la plus élevée que cron permet."
+  },
+  {
+   "q": "Cron peut-il lancer une tâche toutes les 30 secondes ?",
+   "a": "Pas directement, la plus petite unité est la minute. Ajoutez deux lignes, l’une avec la commande et l’autre avec sleep 30; devant, ou utilisez un timer systemd, qui descend jusqu’à la seconde."
+  },
+  {
+   "q": "Pourquoi ma tâche cron ne s’exécute-t-elle pas ?",
+   "a": "Regardez d’abord le log de cron (grep CRON /var/log/syslog ou journalctl -u cron). Si la tâche a démarré, la cause est en général l’environnement minimal : PATH incomplet, /bin/sh au lieu de bash, chemins relatifs ou % non échappé. Redirigez la sortie avec >> fichier.log 2>&1 pour voir l’erreur."
+  },
+  {
+   "q": "Où est stocké le fichier crontab ?",
+   "a": "Les crontabs utilisateur se trouvent sous /var/spool/cron/crontabs/ sur Debian et Ubuntu et sous /var/spool/cron/ sur Fedora et RHEL. Ne les modifiez pas directement, utilisez crontab -e. Les tâches système sont dans /etc/crontab et /etc/cron.d/."
+  },
+  {
+   "q": "Quel fuseau horaire cron utilise-t-il ?",
+   "a": "Le fuseau horaire système du serveur. Beaucoup de serveurs cloud tournent en UTC : 0 9 * * * s’exécute alors à 9 h UTC, soit 10 h à Paris en hiver. Vérifiez avec timedatectl et convertissez vos heures, ou changez le fuseau avec sudo timedatectl set-timezone Europe/Paris."
+  },
+  {
+   "q": "Comment empêcher cron d’envoyer des e-mails ?",
+   "a": "Mettez MAILTO=\"\" en haut de la crontab, ou redirigez la sortie de chaque tâche vers un fichier ou vers /dev/null avec > /dev/null 2>&1."
+  }
+ ]
+}

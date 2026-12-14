@@ -1,0 +1,314 @@
+{
+ "source": "ssh-permission-denied-publickey",
+ "app": "serverline",
+ "slug": "ssh-permission-denied-publickey",
+ "title": "Permission denied (publickey) : la checklist SSH",
+ "description": "Corriger « Permission denied (publickey) » en SSH : mauvais utilisateur, clé absente d’authorized_keys, droits des fichiers, mauvaise clé, ssh -v, sshd_config.",
+ "h1": "Corriger l’erreur SSH « Permission denied (publickey) »",
+ "intro": "« Permission denied (publickey). » signifie que le serveur n’accepte que la connexion par clé et qu’aucune des clés proposées par votre client SSH n’a été acceptée pour cet utilisateur. Dans la plupart des cas, le nom d’utilisateur est faux, votre clé publique ne figure pas dans ~/.ssh/authorized_keys sur le serveur, les droits du ~/.ssh du serveur sont trop ouverts, ou votre client propose une autre clé que celle que vous avez ajoutée. Lancez ssh -v pour voir quelles clés sont essayées, et consultez le journal SSH du serveur pour la raison exacte.\n\nCette checklist passe en revue chaque cause dans l’ordre où il vaut la peine de vérifier, avec les commandes pour contrôler et corriger : utilisateurs par défaut des grands fournisseurs cloud, authorized_keys et droits, IdentityFile et IdentitiesOnly, lecture de la sortie de ssh -v, réglages de sshd_config, et l’ancienne signature ssh-rsa que les versions récentes d’OpenSSH refusent.",
+ "sections": [
+  {
+   "h2": "Checklist rapide",
+   "table": {
+    "head": [
+     "Cause",
+     "Comment vérifier",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "Mauvais nom d’utilisateur",
+      "Doc du fournisseur, type d’image cloud",
+      "`ssh ubuntu@host`, `ssh ec2-user@host`, ..."
+     ],
+     [
+      "Clé publique absente du serveur",
+      "`cat ~/.ssh/authorized_keys` sur le serveur",
+      "`ssh-copy-id` ou ajouter la ligne à la main"
+     ],
+     [
+      "Droits trop ouverts",
+      "`ls -ld ~ ~/.ssh ~/.ssh/authorized_keys`",
+      "`chmod 700 ~/.ssh`, `chmod 600 ~/.ssh/authorized_keys`"
+     ],
+     [
+      "Mauvaise clé proposée",
+      "`ssh -v`, lignes `Offering public key`",
+      "`ssh -i key -o IdentitiesOnly=yes`"
+     ],
+     [
+      "Clé privée ignorée",
+      "Avertissement `UNPROTECTED PRIVATE KEY FILE`",
+      "`chmod 600` sur la clé privée"
+     ],
+     [
+      "Le serveur refuse la connexion par clé",
+      "`sudo sshd -T`, journal SSH du serveur",
+      "`PubkeyAuthentication yes`, vérifier `AllowUsers`"
+     ],
+     [
+      "Ancienne signature ssh-rsa",
+      "`no mutual signature algorithm` dans `ssh -v`",
+      "Passer à une clé Ed25519"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ce que signifie le message",
+   "paragraphs": [
+    "Le texte entre parenthèses liste les méthodes de connexion que le serveur autorise encore. (publickey) signifie que seule la connexion par clé est possible : la connexion par mot de passe est désactivée avec PasswordAuthentication no, ce qui est le réglage par défaut sur la plupart des images cloud. Taper le bon mot de passe n’aidera donc pas : le problème concerne toujours les clés, le nom d’utilisateur ou les réglages du serveur. Si vous voyez (publickey,password), le serveur accepterait aussi un mot de passe."
+   ]
+  },
+  {
+   "h2": "1. Utiliser le bon nom d’utilisateur",
+   "paragraphs": [
+    "Une clé est acceptée par utilisateur. Si vous vous connectez en root alors que votre clé se trouve dans l’authorized_keys d’ubuntu, vous obtenez Permission denied. Les images cloud sont livrées avec un utilisateur par défaut fixe :"
+   ],
+   "table": {
+    "head": [
+     "Serveur",
+     "Utilisateur par défaut"
+    ],
+    "rows": [
+     [
+      "AWS Amazon Linux, RHEL, SUSE",
+      "`ec2-user`"
+     ],
+     [
+      "AWS Ubuntu",
+      "`ubuntu`"
+     ],
+     [
+      "AWS Debian",
+      "`admin`"
+     ],
+     [
+      "Images Ubuntu sur d’autres clouds, p. ex. Oracle Cloud",
+      "`ubuntu`"
+     ],
+     [
+      "Oracle Cloud Oracle Linux",
+      "`opc`"
+     ],
+     [
+      "Azure",
+      "L’utilisateur admin choisi à la création de la VM"
+     ],
+     [
+      "Google Cloud",
+      "Le nom d’utilisateur associé à votre clé SSH dans la console"
+     ],
+     [
+      "DigitalOcean, Hetzner, la plupart des hébergeurs VPS",
+      "`root`"
+     ],
+     [
+      "Raspberry Pi OS",
+      "L’utilisateur défini dans Raspberry Pi Imager (il n’y a plus d’utilisateur pi par défaut)"
+     ]
+    ]
+   },
+   "code": "ssh ubuntu@203.0.113.10\nssh -i ~/.ssh/aws-key.pem ec2-user@ec2-203-0-113-10.compute-1.amazonaws.com"
+  },
+  {
+   "h2": "2. Mettre la clé publique dans authorized_keys",
+   "paragraphs": [
+    "Le serveur ne connaît que les clés listées dans ~/.ssh/authorized_keys de l’utilisateur cible, une clé par ligne. Si vous avez encore un autre accès (mot de passe, console, autre clé), ssh-copy-id fait tout pour vous, droits compris. Sinon, ajoutez la ligne à la main.",
+    "Copiez toute la ligne de clé publique (qui commence par ssh-ed25519, ecdsa-sha2-nistp256 ou ssh-rsa) sur une seule ligne. Les retours à la ligne dus à une copie dans une fenêtre étroite ou une messagerie cassent la clé sans aucun message d’erreur."
+   ],
+   "code": "# depuis votre ordinateur, si vous avez encore un autre accès\nssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10\n\n# à la main sur le serveur (via la console web)\nmkdir -p ~/.ssh\necho 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... anna@laptop' >> ~/.ssh/authorized_keys\n\n# comparer les empreintes : clé locale et clés du serveur\nssh-keygen -lf ~/.ssh/id_ed25519.pub       # sur votre ordinateur\nssh-keygen -lf ~/.ssh/authorized_keys      # sur le serveur, une ligne par clé"
+  },
+  {
+   "h2": "3. Corriger les droits",
+   "paragraphs": [
+    "sshd ignore authorized_keys si d’autres utilisateurs pourraient le modifier (StrictModes, actif par défaut). Cela vaut pour le fichier, le dossier ~/.ssh et le dossier personnel lui-même. Le journal du serveur indique alors Authentication refused: bad ownership or modes, tandis que le client affiche seulement Permission denied.",
+    "Côté client, ssh refuse une clé privée lisible par d’autres et affiche WARNING: UNPROTECTED PRIVATE KEY FILE! avec Permissions 0644 ... are too open. La clé est alors ignorée, et si c’était la seule, la connexion échoue."
+   ],
+   "code": "# sur le serveur, avec l'utilisateur qui se connecte\nchmod go-w ~\nchmod 700 ~/.ssh\nchmod 600 ~/.ssh/authorized_keys\nchown -R \"$USER\":\"$USER\" ~/.ssh\n\n# RHEL, Fedora, Rocky, Alma : restaurer aussi les étiquettes SELinux\nrestorecon -Rv ~/.ssh\n\n# sur votre ordinateur : la clé privée ne doit être lisible que par vous\nchmod 600 ~/.ssh/id_ed25519",
+   "table": {
+    "head": [
+     "Chemin",
+     "Droits",
+     "Propriétaire"
+    ],
+    "rows": [
+     [
+      "Dossier personnel `~`",
+      "pas modifiable par le groupe ni les autres (p. ex. `755` ou `750`)",
+      "l’utilisateur"
+     ],
+     [
+      "`~/.ssh`",
+      "`700`",
+      "l’utilisateur"
+     ],
+     [
+      "`~/.ssh/authorized_keys`",
+      "`600`",
+      "l’utilisateur"
+     ],
+     [
+      "Clé privée sur le client",
+      "`600` (ou `400`)",
+      "vous"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "4. S’assurer que la bonne clé est proposée",
+   "paragraphs": [
+    "Sans option, ssh essaie les clés chargées dans votre agent SSH et les fichiers par défaut (~/.ssh/id_ed25519, id_ecdsa, id_rsa et d’autres). Si votre clé porte un autre nom, comme aws-key.pem ou github_deploy, ssh ne l’essaie pas, sauf si vous l’indiquez avec -i ou IdentityFile.",
+    "Avec beaucoup de clés dans l’agent, le serveur peut vous arrêter avant que la bonne arrive : après MaxAuthTries tentatives (6 par défaut), il coupe avec Too many authentication failures. IdentitiesOnly yes fait proposer par ssh uniquement la clé configurée."
+   ],
+   "code": "# ponctuellement\nssh -i ~/.ssh/aws-key.pem -o IdentitiesOnly=yes ec2-user@203.0.113.10\n\n# durablement, dans ~/.ssh/config\nHost myserver\n    HostName 203.0.113.10\n    User deploy\n    IdentityFile ~/.ssh/id_ed25519\n    IdentitiesOnly yes\n\n# quelles clés l'agent contient-il ?\nssh-add -l",
+   "list": [
+    "Notre guide du [fichier ~/.ssh/config](guide:ssh-config-file) détaille Host, User, IdentityFile et les autres options."
+   ]
+  },
+  {
+   "h2": "5. Déboguer avec ssh -v : les lignes qui comptent",
+   "paragraphs": [
+    "ssh -v affiche chaque étape de la connexion. Inutile de tout lire. Cherchez ces lignes vers la fin :"
+   ],
+   "code": "$ ssh -v deploy@203.0.113.10\n...\ndebug1: Authentications that can continue: publickey\ndebug1: Next authentication method: publickey\ndebug1: Will attempt key: /home/anna/.ssh/id_ed25519 ED25519 SHA256:4mQ...  agent\ndebug1: Will attempt key: /home/anna/.ssh/id_rsa\ndebug1: Offering public key: /home/anna/.ssh/id_ed25519 ED25519 SHA256:4mQ... agent\ndebug1: Authentications that can continue: publickey\ndebug1: Trying private key: /home/anna/.ssh/id_rsa\ndebug1: No more authentication methods to try.\ndeploy@203.0.113.10: Permission denied (publickey).",
+   "table": {
+    "head": [
+     "Ligne",
+     "Signification"
+    ],
+    "rows": [
+     [
+      "`Will attempt key: ...`",
+      "Les clés que ssh va essayer, dans cet ordre"
+     ],
+     [
+      "`Offering public key: ...`",
+      "Cette clé a été envoyée au serveur"
+     ],
+     [
+      "`Authentications that can continue: publickey` juste après une proposition",
+      "Le serveur n’a pas accepté cette clé pour cet utilisateur"
+     ],
+     [
+      "`Server accepts key: ...`",
+      "La clé est bonne. Si la connexion échoue quand même, le problème vient de la clé privée ou de sa phrase secrète"
+     ],
+     [
+      "`Trying private key: ...` / `no such identity`",
+      "ssh a cherché un fichier de clé par défaut qui n’existe pas"
+     ],
+     [
+      "`send_pubkey_test: no mutual signature algorithm`",
+      "Clé RSA avec un algorithme de signature que l’autre côté n’accepte pas (voir plus bas)"
+     ],
+     [
+      "`No more authentication methods to try.`",
+      "Toutes les clés ont été refusées, la connexion a échoué"
+     ]
+    ]
+   },
+   "list": [
+    "Utilisez -vvv pour encore plus de détails. Comparez l’empreinte SHA256 de la ligne Offering avec ssh-keygen -lf ~/.ssh/authorized_keys sur le serveur : si elle n’est pas dans la liste, la clé n’y est tout simplement pas."
+   ]
+  },
+  {
+   "h2": "6. Vérifier côté serveur : journaux et sshd_config",
+   "paragraphs": [
+    "Le client ne sait jamais pourquoi une clé a été refusée. Le journal du serveur le dit clairement, par exemple Authentication refused: bad ownership or modes for directory /home/deploy, ou Invalid user admin from 198.51.100.7 quand l’utilisateur n’existe pas. Si vous pouvez joindre le serveur par une console, regardez là d’abord :"
+   ],
+   "code": "# Debian, Ubuntu\nsudo journalctl -u ssh -n 50 --no-pager\nsudo tail -n 50 /var/log/auth.log\n\n# Fedora, RHEL, Rocky, Alma\nsudo journalctl -u sshd -n 50 --no-pager\nsudo tail -n 50 /var/log/secure"
+  },
+  {
+   "h2": "Les réglages de sshd_config qui bloquent la connexion par clé",
+   "paragraphs": [
+    "Les valeurs par défaut autorisent la connexion par clé : un problème ici signifie que quelqu’un a changé quelque chose. Lisez les valeurs effectives avec sshd -T, car les distributions récentes ajoutent des fichiers sous /etc/ssh/sshd_config.d/, et pour la plupart des options c’est la première valeur lue par sshd qui l’emporte."
+   ],
+   "code": "# réglages effectifs, après application de tous les fichiers Include\nsudo sshd -T | grep -iE 'pubkeyauthentication|authorizedkeysfile|permitrootlogin|passwordauthentication|allowusers|allowgroups|pubkeyacceptedalgorithms'\n\n# vérifier la config avant de redémarrer\nsudo sshd -t\n\n# Debian, Ubuntu\nsudo systemctl restart ssh\n# Fedora, RHEL et la plupart des autres\nsudo systemctl restart sshd",
+   "table": {
+    "head": [
+     "Réglage",
+     "Par défaut",
+     "Problème si"
+    ],
+    "rows": [
+     [
+      "`PubkeyAuthentication`",
+      "`yes`",
+      "réglé sur `no`"
+     ],
+     [
+      "`AuthorizedKeysFile`",
+      "`.ssh/authorized_keys .ssh/authorized_keys2`",
+      "pointe vers un autre chemin que celui de votre clé"
+     ],
+     [
+      "`PermitRootLogin`",
+      "`prohibit-password`",
+      "`no` et vous vous connectez en root"
+     ],
+     [
+      "`AllowUsers` / `AllowGroups`",
+      "non défini",
+      "défini, et votre utilisateur n’y figure pas"
+     ],
+     [
+      "`PubkeyAcceptedAlgorithms`",
+      "algorithmes modernes, sans `ssh-rsa`",
+      "votre client ne sait signer qu’en ssh-rsa (SHA-1)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les clés RSA et le changement ssh-rsa (SHA-1)",
+   "paragraphs": [
+    "Depuis OpenSSH 8.8 (2021), l’algorithme de signature ssh-rsa, qui utilise SHA-1, est désactivé par défaut. Les clés RSA elles-mêmes fonctionnent toujours : les clients et serveurs modernes signent en rsa-sha2-256 ou rsa-sha2-512. Les problèmes apparaissent quand l’un des deux côtés est ancien. Un client récent face à un serveur ou une appliance très ancienne affiche send_pubkey_test: no mutual signature algorithm dans ssh -v. Un vieux client ou une vieille bibliothèque face à un serveur récent échoue, et le journal du serveur indique que ssh-rsa ne figure pas dans PubkeyAcceptedAlgorithms.",
+    "La solution propre est une nouvelle clé Ed25519, que toutes les versions d’OpenSSH de la dernière décennie gèrent. Réactiver ssh-rsa avec PubkeyAcceptedAlgorithms +ssh-rsa pour un seul hôte dépanne, mais réintroduit les signatures SHA-1 faibles."
+   ],
+   "code": "ssh-keygen -t ed25519 -C \"anna@laptop\"\nssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10\n\n# solution provisoire pour un seul hôte ancien, dans ~/.ssh/config\nHost old-nas\n    HostKeyAlgorithms +ssh-rsa\n    PubkeyAcceptedAlgorithms +ssh-rsa"
+  },
+  {
+   "h2": "Permission denied (publickey) sur iPhone et iPad",
+   "paragraphs": [
+    "Les apps SSH sur iOS ont les mêmes causes, plus une : une clé créée dans l’app est nouvelle, sa clé publique doit donc être ajoutée à l’authorized_keys du serveur avant la première connexion, exactement comme une clé venant d’un autre ordinateur. Copiez la clé publique depuis l’app, ajoutez-la sur le serveur et connectez-vous avec le bon nom d’utilisateur.",
+    "Serverline: Client SSH et SFTP peut générer ou importer des clés Ed25519, ECDSA et RSA, et garder des clés dans la Secure Enclave pour qu’elles ne quittent jamais l’appareil. L’app n’utilise que des algorithmes modernes sans SHA-1 : un serveur très ancien qui ne propose que ssh-rsa doit donc être mis à jour, ou il faut un type de clé plus récent. Notre guide pour [créer une clé SSH sur iPhone](guide:ssh-key-iphone) montre pas à pas comment ajouter la clé à un serveur."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment corriger « Permission denied (publickey) » ?",
+   "a": "Vérifiez le nom d’utilisateur, assurez-vous que votre clé publique est dans ~/.ssh/authorized_keys de cet utilisateur, mettez ~/.ssh en 700 et authorized_keys en 600, et faites proposer la bonne clé par ssh avec -i et IdentitiesOnly=yes. ssh -v et le journal SSH du serveur indiquent de quelle cause il s’agit."
+  },
+  {
+   "q": "Pourquoi « Permission denied (publickey) » alors que la clé est dans authorized_keys ?",
+   "a": "En général à cause des droits : si le dossier personnel, ~/.ssh ou authorized_keys est modifiable par d’autres, sshd ignore le fichier. Autres causes : une clé coupée sur deux lignes, le mauvais utilisateur, une autre clé proposée, ou AuthorizedKeysFile qui pointe ailleurs."
+  },
+  {
+   "q": "Comment voir quelle clé ssh utilise ?",
+   "a": "Lancez ssh -v user@host et cherchez les lignes Offering public key. Elles montrent le fichier et l’empreinte SHA256 de chaque clé envoyée. ssh-add -l liste les clés de votre agent."
+  },
+  {
+   "q": "Quel est l’utilisateur SSH par défaut sur AWS EC2 ?",
+   "a": "ec2-user pour Amazon Linux, RHEL et SUSE, ubuntu pour Ubuntu et admin pour Debian. Utilisez la clé .pem de la paire choisie au lancement, avec chmod 400 ou 600 sur le fichier."
+  },
+  {
+   "q": "Puis-je me connecter plutôt avec un mot de passe ?",
+   "a": "Seulement si le serveur l’autorise. (publickey) dans le message signifie que PasswordAuthentication est désactivé. Le réactiver dans sshd_config est possible, mais affaiblit la sécurité. Ajouter votre clé via la console web du fournisseur est la meilleure solution."
+  },
+  {
+   "q": "OpenSSH gère-t-il encore les clés RSA ?",
+   "a": "Oui. Seule l’ancienne signature ssh-rsa en SHA-1 est désactivée par défaut depuis OpenSSH 8.8. Les clés RSA continuent de fonctionner avec rsa-sha2-256 et rsa-sha2-512. Les serveurs ou clients très anciens qui ne connaissent que ssh-rsa échouent, et passer à Ed25519 règle le problème."
+  },
+  {
+   "q": "Que signifie « Too many authentication failures » ?",
+   "a": "Votre agent a proposé plus de clés que le MaxAuthTries du serveur (6 par défaut) n’en autorise avant la bonne. Utilisez -o IdentitiesOnly=yes avec -i, ou IdentitiesOnly yes dans ~/.ssh/config, pour ne proposer que la clé voulue."
+  },
+  {
+   "q": "Où se trouve le journal SSH sur le serveur ?",
+   "a": "Sous Debian et Ubuntu, journalctl -u ssh ou /var/log/auth.log. Sous Fedora, RHEL, Rocky et Alma, journalctl -u sshd ou /var/log/secure. Le journal indique la raison, par exemple bad ownership or modes."
+  }
+ ]
+}

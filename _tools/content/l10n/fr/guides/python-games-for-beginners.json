@@ -1,0 +1,197 @@
+{
+ "source": "python-games-for-beginners",
+ "app": "python-editor",
+ "slug": "jeux-python-debutants",
+ "title": "Jeux en Python pour débutants : 6 jeux avec le code",
+ "description": "Jeux Python pour débutants, code complet : nombre mystère, pierre-feuille-ciseaux, pendu, quiz, course de tortues et Snake. Copiez, lancez, modifiez.",
+ "h1": "Jeux en Python pour débutants : 6 petits jeux avec le code complet",
+ "intro": "La façon la plus simple de programmer un jeu en Python, c’est un jeu en console : random choisit quelque chose, input() lit le coup du joueur, et une boucle while fait tourner la partie jusqu’à ce que quelqu’un gagne. Aucun paquet supplémentaire n’est nécessaire : tout ce qui suit utilise la bibliothèque standard, et les deux derniers jeux dessinent avec le module turtle intégré.\n\nVoici six jeux complets, du nombre mystère à un petit Snake, chacun avec le code, ce qu’il vous apprend et une idée pour l’enrichir. Chacun est un programme complet : copiez-le dans un fichier .py et lancez-le.",
+ "sections": [
+  {
+   "h2": "Les six jeux en un coup d’œil",
+   "table": {
+    "head": [
+     "Jeu",
+     "Vous apprenez",
+     "Lignes",
+     "Il faut"
+    ],
+    "rows": [
+     [
+      "Nombre mystère",
+      "random, for/else, contrôle des saisies",
+      "environ 20",
+      "console"
+     ],
+     [
+      "Pierre-feuille-ciseaux",
+      "dictionnaires, while avec deux conditions",
+      "environ 25",
+      "console"
+     ],
+     [
+      "Pendu",
+      "chaînes, ensembles, while/else",
+      "environ 25",
+      "console"
+     ],
+     [
+      "Quiz",
+      "liste de dictionnaires, enumerate",
+      "environ 25",
+      "console"
+     ],
+     [
+      "Course de tortues",
+      "turtle, objets dans une liste",
+      "environ 35",
+      "turtle"
+     ],
+     [
+      "Snake",
+      "événements clavier, minuteurs, boucle de jeu",
+      "environ 70",
+      "turtle et un clavier"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Comment un jeu simple est construit",
+   "paragraphs": [
+    "Presque tous les jeux de cette page suivent le même schéma. Une fois que vous l’avez repéré, vous pouvez inventer vos propres jeux."
+   ],
+   "list": [
+    "Préparer : choisir le secret, mettre les vies ou le score à leur valeur de départ.",
+    "Boucler : tant que la partie n’est pas finie, afficher l’état et demander un coup.",
+    "Vérifier : la saisie est-elle valide ? Sinon, le dire et continuer.",
+    "Mettre à jour : modifier le score, les vies ou la position.",
+    "Terminer : afficher le gagnant une fois la boucle finie."
+   ]
+  },
+  {
+   "h2": "1. Le nombre mystère avec niveaux de difficulté",
+   "paragraphs": [
+    "Le joueur choisit un niveau, qui fixe l’intervalle et le nombre d’essais. Le else après for ne s’exécute que si la boucle s’est terminée sans break : c’est l’endroit idéal pour « perdu ». Une saisie invalide consomme aussi un essai."
+   ],
+   "code": "import random\n\nlevels = {\"1\": (10, 4), \"2\": (50, 6), \"3\": (100, 7)}\nprint(\"Difficulty: 1 = easy (1-10), 2 = medium (1-50), 3 = hard (1-100)\")\nlevel = input(\"Choose 1, 2 or 3: \").strip()\ntop, max_tries = levels.get(level, levels[\"2\"])\n\nsecret = random.randint(1, top)\nprint(f\"I'm thinking of a number from 1 to {top}. You have {max_tries} tries.\")\n\nfor attempt in range(1, max_tries + 1):\n    text = input(f\"Try {attempt}: \").strip()\n    if not text.isdigit():\n        print(\"Please type a whole number.\")\n        continue\n    guess = int(text)\n    if guess < secret:\n        print(\"Too low.\")\n    elif guess > secret:\n        print(\"Too high.\")\n    else:\n        print(f\"Correct! You needed {attempt} tries.\")\n        break\nelse:\n    print(f\"No tries left. The number was {secret}.\")",
+   "list": [
+    "levels.get(level, levels[\"2\"]) se rabat sur le niveau moyen pour tout ce qui n’est pas 1, 2 ou 3.",
+    "text.isdigit() vérifie la saisie avant que int() ne puisse planter."
+   ]
+  },
+  {
+   "h2": "2. Pierre-feuille-ciseaux : le premier à 3",
+   "paragraphs": [
+    "Le dictionnaire beats indique qui bat qui, si bien qu’une seule comparaison remplace six if. La boucle tourne tant qu’aucun des deux camps n’a 3 points. Dans le code, r, p et s correspondent aux noms anglais rock, paper et scissors."
+   ],
+   "code": "import random\n\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}\nshortcuts = {\"r\": \"rock\", \"p\": \"paper\", \"s\": \"scissors\"}\nyou = computer = 0\n\nprint(\"First to 3 points wins.\")\nwhile you < 3 and computer < 3:\n    choice = input(\"r = rock, p = paper, s = scissors: \").strip().lower()\n    player = shortcuts.get(choice, choice)\n    if player not in beats:\n        print(\"Please type r, p or s.\")\n        continue\n    cpu = random.choice(list(beats))\n    if player == cpu:\n        result = \"draw\"\n    elif beats[player] == cpu:\n        result = \"your point\"\n        you += 1\n    else:\n        result = \"computer's point\"\n        computer += 1\n    print(f\"{player} vs {cpu}: {result}. Score {you}:{computer}\")\n\nprint(\"You win the game!\" if you == 3 else \"The computer wins the game.\")"
+  },
+  {
+   "h2": "3. Le pendu",
+   "paragraphs": [
+    "Le mot s’affiche avec des tirets bas pour les lettres pas encore trouvées. Un ensemble (set) retient les lettres essayées. while ... else n’affiche « game over » que lorsque les vies sont épuisées, pas après une victoire."
+   ],
+   "code": "import random\n\nwords = [\"python\", \"turtle\", \"keyboard\", \"variable\", \"function\", \"rainbow\"]\nword = random.choice(words)\nguessed = set()\nlives = 6\n\nwhile lives > 0:\n    shown = \" \".join(c if c in guessed else \"_\" for c in word)\n    print(f\"\\n{shown}   lives: {lives}\")\n    if \"_\" not in shown:\n        print(\"You win! The word was\", word)\n        break\n    letter = input(\"Letter: \").strip().lower()\n    if len(letter) != 1 or not letter.isalpha():\n        print(\"Please type one letter.\")\n        continue\n    if letter in guessed:\n        print(\"You already tried that one.\")\n        continue\n    guessed.add(letter)\n    if letter not in word:\n        lives -= 1\n        print(\"Not in the word.\")\nelse:\n    print(\"Game over. The word was\", word)"
+  },
+  {
+   "h2": "4. Quiz à choix multiples",
+   "paragraphs": [
+    "Les questions sont stockées dans une liste de dictionnaires : ajouter une question, c’est ajouter une ligne. random.shuffle() change l’ordre à chaque partie."
+   ],
+   "code": "import random\n\nquestions = [\n    {\"q\": \"What is 7 * 8?\", \"options\": [\"54\", \"56\", \"64\"], \"answer\": \"56\"},\n    {\"q\": \"Which planet is closest to the sun?\", \"options\": [\"Venus\", \"Mercury\", \"Mars\"], \"answer\": \"Mercury\"},\n    {\"q\": \"How many bits are in a byte?\", \"options\": [\"4\", \"8\", \"16\"], \"answer\": \"8\"},\n    {\"q\": \"Which keyword defines a function in Python?\", \"options\": [\"func\", \"def\", \"function\"], \"answer\": \"def\"},\n]\nrandom.shuffle(questions)\nscore = 0\n\nfor number, item in enumerate(questions, start=1):\n    print(f\"\\nQuestion {number}: {item['q']}\")\n    for i, option in enumerate(item[\"options\"], start=1):\n        print(f\"  {i}) {option}\")\n    choice = input(\"Your answer (number): \").strip()\n    if choice.isdigit() and 1 <= int(choice) <= len(item[\"options\"]) \\\n            and item[\"options\"][int(choice) - 1] == item[\"answer\"]:\n        print(\"Correct!\")\n        score += 1\n    else:\n        print(\"Wrong. The answer is\", item[\"answer\"])\n\nprint(f\"\\nYou got {score} of {len(questions)} right.\")"
+  },
+  {
+   "h2": "5. Course de tortues",
+   "paragraphs": [
+    "Quatre tortues foncent vers une ligne d’arrivée, chacune avançant d’une distance aléatoire à chaque tour. Avant le départ, le joueur parie sur une couleur. Le jeu montre comment garder plusieurs objets turtle dans une liste et les déplacer dans une boucle. D’autres commandes turtle dans ces [exemples Python turtle](guide:python-turtle-examples)."
+   ],
+   "code": "import random\nimport turtle\n\ncolors = [\"red\", \"blue\", \"green\", \"orange\"]\nbet = input(\"Which turtle wins? red, blue, green or orange: \").strip().lower()\n\nscreen = turtle.Screen()\nscreen.title(\"Turtle race\")\n\nline = turtle.Turtle()\nline.hideturtle()\nline.speed(0)\nline.penup()\nline.goto(200, 130)\nline.setheading(270)\nline.pendown()\nline.forward(260)                 # finish line\n\nracers = []\nfor i, color in enumerate(colors):\n    t = turtle.Turtle(\"turtle\")\n    t.color(color)\n    t.penup()\n    t.goto(-200, 90 - i * 60)\n    racers.append(t)\n\nwinner = None\nwhile winner is None:\n    for t in racers:\n        t.forward(random.randint(1, 10))\n        if t.xcor() >= 200:\n            winner = t.pencolor()\n            break\n\nline.penup()\nline.goto(0, 160)\ntext = f\"{winner} wins!\" + (\" You were right.\" if winner == bet else \"\")\nline.write(text, align=\"center\", font=(\"Arial\", 18, \"bold\"))\nturtle.done()"
+  },
+  {
+   "h2": "6. Snake avec turtle",
+   "paragraphs": [
+    "Un petit Snake : dirigez le serpent avec les flèches, mangez les points rouges, évitez les murs et votre propre corps. screen.ontimer() appelle tick() toutes les 120 millisecondes : c’est la boucle de jeu. screen.tracer(0) combiné à screen.update() rend le dessin fluide.",
+    "Remarque : Snake a besoin d’un clavier pour les flèches. Il est donc écrit pour Python sur un ordinateur, ou pour un iPad avec clavier physique si votre app transmet les événements clavier à turtle. Les cinq autres jeux n’ont besoin que d’une console ou de turtle."
+   ],
+   "code": "import random\nimport turtle\n\nSTEP = 20\nscreen = turtle.Screen()\nscreen.setup(600, 600)\nscreen.bgcolor(\"black\")\nscreen.title(\"Snake\")\nscreen.tracer(0)                  # draw only when screen.update() is called\n\nhead = turtle.Turtle(\"square\")\nhead.color(\"lime\")\nhead.penup()\n\nfood = turtle.Turtle(\"circle\")\nfood.color(\"red\")\nfood.penup()\nfood.goto(0, 100)\n\npen = turtle.Turtle()\npen.hideturtle()\npen.penup()\npen.color(\"white\")\npen.goto(0, 260)\n\nbody = []\ndirection = \"stop\"\nscore = 0\nopposite = {\"Up\": \"Down\", \"Down\": \"Up\", \"Left\": \"Right\", \"Right\": \"Left\"}\n\ndef turn(new):\n    global direction\n    if opposite[new] != direction:   # no instant U-turn\n        direction = new\n\nfor key in opposite:\n    screen.onkey(lambda k=key: turn(k), key)\nscreen.listen()\n\ndef restart():\n    global direction, score\n    for part in body:\n        part.hideturtle()\n    body.clear()\n    head.goto(0, 0)\n    direction = \"stop\"\n    score = 0\n\ndef tick():\n    global score\n    # the body follows the head, from the tail forward\n    for i in range(len(body) - 1, 0, -1):\n        body[i].goto(body[i - 1].pos())\n    if body:\n        body[0].goto(head.pos())\n\n    x, y = head.pos()\n    moves = {\"Up\": (0, STEP), \"Down\": (0, -STEP), \"Left\": (-STEP, 0), \"Right\": (STEP, 0)}\n    dx, dy = moves.get(direction, (0, 0))\n    head.goto(x + dx, y + dy)\n\n    hit_wall = abs(head.xcor()) > 290 or abs(head.ycor()) > 290\n    hit_self = any(head.distance(part) < 10 for part in body)\n    if hit_wall or hit_self:\n        restart()\n\n    if head.distance(food) < STEP:\n        food.goto(random.randint(-14, 14) * STEP, random.randint(-14, 14) * STEP)\n        part = turtle.Turtle(\"square\")\n        part.color(\"green\")\n        part.penup()\n        part.goto(head.pos())\n        body.append(part)\n        score += 1\n\n    pen.clear()\n    pen.write(f\"Score: {score}\", align=\"center\", font=(\"Arial\", 16, \"normal\"))\n    screen.update()\n    screen.ontimer(tick, 120)\n\ntick()\nturtle.done()",
+   "list": [
+    "for key in opposite: associe les quatre flèches ; k=key dans la lambda mémorise le nom de la touche pour chaque association.",
+    "Les segments avancent de la queue vers la tête, si bien que chacun prend la place de celui qui le précède.",
+    "restart() masque les anciens segments au lieu de les supprimer, ce qui est plus simple avec turtle."
+   ]
+  },
+  {
+   "h2": "Idées pour enrichir chaque jeu",
+   "table": {
+    "head": [
+     "Jeu",
+     "Idée à ajouter"
+    ],
+    "rows": [
+     [
+      "Nombre mystère",
+      "enregistrer le meilleur score dans un fichier avec open()"
+     ],
+     [
+      "Pierre-feuille-ciseaux",
+      "ajouter lézard et Spock"
+     ],
+     [
+      "Pendu",
+      "dessiner la potence avec turtle, un trait par vie perdue"
+     ],
+     [
+      "Quiz",
+      "charger les questions depuis un fichier JSON"
+     ],
+     [
+      "Course de tortues",
+      "laisser parier deux joueurs et tenir le score sur plusieurs courses"
+     ],
+     [
+      "Snake",
+      "accélérer à chaque point en réduisant le délai d’ontimer"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Jouer à ces jeux sur iPhone ou iPad",
+   "paragraphs": [
+    "Les jeux en console et la course de tortues tournent sur iPhone ou iPad avec Pylet : input() vous demande votre coup dans une console comme dans un terminal, et la tortue dessine directement dans l’app, même hors ligne. Pylet est aussi livré avec 20 exemples, dont devine le nombre et pierre-feuille-ciseaux, que vous pouvez transformer en votre propre version.",
+    "Si une erreur vous bloque, [les messages d’erreur Python expliqués](guide:python-errors-explained) montre ce que signifie chaque message. Pour vous entraîner en dehors des jeux, essayez ces [projets Python pour débutants](guide:python-projects-for-beginners) ou codez une [calculatrice en Python](guide:python-calculator)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Peut-on créer des jeux avec Python ?",
+   "a": "Oui. Les jeux en mode texte n’ont besoin que de la bibliothèque standard : random, input() et une boucle. Pour le graphisme, le module turtle intégré suffit pour de petits jeux comme une course ou un Snake, et pygame est l’étape suivante habituelle pour des jeux 2D plus ambitieux sur ordinateur."
+  },
+  {
+   "q": "Quel est le jeu le plus facile à coder en Python ?",
+   "a": "Le nombre mystère. Il lui faut random.randint(), input(), une boucle et un if/elif/else, et il tient en une quinzaine de lignes. Pierre-feuille-ciseaux et le pendu sont de bonnes étapes suivantes."
+  },
+  {
+   "q": "Faut-il pygame pour faire un jeu en Python ?",
+   "a": "Non. Les six jeux de cette page n’utilisent que la bibliothèque standard. pygame aide pour les sprites, le son et les graphismes rapides, mais vous n’en avez pas besoin pour comprendre comment fonctionne une boucle de jeu."
+  },
+  {
+   "q": "Comment faire un jeu Snake en Python ?",
+   "a": "Avec turtle : une tortue sert de tête, une liste de tortues forme le corps, screen.onkey() réagit aux flèches, et screen.ontimer() fait tout avancer d’un pas toutes les quelques millisecondes. Le code complet se trouve dans la section 6."
+  },
+  {
+   "q": "Comment arrêter une boucle de jeu en Python ?",
+   "a": "Utilisez une condition dans le while, comme while lives > 0, ou appelez break quand la partie est terminée. Dans les jeux turtle, il suffit de ne plus appeler ontimer() ou de fermer la fenêtre."
+  },
+  {
+   "q": "Pourquoi mon jeu plante-t-il quand je tape une lettre au lieu d’un nombre ?",
+   "a": "int() lève une ValueError pour un texte qui n’est pas un nombre. Vérifiez d’abord la saisie avec text.isdigit(), ou placez int() dans un bloc try/except."
+  },
+  {
+   "q": "Peut-on programmer des jeux sur iPad ?",
+   "a": "Oui. Avec Pylet, vous pouvez écrire et lancer les jeux en console et les dessins turtle sur iPad et iPhone, même hors ligne. Les jeux qui ont besoin d’événements clavier ou de bibliothèques supplémentaires comme pygame sont mieux adaptés à un ordinateur."
+  }
+ ]
+}

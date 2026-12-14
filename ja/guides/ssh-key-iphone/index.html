@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPhoneでSSH鍵を作成してサーバーに登録</title>
+<meta name="description" content="iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/ssh-key-iphone/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/ssh-key-iphone/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-schluessel-iphone/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/clave-ssh-iphone/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/cle-ssh-iphone/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/ssh-key-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/ssh-key-iphone/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="iPhoneでSSH鍵を作成してサーバーに登録">
+<meta property="og:description" content="iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/ssh-key-iphone/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-ssh-key-iphone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする", "description": "iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/ja/guides/ssh-key-iphone/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/ja/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする", "item": "https://jlauapps.com/ja/guides/ssh-key-iphone/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iOSでSSH鍵を生成するには？", "acceptedAnswer": {"@type": "Answer", "text": "SSHアプリの鍵管理機能を使います。新しい鍵を作り、Ed25519（またはSecure Enclave鍵）を選び、名前を付けて公開鍵をコピーします。iOS自体にはssh-keygenがなく、アプリが鍵を生成して秘密鍵をキーチェーンに保存します。"}}, {"@type": "Question", "name": "iPhoneでいちばんおすすめのSSH鍵の種類は？", "acceptedAnswer": {"@type": "Answer", "text": "通常の鍵ならEd25519です。秘密鍵を絶対に取り出せないようにしたいならSecure Enclave鍵（ECDSA P-256）を選びましょう。ただしバックアップやほかのデバイスへの移動はできません。"}}, {"@type": "Question", "name": "Secure Enclave鍵をEd25519にできますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。Secure EnclaveはNIST P-256曲線にしか対応していないため、Secure EnclaveのSSH鍵は常にecdsa-sha2-nistp256です。現在のOpenSSHサーバーならどれでも受け付けます。"}}, {"@type": "Question", "name": "SSH鍵をサーバーに追加するには？", "acceptedAnswer": {"@type": "Answer", "text": "ログインするユーザーの~/.ssh/authorized_keysに公開鍵を1行として追記し、chmod 700 ~/.sshとchmod 600 ~/.ssh/authorized_keysを実行します。パソコンからなら、ssh-copy-id -i key.pub user@hostがすべてやってくれます。"}}, {"@type": "Question", "name": "鍵を追加したのにサーバーがまだパスワードを求めるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "多くの場合、権限が緩すぎる、ファイルの所有者がroot、鍵が改行入りで貼り付けられた、別のユーザーのホームフォルダに追加した、のいずれかです。サーバーのログ（journalctl -u ssh）に正確な理由が表示されます。"}}, {"@type": "Question", "name": "公開鍵をメールやチャットで送っても安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。公開鍵ではログインできず、秘密鍵を割り出すこともできません。秘密鍵、つまりBEGIN OPENSSH PRIVATE KEYで始まるブロックは絶対に送らないでください。"}}, {"@type": "Question", "name": "iPhoneをなくしたらどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "別のデバイスや事業者のコンソールを使って、すべてのサーバーのauthorized_keysからその鍵の行を削除します。だからこそ、各サーバーに別のデバイスの鍵をもう1つ登録しておくと安心です。"}}, {"@type": "Question", "name": "iPhoneの鍵にパスフレーズを設定すべき？", "acceptedAnswer": {"@type": "Answer", "text": "パソコンなら設定しましょう。iPhoneでは鍵はすでにデバイスのパスコードで守られたキーチェーンにあり、多くのアプリはさらにFace IDを要求できます。パスフレーズは2つ目の保護になりますが、使うたびに入力が必要です。"}}, {"@type": "Question", "name": "sshd_configを変えたらSSHの再起動が必要？", "acceptedAnswer": {"@type": "Answer", "text": "はい。sudo sshd -tでテストしてから、sudo systemctl restart ssh（Fedora、RHEL、Archではsshd）を実行します。既存のセッションは開いたままなので、間違いがあっても直せます。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/ssh-key-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/ssh-schluessel-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/clave-ssh-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/cle-ssh-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/ssh-key-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Serverlineのガイド</p>
+    <h1>iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>iPhoneでSSH鍵を使うには、SSHアプリの中で鍵ペアを生成し（迷ったらEd25519）、公開鍵をコピーしてサーバーの~/.ssh/authorized_keysに追記します。~/.sshの権限は700、ファイルは600にします。一度鍵でログインして動作を確かめたら、/etc/ssh/sshd_configでPasswordAuthentication noを設定し、誰もパスワードでログインできないようにします。</p><p>秘密鍵がiPhoneから出ることはありません。サーバーに送るのは公開鍵だけで、これは人に見られても問題ありません。このガイドでは、選ぶべき鍵の種類、Secure Enclave鍵とは何かとその制約、公開鍵をサーバーに置く3つの方法、正確な権限、締め出されずにパスワードログインを無効にする方法、そしてMacやLinuxで同じことをするssh-keygenコマンドを説明します。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a><p>ターミナル、tmux、サーバウィジェット</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#1ssh">1分でわかるSSH鍵の仕組み</a></li><li><a href="#iphone">iPhoneで作るべき鍵の種類は？</a></li><li><a href="#secure-enclave">Secure Enclave鍵とは？その制約</a></li><li><a href="#1-ssh">ステップ1：SSHアプリで鍵を生成する</a></li><li><a href="#s5">ステップ2：公開鍵をサーバーにコピーする</a></li><li><a href="#s6">方法A：今のパスワードログインで貼り付ける</a></li><li><a href="#b-ssh-copy-id">方法B：パソコンからssh-copy-id</a></li><li><a href="#c-cloud-init">方法C：事業者のコントロールパネルやcloud-init</a></li><li><a href="#sshauthorized-keys">~/.sshとauthorized_keysの正しい権限</a></li><li><a href="#s10">ステップ3：鍵でのログインを試す</a></li><li><a href="#s11">ステップ4：パスワードログインを無効にする</a></li><li><a href="#maclinuxssh-keygen">MacやLinuxのssh-keygenで同じことをする</a></li><li><a href="#s13">既存の鍵を読み込む方法も</a></li></ol></details>
+    <section id="1ssh"><h2>1分でわかるSSH鍵の仕組み</h2><p>SSH鍵はペアになっています。デバイスに残る秘密鍵と、接続したいすべてのサーバーに置く公開鍵です。接続すると、サーバーがチャレンジを送り、デバイスがそれに秘密鍵で署名し、サーバーはログイン先アカウントの~/.ssh/authorized_keysにある公開鍵で署名を検証します。秘密鍵そのものが送られることはありません。</p><p>だから鍵はパスワードより優れています。推測されるものも、フィッシングで盗まれるものもありません。あるデバイスから鍵が漏れても、ほかを変えずにサーバーから1行削除するだけで無効にできます。</p><div class="table-wrap"><table><thead><tr><th>要素</th><th>保存場所</th><th>共有してよい？</th></tr></thead><tbody><tr><td>秘密鍵</td><td>iPhoneのキーチェーンまたはSecure Enclave</td><td>絶対にだめ</td></tr><tr><td>公開鍵（<code>ssh-ed25519 AAAA... comment</code>）</td><td>サーバーの<code>~/.ssh/authorized_keys</code></td><td>はい、秘密ではありません</td></tr><tr><td>ホスト鍵のフィンガープリント</td><td>アプリの既知のホスト一覧</td><td>あなたではなくサーバーの確認に使う</td></tr></tbody></table></div></section><section id="iphone"><h2>iPhoneで作るべき鍵の種類は？</h2><p>特別な理由がなければEd25519を選びましょう。何年も前からOpenSSHで推奨されている標準で、鍵が短く、署名が速く、既知の弱点もありません。OpenSSH 6.5以降のサーバーならどれでも受け付け、現在使われているほぼすべてのLinuxディストリビューション、macOS、Raspberry Pi OSが該当します。</p><div class="table-wrap"><table><thead><tr><th>種類</th><th>公開鍵の先頭</th><th>使う場面</th></tr></thead><tbody><tr><td>Ed25519</td><td><code>ssh-ed25519</code></td><td>現在のどのサーバーでも標準の選択</td></tr><tr><td>ECDSA P-256</td><td><code>ecdsa-sha2-nistp256</code></td><td>Secure Enclave鍵を使いたい場合、またはポリシーでNIST曲線が求められる場合</td></tr><tr><td>RSA 4096</td><td><code>ssh-rsa</code>（rsa-sha2-256/512で署名）</td><td>ほかに対応していないとても古いサーバーや機器</td></tr></tbody></table></div></section><section id="secure-enclave"><h2>Secure Enclave鍵とは？その制約</h2><p>Secure Enclaveは、iPhoneとiPadに入っている独立したセキュリティチップです。その中で作られた鍵はデータに署名できますが、秘密鍵そのものは決して読み出せません。アプリにも、iOSにも、バックアップにアクセスできる攻撃者にも無理です。SSHにおいて、スマートフォンが提供できるもっとも強力な保護です。</p><p>ただし実際のトレードオフもあるので、頼る前に知っておきましょう。</p><ul><li>ECDSA P-256のみ：Secure EnclaveはNIST P-256曲線にしか対応していないため、鍵はecdsa-sha2-nistp256になります。Ed25519やRSAの鍵はSecure Enclaveに置けません。</li><li>1台のデバイスに固定：鍵は書き出しも、バックアップも、同期もできません。新しいiPhone、リセット、紛失のときは新しい鍵が必要です。</li><li>デバイスごとに1つの鍵：iPhone、iPad、MacでSSHを使うなら、それぞれに専用のSecure Enclave鍵を作り、それぞれの公開鍵をauthorized_keysに入れます。</li><li>別の入り口も残しておく：サーバーにはもう1つの鍵（たとえばパソコンの鍵）も登録しておけば、スマートフォンをなくしても締め出されません。</li></ul></section><section id="1-ssh"><h2>ステップ1：SSHアプリで鍵を生成する</h2><p>iOS向けのちゃんとしたSSHアプリには、どれも鍵の管理機能があります。手順はほとんど同じです。鍵のセクションを開いて新しい鍵を作り、Ed25519（またはSecure Enclave）を選び、iphone-juliaのような名前を付け、通常の鍵なら必要に応じてパスフレーズを設定します。アプリは秘密鍵をiOSのキーチェーンに保存し、コピーできる1行の公開鍵を表示します。</p><p><a class="app-mention" href="/ja/serverline/">Serverline</a>では、Ed25519、ECDSA、RSA鍵を生成または読み込むか、Secure Enclave鍵を作成できます。鍵はキーチェーンに保存され、Face IDで保護することもできます。鍵の機能は無料版にも含まれています。</p><p class="callout note"><strong>ヒント</strong>鍵のコメント（公開鍵の行の最後の部分）にデバイス名を入れておきましょう。あとでauthorized_keysを見たとき、デバイスをなくした場合にどの行を削除すればいいかがすぐわかります。</p></section><section id="s5"><h2>ステップ2：公開鍵をサーバーにコピーする</h2><p>公開鍵は、ログインするユーザーのホームフォルダにある~/.ssh/authorized_keysに1行として入っている必要があります。次の3つの方法から、状況に合うものを選んでください。</p></section><section id="s6"><h2>方法A：今のパスワードログインで貼り付ける</h2><p>まだパスワードでログインできるなら、iPhoneから接続して次のコマンドを実行し、引用符の間に公開鍵を貼り付けます。必要ならフォルダを作り、既存の鍵を上書きせずに追記し、SSHが求める権限を設定します。</p><pre><code>mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+echo &#x27;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... iphone-julia&#x27; &gt;&gt; ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys</code></pre></section><a class="guide-feature" href="/ja/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-ja-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-ja-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Serverlineならもっと簡単</b><small>ターミナル、tmux、サーバウィジェット</small><em>詳しく見る →</em></span></a><section id="b-ssh-copy-id"><h2>方法B：パソコンからssh-copy-id</h2><p>すでにログインできるMacやLinuxマシンがあるなら、公開鍵をそこに送り（AirDrop、メモ、自分宛てのメールなど）、ファイルとして保存します。ssh-copy-idはmacOSとほとんどのLinuxディストリビューションに入っています。ログインし、必要なら~/.sshを作り、鍵を追記し、権限を一度に整えてくれます。</p><pre><code># コピーした行を iphone.pub として保存してから：
+ssh-copy-id -f -i iphone.pub julia@203.0.113.10
+
+# Windowsにはssh-copy-idがないので、PowerShellで：
+type iphone.pub | ssh julia@203.0.113.10 &quot;mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh &amp;&amp; cat &gt;&gt; ~/.ssh/authorized_keys &amp;&amp; chmod 600 ~/.ssh/authorized_keys&quot;</code></pre><ul><li>-iで公開鍵のファイルを指定します。ssh-copy-idは通常、隣に対応する秘密鍵があるかを確認しますが、-fでその確認を省きます。秘密鍵はiPhoneに残っているので、ここでは-fが必要です。</li><li>ssh-copy-idは、ログインしたいユーザーとして実行するか、接続先の前にそのユーザー名を付けてください。</li></ul></section><section id="c-cloud-init"><h2>方法C：事業者のコントロールパネルやcloud-init</h2><p>ほとんどのVPS事業者（ConoHa VPS、さくらのVPS、AWS、DigitalOceanなど）では、サーバー作成時に公開鍵を貼り付けられます。鍵は最初の起動前に、rootまたは標準ユーザーのauthorized_keysに置かれます。Raspberry Piでは、Raspberry Pi Imagerで同じことができます。<a href="/ja/guides/raspberry-pi-ssh-iphone/">iPhoneからRaspberry PiにSSH</a>をご覧ください。</p></section><section id="sshauthorized-keys"><h2>~/.sshとauthorized_keysの正しい権限</h2><p>OpenSSHは、ファイルの権限が緩すぎると鍵を拒否します（StrictModes設定、標準で有効）。追加したばかりの鍵が無視され、サーバーがまだパスワードを求めてくる、いちばん多い原因です。</p><ul><li>sudoでファイルを作った場合、所有者がrootになっていることがあります。chownの行で直しましょう。</li><li>Fedora、RHELなどSELinuxが有効なシステムでは、ラベルが間違っていても鍵がブロックされます。restorecon -R ~/.sshでリセットできます。</li><li>鍵は1つにつき1行です。コピー＆ペーストで2行に分かれた鍵は使えません。</li></ul><div class="table-wrap"><table><thead><tr><th>パス</th><th>権限</th><th>コマンド</th></tr></thead><tbody><tr><td>ホームフォルダ（<code>~</code>）</td><td>グループやその他のユーザーが書き込めないこと</td><td><code>chmod go-w ~</code></td></tr><tr><td><code>~/.ssh</code></td><td>700（drwx------）</td><td><code>chmod 700 ~/.ssh</code></td></tr><tr><td><code>~/.ssh/authorized_keys</code></td><td>600（-rw-------）</td><td><code>chmod 600 ~/.ssh/authorized_keys</code></td></tr><tr><td>両方の所有者</td><td>ログインするユーザー</td><td><code>chown -R julia:julia ~/.ssh</code></td></tr></tbody></table></div></section><section id="s10"><h2>ステップ3：鍵でのログインを試す</h2><p>鍵を選んだ状態でiPhoneから接続します。サーバーのパスワードを聞かれずにシェルが表示されれば、鍵は機能しています。パスワードを求められたり、Permission denied (publickey)と表示されたりする場合は、鍵が受け付けられていません。上の権限と、<a href="/ja/guides/ssh-permission-denied-publickey/">Permission denied (publickey)の解決方法</a>のガイドを確認してください。</p><p>接続を試している間、サーバーで理由をリアルタイムに確認できます。</p><pre><code># Debian、Ubuntu、Raspberry Pi OS
+sudo journalctl -u ssh -f
+# Fedora、RHEL、Arch
+sudo journalctl -u sshd -f</code></pre></section><section id="s11"><h2>ステップ4：パスワードログインを無効にする</h2><p>鍵でのログインができたら、パスワードを無効にします。これでポート22にパスワードを試してくるボットには、推測するものがなくなります。</p><p>重要：作業中は今のSSHセッションを開いたままにし、別の新しい接続でテストしてください。何か問題があっても、開いているセッションで変更を元に戻せます。</p><pre><code>sudo nano /etc/ssh/sshd_config
+
+# 次の行を設定（先頭に # があれば削除）：
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+PermitRootLogin prohibit-password
+
+# 上書き設定を確認し、構文をテストしてから再起動
+grep -ri passwordauthentication /etc/ssh/sshd_config.d/
+sudo sshd -t
+sudo systemctl restart ssh      # Fedora/RHEL/Arch: sshd
+
+# 有効な値を確認
+sudo sshd -T | grep -i passwordauthentication</code></pre><ul><li>/etc/ssh/sshd_config.d/内のファイルが先に読み込まれ、各設定は最初の値が優先されます。Ubuntuのクラウドイメージでは、50-cloud-init.confにPasswordAuthentication yesが入っていることが多く、あなたの変更を黙って上書きします。そのファイルも編集しましょう。</li><li>KbdInteractiveAuthentication noで、もう一つのパスワード経路も閉じます。OpenSSH 8.7より前はChallengeResponseAuthenticationという名前で、古い名前も引き続き使えます。2要素認証コード（keyboard-interactive）でログインしている場合は有効のままにしてください。</li><li>sshd -tは設定が正しければ何も表示しません。何も表示されないときだけ再起動しましょう。</li></ul></section><section id="maclinuxssh-keygen"><h2>MacやLinuxのssh-keygenで同じことをする</h2><p>iPhoneのアプリがしていることをコマンドラインと比べたい場合や、予備の入り口としてパソコンで2つ目の鍵を作りたい場合は、次のOpenSSHコマンドを使います。</p><pre><code># コメント付きの新しいEd25519鍵
+ssh-keygen -t ed25519 -C &quot;laptop-julia&quot;
+
+# ECDSA P-256（Secure Enclaveと同じ曲線）
+ssh-keygen -t ecdsa -b 256 -C &quot;laptop-julia&quot;
+
+# RSAは古いシステム用のみ
+ssh-keygen -t rsa -b 4096 -C &quot;laptop-julia&quot;
+
+# 鍵のフィンガープリントを表示
+ssh-keygen -lf ~/.ssh/id_ed25519.pub
+
+# 秘密鍵から公開鍵を作り直す
+ssh-keygen -y -f ~/.ssh/id_ed25519
+
+# パスフレーズを追加・変更
+ssh-keygen -p -f ~/.ssh/id_ed25519</code></pre><div class="table-wrap"><table><thead><tr><th>オプション</th><th>意味</th></tr></thead><tbody><tr><td><code>-t</code></td><td>鍵の種類：<code>ed25519</code>、<code>ecdsa</code>、<code>rsa</code></td></tr><tr><td><code>-b</code></td><td>ビット数：ECDSAは256/384/521、RSAは3072か4096、Ed25519では無視</td></tr><tr><td><code>-C</code></td><td>公開鍵の行の最後に付くコメント</td></tr><tr><td><code>-f</code></td><td>鍵のファイル名</td></tr><tr><td><code>-l</code></td><td>フィンガープリントを表示</td></tr><tr><td><code>-y</code></td><td>秘密鍵から公開鍵を出力</td></tr><tr><td><code>-p</code></td><td>パスフレーズを変更</td></tr></tbody></table></div></section><section id="s13"><h2>既存の鍵を読み込む方法も</h2><p>パソコンの鍵をiPhoneに移すこともできます。多くのiOS向けSSHアプリは、クリップボードや「ファイル」アプリからOpenSSH形式（-----BEGIN OPENSSH PRIVATE KEY-----）の秘密鍵を読み込み、パスフレーズがあれば入力を求めます。これでも使えますが、デバイスごとに別の鍵を使うほうがすっきりします。1台だけ無効にしても、ほかに影響しないからです。Secure Enclave鍵は読み込むことができず、必ずデバイス上で作成されます。</p><p>鍵が使えるようになったら、パソコンの<a href="/ja/guides/ssh-config-file/">~/.ssh/configファイル</a>とアプリのホスト一覧で、ユーザー名やポートの入力を省けます。そのほかの設定は<a href="/ja/guides/ssh-on-iphone/">iPhoneでSSHのメインガイド</a>で説明しています。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a></h2>
+        <p>サーバをポケットに。本物のターミナル、接続が切れても続くtmux、SFTPエディタ、CPU・RAM・ディスクのウィジェット、そしてダウン時のアラート。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/serverline/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iOSでSSH鍵を生成するには？</summary><p>SSHアプリの鍵管理機能を使います。新しい鍵を作り、Ed25519（またはSecure Enclave鍵）を選び、名前を付けて公開鍵をコピーします。iOS自体にはssh-keygenがなく、アプリが鍵を生成して秘密鍵をキーチェーンに保存します。</p></details><details><summary>iPhoneでいちばんおすすめのSSH鍵の種類は？</summary><p>通常の鍵ならEd25519です。秘密鍵を絶対に取り出せないようにしたいならSecure Enclave鍵（ECDSA P-256）を選びましょう。ただしバックアップやほかのデバイスへの移動はできません。</p></details><details><summary>Secure Enclave鍵をEd25519にできますか？</summary><p>いいえ。Secure EnclaveはNIST P-256曲線にしか対応していないため、Secure EnclaveのSSH鍵は常にecdsa-sha2-nistp256です。現在のOpenSSHサーバーならどれでも受け付けます。</p></details><details><summary>SSH鍵をサーバーに追加するには？</summary><p>ログインするユーザーの~/.ssh/authorized_keysに公開鍵を1行として追記し、chmod 700 ~/.sshとchmod 600 ~/.ssh/authorized_keysを実行します。パソコンからなら、ssh-copy-id -i key.pub user@hostがすべてやってくれます。</p></details><details><summary>鍵を追加したのにサーバーがまだパスワードを求めるのはなぜ？</summary><p>多くの場合、権限が緩すぎる、ファイルの所有者がroot、鍵が改行入りで貼り付けられた、別のユーザーのホームフォルダに追加した、のいずれかです。サーバーのログ（journalctl -u ssh）に正確な理由が表示されます。</p></details><details><summary>公開鍵をメールやチャットで送っても安全ですか？</summary><p>はい。公開鍵ではログインできず、秘密鍵を割り出すこともできません。秘密鍵、つまりBEGIN OPENSSH PRIVATE KEYで始まるブロックは絶対に送らないでください。</p></details><details><summary>iPhoneをなくしたらどうなりますか？</summary><p>別のデバイスや事業者のコンソールを使って、すべてのサーバーのauthorized_keysからその鍵の行を削除します。だからこそ、各サーバーに別のデバイスの鍵をもう1つ登録しておくと安心です。</p></details><details><summary>iPhoneの鍵にパスフレーズを設定すべき？</summary><p>パソコンなら設定しましょう。iPhoneでは鍵はすでにデバイスのパスコードで守られたキーチェーンにあり、多くのアプリはさらにFace IDを要求できます。パスフレーズは2つ目の保護になりますが、使うたびに入力が必要です。</p></details><details><summary>sshd_configを変えたらSSHの再起動が必要？</summary><p>はい。sudo sshd -tでテストしてから、sudo systemctl restart ssh（Fedora、RHEL、Archではsshd）を実行します。既存のセッションは開いたままなので、間違いがあっても直せます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/serverline/">Serverline</a>
+    <p>ターミナル、tmux、サーバウィジェット</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/secure-ssh-server/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHサーバを安全にする方法：セキュリティ強化チェックリスト</h3>
+  <p>SSHサーバのセキュリティ強化チェックリスト。鍵認証のみ、rootログイン禁止、AllowUsers、ufw、fail2ban、自動更新を安全な順番で設定します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneやiPadからSSHで接続する方法</h3>
+  <p>iPhoneやiPadからSSH接続する方法。SSHクライアントを選び、ホスト・ユーザー・ポートを入力、ホスト鍵を確認し、鍵でログインしてtmuxでセッションを維持します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-permission-denied-publickey/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHの「Permission denied (publickey)」を解決する方法</h3>
+  <p>SSHの「Permission denied (publickey)」を解決。ユーザー名の間違い、authorized_keys、ファイル権限、違う鍵の提示、ssh -vでのデバッグ、sshd設定を順に確認します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-config-file/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH configファイルを解説：~/.ssh/configの書き方と例</h3>
+  <p>~/.ssh/configの仕組みを例で解説。Host、HostName、User、Port、IdentityFile、ProxyJump、ワイルドカード、完全なサンプルファイルとよくある間違い。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

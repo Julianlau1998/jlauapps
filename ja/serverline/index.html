@@ -84,7 +84,37 @@
   <section class="pro-offer"><article class="pro-card"><div class="pro-head"><span class="pro-badge">PRO</span><h3>無料版とPro</h3></div><p>無料版：サーバ3台まで、ターミナルの全機能、鍵、2要素認証ログイン、履歴。</p><p>Serverline Proでは、サーバ無制限、tmux再開、SFTPとエディタ、ウィジェットとアラート、ライブアクティビティ、踏み台ホスト、ポートフォワーディング、スニペット、全テーマ、iCloud同期が使えます。月額、または7日間の無料トライアル付きの年額プランから選べます。</p></article></section>
 
   <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Serverlineは無料ですか？</summary><p>はい。Serverlineは無料で、アカウントも不要です。無料版ではサーバ3台まで、ターミナルの全機能、SSH鍵、2要素認証ログイン、コマンド履歴が使えます。Serverline Pro（月額または年額、7日間の無料トライアル付き）では、サーバ無制限、tmux再開、SFTPとエディタ、ウィジェットとアラート、ライブアクティビティ、踏み台ホスト、ポートフォワーディング、スニペット、iCloud同期が加わります。</p></details><details><summary>アプリを切り替えてもSSHセッションは続きますか？</summary><p>iOSはバックグラウンドのアプリのネットワーク接続を切断します。Serverlineは自動で再接続し、tmuxを使えば実行中のコマンドの途中でも、中断したところからそのまま続けられます。長いコマンドはtmuxで動き続け、終了時に終了コードを通知します。</p></details><details><summary>どのSSH鍵に対応していますか？</summary><p>Ed25519、ECDSA、RSA鍵の作成とインポートに対応し、デバイスの外に出ることのないSecure Enclaveの鍵も作れます。パスワードと鍵はキーチェーンにのみ保存され、Face IDで保護することもできます。</p></details><details><summary>既存の~/.ssh/configは使えますか？</summary><p>はい。~/.ssh/configを読み込めるので、ホスト、ユーザ、ポート、踏み台ホストが数秒で設定できます。サーバはフォルダで整理でき、iCloudで同期することもできます。</p></details></div></section>
-  
+  <section class="guides-block"><h2>Serverlineのガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneやiPadからSSHで接続する方法</h3>
+  <p>iPhoneやiPadからSSH接続する方法。SSHクライアントを選び、ホスト・ユーザー・ポートを入力、ホスト鍵を確認し、鍵でログインしてtmuxでセッションを維持します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/best-ssh-client-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhone・iPadのおすすめSSHクライアントを比較</h3>
+  <p>iPhone・iPad向けSSHアプリを比較：Termius、Blink Shell、Prompt 3、ShellFish、WebSSH、Serverline、無料シェル。同期、mosh、SFTP、料金体系。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/termius-alternative/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhone、iPad、Mac向けTermiusの代替アプリ</h3>
+  <p>Termiusの代替を探している方へ。アカウント不要、iCloud同期、買い切り、無料のものまで、iPhone・iPad向けSSHアプリを比較します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-key-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする</h3>
+  <p>iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/tmux-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>tmuxチートシート：セッション、ウィンドウ、ペイン、ショートカット</h3>
+  <p>tmuxの主要なコマンドとショートカットを一覧に。セッション、ウィンドウ、ペイン、コピーモード、スクロール、簡単な~/.tmux.confまで、コピーできる表で。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/raspberry-pi-ssh-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneとiPadからRaspberry PiにSSH接続：手順を順番に</h3>
+  <p>iPhoneやiPadからRaspberry PiにSSH接続。SSHの有効化、PiのIPやraspberrypi.localの確認、鍵の使用、外出先から安全に接続する方法まで。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div><p class="more-all"><a class="more-link" href="/ja/guides/#serverline">すべてのガイド →</a></p></section>
 
   <section class="group more"><h2>その他のアプリ</h2><div class="grid"><a class="app-card has-peek" href="/ja/code-editor/" style="--accent:#fb6b3c">
   <div class="peek" aria-hidden="true"><div class="iphone"><picture><source srcset="/assets/apps/code-editor/card-ja-home.webp" type="image/webp"><img src="/assets/apps/code-editor/card-ja-home.jpg" alt="" loading="lazy" width="600" height="1304"></picture><span class="side"></span></div></div>

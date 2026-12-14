@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSHサーバのセキュリティ対策とfail2ban</title>
+<meta name="description" content="SSHサーバのセキュリティ強化チェックリスト。鍵認証のみ、rootログイン禁止、AllowUsers、ufw、fail2ban、自動更新を安全な順番で設定します。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/secure-ssh-server/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/secure-ssh-server/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-server-absichern/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/proteger-servidor-ssh/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/securiser-serveur-ssh/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/secure-ssh-server/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/secure-ssh-server/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="SSHサーバのセキュリティ対策とfail2ban">
+<meta property="og:description" content="SSHサーバのセキュリティ強化チェックリスト。鍵認証のみ、rootログイン禁止、AllowUsers、ufw、fail2ban、自動更新を安全な順番で設定します。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/secure-ssh-server/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-secure-ssh-server.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SSHサーバを安全にする方法：セキュリティ強化チェックリスト", "description": "SSHサーバのセキュリティ強化チェックリスト。鍵認証のみ、rootログイン禁止、AllowUsers、ufw、fail2ban、自動更新を安全な順番で設定します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/ja/guides/secure-ssh-server/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/ja/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "SSHサーバを安全にする方法：セキュリティ強化チェックリスト", "item": "https://jlauapps.com/ja/guides/secure-ssh-server/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SSHサーバを安全にするにはどうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "鍵認証だけを許可し（PasswordAuthentication no）、rootログインを無効にし（PermitRootLogin no）、AllowUsersでユーザーを限定し、ファイアウォールでSSHポートだけを許可し、fail2banを動かし、セキュリティ更新の自動化を有効にします。変更のたびにsudo sshd -tで確認し、テスト中は2つ目のセッションを開いたままにしてください。"}}, {"@type": "Question", "name": "SSHのセキュリティ強化（ハードニング）とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "SSHサーバのデフォルト設定を変えて、通用する攻撃を減らすことです。パスワードなし、rootログインなし、許可するユーザーと機能を最小限にし、さらにファイアウォール、fail2ban、更新で周りを固めます。"}}, {"@type": "Question", "name": "パスワードログインをオフにしても、fail2banは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ボットは鍵を推測できないので、必須ではなくなります。それでもfail2banはログを読みやすく保ち、スキャナーを早めにブロックし、あとから追加するほかのサービスも守ります。小さなサーバならほとんど負担はありません。"}}, {"@type": "Question", "name": "Debian 12でfail2banのsshd jailが起動しないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "Debian 12以降はSSHのログをsystemdのジャーナルに記録し、rsyslogを入れない限り /var/log/auth.log がありません。/etc/fail2ban/jail.local の[sshd]セクションに backend = systemd を設定し、fail2banを再起動してください。"}}, {"@type": "Question", "name": "PasswordAuthentication noにしたのに、パスワードでログインできます。なぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "別のファイルが先に設定しています。sshdは最初に読んだ値を使い、50-cloud-init.confなど /etc/ssh/sshd_config.d/ 内のファイルはメインファイルの残りより先に読まれます。sudo sshd -T | grep passwordauthentication を実行し、設定を00-hardening.confのようなファイルに書いてください。"}}, {"@type": "Question", "name": "SSHのポートを22から変えるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "任意です。ポートを変えるとログに残るボットの行は減りますが、本当の防御にはなりません。鍵認証のみのほうがはるかに重要です。変える場合は、先にすべてのファイアウォールで新しいポートを許可し、セッションを閉じる前にテストしてください。"}}, {"@type": "Question", "name": "sshdを再起動すると、今のSSHセッションは切れますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。SSHサービスをリロードまたは再起動しても既存のセッションは開いたままで、新しい設定が使われるのは新しいログインだけです。だからこそ、最初の接続を開いたまま2つ目の接続でテストします。"}}, {"@type": "Question", "name": "fail2banで自分のIPのブロックを解除するには？", "acceptedAnswer": {"@type": "Answer", "text": "別のネットワークから、または事業者のコンソールからログインし、sudo fail2ban-client set sshd unbanip 自分のIP を実行します。同じことが起きないよう、jail.localのignoreipに自分のIPを追加しておきましょう。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/secure-ssh-server/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/ssh-server-absichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/proteger-servidor-ssh/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/securiser-serveur-ssh/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/secure-ssh-server/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Serverlineのガイド</p>
+    <h1>SSHサーバを安全にする方法：セキュリティ強化チェックリスト</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>SSHサーバを安全にするには、鍵認証だけを許可し（PasswordAuthentication no）、rootログインを禁止し（PermitRootLogin no）、SSHを使うユーザーを限定し（AllowUsers）、ufwなどのファイアウォールでSSHポートだけを開け、fail2banでログイン失敗を繰り返すIPをブロックし、セキュリティ更新を自動でインストールします。この6つで、SSHへの現実的な攻撃はほぼすべて防げます。それ以外は微調整です。</p><p>このチェックリストでは、各ステップを安全な順番で進め、sshd_configの設定値と確認用のコマンドを紹介します。いちばん大切なルールを最初に書いておきます。リロードの前には必ず2つ目のセッションを開いたままにし、sshd -tを実行すること。そうすれば、タイプミスで自分のサーバから締め出されることはありません。最後に、そのままコピーできる設定ファイル一式と、よく見かけるけれど省略してよいテクニックの一覧もあります。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a><p>ターミナル、tmux、サーバウィジェット</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#ssh">SSHセキュリティ強化チェックリストの一覧</a></li><li><a href="#s2">変更の前に：締め出されないための準備</a></li><li><a href="#sshd-config-d">設定を書く場所：sshd_config.dと「最初の値が優先」</a></li><li><a href="#1-ssh">ステップ1：SSH鍵でのログインだけを許可する</a></li><li><a href="#2-sshroot">ステップ2：SSHでのrootログインを無効にする</a></li><li><a href="#3-ssh">ステップ3：SSHが必要なユーザーだけを許可する</a></li><li><a href="#s7">ステップ4：攻撃対象を減らす</a></li><li><a href="#sshd-tsshd-treload">反映と確認：sshd -t、sshd -T、reload</a></li><li><a href="#5-ufw">ステップ5：ufwでファイアウォールを設定する</a></li><li><a href="#6-sshfail2ban">ステップ6：SSH用にfail2banを導入する</a></li><li><a href="#fail2ban">よく使うfail2banのコマンド</a></li><li><a href="#s12">ステップ7：セキュリティ更新を自動でインストールする</a></li><li><a href="#8-2">ステップ8（任意）：2要素認証</a></li><li><a href="#ssh-audit">結果を確認する：ログとssh-audit</a></li><li><a href="#s15">気にしなくてよいこと</a></li><li><a href="#s16">コピーして使える設定ファイル一式</a></li><li><a href="#iphoneipadmac">強化したサーバをiPhone、iPad、Macから管理する</a></li></ol></details>
+    <section id="ssh"><h2>SSHセキュリティ強化チェックリストの一覧</h2><div class="table-wrap"><table><thead><tr><th>ステップ</th><th>設定またはコマンド</th><th>防げること</th></tr></thead><tbody><tr><td>1. 鍵認証のみ</td><td><code>PasswordAuthentication no</code></td><td>パスワードの総当たり、使い回しや漏えいしたパスワード</td></tr><tr><td>2. rootログイン禁止</td><td><code>PermitRootLogin no</code></td><td>どのサーバにも必ずあるユーザー名への攻撃</td></tr><tr><td>3. 許可リスト</td><td><code>AllowUsers deploy</code></td><td>忘れられたアカウントやサービス用アカウントからのログイン</td></tr><tr><td>4. 攻撃対象を減らす</td><td><code>MaxAuthTries 3</code>, <code>X11Forwarding no</code></td><td>長時間の総当たり、使っていない機能</td></tr><tr><td>5. ファイアウォール</td><td><code>ufw allow OpenSSH</code>, <code>ufw enable</code></td><td>ほかのすべてのポートへのアクセス</td></tr><tr><td>6. fail2ban</td><td><code>[sshd] enabled = true</code></td><td>ログの雑音と、同じIPからの繰り返しの試行</td></tr><tr><td>7. 更新</td><td><code>unattended-upgrades</code></td><td>OpenSSHとシステムの既知の脆弱性</td></tr><tr><td>8. 任意：2要素認証</td><td><code>AuthenticationMethods publickey,keyboard-interactive</code></td><td>鍵を盗まれただけではログインできない</td></tr></tbody></table></div></section><section id="s2"><h2>変更の前に：締め出されないための準備</h2><p>sshd_configのミスひとつで、サーバにアクセスできなくなることがあります。安全に作業するための習慣は4つです。今のセッションは開いたままにして予備のセッションをもう1つ開く、変更のたびにsshd -tでファイルを確認する、再起動ではなくreloadで反映する、古いセッションを閉じる前に新しい接続でテストする。sshdをリロードまたは再起動しても、すでに開いているセッションは切れません。新しい設定が間違っていても、予備のセッションはそのまま使えます。</p><p>重要：始める前に、SSHを使わずにサーバに入る方法を確認しておきましょう。ほとんどの事業者にはWebコンソールやレスキューシステムがあります（Hetzner、DigitalOcean、AWS EC2シリアルコンソール、Oracle CloudのConsole Connectionなど）。Raspberry Piや自宅サーバなら、キーボードとディスプレイです。</p><pre><code># 1. このセッションは開いたまま、2つ目のセッションを開いてそちらもログインしておく
+# 2. 変更のたびに構文をチェック
+sudo sshd -t &amp;&amp; echo OK
+# 3. 既存のセッションを切らずに反映
+sudo systemctl reload ssh      # Debian, Ubuntu
+sudo systemctl reload sshd     # Fedora, RHEL, Rocky, Alma, Arch
+# 4. 古いセッションを閉じる前に、新しい接続でテスト
+ssh deploy@203.0.113.10</code></pre></section><section id="sshd-config-d"><h2>設定を書く場所：sshd_config.dと「最初の値が優先」</h2><p>Debian、Ubuntu、Fedora、RHELでは、/etc/ssh/sshd_configの先頭に Include /etc/ssh/sshd_config.d/*.conf があります。sshdはほとんどのオプションで最初に読んだ値を使うので、sshd_config.dの中のファイルが、メインファイルの後ろのほうにある設定より優先されます。メインファイルでPasswordAuthenticationを変えても効かないことがあるのはこのためです。クラウドのイメージには、PasswordAuthentication yes を含む /etc/ssh/sshd_config.d/50-cloud-init.conf が入っていることがよくあります。</p><p>きれいな方法は、ほかのどのファイルよりも先に並ぶ自分用のファイル、たとえば00-hardening.confを作ることです。最初に読み込まれ、パッケージの更新でも消えず、変更を1か所にまとめられます。実際にどの値が使われているかは sshd -T で確認できます。</p><pre><code># どんなドロップインファイルがあり、何を設定しているか
+ls /etc/ssh/sshd_config.d/
+grep -r . /etc/ssh/sshd_config.d/
+
+# メインファイルの先頭にIncludeの行があるか
+grep -n Include /etc/ssh/sshd_config
+
+# 最初に読み込まれる自分用のファイルを作成
+sudo nano /etc/ssh/sshd_config.d/00-hardening.conf</code></pre></section><section id="1-ssh"><h2>ステップ1：SSH鍵でのログインだけを許可する</h2><p>パスワードは推測され、使い回され、漏えいします。SSH鍵は推測できないので、パスワードログインを無効にすれば、一日中インターネットをスキャンしているボットの主な標的がなくなります。まず鍵でのログインが動くことを確かめましょう。新しいウインドウで鍵を使ってログインし、それができてからパスワードを無効にします。鍵でのログインに失敗する場合は、<a href="/ja/guides/ssh-permission-denied-publickey/">Permission denied (publickey)</a> のガイドで原因をひとつずつ確認できます。</p><p>KbdInteractiveAuthentication no も重要です。UsePAM yes の場合、keyboard-interactive がPAM経由でパスワードを尋ねることがあり、パスワードでログインする2つ目の経路になってしまいます。有効のままにするのは、2要素認証を追加する場合だけです（ステップ8）。</p><pre><code># /etc/ssh/sshd_config.d/00-hardening.conf
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no</code></pre></section><section id="2-sshroot"><h2>ステップ2：SSHでのrootログインを無効にする</h2><p>どのLinuxサーバにもrootというユーザーがいるので、ボットはまずrootを試します。通常のユーザーでログインし、sudoを使いましょう。OpenSSHのデフォルトは PermitRootLogin prohibit-password で、鍵を使えばrootでもログインできます。PermitRootLogin no にすればそれも閉じられ、管理作業はすべて個人のユーザー名でログに残ります。</p><p>多くのVPSでは、最初はrootしかありません。設定を変える前に自分のユーザーを作り、鍵をコピーして、2つ目のウインドウでログインとsudoをテストしてください。</p><pre><code># サーバ上でrootとして：sudo権限を持つユーザーを作成
+adduser deploy
+usermod -aG sudo deploy        # Debian, Ubuntu
+# usermod -aG wheel deploy     # Fedora, RHEL, Rocky, Alma
+
+# rootと同じSSH鍵を新しいユーザーにも設定
+mkdir -p /home/deploy/.ssh
+cp /root/.ssh/authorized_keys /home/deploy/.ssh/
+chown -R deploy:deploy /home/deploy/.ssh
+chmod 700 /home/deploy/.ssh
+chmod 600 /home/deploy/.ssh/authorized_keys
+
+# 新しいウインドウでテスト：ログインとsudoの両方が動くこと
+ssh deploy@203.0.113.10
+sudo whoami                    # 出力: root</code></pre></section><section id="3-ssh"><h2>ステップ3：SSHが必要なユーザーだけを許可する</h2><p>AllowUsersを使うと、SSHが許可リスト方式になります。リストにあるユーザーだけがログインでき、それ以外は有効な鍵を持っていても拒否されます。忘れていたサービス用アカウントや古いユーザーからの侵入を防げます。user@198.51.100.0/24 のように書くと、そのユーザーを特定のネットワークからだけ許可できます。AllowGroupsはグループ名で同じことをするもので、複数の管理者でサーバを共有する場合に便利です。</p><p>重要：自分のユーザーをリストに入れてください。AllowUsersを設定して自分を入れ忘れると、次のログインに失敗します。新しいログインをテストするまで、予備のセッションは開いたままにしておきましょう。</p><pre><code># このユーザーだけがSSHでログイン可能
+AllowUsers deploy anna
+
+# deployはオフィスのネットワークからのみ、annaはどこからでも
+AllowUsers deploy@198.51.100.0/24 anna
+
+# グループで指定する場合： sudo usermod -aG sshusers anna でユーザーを追加
+AllowGroups sshusers</code></pre></section><section id="s7"><h2>ステップ4：攻撃対象を減らす</h2><p>ここの設定は小さな改善です。使わない機能はオフにし、使う機能は残します。データベースや管理画面にSSHトンネルを使っているなら、AllowTcpForwardingは有効のままにしておきましょう。</p><div class="table-wrap"><table><thead><tr><th>オプション</th><th>デフォルト</th><th>おすすめ</th><th>メモ</th></tr></thead><tbody><tr><td><code>MaxAuthTries</code></td><td>6</td><td>3</td><td>低すぎると、エージェントに鍵が多い場合に「Too many authentication failures」になります</td></tr><tr><td><code>LoginGraceTime</code></td><td>120</td><td>30</td><td>ログインを完了するまでの秒数</td></tr><tr><td><code>X11Forwarding</code></td><td>no（Debian/Ubuntuではyes）</td><td>no</td><td>SSH越しにGUIアプリを使う場合だけ必要</td></tr><tr><td><code>AllowAgentForwarding</code></td><td>yes</td><td>no</td><td>意図してssh -Aを使う場合を除く</td></tr><tr><td><code>AllowTcpForwarding</code></td><td>yes</td><td>noまたはそのまま</td><td>SSHトンネルとポートフォワーディングに必要</td></tr><tr><td><code>PermitEmptyPasswords</code></td><td>no</td><td>no</td><td>絶対に変えないでください</td></tr><tr><td><code>DisableForwarding</code></td><td>no</td><td>制限したいユーザーにはyes</td><td>すべての転送をまとめて無効にします</td></tr></tbody></table></div></section><section id="sshd-tsshd-treload"><h2>反映と確認：sshd -t、sshd -T、reload</h2><p>sshd -tは構文をチェックするだけです。sshd -Tは、すべてのIncludeファイルとデフォルト値を反映した実際の設定を表示します。「パスワードログインは本当にオフになっている？」に確実に答えられるのはこれだけです。そのあとリロードして外からテストします。パスワードでの試行が Permission denied (publickey) で終われば成功です。</p><pre><code># 1. 構文チェック（何も出力されなければOK）
+sudo sshd -t
+
+# 2. Includeファイルをすべて反映した、sshdが実際に使う設定
+sudo sshd -T | grep -iE &#x27;^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|allowusers|allowgroups|maxauthtries|x11forwarding)&#x27;
+
+# 3. 反映
+sudo systemctl reload ssh      # Debian, Ubuntu（ほかのディストリビューションではsshd）
+
+# 4. 手元のパソコンから：パスワードログインが拒否されること
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password deploy@203.0.113.10
+# 期待される結果: deploy@203.0.113.10: Permission denied (publickey).</code></pre></section><a class="guide-feature" href="/ja/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-ja-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-ja-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Serverlineならもっと簡単</b><small>ターミナル、tmux、サーバウィジェット</small><em>詳しく見る →</em></span></a><section id="5-ufw"><h2>ステップ5：ufwでファイアウォールを設定する</h2><p>ファイアウォールは、開けたいポートだけに外から届くようにします。DebianとUbuntuではufwがいちばん簡単です。先にSSHを許可してから、ファイアウォールを有効にしてください。SSH経由で有効にするとufwは警告を出します。ルールが足りないと接続が切れてしまうからです。</p><p>ufw limit は、30秒以内に6回以上接続してきたIPをブロックします。fail2banの手軽な代わりになりますが、スクリプトなどで短時間に多くのセッションを開くと自分も引っかかります。</p><p>メモ：クラウドサーバには、事業者の管理画面にもう1つファイアウォールがあることがよくあります（AWSのセキュリティグループ、Hetzner Cloud Firewall、Oracleのセキュリティリストなど）。両方でポート22を許可する必要があります。ファイアウォールを変更してSSHがつながらなくなったら、<a href="/ja/guides/ssh-connection-refused/">Connection refusedとタイムアウト</a>のガイドを参考にしてください。</p><pre><code>sudo apt install ufw
+sudo ufw app list              # 「OpenSSH」というプロファイルが表示される
+
+# ファイアウォールを有効にする前にSSHを許可
+sudo ufw allow OpenSSH         # または: sudo ufw allow 22/tcp
+# 代わりに任意で：30秒に6回以上接続したIPをブロック
+# sudo ufw limit OpenSSH
+
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw enable
+sudo ufw status verbose</code></pre></section><section id="6-sshfail2ban"><h2>ステップ6：SSH用にfail2banを導入する</h2><p>fail2banはSSHのログを読み、失敗の多いIPアドレスをブロックします。デフォルトでは、10分以内に5回失敗すると10分間ブロックされます。鍵認証のみにしていればボットはどうせ入れませんが、fail2banがあればログが読みやすくなり、しつこく試す相手の動きを遅らせられます。設定は /etc/fail2ban/jail.local に書き、jail.confは編集しないでください。</p><p>Debian 12以降はデフォルトで /var/log/auth.log を書き出さないため、sshdのjailが「Have not found any log file for sshd jail」で起動しません。backend = systemd にすると、fail2banは代わりにsystemdのジャーナルを読みます。何度かタイプミスしても締め出されないよう、自分のIPをignoreipに追加しておきましょう。</p><pre><code>sudo apt install fail2ban
+
+# /etc/fail2ban/jail.local（jail.confは更新で上書きされるので編集しない）
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+# 繰り返す相手はより長くブロック
+bantime.increment = true
+bantime.maxtime   = 1w
+# 自分は絶対にブロックしない（自宅やオフィスのIP）
+ignoreip = 127.0.0.1/8 ::1 198.51.100.7
+
+[sshd]
+enabled = true
+# Debian 12以降は/var/log/auth.logではなくジャーナルに記録
+backend = systemd</code></pre></section><section id="fail2ban"><h2>よく使うfail2banのコマンド</h2><pre><code>sudo systemctl enable --now fail2ban
+sudo systemctl restart fail2ban          # jail.localを変更したあと
+
+sudo fail2ban-client status sshd         # 失敗した試行とブロック中のIP
+sudo fail2ban-client set sshd unbanip 198.51.100.7
+sudo journalctl -u fail2ban -n 50        # 起動時のエラー</code></pre></section><section id="s12"><h2>ステップ7：セキュリティ更新を自動でインストールする</h2><p>侵入のほとんどは、すでに修正が出ている既知の脆弱性を突いたものです。unattended-upgradesは毎日セキュリティ更新をインストールします。Ubuntu Serverでは最初から有効で、Debianでは2つのコマンドで有効にできます。カーネルやOpenSSLなど、再起動しないと反映されない更新もあるので、ときどき再起動が必要かどうか確認しましょう。</p><pre><code># Debian（Ubuntu Serverではインストール済みで有効）
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+
+# 動いているか確認
+systemctl status unattended-upgrades
+sudo unattended-upgrade --dry-run --debug | tail
+
+# Ubuntu：更新後に再起動が必要か
+ls /var/run/reboot-required 2&gt;/dev/null &amp;&amp; echo &quot;reboot needed&quot;</code></pre></section><section id="8-2"><h2>ステップ8（任意）：2要素認証</h2><p>AuthenticationMethods publickey,keyboard-interactive を設定すると、sshdは鍵のあとに認証アプリのワンタイムコードを求めます。ノートパソコンを盗まれたり鍵をコピーされたりしても、それだけではログインできません。複数の人がアクセスできるサーバや、機密データを扱うサーバなら設定する価値があります。締め出されずに設定する方法は、<a href="/ja/guides/ssh-two-factor-authentication/">SSHの2要素認証</a>のガイドで説明しています。</p></section><section id="ssh-audit"><h2>結果を確認する：ログとssh-audit</h2><p>ボットが正しいところで失敗しているかは、ログでわかります。鍵認証のみなら、Connection closed by authenticating user や Invalid user のような行は出ますが、パスワードの失敗はもう出ません。ssh-audit（DebianとUbuntuではパッケージ名ssh-audit）は外からサーバを調べ、弱いアルゴリズムがあれば一覧にします。最近のOpenSSHは安全なデフォルトを使っているので、たいてい直すところは見つかりません。</p><pre><code># 今日のログイン失敗（ユニット名はDebian/Ubuntuでは「ssh」、それ以外では「sshd」）
+sudo journalctl -u ssh --since today | grep -iE &#x27;failed|invalid user&#x27;
+
+# 成功したログイン
+sudo journalctl -u ssh --since today | grep Accepted
+
+# 手元のパソコンから、サーバのアルゴリズムと設定を監査
+ssh-audit 203.0.113.10</code></pre></section><section id="s15"><h2>気にしなくてよいこと</h2><ul><li>SSHポートの変更：ログの雑音は減りますが、防御にはなりません。ポートスキャナーなら数秒で見つけます。変更する場合は、先にすべてのファイアウォールで新しいポートを開けてください。Ubuntu 22.10以降ではsshdがssh.socket経由で起動するため、Portを変えたら sudo systemctl daemon-reload と sudo systemctl restart ssh.socket も必要です。</li><li>Ciphers、MACs、KexAlgorithmsの独自リスト：OpenSSHのデフォルトは最新です。古いブログ記事からコピーしたリストは、良いアルゴリズムを外したり、古いクライアントを使えなくしたりしがちです。</li><li>ポートノッキングや国単位のブロック：手間がかかるわりに、鍵認証のみならほとんど効果は増えません。</li><li>非常に長いブロック時間や永久ブロック：ボットはIPを次々に変えます。bantime.incrementを付けて1時間で十分です。</li><li>OpenSSH 9.8以降（Debian 13、最近のFedora）にはPerSourcePenaltiesが組み込まれていて、失敗を繰り返すアドレスを遅くします。それでもfail2banは役に立ちますが、優先度は下がります。</li></ul></section><section id="s16"><h2>コピーして使える設定ファイル一式</h2><p>AllowUsersを自分のユーザー名に合わせて保存し、sudo sshd -tを実行してリロードしたら、古いセッションを開いたまま新しいウインドウでテストしてください。</p><pre><code># /etc/ssh/sshd_config.d/00-hardening.conf
+# 確認: sudo sshd -t &amp;&amp; sudo sshd -T
+
+# ログイン：鍵のみ、rootは不可
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+
+# ログインできるユーザー
+AllowUsers deploy anna
+
+# 総当たりや放置された接続の機会を減らす
+MaxAuthTries 3
+LoginGraceTime 30
+
+# 使わない機能はオフ
+X11Forwarding no
+AllowAgentForwarding no
+# AllowTcpForwarding no      # SSHトンネルを一切使わない場合のみ</code></pre></section><section id="iphoneipadmac"><h2>強化したサーバをiPhone、iPad、Macから管理する</h2><p>鍵認証のみや2要素認証は、スマートフォンでも同じように使えます。iPhone、iPad、Mac向けの<a class="app-mention" href="/ja/serverline/">Serverline</a>: SSHクライアント&amp;SFTPは、Ed25519、ECDSA、RSA鍵を生成でき、デバイスの外に決して出ないSecure Enclaveに鍵を保管することもできます。2要素認証ログイン（keyboard-interactive）は無料版で使え、サーバのホスト鍵が変わったときははっきり警告します。パスワードを無効にする前にサーバへ鍵を登録する方法は、<a href="/ja/guides/ssh-key-iphone/">iPhoneでのSSH鍵</a>のガイドで紹介しています。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a></h2>
+        <p>サーバをポケットに。本物のターミナル、接続が切れても続くtmux、SFTPエディタ、CPU・RAM・ディスクのウィジェット、そしてダウン時のアラート。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/serverline/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>SSHサーバを安全にするにはどうすればいいですか？</summary><p>鍵認証だけを許可し（PasswordAuthentication no）、rootログインを無効にし（PermitRootLogin no）、AllowUsersでユーザーを限定し、ファイアウォールでSSHポートだけを許可し、fail2banを動かし、セキュリティ更新の自動化を有効にします。変更のたびにsudo sshd -tで確認し、テスト中は2つ目のセッションを開いたままにしてください。</p></details><details><summary>SSHのセキュリティ強化（ハードニング）とは何ですか？</summary><p>SSHサーバのデフォルト設定を変えて、通用する攻撃を減らすことです。パスワードなし、rootログインなし、許可するユーザーと機能を最小限にし、さらにファイアウォール、fail2ban、更新で周りを固めます。</p></details><details><summary>パスワードログインをオフにしても、fail2banは必要ですか？</summary><p>ボットは鍵を推測できないので、必須ではなくなります。それでもfail2banはログを読みやすく保ち、スキャナーを早めにブロックし、あとから追加するほかのサービスも守ります。小さなサーバならほとんど負担はありません。</p></details><details><summary>Debian 12でfail2banのsshd jailが起動しないのはなぜですか？</summary><p>Debian 12以降はSSHのログをsystemdのジャーナルに記録し、rsyslogを入れない限り /var/log/auth.log がありません。/etc/fail2ban/jail.local の[sshd]セクションに backend = systemd を設定し、fail2banを再起動してください。</p></details><details><summary>PasswordAuthentication noにしたのに、パスワードでログインできます。なぜですか？</summary><p>別のファイルが先に設定しています。sshdは最初に読んだ値を使い、50-cloud-init.confなど /etc/ssh/sshd_config.d/ 内のファイルはメインファイルの残りより先に読まれます。sudo sshd -T | grep passwordauthentication を実行し、設定を00-hardening.confのようなファイルに書いてください。</p></details><details><summary>SSHのポートを22から変えるべきですか？</summary><p>任意です。ポートを変えるとログに残るボットの行は減りますが、本当の防御にはなりません。鍵認証のみのほうがはるかに重要です。変える場合は、先にすべてのファイアウォールで新しいポートを許可し、セッションを閉じる前にテストしてください。</p></details><details><summary>sshdを再起動すると、今のSSHセッションは切れますか？</summary><p>いいえ。SSHサービスをリロードまたは再起動しても既存のセッションは開いたままで、新しい設定が使われるのは新しいログインだけです。だからこそ、最初の接続を開いたまま2つ目の接続でテストします。</p></details><details><summary>fail2banで自分のIPのブロックを解除するには？</summary><p>別のネットワークから、または事業者のコンソールからログインし、sudo fail2ban-client set sshd unbanip 自分のIP を実行します。同じことが起きないよう、jail.localのignoreipに自分のIPを追加しておきましょう。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/serverline/">Serverline</a>
+    <p>ターミナル、tmux、サーバウィジェット</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/ssh-two-factor-authentication/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Google Authenticator（TOTP）でSSHに2要素認証を設定する方法</h3>
+  <p>Google AuthenticatorでSSHの2要素認証を設定。libpam-google-authenticator、PAM、AuthenticationMethods、テストと復旧方法を解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-permission-denied-publickey/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHの「Permission denied (publickey)」を解決する方法</h3>
+  <p>SSHの「Permission denied (publickey)」を解決。ユーザー名の間違い、authorized_keys、ファイル権限、違う鍵の提示、ssh -vでのデバッグ、sshd設定を順に確認します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-key-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする</h3>
+  <p>iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneやiPadからSSHで接続する方法</h3>
+  <p>iPhoneやiPadからSSH接続する方法。SSHクライアントを選び、ホスト・ユーザー・ポートを入力、ホスト鍵を確認し、鍵でログインしてtmuxでセッションを維持します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

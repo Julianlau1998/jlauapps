@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SSH切断後もコマンドを実行し続ける5つの方法</title>
+<meta name="description" content="SSHからログアウトしてもコマンドを動かし続ける方法。tmux、screen、nohup、disown、systemd-runを比較し、Linuxサーバ用のコマンドを紹介します。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/run-command-after-logout/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/run-command-after-logout/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/befehl-nach-logout-weiterlaufen/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/mantener-proceso-tras-desconexion-ssh/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/garder-commande-active-apres-deconnexion-ssh/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/run-command-after-logout/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/run-command-after-logout/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="SSH切断後もコマンドを実行し続ける5つの方法">
+<meta property="og:description" content="SSHからログアウトしてもコマンドを動かし続ける方法。tmux、screen、nohup、disown、systemd-runを比較し、Linuxサーバ用のコマンドを紹介します。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/run-command-after-logout/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-run-command-after-logout.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SSHが切断されてもコマンドを実行し続ける方法", "description": "SSHからログアウトしてもコマンドを動かし続ける方法。tmux、screen、nohup、disown、systemd-runを比較し、Linuxサーバ用のコマンドを紹介します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/ja/guides/run-command-after-logout/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/ja/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "SSHが切断されてもコマンドを実行し続ける方法", "item": "https://jlauapps.com/ja/guides/run-command-after-logout/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SSH切断後もプロセスを動かし続けるには？", "acceptedAnswer": {"@type": "Answer", "text": "tmuxかscreenの中で実行します。tmux new -s jobでセッションを始め、コマンドを実行し、Ctrl-b dでデタッチしてログアウトします。あとでtmux attach -t jobで再アタッチできます。ログファイルだけあればよいなら、nohup cmd > log 2>&1 &で起動する方法もあります。"}}, {"@type": "Question", "name": "Linuxでコマンドをバックグラウンドで実行するには？", "acceptedAnswer": {"@type": "Answer", "text": "コマンドの後ろに&を付けます。例：./script.sh &。プロンプトは戻ってきますが、SSH接続が切れるとジョブも終了します。ログアウト後も動かし続けるには、nohupと組み合わせる（nohup ./script.sh > script.log 2>&1 &）か、tmuxを使います。"}}, {"@type": "Question", "name": "「nohup: ignoring input and appending output to 'nohup.out'」とはどういう意味？", "acceptedAnswer": {"@type": "Answer", "text": "エラーではなく、お知らせのメッセージです。出力をリダイレクトしなかったので、コマンドの出力が現在のディレクトリのnohup.outに書き込まれることをnohupが伝えています。nohup cmd > mylog.log 2>&1 &とすれば、ファイルを指定でき、メッセージも出なくなります。"}}, {"@type": "Question", "name": "tmuxとnohupはどちらがよい？", "acceptedAnswer": {"@type": "Answer", "text": "対話的な作業や長い作業ならtmuxです。再アタッチしてライブの出力を見たり、プログラムに入力したりできます。最後まで実行してログを書くだけのスクリプトならnohupのほうが簡単ですが、あとでそのプロセスに戻ることはできません。"}}, {"@type": "Question", "name": "すでに起動したコマンドを動かし続けるには？", "acceptedAnswer": {"@type": "Answer", "text": "Ctrl-Zで一時停止し、bgと入力してバックグラウンドで再開し、disown -h %1でログアウト時にシェルがSIGHUPを送らないようにします。書き込み先の端末がなくなるので、出力の少ないコマンドに最も向いています。"}}, {"@type": "Question", "name": "nohupのジョブがまだ動いているか確認するには？", "acceptedAnswer": {"@type": "Answer", "text": "コマンド名の一部を指定してpgrep -afを使うか、起動直後にecho $!で表示されたプロセスIDをps -pで確認します。ログファイルにtail -fを使えば進み具合がわかります。"}}, {"@type": "Question", "name": "tmuxのセッションはサーバの再起動後も残りますか？", "acceptedAnswer": {"@type": "Answer", "text": "残りません。tmuxのセッションはメモリ上にあり、サーバが再起動すると終了します。再起動後も動かす必要があるものには、systemdサービスか@rebootのcronジョブを使いましょう。"}}, {"@type": "Question", "name": "ログアウトするとtmuxのセッションが消えるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "おそらくsystemd-logindがKillUserProcesses=yesに設定されていて、ログアウト時にセッションの全プロセスが終了しています。noに変更するか、loginctl enable-lingerとsystemd-run --scope --user tmux new -s mainでtmuxを起動しましょう。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/run-command-after-logout/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/befehl-nach-logout-weiterlaufen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/mantener-proceso-tras-desconexion-ssh/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/garder-commande-active-apres-deconnexion-ssh/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/run-command-after-logout/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Serverlineのガイド</p>
+    <h1>SSHが切断されてもコマンドを実行し続ける方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>コマンドをtmuxの中で起動すれば（`tmux new -s job` でセッションを作り、コマンドを実行して、Ctrl-bのあとにdを押す）、SSH接続が切れてもサーバ上で動き続けます。あとで再接続して `tmux attach -t job` を実行すれば、ライブの出力が見られます。実行してログを書くだけでよければ `nohup ./script.sh &gt; script.log 2&gt;&amp;1 &amp;` でも構いません。すでに動いているコマンドなら、Ctrl-Zを押してから `bg`、`disown -h %1` と入力します。</p><p>このガイドでは、よく使われる方法（tmux、screen、nohup、disown、systemd-run）をすべて比較し、SSHが切れるとコマンドが止まる理由と、tmuxさえ終了させられてしまうケースを説明します。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a><p>ターミナル、tmux、サーバウィジェット</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">どの方法を使うべき？</a></li><li><a href="#ssh">SSHが切れるとコマンドが止まるのはなぜ？</a></li><li><a href="#tmux">tmux：確実な方法</a></li><li><a href="#screen">screen：昔からある代替手段</a></li><li><a href="#nohup">nohupと&amp;：ログ付きでコマンドをバックグラウンド実行</a></li><li><a href="#ctrl-zbgdisown">すでに起動してしまった？ Ctrl-Z、bg、disown</a></li><li><a href="#systemd-run">systemd-run：ログと終了コード付きのバックグラウンドジョブ</a></li><li><a href="#s8">ログアウト時にtmuxまで終了してしまう場合</a></li><li><a href="#s9">常に動かしたい、再起動後も動かしたいコマンド</a></li><li><a href="#iphonessh">iPhoneからSSHするときにコマンドを動かし続ける</a></li></ol></details>
+    <section id="s1"><h2>どの方法を使うべき？</h2><p>ほとんどの人にとって答えはtmuxです。コマンドに戻って出力を見たり、入力したりできます。ほかの方法は、ログファイルだけあればよいスクリプト、すでに起動したジョブの救出、systemdに管理させたいジョブのためのものです。</p><div class="table-wrap"><table><thead><tr><th>方法</th><th>あとでライブ出力を見る</th><th>実行中のコマンドに使える</th><th>再起動後も残る</th><th>向いている用途</th></tr></thead><tbody><tr><td><code>tmux</code></td><td>可能（<code>tmux attach</code>）</td><td>不可</td><td>不可</td><td>長い対話的な作業：アップグレード、ビルド、マイグレーション</td></tr><tr><td><code>screen</code></td><td>可能（<code>screen -r</code>）</td><td>不可</td><td>不可</td><td>tmuxと同じ。screenが入っているサーバで</td></tr><tr><td><code>nohup cmd &amp;</code></td><td>不可。ログファイルを読む</td><td>不可</td><td>不可</td><td>ログを書く1回きりのスクリプト</td></tr><tr><td>Ctrl-Z、<code>bg</code>、<code>disown -h</code></td><td>不可</td><td>可能</td><td>不可</td><td>tmuxで始め忘れたジョブの救出</td></tr><tr><td><code>systemd-run</code></td><td><code>journalctl -u</code> で</td><td>不可</td><td>不可</td><td>ログ、状態、終了コードをきちんと残したいジョブ</td></tr><tr><td>systemdサービスまたは <code>@reboot</code> のcron</td><td>ログで</td><td>不可</td><td>可能</td><td>常に動いていなければならないもの</td></tr></tbody></table></div></section><section id="ssh"><h2>SSHが切れるとコマンドが止まるのはなぜ？</h2><p>接続が閉じると、サーバ側の端末がなくなり、シェルはSIGHUP（ハングアップ）を受け取ります。対話型のbashは、実行中か停止中かにかかわらず、すべてのジョブにSIGHUPを送ります。SIGHUPのデフォルトの動作はプロセスの終了です。シグナルを生き延びたプログラムも、もう存在しない端末に書き込もうとしてあとでクラッシュすることがあります。</p><p>解決策は2つです。SSHセッションに属さない端末でコマンドを動かす（tmux、screen）か、コマンドを端末から完全に切り離し、SIGHUPを無視させ、出力をファイルに送る（nohup、disown、systemd-run）かです。</p><p class="callout note"><strong>注意</strong>`exit` と入力した場合は、接続が切れた場合とは挙動が違います。bashはデフォルトでは、通常のexitでバックグラウンドジョブにSIGHUPを送りません（シェルオプションのhuponexitがオフ）。そのため `&amp;` で始めたジョブが、`exit` では生き残ってもWi-Fiの切断では止まることがあります。これを当てにしてはいけません。</p></section><section id="tmux"><h2>tmux：確実な方法</h2><p>tmuxはサーバ上で端末セッションを動かし、あなたがいなくても続きます。名前付きのセッションを始め、コマンドを実行し、Ctrl-bのあとにdを押してデタッチし、ログアウトします。端末を持っているのはSSHセッションではなくtmuxなので、接続が突然切れてもコマンドは動き続けます。</p><p>コマンドの後ろに `; echo &quot;exit code: $?&quot;` を付けておけば、戻ってきたときに成功したかどうかがひと目でわかります。ショートカットはすべて<a href="/ja/guides/tmux-cheat-sheet/">tmuxチートシート</a>にまとめています。</p><pre><code>sudo apt install tmux          # Debian、Ubuntu（Fedora/RHELでは dnf install tmux）
+
+tmux new -s upgrade            # upgradeという名前の新しいセッション
+sudo apt full-upgrade; echo &quot;exit code: $?&quot;
+# Ctrl-bのあとにdを押してデタッチし、ログアウト
+
+# あとで再接続してから：
+tmux ls                        # セッションを一覧表示
+tmux attach -t upgrade         # ライブの出力に戻る
+
+# デタッチしたセッションでスクリプトをすぐに起動
+tmux new -d -s backup &#x27;./backup.sh &gt; backup.log 2&gt;&amp;1&#x27;</code></pre></section><section id="screen"><h2>screen：昔からある代替手段</h2><p>GNU screenも同じことができ、今でも一部のシステムにはプリインストールされています。プレフィックスキーはCtrl-bではなくCtrl-aです。</p><pre><code>screen -S backup               # backupという名前の新しいセッション
+./backup.sh
+# Ctrl-aのあとにdを押してデタッチ
+
+screen -ls                     # セッションを一覧表示
+screen -r backup               # 再アタッチ
+screen -dmS backup ./backup.sh # デタッチした状態ですぐに起動</code></pre></section><section id="nohup"><h2>nohupと&amp;：ログ付きでコマンドをバックグラウンド実行</h2><p>`nohup` はSIGHUPを無視するコマンドを起動し、`&amp;` はそれをバックグラウンドに回してプロンプトを返します。出力を自分でリダイレクトしなければ、nohupは現在のディレクトリのnohup.out（書き込めなければ~/nohup.out）に書き出し、`nohup: ignoring input and appending output to &#x27;nohup.out&#x27;` というメッセージを表示します。このメッセージは正常で、エラーではありません。</p><p>出力を名前付きのログファイルにリダイレクトし、プロセスIDを控えておけば、ログアウトして大丈夫です。あとでプロセスに再アタッチすることはできませんが、ログを追ったり、まだ動いているか確認したりはできます。</p><pre><code>nohup ./backup.sh &gt; backup.log 2&gt;&amp;1 &amp;
+echo $!                        # ジョブのプロセスID
+
+tail -f backup.log             # 出力を追う（Ctrl-Cで止まるのはtailで、ジョブではない）
+pgrep -af backup.sh            # まだ動いている？
+kill &lt;PID&gt;                     # 停止する</code></pre><ul><li>`&amp;` なしの `nohup` は、コマンドが終わるまで端末をふさぎます。両方を使いましょう。</li><li>`2&gt;&amp;1` はエラーも同じログに送ります。これがないと、いちばん重要な行を見逃します。</li><li>キーボード入力を待つコマンドは、入力がリダイレクトされるためnohupでは動きません。対話的なものにはtmuxを使いましょう。</li></ul></section><a class="guide-feature" href="/ja/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-ja-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-ja-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Serverlineならもっと簡単</b><small>ターミナル、tmux、サーバウィジェット</small><em>詳しく見る →</em></span></a><section id="ctrl-zbgdisown"><h2>すでに起動してしまった？ Ctrl-Z、bg、disown</h2><p>普通のSSHセッションで長いコマンドを始めてから、tmuxのことを思い出した。そんなときは、Ctrl-Zで一時停止し、`bg` でバックグラウンドで再開し、`disown -h` でbashがSIGHUPを送らないようにします。そのあとはログアウトして大丈夫です。</p><p>ただし、ジョブはまだ自分の端末に書き込んでいます。端末がなくなると、大量に出力するプログラムはI/Oエラーで失敗することがあります。大きな `cp`、`rsync -q`、データベースのインポートのような出力の少ないコマンドには向いていますが、出力の多いものにはあまり向いていません。</p><pre><code># コマンドがフォアグラウンドで動いている
+# Ctrl-Zを押して一時停止
+bg                             # バックグラウンドで再開
+jobs                           # [1]+ Running ... と表示される
+disown -h %1                   # ジョブ1にSIGHUPを送らない
+# これでログアウトしても安全</code></pre><ul><li>`disown -h %1` はジョブをジョブ一覧に残したまま、SIGHUPから守ります。単なる `disown %1` は一覧から完全に削除するので、`jobs` や `fg` からは見えなくなります。</li><li>動いているプロセスをやはりtmuxに移したいときは、reptyrというツールで新しい端末に移せます（`sudo apt install reptyr` のあと、tmuxの中で `reptyr &lt;PID&gt;`）。Ubuntuでは、カーネルがデフォルトでほかのプロセスへのアタッチを制限しているため、sudoが必要になることがあります。</li></ul></section><section id="systemd-run"><h2>systemd-run：ログと終了コード付きのバックグラウンドジョブ</h2><p>systemdのあるサーバなら、コマンドを一時的なサービスとして起動できます。ログインセッションの完全に外で動き、出力はjournalに残り、`systemctl status` でまだ動いているか、どの終了コードで終わったかがわかります。</p><p>rootでなければ `--user` を使います。ユーザーのサービスマネージャーは通常、最後のセッションが終わると停止するので、`loginctl enable-linger` で一度lingeringを有効にしておきます。そうしないとログアウト時にジョブが止まります。ユニットとjournalについては<a href="/ja/guides/systemctl-cheat-sheet/">systemctlチートシート</a>で詳しく説明しています。</p><pre><code># システムサービスとして（root）
+sudo systemd-run --unit=backup /usr/local/bin/backup.sh
+systemctl status backup
+journalctl -u backup -f
+
+# 自分のユーザーとして
+loginctl enable-linger
+systemd-run --user --unit=build make -C ~/project
+journalctl --user -u build -f</code></pre></section><section id="s8"><h2>ログアウト時にtmuxまで終了してしまう場合</h2><p>systemd-logindには、/etc/systemd/logind.confにKillUserProcessesという設定があります。これがyesだと、ログアウト時にセッション内のすべてのプロセスが終了し、tmuxやscreenも例外ではありません。DebianとUbuntuは `no` で出荷されていますが、一部のディストリビューションやセキュリティを強化したイメージではオンになっています。</p><p>ログアウト後にtmuxのセッションが消えるなら、この設定を確認しましょう。管理者に `no` に戻してもらうか、lingeringを有効にしてユーザーのサービスマネージャーが動き続けるようにしたうえで、tmuxをユーザーユニットとしてセッションのスコープ外で起動します。</p><pre><code>grep -i KillUserProcesses /etc/systemd/logind.conf /etc/systemd/logind.conf.d/*.conf 2&gt;/dev/null
+
+loginctl enable-linger
+systemd-run --scope --user tmux new -s main</code></pre></section><section id="s9"><h2>常に動かしたい、再起動後も動かしたいコマンド</h2><p>ここまでの方法はどれも再起動を越えられません。常に動いているべきサービスには、`Restart=on-failure` を付けたsystemdユニットを書き、`systemctl enable --now` で有効にします。決まった時刻や起動時に1回動かすスクリプトにはcronを使います（例えば `@reboot` の行）。<a href="/ja/guides/crontab-examples/">crontabの例</a>で両方を紹介しています。</p></section><section id="iphonessh"><h2>iPhoneからSSHするときにコマンドを動かし続ける</h2><p>スマートフォンでは、ノートパソコンより問題が大きくなります。iOSはバックグラウンドのアプリを一時停止するため、アプリを切り替えたり画面をロックしたりすると、SSH接続はすぐに切れてしまいます。時間のかかるものはすべてtmuxで実行しましょう。ほかの理由でもよく接続が切れるなら、<a href="/ja/guides/ssh-broken-pipe/">SSHのbroken pipeとタイムアウト</a>をご覧ください。</p><p>iPhone、iPad、Mac向けの<a class="app-mention" href="/ja/serverline/">Serverline</a>: SSHクライアント&amp;SFTPは、iOSが接続を切ったあと自動的に再接続します。Serverline Proなら、tmuxセッションを自動で再開し、tmux内で動くデプロイやバックアップなどの長時間コマンドの実行時間と最新の出力を、ロック画面のライブアクティビティに表示します。コマンドが終了すると、終了コード付きの通知が届きます。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a></h2>
+        <p>サーバをポケットに。本物のターミナル、接続が切れても続くtmux、SFTPエディタ、CPU・RAM・ディスクのウィジェット、そしてダウン時のアラート。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/serverline/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>SSH切断後もプロセスを動かし続けるには？</summary><p>tmuxかscreenの中で実行します。tmux new -s jobでセッションを始め、コマンドを実行し、Ctrl-b dでデタッチしてログアウトします。あとでtmux attach -t jobで再アタッチできます。ログファイルだけあればよいなら、nohup cmd &gt; log 2&gt;&amp;1 &amp;で起動する方法もあります。</p></details><details><summary>Linuxでコマンドをバックグラウンドで実行するには？</summary><p>コマンドの後ろに&amp;を付けます。例：./script.sh &amp;。プロンプトは戻ってきますが、SSH接続が切れるとジョブも終了します。ログアウト後も動かし続けるには、nohupと組み合わせる（nohup ./script.sh &gt; script.log 2&gt;&amp;1 &amp;）か、tmuxを使います。</p></details><details><summary>「nohup: ignoring input and appending output to &#x27;nohup.out&#x27;」とはどういう意味？</summary><p>エラーではなく、お知らせのメッセージです。出力をリダイレクトしなかったので、コマンドの出力が現在のディレクトリのnohup.outに書き込まれることをnohupが伝えています。nohup cmd &gt; mylog.log 2&gt;&amp;1 &amp;とすれば、ファイルを指定でき、メッセージも出なくなります。</p></details><details><summary>tmuxとnohupはどちらがよい？</summary><p>対話的な作業や長い作業ならtmuxです。再アタッチしてライブの出力を見たり、プログラムに入力したりできます。最後まで実行してログを書くだけのスクリプトならnohupのほうが簡単ですが、あとでそのプロセスに戻ることはできません。</p></details><details><summary>すでに起動したコマンドを動かし続けるには？</summary><p>Ctrl-Zで一時停止し、bgと入力してバックグラウンドで再開し、disown -h %1でログアウト時にシェルがSIGHUPを送らないようにします。書き込み先の端末がなくなるので、出力の少ないコマンドに最も向いています。</p></details><details><summary>nohupのジョブがまだ動いているか確認するには？</summary><p>コマンド名の一部を指定してpgrep -afを使うか、起動直後にecho $!で表示されたプロセスIDをps -pで確認します。ログファイルにtail -fを使えば進み具合がわかります。</p></details><details><summary>tmuxのセッションはサーバの再起動後も残りますか？</summary><p>残りません。tmuxのセッションはメモリ上にあり、サーバが再起動すると終了します。再起動後も動かす必要があるものには、systemdサービスか@rebootのcronジョブを使いましょう。</p></details><details><summary>ログアウトするとtmuxのセッションが消えるのはなぜ？</summary><p>おそらくsystemd-logindがKillUserProcesses=yesに設定されていて、ログアウト時にセッションの全プロセスが終了しています。noに変更するか、loginctl enable-lingerとsystemd-run --scope --user tmux new -s mainでtmuxを起動しましょう。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/serverline/">Serverline</a>
+    <p>ターミナル、tmux、サーバウィジェット</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/tmux-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>tmuxチートシート：セッション、ウィンドウ、ペイン、ショートカット</h3>
+  <p>tmuxの主要なコマンドとショートカットを一覧に。セッション、ウィンドウ、ペイン、コピーモード、スクロール、簡単な~/.tmux.confまで、コピーできる表で。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-broken-pipe/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHの「Broken pipe」とタイムアウトを解決する方法</h3>
+  <p>「client_loop: send disconnect: Broken pipe」やSSHのタイムアウトの対処法。ServerAliveInterval、NAT、スリープ、tmux、moshを解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/systemctl-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>systemctlとjournalctlのチートシート</h3>
+  <p>systemctlとjournalctlのコマンド一覧：status、restart、enable --now、--failed、daemon-reload、journalctl -u -f --since、systemdサービスの作り方。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneやiPadからSSHで接続する方法</h3>
+  <p>iPhoneやiPadからSSH接続する方法。SSHクライアントを選び、ホスト・ユーザー・ポートを入力、ホスト鍵を確認し、鍵でログインしてtmuxでセッションを維持します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

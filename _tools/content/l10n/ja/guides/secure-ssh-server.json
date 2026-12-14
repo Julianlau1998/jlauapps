@@ -1,0 +1,266 @@
+{
+ "source": "secure-ssh-server",
+ "app": "serverline",
+ "slug": "secure-ssh-server",
+ "title": "SSHサーバのセキュリティ対策とfail2ban",
+ "description": "SSHサーバのセキュリティ強化チェックリスト。鍵認証のみ、rootログイン禁止、AllowUsers、ufw、fail2ban、自動更新を安全な順番で設定します。",
+ "h1": "SSHサーバを安全にする方法：セキュリティ強化チェックリスト",
+ "intro": "SSHサーバを安全にするには、鍵認証だけを許可し（PasswordAuthentication no）、rootログインを禁止し（PermitRootLogin no）、SSHを使うユーザーを限定し（AllowUsers）、ufwなどのファイアウォールでSSHポートだけを開け、fail2banでログイン失敗を繰り返すIPをブロックし、セキュリティ更新を自動でインストールします。この6つで、SSHへの現実的な攻撃はほぼすべて防げます。それ以外は微調整です。\n\nこのチェックリストでは、各ステップを安全な順番で進め、sshd_configの設定値と確認用のコマンドを紹介します。いちばん大切なルールを最初に書いておきます。リロードの前には必ず2つ目のセッションを開いたままにし、sshd -tを実行すること。そうすれば、タイプミスで自分のサーバから締め出されることはありません。最後に、そのままコピーできる設定ファイル一式と、よく見かけるけれど省略してよいテクニックの一覧もあります。",
+ "sections": [
+  {
+   "h2": "SSHセキュリティ強化チェックリストの一覧",
+   "table": {
+    "head": [
+     "ステップ",
+     "設定またはコマンド",
+     "防げること"
+    ],
+    "rows": [
+     [
+      "1. 鍵認証のみ",
+      "`PasswordAuthentication no`",
+      "パスワードの総当たり、使い回しや漏えいしたパスワード"
+     ],
+     [
+      "2. rootログイン禁止",
+      "`PermitRootLogin no`",
+      "どのサーバにも必ずあるユーザー名への攻撃"
+     ],
+     [
+      "3. 許可リスト",
+      "`AllowUsers deploy`",
+      "忘れられたアカウントやサービス用アカウントからのログイン"
+     ],
+     [
+      "4. 攻撃対象を減らす",
+      "`MaxAuthTries 3`, `X11Forwarding no`",
+      "長時間の総当たり、使っていない機能"
+     ],
+     [
+      "5. ファイアウォール",
+      "`ufw allow OpenSSH`, `ufw enable`",
+      "ほかのすべてのポートへのアクセス"
+     ],
+     [
+      "6. fail2ban",
+      "`[sshd] enabled = true`",
+      "ログの雑音と、同じIPからの繰り返しの試行"
+     ],
+     [
+      "7. 更新",
+      "`unattended-upgrades`",
+      "OpenSSHとシステムの既知の脆弱性"
+     ],
+     [
+      "8. 任意：2要素認証",
+      "`AuthenticationMethods publickey,keyboard-interactive`",
+      "鍵を盗まれただけではログインできない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "変更の前に：締め出されないための準備",
+   "paragraphs": [
+    "sshd_configのミスひとつで、サーバにアクセスできなくなることがあります。安全に作業するための習慣は4つです。今のセッションは開いたままにして予備のセッションをもう1つ開く、変更のたびにsshd -tでファイルを確認する、再起動ではなくreloadで反映する、古いセッションを閉じる前に新しい接続でテストする。sshdをリロードまたは再起動しても、すでに開いているセッションは切れません。新しい設定が間違っていても、予備のセッションはそのまま使えます。",
+    "重要：始める前に、SSHを使わずにサーバに入る方法を確認しておきましょう。ほとんどの事業者にはWebコンソールやレスキューシステムがあります（Hetzner、DigitalOcean、AWS EC2シリアルコンソール、Oracle CloudのConsole Connectionなど）。Raspberry Piや自宅サーバなら、キーボードとディスプレイです。"
+   ],
+   "code": "# 1. このセッションは開いたまま、2つ目のセッションを開いてそちらもログインしておく\n# 2. 変更のたびに構文をチェック\nsudo sshd -t && echo OK\n# 3. 既存のセッションを切らずに反映\nsudo systemctl reload ssh      # Debian, Ubuntu\nsudo systemctl reload sshd     # Fedora, RHEL, Rocky, Alma, Arch\n# 4. 古いセッションを閉じる前に、新しい接続でテスト\nssh deploy@203.0.113.10"
+  },
+  {
+   "h2": "設定を書く場所：sshd_config.dと「最初の値が優先」",
+   "paragraphs": [
+    "Debian、Ubuntu、Fedora、RHELでは、/etc/ssh/sshd_configの先頭に Include /etc/ssh/sshd_config.d/*.conf があります。sshdはほとんどのオプションで最初に読んだ値を使うので、sshd_config.dの中のファイルが、メインファイルの後ろのほうにある設定より優先されます。メインファイルでPasswordAuthenticationを変えても効かないことがあるのはこのためです。クラウドのイメージには、PasswordAuthentication yes を含む /etc/ssh/sshd_config.d/50-cloud-init.conf が入っていることがよくあります。",
+    "きれいな方法は、ほかのどのファイルよりも先に並ぶ自分用のファイル、たとえば00-hardening.confを作ることです。最初に読み込まれ、パッケージの更新でも消えず、変更を1か所にまとめられます。実際にどの値が使われているかは sshd -T で確認できます。"
+   ],
+   "code": "# どんなドロップインファイルがあり、何を設定しているか\nls /etc/ssh/sshd_config.d/\ngrep -r . /etc/ssh/sshd_config.d/\n\n# メインファイルの先頭にIncludeの行があるか\ngrep -n Include /etc/ssh/sshd_config\n\n# 最初に読み込まれる自分用のファイルを作成\nsudo nano /etc/ssh/sshd_config.d/00-hardening.conf"
+  },
+  {
+   "h2": "ステップ1：SSH鍵でのログインだけを許可する",
+   "paragraphs": [
+    "パスワードは推測され、使い回され、漏えいします。SSH鍵は推測できないので、パスワードログインを無効にすれば、一日中インターネットをスキャンしているボットの主な標的がなくなります。まず鍵でのログインが動くことを確かめましょう。新しいウインドウで鍵を使ってログインし、それができてからパスワードを無効にします。鍵でのログインに失敗する場合は、[Permission denied (publickey)](guide:ssh-permission-denied-publickey) のガイドで原因をひとつずつ確認できます。",
+    "KbdInteractiveAuthentication no も重要です。UsePAM yes の場合、keyboard-interactive がPAM経由でパスワードを尋ねることがあり、パスワードでログインする2つ目の経路になってしまいます。有効のままにするのは、2要素認証を追加する場合だけです（ステップ8）。"
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-hardening.conf\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no"
+  },
+  {
+   "h2": "ステップ2：SSHでのrootログインを無効にする",
+   "paragraphs": [
+    "どのLinuxサーバにもrootというユーザーがいるので、ボットはまずrootを試します。通常のユーザーでログインし、sudoを使いましょう。OpenSSHのデフォルトは PermitRootLogin prohibit-password で、鍵を使えばrootでもログインできます。PermitRootLogin no にすればそれも閉じられ、管理作業はすべて個人のユーザー名でログに残ります。",
+    "多くのVPSでは、最初はrootしかありません。設定を変える前に自分のユーザーを作り、鍵をコピーして、2つ目のウインドウでログインとsudoをテストしてください。"
+   ],
+   "code": "# サーバ上でrootとして：sudo権限を持つユーザーを作成\nadduser deploy\nusermod -aG sudo deploy        # Debian, Ubuntu\n# usermod -aG wheel deploy     # Fedora, RHEL, Rocky, Alma\n\n# rootと同じSSH鍵を新しいユーザーにも設定\nmkdir -p /home/deploy/.ssh\ncp /root/.ssh/authorized_keys /home/deploy/.ssh/\nchown -R deploy:deploy /home/deploy/.ssh\nchmod 700 /home/deploy/.ssh\nchmod 600 /home/deploy/.ssh/authorized_keys\n\n# 新しいウインドウでテスト：ログインとsudoの両方が動くこと\nssh deploy@203.0.113.10\nsudo whoami                    # 出力: root"
+  },
+  {
+   "h2": "ステップ3：SSHが必要なユーザーだけを許可する",
+   "paragraphs": [
+    "AllowUsersを使うと、SSHが許可リスト方式になります。リストにあるユーザーだけがログインでき、それ以外は有効な鍵を持っていても拒否されます。忘れていたサービス用アカウントや古いユーザーからの侵入を防げます。user@198.51.100.0/24 のように書くと、そのユーザーを特定のネットワークからだけ許可できます。AllowGroupsはグループ名で同じことをするもので、複数の管理者でサーバを共有する場合に便利です。",
+    "重要：自分のユーザーをリストに入れてください。AllowUsersを設定して自分を入れ忘れると、次のログインに失敗します。新しいログインをテストするまで、予備のセッションは開いたままにしておきましょう。"
+   ],
+   "code": "# このユーザーだけがSSHでログイン可能\nAllowUsers deploy anna\n\n# deployはオフィスのネットワークからのみ、annaはどこからでも\nAllowUsers deploy@198.51.100.0/24 anna\n\n# グループで指定する場合： sudo usermod -aG sshusers anna でユーザーを追加\nAllowGroups sshusers"
+  },
+  {
+   "h2": "ステップ4：攻撃対象を減らす",
+   "paragraphs": [
+    "ここの設定は小さな改善です。使わない機能はオフにし、使う機能は残します。データベースや管理画面にSSHトンネルを使っているなら、AllowTcpForwardingは有効のままにしておきましょう。"
+   ],
+   "table": {
+    "head": [
+     "オプション",
+     "デフォルト",
+     "おすすめ",
+     "メモ"
+    ],
+    "rows": [
+     [
+      "`MaxAuthTries`",
+      "6",
+      "3",
+      "低すぎると、エージェントに鍵が多い場合に「Too many authentication failures」になります"
+     ],
+     [
+      "`LoginGraceTime`",
+      "120",
+      "30",
+      "ログインを完了するまでの秒数"
+     ],
+     [
+      "`X11Forwarding`",
+      "no（Debian/Ubuntuではyes）",
+      "no",
+      "SSH越しにGUIアプリを使う場合だけ必要"
+     ],
+     [
+      "`AllowAgentForwarding`",
+      "yes",
+      "no",
+      "意図してssh -Aを使う場合を除く"
+     ],
+     [
+      "`AllowTcpForwarding`",
+      "yes",
+      "noまたはそのまま",
+      "SSHトンネルとポートフォワーディングに必要"
+     ],
+     [
+      "`PermitEmptyPasswords`",
+      "no",
+      "no",
+      "絶対に変えないでください"
+     ],
+     [
+      "`DisableForwarding`",
+      "no",
+      "制限したいユーザーにはyes",
+      "すべての転送をまとめて無効にします"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "反映と確認：sshd -t、sshd -T、reload",
+   "paragraphs": [
+    "sshd -tは構文をチェックするだけです。sshd -Tは、すべてのIncludeファイルとデフォルト値を反映した実際の設定を表示します。「パスワードログインは本当にオフになっている？」に確実に答えられるのはこれだけです。そのあとリロードして外からテストします。パスワードでの試行が Permission denied (publickey) で終われば成功です。"
+   ],
+   "code": "# 1. 構文チェック（何も出力されなければOK）\nsudo sshd -t\n\n# 2. Includeファイルをすべて反映した、sshdが実際に使う設定\nsudo sshd -T | grep -iE '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|allowusers|allowgroups|maxauthtries|x11forwarding)'\n\n# 3. 反映\nsudo systemctl reload ssh      # Debian, Ubuntu（ほかのディストリビューションではsshd）\n\n# 4. 手元のパソコンから：パスワードログインが拒否されること\nssh -o PubkeyAuthentication=no -o PreferredAuthentications=password deploy@203.0.113.10\n# 期待される結果: deploy@203.0.113.10: Permission denied (publickey)."
+  },
+  {
+   "h2": "ステップ5：ufwでファイアウォールを設定する",
+   "paragraphs": [
+    "ファイアウォールは、開けたいポートだけに外から届くようにします。DebianとUbuntuではufwがいちばん簡単です。先にSSHを許可してから、ファイアウォールを有効にしてください。SSH経由で有効にするとufwは警告を出します。ルールが足りないと接続が切れてしまうからです。",
+    "ufw limit は、30秒以内に6回以上接続してきたIPをブロックします。fail2banの手軽な代わりになりますが、スクリプトなどで短時間に多くのセッションを開くと自分も引っかかります。",
+    "メモ：クラウドサーバには、事業者の管理画面にもう1つファイアウォールがあることがよくあります（AWSのセキュリティグループ、Hetzner Cloud Firewall、Oracleのセキュリティリストなど）。両方でポート22を許可する必要があります。ファイアウォールを変更してSSHがつながらなくなったら、[Connection refusedとタイムアウト](guide:ssh-connection-refused)のガイドを参考にしてください。"
+   ],
+   "code": "sudo apt install ufw\nsudo ufw app list              # 「OpenSSH」というプロファイルが表示される\n\n# ファイアウォールを有効にする前にSSHを許可\nsudo ufw allow OpenSSH         # または: sudo ufw allow 22/tcp\n# 代わりに任意で：30秒に6回以上接続したIPをブロック\n# sudo ufw limit OpenSSH\n\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw enable\nsudo ufw status verbose"
+  },
+  {
+   "h2": "ステップ6：SSH用にfail2banを導入する",
+   "paragraphs": [
+    "fail2banはSSHのログを読み、失敗の多いIPアドレスをブロックします。デフォルトでは、10分以内に5回失敗すると10分間ブロックされます。鍵認証のみにしていればボットはどうせ入れませんが、fail2banがあればログが読みやすくなり、しつこく試す相手の動きを遅らせられます。設定は /etc/fail2ban/jail.local に書き、jail.confは編集しないでください。",
+    "Debian 12以降はデフォルトで /var/log/auth.log を書き出さないため、sshdのjailが「Have not found any log file for sshd jail」で起動しません。backend = systemd にすると、fail2banは代わりにsystemdのジャーナルを読みます。何度かタイプミスしても締め出されないよう、自分のIPをignoreipに追加しておきましょう。"
+   ],
+   "code": "sudo apt install fail2ban\n\n# /etc/fail2ban/jail.local（jail.confは更新で上書きされるので編集しない）\n[DEFAULT]\nbantime  = 1h\nfindtime = 10m\nmaxretry = 5\n# 繰り返す相手はより長くブロック\nbantime.increment = true\nbantime.maxtime   = 1w\n# 自分は絶対にブロックしない（自宅やオフィスのIP）\nignoreip = 127.0.0.1/8 ::1 198.51.100.7\n\n[sshd]\nenabled = true\n# Debian 12以降は/var/log/auth.logではなくジャーナルに記録\nbackend = systemd"
+  },
+  {
+   "h2": "よく使うfail2banのコマンド",
+   "code": "sudo systemctl enable --now fail2ban\nsudo systemctl restart fail2ban          # jail.localを変更したあと\n\nsudo fail2ban-client status sshd         # 失敗した試行とブロック中のIP\nsudo fail2ban-client set sshd unbanip 198.51.100.7\nsudo journalctl -u fail2ban -n 50        # 起動時のエラー"
+  },
+  {
+   "h2": "ステップ7：セキュリティ更新を自動でインストールする",
+   "paragraphs": [
+    "侵入のほとんどは、すでに修正が出ている既知の脆弱性を突いたものです。unattended-upgradesは毎日セキュリティ更新をインストールします。Ubuntu Serverでは最初から有効で、Debianでは2つのコマンドで有効にできます。カーネルやOpenSSLなど、再起動しないと反映されない更新もあるので、ときどき再起動が必要かどうか確認しましょう。"
+   ],
+   "code": "# Debian（Ubuntu Serverではインストール済みで有効）\nsudo apt install unattended-upgrades\nsudo dpkg-reconfigure -plow unattended-upgrades\n\n# 動いているか確認\nsystemctl status unattended-upgrades\nsudo unattended-upgrade --dry-run --debug | tail\n\n# Ubuntu：更新後に再起動が必要か\nls /var/run/reboot-required 2>/dev/null && echo \"reboot needed\""
+  },
+  {
+   "h2": "ステップ8（任意）：2要素認証",
+   "paragraphs": [
+    "AuthenticationMethods publickey,keyboard-interactive を設定すると、sshdは鍵のあとに認証アプリのワンタイムコードを求めます。ノートパソコンを盗まれたり鍵をコピーされたりしても、それだけではログインできません。複数の人がアクセスできるサーバや、機密データを扱うサーバなら設定する価値があります。締め出されずに設定する方法は、[SSHの2要素認証](guide:ssh-two-factor-authentication)のガイドで説明しています。"
+   ]
+  },
+  {
+   "h2": "結果を確認する：ログとssh-audit",
+   "paragraphs": [
+    "ボットが正しいところで失敗しているかは、ログでわかります。鍵認証のみなら、Connection closed by authenticating user や Invalid user のような行は出ますが、パスワードの失敗はもう出ません。ssh-audit（DebianとUbuntuではパッケージ名ssh-audit）は外からサーバを調べ、弱いアルゴリズムがあれば一覧にします。最近のOpenSSHは安全なデフォルトを使っているので、たいてい直すところは見つかりません。"
+   ],
+   "code": "# 今日のログイン失敗（ユニット名はDebian/Ubuntuでは「ssh」、それ以外では「sshd」）\nsudo journalctl -u ssh --since today | grep -iE 'failed|invalid user'\n\n# 成功したログイン\nsudo journalctl -u ssh --since today | grep Accepted\n\n# 手元のパソコンから、サーバのアルゴリズムと設定を監査\nssh-audit 203.0.113.10"
+  },
+  {
+   "h2": "気にしなくてよいこと",
+   "list": [
+    "SSHポートの変更：ログの雑音は減りますが、防御にはなりません。ポートスキャナーなら数秒で見つけます。変更する場合は、先にすべてのファイアウォールで新しいポートを開けてください。Ubuntu 22.10以降ではsshdがssh.socket経由で起動するため、Portを変えたら sudo systemctl daemon-reload と sudo systemctl restart ssh.socket も必要です。",
+    "Ciphers、MACs、KexAlgorithmsの独自リスト：OpenSSHのデフォルトは最新です。古いブログ記事からコピーしたリストは、良いアルゴリズムを外したり、古いクライアントを使えなくしたりしがちです。",
+    "ポートノッキングや国単位のブロック：手間がかかるわりに、鍵認証のみならほとんど効果は増えません。",
+    "非常に長いブロック時間や永久ブロック：ボットはIPを次々に変えます。bantime.incrementを付けて1時間で十分です。",
+    "OpenSSH 9.8以降（Debian 13、最近のFedora）にはPerSourcePenaltiesが組み込まれていて、失敗を繰り返すアドレスを遅くします。それでもfail2banは役に立ちますが、優先度は下がります。"
+   ]
+  },
+  {
+   "h2": "コピーして使える設定ファイル一式",
+   "paragraphs": [
+    "AllowUsersを自分のユーザー名に合わせて保存し、sudo sshd -tを実行してリロードしたら、古いセッションを開いたまま新しいウインドウでテストしてください。"
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-hardening.conf\n# 確認: sudo sshd -t && sudo sshd -T\n\n# ログイン：鍵のみ、rootは不可\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no\nPermitRootLogin no\n\n# ログインできるユーザー\nAllowUsers deploy anna\n\n# 総当たりや放置された接続の機会を減らす\nMaxAuthTries 3\nLoginGraceTime 30\n\n# 使わない機能はオフ\nX11Forwarding no\nAllowAgentForwarding no\n# AllowTcpForwarding no      # SSHトンネルを一切使わない場合のみ"
+  },
+  {
+   "h2": "強化したサーバをiPhone、iPad、Macから管理する",
+   "paragraphs": [
+    "鍵認証のみや2要素認証は、スマートフォンでも同じように使えます。iPhone、iPad、Mac向けのServerline: SSHクライアント&SFTPは、Ed25519、ECDSA、RSA鍵を生成でき、デバイスの外に決して出ないSecure Enclaveに鍵を保管することもできます。2要素認証ログイン（keyboard-interactive）は無料版で使え、サーバのホスト鍵が変わったときははっきり警告します。パスワードを無効にする前にサーバへ鍵を登録する方法は、[iPhoneでのSSH鍵](guide:ssh-key-iphone)のガイドで紹介しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "SSHサーバを安全にするにはどうすればいいですか？",
+   "a": "鍵認証だけを許可し（PasswordAuthentication no）、rootログインを無効にし（PermitRootLogin no）、AllowUsersでユーザーを限定し、ファイアウォールでSSHポートだけを許可し、fail2banを動かし、セキュリティ更新の自動化を有効にします。変更のたびにsudo sshd -tで確認し、テスト中は2つ目のセッションを開いたままにしてください。"
+  },
+  {
+   "q": "SSHのセキュリティ強化（ハードニング）とは何ですか？",
+   "a": "SSHサーバのデフォルト設定を変えて、通用する攻撃を減らすことです。パスワードなし、rootログインなし、許可するユーザーと機能を最小限にし、さらにファイアウォール、fail2ban、更新で周りを固めます。"
+  },
+  {
+   "q": "パスワードログインをオフにしても、fail2banは必要ですか？",
+   "a": "ボットは鍵を推測できないので、必須ではなくなります。それでもfail2banはログを読みやすく保ち、スキャナーを早めにブロックし、あとから追加するほかのサービスも守ります。小さなサーバならほとんど負担はありません。"
+  },
+  {
+   "q": "Debian 12でfail2banのsshd jailが起動しないのはなぜですか？",
+   "a": "Debian 12以降はSSHのログをsystemdのジャーナルに記録し、rsyslogを入れない限り /var/log/auth.log がありません。/etc/fail2ban/jail.local の[sshd]セクションに backend = systemd を設定し、fail2banを再起動してください。"
+  },
+  {
+   "q": "PasswordAuthentication noにしたのに、パスワードでログインできます。なぜですか？",
+   "a": "別のファイルが先に設定しています。sshdは最初に読んだ値を使い、50-cloud-init.confなど /etc/ssh/sshd_config.d/ 内のファイルはメインファイルの残りより先に読まれます。sudo sshd -T | grep passwordauthentication を実行し、設定を00-hardening.confのようなファイルに書いてください。"
+  },
+  {
+   "q": "SSHのポートを22から変えるべきですか？",
+   "a": "任意です。ポートを変えるとログに残るボットの行は減りますが、本当の防御にはなりません。鍵認証のみのほうがはるかに重要です。変える場合は、先にすべてのファイアウォールで新しいポートを許可し、セッションを閉じる前にテストしてください。"
+  },
+  {
+   "q": "sshdを再起動すると、今のSSHセッションは切れますか？",
+   "a": "いいえ。SSHサービスをリロードまたは再起動しても既存のセッションは開いたままで、新しい設定が使われるのは新しいログインだけです。だからこそ、最初の接続を開いたまま2つ目の接続でテストします。"
+  },
+  {
+   "q": "fail2banで自分のIPのブロックを解除するには？",
+   "a": "別のネットワークから、または事業者のコンソールからログインし、sudo fail2ban-client set sshd unbanip 自分のIP を実行します。同じことが起きないよう、jail.localのignoreipに自分のIPを追加しておきましょう。"
+  }
+ ]
+}

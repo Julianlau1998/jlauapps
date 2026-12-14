@@ -1,0 +1,241 @@
+{
+ "source": "ssh-config-file",
+ "app": "serverline",
+ "slug": "ssh-config-file",
+ "title": "SSH configファイル（~/.ssh/config）の書き方",
+ "description": "~/.ssh/configの仕組みを例で解説。Host、HostName、User、Port、IdentityFile、ProxyJump、ワイルドカード、完全なサンプルファイルとよくある間違い。",
+ "h1": "SSH configファイルを解説：~/.ssh/configの書き方と例",
+ "intro": "~/.ssh/configにあるSSH configファイルには、サーバーごとの接続設定を保存できます。たとえば`ssh -p 2222 -i ~/.ssh/id_ed25519_web deploy@203.0.113.10`の代わりに`ssh web`と入力するだけで済むようになります。各`Host`ブロックには、1つのエイリアスまたはパターンの設定が入ります。sshはどのオプションも最初に見つけた値を使うので、個別のホストを上に、標準値を入れた`Host *`ブロックを最後に置きます。\n\n以下では、日常で必要なすべてのオプション（Host、HostName、User、Port、IdentityFile、IdentitiesOnly、ProxyJump、ServerAliveInterval）、ワイルドカードと順序の仕組み、Include、必要なファイル権限、完全なサンプルファイル、そしてもっとも時間を取られがちな間違いを紹介します。",
+ "sections": [
+  {
+   "h2": "SSH configファイルはどこにある？",
+   "paragraphs": [
+    "このファイルは最初は存在しません。ホームディレクトリの.sshフォルダに自分で作ります。コマンドラインで指定したオプションはユーザーのファイルより優先され、ユーザーのファイルはシステム全体のファイルより優先されます。"
+   ],
+   "table": {
+    "head": [
+     "ファイル",
+     "対象"
+    ],
+    "rows": [
+     [
+      "`~/.ssh/config`",
+      "macOSとLinuxの自分のユーザー"
+     ],
+     [
+      "`%USERPROFILE%\\.ssh\\config`",
+      "Windowsの自分のユーザー（標準搭載のOpenSSHクライアント）"
+     ],
+     [
+      "`/etc/ssh/ssh_config`",
+      "そのマシンの全ユーザー。自分のファイルの後に読まれる"
+     ],
+     [
+      "`/etc/ssh/sshd_config`",
+      "クライアント用ではありません。SSHサーバーの設定です"
+     ]
+    ]
+   },
+   "code": "mkdir -p ~/.ssh && chmod 700 ~/.ssh\ntouch ~/.ssh/config && chmod 600 ~/.ssh/config\nnano ~/.ssh/config"
+  },
+  {
+   "h2": "最小限の例",
+   "paragraphs": [
+    "Hostは入力するエイリアス、HostNameは実際のアドレスです。インデントは任意ですが、ブロックが読みやすくなります。保存すると、ssh、scp、sftp、rsync、gitのどれでもエイリアスが使えます。どれも同じファイルを読むからです。"
+   ],
+   "code": "Host web\n    HostName 203.0.113.10\n    User deploy\n    Port 2222\n    IdentityFile ~/.ssh/id_ed25519_web\n\n# これで次の2つは同じ意味：\nssh web\nssh -p 2222 -i ~/.ssh/id_ed25519_web deploy@203.0.113.10\n\n# エイリアスはどこでも使える\nscp backup.tar.gz web:/tmp/\nsftp web\nrsync -av site/ web:/var/www/site/"
+  },
+  {
+   "h2": "主なオプション",
+   "paragraphs": [
+    "キーワードは大文字・小文字を区別しませんが、値（パスやユーザー名）は区別します。`Port 2222`とも`Port=2222`とも書けます。"
+   ],
+   "table": {
+    "head": [
+     "オプション",
+     "働き",
+     "例"
+    ],
+    "rows": [
+     [
+      "`Host`",
+      "ブロックの開始。sshの後に入力するエイリアスまたはパターン",
+      "`Host web`"
+     ],
+     [
+      "`HostName`",
+      "接続先の実際のホスト名またはIPアドレス",
+      "`HostName 203.0.113.10`"
+     ],
+     [
+      "`User`",
+      "ログインユーザー",
+      "`User deploy`"
+     ],
+     [
+      "`Port`",
+      "サーバーのSSHポート（標準は22）",
+      "`Port 2222`"
+     ],
+     [
+      "`IdentityFile`",
+      "使用する秘密鍵",
+      "`IdentityFile ~/.ssh/id_ed25519_web`"
+     ],
+     [
+      "`IdentitiesOnly`",
+      "エージェント内のすべての鍵ではなく、IdentityFileで指定した鍵だけを試す",
+      "`IdentitiesOnly yes`"
+     ],
+     [
+      "`ProxyJump`",
+      "先に踏み台ホストを経由して接続",
+      "`ProxyJump bastion`"
+     ],
+     [
+      "`ServerAliveInterval`",
+      "データのない状態がこの秒数続いたらキープアライブを送る",
+      "`ServerAliveInterval 60`"
+     ],
+     [
+      "`ServerAliveCountMax`",
+      "キープアライブにこの回数応答がなければ切断（標準は3）",
+      "`ServerAliveCountMax 3`"
+     ],
+     [
+      "`LocalForward`",
+      "ssh -Lと同じポートフォワーディング",
+      "`LocalForward 5433 127.0.0.1:5432`"
+     ],
+     [
+      "`AddKeysToAgent`",
+      "初回使用後に鍵をssh-agentに追加",
+      "`AddKeysToAgent yes`"
+     ],
+     [
+      "`UseKeychain`",
+      "macOSのみ：鍵のパスフレーズをキーチェーンに保存",
+      "`UseKeychain yes`"
+     ],
+     [
+      "`StrictHostKeyChecking`",
+      "accept-newは未知のホストを信頼し、変わった鍵は引き続き拒否",
+      "`StrictHostKeyChecking accept-new`"
+     ],
+     [
+      "`Include`",
+      "ほかの設定ファイルを読み込む",
+      "`Include config.d/*`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "IdentityFileとIdentitiesOnly：正しい鍵を使う",
+   "paragraphs": [
+    "IdentityFileは、どの秘密鍵を提示するかをsshに指示します。IdentitiesOnlyがないと、sshはssh-agentに読み込まれたすべての鍵も順番に提示します。鍵が多いと、正しい鍵を試す前にサーバーがあきらめ、「Too many authentication failures」と表示されます（サーバーは標準で6回まで試行を許可）。IdentitiesOnly yesで解決します。",
+    "IdentityFileには.pubファイルではなく秘密鍵を指定します。~を含むパスも使えます。パスに空白が含まれる場合は、ダブルクォーテーションで囲みます。"
+   ],
+   "code": "Host web\n    HostName 203.0.113.10\n    User deploy\n    IdentityFile ~/.ssh/id_ed25519_web\n    IdentitiesOnly yes"
+  },
+  {
+   "h2": "ProxyJump：踏み台ホスト経由で接続する",
+   "paragraphs": [
+    "プライベートネットワーク内のサーバーには、踏み台（bastion、ジャンプホスト）と呼ばれる1台のSSHサーバーを通してしか届かないことがよくあります。ProxyJumpを使うと、sshはまず踏み台に接続し、そこから目的のサーバーにエンドツーエンドで暗号化して接続します。秘密鍵は手元のマシンに残り、踏み台に何かをコピーする必要はありません。",
+    "コマンドラインでは`ssh -J`が同じ働きをします。複数の経由先はカンマで区切り、順番に通ります。古い`ProxyCommand ssh -W %h:%p bastion`も使えますが、ProxyJumpのほうが短く書けます。同じホストに両方を設定しないでください。先に書いたほうが優先されます。踏み台経由でデータベースなどへポートを転送する方法は、[SSHポートフォワーディング](guide:ssh-port-forwarding)で説明しています。"
+   ],
+   "code": "Host bastion\n    HostName bastion.example.com\n    User admin\n\nHost db\n    HostName 10.0.1.20\n    User admin\n    ProxyJump bastion\n\n# これで ssh db は次と同じ\nssh -J admin@bastion.example.com admin@10.0.1.20\n\n# 2段階の経由\nssh -J admin@bastion1,admin@bastion2 admin@10.0.2.5"
+  },
+  {
+   "h2": "ServerAliveIntervalで接続を維持する",
+   "paragraphs": [
+    "ルーター、モバイル回線、ファイアウォールは、通信のない接続を切断します。ServerAliveInterval 60を設定すると、通信のない状態が60秒続くたびにクライアントが小さなキープアライブを送ります。サーバーがServerAliveCountMax回（標準は3）続けて応答しなければ、sshはいつまでも固まったままにならず、約3分後に接続を閉じます。",
+    "ヒント：本当にネットワークが切れた場合、キープアライブではセッションを守れません。長い処理はtmuxの中で実行し、アタッチし直しましょう。[tmuxチートシート](guide:tmux-cheat-sheet)をご覧ください。"
+   ],
+   "code": "Host *\n    ServerAliveInterval 60\n    ServerAliveCountMax 3"
+  },
+  {
+   "h2": "ワイルドカードと順序：最初に一致したものが優先",
+   "paragraphs": [
+    "Hostには複数の名前やパターンを書けます。`*`は任意の文字列、`?`はちょうど1文字に一致し、`!`はパターンを除外します。sshはファイルを上から下へ読み、入力した名前に一致するすべてのブロックを使います。各オプションは、最初に見つかった値が有効です。後のブロックは、まだ設定されていないオプションを埋めるだけです。いくつかのオプションは置き換えではなく追加されます。一致したIdentityFileとLocalForwardの行はすべて使われます。",
+    "だから`Host *`は最後に置きます。`User root`を含む`Host *`を先頭に置くと、後のすべての`User`行が無視されます。あるホストで実際に使われる設定を見るには、`ssh -G`で最終的な設定を表示します。"
+   ],
+   "code": "Host *.example.com !legacy.example.com\n    User admin\n    IdentityFile ~/.ssh/id_ed25519_work\n\nHost 10.0.1.?\n    ProxyJump bastion\n\nHost *\n    ServerAliveInterval 60\n\n# 1つのホストの有効な設定を表示\nssh -G web | grep -E '^(hostname|user|port|identityfile|proxyjump) '"
+  },
+  {
+   "h2": "Includeで設定を分割する",
+   "paragraphs": [
+    "Includeでほかのファイルを読み込めます。たとえばプロジェクトや取引先ごとに1ファイルです。相対パスは~/.sshを基準に解決され、ワイルドカードも使えます。Includeはファイルの先頭、最初のHost行より前に置きましょう。Host行より下にあるIncludeは、そのブロックの中でしか効きません。"
+   ],
+   "code": "# ~/.ssh/config の1行目\nInclude config.d/*\n\n# ~/.ssh/config.d/work\nHost work-*\n    User admin\n    IdentityFile ~/.ssh/id_ed25519_work"
+  },
+  {
+   "h2": "ファイルの権限",
+   "paragraphs": [
+    "ほかのユーザーが書き込める設定ファイルをsshは拒否し、「Bad owner or permissions on ~/.ssh/config」で止まります。ファイルは自分が所有し、自分だけが書き込める状態にしてください。フォルダと秘密鍵にも同じ注意が必要です。"
+   ],
+   "code": "chmod 700 ~/.ssh\nchmod 600 ~/.ssh/config ~/.ssh/id_ed25519\nchmod 644 ~/.ssh/id_ed25519.pub\nls -la ~/.ssh"
+  },
+  {
+   "h2": "完全なサンプルファイル",
+   "paragraphs": [
+    "このファイルは典型的なケースをカバーしています。独自のポートと鍵を持つVPS、家庭内ネットワークのRaspberry Pi、データベースへのトンネル付きの踏み台ホストの背後にあるサーバー、2つ目のGitHubアカウント、そして妥当な標準値です。db、app1、app2は共通のブロックからProxyJumpと仕事用の鍵を、それぞれのブロックからHostNameを受け取ります。IgnoreUnknownにより、macOS専用のUseKeychainがLinuxでファイルを壊すのを防ぎます。"
+   ],
+   "code": "# ~/.ssh/config\n# 個別のホストを先に、一般的な標準値を最後に：最初の値が優先される。\n\nInclude config.d/*\n\nHost web\n    HostName 203.0.113.10\n    User deploy\n    Port 2222\n    IdentityFile ~/.ssh/id_ed25519_web\n    IdentitiesOnly yes\n\nHost pi\n    HostName raspberrypi.local\n    User pi\n    IdentityFile ~/.ssh/id_ed25519\n\n# 踏み台と、その背後のプライベートネットワークのサーバー\nHost bastion\n    HostName bastion.example.com\n    User admin\n    IdentityFile ~/.ssh/id_ed25519_work\n    IdentitiesOnly yes\n\nHost db app1 app2\n    User admin\n    ProxyJump bastion\n    IdentityFile ~/.ssh/id_ed25519_work\n    IdentitiesOnly yes\n\nHost db\n    HostName 10.0.1.20\n    LocalForward 5433 127.0.0.1:5432\n\nHost app1\n    HostName 10.0.1.31\n\nHost app2\n    HostName 10.0.1.32\n\n# 2つ目のGitHubアカウント\nHost github-work\n    HostName github.com\n    User git\n    IdentityFile ~/.ssh/id_ed25519_github_work\n    IdentitiesOnly yes\n\n# それ以外すべての標準値\nHost *\n    ServerAliveInterval 60\n    ServerAliveCountMax 3\n    AddKeysToAgent yes\n    IgnoreUnknown UseKeychain\n    UseKeychain yes\n"
+  },
+  {
+   "h2": "よくある間違い",
+   "list": [
+    "HostとHostNameの取り違え：Hostは入力する名前、HostNameはsshが接続するアドレスです。",
+    "`Host *`が先頭にある：その値が下のすべてに優先されます。最後に移しましょう。",
+    "IncludeがHost行の下にある：そのホストにしか効きません。いちばん上に置きましょう。",
+    "IdentityFileが秘密鍵ではなく.pubファイルを指している。",
+    "「Too many authentication failures」：`IdentitiesOnly yes`を追加します。",
+    "Linuxで`UseKeychain`を使うと「Bad configuration option」になります。その前に`IgnoreUnknown UseKeychain`を書くか、削除しましょう。",
+    "値と同じ行にコメントを書いている：コメントは#で始まる独立した行に書きます。",
+    "権限の間違い：「Bad owner or permissions」が出たら`chmod 600 ~/.ssh/config`です。",
+    "クライアントのつもりで/etc/ssh/sshd_configを編集している：PermitRootLoginのようなサーバーのオプションは、~/.ssh/configでは何の効果もありません。"
+   ]
+  },
+  {
+   "h2": "iPhoneとiPadでSSH configを使う",
+   "paragraphs": [
+    "iOSには~/.sshフォルダはありませんが、サーバーを入力し直す必要はありません。Serverlineは~/.ssh/configを読み込み、サーバーをフォルダに整理し、希望すれば自分のiCloudで同期します。鍵はアプリ内で生成または読み込み、キーチェーンに保存されます。踏み台ホストとポートフォワーディングはServerline Proの機能で、無料版ではサーバー3台まで、ターミナルの全機能と鍵が使えます。詳しくは[iPhoneとiPadでSSH](guide:ssh-on-iphone)をご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "SSH configファイルはどこにありますか？",
+   "a": "macOSとLinuxではホームフォルダの~/.ssh/config、Windowsでは%USERPROFILE%\\.ssh\\configです。最初は存在しないので、作成してchmod 600 ~/.ssh/configで権限を設定します。"
+  },
+  {
+   "q": "ssh_configとsshd_configの違いは？",
+   "a": "ssh_configと~/.ssh/configは、接続する側のクライアントの設定です。sshd_configは、接続先のSSHサーバーの設定です。PermitRootLoginやPasswordAuthenticationのようなオプションはsshd_configに書きます。"
+  },
+  {
+   "q": "SSH configファイルの順序は重要ですか？",
+   "a": "はい。sshは各オプションについて、一致するすべてのHostブロックの中で最初に見つけた値を使います。個別のホストを先に、一般的な標準値のHost *を最後に置きましょう。"
+  },
+  {
+   "q": "特定のホストだけ別のSSH鍵を使うには？",
+   "a": "そのHostブロックに、秘密鍵のパスを指定したIdentityFileとIdentitiesOnly yesを追加します。sshはそのサーバーにその鍵だけを提示します。"
+  },
+  {
+   "q": "SSH configのProxyJumpとは？",
+   "a": "ProxyJumpは、まず踏み台ホストに接続し、そこから目的のサーバーに接続します。HostブロックのProxyJump bastionは、コマンドラインのssh -J bastionと同じです。複数の踏み台はカンマで区切ります。"
+  },
+  {
+   "q": "SSH configで2つのGitHubアカウントを使うには？",
+   "a": "github-workのようなHostエイリアスを作り、HostName github.com、User git、IdentityFileに2つ目の鍵、IdentitiesOnly yesを設定します。そしてgit clone git@github-work:company/repo.gitでクローンします。"
+  },
+  {
+   "q": "sshがあるホストでどの設定を使うか確認するには？",
+   "a": "ssh -G ホスト名を実行します。すべてのHostブロック、Include、標準値を適用した最終的な設定を、接続せずに表示します。"
+  },
+  {
+   "q": "sshが設定ファイルを無視するのはなぜ？",
+   "a": "よくある原因は、Hostのエイリアスが入力した名前と一致しない、前のブロック（多くはHost *）がすでにそのオプションを設定している、ファイルの権限が間違っている、ファイル名がconfig.txtになっている、などです。ssh -Gとssh -vで何が読まれているかがわかります。"
+  }
+ ]
+}

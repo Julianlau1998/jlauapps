@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Permission denied (publickey)の対処法</title>
+<meta name="description" content="SSHの「Permission denied (publickey)」を解決。ユーザー名の間違い、authorized_keys、ファイル権限、違う鍵の提示、ssh -vでのデバッグ、sshd設定を順に確認します。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/ssh-permission-denied-publickey/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Permission denied (publickey)の対処法">
+<meta property="og:description" content="SSHの「Permission denied (publickey)」を解決。ユーザー名の間違い、authorized_keys、ファイル権限、違う鍵の提示、ssh -vでのデバッグ、sshd設定を順に確認します。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/ssh-permission-denied-publickey/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-ssh-permission-denied-publickey.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SSHの「Permission denied (publickey)」を解決する方法", "description": "SSHの「Permission denied (publickey)」を解決。ユーザー名の間違い、authorized_keys、ファイル権限、違う鍵の提示、ssh -vでのデバッグ、sshd設定を順に確認します。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/ja/guides/ssh-permission-denied-publickey/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/ja/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "SSHの「Permission denied (publickey)」を解決する方法", "item": "https://jlauapps.com/ja/guides/ssh-permission-denied-publickey/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "「Permission denied (publickey)」を直すには？", "acceptedAnswer": {"@type": "Answer", "text": "ユーザー名を確認し、公開鍵がそのユーザーの~/.ssh/authorized_keysにあるか確かめ、~/.sshを700、authorized_keysを600にし、-iとIdentitiesOnly=yesで正しい鍵を提示させます。どれが原因かはssh -vとサーバーのSSHログでわかります。"}}, {"@type": "Question", "name": "authorized_keysに鍵があるのに「Permission denied (publickey)」になるのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "多くは権限です。ホームディレクトリ、~/.ssh、authorized_keysのいずれかをほかのユーザーが書き込めると、sshdはファイルを無視します。ほかには、鍵が2行に分かれている、ユーザーが違う、別の鍵が提示されている、AuthorizedKeysFileが別の場所を指している、などの原因があります。"}}, {"@type": "Question", "name": "sshがどの鍵を使っているか確認するには？", "acceptedAnswer": {"@type": "Answer", "text": "ssh -v user@hostを実行し、Offering public keyの行を探します。送られた各鍵のファイルとSHA256フィンガープリントが表示されます。ssh-add -lでエージェント内の鍵が一覧できます。"}}, {"@type": "Question", "name": "AWS EC2の標準のSSHユーザーは？", "acceptedAnswer": {"@type": "Answer", "text": "Amazon Linux、RHEL、SUSEはec2-user、Ubuntuはubuntu、Debianはadminです。起動時に選んだキーペアの.pem鍵を使い、ファイルにはchmod 400か600を設定します。"}}, {"@type": "Question", "name": "代わりにパスワードでログインできますか？", "acceptedAnswer": {"@type": "Answer", "text": "サーバーが許可していればできます。メッセージに(publickey)とあれば、PasswordAuthenticationは無効です。sshd_configで有効に戻すこともできますが、セキュリティが下がります。事業者のWebコンソールから鍵を追加するほうが良い解決策です。"}}, {"@type": "Question", "name": "OpenSSHはまだRSA鍵に対応していますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。OpenSSH 8.8以降、標準で無効になったのはSHA-1を使う古いssh-rsa署名だけです。RSA鍵はrsa-sha2-256とrsa-sha2-512で引き続き使えます。ssh-rsaしか知らないとても古いサーバーやクライアントでは失敗し、Ed25519に切り替えれば解決します。"}}, {"@type": "Question", "name": "「Too many authentication failures」の意味は？", "acceptedAnswer": {"@type": "Answer", "text": "正しい鍵の前に、サーバーのMaxAuthTries（標準は6）を超える数の鍵をエージェントが提示しました。-iと一緒に-o IdentitiesOnly=yesを使うか、~/.ssh/configにIdentitiesOnly yesを書けば、目的の鍵だけが提示されます。"}}, {"@type": "Question", "name": "サーバーのSSHログはどこにありますか？", "acceptedAnswer": {"@type": "Answer", "text": "DebianとUbuntuではjournalctl -u sshか/var/log/auth.log、Fedora、RHEL、Rocky、Almaではjournalctl -u sshdか/var/log/secureです。ログにはbad ownership or modesのように理由が書かれています。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/ssh-permission-denied-publickey/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/ssh-permission-denied-publickey/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/ssh-permission-denied-publickey/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/ssh-permission-denied-publickey/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/ssh-permission-denied-publickey/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Serverlineのガイド</p>
+    <h1>SSHの「Permission denied (publickey)」を解決する方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>「Permission denied (publickey).」は、サーバーが鍵によるログインしか受け付けておらず、SSHクライアントが提示した鍵がそのユーザーではどれも受け付けられなかった、という意味です。ほとんどの場合、ユーザー名が違う、公開鍵がサーバーの~/.ssh/authorized_keysにない、サーバーの~/.sshの権限が緩すぎる、追加した鍵とは別の鍵をクライアントが提示している、のいずれかです。ssh -vでどの鍵が試されているかを確認し、サーバーのSSHログで正確な理由を調べましょう。</p><p>このチェックリストでは、確認する価値のある順にすべての原因を取り上げ、それぞれを確認・修正するコマンドを紹介します。大手クラウドの標準ユーザー、authorized_keysと権限、IdentityFileとIdentitiesOnly、ssh -vの出力の読み方、sshd_configの設定、そして新しいOpenSSHが拒否する古いssh-rsa署名です。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a><p>ターミナル、tmux、サーバウィジェット</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">クイックチェックリスト</a></li><li><a href="#s2">メッセージの意味</a></li><li><a href="#s3">1. 正しいユーザー名を使う</a></li><li><a href="#2-authorized-keys">2. 公開鍵をauthorized_keysに入れる</a></li><li><a href="#s5">3. 権限を直す</a></li><li><a href="#s6">4. 正しい鍵が提示されているか確認する</a></li><li><a href="#5-ssh-v">5. ssh -vでデバッグ：見るべき行</a></li><li><a href="#6-sshd-config">6. サーバー側を確認する：ログとsshd_config</a></li><li><a href="#sshd-config">鍵ログインを妨げるsshd_configの設定</a></li><li><a href="#rsassh-rsa-sha-1">RSA鍵とssh-rsa（SHA-1）の変更</a></li><li><a href="#iphoneipadpermission-denied-publickey">iPhoneとiPadでのPermission denied (publickey)</a></li></ol></details>
+    <section id="s1"><h2>クイックチェックリスト</h2><div class="table-wrap"><table><thead><tr><th>原因</th><th>確認方法</th><th>対処法</th></tr></thead><tbody><tr><td>ユーザー名の間違い</td><td>事業者のドキュメント、クラウドイメージの種類</td><td><code>ssh ubuntu@host</code>、<code>ssh ec2-user@host</code>、...</td></tr><tr><td>公開鍵がサーバーにない</td><td>サーバーで<code>cat ~/.ssh/authorized_keys</code></td><td><code>ssh-copy-id</code>か、手動で行を追加</td></tr><tr><td>権限が緩すぎる</td><td><code>ls -ld ~ ~/.ssh ~/.ssh/authorized_keys</code></td><td><code>chmod 700 ~/.ssh</code>、<code>chmod 600 ~/.ssh/authorized_keys</code></td></tr><tr><td>違う鍵を提示している</td><td><code>ssh -v</code>の<code>Offering public key</code>の行</td><td><code>ssh -i key -o IdentitiesOnly=yes</code></td></tr><tr><td>秘密鍵が無視されている</td><td><code>UNPROTECTED PRIVATE KEY FILE</code>の警告</td><td>秘密鍵に<code>chmod 600</code></td></tr><tr><td>サーバーが鍵ログインを拒否</td><td><code>sudo sshd -T</code>、サーバーのSSHログ</td><td><code>PubkeyAuthentication yes</code>、<code>AllowUsers</code>を確認</td></tr><tr><td>古いssh-rsa署名</td><td><code>ssh -v</code>に<code>no mutual signature algorithm</code></td><td>Ed25519鍵に切り替える</td></tr></tbody></table></div></section><section id="s2"><h2>メッセージの意味</h2><p>かっこ内の文字は、サーバーがまだ許可しているログイン方法の一覧です。(publickey)は鍵によるログインしかできないという意味で、パスワードログインはPasswordAuthentication noで無効になっています。これは多くのクラウドイメージの標準設定です。ですから正しいパスワードを入力しても解決せず、問題は必ず鍵、ユーザー名、サーバーの設定のどれかにあります。(publickey,password)と表示される場合は、サーバーはパスワードも受け付けます。</p></section><section id="s3"><h2>1. 正しいユーザー名を使う</h2><p>鍵はユーザーごとに受け付けられます。rootでログインしようとしても、鍵がubuntuのauthorized_keysにあればPermission deniedになります。クラウドイメージには決まった標準ユーザーがあります。</p><pre><code>ssh ubuntu@203.0.113.10
+ssh -i ~/.ssh/aws-key.pem ec2-user@ec2-203-0-113-10.compute-1.amazonaws.com</code></pre><div class="table-wrap"><table><thead><tr><th>サーバー</th><th>標準ユーザー</th></tr></thead><tbody><tr><td>AWSのAmazon Linux、RHEL、SUSE</td><td><code>ec2-user</code></td></tr><tr><td>AWSのUbuntu</td><td><code>ubuntu</code></td></tr><tr><td>AWSのDebian</td><td><code>admin</code></td></tr><tr><td>ほかのクラウドのUbuntuイメージ（Oracle Cloudなど）</td><td><code>ubuntu</code></td></tr><tr><td>Oracle CloudのOracle Linux</td><td><code>opc</code></td></tr><tr><td>Azure</td><td>VM作成時に選んだ管理者ユーザー</td></tr><tr><td>Google Cloud</td><td>コンソールでSSH鍵に紐づいているユーザー名</td></tr><tr><td>DigitalOcean、Hetzner、多くのVPS事業者</td><td><code>root</code></td></tr><tr><td>Raspberry Pi OS</td><td>Raspberry Pi Imagerで設定したユーザー（標準のpiユーザーはもうありません）</td></tr></tbody></table></div></section><section id="2-authorized-keys"><h2>2. 公開鍵をauthorized_keysに入れる</h2><p>サーバーが知っているのは、対象ユーザーの~/.ssh/authorized_keysに1行ずつ書かれた鍵だけです。ほかにログインする手段（パスワード、コンソール、別の鍵）が残っていれば、ssh-copy-idが権限も含めてすべてやってくれます。なければ手動で行を追加します。</p><p>公開鍵の行全体（ssh-ed25519、ecdsa-sha2-nistp256、ssh-rsaで始まる行）を、1行のままコピーしてください。狭いウィンドウやチャットアプリからコピーして改行が入ると、エラーも出ずに鍵が壊れます。</p><pre><code># 別の方法でまだログインできる場合、パソコンから
+ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10
+
+# サーバー上で手動で（Webコンソール経由）
+mkdir -p ~/.ssh
+echo &#x27;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... anna@laptop&#x27; &gt;&gt; ~/.ssh/authorized_keys
+
+# フィンガープリントを比較：手元の鍵とサーバー上の鍵
+ssh-keygen -lf ~/.ssh/id_ed25519.pub       # パソコンで
+ssh-keygen -lf ~/.ssh/authorized_keys      # サーバーで、鍵ごとに1行</code></pre></section><section id="s5"><h2>3. 権限を直す</h2><p>sshdは、ほかのユーザーが変更できる状態のauthorized_keysを無視します（StrictModes、標準で有効）。これはファイル、~/.sshフォルダ、ホームディレクトリそのものに当てはまります。このときサーバーのログにはAuthentication refused: bad ownership or modesと出ますが、クライアントにはPermission deniedとしか表示されません。</p><p>クライアント側では、ほかのユーザーが読める秘密鍵をsshが拒否し、WARNING: UNPROTECTED PRIVATE KEY FILE!とPermissions 0644 ... are too openを表示します。その鍵はスキップされ、それが唯一の鍵ならログインは失敗します。</p><pre><code># サーバー上で、ログインするユーザーとして
+chmod go-w ~
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+chown -R &quot;$USER&quot;:&quot;$USER&quot; ~/.ssh
+
+# RHEL、Fedora、Rocky、Alma：SELinuxのラベルも元に戻す
+restorecon -Rv ~/.ssh
+
+# 自分のパソコンで：秘密鍵は自分だけが読めるように
+chmod 600 ~/.ssh/id_ed25519</code></pre><div class="table-wrap"><table><thead><tr><th>パス</th><th>権限</th><th>所有者</th></tr></thead><tbody><tr><td>ホームディレクトリ<code>~</code></td><td>グループやその他が書き込めない（例：<code>755</code>か<code>750</code>）</td><td>そのユーザー</td></tr><tr><td><code>~/.ssh</code></td><td><code>700</code></td><td>そのユーザー</td></tr><tr><td><code>~/.ssh/authorized_keys</code></td><td><code>600</code></td><td>そのユーザー</td></tr><tr><td>クライアントの秘密鍵</td><td><code>600</code>（または<code>400</code>）</td><td>あなた</td></tr></tbody></table></div></section><a class="guide-feature" href="/ja/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-ja-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-ja-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Serverlineならもっと簡単</b><small>ターミナル、tmux、サーバウィジェット</small><em>詳しく見る →</em></span></a><section id="s6"><h2>4. 正しい鍵が提示されているか確認する</h2><p>オプションなしの場合、sshはSSHエージェントに読み込まれた鍵と、標準のファイル（~/.ssh/id_ed25519、id_ecdsa、id_rsaなど）を試します。aws-key.pemやgithub_deployのように別の名前の鍵は、-iかIdentityFileで指定しない限り試されません。</p><p>エージェントに鍵がたくさんあると、正しい鍵の番が来る前にサーバーに切断されることがあります。MaxAuthTries（標準は6）回試すと、Too many authentication failuresで接続が切られます。IdentitiesOnly yesを指定すると、sshは設定した鍵だけを提示します。</p><pre><code># 一度だけ
+ssh -i ~/.ssh/aws-key.pem -o IdentitiesOnly=yes ec2-user@203.0.113.10
+
+# 恒久的に、~/.ssh/configで
+Host myserver
+    HostName 203.0.113.10
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+
+# エージェントにある鍵は？
+ssh-add -l</code></pre><ul><li>Host、User、IdentityFileなどのオプションは、<a href="/ja/guides/ssh-config-file/">~/.ssh/configファイル</a>のガイドで詳しく説明しています。</li></ul></section><section id="5-ssh-v"><h2>5. ssh -vでデバッグ：見るべき行</h2><p>ssh -vはログインの全ステップを表示します。全部読む必要はありません。最後のほうにある次の行を探しましょう。</p><pre><code>$ ssh -v deploy@203.0.113.10
+...
+debug1: Authentications that can continue: publickey
+debug1: Next authentication method: publickey
+debug1: Will attempt key: /home/anna/.ssh/id_ed25519 ED25519 SHA256:4mQ...  agent
+debug1: Will attempt key: /home/anna/.ssh/id_rsa
+debug1: Offering public key: /home/anna/.ssh/id_ed25519 ED25519 SHA256:4mQ... agent
+debug1: Authentications that can continue: publickey
+debug1: Trying private key: /home/anna/.ssh/id_rsa
+debug1: No more authentication methods to try.
+deploy@203.0.113.10: Permission denied (publickey).</code></pre><ul><li>さらに詳しく見るには-vvvを使います。Offeringの行のSHA256フィンガープリントを、サーバーでのssh-keygen -lf ~/.ssh/authorized_keysの結果と比べましょう。一覧になければ、その鍵は単にサーバーにありません。</li></ul><div class="table-wrap"><table><thead><tr><th>行</th><th>意味</th></tr></thead><tbody><tr><td><code>Will attempt key: ...</code></td><td>sshがこれから試す鍵（この順番で）</td></tr><tr><td><code>Offering public key: ...</code></td><td>この鍵がサーバーに送られた</td></tr><tr><td>提示の直後に<code>Authentications that can continue: publickey</code></td><td>サーバーはこのユーザーでその鍵を受け付けなかった</td></tr><tr><td><code>Server accepts key: ...</code></td><td>鍵は問題なし。それでもログインできないなら、秘密鍵かそのパスフレーズに問題あり</td></tr><tr><td><code>Trying private key: ...</code> / <code>no such identity</code></td><td>sshが存在しない標準の鍵ファイルを探した</td></tr><tr><td><code>send_pubkey_test: no mutual signature algorithm</code></td><td>相手が受け付けない署名アルゴリズムのRSA鍵（下記参照）</td></tr><tr><td><code>No more authentication methods to try.</code></td><td>すべての鍵が拒否され、ログイン失敗</td></tr></tbody></table></div></section><section id="6-sshd-config"><h2>6. サーバー側を確認する：ログとsshd_config</h2><p>クライアントには、鍵が拒否された理由は伝えられません。サーバーのログにははっきり書かれています。たとえばAuthentication refused: bad ownership or modes for directory /home/deploy、あるいはユーザーが存在しない場合のInvalid user admin from 198.51.100.7です。コンソールからサーバーにアクセスできるなら、まずそこを見ましょう。</p><pre><code># Debian、Ubuntu
+sudo journalctl -u ssh -n 50 --no-pager
+sudo tail -n 50 /var/log/auth.log
+
+# Fedora、RHEL、Rocky、Alma
+sudo journalctl -u sshd -n 50 --no-pager
+sudo tail -n 50 /var/log/secure</code></pre></section><section id="sshd-config"><h2>鍵ログインを妨げるsshd_configの設定</h2><p>標準設定では鍵ログインが許可されているので、ここに問題があるなら誰かが何かを変えています。有効な値はsshd -Tで確認しましょう。最近のディストリビューションは/etc/ssh/sshd_config.d/にファイルを追加し、ほとんどのオプションはsshdが最初に読んだ値が優先されるからです。</p><pre><code># すべてのIncludeファイルを適用した後の有効な設定
+sudo sshd -T | grep -iE &#x27;pubkeyauthentication|authorizedkeysfile|permitrootlogin|passwordauthentication|allowusers|allowgroups|pubkeyacceptedalgorithms&#x27;
+
+# 再起動の前に設定のエラーを確認
+sudo sshd -t
+
+# Debian、Ubuntu
+sudo systemctl restart ssh
+# Fedora、RHELなど多くのディストリビューション
+sudo systemctl restart sshd</code></pre><div class="table-wrap"><table><thead><tr><th>設定</th><th>標準値</th><th>問題になる場合</th></tr></thead><tbody><tr><td><code>PubkeyAuthentication</code></td><td><code>yes</code></td><td><code>no</code>になっている</td></tr><tr><td><code>AuthorizedKeysFile</code></td><td><code>.ssh/authorized_keys .ssh/authorized_keys2</code></td><td>鍵がある場所と違うパスを指している</td></tr><tr><td><code>PermitRootLogin</code></td><td><code>prohibit-password</code></td><td><code>no</code>なのにrootでログインしている</td></tr><tr><td><code>AllowUsers</code> / <code>AllowGroups</code></td><td>未設定</td><td>設定されていて、自分のユーザーが含まれていない</td></tr><tr><td><code>PubkeyAcceptedAlgorithms</code></td><td>最新のアルゴリズム、<code>ssh-rsa</code>なし</td><td>クライアントがssh-rsa（SHA-1）でしか署名できない</td></tr></tbody></table></div></section><section id="rsassh-rsa-sha-1"><h2>RSA鍵とssh-rsa（SHA-1）の変更</h2><p>OpenSSH 8.8（2021年）以降、SHA-1を使うssh-rsa署名アルゴリズムは標準で無効になっています。RSA鍵そのものは引き続き使えます。最近のクライアントとサーバーは、代わりにrsa-sha2-256かrsa-sha2-512で署名します。問題が起きるのは、どちらかが古い場合です。新しいクライアントがとても古いサーバーや機器に接続すると、ssh -vにsend_pubkey_test: no mutual signature algorithmと表示されます。古いクライアントやライブラリが新しいサーバーに接続すると失敗し、サーバーのログにはssh-rsaがPubkeyAcceptedAlgorithmsに含まれていないと出ます。</p><p>きれいな解決策は新しいEd25519鍵です。この10年のOpenSSHならどのバージョンでも対応しています。特定のホストだけPubkeyAcceptedAlgorithms +ssh-rsaでssh-rsaを再び有効にする方法も応急処置にはなりますが、弱いSHA-1署名が戻ってきます。</p><pre><code>ssh-keygen -t ed25519 -C &quot;anna@laptop&quot;
+ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10
+
+# 古いホスト1台だけの応急処置、~/.ssh/configで
+Host old-nas
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa</code></pre></section><section id="iphoneipadpermission-denied-publickey"><h2>iPhoneとiPadでのPermission denied (publickey)</h2><p>iOSのSSHアプリでも原因は同じですが、一つ加わります。アプリで作った鍵は新しい鍵なので、ほかのパソコンの鍵と同じように、最初のログインの前に公開鍵をサーバーのauthorized_keysに追加しておく必要があります。アプリから公開鍵をコピーし、サーバーに追加して、正しいユーザー名で接続しましょう。</p><p><a class="app-mention" href="/ja/serverline/">Serverline</a>: SSHクライアント&amp;SFTPは、Ed25519、ECDSA、RSA鍵の生成と読み込みに対応し、鍵をSecure Enclaveに保管してデバイスの外に出さないこともできます。SHA-1を使わない最新のアルゴリズムだけを使うため、ssh-rsaしか提供しないとても古いサーバーは、アップデートするか新しい種類の鍵が必要です。鍵をサーバーに追加する手順は、<a href="/ja/guides/ssh-key-iphone/">iPhoneでSSH鍵を作成する</a>ガイドで順に説明しています。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a></h2>
+        <p>サーバをポケットに。本物のターミナル、接続が切れても続くtmux、SFTPエディタ、CPU・RAM・ディスクのウィジェット、そしてダウン時のアラート。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/serverline/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>「Permission denied (publickey)」を直すには？</summary><p>ユーザー名を確認し、公開鍵がそのユーザーの~/.ssh/authorized_keysにあるか確かめ、~/.sshを700、authorized_keysを600にし、-iとIdentitiesOnly=yesで正しい鍵を提示させます。どれが原因かはssh -vとサーバーのSSHログでわかります。</p></details><details><summary>authorized_keysに鍵があるのに「Permission denied (publickey)」になるのはなぜ？</summary><p>多くは権限です。ホームディレクトリ、~/.ssh、authorized_keysのいずれかをほかのユーザーが書き込めると、sshdはファイルを無視します。ほかには、鍵が2行に分かれている、ユーザーが違う、別の鍵が提示されている、AuthorizedKeysFileが別の場所を指している、などの原因があります。</p></details><details><summary>sshがどの鍵を使っているか確認するには？</summary><p>ssh -v user@hostを実行し、Offering public keyの行を探します。送られた各鍵のファイルとSHA256フィンガープリントが表示されます。ssh-add -lでエージェント内の鍵が一覧できます。</p></details><details><summary>AWS EC2の標準のSSHユーザーは？</summary><p>Amazon Linux、RHEL、SUSEはec2-user、Ubuntuはubuntu、Debianはadminです。起動時に選んだキーペアの.pem鍵を使い、ファイルにはchmod 400か600を設定します。</p></details><details><summary>代わりにパスワードでログインできますか？</summary><p>サーバーが許可していればできます。メッセージに(publickey)とあれば、PasswordAuthenticationは無効です。sshd_configで有効に戻すこともできますが、セキュリティが下がります。事業者のWebコンソールから鍵を追加するほうが良い解決策です。</p></details><details><summary>OpenSSHはまだRSA鍵に対応していますか？</summary><p>はい。OpenSSH 8.8以降、標準で無効になったのはSHA-1を使う古いssh-rsa署名だけです。RSA鍵はrsa-sha2-256とrsa-sha2-512で引き続き使えます。ssh-rsaしか知らないとても古いサーバーやクライアントでは失敗し、Ed25519に切り替えれば解決します。</p></details><details><summary>「Too many authentication failures」の意味は？</summary><p>正しい鍵の前に、サーバーのMaxAuthTries（標準は6）を超える数の鍵をエージェントが提示しました。-iと一緒に-o IdentitiesOnly=yesを使うか、~/.ssh/configにIdentitiesOnly yesを書けば、目的の鍵だけが提示されます。</p></details><details><summary>サーバーのSSHログはどこにありますか？</summary><p>DebianとUbuntuではjournalctl -u sshか/var/log/auth.log、Fedora、RHEL、Rocky、Almaではjournalctl -u sshdか/var/log/secureです。ログにはbad ownership or modesのように理由が書かれています。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/serverline/">Serverline</a>
+    <p>ターミナル、tmux、サーバウィジェット</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/ssh-connection-refused/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHの「Connection refused」と「Connection timed out」を解決する方法</h3>
+  <p>「ssh: connect to host port 22: Connection refused」と「Connection timed out」の対処法。sshd停止、ポート、ufw、クラウドのファイアウォール、fail2ban。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-key-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする</h3>
+  <p>iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-config-file/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH configファイルを解説：~/.ssh/configの書き方と例</h3>
+  <p>~/.ssh/configの仕組みを例で解説。Host、HostName、User、Port、IdentityFile、ProxyJump、ワイルドカード、完全なサンプルファイルとよくある間違い。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-host-key-changed/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHの「REMOTE HOST IDENTIFICATION HAS CHANGED」の意味と解決方法</h3>
+  <p>「REMOTE HOST IDENTIFICATION HAS CHANGED!」と「Host key verification failed」の対処法。新しいフィンガープリントを確認してからssh-keygen -Rを実行します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

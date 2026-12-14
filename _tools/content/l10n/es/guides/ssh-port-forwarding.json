@@ -1,0 +1,237 @@
+{
+ "source": "ssh-port-forwarding",
+ "app": "serverline",
+ "slug": "redireccion-puertos-ssh",
+ "title": "Redirección de puertos SSH: ejemplos con -L, -R y -D",
+ "description": "Redirección de puertos y túneles SSH explicados: local (-L), remota (-R) y SOCKS dinámica (-D) con comandos para copiar, -N -f, hosts de salto y seguridad.",
+ "h1": "Redirección de puertos SSH explicada: túneles locales, remotos y dinámicos",
+ "intro": "La redirección de puertos SSH (port forwarding) envía conexiones TCP a través de una conexión SSH cifrada. `ssh -L 8080:localhost:80 user@server` hace que un puerto del servidor sea accesible en tu propio ordenador (redirección local), `ssh -R 9000:localhost:3000 user@server` hace que un puerto de tu ordenador sea accesible en el servidor (redirección remota) y `ssh -D 1080 user@server` convierte ssh en un proxy SOCKS (redirección dinámica). Añade `-N` si solo quieres el túnel y no un shell.\n\nEsta guía explica cada tipo con palabras y comandos para copiar, y después cómo dejar túneles en segundo plano, GatewayPorts, hosts de salto, las líneas equivalentes de ~/.ssh/config, ajustes de seguridad y los mensajes de error con los que te vas a encontrar.",
+ "sections": [
+  {
+   "h2": "Los tres tipos de un vistazo",
+   "table": {
+    "head": [
+     "Tipo",
+     "Opción",
+     "Escucha en",
+     "Reenvía a",
+     "Uso típico"
+    ],
+    "rows": [
+     [
+      "Local",
+      "`-L`",
+      "Tu ordenador",
+      "Un host y puerto vistos desde el servidor SSH",
+      "Base de datos o panel de administración detrás de un cortafuegos"
+     ],
+     [
+      "Remota",
+      "`-R`",
+      "El servidor SSH",
+      "Un host y puerto vistos desde tu ordenador",
+      "Enseñar un servidor de desarrollo local, llegar a una máquina detrás de NAT"
+     ],
+     [
+      "Dinámica",
+      "`-D`",
+      "Tu ordenador (proxy SOCKS)",
+      "Cualquier destino que pida la app",
+      "Navegar a través del servidor, llegar a muchos hosts internos"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Redirección de puertos local (ssh -L)",
+   "paragraphs": [
+    "Sintaxis: `ssh -L [bind_address:]local_port:destination:destination_port user@ssh_server`.",
+    "Dicho con palabras: tu app se conecta a localhost:local_port. ssh lleva los datos por la conexión cifrada hasta el servidor SSH, y el servidor abre una conexión a destination:destination_port. El destino se resuelve desde el punto de vista del servidor, así que `localhost` ahí significa el propio servidor, y una IP privada como 10.0.1.20 significa una máquina de la red del servidor.",
+    "Puedes usar -L varias veces para abrir varios túneles con una sola conexión."
+   ],
+   "code": "# panel de administración web que solo escucha en 127.0.0.1:8080 en el servidor\nssh -N -L 8080:localhost:8080 admin@203.0.113.10\n# después abre http://localhost:8080 en el navegador\n\n# PostgreSQL en otra máquina de la red privada del servidor\nssh -N -L 5433:10.0.1.20:5432 admin@bastion.example.com\n\n# dos túneles a la vez\nssh -N -L 5433:10.0.1.20:5432 -L 6380:10.0.1.21:6379 admin@bastion.example.com"
+  },
+  {
+   "h2": "Ejemplo: una base de datos detrás de un cortafuegos",
+   "paragraphs": [
+    "El uso más habitual de -L: la base de datos solo escucha en una dirección privada y solo SSH está abierto a internet. Con el túnel en marcha, tu cliente de base de datos se conecta a localhost:5433 como si la base de datos fuera local. La base de datos no necesita ningún cambio y su puerto sigue cerrado en el cortafuegos.",
+    "Elige un puerto local libre (5433 en lugar de 5432) para que el túnel no choque con una base de datos que tengas en tu propio ordenador. Tienes una guía completa con claves, known hosts y ajustes en [túnel SSH a una base de datos](guide:ssh-tunnel-database)."
+   ],
+   "code": "ssh -N -L 5433:127.0.0.1:5432 deploy@vps.example.com\n# en un segundo terminal\npsql \"host=localhost port=5433 dbname=app user=readonly\""
+  },
+  {
+   "h2": "Redirección de puertos remota (ssh -R)",
+   "paragraphs": [
+    "Sintaxis: `ssh -R [bind_address:]remote_port:destination:destination_port user@ssh_server`.",
+    "Dicho con palabras: el servidor SSH abre remote_port. Lo que se conecte ahí vuelve por la conexión SSH hasta tu ordenador, que se conecta a destination:destination_port desde su propio punto de vista. Es la imagen especular de -L.",
+    "Usos: enseñar un servidor de desarrollo de tu portátil a alguien que puede llegar al servidor, recibir un webhook en una app local o llegar a una máquina de casa que está detrás de NAT sin abrir puertos en el router."
+   ],
+   "code": "# el servidor de desarrollo del portátil en localhost:3000 pasa a ser el puerto 9000 del servidor\nssh -N -R 9000:localhost:3000 deploy@vps.example.com\n\n# en el servidor:\ncurl http://localhost:9000"
+  },
+  {
+   "h2": "GatewayPorts: hacer accesible desde fuera una redirección remota",
+   "paragraphs": [
+    "Por defecto, un puerto -R solo escucha en la interfaz de loopback del servidor, así que solo pueden usarlo los programas del propio servidor. Para llegar a él desde internet, el servidor tiene que permitirlo con GatewayPorts en /etc/ssh/sshd_config: `no` (por defecto), `yes` (escuchar siempre en todas las interfaces) o `clientspecified` (el cliente elige la dirección de escucha).",
+    "En el lado del cliente, los puertos -L también escuchan solo en localhost por defecto. `-g` o una dirección de escucha explícita como `0.0.0.0:8080:...` los abre a otras máquinas de tu red. Hazlo solo en redes de confianza."
+   ],
+   "code": "# /etc/ssh/sshd_config en el servidor\nGatewayPorts clientspecified\n\n# prueba y recarga (en Fedora y RHEL el servicio se llama sshd)\nsudo sshd -t && sudo systemctl reload ssh\n\n# ahora el cliente puede escuchar en todas las interfaces\nssh -N -R 0.0.0.0:9000:localhost:3000 deploy@vps.example.com"
+  },
+  {
+   "h2": "Redirección de puertos dinámica (ssh -D): proxy SOCKS",
+   "paragraphs": [
+    "`ssh -D 1080 user@server` abre un proxy SOCKS4/SOCKS5 en localhost:1080. Cada app que configures para usar este proxy envía sus conexiones a través del servidor, al destino que pida. Es práctico para abrir varias interfaces web internas sin un -L por puerto, o para navegar con la IP del servidor.",
+    "No es una VPN: solo pasan por él las apps configuradas para usar el proxy. Deja que el proxy resuelva también los nombres de host (socks5h en curl, «DNS del proxy al usar SOCKS v5» en Firefox); si no, los nombres internos no se resolverán y las consultas DNS se saltarán el túnel."
+   ],
+   "code": "ssh -N -D 1080 admin@bastion.example.com\n\n# prueba: debería mostrar la IP pública del servidor\ncurl --proxy socks5h://localhost:1080 https://ifconfig.me\n\n# abre una página interna por su nombre a través del proxy\ncurl --proxy socks5h://localhost:1080 http://grafana.internal:3000"
+  },
+  {
+   "h2": "Túneles en segundo plano: -N, -f y otras opciones útiles",
+   "table": {
+    "head": [
+     "Opción",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`-N`",
+      "Sin comando remoto ni shell. Solo redirige puertos"
+     ],
+     [
+      "`-f`",
+      "Pasa a segundo plano tras iniciar sesión (la petición de contraseña o frase sigue funcionando)"
+     ],
+     [
+      "`-o ExitOnForwardFailure=yes`",
+      "Sale si no se puede crear una redirección, en lugar de seguir sin ella"
+     ],
+     [
+      "`-o ServerAliveInterval=60`",
+      "Keepalive para detectar y cerrar las conexiones muertas"
+     ],
+     [
+      "`-g`",
+      "Permite que otros hosts se conecten a tus puertos locales redirigidos"
+     ],
+     [
+      "`-C`",
+      "Comprime los datos, ayuda en conexiones lentas"
+     ],
+     [
+      "`-J user@jumphost`",
+      "Llega al servidor SSH a través de un host de salto"
+     ]
+    ]
+   },
+   "code": "ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 \\\n    -L 5433:10.0.1.20:5432 admin@bastion.example.com\n\n# búscalo y detenlo más tarde\npgrep -af 'ssh -f -N'\nkill <PID>",
+   "paragraphs": [
+    "Nota: un túnel en segundo plano no se reinicia tras un corte de red. Para un túnel permanente, usa autossh o un servicio de systemd que reinicie ssh."
+   ]
+  },
+  {
+   "h2": "Redirección de puertos a través de un host de salto (-J)",
+   "paragraphs": [
+    "Si el destino solo es accesible a través de un host bastión, tienes dos opciones. Redirigir directamente a través del bastión: el bastión se conecta a la base de datos, y el host de la base de datos no necesita SSH. O saltar por el bastión hasta un servidor SSH interno con -J y redirigir desde ahí: entonces `localhost` en la redirección significa el servidor interno."
+   ],
+   "code": "# 1) el bastión se conecta a la base de datos en 10.0.1.20:5432\nssh -N -L 5433:10.0.1.20:5432 admin@bastion.example.com\n\n# 2) SSH a 10.0.1.20 a través del bastión, redirigiendo a su propio localhost\nssh -N -J admin@bastion.example.com -L 5433:localhost:5432 admin@10.0.1.20"
+  },
+  {
+   "h2": "Redirección de puertos en ~/.ssh/config",
+   "paragraphs": [
+    "Los túneles que usas a menudo tienen su sitio en el archivo de configuración. Ojo a la sintaxis: un espacio entre el puerto local y el destino. Con este bloque, `ssh -N db-tunnel` abre los dos túneles. Más opciones en [el archivo de configuración SSH explicado](guide:ssh-config-file)."
+   ],
+   "code": "Host db-tunnel\n    HostName bastion.example.com\n    User admin\n    LocalForward 5433 10.0.1.20:5432\n    LocalForward 8080 127.0.0.1:8080\n    ExitOnForwardFailure yes\n    ServerAliveInterval 60\n\nHost share-dev\n    HostName vps.example.com\n    User deploy\n    RemoteForward 9000 localhost:3000\n\nHost proxy\n    HostName bastion.example.com\n    User admin\n    DynamicForward 1080"
+  },
+  {
+   "h2": "Notas de seguridad",
+   "list": [
+    "Deja las redirecciones en localhost. Un puerto ligado a 0.0.0.0 con -g o GatewayPorts está abierto a cualquiera que pueda llegar a esa máquina.",
+    "SSH solo cifra el tramo entre tú y el servidor SSH. Del servidor al destino el tráfico va sin cifrar, salvo que el propio servicio use TLS.",
+    "Por defecto, cualquiera con acceso SSH puede redirigir puertos (AllowTcpForwarding yes). En un bastión, restríngelo en sshd_config con AllowTcpForwarding local o no, PermitOpen para los destinos permitidos y PermitListen para los puertos -R, por ejemplo dentro de un bloque Match User.",
+    "Para una clave solo de túnel, limítala en authorized_keys: `restrict,port-forwarding,permitopen=\"10.0.1.20:5432\" ssh-ed25519 AAAA...` permite exactamente una redirección y nada más.",
+    "Comprueba la huella de la clave de host en la primera conexión. Un túnel hacia un servidor suplantado envía la contraseña de tu base de datos a quien no debe.",
+    "Cierra los túneles que ya no necesites, sobre todo los -R, que exponen tu propio ordenador."
+   ]
+  },
+  {
+   "h2": "Errores habituales y soluciones",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "bind [127.0.0.1]:5433: Address already in use",
+      "El puerto local está ocupado, a menudo por un túnel antiguo",
+      "Elige otro puerto o detén el ssh antiguo"
+     ],
+     [
+      "channel 2: open failed: connect failed: Connection refused",
+      "No hay nada escuchando en el destino, visto desde el servidor",
+      "Comprueba host y puerto desde el servidor, por ejemplo con `ss -tlnp`"
+     ],
+     [
+      "open failed: administratively prohibited",
+      "La redirección está desactivada o no se permite para ese destino",
+      "Revisa AllowTcpForwarding y PermitOpen en el servidor"
+     ],
+     [
+      "Warning: remote port forwarding failed for listen port 9000",
+      "Puerto ocupado en el servidor o no permitido",
+      "Elige otro puerto, revisa PermitListen"
+     ],
+     [
+      "El túnel funciona en el servidor, pero no desde fuera",
+      "Puerto -R ligado a loopback",
+      "Configura GatewayPorts en el servidor (ver arriba)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Redirección de puertos en iPhone y iPad",
+   "paragraphs": [
+    "En iOS el túnel vive dentro de una app, e iOS corta las conexiones de red de las apps en segundo plano, así que las redirecciones son para usarlas mientras la app está activa. Serverline admite hosts de salto y redirección de puertos para servidores detrás de un host bastión, como parte de Serverline Pro, y se reconecta automáticamente cuando vuelves a la app. Si solo necesitas una base de datos, DB Editor monta el túnel SSH por ti, consulta [túnel SSH a una base de datos](guide:ssh-tunnel-database). Para empezar: [SSH en iPhone y iPad](guide:ssh-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué diferencia hay entre ssh -L y ssh -R?",
+   "a": "-L abre un puerto en tu ordenador y lo reenvía a un destino visto desde el servidor. -R abre un puerto en el servidor y lo reenvía de vuelta a un destino visto desde tu ordenador. -L te trae un servicio remoto; -R publica un servicio local en el servidor."
+  },
+  {
+   "q": "¿Cómo creo un túnel SSH?",
+   "a": "Ejecuta ssh -N -L puerto_local:destino:puerto usuario@servidor, por ejemplo ssh -N -L 8080:localhost:80 admin@203.0.113.10, y conéctate a localhost:8080. El túnel sigue abierto mientras se ejecute el comando ssh."
+  },
+  {
+   "q": "¿Qué hace ssh -N?",
+   "a": "-N le dice a ssh que no ejecute ningún comando remoto ni abra un shell. La conexión solo transporta las redirecciones de puertos. Combínalo con -f para mandar ssh a segundo plano."
+  },
+  {
+   "q": "¿Un túnel SSH es lo mismo que una VPN?",
+   "a": "No. Una VPN lleva todo el tráfico del dispositivo a una red. Un túnel SSH reenvía puertos sueltos, o con -D un proxy SOCKS que solo usan las apps configuradas. Para una base de datos o un panel web, un túnel es más sencillo."
+  },
+  {
+   "q": "¿Cómo cierro un túnel SSH que está en segundo plano?",
+   "a": "Busca el proceso con pgrep -af 'ssh -f -N' (o ps aux | grep ssh) y termínalo con kill y el ID del proceso. Los túneles en primer plano se cierran con Ctrl+C."
+  },
+  {
+   "q": "¿Por qué otros ordenadores no llegan a mi puerto redirigido?",
+   "a": "Las redirecciones escuchan en localhost por defecto. Para -L usa -g o una dirección de escucha como 0.0.0.0:8080:host:puerto. Para -R, el servidor tiene que permitirlo con GatewayPorts yes o clientspecified en sshd_config."
+  },
+  {
+   "q": "¿Puedo añadir una redirección a una sesión SSH que ya está abierta?",
+   "a": "Con la secuencia de escape ~C puedes escribir -L, -R o -D en una sesión en marcha. Desde OpenSSH 9.2 esta línea de comandos está desactivada por defecto y necesita EnableEscapeCommandline yes en tu configuración de ssh."
+  },
+  {
+   "q": "¿La redirección de puertos SSH funciona en Windows?",
+   "a": "Sí. Windows 10 y 11 incluyen el cliente OpenSSH, así que ssh -L, -R y -D funcionan en PowerShell o en el símbolo del sistema con la misma sintaxis."
+  },
+  {
+   "q": "¿Es segura la redirección de puertos SSH?",
+   "a": "El camino hasta el servidor SSH va cifrado y autenticado. Deja las redirecciones ligadas a localhost, verifica la clave de host y, en los servidores, limita las redirecciones con AllowTcpForwarding, PermitOpen y claves restringidas."
+  }
+ ]
+}

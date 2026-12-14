@@ -1,0 +1,233 @@
+{
+ "source": "python-calculator",
+ "app": "python-editor",
+ "slug": "calculatrice-python",
+ "title": "Calculatrice en Python : le code pas à pas",
+ "description": "Coder une calculatrice en Python pas à pas : input, opérateurs, gestion des erreurs, boucle, fonctions, expressions et fenêtre tkinter. Code complet.",
+ "h1": "Calculatrice en Python : la coder pas à pas, avec le code complet",
+ "intro": "Une calculatrice simple en Python lit deux nombres avec float(input()), demande un opérateur et choisit +, -, * ou / avec if/elif. Ajoutez try/except pour que les lettres et la division par zéro ne la fassent pas planter, mettez le tout dans une boucle while, et vous avez une calculatrice qui fonctionne en une trentaine de lignes.\n\nCe guide la construit en huit étapes. Chaque étape ajoute une idée et tourne toute seule. L’étape 6 est le programme console complet, l’étape 7 calcule des expressions entières comme (2 + 3) * 4 en toute sécurité sans eval(), et l’étape 8 la place dans une fenêtre avec des boutons.",
+ "sections": [
+  {
+   "h2": "Le plan : huit étapes",
+   "table": {
+    "head": [
+     "Étape",
+     "Nouvelle notion",
+     "Résultat"
+    ],
+    "rows": [
+     [
+      "1",
+      "`input()` and `float()`",
+      "additionne deux nombres"
+     ],
+     [
+      "2",
+      "`if`/`elif`/`else`",
+      "les quatre opérations"
+     ],
+     [
+      "3",
+      "`try`/`except`",
+      "pas de plantage sur des lettres ou une division par zéro"
+     ],
+     [
+      "4",
+      "boucle `while`",
+      "calculer autant de fois que vous voulez"
+     ],
+     [
+      "5",
+      "fonctions et dictionnaire",
+      "court, facile à étendre"
+     ],
+     [
+      "6",
+      "programme complet",
+      "historique, puissances, affichage plus propre"
+     ],
+     [
+      "7",
+      "`ast` au lieu de `eval()`",
+      "expressions entières comme (2 + 3) * 4"
+     ],
+     [
+      "8",
+      "`tkinter`",
+      "une fenêtre avec des boutons"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Étape 1 : lire deux nombres et les additionner",
+   "paragraphs": [
+    "input() renvoie toujours du texte, donc \"2\" + \"3\" donnerait \"23\". float() transforme d’abord le texte en nombre. Utilisez float plutôt que int pour que 2.5 fonctionne aussi."
+   ],
+   "code": "a = float(input(\"First number: \"))\nb = float(input(\"Second number: \"))\nprint(\"Sum:\", a + b)"
+  },
+  {
+   "h2": "Étape 2 : choisir l’opérateur avec if et elif",
+   "paragraphs": [
+    "L’utilisateur tape maintenant aussi un opérateur. if/elif/else choisit le bon calcul, et else intercepte tout ce qui est inconnu."
+   ],
+   "code": "a = float(input(\"First number: \"))\nop = input(\"Operator (+, -, *, /): \").strip()\nb = float(input(\"Second number: \"))\n\nif op == \"+\":\n    result = a + b\nelif op == \"-\":\n    result = a - b\nelif op == \"*\":\n    result = a * b\nelif op == \"/\":\n    result = a / b\nelse:\n    result = None\n    print(\"Unknown operator:\", op)\n\nif result is not None:\n    print(f\"{a} {op} {b} = {result}\")",
+   "table": {
+    "head": [
+     "Symbole",
+     "Opération",
+     "Exemple",
+     "Résultat"
+    ],
+    "rows": [
+     [
+      "`+`",
+      "addition",
+      "`7 + 2`",
+      "9"
+     ],
+     [
+      "`-`",
+      "soustraction",
+      "`7 - 2`",
+      "5"
+     ],
+     [
+      "`*`",
+      "multiplication",
+      "`7 * 2`",
+      "14"
+     ],
+     [
+      "`/`",
+      "division",
+      "`7 / 2`",
+      "3.5"
+     ],
+     [
+      "`//`",
+      "division entière",
+      "`7 // 2`",
+      "3"
+     ],
+     [
+      "`%`",
+      "reste (modulo)",
+      "`7 % 2`",
+      "1"
+     ],
+     [
+      "`**`",
+      "puissance",
+      "`7 ** 2`",
+      "49"
+     ],
+     [
+      "`** 0.5`",
+      "racine carrée",
+      "`16 ** 0.5`",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Étape 3 : gérer les mauvaises saisies et la division par zéro",
+   "paragraphs": [
+    "Si l’on tape une lettre, float() lève une ValueError, et une division par zéro lève une ZeroDivisionError. try/except intercepte les deux. read_number() redemande jusqu’à ce que la saisie soit un nombre et accepte aussi la virgule comme séparateur décimal, pratique avec un clavier français. Ce que signifient ces erreurs est expliqué dans [les messages d’erreur Python expliqués](guide:python-errors-explained)."
+   ],
+   "code": "def read_number(prompt):\n    while True:\n        text = input(prompt).replace(\",\", \".\").strip()\n        try:\n            return float(text)\n        except ValueError:\n            print(\"That is not a number, please try again.\")\n\na = read_number(\"First number: \")\nb = read_number(\"Second number: \")\ntry:\n    print(\"Result:\", a / b)\nexcept ZeroDivisionError:\n    print(\"You cannot divide by zero.\")"
+  },
+  {
+   "h2": "Étape 4 : calculer encore et encore avec une boucle",
+   "paragraphs": [
+    "Une boucle while True garde la calculatrice en marche jusqu’à ce que l’utilisateur tape q. Ici, tout le calcul se tape sur une ligne, comme 12 * 4, et split() le découpe en trois morceaux."
+   ],
+   "code": "while True:\n    line = input(\"Calculation like 12 * 4 (q to quit): \").strip()\n    if line.lower() == \"q\":\n        break\n    parts = line.replace(\",\", \".\").split()\n    if len(parts) != 3:\n        print(\"Please type number, operator, number with spaces.\")\n        continue\n    a, op, b = parts\n    try:\n        a, b = float(a), float(b)\n        if op == \"+\":\n            print(a + b)\n        elif op == \"-\":\n            print(a - b)\n        elif op == \"*\":\n            print(a * b)\n        elif op == \"/\":\n            print(a / b)\n        else:\n            print(\"Unknown operator:\", op)\n    except ValueError:\n        print(\"Those are not numbers.\")\n    except ZeroDivisionError:\n        print(\"You cannot divide by zero.\")\nprint(\"Bye!\")"
+  },
+  {
+   "h2": "Étape 5 : des fonctions et un dictionnaire d’opérateurs",
+   "paragraphs": [
+    "Le module operator fournit chaque opération arithmétique sous forme de fonction. Un dictionnaire associe le symbole à cette fonction : une nouvelle opération, c’est une ligne de plus au lieu d’un elif supplémentaire. Plus de détails sur def et return dans [les fonctions Python expliquées](guide:python-functions)."
+   ],
+   "code": "import operator\n\nOPERATIONS = {\n    \"+\": operator.add,\n    \"-\": operator.sub,\n    \"*\": operator.mul,\n    \"/\": operator.truediv,\n    \"**\": operator.pow,\n    \"%\": operator.mod,\n}\n\ndef calculate(a, op, b):\n    if op not in OPERATIONS:\n        raise ValueError(f\"unknown operator {op!r}\")\n    return OPERATIONS[op](a, b)\n\nprint(calculate(7, \"*\", 6))     # 42\nprint(calculate(2, \"**\", 10))   # 1024\nprint(calculate(17, \"%\", 5))    # 2"
+  },
+  {
+   "h2": "Étape 6 : le programme de calculatrice complet",
+   "paragraphs": [
+    "Cette version réunit tout : contrôle des saisies, six opérateurs dont ** et %, un historique que vous affichez avec h, et un affichage propre qui écrit 4 au lieu de 4.0. if __name__ == \"__main__\" n’exécute main() que si vous lancez le fichier directement, pas quand vous l’importez."
+   ],
+   "code": "import operator\n\nOPERATIONS = {\n    \"+\": operator.add,\n    \"-\": operator.sub,\n    \"*\": operator.mul,\n    \"/\": operator.truediv,\n    \"**\": operator.pow,\n    \"%\": operator.mod,\n}\n\ndef read_number(prompt):\n    \"\"\"Ask until the user types a valid number. Accepts 2,5 and 2.5.\"\"\"\n    while True:\n        text = input(prompt).replace(\",\", \".\").strip()\n        try:\n            return float(text)\n        except ValueError:\n            print(\"Please enter a number, for example 12 or 2.5.\")\n\ndef read_operator():\n    while True:\n        op = input(\"Operator (+ - * / ** %): \").strip()\n        if op in OPERATIONS:\n            return op\n        print(\"Unknown operator.\")\n\ndef format_number(x):\n    \"\"\"Show 4.0 as 4, and round away float noise like 0.30000000000000004.\"\"\"\n    return str(int(x)) if x.is_integer() else str(round(x, 10))\n\ndef main():\n    history = []\n    print(\"Calculator. Press Enter to start a calculation.\")\n    while True:\n        command = input(\"\\nEnter = calculate, h = history, q = quit: \").strip().lower()\n        if command == \"q\":\n            break\n        if command == \"h\":\n            print(\"\\n\".join(history) or \"No calculations yet.\")\n            continue\n\n        a = read_number(\"First number: \")\n        op = read_operator()\n        b = read_number(\"Second number: \")\n\n        try:\n            result = OPERATIONS[op](a, b)\n        except ZeroDivisionError:\n            print(\"You cannot divide by zero.\")\n            continue\n        except OverflowError:\n            print(\"The result is too large.\")\n            continue\n        if isinstance(result, complex):\n            print(\"There is no real result, e.g. a root of a negative number.\")\n            continue\n\n        line = f\"{format_number(a)} {op} {format_number(b)} = {format_number(result)}\"\n        history.append(line)\n        print(line)\n    print(\"Bye!\")\n\nif __name__ == \"__main__\":\n    main()",
+   "list": [
+    "x.is_integer() décide s’il faut afficher 4.0 comme 4.",
+    "round(x, 10) masque le bruit des flottants comme 0.1 + 0.2 = 0.30000000000000004.",
+    "En Python, un nombre négatif à la puissance 0.5 donne un nombre complexe, d’où la vérification dans le programme."
+   ]
+  },
+  {
+   "h2": "Étape 7 : calculer des expressions entières sans eval()",
+   "paragraphs": [
+    "Beaucoup de tutoriels utilisent eval(input()) pour calculer quelque chose comme 2 + 3 * 4. Ne le faites pas : eval() exécute n’importe quel code Python tapé par l’utilisateur, y compris du code qui supprime des fichiers. Le module ast analyse plutôt le texte sous forme d’arbre, et la fonction ci-dessous n’autorise que des nombres, les six opérateurs et des parenthèses. La priorité des opérateurs et les parenthèses fonctionnent exactement comme en Python."
+   ],
+   "code": "import ast\nimport operator\n\nOPS = {\n    ast.Add: operator.add, ast.Sub: operator.sub,\n    ast.Mult: operator.mul, ast.Div: operator.truediv,\n    ast.Pow: operator.pow, ast.Mod: operator.mod,\n    ast.USub: operator.neg, ast.UAdd: operator.pos,\n}\n\ndef evaluate(expression):\n    \"\"\"Calculate an expression like (2 + 3) * 4 without eval().\"\"\"\n    def walk(node):\n        if isinstance(node, ast.Expression):\n            return walk(node.body)\n        if isinstance(node, ast.Constant) and type(node.value) in (int, float):\n            return node.value\n        if isinstance(node, ast.BinOp) and type(node.op) in OPS:\n            left, right = walk(node.left), walk(node.right)\n            if isinstance(node.op, ast.Pow) and abs(right) > 100:\n                raise ValueError(\"exponent too large\")\n            return OPS[type(node.op)](left, right)\n        if isinstance(node, ast.UnaryOp) and type(node.op) in OPS:\n            return OPS[type(node.op)](walk(node.operand))\n        raise ValueError(\"only numbers, + - * / ** % and brackets are allowed\")\n    return walk(ast.parse(expression.replace(\",\", \".\"), mode=\"eval\"))\n\nprint(evaluate(\"2 + 3 * 4\"))     # 14\nprint(evaluate(\"(2 + 3) * 4\"))   # 20\nprint(evaluate(\"-2 ** 2\"))       # -4, the same as in Python\nprint(evaluate(\"10 / 4\"))        # 2.5\n\nwhile True:\n    line = input(\"Expression (empty to stop): \")\n    if not line.strip():\n        break\n    try:\n        print(\"=\", evaluate(line))\n    except ZeroDivisionError:\n        print(\"You cannot divide by zero.\")\n    except (ValueError, SyntaxError):\n        print(\"I cannot calculate that.\")",
+   "list": [
+    "ast.parse(..., mode=\"eval\") transforme \"2 + 3 * 4\" en un arbre de nœuds BinOp et Constant.",
+    "walk() calcule l’arbre des feuilles vers le haut et lève une ValueError pour tout le reste, comme des noms ou des appels de fonction.",
+    "La limite sur l’exposant empêche des saisies comme 9 ** 9 ** 9 de bloquer le programme."
+   ]
+  },
+  {
+   "h2": "Étape 8 : une fenêtre de calculatrice avec tkinter",
+   "paragraphs": [
+    "tkinter fait partie des installateurs Python standard pour Windows et macOS (sous Debian et Ubuntu, installez python3-tk). Placez la fonction evaluate() de l’étape 7 en haut du même fichier, puis ce code. Chaque bouton ajoute son caractère à l’affichage, = calcule et C efface.",
+    "Remarque : tkinter ouvre une fenêtre de bureau, cette étape est donc pour Python sur un ordinateur. Les étapes 1 à 7 n’ont besoin que d’une console."
+   ],
+   "code": "import tkinter as tk\n\n# evaluate() from the previous section goes above this line\n\ndef press(key):\n    if key == \"C\":\n        display.set(\"\")\n    elif key == \"=\":\n        try:\n            display.set(str(evaluate(display.get())))\n        except (ValueError, SyntaxError, ZeroDivisionError, OverflowError):\n            display.set(\"Error\")\n    else:\n        display.set(display.get() + key)\n\nroot = tk.Tk()\nroot.title(\"Calculator\")\ndisplay = tk.StringVar()\nentry = tk.Entry(root, textvariable=display, font=(\"Arial\", 22), justify=\"right\")\nentry.grid(row=0, column=0, columnspan=4, sticky=\"nsew\")\n\nkeys = [\"7\", \"8\", \"9\", \"/\",\n        \"4\", \"5\", \"6\", \"*\",\n        \"1\", \"2\", \"3\", \"-\",\n        \"0\", \".\", \"=\", \"+\"]\nfor i, key in enumerate(keys):\n    button = tk.Button(root, text=key, font=(\"Arial\", 18), width=4,\n                       command=lambda k=key: press(k))\n    button.grid(row=1 + i // 4, column=i % 4)\n\nclear = tk.Button(root, text=\"C\", font=(\"Arial\", 18), command=lambda: press(\"C\"))\nclear.grid(row=5, column=0, columnspan=4, sticky=\"nsew\")\nroot.mainloop()"
+  },
+  {
+   "h2": "Idées pour enrichir votre calculatrice",
+   "list": [
+    "Ajoutez une racine carrée avec math.sqrt() et un contrôle des nombres négatifs.",
+    "Enregistrez l’historique dans un fichier texte avec open(\"history.txt\", \"a\").",
+    "Ajoutez un mode de conversion d’unités : km en miles, degrés Celsius en Fahrenheit.",
+    "Gardez le dernier résultat dans ans pour que le calcul suivant puisse s’en servir."
+   ]
+  },
+  {
+   "h2": "La coder sur iPhone ou iPad",
+   "paragraphs": [
+    "Les étapes 1 à 7 tournent sur iPhone ou iPad avec Pylet : input() demande les nombres dans une console comme dans un terminal, même hors ligne, et en cas d’erreur, vous voyez le numéro de ligne et une piste. Pour d’autres petits programmes, essayez ces [jeux Python pour débutants](guide:python-games-for-beginners) ou les [projets Python pour débutants](guide:python-projects-for-beginners)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment faire une calculatrice simple en Python ?",
+   "a": "Lisez deux nombres avec float(input()), un opérateur avec input(), et utilisez if/elif pour calculer `a + b`, `a - b`, `a * b` ou `a / b`. Ajoutez try/except pour les mauvaises saisies et une boucle while pour recommencer. L’étape 4 ci-dessus est une version complète en 25 lignes environ."
+  },
+  {
+   "q": "Comment faire une calculatrice en Python avec des fonctions ?",
+   "a": "Écrivez une fonction qui lit un nombre, une qui calcule, et une fonction main() avec la boucle. Un dictionnaire qui associe \"+\" à operator.add et ainsi de suite garde la fonction de calcul courte. L’étape 6 montre le code complet."
+  },
+  {
+   "q": "Faut-il utiliser eval() pour une calculatrice Python ?",
+   "a": "Non. eval() exécute n’importe quel code Python tapé par l’utilisateur, pas seulement des calculs. Utilisez la fonction evaluate() basée sur ast de l’étape 7, qui n’accepte que des nombres, des opérateurs et des parenthèses."
+  },
+  {
+   "q": "Comment éviter que ma calculatrice plante sur une division par zéro ?",
+   "a": "Placez la division dans un bloc try et interceptez ZeroDivisionError : except ZeroDivisionError: print(\"You cannot divide by zero.\")."
+  },
+  {
+   "q": "Pourquoi ma calculatrice affiche-t-elle 0.30000000000000004 ?",
+   "a": "Les flottants sont stockés en binaire, donc 0.1 + 0.2 ne vaut pas exactement 0.3. Arrondissez l’affichage avec round(x, 10) ou formatez-le avec f\"{x:.2f}\". Pour des montants en euros, le module decimal calcule de façon exacte."
+  },
+  {
+   "q": "Comment faire une calculatrice avec des boutons en Python ?",
+   "a": "Avec tkinter : une StringVar pour l’affichage, un Entry pour le montrer et un Button par touche, dont la commande ajoute le caractère ou lance le calcul. L’étape 8 contient le code complet."
+  },
+  {
+   "q": "Comment calculer une racine carrée en Python ?",
+   "a": "Utilisez math.sqrt(16) après import math, ou 16 ** 0.5. math.sqrt() lève une ValueError pour les nombres négatifs."
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ejemplos de crontab: cada 5 minutos, diario, @reboot</title>
+<meta name="description" content="La sintaxis de cron con ejemplos de crontab para copiar: cada 5 minutos, cada hora, diario, días laborables, @reboot, logs, el PATH y timers de systemd.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/ejemplos-crontab/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/crontab-examples/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/crontab-beispiele/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/ejemplos-crontab/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/exemples-crontab/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/crontab-examples/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/crontab-examples/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Ejemplos de crontab: cada 5 minutos, diario, @reboot">
+<meta property="og:description" content="La sintaxis de cron con ejemplos de crontab para copiar: cada 5 minutos, cada hora, diario, días laborables, @reboot, logs, el PATH y timers de systemd.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/ejemplos-crontab/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-crontab-examples.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ejemplos de crontab: la sintaxis de cron explicada", "description": "La sintaxis de cron con ejemplos de crontab para copiar: cada 5 minutos, cada hora, diario, días laborables, @reboot, logs, el PATH y timers de systemd.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/es/guias/ejemplos-crontab/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/es/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Ejemplos de crontab: la sintaxis de cron explicada", "item": "https://jlauapps.com/es/guias/ejemplos-crontab/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo ejecuto una tarea cron cada 5 minutos?", "acceptedAnswer": {"@type": "Answer", "text": "Ejecuta crontab -e y añade la línea */5 * * * * /ruta/al/script.sh. Se ejecuta en el minuto 0, 5, 10, etc. de cada hora. Usa rutas absolutas, porque cron tiene un PATH muy corto."}}, {"@type": "Question", "name": "¿Cuál es la sintaxis de cron?", "acceptedAnswer": {"@type": "Answer", "text": "Cinco campos de tiempo y luego el comando: minuto (0-59), hora (0-23), día del mes (1-31), mes (1-12) y día de la semana (0-7, donde 0 y 7 son domingo). * significa todos los valores, una coma separa una lista, un guion da un rango y /n da un intervalo."}}, {"@type": "Question", "name": "¿Qué significa * * * * * en crontab?", "acceptedAnswer": {"@type": "Answer", "text": "Cada minuto de cada hora de cada día. Es la frecuencia máxima que admite cron."}}, {"@type": "Question", "name": "¿Puede cron ejecutar una tarea cada 30 segundos?", "acceptedAnswer": {"@type": "Answer", "text": "No directamente, la unidad mínima es un minuto. Añade dos líneas, una con el comando y otra con sleep 30; delante, o usa un timer de systemd, que llega a segundos."}}, {"@type": "Question", "name": "¿Por qué no se ejecuta mi tarea cron?", "acceptedAnswer": {"@type": "Answer", "text": "Mira primero el log de cron (grep CRON /var/log/syslog o journalctl -u cron). Si la tarea arrancó, la causa suele ser el entorno mínimo: falta el PATH, /bin/sh en lugar de bash, rutas relativas o un % sin escapar. Redirige la salida con >> archivo.log 2>&1 para ver el error."}}, {"@type": "Question", "name": "¿Dónde se guarda el archivo crontab?", "acceptedAnswer": {"@type": "Answer", "text": "Los crontabs de usuario están en /var/spool/cron/crontabs/ en Debian y Ubuntu y en /var/spool/cron/ en Fedora y RHEL. No los edites directamente, usa crontab -e. Las tareas del sistema están en /etc/crontab y /etc/cron.d/."}}, {"@type": "Question", "name": "¿Qué zona horaria usa cron?", "acceptedAnswer": {"@type": "Answer", "text": "La zona horaria del sistema del servidor. Muchos servidores en la nube funcionan en UTC, así que 0 9 * * * se ejecuta a las 9:00 UTC, que en la España peninsular son las 10:00 en invierno y las 11:00 en verano. Compruébalo con timedatectl y convierte tus horas, o cambia la zona horaria con sudo timedatectl set-timezone Europe/Madrid."}}, {"@type": "Question", "name": "¿Cómo evito que cron envíe correos?", "acceptedAnswer": {"@type": "Answer", "text": "Pon MAILTO=\"\" al principio del crontab, o redirige la salida de cada tarea a un archivo o a /dev/null con > /dev/null 2>&1."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/crontab-examples/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/crontab-beispiele/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/ejemplos-crontab/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/exemples-crontab/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/crontab-examples/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Serverline</p>
+    <h1>Ejemplos de crontab: la sintaxis de cron explicada</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Actualizado: diciembre 2026</time></p>
+    <div class="guide-intro"><p>Para ejecutar una tarea cron cada 5 minutos, abre tu crontab con crontab -e y añade */5 * * * * seguido del comando, por ejemplo */5 * * * * /home/ana/bin/check.sh. Cada línea del crontab tiene cinco campos de tiempo (minuto, hora, día del mes, mes, día de la semana) y después el comando. Un * significa «cada», */5 significa «cada 5», y cron revisa la lista una vez por minuto en la zona horaria del servidor.</p><p>Esta página reúne la sintaxis en una tabla, una lista larga de ejemplos de crontab para copiar, las cadenas especiales como @reboot y @daily, cómo registrar la salida y las razones por las que una tarea funciona en tu shell pero no desde cron. Al final tienes los timers de systemd como alternativa moderna.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/serverline/">Serverline: Cliente SSH y SFTP</a><p>Terminal, tmux y widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#sintaxis-de-cron-los-cinco-campos">Sintaxis de cron: los cinco campos</a></li><li><a href="#caracteres-especiales-coma-guion-y-barra">Caracteres especiales: *, coma, guion y barra</a></li><li><a href="#ejemplos-de-crontab-para-copiar">Ejemplos de crontab para copiar</a></li><li><a href="#cadenas-especiales-reboot-daily-hourly">Cadenas especiales: @reboot, @daily, @hourly</a></li><li><a href="#crear-listar-y-borrar-tareas-cron">Crear, listar y borrar tareas cron</a></li><li><a href="#crontab-del-sistema-etc-cron-d-y-cron-daily">Crontab del sistema, /etc/cron.d y cron.daily</a></li><li><a href="#registrar-la-salida-de-cron-y-comprobar-que-la-tarea-se-ejec">Registrar la salida de cron y comprobar que la tarea se ejecutó</a></li><li><a href="#por-que-una-tarea-funciona-en-tu-shell-pero-no-en-cron">Por qué una tarea funciona en tu shell pero no en cron</a></li><li><a href="#evitar-ejecuciones-solapadas-y-otros-trucos">Evitar ejecuciones solapadas y otros trucos</a></li><li><a href="#alternativa-timers-de-systemd">Alternativa: timers de systemd</a></li><li><a href="#editar-tareas-cron-desde-tu-iphone-o-ipad">Editar tareas cron desde tu iPhone o iPad</a></li></ol></details>
+    <section id="sintaxis-de-cron-los-cinco-campos"><h2>Sintaxis de cron: los cinco campos</h2><p>Una línea de un crontab de usuario son cinco campos de tiempo separados por espacios y luego el comando. La tarea se ejecuta cuando el minuto actual coincide con todos los campos. Los campos que no quieras restringir llevan un *.</p><pre><code># ┌───────────── minuto          (0-59)
+# │ ┌─────────── hora            (0-23)
+# │ │ ┌───────── día del mes     (1-31)
+# │ │ │ ┌─────── mes             (1-12 o jan-dec)
+# │ │ │ │ ┌───── día de la semana (0-7 o sun-sat, 0 y 7 = domingo)
+# │ │ │ │ │
+  * * * * *  comando que se ejecuta
+
+# ejemplo: cada 5 minutos
+*/5 * * * * /home/ana/bin/check.sh</code></pre><div class="table-wrap"><table><thead><tr><th>Campo</th><th>Valores permitidos</th><th>Ejemplo</th><th>Significado del ejemplo</th></tr></thead><tbody><tr><td>Minuto</td><td>0-59</td><td><code>30</code></td><td>en el minuto 30</td></tr><tr><td>Hora</td><td>0-23</td><td><code>2</code></td><td>a las 2:00 (formato de 24 horas)</td></tr><tr><td>Día del mes</td><td>1-31</td><td><code>1</code></td><td>el día 1</td></tr><tr><td>Mes</td><td>1-12 o <code>jan</code>-<code>dec</code></td><td><code>*</code></td><td>todos los meses</td></tr><tr><td>Día de la semana</td><td>0-7 o <code>sun</code>-<code>sat</code></td><td><code>1-5</code></td><td>de lunes a viernes</td></tr></tbody></table></div></section><section id="caracteres-especiales-coma-guion-y-barra"><h2>Caracteres especiales: *, coma, guion y barra</h2><p>Cuatro caracteres cubren casi cualquier horario. Se pueden combinar en un mismo campo, por ejemplo 0-30/10 o 1,15. Los nombres de meses y días van en inglés (jan, mon…).</p><p>Importante: si restringes a la vez el día del mes y el día de la semana, cron ejecuta la tarea cuando coincide cualquiera de los dos, no cuando coinciden ambos. 0 9 1 * 1 se ejecuta el día 1 de cada mes y además todos los lunes.</p><div class="table-wrap"><table><thead><tr><th>Carácter</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>*</code></td><td>todos los valores</td><td><code>* * * * *</code></td><td>cada minuto</td></tr><tr><td><code>,</code></td><td>lista</td><td><code>0 8,12,18 * * *</code></td><td>a las 8:00, 12:00 y 18:00</td></tr><tr><td><code>-</code></td><td>rango</td><td><code>0 9-17 * * *</code></td><td>cada hora de 9:00 a 17:00</td></tr><tr><td><code>/</code></td><td>intervalo</td><td><code>*/15 * * * *</code></td><td>cada 15 minutos (0, 15, 30, 45)</td></tr><tr><td><code>-</code> con <code>/</code></td><td>intervalo dentro de un rango</td><td><code>2-59/5 * * * *</code></td><td>cada 5 minutos, desplazado 2 (2, 7, 12…)</td></tr></tbody></table></div></section><section id="ejemplos-de-crontab-para-copiar"><h2>Ejemplos de crontab para copiar</h2><p>Sustituye /ruta/al/script.sh por tu comando. Todas las horas usan la zona horaria del servidor (compruébala con timedatectl o date).</p><div class="table-wrap"><table><thead><tr><th>Horario</th><th>Línea de crontab</th></tr></thead><tbody><tr><td>Cada minuto</td><td><code>* * * * * /ruta/al/script.sh</code></td></tr><tr><td>Cada 5 minutos</td><td><code>*/5 * * * * /ruta/al/script.sh</code></td></tr><tr><td>Cada 10 minutos</td><td><code>*/10 * * * * /ruta/al/script.sh</code></td></tr><tr><td>Cada 15 minutos</td><td><code>*/15 * * * * /ruta/al/script.sh</code></td></tr><tr><td>Cada 30 minutos</td><td><code>*/30 * * * * /ruta/al/script.sh</code></td></tr><tr><td>Cada hora, en punto</td><td><code>0 * * * * /ruta/al/script.sh</code></td></tr><tr><td>Cada 2 horas</td><td><code>0 */2 * * * /ruta/al/script.sh</code></td></tr><tr><td>Cada 6 horas</td><td><code>0 */6 * * * /ruta/al/script.sh</code></td></tr><tr><td>Todos los días a medianoche</td><td><code>0 0 * * * /ruta/al/script.sh</code></td></tr><tr><td>Todos los días a las 3:30</td><td><code>30 3 * * * /ruta/al/script.sh</code></td></tr><tr><td>Dos veces al día, 8:00 y 20:00</td><td><code>0 8,20 * * * /ruta/al/script.sh</code></td></tr><tr><td>De lunes a viernes a las 9:00</td><td><code>0 9 * * 1-5 /ruta/al/script.sh</code></td></tr><tr><td>Cada 5 minutos en horario de oficina</td><td><code>*/5 9-17 * * 1-5 /ruta/al/script.sh</code></td></tr><tr><td>Todos los domingos a las 4:00</td><td><code>0 4 * * 0 /ruta/al/script.sh</code></td></tr><tr><td>Todos los lunes a las 7:15</td><td><code>15 7 * * mon /ruta/al/script.sh</code></td></tr><tr><td>El día 1 de cada mes a las 6:00</td><td><code>0 6 1 * * /ruta/al/script.sh</code></td></tr><tr><td>Los días 1 y 15 del mes</td><td><code>0 0 1,15 * * /ruta/al/script.sh</code></td></tr><tr><td>Cada trimestre (ene, abr, jul, oct)</td><td><code>0 0 1 */3 * /ruta/al/script.sh</code></td></tr><tr><td>Una vez al año, el 1 de enero</td><td><code>0 0 1 1 * /ruta/al/script.sh</code></td></tr><tr><td>Una vez tras cada arranque</td><td><code>@reboot /ruta/al/script.sh</code></td></tr></tbody></table></div></section><section id="cadenas-especiales-reboot-daily-hourly"><h2>Cadenas especiales: @reboot, @daily, @hourly</h2><p>En lugar de los cinco campos puedes escribir uno de estos atajos. Los admite el cron de Debian, Ubuntu, Fedora, RHEL y macOS.</p><p>@reboot se ejecuta cuando arranca el demonio de cron, lo que normalmente significa una vez tras el arranque. En ese momento puede que la red o un disco montado aún no estén listos, así que añade una pequeña espera (@reboot sleep 30 &amp;&amp; /ruta/al/script.sh) o usa un servicio de systemd para todo lo que dependa de otros servicios.</p><div class="table-wrap"><table><thead><tr><th>Cadena</th><th>Equivale a</th><th>Se ejecuta</th></tr></thead><tbody><tr><td><code>@reboot</code></td><td>nada</td><td>una vez al arrancar cron</td></tr><tr><td><code>@hourly</code></td><td><code>0 * * * *</code></td><td>al principio de cada hora</td></tr><tr><td><code>@daily</code> / <code>@midnight</code></td><td><code>0 0 * * *</code></td><td>todos los días a medianoche</td></tr><tr><td><code>@weekly</code></td><td><code>0 0 * * 0</code></td><td>el domingo a medianoche</td></tr><tr><td><code>@monthly</code></td><td><code>0 0 1 * *</code></td><td>el día 1 a medianoche</td></tr><tr><td><code>@yearly</code> / <code>@annually</code></td><td><code>0 0 1 1 *</code></td><td>el 1 de enero a medianoche</td></tr></tbody></table></div></section><section id="crear-listar-y-borrar-tareas-cron"><h2>Crear, listar y borrar tareas cron</h2><p>Cada usuario tiene su propio crontab. No edites nunca directamente los archivos de /var/spool/cron: crontab -e comprueba la sintaxis e instala el archivo por ti. El editor que abre es vi salvo que EDITOR o VISUAL estén definidos; nuestra guía sobre <a href="/es/guias/como-salir-de-vim/">cómo salir de Vim</a> te ayuda si te quedas atascado ahí. Algunas versiones tampoco instalan un crontab cuya última línea no tenga salto de línea, así que termina el archivo con una línea vacía.</p><p>Importante: crontab -r borra todo tu crontab sin preguntar, y la r está justo al lado de la e en el teclado. Guarda una copia con crontab -l &gt; crontab.bak, o usa crontab -i -r si tu versión lo admite, que pregunta antes.</p><pre><code>crontab -e                  # editar tu crontab (abre tu editor)
+EDITOR=nano crontab -e      # lo mismo, pero con nano en lugar de vi
+crontab -l                  # listar tus tareas cron
+crontab -l &gt; crontab.bak    # copia de seguridad antes de cambios grandes
+crontab crontab.bak         # restaurar (sustituye todo el crontab)
+sudo crontab -u deploy -l   # listar el crontab de otro usuario
+sudo crontab -e             # el crontab de root</code></pre></section><a class="guide-feature" href="/es/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Hazlo con Serverline</b><small>Terminal, tmux y widgets</small><em>Más información →</em></span></a><section id="crontab-del-sistema-etc-cron-d-y-cron-daily"><h2>Crontab del sistema, /etc/cron.d y cron.daily</h2><p>Las tareas para todo el sistema van en /etc/crontab o en un archivo dentro de /etc/cron.d/. Estos tienen un campo extra con el nombre de usuario entre el horario y el comando. Las carpetas /etc/cron.hourly, cron.daily, cron.weekly y cron.monthly son más sencillas: deja dentro un script ejecutable y run-parts lo lanza con el intervalo correspondiente.</p><p>En Debian y Ubuntu, run-parts ignora los nombres de archivo con punto, así que un script llamado backup.sh en /etc/cron.daily no se ejecuta nunca. Llámalo backup. Los archivos de /etc/cron.d tampoco pueden llevar puntos.</p><pre><code># /etc/crontab y /etc/cron.d/*: con un campo de usuario tras el horario
+*/5 * * * *  deploy  /home/deploy/bin/check.sh
+
+# los scripts que dejes en estas carpetas se ejecutan con run-parts
+/etc/cron.hourly/  /etc/cron.daily/  /etc/cron.weekly/  /etc/cron.monthly/</code></pre></section><section id="registrar-la-salida-de-cron-y-comprobar-que-la-tarea-se-ejec"><h2>Registrar la salida de cron y comprobar que la tarea se ejecutó</h2><p>Cron no muestra la salida en ningún sitio. Si hay un sistema de correo instalado, la envía por correo al usuario; si no, se pierde. Redirige la salida y los errores a un archivo para ver qué ha pasado. 2&gt;&amp;1 manda los errores al mismo archivo; sin él, lo que pierdes son justo los mensajes de error.</p><p>El demonio de cron registra cada tarea que lanza. Si la tarea aparece en el log pero no ha pasado nada, el problema está en el comando, no en el horario.</p><pre><code># añadir la salida y los errores a un archivo de log
+*/5 * * * * /home/ana/bin/check.sh &gt;&gt; /home/ana/check.log 2&gt;&amp;1
+
+# descartar toda la salida (ni correo ni log)
+0 3 * * * /home/ana/bin/backup.sh &gt; /dev/null 2&gt;&amp;1
+
+# o desactivar el correo de cron para todo el crontab (pon esta línea arriba)
+MAILTO=&quot;&quot;
+
+# ¿lanzó cron la tarea? Debian, Ubuntu:
+grep CRON /var/log/syslog
+journalctl -u cron --since today
+# Fedora, RHEL, Rocky, Alma (el servicio se llama crond):
+sudo tail /var/log/cron
+journalctl -u crond --since today</code></pre></section><section id="por-que-una-tarea-funciona-en-tu-shell-pero-no-en-cron"><h2>Por qué una tarea funciona en tu shell pero no en cron</h2><p>Cron lanza las tareas con un entorno mínimo: /bin/sh como shell, HOME apuntando a tu directorio personal y un PATH corto, normalmente solo /usr/bin:/bin. No lee tu .bashrc ni tu .profile. La mayoría de los problemas de «mi tarea cron no se ejecuta» vienen de ahí.</p><pre><code># define PATH y SHELL al principio del crontab
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# usa rutas absolutas y entra tú mismo en el directorio de trabajo
+*/10 * * * * cd /srv/app &amp;&amp; /usr/bin/python3 sync.py &gt;&gt; /srv/app/sync.log 2&gt;&amp;1
+
+# en un crontab, % debe escaparse como \%
+0 2 * * * tar czf /backup/www-$(date +\%F).tar.gz /var/www
+
+# prueba la tarea con el mismo entorno mínimo que usa cron
+env -i HOME=&quot;$HOME&quot; SHELL=/bin/sh PATH=/usr/bin:/bin /bin/sh -c &#x27;/home/ana/bin/check.sh&#x27;</code></pre><div class="table-wrap"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td><code>command not found</code> en el log</td><td>El programa está en /usr/local/bin o /snap/bin, fuera del PATH de cron</td><td>Ruta absoluta o define <code>PATH=</code> arriba</td></tr><tr><td>Funciona en bash, falla en cron</td><td>Cron usa /bin/sh y la sintaxis de bash falla</td><td><code>SHELL=/bin/bash</code> o <code>#!/bin/bash</code> en el script</td></tr><tr><td>Los archivos acaban en otro sitio</td><td>El directorio de trabajo es tu directorio personal</td><td><code>cd /dir &amp;&amp;</code> antes del comando</td></tr><tr><td>El comando se corta en un %</td><td>Cron convierte <code>%</code> en un salto de línea</td><td>Escribe <code>\%</code>, p. ej. <code>date +\%F</code></td></tr><tr><td><code>Permission denied</code></td><td>El script no es ejecutable</td><td><code>chmod +x script.sh</code> o llámalo con <code>bash script.sh</code></td></tr><tr><td>Faltan variables como claves de API</td><td>No se cargan .bashrc ni .profile</td><td>Defínelas en el script o carga un archivo con source</td></tr><tr><td>Se ejecuta a otra hora</td><td>La zona horaria del servidor es UTC</td><td>Revisa <code>timedatectl</code> y convierte las horas</td></tr><tr><td>Falta la última tarea o se rechaza el crontab</td><td>No hay salto de línea al final del crontab</td><td>Termina el archivo con una línea vacía</td></tr></tbody></table></div></section><section id="evitar-ejecuciones-solapadas-y-otros-trucos"><h2>Evitar ejecuciones solapadas y otros trucos</h2><p>Si una tarea que va cada 5 minutos a veces tarda 7, se ejecutan dos copias a la vez. flock -n toma un archivo de bloqueo y se salta la ejecución si el bloqueo sigue activo. Cron no puede programar por debajo de un minuto ni tiene «último día del mes», pero ambas cosas se pueden montar con piezas sencillas:</p><pre><code># saltar esta ejecución si la anterior sigue en marcha
+*/5 * * * * /usr/bin/flock -n /tmp/sync.lock /srv/app/sync.sh
+
+# ejecutar cada 30 segundos (cron no baja de un minuto)
+* * * * * /home/ana/bin/ping.sh
+* * * * * sleep 30; /home/ana/bin/ping.sh
+
+# último día del mes (date de GNU, como en Linux)
+55 23 28-31 * * [ &quot;$(date -d tomorrow +\%d)&quot; = &quot;01&quot; ] &amp;&amp; /home/ana/bin/report.sh</code></pre></section><section id="alternativa-timers-de-systemd"><h2>Alternativa: timers de systemd</h2><p>En las distribuciones Linux actuales, los timers de systemd hacen lo mismo que cron con algunos extras: la salida va automáticamente al journal, Persistent=true recupera las ejecuciones perdidas mientras el servidor estaba apagado y una tarea nunca se ejecuta dos veces a la vez. El precio son dos archivos pequeños en lugar de una línea.</p><p>OnCalendar=*:0/5 significa cada 5 minutos; hourly y daily también funcionan como palabras. systemd-analyze calendar muestra cuándo se dispara una expresión la próxima vez. Tienes más comandos de systemctl y journalctl en nuestra <a href="/es/guias/chuleta-systemctl-journalctl/">chuleta de systemctl</a>.</p><pre><code># /etc/systemd/system/backup.service
+[Unit]
+Description=Copia de seguridad nocturna
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/backup.sh
+
+# /etc/systemd/system/backup.timer
+[Unit]
+Description=Ejecuta backup.service cada noche a las 03:00
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+
+# activar y comprobar
+sudo systemctl daemon-reload
+sudo systemctl enable --now backup.timer
+systemctl list-timers
+journalctl -u backup.service
+systemd-analyze calendar &#x27;*:0/5&#x27;    # probar una expresión: cada 5 minutos</code></pre><div class="table-wrap"><table><thead><tr><th></th><th>cron</th><th>timer de systemd</th></tr></thead><tbody><tr><td>Configuración</td><td>una línea</td><td>archivo de servicio y de timer</td></tr><tr><td>Salida y logs</td><td>los rediriges tú</td><td>automáticamente en el journal</td></tr><tr><td>Ejecuciones perdidas (servidor apagado)</td><td>se saltan (salvo que tengas anacron)</td><td>se recuperan con <code>Persistent=true</code></td></tr><tr><td>Ejecuciones solapadas</td><td>usa <code>flock</code></td><td>nunca se ejecuta dos veces a la vez</td></tr><tr><td>Disponible en</td><td>Linux, macOS, BSD</td><td>Linux con systemd</td></tr></tbody></table></div></section><section id="editar-tareas-cron-desde-tu-iphone-o-ipad"><h2>Editar tareas cron desde tu iPhone o iPad</h2><p>Para revisar o arreglar una tarea cron solo necesitas un terminal: conéctate por SSH, ejecuta crontab -l y, si hay que cambiar algo, EDITOR=nano crontab -e. <a class="app-mention" href="/es/serverline/">Serverline</a>: Cliente SSH y SFTP te da un terminal completo en iPhone, iPad y Mac, con una barra de teclas para Ctrl y Esc, así que nano y vim funcionan como en un ordenador. Nuestra guía de <a href="/es/guias/ssh-en-iphone/">SSH en el iPhone</a> explica cómo configurar la conexión.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/serverline/">Serverline: Cliente SSH y SFTP</a></h2>
+        <p>Tus servidores en el bolsillo: un terminal de verdad, tmux que aguanta los cortes, editor SFTP, widgets de CPU, RAM y disco y alertas cuando algo se cae.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/serverline/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cómo ejecuto una tarea cron cada 5 minutos?</summary><p>Ejecuta crontab -e y añade la línea */5 * * * * /ruta/al/script.sh. Se ejecuta en el minuto 0, 5, 10, etc. de cada hora. Usa rutas absolutas, porque cron tiene un PATH muy corto.</p></details><details><summary>¿Cuál es la sintaxis de cron?</summary><p>Cinco campos de tiempo y luego el comando: minuto (0-59), hora (0-23), día del mes (1-31), mes (1-12) y día de la semana (0-7, donde 0 y 7 son domingo). * significa todos los valores, una coma separa una lista, un guion da un rango y /n da un intervalo.</p></details><details><summary>¿Qué significa * * * * * en crontab?</summary><p>Cada minuto de cada hora de cada día. Es la frecuencia máxima que admite cron.</p></details><details><summary>¿Puede cron ejecutar una tarea cada 30 segundos?</summary><p>No directamente, la unidad mínima es un minuto. Añade dos líneas, una con el comando y otra con sleep 30; delante, o usa un timer de systemd, que llega a segundos.</p></details><details><summary>¿Por qué no se ejecuta mi tarea cron?</summary><p>Mira primero el log de cron (grep CRON /var/log/syslog o journalctl -u cron). Si la tarea arrancó, la causa suele ser el entorno mínimo: falta el PATH, /bin/sh en lugar de bash, rutas relativas o un % sin escapar. Redirige la salida con &gt;&gt; archivo.log 2&gt;&amp;1 para ver el error.</p></details><details><summary>¿Dónde se guarda el archivo crontab?</summary><p>Los crontabs de usuario están en /var/spool/cron/crontabs/ en Debian y Ubuntu y en /var/spool/cron/ en Fedora y RHEL. No los edites directamente, usa crontab -e. Las tareas del sistema están en /etc/crontab y /etc/cron.d/.</p></details><details><summary>¿Qué zona horaria usa cron?</summary><p>La zona horaria del sistema del servidor. Muchos servidores en la nube funcionan en UTC, así que 0 9 * * * se ejecuta a las 9:00 UTC, que en la España peninsular son las 10:00 en invierno y las 11:00 en verano. Compruébalo con timedatectl y convierte tus horas, o cambia la zona horaria con sudo timedatectl set-timezone Europe/Madrid.</p></details><details><summary>¿Cómo evito que cron envíe correos?</summary><p>Pon MAILTO=&quot;&quot; al principio del crontab, o redirige la salida de cada tarea a un archivo o a /dev/null con &gt; /dev/null 2&gt;&amp;1.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/es/serverline/">Serverline</a>
+    <p>Terminal, tmux y widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/chuleta-systemctl-journalctl/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Chuleta de systemctl y journalctl</h3>
+  <p>Comandos de systemctl y journalctl: status, restart, enable --now, --failed, daemon-reload, journalctl -u -f --since y cómo crear tu propio servicio de systemd.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ssh-en-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Cómo conectarte por SSH desde tu iPhone o iPad</h3>
+  <p>Cómo usar SSH desde iPhone o iPad: elige un cliente, introduce host, usuario y puerto, verifica la clave de host, entra con clave y mantén la sesión con tmux.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/mantener-proceso-tras-desconexion-ssh/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Cómo mantener un comando en marcha cuando se corta SSH</h3>
+  <p>Mantén un comando en marcha después de cerrar la sesión SSH: tmux, screen, nohup, disown y systemd-run comparados, con comandos para copiar en servidores Linux.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/mejor-cliente-ssh-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Los mejores clientes SSH para iPhone y iPad, comparados</h3>
+  <p>Las mejores apps SSH para iPhone y iPad comparadas: Termius, Blink Shell, Prompt 3, ShellFish, WebSSH, Serverline y shells gratis. Sync, mosh, SFTP, precio.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Escribir y programar</h3><ul><li><a href="/es/code-editor/">Code Editor</a></li><li><a href="/es/python-editor/">Pylet</a></li><li><a href="/es/dbeditor/">DB Editor</a></li><li><a href="/es/serverline/">Serverline</a></li><li><a href="/es/latex-editor/">Texlet</a></li><li><a href="/es/markdown-editor/">Markdown Editor y Visor</a></li><li><a href="/es/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jugar y aprender</h3><ul><li><a href="https://yarnspace.app/es/">YarnSpace</a></li><li><a href="/es/cardfox/">Cardfox</a></li><li><a href="/es/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Dinero y negocios</h3><ul><li><a href="/es/adnumbers/">AdNumbers</a></li><li><a href="/es/connect-insights/">Connect Insights</a></li><li><a href="/es/ranktutor/">RankTutor</a></li><li><a href="/es/netora/">Netora</a></li><li><a href="/es/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Salud y fitness</h3><ul><li><a href="/es/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculadoras para el día a día</h3><ul><li><a href="/es/finance-tracker/">Finance Tracker</a></li><li><a href="/es/gas-cost-calculator/">Coste Gasolina y Consumo</a></li><li><a href="/es/mwst-rechner/">Calculadora IVA</a></li><li><a href="/es/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/es/guias/">Guías</a></li><li><a href="/es/#contact">Contacto</a></li><li><a href="/imprint/">Aviso legal</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

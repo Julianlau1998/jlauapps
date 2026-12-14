@@ -1,0 +1,314 @@
+{
+ "source": "ssh-permission-denied-publickey",
+ "app": "serverline",
+ "slug": "ssh-permission-denied-publickey",
+ "title": "Permission denied (publickey)の対処法",
+ "description": "SSHの「Permission denied (publickey)」を解決。ユーザー名の間違い、authorized_keys、ファイル権限、違う鍵の提示、ssh -vでのデバッグ、sshd設定を順に確認します。",
+ "h1": "SSHの「Permission denied (publickey)」を解決する方法",
+ "intro": "「Permission denied (publickey).」は、サーバーが鍵によるログインしか受け付けておらず、SSHクライアントが提示した鍵がそのユーザーではどれも受け付けられなかった、という意味です。ほとんどの場合、ユーザー名が違う、公開鍵がサーバーの~/.ssh/authorized_keysにない、サーバーの~/.sshの権限が緩すぎる、追加した鍵とは別の鍵をクライアントが提示している、のいずれかです。ssh -vでどの鍵が試されているかを確認し、サーバーのSSHログで正確な理由を調べましょう。\n\nこのチェックリストでは、確認する価値のある順にすべての原因を取り上げ、それぞれを確認・修正するコマンドを紹介します。大手クラウドの標準ユーザー、authorized_keysと権限、IdentityFileとIdentitiesOnly、ssh -vの出力の読み方、sshd_configの設定、そして新しいOpenSSHが拒否する古いssh-rsa署名です。",
+ "sections": [
+  {
+   "h2": "クイックチェックリスト",
+   "table": {
+    "head": [
+     "原因",
+     "確認方法",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "ユーザー名の間違い",
+      "事業者のドキュメント、クラウドイメージの種類",
+      "`ssh ubuntu@host`、`ssh ec2-user@host`、..."
+     ],
+     [
+      "公開鍵がサーバーにない",
+      "サーバーで`cat ~/.ssh/authorized_keys`",
+      "`ssh-copy-id`か、手動で行を追加"
+     ],
+     [
+      "権限が緩すぎる",
+      "`ls -ld ~ ~/.ssh ~/.ssh/authorized_keys`",
+      "`chmod 700 ~/.ssh`、`chmod 600 ~/.ssh/authorized_keys`"
+     ],
+     [
+      "違う鍵を提示している",
+      "`ssh -v`の`Offering public key`の行",
+      "`ssh -i key -o IdentitiesOnly=yes`"
+     ],
+     [
+      "秘密鍵が無視されている",
+      "`UNPROTECTED PRIVATE KEY FILE`の警告",
+      "秘密鍵に`chmod 600`"
+     ],
+     [
+      "サーバーが鍵ログインを拒否",
+      "`sudo sshd -T`、サーバーのSSHログ",
+      "`PubkeyAuthentication yes`、`AllowUsers`を確認"
+     ],
+     [
+      "古いssh-rsa署名",
+      "`ssh -v`に`no mutual signature algorithm`",
+      "Ed25519鍵に切り替える"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "メッセージの意味",
+   "paragraphs": [
+    "かっこ内の文字は、サーバーがまだ許可しているログイン方法の一覧です。(publickey)は鍵によるログインしかできないという意味で、パスワードログインはPasswordAuthentication noで無効になっています。これは多くのクラウドイメージの標準設定です。ですから正しいパスワードを入力しても解決せず、問題は必ず鍵、ユーザー名、サーバーの設定のどれかにあります。(publickey,password)と表示される場合は、サーバーはパスワードも受け付けます。"
+   ]
+  },
+  {
+   "h2": "1. 正しいユーザー名を使う",
+   "paragraphs": [
+    "鍵はユーザーごとに受け付けられます。rootでログインしようとしても、鍵がubuntuのauthorized_keysにあればPermission deniedになります。クラウドイメージには決まった標準ユーザーがあります。"
+   ],
+   "table": {
+    "head": [
+     "サーバー",
+     "標準ユーザー"
+    ],
+    "rows": [
+     [
+      "AWSのAmazon Linux、RHEL、SUSE",
+      "`ec2-user`"
+     ],
+     [
+      "AWSのUbuntu",
+      "`ubuntu`"
+     ],
+     [
+      "AWSのDebian",
+      "`admin`"
+     ],
+     [
+      "ほかのクラウドのUbuntuイメージ（Oracle Cloudなど）",
+      "`ubuntu`"
+     ],
+     [
+      "Oracle CloudのOracle Linux",
+      "`opc`"
+     ],
+     [
+      "Azure",
+      "VM作成時に選んだ管理者ユーザー"
+     ],
+     [
+      "Google Cloud",
+      "コンソールでSSH鍵に紐づいているユーザー名"
+     ],
+     [
+      "DigitalOcean、Hetzner、多くのVPS事業者",
+      "`root`"
+     ],
+     [
+      "Raspberry Pi OS",
+      "Raspberry Pi Imagerで設定したユーザー（標準のpiユーザーはもうありません）"
+     ]
+    ]
+   },
+   "code": "ssh ubuntu@203.0.113.10\nssh -i ~/.ssh/aws-key.pem ec2-user@ec2-203-0-113-10.compute-1.amazonaws.com"
+  },
+  {
+   "h2": "2. 公開鍵をauthorized_keysに入れる",
+   "paragraphs": [
+    "サーバーが知っているのは、対象ユーザーの~/.ssh/authorized_keysに1行ずつ書かれた鍵だけです。ほかにログインする手段（パスワード、コンソール、別の鍵）が残っていれば、ssh-copy-idが権限も含めてすべてやってくれます。なければ手動で行を追加します。",
+    "公開鍵の行全体（ssh-ed25519、ecdsa-sha2-nistp256、ssh-rsaで始まる行）を、1行のままコピーしてください。狭いウィンドウやチャットアプリからコピーして改行が入ると、エラーも出ずに鍵が壊れます。"
+   ],
+   "code": "# 別の方法でまだログインできる場合、パソコンから\nssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10\n\n# サーバー上で手動で（Webコンソール経由）\nmkdir -p ~/.ssh\necho 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... anna@laptop' >> ~/.ssh/authorized_keys\n\n# フィンガープリントを比較：手元の鍵とサーバー上の鍵\nssh-keygen -lf ~/.ssh/id_ed25519.pub       # パソコンで\nssh-keygen -lf ~/.ssh/authorized_keys      # サーバーで、鍵ごとに1行"
+  },
+  {
+   "h2": "3. 権限を直す",
+   "paragraphs": [
+    "sshdは、ほかのユーザーが変更できる状態のauthorized_keysを無視します（StrictModes、標準で有効）。これはファイル、~/.sshフォルダ、ホームディレクトリそのものに当てはまります。このときサーバーのログにはAuthentication refused: bad ownership or modesと出ますが、クライアントにはPermission deniedとしか表示されません。",
+    "クライアント側では、ほかのユーザーが読める秘密鍵をsshが拒否し、WARNING: UNPROTECTED PRIVATE KEY FILE!とPermissions 0644 ... are too openを表示します。その鍵はスキップされ、それが唯一の鍵ならログインは失敗します。"
+   ],
+   "code": "# サーバー上で、ログインするユーザーとして\nchmod go-w ~\nchmod 700 ~/.ssh\nchmod 600 ~/.ssh/authorized_keys\nchown -R \"$USER\":\"$USER\" ~/.ssh\n\n# RHEL、Fedora、Rocky、Alma：SELinuxのラベルも元に戻す\nrestorecon -Rv ~/.ssh\n\n# 自分のパソコンで：秘密鍵は自分だけが読めるように\nchmod 600 ~/.ssh/id_ed25519",
+   "table": {
+    "head": [
+     "パス",
+     "権限",
+     "所有者"
+    ],
+    "rows": [
+     [
+      "ホームディレクトリ`~`",
+      "グループやその他が書き込めない（例：`755`か`750`）",
+      "そのユーザー"
+     ],
+     [
+      "`~/.ssh`",
+      "`700`",
+      "そのユーザー"
+     ],
+     [
+      "`~/.ssh/authorized_keys`",
+      "`600`",
+      "そのユーザー"
+     ],
+     [
+      "クライアントの秘密鍵",
+      "`600`（または`400`）",
+      "あなた"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "4. 正しい鍵が提示されているか確認する",
+   "paragraphs": [
+    "オプションなしの場合、sshはSSHエージェントに読み込まれた鍵と、標準のファイル（~/.ssh/id_ed25519、id_ecdsa、id_rsaなど）を試します。aws-key.pemやgithub_deployのように別の名前の鍵は、-iかIdentityFileで指定しない限り試されません。",
+    "エージェントに鍵がたくさんあると、正しい鍵の番が来る前にサーバーに切断されることがあります。MaxAuthTries（標準は6）回試すと、Too many authentication failuresで接続が切られます。IdentitiesOnly yesを指定すると、sshは設定した鍵だけを提示します。"
+   ],
+   "code": "# 一度だけ\nssh -i ~/.ssh/aws-key.pem -o IdentitiesOnly=yes ec2-user@203.0.113.10\n\n# 恒久的に、~/.ssh/configで\nHost myserver\n    HostName 203.0.113.10\n    User deploy\n    IdentityFile ~/.ssh/id_ed25519\n    IdentitiesOnly yes\n\n# エージェントにある鍵は？\nssh-add -l",
+   "list": [
+    "Host、User、IdentityFileなどのオプションは、[~/.ssh/configファイル](guide:ssh-config-file)のガイドで詳しく説明しています。"
+   ]
+  },
+  {
+   "h2": "5. ssh -vでデバッグ：見るべき行",
+   "paragraphs": [
+    "ssh -vはログインの全ステップを表示します。全部読む必要はありません。最後のほうにある次の行を探しましょう。"
+   ],
+   "code": "$ ssh -v deploy@203.0.113.10\n...\ndebug1: Authentications that can continue: publickey\ndebug1: Next authentication method: publickey\ndebug1: Will attempt key: /home/anna/.ssh/id_ed25519 ED25519 SHA256:4mQ...  agent\ndebug1: Will attempt key: /home/anna/.ssh/id_rsa\ndebug1: Offering public key: /home/anna/.ssh/id_ed25519 ED25519 SHA256:4mQ... agent\ndebug1: Authentications that can continue: publickey\ndebug1: Trying private key: /home/anna/.ssh/id_rsa\ndebug1: No more authentication methods to try.\ndeploy@203.0.113.10: Permission denied (publickey).",
+   "table": {
+    "head": [
+     "行",
+     "意味"
+    ],
+    "rows": [
+     [
+      "`Will attempt key: ...`",
+      "sshがこれから試す鍵（この順番で）"
+     ],
+     [
+      "`Offering public key: ...`",
+      "この鍵がサーバーに送られた"
+     ],
+     [
+      "提示の直後に`Authentications that can continue: publickey`",
+      "サーバーはこのユーザーでその鍵を受け付けなかった"
+     ],
+     [
+      "`Server accepts key: ...`",
+      "鍵は問題なし。それでもログインできないなら、秘密鍵かそのパスフレーズに問題あり"
+     ],
+     [
+      "`Trying private key: ...` / `no such identity`",
+      "sshが存在しない標準の鍵ファイルを探した"
+     ],
+     [
+      "`send_pubkey_test: no mutual signature algorithm`",
+      "相手が受け付けない署名アルゴリズムのRSA鍵（下記参照）"
+     ],
+     [
+      "`No more authentication methods to try.`",
+      "すべての鍵が拒否され、ログイン失敗"
+     ]
+    ]
+   },
+   "list": [
+    "さらに詳しく見るには-vvvを使います。Offeringの行のSHA256フィンガープリントを、サーバーでのssh-keygen -lf ~/.ssh/authorized_keysの結果と比べましょう。一覧になければ、その鍵は単にサーバーにありません。"
+   ]
+  },
+  {
+   "h2": "6. サーバー側を確認する：ログとsshd_config",
+   "paragraphs": [
+    "クライアントには、鍵が拒否された理由は伝えられません。サーバーのログにははっきり書かれています。たとえばAuthentication refused: bad ownership or modes for directory /home/deploy、あるいはユーザーが存在しない場合のInvalid user admin from 198.51.100.7です。コンソールからサーバーにアクセスできるなら、まずそこを見ましょう。"
+   ],
+   "code": "# Debian、Ubuntu\nsudo journalctl -u ssh -n 50 --no-pager\nsudo tail -n 50 /var/log/auth.log\n\n# Fedora、RHEL、Rocky、Alma\nsudo journalctl -u sshd -n 50 --no-pager\nsudo tail -n 50 /var/log/secure"
+  },
+  {
+   "h2": "鍵ログインを妨げるsshd_configの設定",
+   "paragraphs": [
+    "標準設定では鍵ログインが許可されているので、ここに問題があるなら誰かが何かを変えています。有効な値はsshd -Tで確認しましょう。最近のディストリビューションは/etc/ssh/sshd_config.d/にファイルを追加し、ほとんどのオプションはsshdが最初に読んだ値が優先されるからです。"
+   ],
+   "code": "# すべてのIncludeファイルを適用した後の有効な設定\nsudo sshd -T | grep -iE 'pubkeyauthentication|authorizedkeysfile|permitrootlogin|passwordauthentication|allowusers|allowgroups|pubkeyacceptedalgorithms'\n\n# 再起動の前に設定のエラーを確認\nsudo sshd -t\n\n# Debian、Ubuntu\nsudo systemctl restart ssh\n# Fedora、RHELなど多くのディストリビューション\nsudo systemctl restart sshd",
+   "table": {
+    "head": [
+     "設定",
+     "標準値",
+     "問題になる場合"
+    ],
+    "rows": [
+     [
+      "`PubkeyAuthentication`",
+      "`yes`",
+      "`no`になっている"
+     ],
+     [
+      "`AuthorizedKeysFile`",
+      "`.ssh/authorized_keys .ssh/authorized_keys2`",
+      "鍵がある場所と違うパスを指している"
+     ],
+     [
+      "`PermitRootLogin`",
+      "`prohibit-password`",
+      "`no`なのにrootでログインしている"
+     ],
+     [
+      "`AllowUsers` / `AllowGroups`",
+      "未設定",
+      "設定されていて、自分のユーザーが含まれていない"
+     ],
+     [
+      "`PubkeyAcceptedAlgorithms`",
+      "最新のアルゴリズム、`ssh-rsa`なし",
+      "クライアントがssh-rsa（SHA-1）でしか署名できない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "RSA鍵とssh-rsa（SHA-1）の変更",
+   "paragraphs": [
+    "OpenSSH 8.8（2021年）以降、SHA-1を使うssh-rsa署名アルゴリズムは標準で無効になっています。RSA鍵そのものは引き続き使えます。最近のクライアントとサーバーは、代わりにrsa-sha2-256かrsa-sha2-512で署名します。問題が起きるのは、どちらかが古い場合です。新しいクライアントがとても古いサーバーや機器に接続すると、ssh -vにsend_pubkey_test: no mutual signature algorithmと表示されます。古いクライアントやライブラリが新しいサーバーに接続すると失敗し、サーバーのログにはssh-rsaがPubkeyAcceptedAlgorithmsに含まれていないと出ます。",
+    "きれいな解決策は新しいEd25519鍵です。この10年のOpenSSHならどのバージョンでも対応しています。特定のホストだけPubkeyAcceptedAlgorithms +ssh-rsaでssh-rsaを再び有効にする方法も応急処置にはなりますが、弱いSHA-1署名が戻ってきます。"
+   ],
+   "code": "ssh-keygen -t ed25519 -C \"anna@laptop\"\nssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10\n\n# 古いホスト1台だけの応急処置、~/.ssh/configで\nHost old-nas\n    HostKeyAlgorithms +ssh-rsa\n    PubkeyAcceptedAlgorithms +ssh-rsa"
+  },
+  {
+   "h2": "iPhoneとiPadでのPermission denied (publickey)",
+   "paragraphs": [
+    "iOSのSSHアプリでも原因は同じですが、一つ加わります。アプリで作った鍵は新しい鍵なので、ほかのパソコンの鍵と同じように、最初のログインの前に公開鍵をサーバーのauthorized_keysに追加しておく必要があります。アプリから公開鍵をコピーし、サーバーに追加して、正しいユーザー名で接続しましょう。",
+    "Serverline: SSHクライアント&SFTPは、Ed25519、ECDSA、RSA鍵の生成と読み込みに対応し、鍵をSecure Enclaveに保管してデバイスの外に出さないこともできます。SHA-1を使わない最新のアルゴリズムだけを使うため、ssh-rsaしか提供しないとても古いサーバーは、アップデートするか新しい種類の鍵が必要です。鍵をサーバーに追加する手順は、[iPhoneでSSH鍵を作成する](guide:ssh-key-iphone)ガイドで順に説明しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "「Permission denied (publickey)」を直すには？",
+   "a": "ユーザー名を確認し、公開鍵がそのユーザーの~/.ssh/authorized_keysにあるか確かめ、~/.sshを700、authorized_keysを600にし、-iとIdentitiesOnly=yesで正しい鍵を提示させます。どれが原因かはssh -vとサーバーのSSHログでわかります。"
+  },
+  {
+   "q": "authorized_keysに鍵があるのに「Permission denied (publickey)」になるのはなぜ？",
+   "a": "多くは権限です。ホームディレクトリ、~/.ssh、authorized_keysのいずれかをほかのユーザーが書き込めると、sshdはファイルを無視します。ほかには、鍵が2行に分かれている、ユーザーが違う、別の鍵が提示されている、AuthorizedKeysFileが別の場所を指している、などの原因があります。"
+  },
+  {
+   "q": "sshがどの鍵を使っているか確認するには？",
+   "a": "ssh -v user@hostを実行し、Offering public keyの行を探します。送られた各鍵のファイルとSHA256フィンガープリントが表示されます。ssh-add -lでエージェント内の鍵が一覧できます。"
+  },
+  {
+   "q": "AWS EC2の標準のSSHユーザーは？",
+   "a": "Amazon Linux、RHEL、SUSEはec2-user、Ubuntuはubuntu、Debianはadminです。起動時に選んだキーペアの.pem鍵を使い、ファイルにはchmod 400か600を設定します。"
+  },
+  {
+   "q": "代わりにパスワードでログインできますか？",
+   "a": "サーバーが許可していればできます。メッセージに(publickey)とあれば、PasswordAuthenticationは無効です。sshd_configで有効に戻すこともできますが、セキュリティが下がります。事業者のWebコンソールから鍵を追加するほうが良い解決策です。"
+  },
+  {
+   "q": "OpenSSHはまだRSA鍵に対応していますか？",
+   "a": "はい。OpenSSH 8.8以降、標準で無効になったのはSHA-1を使う古いssh-rsa署名だけです。RSA鍵はrsa-sha2-256とrsa-sha2-512で引き続き使えます。ssh-rsaしか知らないとても古いサーバーやクライアントでは失敗し、Ed25519に切り替えれば解決します。"
+  },
+  {
+   "q": "「Too many authentication failures」の意味は？",
+   "a": "正しい鍵の前に、サーバーのMaxAuthTries（標準は6）を超える数の鍵をエージェントが提示しました。-iと一緒に-o IdentitiesOnly=yesを使うか、~/.ssh/configにIdentitiesOnly yesを書けば、目的の鍵だけが提示されます。"
+  },
+  {
+   "q": "サーバーのSSHログはどこにありますか？",
+   "a": "DebianとUbuntuではjournalctl -u sshか/var/log/auth.log、Fedora、RHEL、Rocky、Almaではjournalctl -u sshdか/var/log/secureです。ログにはbad ownership or modesのように理由が書かれています。"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "source": "ssh-broken-pipe",
+ "app": "serverline",
+ "slug": "ssh-broken-pipe",
+ "title": "SSH Broken pipe: arreglar client_loop: send disconnect",
+ "description": "Soluciona «client_loop: send disconnect: Broken pipe» y los timeouts de SSH: ServerAliveInterval, ClientAliveInterval, NAT, redes móviles, reposo, tmux y mosh.",
+ "h1": "SSH «Broken pipe» y timeouts: cómo solucionarlos",
+ "intro": "«client_loop: send disconnect: Broken pipe» significa que tu cliente SSH intentó enviar datos por una conexión que ya estaba muerta. Normalmente la sesión llevaba un rato inactiva y un router, una pasarela NAT o un firewall del camino la cortó sin avisar, o tu red cambió (otra wifi, el portátil en reposo, una VPN que se reconecta). La solución para los cortes por inactividad es un keepalive: añade ServerAliveInterval 60 a ~/.ssh/config, así ssh envía un pequeño mensaje cada 60 segundos y la conexión nunca parece inactiva.\n\nLos keepalives no pueden salvar una conexión cuando cambia tu dirección IP o el dispositivo entra en reposo. Para eso, ejecuta el trabajo largo dentro de tmux para poder volver a engancharte, o usa mosh. Esta guía explica los distintos mensajes de desconexión, los ajustes del cliente y del servidor, el cierre de sesión automático de la shell y qué pasa en iPhone y iPad.",
+ "sections": [
+  {
+   "h2": "Qué significan los mensajes de desconexión de SSH",
+   "paragraphs": [
+    "Cada versión de OpenSSH y cada situación muestran mensajes distintos. Apuntan a causas distintas, así que lee primero el texto exacto. Si no puedes conectarte en absoluto, el problema es otro: mira [SSH Connection refused y Connection timed out](guide:ssh-connection-refused)."
+   ],
+   "table": {
+    "head": [
+     "Mensaje",
+     "Significado",
+     "Causa típica"
+    ],
+    "rows": [
+     [
+      "`client_loop: send disconnect: Broken pipe`",
+      "La conexión TCP ya no existía cuando ssh escribió en ella",
+      "Conexión inactiva cortada por NAT o firewall, cambio de red, reposo"
+     ],
+     [
+      "`packet_write_wait: Connection to ... port 22: Broken pipe`",
+      "Lo mismo, en versiones antiguas de OpenSSH",
+      "Lo mismo"
+     ],
+     [
+      "`Timeout, server ... not responding.`",
+      "ServerAliveInterval está activo y el servidor no respondió ServerAliveCountMax veces",
+      "Red caída, servidor bloqueado o sobrecargado"
+     ],
+     [
+      "`Connection reset by ... port 22`",
+      "El otro extremo o un equipo intermedio reinició activamente la conexión",
+      "Firewall, reinicio del servidor, sshd terminado"
+     ],
+     [
+      "`Connection to ... closed by remote host.`",
+      "El servidor cerró la sesión",
+      "sshd reiniciado, timeout de ClientAlive, apagado del servidor"
+     ],
+     [
+      "`timed out waiting for input: auto-logout`",
+      "Tu shell cerró la sesión tras un rato de inactividad",
+      "`TMOUT` definido en el servidor"
+     ],
+     [
+      "`ssh: connect to host ... Connection timed out`",
+      "Ni siquiera llegó a establecerse la conexión",
+      "Firewall, IP o puerto equivocados, sshd inaccesible"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Por qué se cortan las conexiones SSH inactivas",
+   "paragraphs": [
+    "Una sesión SSH inactiva no envía ningún paquete. Los routers de casa, las operadoras móviles, los firewalls de empresa y las pasarelas NAT en la nube mantienen una tabla de conexiones abiertas y borran las entradas que llevan un rato en silencio. La pasarela NAT de AWS, por ejemplo, corta las conexiones inactivas a los 350 segundos, y el balanceador de carga de Azure a los 4 minutos por defecto. Ninguno de los dos extremos se entera. La próxima vez que escribes, ssh escribe en una conexión que ya no existe y obtienes Broken pipe.",
+    "TCPKeepAlive, que está activado por defecto, no ayuda aquí: el sistema operativo solo envía sus keepalives TCP tras unas dos horas de silencio, mucho después de que la mayoría de las tablas NAT se hayan olvidado de ti."
+   ],
+   "list": [
+    "Sesión inactiva detrás de NAT o un firewall: se arregla con ServerAliveInterval.",
+    "Portátil en reposo, cambio de wifi, paso a datos móviles, VPN que se reconecta: la dirección IP cambia y ningún ajuste puede mantener la conexión TCP. Usa tmux o mosh.",
+    "Límites de inactividad en el servidor (TMOUT, ChannelTimeout): se arreglan en el servidor.",
+    "Reinicio del servidor, reinicio de sshd o procesos matados por falta de memoria: revisa el log del servidor."
+   ]
+  },
+  {
+   "h2": "Solución 1: ServerAliveInterval en ~/.ssh/config",
+   "paragraphs": [
+    "Este es el ajuste que resuelve la mayoría de los broken pipe. Con ServerAliveInterval 60, ssh envía una petición por el canal cifrado cada vez que lleva 60 segundos sin recibir nada del servidor. Ese tráfico mantiene vivas las entradas NAT. Si el servidor deja de responder, ssh se rinde tras ServerAliveCountMax respuestas perdidas (3 por defecto), así que detecta una conexión muerta en unos 3 minutos en lugar de quedarse colgado para siempre.",
+    "El valor por defecto de ServerAliveInterval es 0, es decir, desactivado. Valores entre 15 y 60 segundos funcionan en casi cualquier red. Pon las líneas bajo Host * para aplicarlas a todos los servidores; nuestra guía del [archivo ~/.ssh/config](guide:ssh-config-file) explica cómo se emparejan los bloques Host."
+   ],
+   "code": "# ~/.ssh/config en tu ordenador\nHost *\n    ServerAliveInterval 60\n    ServerAliveCountMax 3\n\n# o solo para una conexión\nssh -o ServerAliveInterval=60 deploy@203.0.113.10"
+  },
+  {
+   "h2": "Solución 2: ClientAliveInterval en el servidor",
+   "paragraphs": [
+    "El servidor puede hacer lo mismo desde su lado con ClientAliveInterval. Esto ayuda cuando no puedes cambiar todos los clientes, por ejemplo en un equipo, y permite a sshd limpiar las sesiones cuyo cliente ha desaparecido. El valor por defecto es 0 (desactivado), y ClientAliveCountMax es 3. Si pones ClientAliveCountMax a 0, se desactiva la desconexión por completo y el servidor solo envía keepalives.",
+    "Nota: recargar sshd no termina las sesiones existentes; los valores nuevos se aplican a las conexiones nuevas. Mantén abierta tu sesión actual hasta que funcione un acceso nuevo."
+   ],
+   "code": "# /etc/ssh/sshd_config.d/keepalive.conf en el servidor\nClientAliveInterval 60\nClientAliveCountMax 3\n\n# comprobar la configuración y recargar\nsudo sshd -t\nsudo systemctl reload ssh     # Debian, Ubuntu\nsudo systemctl reload sshd    # Fedora, RHEL y la mayoría de las demás"
+  },
+  {
+   "h2": "Ajustes del servidor que te echan a propósito",
+   "paragraphs": [
+    "Si te desconecta cada día tras exactamente el mismo tiempo de inactividad, el servidor lo hace a propósito. Los servidores reforzados suelen definir la variable de shell TMOUT en /etc/profile.d/, a veces como readonly. Bash termina entonces la sesión tras esos segundos sin entrada. Las versiones más nuevas de OpenSSH tienen además ChannelTimeout y UnusedConnectionTimeout en sshd_config, que cierran las sesiones inactivas. Los dos están desactivados por defecto.",
+    "Si TMOUT lo ha puesto tu administrador por motivos de cumplimiento normativo, pregunta antes de quitarlo. Un keepalive no lo reinicia, porque TMOUT solo cuenta lo que escribes con el teclado."
+   ],
+   "code": "# ¿cierre de sesión automático de la shell? (bash muestra \"timed out waiting for input: auto-logout\")\necho $TMOUT\ngrep -rn TMOUT /etc/profile /etc/profile.d/ /etc/bash.bashrc ~/.bashrc 2>/dev/null\n\n# timeouts en los ajustes efectivos de sshd\nsudo sshd -T | grep -iE 'clientalive|channeltimeout|unusedconnectiontimeout'"
+  },
+  {
+   "h2": "Redes móviles, reposo y VPN: usa tmux o mosh",
+   "paragraphs": [
+    "Una conexión SSH es una conexión TCP entre dos direcciones IP. Cuando tu portátil pasa una hora en reposo, o tu móvil pasa de la wifi a los datos móviles, esa conexión desaparece para siempre, y los keepalives no pueden cambiarlo. Lo que sí puedes proteger es el trabajo que se ejecuta en el servidor.",
+    "Arranca las tareas largas dentro de tmux. Si se corta la conexión, el programa sigue ejecutándose en el servidor y tmux attach te devuelve a la misma pantalla. Nuestra [chuleta de tmux](guide:tmux-cheat-sheet) tiene los atajos, y [mantener un comando en marcha al cerrar sesión](guide:run-command-after-logout) compara tmux con screen, nohup y systemd-run.",
+    "mosh es una alternativa al SSH normal para redes inestables: inicia sesión por SSH, pasa a UDP, sobrevive a los cambios de IP y al reposo, y muestra al instante lo que escribes. Necesita mosh instalado en el servidor y los puertos UDP 60000 a 61000 abiertos en el firewall, y no admite redirección de puertos."
+   ],
+   "code": "tmux new -s trabajo        # abrir una sesión con nombre y ejecutar tu comando\n# la conexión se corta...\nssh deploy@203.0.113.10\ntmux attach -t trabajo     # de vuelta justo donde estabas\n\n# mosh: salta entre redes, necesita mosh-server y UDP 60000-61000 abiertos\nsudo apt install mosh      # en el servidor\nmosh deploy@203.0.113.10"
+  },
+  {
+   "h2": "Qué ajuste va en cada sitio",
+   "table": {
+    "head": [
+     "Ajuste",
+     "Dónde",
+     "Por defecto",
+     "Recomendado"
+    ],
+    "rows": [
+     [
+      "`ServerAliveInterval`",
+      "cliente, `~/.ssh/config`",
+      "`0` (desactivado)",
+      "`60` (o de `15` a `30` en redes muy estrictas)"
+     ],
+     [
+      "`ServerAliveCountMax`",
+      "cliente",
+      "`3`",
+      "`3`"
+     ],
+     [
+      "`ClientAliveInterval`",
+      "servidor, `sshd_config`",
+      "`0` (desactivado)",
+      "`60`"
+     ],
+     [
+      "`ClientAliveCountMax`",
+      "servidor",
+      "`3`",
+      "`3`, o `0` para no desconectar nunca"
+     ],
+     [
+      "`TCPKeepAlive`",
+      "cliente y servidor",
+      "`yes`",
+      "déjalo activado; no sustituye a los ajustes anteriores"
+     ],
+     [
+      "`TMOUT`",
+      "shell del servidor",
+      "sin definir",
+      "solo si tu política lo exige"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Desconexiones de SSH en iPhone y iPad",
+   "paragraphs": [
+    "En iOS la causa más frecuente no es la red: iOS suspende las apps poco después de que cambies a otra, y la conexión SSH se rompe mientras la app está en segundo plano. Ningún ajuste de keepalive puede evitarlo, porque la app no tiene permiso para ejecutarse.",
+    "Serverline: Cliente SSH y SFTP se reconecta automáticamente cuando vuelves, y con tmux sigues justo donde lo dejaste, incluso en mitad de un comando (la reanudación con tmux forma parte de Serverline Pro). Sin eso, se aplica la misma regla que en un portátil: arranca dentro de tmux todo lo que vaya a tardar más de un minuto. Tienes más consejos en nuestra guía de [SSH en el iPhone](guide:ssh-on-iphone)."
+   ]
+  },
+  {
+   "h2": "¿Se sigue cortando? Depura la desconexión",
+   "paragraphs": [
+    "Escribe la salida de depuración del cliente en un archivo y apunta la hora del corte; luego mira el log del servidor en ese mismo minuto. Si el servidor no muestra nada, la conexión murió en la red. Si muestra Timeout o un cierre de sesión, la terminó el servidor, y la línea del log indica el motivo."
+   ],
+   "code": "# lado del cliente: marcas de tiempo y detalles hasta la desconexión\nssh -v -E ~/ssh-debug.log deploy@203.0.113.10\n\n# lado del servidor: por qué sshd cerró la sesión\nsudo journalctl -u ssh --since \"1 hour ago\"     # Debian, Ubuntu\nsudo journalctl -u sshd --since \"1 hour ago\"    # Fedora, RHEL"
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué significa «client_loop: send disconnect: Broken pipe»?",
+   "a": "Tu cliente SSH intentó enviar datos, pero la conexión TCP con el servidor ya se había cerrado, normalmente porque un router o un firewall cortó la conexión inactiva o porque cambió tu red. Añade ServerAliveInterval 60 a ~/.ssh/config para mantener vivas las conexiones inactivas."
+  },
+  {
+   "q": "¿Cómo evito que SSH se desconecte por inactividad?",
+   "a": "Pon ServerAliveInterval 60 bajo Host * en el ~/.ssh/config de tu ordenador. En el servidor puedes añadir ClientAliveInterval 60 en sshd_config. Si te sigue echando tras un tiempo fijo de inactividad, revisa la variable TMOUT en el servidor."
+  },
+  {
+   "q": "¿Qué valor es bueno para ServerAliveInterval?",
+   "a": "60 segundos funciona en la mayoría de las redes. Si tu conexión se sigue cortando, prueba con 30 o 15. Los valores más bajos suponen algo más de tráfico, pero detectan antes las conexiones muertas (intervalo por ServerAliveCountMax)."
+  },
+  {
+   "q": "¿Por qué mi sesión SSH se congela en lugar de desconectarse?",
+   "a": "Sin ServerAliveInterval, ssh no tiene forma de notar que la conexión está muerta y espera para siempre. Con ServerAliveInterval 60 y el ServerAliveCountMax por defecto de 3, se rinde tras unos 3 minutos. Para cerrar al instante una sesión congelada, pulsa Intro y escribe ~. (virgulilla y punto)."
+  },
+  {
+   "q": "¿TCPKeepAlive evita los broken pipe?",
+   "a": "Normalmente no. Está activado por defecto, pero el sistema operativo solo envía keepalives TCP tras unas dos horas de inactividad, y la mayoría de los dispositivos NAT cortan antes las conexiones inactivas. ServerAliveInterval funciona a nivel de SSH y admite cualquier intervalo."
+  },
+  {
+   "q": "¿Cómo mantengo un programa en marcha cuando se desconecta SSH?",
+   "a": "Arráncalo dentro de tmux (tmux new -s trabajo) y, tras reconectar, vuelve con tmux attach -t trabajo. Las alternativas son screen, nohup o systemd-run para tareas que no necesitan terminal."
+  },
+  {
+   "q": "¿Por qué se desconecta SSH cuando mi portátil entra en reposo?",
+   "a": "Durante el reposo no se envían keepalives y el servidor o un dispositivo NAT cierra la conexión. Al despertar, la primera tecla choca con una conexión muerta y obtienes Broken pipe. Usa tmux para retomar tu trabajo, o mosh, que sobrevive al reposo y a los cambios de red."
+  },
+  {
+   "q": "¿Por qué SSH se desconecta en mi iPhone cuando está en segundo plano?",
+   "a": "iOS suspende las apps poco después de que las dejes, así que la conexión se rompe sin importar cómo tengas los keepalives. Usa una app que se reconecte automáticamente y guarda tu trabajo en tmux en el servidor para poder retomarlo."
+  }
+ ]
+}

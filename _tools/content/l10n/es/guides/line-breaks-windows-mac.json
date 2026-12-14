@@ -1,0 +1,178 @@
+{
+ "source": "line-breaks-windows-mac",
+ "app": "txt-editor",
+ "slug": "saltos-de-linea-crlf-lf",
+ "title": "CRLF vs LF: saltos de línea en Windows, Mac y Linux",
+ "description": "CRLF vs LF explicado: por qué Windows termina las líneas con \\r\\n y Mac y Linux con \\n, cómo comprobar un archivo y cómo convertir los saltos de línea.",
+ "h1": "CRLF vs LF: saltos de línea en Windows, Mac y Linux",
+ "intro": "Windows termina cada línea de un archivo de texto con dos caracteres invisibles, retorno de carro y avance de línea (CRLF, \\r\\n). macOS, Linux, el iPhone y Android usan solo el avance de línea (LF, \\n). El Mac OS clásico, anterior a 2001, usaba solo el retorno de carro (CR, \\r).\n\nLa mayoría de los editores actuales leen los tres, así que casi nunca lo notas. La diferencia aparece cuando un script falla con ^M o «bad interpreter», cuando Git marca todas las líneas como cambiadas o cuando un programa antiguo muestra un archivo entero en una sola línea. Esta guía explica de dónde viene la diferencia, cómo ver qué saltos de línea tiene un archivo y cómo convertirlos en Mac, Linux y Windows, con comandos que puedes copiar.",
+ "sections": [
+  {
+   "h2": "CR, LF y CRLF en una tabla",
+   "table": {
+    "head": [
+     "Nombre",
+     "Caracteres",
+     "Escape",
+     "Hex",
+     "Lo usan"
+    ],
+    "rows": [
+     [
+      "LF (avance de línea)",
+      "1",
+      "`\\n`",
+      "`0A`",
+      "Linux, macOS (desde Mac OS X), iOS, Android, la mayoría de herramientas de programación"
+     ],
+     [
+      "CRLF (retorno de carro + avance de línea)",
+      "2",
+      "`\\r\\n`",
+      "`0D 0A`",
+      "Windows, muchos protocolos de internet como las cabeceras HTTP y el correo electrónico"
+     ],
+     [
+      "CR (retorno de carro)",
+      "1",
+      "`\\r`",
+      "`0D`",
+      "Mac OS clásico hasta la versión 9; hoy casi solo en archivos muy antiguos"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Por qué hay distintos saltos de línea",
+   "paragraphs": [
+    "Los nombres vienen de las máquinas de escribir y los teletipos. El retorno de carro devolvía el cabezal al principio de la línea y el avance de línea subía el papel una línea. Los teletipos necesitaban las dos cosas, y MS-DOS, y después Windows, mantuvieron la pareja. Unix decidió que bastaba con un carácter y eligió LF; los primeros sistemas de Apple eligieron CR. Cuando llegó Mac OS X en 2001, basado en Unix, el Mac pasó a LF.",
+    "Los caracteres en sí son invisibles. Solo ves su efecto, y únicamente cuando un programa espera una convención distinta de la que usa el archivo."
+   ]
+  },
+  {
+   "h2": "Síntomas: cómo se notan los saltos de línea equivocados",
+   "table": {
+    "head": [
+     "Lo que ves",
+     "Causa"
+    ],
+    "rows": [
+     [
+      "Todo el archivo aparece en una línea en el Bloc de notas de Windows",
+      "Un archivo LF en un Bloc de notas anterior a la actualización de octubre de 2018 de Windows 10"
+     ],
+     [
+      "^M al final de cada línea en Vim o en el terminal",
+      "Un archivo CRLF abierto en Mac o Linux"
+     ],
+     [
+      "`/bin/bash^M: bad interpreter: No such file or directory`",
+      "Un script de shell guardado con CRLF"
+     ],
+     [
+      "`$'\\r': command not found` al ejecutar un script",
+      "Un script de shell guardado con CRLF"
+     ],
+     [
+      "Git muestra todas las líneas como cambiadas",
+      "Un editor o la configuración de Git ha convertido los saltos de línea"
+     ],
+     [
+      "`LF will be replaced by CRLF the next time Git touches it`",
+      "core.autocrlf de Git está activado, normalmente en Windows. Es un aviso, no un error"
+     ],
+     [
+      "Una línea vacía después de cada línea",
+      "Un programa cuenta CR y LF como dos saltos de línea distintos"
+     ],
+     [
+      "Importación de CSV con caracteres raros al final de la última columna",
+      "Un archivo CRLF leído por una herramienta que espera LF, así que el \\r se queda en el último valor"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo ver qué saltos de línea tiene un archivo",
+   "paragraphs": [
+    "En Mac o Linux, el comando file te lo dice directamente. Un archivo con LF no lleva ninguna indicación; los archivos CRLF y CR se nombran como tales. cat -e muestra un final CRLF como ^M$ al final de cada línea.",
+    "En Windows, el Bloc de notas muestra el formato en la barra de estado, abajo a la derecha: Windows (CRLF), Unix (LF) o Macintosh (CR). VS Code también muestra CRLF o LF en su barra de estado. En Notepad++, Vista › Mostrar símbolos › Mostrar fin de línea muestra marcas de CR y LF. En un repositorio Git, git ls-files --eol lista los saltos de línea de cada archivo."
+   ],
+   "code": "$ file notes.txt\nnotes.txt: Unicode text, UTF-8 text, with CRLF line terminators\n\n$ cat -e notes.txt\nHello^M$\nWorld^M$\n\n$ git ls-files --eol"
+  },
+  {
+   "h2": "Convertir CRLF a LF en Mac y Linux",
+   "paragraphs": [
+    "Todo esto viene con macOS, no hay que instalar nada. Lo hemos probado en macOS. Fíjate en la diferencia de sed: en macOS, -i necesita un argumento vacío (-i ''); en Linux es solo -i. La herramienta dos2unix hace lo mismo y está en la mayoría de distribuciones Linux; en el Mac puedes instalarla con Homebrew (brew install dos2unix)."
+   ],
+   "code": "# CRLF -> LF, archivo nuevo\ntr -d '\\r' < windows.txt > unix.txt\n\n# CRLF -> LF, en el mismo archivo (macOS)\nsed -i '' $'s/\\r$//' notes.txt\n\n# CRLF -> LF, en el mismo archivo (Linux)\nsed -i 's/\\r$//' notes.txt\n\n# CRLF -> LF, en el mismo archivo (macOS y Linux)\nperl -pi -e 's/\\r\\n/\\n/g' notes.txt\n\n# LF -> CRLF, en el mismo archivo\nperl -pi -e 's/\\n/\\r\\n/' notes.txt\n\n# CR del Mac antiguo -> LF\ntr '\\r' '\\n' < oldmac.txt > unix.txt\n\n# con dos2unix (Linux, o Homebrew en Mac)\ndos2unix notes.txt\nunix2dos notes.txt"
+  },
+  {
+   "h2": "Convertir saltos de línea en Windows",
+   "paragraphs": [
+    "VS Code: haz clic en CRLF o LF en la barra de estado, abajo a la derecha, elige el otro y guarda. El ajuste files.eol decide qué usan los archivos nuevos.",
+    "Notepad++: Editar › Conversión fin de línea › Unix (LF) o Windows (CR LF), y guarda.",
+    "PowerShell: el comando de abajo convierte un archivo a LF. En Windows PowerShell 5.1, Set-Content escribe en ANSI por defecto, lo que estropea las tildes, la ñ y otros caracteres especiales, así que el ejemplo fija UTF-8 de forma explícita (5.1 añade entonces un BOM). En PowerShell 7, UTF-8 sin BOM ya es el valor por defecto. Si los caracteres especiales ya salen mal, la [guía de codificación](guide:fix-text-file-encoding) explica cómo arreglarlo."
+   ],
+   "code": "# PowerShell: CRLF -> LF\n(Get-Content .\\notes.txt -Raw) -replace \"`r`n\", \"`n\" | Set-Content .\\notes.txt -NoNewline -Encoding utf8"
+  },
+  {
+   "h2": "Saltos de línea en Git",
+   "paragraphs": [
+    "Git puede convertir los saltos de línea cuando los archivos entran y salen del repositorio. Lo más fiable es un archivo .gitattributes en el repositorio, porque se aplica a todo el que lo clone, tenga la configuración personal que tenga. Con text=auto, Git guarda los archivos de texto con LF y decide el formato de la copia de trabajo según la plataforma o según eol. Los scripts de shell deberían ser siempre LF, y los archivos por lotes de Windows, CRLF.",
+    "Sin .gitattributes, decide el ajuste core.autocrlf de cada persona: true en Windows (LF en el repositorio, CRLF en la copia de trabajo), input en Mac y Linux (convierte CRLF a LF al hacer commit, nunca al revés). Después de añadir .gitattributes a un repositorio existente, git add --renormalize . corrige los archivos que se subieron con los saltos de línea equivocados."
+   ],
+   "code": "# .gitattributes\n* text=auto\n*.sh text eol=lf\n*.bat text eol=crlf\n*.cmd text eol=crlf\n*.png binary\n\n# corregir archivos que ya están en el repositorio\ngit add --renormalize .\ngit commit -m \"Normalize line endings\""
+  },
+  {
+   "h2": "¿Qué salto de línea deberías usar?",
+   "list": [
+    "Código, scripts, archivos de configuración, webs: LF. Es lo que esperan los servidores Linux, Git y casi todas las herramientas.",
+    "Archivos por lotes de Windows (.bat, .cmd): CRLF, algunos comandos fallan con LF.",
+    "Notas y listas en texto plano: cualquiera de los dos. El Bloc de notas actual de Windows, TextEdit en el Mac y los editores del iPhone muestran ambos.",
+    "Archivos para programas de Windows muy antiguos o ciertos dispositivos: CRLF, si la documentación del programa lo pide.",
+    "CSV para Excel: Excel lee ambos. Ahí importa más la codificación que los saltos de línea."
+   ]
+  },
+  {
+   "h2": "Archivos de texto en el iPhone y el iPad",
+   "paragraphs": [
+    "El iPhone y el iPad usan LF, como el Mac, y en una pantalla táctil nunca ves los caracteres de salto de línea. Los archivos de un PC con Windows con CRLF se abren con normalidad en la mayoría de editores. Texta, por ejemplo, abre archivos .txt, .csv, .log y otros archivos de texto directamente desde la app Archivos, iCloud Drive u otras apps. Si un archivo de un PC muestra caracteres raros en lugar de tildes o eñes, el problema es la codificación, no los saltos de línea: mira [cómo arreglar la codificación de un archivo de texto](guide:fix-text-file-encoding). Cómo pasar archivos .txt entre un PC y el iPhone lo cuenta [bloc de notas para iPhone](guide:notepad-for-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué diferencia hay entre CRLF y LF?",
+   "a": "CRLF son dos caracteres, retorno de carro y avance de línea (\\r\\n), y es la convención de Windows. LF es un único avance de línea (\\n), el que usan macOS, Linux, iOS y Android."
+  },
+  {
+   "q": "¿Windows usa CRLF o LF?",
+   "a": "Windows usa tradicionalmente CRLF. Desde la actualización de octubre de 2018 de Windows 10, el Bloc de notas también lee y conserva archivos LF, y la mayoría de editores de Windows manejan ambos."
+  },
+  {
+   "q": "¿El Mac usa CR o LF?",
+   "a": "El macOS actual usa LF, como Linux. Solo el Mac OS clásico hasta la versión 9, antes de 2001, usaba CR."
+  },
+  {
+   "q": "¿Cómo convierto CRLF a LF?",
+   "a": "En Mac y Linux: tr -d '\\r' < in.txt > out.txt, o dos2unix archivo.txt si lo tienes instalado. En Windows: haz clic en CRLF en la barra de estado de VS Code y elige LF, o usa Editar › Conversión fin de línea en Notepad++."
+  },
+  {
+   "q": "¿Qué significa ^M al final de una línea?",
+   "a": "^M es como los terminales y Vim muestran el carácter de retorno de carro. Significa que el archivo tiene saltos de línea de Windows (CRLF). Quítalo con dos2unix o con sed $'s/\\r$//'."
+  },
+  {
+   "q": "¿Cómo arreglo «/bin/bash^M: bad interpreter»?",
+   "a": "El script se guardó con saltos de línea CRLF. Conviértelo a LF con dos2unix script.sh o sed -i 's/\\r$//' script.sh (en macOS: sed -i '' $'s/\\r$//' script.sh) y vuelve a ejecutarlo."
+  },
+  {
+   "q": "¿Debo usar LF o CRLF en Git?",
+   "a": "Guarda los archivos con LF en el repositorio y contrólalo con un archivo .gitattributes que contenga * text=auto. Marca los scripts de shell como eol=lf y los archivos por lotes de Windows como eol=crlf."
+  },
+  {
+   "q": "¿Cómo sé si un archivo usa CRLF o LF?",
+   "a": "Ejecuta file nombre.txt en Mac o Linux. En Windows, mira la barra de estado del Bloc de notas o de VS Code, que muestra CRLF o LF."
+  }
+ ]
+}

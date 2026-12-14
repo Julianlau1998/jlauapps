@@ -1,0 +1,308 @@
+{
+ "source": "latex-bibliography",
+ "app": "latex-editor",
+ "slug": "latex-bibliography",
+ "title": "LaTeXの参考文献：biblatex、biber、BibTeX",
+ "description": "LaTeXで参考文献リストを作る方法。biblatexとbiber、BibTeXの違い、.bibの書き方、引用コマンド、authoryearやnumericのスタイル、エラーの直し方を解説します。",
+ "h1": "LaTeXで参考文献リストを作る方法",
+ "intro": "LaTeXで参考文献リストを作るには、文献を.bibファイルにまとめ、\\usepackage[style=authoryear]{biblatex}と\\addbibresource{references.bib}でbiblatexを読み込みます。本文では\\parencite{キー}で引用し、\\printbibliographyでリストを出力します。そのうえでLaTeX、biber、もう一度LaTeXの順に実行します。biberの手順を抜かすと、引用は空のままです。\n\nトラブルのほとんどは、この余分な手順から生まれます。このページでは、動く例、biblatexと昔ながらのBibTeXの違い、.bibの項目の書き方、選べる引用コマンドとスタイル、よく出るエラーメッセージの意味を紹介します。\n\nbiblatexとbiberは、TeX Live、MiKTeX、Overleafに含まれています。Overleafとlatexmkはbiberを自動で実行します。ほかのエディタでは、参考文献ツールとしてbiberを選ぶ必要があるかもしれません。",
+ "sections": [
+  {
+   "h2": "すぐ使える動く例",
+   "paragraphs": [
+    "2つのファイルを同じフォルダに保存します。各項目の最初の波括弧の後にあるキー、ここではknuth1984が、本文で引用するときに使う名前です。\\parenciteは引用を括弧の中に入れ、\\textciteは著者名を文の一部にします。"
+   ],
+   "code": "% main.tex\n\\documentclass{article}\n\\usepackage[style=authoryear,backend=biber]{biblatex}\n\\addbibresource{references.bib}\n\n\\begin{document}\n\nTypesetting was changed for good by \\TeX{} \\parencite{knuth1984}.\n\\textcite{lamport1994} describes \\LaTeX.\n\n\\printbibliography\n\n\\end{document}"
+  },
+  {
+   "h2": "例で使う.bibファイル",
+   "paragraphs": [
+    ".bibファイルは、文献1つにつき1項目を書くプレーンテキストです。複数の著者はandでつなぎ、それぞれ「姓, 名」の順に書きます。{\\TeX}のように波括弧で囲むと、スタイルによって大文字と小文字が変えられるのを防げます。"
+   ],
+   "code": "% references.bib\n@book{knuth1984,\n  author    = {Knuth, Donald E.},\n  title     = {The {\\TeX}book},\n  publisher = {Addison-Wesley},\n  location  = {Reading, MA},\n  date      = {1984}\n}\n\n@book{lamport1994,\n  author    = {Lamport, Leslie},\n  title     = {{\\LaTeX}: A Document Preparation System},\n  edition   = {2},\n  publisher = {Addison-Wesley},\n  location  = {Reading, MA},\n  date      = {1994}\n}"
+  },
+  {
+   "h2": "コンパイル：LaTeX、biber、LaTeX",
+   "paragraphs": [
+    "まずLaTeXが、どの文献を引用しているかを書き出します。次にbiberがそれを.bibファイルから探して並べ替え、続くLaTeXの実行で結果が文書に入ります。新しい引用を追加するたびに、biberをもう一度実行する必要があります。",
+    "ヒント：latexmkはbiberを検出し、すべてを正しい順番で実行します。TeXstudioでは、ビルドの設定でデフォルトの参考文献ツールをbiberにしてください。そうしないとbibtexが呼ばれ、引用が未定義のままになります。"
+   ],
+   "code": "pdflatex main\nbiber main\npdflatex main\npdflatex main\n\n# またはlatexmkに手順を任せる\nlatexmk -pdf main"
+  },
+  {
+   "h2": "biblatexとbiber、それとも昔ながらのBibTeX？",
+   "paragraphs": [
+    "新しい文書なら、biblatexとbiberのほうが簡単です。引用スタイルはオプション1つで変えられ、.bibの中で日本語やウムラウトなどUTF-8の文字が使え、あらゆる引用の形にコマンドが用意されています。学術誌やテンプレートが独自の.bstスタイルファイルを用意している場合は、今でも昔ながらのBibTeXがよく使われます。日本語の文献が入るときは、BibTeXの日本語対応版のupbibtexを使うのが一般的です。どちらも同じ.bib形式を読むので、後で切り替えるときもほとんどはプリアンブルを変えるだけです。"
+   ],
+   "table": {
+    "head": [
+     "",
+     "biblatex + biber",
+     "BibTeX"
+    ],
+    "rows": [
+     [
+      "LaTeXの後に実行するプログラム",
+      "biber",
+      "bibtex（日本語ならupbibtex）"
+     ],
+     [
+      "プリアンブル",
+      "`\\usepackage{biblatex}`、`\\addbibresource{file.bib}`",
+      "末尾に`\\bibliographystyle{plain}`と`\\bibliography{file}`"
+     ],
+     [
+      "スタイルの変更",
+      "`style=authoryear`のようなオプション、LaTeXで記述",
+      ".bstファイル、変更は難しい"
+     ],
+     [
+      ".bib内のUTF-8（日本語、ウムラウトなど）",
+      "使える",
+      "制限あり。{\\\"u}などで書くか、日本語はupbibtexで"
+     ],
+     [
+      "引用コマンド",
+      "`\\parencite`、`\\textcite`、`\\footcite`、`\\autocite`",
+      "`\\cite`、natbibなら`\\citep`、`\\citet`"
+     ],
+     [
+      "複数の参考文献リスト",
+      "標準で対応（種類、キーワード、章ごと）",
+      "追加のパッケージが必要"
+     ],
+     [
+      "主な用途",
+      "卒業論文や修士論文、人文系、ほとんどの新しい文書",
+      ".bstファイル付きの学術誌テンプレート"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "項目の種類とフィールド",
+   "paragraphs": [
+    "biblatexでは、雑誌名のフィールドをjournaltitle、出版地をlocationと呼びます。BibTeXのjournalとaddressも別名として使えます。日付はdate = {2020}や{2020-05-17}のように書き、ページ範囲はハイフン2つでつなぎ、Webページの閲覧日はurldateに書きます。"
+   ],
+   "code": "@article{smith2020,\n  author       = {Smith, Jane and Doe, John},\n  title        = {A Short Title},\n  journaltitle = {Journal of Examples},\n  volume       = {12},\n  number       = {3},\n  pages        = {45--67},\n  date         = {2020},\n  doi          = {10.1234/example.2020.003}\n}\n\n@incollection{miller2018,\n  author    = {Miller, Anna},\n  title     = {A Chapter in an Edited Book},\n  editor    = {Brown, Peter},\n  booktitle = {The Edited Book},\n  publisher = {Example Press},\n  location  = {London},\n  date      = {2018},\n  pages     = {101--120}\n}\n\n@online{ctan,\n  title   = {CTAN: Comprehensive TeX Archive Network},\n  url     = {https://ctan.org},\n  urldate = {2026-12-01}\n}\n\n@thesis{lee2023,\n  author      = {Lee, Sam},\n  title       = {Title of the Thesis},\n  type        = {mathesis},\n  institution = {Example University},\n  date        = {2023}\n}",
+   "table": {
+    "head": [
+     "種類",
+     "用途",
+     "主なフィールド"
+    ],
+    "rows": [
+     [
+      "`@article`",
+      "雑誌論文",
+      "author, title, journaltitle, date, volume, pages"
+     ],
+     [
+      "`@book`",
+      "書籍",
+      "author, title, publisher, location, date"
+     ],
+     [
+      "`@incollection`",
+      "編著書の中の章",
+      "author, title, editor, booktitle, publisher, date, pages"
+     ],
+     [
+      "`@inproceedings`",
+      "学会の論文",
+      "author, title, booktitle, date"
+     ],
+     [
+      "`@online`",
+      "Webページ",
+      "title, url, urldate, authorまたはorganization"
+     ],
+     [
+      "`@thesis`",
+      "学位論文（`type = {phdthesis}`または`{mathesis}`）",
+      "author, title, type, institution, date"
+     ],
+     [
+      "`@report`",
+      "報告書、ワーキングペーパー",
+      "author, title, type, institution, date"
+     ],
+     [
+      "`@misc`",
+      "そのほかすべて",
+      "意味のあるフィールドをできるだけ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "引用コマンド",
+   "paragraphs": [
+    "コマンドの後のオプション引数でページを付けられます。\\parencite[45]{キー}なら「p. 45」です。オプション引数を2つ書くと、1つ目が「see」のような前置き、2つ目がページになります。\\autociteはスタイルに従い、authoryearでは括弧、verboseでは脚注になります。"
+   ],
+   "code": "\\cite{smith2020}            % 普通の引用\n\\parencite{smith2020}       % 括弧の中： (Smith and Doe 2020)\n\\textcite{smith2020}        % 文の中： Smith and Doe (2020)\n\\parencite[45]{smith2020}   % ページ付き： (Smith and Doe 2020, p. 45)\n\\parencite[see][45]{smith2020} % 前置きとページ\n\\footcite{smith2020}        % 脚注に\n\\autocite{smith2020}        % スタイルに合わせる\n\\citeauthor{smith2020}, \\citeyear{smith2020}\n\\parencite{smith2020,miller2018} % 複数の文献\n\\nocite{*}                  % 引用の有無にかかわらず.bibの全項目を載せる"
+  },
+  {
+   "h2": "引用スタイル：authoryear、numericなど",
+   "paragraphs": [
+    "styleオプションで、本文中の引用の見た目と、参考文献リストの並べ方や書式の両方が決まります。どれを使うかは、たいてい学科や学術誌が指定しています。apaとieeeは別のパッケージ、biblatex-apaとbiblatex-ieeeとして提供されていて、TeX LiveとMiKTeXに含まれています。"
+   ],
+   "table": {
+    "head": [
+     "スタイル",
+     "本文中",
+     "よく使われる分野"
+    ],
+    "rows": [
+     [
+      "`numeric`",
+      "参考文献リストの順に[1]、[2]",
+      "自然科学、工学"
+     ],
+     [
+      "`numeric-comp`",
+      "[1, 2, 3]の代わりに[1-3]",
+      "同上、よりコンパクト"
+     ],
+     [
+      "`alphabetic`",
+      "[Knu84]",
+      "数学、情報科学"
+     ],
+     [
+      "`authoryear`",
+      "(Knuth 1984)",
+      "社会科学、経済学、多くの学位論文"
+     ],
+     [
+      "`authortitle`",
+      "Knuth, The TeXbook",
+      "人文科学"
+     ],
+     [
+      "`verbose`",
+      "最初の脚注で完全な書誌情報、その後は短縮形",
+      "法学、歴史学、脚注を使う人文科学"
+     ],
+     [
+      "`apa`",
+      "APA第7版（biblatex-apaパッケージ）",
+      "心理学、教育学"
+     ],
+     [
+      "`ieee`",
+      "IEEE（biblatex-ieeeパッケージ）",
+      "電気電子工学、情報科学"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "参考文献リストの見出しを変える",
+   "paragraphs": [
+    "デフォルトの見出しは、文書クラスと言語によって変わります。titleで自分の見出しを付けられ、heading=bibintocにすると参考文献リストが目次にも載ります。maxcitenames=2のようなオプションで、「et al.」の前に表示する著者の数を制限できます。"
+   ],
+   "code": "% 見出しを目次に載せ、独自のタイトルを付ける\n\\printbibliography[heading=bibintoc,title={References}]\n\n% 一部の種類だけ。たとえばオンラインの文献を分ける\n\\printbibliography[type=online,title={Online sources}]\n\\printbibliography[nottype=online,title={Literature}]"
+  },
+  {
+   "h2": "natbibと昔ながらのBibTeX",
+   "paragraphs": [
+    "biblatexを使わない場合は、\\bibliographystyleでスタイルファイル（plain、alpha、abbrv、unsrt、natbibならplainnat）を選び、\\bibliographyに拡張子なしで.bibファイルの名前を書きます。natbibを使うと、文中の引用に\\citet、括弧内の引用に\\citepが使えます。実行するプログラムはbiberではなくbibtexです。日本語の文献には、jplainのような日本語用のスタイルとupbibtexを組み合わせます。"
+   ],
+   "code": "% 昔ながらのBibTeX：biblatexパッケージなし\n\\documentclass{article}\n\\usepackage{natbib}        % 任意。\\citetと\\citepが使える\n\n\\begin{document}\n\\citet{knuth1984} shows ... \\citep{lamport1994}.\n\n\\bibliographystyle{plainnat}\n\\bibliography{references}  % .bibは付けない\n\\end{document}\n\n% コンパイル： pdflatex, bibtex, pdflatex, pdflatex"
+  },
+  {
+   "h2": "よくあるエラーと対処法",
+   "table": {
+    "head": [
+     "エラーまたは症状",
+     "原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "Citation 'x' undefined、本文にキーが太字で表示される",
+      "biberやbibtexを実行していない、またはキーの綴りが違う",
+      "biberとLaTeXをもう一度実行し、キーを.bibと見比べる"
+     ],
+     [
+      "Please (re)run Biber on the file",
+      "前回biberを実行してから引用が変わった",
+      "biberを実行してからLaTeX"
+     ],
+     [
+      "参考文献リストが空",
+      "何も引用していない、またはbiberが実行されていない",
+      "何かを引用するか`\\nocite{*}`を追加し、biberを実行"
+     ],
+     [
+      "I found no \\citation commands（bibtexから）",
+      "biblatexとbiberを使う文書でbibtexを実行した",
+      "代わりにbiberを実行するか、エディタの参考文献ツールをbiberにする"
+     ],
+     [
+      "I couldn't open database file（bibtexから）",
+      "`\\bibliography{…}`の名前が違う",
+      "名前は.bibなしで、ファイルは同じフォルダに"
+     ],
+     [
+      "Biberが.bibファイルを見つけられない",
+      "`\\addbibresource`の名前が違う",
+      "名前を.bib付きで書き、フォルダを確認"
+     ],
+     [
+      "タイトルの&や%で実行が止まる",
+      ".bibの中の特殊文字",
+      "`\\&`、`\\%`と書く"
+     ],
+     [
+      "大文字が小文字になる（NASA → Nasa）",
+      "スタイルがタイトルの大文字と小文字を変える",
+      "波括弧で保護する：`{NASA}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "文献を集めて、どこでも書く",
+   "paragraphs": [
+    "Zotero、JabRef、Mendeleyなどの文献管理ソフトは.bibファイルを書き出せるので、項目を手で入力する必要はありません。Zoteroでは、Better BibTeXアドオンを使うと引用キーが変わらず、ファイルも最新の状態に保たれます。",
+    ".texと.bibはプレーンテキストなので、章の下書きはどこでもできます。TexletはiPhoneとiPadで.texファイルを編集し、iCloud Driveから開けます。参考文献リストそのものにはbiberが必要なので、最終版は[iPadとiPhoneでLaTeXを書く方法](guide:latex-on-ipad)で説明しているように、パソコンかOverleafでコンパイルしてください。図や表も同じコンパイルの流れです。[画像の挿入](guide:latex-insert-image)と[LaTeXの表](guide:latex-tables)を参考にしてください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "LaTeXで参考文献リストを作るには？",
+   "a": "文献を.bibファイルにまとめ、プリアンブルに\\usepackage{biblatex}と\\addbibresource{references.bib}を追加します。本文では\\citeや\\parenciteで引用し、リストを出したい場所に\\printbibliographyと書きます。そのうえでLaTeX、biber、LaTeXの順に実行します。"
+  },
+  {
+   "q": "biblatex、biber、BibTeXの違いは何ですか？",
+   "a": "biblatexは、引用と参考文献リストの書式を整えるLaTeXのパッケージです。biberは、biblatexのために.bibファイルを読むプログラムです。BibTeXは独自の.bstスタイルファイルを使う古いプログラムで、biblatexなしで使います。"
+  },
+  {
+   "q": "LaTeXの参考文献リストが表示されないのはなぜですか？",
+   "a": "たいていはbiberやbibtexを実行していないか、違うほうを実行しています。LaTeX、次にbiber（biblatexの場合）またはbibtex（\\bibliographyの場合）、そしてLaTeXを2回実行します。何も引用していない場合もリストは空になります。\\nocite{*}ですべての項目を載せられます。"
+  },
+  {
+   "q": "LaTeXでページ番号付きで引用するには？",
+   "a": "角括弧に書きます。authoryearスタイルでは、\\parencite[45]{キー}で(Author 2020, p. 45)になります。\\parencite[see][45]{キー}なら前置きも付きます。"
+  },
+  {
+   "q": "LaTeXでWebサイトを引用するには？",
+   "a": "title、url、urldate（閲覧日）を含む@online項目を使い、わかればauthorかorganizationも書きます。昔ながらのBibTeXでは、@miscにhowpublished = {\\url{…}}を書き、urlパッケージを読み込みます。"
+  },
+  {
+   "q": "参考文献リストを目次に載せるには？",
+   "a": "biblatexなら\\printbibliography[heading=bibintoc]と書きます。昔ながらのBibTeXでは、tocbibindパッケージで載せられます。"
+  },
+  {
+   "q": "LaTeXでAPAスタイルを使うには？",
+   "a": "biblatex-apaパッケージに含まれるstyle=apaでbiblatexを読み込み、biberを使います。英語以外の文書では、babelで言語を指定し、csquotesも読み込みます。"
+  },
+  {
+   "q": "ZoteroはLaTeXで使えますか？",
+   "a": "はい。ライブラリやコレクションを.bibファイルとして書き出します。Better BibTeXアドオンを使うと、キーが変わらず、ファイルを自動で更新することもできます。"
+  }
+ ]
+}

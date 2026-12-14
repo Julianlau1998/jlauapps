@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Configurar un VPS nuevo: primeros pasos en Linux</title>
+<meta name="description" content="Configura un VPS nuevo en orden seguro: actualizaciones, usuario sudo, clave SSH, sin root ni contraseña, firewall ufw, actualizaciones automáticas, hora, swap.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/configurar-vps-nuevo/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/new-vps-setup/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/neuen-vps-einrichten/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/configurar-vps-nuevo/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/configurer-nouveau-vps/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/new-vps-setup/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/new-vps-setup/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Configurar un VPS nuevo: primeros pasos en Linux">
+<meta property="og:description" content="Configura un VPS nuevo en orden seguro: actualizaciones, usuario sudo, clave SSH, sin root ni contraseña, firewall ufw, actualizaciones automáticas, hora, swap.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/configurar-vps-nuevo/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-new-vps-setup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Configurar un VPS nuevo: los primeros pasos en un servidor Linux recién creado, en un orden seguro", "description": "Configura un VPS nuevo en orden seguro: actualizaciones, usuario sudo, clave SSH, sin root ni contraseña, firewall ufw, actualizaciones automáticas, hora, swap.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/es/guias/configurar-vps-nuevo/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/es/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Configurar un VPS nuevo: los primeros pasos en un servidor Linux recién creado, en un orden seguro", "item": "https://jlauapps.com/es/guias/configurar-vps-nuevo/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué hago primero en un VPS nuevo?", "acceptedAnswer": {"@type": "Answer", "text": "Instala las actualizaciones (apt update && apt full-upgrade), crea un usuario con sudo, añade tu clave SSH para ese usuario y prueba el acceso. Solo después desactiva el acceso de root y con contraseña y activa el firewall."}}, {"@type": "Question", "name": "¿En qué orden protejo un servidor Linux nuevo sin quedarme fuera?", "acceptedAnswer": {"@type": "Answer", "text": "Crea el usuario sudo, añade la clave SSH y prueba el acceso con clave y sudo en un segundo terminal mientras la sesión de root sigue abierta. Luego desactiva el acceso de root y con contraseña. Para el firewall, ejecuta ufw allow OpenSSH antes de ufw enable."}}, {"@type": "Question", "name": "¿Debo desactivar el acceso de root por SSH?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, en cuanto tu propio usuario con sudo pueda entrar con clave. Pon PermitRootLogin no. Ubuntu y Debian ya usan por defecto prohibit-password, que bloquea las contraseñas de root pero sigue permitiendo root con clave."}}, {"@type": "Question", "name": "¿Por qué sigo pudiendo entrar con contraseña después de poner PasswordAuthentication no?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente porque un archivo de /etc/ssh/sshd_config.d/, como 50-cloud-init.conf, pone antes PasswordAuthentication yes, y sshd usa el primer valor que encuentra. Pon tus ajustes en un archivo que vaya antes por orden alfabético, como 10-hardening.conf, y compruébalo con sudo sshd -T."}}, {"@type": "Question", "name": "¿Activar ufw cortará mi conexión SSH?", "acceptedAnswer": {"@type": "Answer", "text": "No, si antes permites SSH. ufw enable avisa de que puede interrumpir las conexiones SSH existentes. Ejecuta sudo ufw allow OpenSSH (o tu puerto propio) antes de activarlo y compruébalo con sudo ufw status."}}, {"@type": "Question", "name": "¿Necesito fail2ban en un servidor nuevo?", "acceptedAnswer": {"@type": "Answer", "text": "Con el acceso con contraseña desactivado, los ataques para adivinarla no pueden tener éxito, así que fail2ban es opcional. Aun así reduce el tamaño de los logs y bloquea a los escáneres más ruidosos. Solo claves, nada de acceso de root y actualizaciones automáticas importan más."}}, {"@type": "Question", "name": "¿Debo cambiar el puerto de SSH?", "acceptedAnswer": {"@type": "Answer", "text": "Reduce el ruido de bots en los logs, pero no aporta seguridad real. Si lo cambias, permite el nuevo puerto en ufw y en el firewall de tu proveedor antes de reiniciar ssh, y mantén abierta la sesión antigua mientras pruebas."}}, {"@type": "Question", "name": "¿Cuánta swap necesita un VPS pequeño?", "acceptedAnswer": {"@type": "Answer", "text": "En un servidor con 1 a 2 GB de RAM, un archivo de swap de 1 a 2 GB es un buen punto de partida. Evita caídas durante actualizaciones y compilaciones. Comprueba la swap existente con swapon --show."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/new-vps-setup/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/neuen-vps-einrichten/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/configurar-vps-nuevo/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/configurer-nouveau-vps/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/new-vps-setup/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Serverline</p>
+    <h1>Configurar un VPS nuevo: los primeros pasos en un servidor Linux recién creado, en un orden seguro</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Actualizado: diciembre 2026</time></p>
+    <div class="guide-intro"><p>En un VPS nuevo con Ubuntu o Debian, sigue este orden: instala las actualizaciones, crea un usuario con sudo, añade tu clave SSH para ese usuario y prueba el inicio de sesión en un segundo terminal; luego desactiva el acceso de root y con contraseña, permite SSH en el firewall antes de activar ufw y activa las actualizaciones de seguridad automáticas. La zona horaria, el nombre del host y la swap van al final. El orden importa: si desactivas el acceso con contraseña antes de que funcione tu clave, o activas el firewall antes de permitir SSH, te quedas fuera.</p><p>Cada paso de abajo trae comandos para copiar en Ubuntu 22.04/24.04 y Debian 12, cómo comprobar que ha funcionado y la diferencia en Fedora/RHEL cuando la hay. Calcula unos 20 minutos.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/serverline/">Serverline: Cliente SSH y SFTP</a><p>Terminal, tmux y widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#el-orden-de-un-vistazo">El orden de un vistazo</a></li><li><a href="#antes-de-empezar">Antes de empezar</a></li><li><a href="#1-inicia-sesion-e-instala-las-actualizaciones">1. Inicia sesión e instala las actualizaciones</a></li><li><a href="#2-crea-un-usuario-con-permisos-de-sudo">2. Crea un usuario con permisos de sudo</a></li><li><a href="#3-anade-tu-clave-ssh-para-el-nuevo-usuario">3. Añade tu clave SSH para el nuevo usuario</a></li><li><a href="#4-prueba-el-nuevo-acceso-antes-de-cambiar-nada-mas">4. Prueba el nuevo acceso antes de cambiar nada más</a></li><li><a href="#5-desactiva-el-acceso-de-root-y-con-contrasena">5. Desactiva el acceso de root y con contraseña</a></li><li><a href="#6-firewall-con-ufw-primero-permite-ssh-luego-activalo">6. Firewall con ufw: primero permite SSH, luego actívalo</a></li><li><a href="#7-actualizaciones-de-seguridad-automaticas">7. Actualizaciones de seguridad automáticas</a></li><li><a href="#8-zona-horaria-nombre-del-host-y-sincronizacion-de-hora">8. Zona horaria, nombre del host y sincronización de hora</a></li><li><a href="#9-swap-en-un-vps-pequeno">9. Swap en un VPS pequeño</a></li><li><a href="#siguientes-pasos-opcionales">Siguientes pasos opcionales</a></li><li><a href="#te-has-quedado-fuera-como-volver-a-entrar">¿Te has quedado fuera? Cómo volver a entrar</a></li><li><a href="#configurar-un-vps-desde-tu-iphone-o-ipad">Configurar un VPS desde tu iPhone o iPad</a></li></ol></details>
+    <section id="el-orden-de-un-vistazo"><h2>El orden de un vistazo</h2><div class="table-wrap"><table><thead><tr><th>Paso</th><th>Comando principal</th><th>Por qué</th></tr></thead><tbody><tr><td>1. Actualizar</td><td><code>apt update &amp;&amp; apt full-upgrade</code></td><td>Las imágenes nuevas suelen ir semanas por detrás en parches de seguridad</td></tr><tr><td>2. Usuario sudo</td><td><code>adduser julia</code> + <code>usermod -aG sudo julia</code></td><td>Trabajar sin root y dejar registro de los comandos de administración</td></tr><tr><td>3. Clave SSH</td><td><code>ssh-copy-id julia@IP</code></td><td>El acceso con clave tiene que funcionar antes del paso 4</td></tr><tr><td>4. Probar</td><td><code>ssh julia@IP</code> + <code>sudo whoami</code></td><td>Comprobar que el nuevo acceso funciona mientras root sigue abierto</td></tr><tr><td>5. Cerrar SSH</td><td><code>PermitRootLogin no</code>, <code>PasswordAuthentication no</code></td><td>Se acaban los intentos de adivinar contraseñas contra tu servidor</td></tr><tr><td>6. Firewall</td><td><code>ufw allow OpenSSH</code> y luego <code>ufw enable</code></td><td>Solo se puede llegar a los puertos que tú elijas</td></tr><tr><td>7. Actualizaciones automáticas</td><td><code>dpkg-reconfigure -plow unattended-upgrades</code></td><td>Los parches de seguridad se instalan solos</td></tr><tr><td>8. Hora y nombre</td><td><code>timedatectl set-timezone</code>, <code>hostnamectl</code></td><td>Logs y horarios de cron legibles</td></tr><tr><td>9. Swap</td><td><code>fallocate -l 2G /swapfile</code> …</td><td>Un VPS pequeño no se cae cuando se queda sin memoria</td></tr></tbody></table></div></section><section id="antes-de-empezar"><h2>Antes de empezar</h2><ul><li>La dirección IP del servidor y el primer acceso que te da tu proveedor: normalmente root con contraseña o con una clave SSH que subiste. Algunas imágenes (a menudo en AWS y similares) te dan un usuario como ubuntu o admin con sudo en lugar de root. En ese caso, sáltate el paso 2 o usa ese usuario.</li><li>Una clave SSH en tu ordenador. Si no tienes ninguna: `ssh-keygen -t ed25519`. En un iPhone o iPad, mira <a href="/es/guias/clave-ssh-iphone/">crear una clave SSH en el iPhone</a>.</li><li>La consola web del proveedor (consola VNC o serie en el panel de control). Funciona sin SSH y es tu forma de volver a entrar si algo sale mal.</li></ul></section><section id="1-inicia-sesion-e-instala-las-actualizaciones"><h2>1. Inicia sesión e instala las actualizaciones</h2><p>Inicia sesión, actualiza las listas de paquetes e instala todas las actualizaciones. Si se ha actualizado el kernel, reinicia enseguida, mientras todavía no hay nada importante en marcha.</p><pre><code>ssh root@203.0.113.10
+
+apt update &amp;&amp; apt full-upgrade -y
+
+# Ubuntu: reinicia si existe este archivo
+[ -f /var/run/reboot-required ] &amp;&amp; cat /var/run/reboot-required
+reboot
+
+# Fedora, RHEL, Rocky, Alma
+dnf upgrade -y</code></pre></section><section id="2-crea-un-usuario-con-permisos-de-sudo"><h2>2. Crea un usuario con permisos de sudo</h2><p>Trabaja como usuario normal y usa sudo para las tareas de administración. adduser te pide una contraseña: pon una robusta, sudo te la pedirá. En los ejemplos, el usuario se llama julia; cámbialo por tu nombre.</p><pre><code>adduser julia
+usermod -aG sudo julia        # Debian, Ubuntu
+
+# Fedora, RHEL: el grupo se llama wheel
+useradd -m julia &amp;&amp; passwd julia
+usermod -aG wheel julia</code></pre></section><section id="3-anade-tu-clave-ssh-para-el-nuevo-usuario"><h2>3. Añade tu clave SSH para el nuevo usuario</h2><p>Desde tu propio ordenador, `ssh-copy-id` copia tu clave pública en el ~/.ssh/authorized_keys del nuevo usuario con los permisos correctos. Te pide una vez la contraseña de julia.</p><p>Si root ya entra con tu clave, también puedes copiar en el servidor el authorized_keys de root al nuevo usuario. El comando `install` crea la carpeta y el archivo con el propietario y los permisos correctos de una vez.</p><pre><code># en tu ordenador
+ssh-copy-id -i ~/.ssh/id_ed25519.pub julia@203.0.113.10
+
+# o en el servidor, como root: copiar las claves de root a julia
+install -d -m 700 -o julia -g julia /home/julia/.ssh
+install -m 600 -o julia -g julia /root/.ssh/authorized_keys /home/julia/.ssh/authorized_keys</code></pre></section><section id="4-prueba-el-nuevo-acceso-antes-de-cambiar-nada-mas"><h2>4. Prueba el nuevo acceso antes de cambiar nada más</h2><p>Importante: mantén abierta tu sesión de root. Abre un segundo terminal e inicia sesión con el nuevo usuario. Solo cuando funcionen tanto el acceso con clave como sudo, sigue adelante. Si ssh te pide una contraseña en lugar de usar la clave, arregla eso primero: nuestra guía sobre <a href="/es/guias/ssh-permission-denied-publickey/">Permission denied (publickey)</a> reúne las causas habituales.</p><pre><code># segundo terminal en tu ordenador
+ssh julia@203.0.113.10
+sudo whoami                   # debe mostrar: root</code></pre></section><section id="5-desactiva-el-acceso-de-root-y-con-contrasena"><h2>5. Desactiva el acceso de root y con contraseña</h2><p>Pon tus ajustes en un archivo propio dentro de /etc/ssh/sshd_config.d/. sshd usa el primer valor que encuentra para cada ajuste, y los archivos de esa carpeta se leen por orden alfabético antes que el resto de sshd_config. En Ubuntu esto importa: las imágenes cloud y el instalador pueden crear 50-cloud-init.conf con `PasswordAuthentication yes`, que ganaría a una línea posterior. Un archivo llamado 10-hardening.conf va primero.</p><p>Después comprueba la sintaxis, mira los ajustes que sshd va a usar de verdad y reinicia el servicio. Las sesiones SSH existentes siguen abiertas durante el reinicio.</p><pre><code>sudo nano /etc/ssh/sshd_config.d/10-hardening.conf
+
+# /etc/ssh/sshd_config.d/10-hardening.conf
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+
+# comprobar sintaxis y valores efectivos
+sudo sshd -t
+sudo sshd -T | grep -Ei &#x27;permitrootlogin|passwordauthentication|kbdinteractive&#x27;
+
+sudo systemctl restart ssh    # en Fedora y RHEL el servicio se llama sshd</code></pre><ul><li>Vuelve a probar en un terminal nuevo: `ssh julia@203.0.113.10` tiene que seguir funcionando.</li><li>`ssh -o PubkeyAuthentication=no julia@203.0.113.10` ahora tiene que fallar con Permission denied (publickey).</li><li>`ssh root@203.0.113.10` tiene que ser rechazado.</li><li>¿Quieres verificación en dos pasos además de la clave? Mira <a href="/es/guias/autenticacion-dos-factores-ssh/">autenticación en dos pasos para SSH</a>.</li></ul></section><a class="guide-feature" href="/es/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Hazlo con Serverline</b><small>Terminal, tmux y widgets</small><em>Más información →</em></span></a><section id="6-firewall-con-ufw-primero-permite-ssh-luego-activalo"><h2>6. Firewall con ufw: primero permite SSH, luego actívalo</h2><p>Importante: ejecuta `ufw allow OpenSSH` antes de `ufw enable`. ufw bloquea por defecto todas las conexiones entrantes, y activarlo sin una regla para SSH te deja fuera. Si usas SSH en otro puerto, permite ese puerto.</p><p>Abre solo lo que necesita el servidor, por ejemplo 80 y 443 para un servidor web. ufw viene instalado en Ubuntu; en Debian, instálalo primero.</p><pre><code>sudo apt install ufw           # Debian
+sudo ufw default deny incoming # ya es el valor por defecto, lo fijamos explícitamente
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH         # o: sudo ufw allow 22/tcp (2222/tcp para un puerto propio)
+sudo ufw allow 80,443/tcp      # solo para un servidor web
+sudo ufw enable
+sudo ufw status verbose</code></pre><ul><li>Muchos proveedores tienen además un firewall en la nube o un grupo de seguridad en el panel de control. El tráfico tiene que estar permitido en ambos. Si SSH deja de funcionar, revisa los dos, como se explica en <a href="/es/guias/ssh-connection-refused-puerto-22/">SSH connection refused</a>.</li><li>Docker escribe sus propias reglas de firewall: los puertos que publicas con `-p` son accesibles aunque ufw no los permita. Vincula los servicios internos a 127.0.0.1, por ejemplo `-p 127.0.0.1:5432:5432`.</li><li>En Fedora y RHEL el firewall es firewalld: `sudo firewall-cmd --permanent --add-service=ssh` y `sudo firewall-cmd --reload`.</li></ul></section><section id="7-actualizaciones-de-seguridad-automaticas"><h2>7. Actualizaciones de seguridad automáticas</h2><p>unattended-upgrades instala las actualizaciones de seguridad cada día. Ubuntu Server lo trae de serie; en Debian lo instalas tú. El paso dpkg-reconfigure activa la ejecución diaria. Las actualizaciones del kernel siguen necesitando un reinicio: o reinicias tú de vez en cuando, o dejas que unattended-upgrades lo haga de noche.</p><pre><code>sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades   # responde Sí
+
+# probar sin instalar nada
+sudo unattended-upgrade --dry-run --debug
+
+# opcional: reinicio automático de noche
+# en /etc/apt/apt.conf.d/50unattended-upgrades
+Unattended-Upgrade::Automatic-Reboot &quot;true&quot;;
+Unattended-Upgrade::Automatic-Reboot-Time &quot;04:00&quot;;</code></pre></section><section id="8-zona-horaria-nombre-del-host-y-sincronizacion-de-hora"><h2>8. Zona horaria, nombre del host y sincronización de hora</h2><p>Los servidores suelen arrancar en UTC. Para muchos está bien, pero si quieres que las tareas cron y las horas de los logs coincidan con tu hora local, fija la zona horaria. Comprueba que el reloj está sincronizado: un reloj equivocado rompe los certificados TLS y los códigos de verificación en dos pasos.</p><pre><code>timedatectl                                   # busca: System clock synchronized: yes
+sudo timedatectl set-timezone Europe/Madrid
+timedatectl list-timezones | grep -i europe   # encuentra la tuya (Canarias: Atlantic/Canary)
+
+sudo hostnamectl set-hostname web1
+# luego añade el nombre a la línea 127.0.1.1 de /etc/hosts</code></pre></section><section id="9-swap-en-un-vps-pequeno"><h2>9. Swap en un VPS pequeño</h2><p>Muchos VPS baratos vienen sin swap. Con 1 o 2 GB de RAM, una actualización de paquetes o una compilación pueden despertar al OOM killer, que mata procesos cuando falta memoria. Un archivo de swap de 1 a 2 GB es una red de seguridad barata. Comprueba antes si ya hay swap.</p><pre><code>swapon --show &amp;&amp; free -h      # si swapon no muestra nada = no hay swap
+
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo &#x27;/swapfile none swap sw 0 0&#x27; | sudo tee -a /etc/fstab</code></pre><ul><li>Si swapon dice que el archivo tiene huecos (pasa en algunos sistemas de archivos), créalo con `sudo dd if=/dev/zero of=/swapfile bs=1M count=2048` en lugar de fallocate.</li></ul></section><section id="siguientes-pasos-opcionales"><h2>Siguientes pasos opcionales</h2><ul><li>fail2ban, AllowUsers y otros ajustes de bastionado, y cuáles no merecen la pena: <a href="/es/guias/proteger-servidor-ssh/">proteger tu servidor SSH</a>.</li><li>Una entrada en ~/.ssh/config en tu ordenador para que baste con `ssh web1`: <a href="/es/guias/archivo-config-ssh/">el archivo de configuración de SSH</a>.</li><li>Monitorización de CPU, RAM, disco y servicios: <a href="/es/guias/monitorizar-servidor-linux-iphone/">vigilar un servidor Linux desde el iPhone</a>.</li><li>Tareas largas como las actualizaciones dentro de tmux, para que una conexión cortada no las interrumpa: <a href="/es/guias/mantener-proceso-tras-desconexion-ssh/">mantener un comando en marcha al cerrar sesión</a>.</li></ul></section><section id="te-has-quedado-fuera-como-volver-a-entrar"><h2>¿Te has quedado fuera? Cómo volver a entrar</h2><p>Entra por la consola web de tu proveedor. Funciona como una pantalla local, sin SSH y sin firewall. Después deshaz el último cambio: `sudo ufw disable` si el problema era el firewall, o quita el archivo de /etc/ssh/sshd_config.d/ y reinicia ssh. Ahí inicias sesión con la contraseña de tu usuario, así que guárdala en un lugar seguro. La mayoría de los proveedores ofrecen también un modo de rescate que te permite montar el disco y arreglar archivos.</p></section><section id="configurar-un-vps-desde-tu-iphone-o-ipad"><h2>Configurar un VPS desde tu iPhone o iPad</h2><p>Todos los pasos funcionan desde el móvil con una app de SSH que tenga Esc, Ctrl y flechas para nano. Crea la clave en la app, añade su clave pública en el paso 3 y prueba el acceso desde la app antes del paso 5.</p><p><a class="app-mention" href="/es/serverline/">Serverline</a>: Cliente SSH y SFTP para iPhone, iPad y Mac genera claves Ed25519, si quieres en el Secure Enclave para que nunca salgan del dispositivo, e importa tu ~/.ssh/config. Una actualización larga que se ejecuta en tmux sigue en marcha cuando iOS corta la conexión, y con Serverline Pro aparece como Actividad en directo en la pantalla bloqueada, con una notificación y el código de salida al terminar. Después, los widgets de la pantalla de inicio muestran la CPU, la memoria y el disco del nuevo servidor.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/serverline/">Serverline: Cliente SSH y SFTP</a></h2>
+        <p>Tus servidores en el bolsillo: un terminal de verdad, tmux que aguanta los cortes, editor SFTP, widgets de CPU, RAM y disco y alertas cuando algo se cae.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/serverline/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Qué hago primero en un VPS nuevo?</summary><p>Instala las actualizaciones (apt update &amp;&amp; apt full-upgrade), crea un usuario con sudo, añade tu clave SSH para ese usuario y prueba el acceso. Solo después desactiva el acceso de root y con contraseña y activa el firewall.</p></details><details><summary>¿En qué orden protejo un servidor Linux nuevo sin quedarme fuera?</summary><p>Crea el usuario sudo, añade la clave SSH y prueba el acceso con clave y sudo en un segundo terminal mientras la sesión de root sigue abierta. Luego desactiva el acceso de root y con contraseña. Para el firewall, ejecuta ufw allow OpenSSH antes de ufw enable.</p></details><details><summary>¿Debo desactivar el acceso de root por SSH?</summary><p>Sí, en cuanto tu propio usuario con sudo pueda entrar con clave. Pon PermitRootLogin no. Ubuntu y Debian ya usan por defecto prohibit-password, que bloquea las contraseñas de root pero sigue permitiendo root con clave.</p></details><details><summary>¿Por qué sigo pudiendo entrar con contraseña después de poner PasswordAuthentication no?</summary><p>Normalmente porque un archivo de /etc/ssh/sshd_config.d/, como 50-cloud-init.conf, pone antes PasswordAuthentication yes, y sshd usa el primer valor que encuentra. Pon tus ajustes en un archivo que vaya antes por orden alfabético, como 10-hardening.conf, y compruébalo con sudo sshd -T.</p></details><details><summary>¿Activar ufw cortará mi conexión SSH?</summary><p>No, si antes permites SSH. ufw enable avisa de que puede interrumpir las conexiones SSH existentes. Ejecuta sudo ufw allow OpenSSH (o tu puerto propio) antes de activarlo y compruébalo con sudo ufw status.</p></details><details><summary>¿Necesito fail2ban en un servidor nuevo?</summary><p>Con el acceso con contraseña desactivado, los ataques para adivinarla no pueden tener éxito, así que fail2ban es opcional. Aun así reduce el tamaño de los logs y bloquea a los escáneres más ruidosos. Solo claves, nada de acceso de root y actualizaciones automáticas importan más.</p></details><details><summary>¿Debo cambiar el puerto de SSH?</summary><p>Reduce el ruido de bots en los logs, pero no aporta seguridad real. Si lo cambias, permite el nuevo puerto en ufw y en el firewall de tu proveedor antes de reiniciar ssh, y mantén abierta la sesión antigua mientras pruebas.</p></details><details><summary>¿Cuánta swap necesita un VPS pequeño?</summary><p>En un servidor con 1 a 2 GB de RAM, un archivo de swap de 1 a 2 GB es un buen punto de partida. Evita caídas durante actualizaciones y compilaciones. Comprueba la swap existente con swapon --show.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/es/serverline/">Serverline</a>
+    <p>Terminal, tmux y widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/proteger-servidor-ssh/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Cómo proteger un servidor SSH: checklist de bastionado</h3>
+  <p>Checklist para proteger SSH: solo claves, sin root, AllowUsers, ufw, fail2ban, actualizaciones automáticas y comprobación con sshd -t, en un orden seguro.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/clave-ssh-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Clave SSH en iPhone y iPad: créala, añádela a tu servidor y olvídate de las contraseñas</h3>
+  <p>Genera una clave SSH en iPhone o iPad (Ed25519 o Secure Enclave), añádela a authorized_keys con los permisos correctos y desactiva el acceso con contraseña.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/mantener-proceso-tras-desconexion-ssh/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Cómo mantener un comando en marcha cuando se corta SSH</h3>
+  <p>Mantén un comando en marcha después de cerrar la sesión SSH: tmux, screen, nohup, disown y systemd-run comparados, con comandos para copiar en servidores Linux.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ssh-en-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Cómo conectarte por SSH desde tu iPhone o iPad</h3>
+  <p>Cómo usar SSH desde iPhone o iPad: elige un cliente, introduce host, usuario y puerto, verifica la clave de host, entra con clave y mantén la sesión con tmux.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Escribir y programar</h3><ul><li><a href="/es/code-editor/">Code Editor</a></li><li><a href="/es/python-editor/">Pylet</a></li><li><a href="/es/dbeditor/">DB Editor</a></li><li><a href="/es/serverline/">Serverline</a></li><li><a href="/es/latex-editor/">Texlet</a></li><li><a href="/es/markdown-editor/">Markdown Editor y Visor</a></li><li><a href="/es/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jugar y aprender</h3><ul><li><a href="https://yarnspace.app/es/">YarnSpace</a></li><li><a href="/es/cardfox/">Cardfox</a></li><li><a href="/es/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Dinero y negocios</h3><ul><li><a href="/es/adnumbers/">AdNumbers</a></li><li><a href="/es/connect-insights/">Connect Insights</a></li><li><a href="/es/ranktutor/">RankTutor</a></li><li><a href="/es/netora/">Netora</a></li><li><a href="/es/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Salud y fitness</h3><ul><li><a href="/es/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculadoras para el día a día</h3><ul><li><a href="/es/finance-tracker/">Finance Tracker</a></li><li><a href="/es/gas-cost-calculator/">Coste Gasolina y Consumo</a></li><li><a href="/es/mwst-rechner/">Calculadora IVA</a></li><li><a href="/es/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/es/guias/">Guías</a></li><li><a href="/es/#contact">Contacto</a></li><li><a href="/imprint/">Aviso legal</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

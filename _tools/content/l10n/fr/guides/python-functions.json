@@ -1,0 +1,282 @@
+{
+ "source": "python-functions",
+ "app": "python-editor",
+ "slug": "fonctions-python",
+ "title": "Fonctions Python expliquées : def, return, args, lambda",
+ "description": "Les fonctions Python expliquées avec exemples : def, paramètres, return, valeurs par défaut, *args et **kwargs, portée, docstrings, lambda et exercices.",
+ "h1": "Les fonctions en Python expliquées : def, return, arguments et lambda",
+ "intro": "Une fonction en Python est un bloc de code nommé que vous pouvez exécuter autant de fois que vous voulez. Vous la définissez avec def, un nom, des paramètres entre parenthèses et deux-points, écrivez le corps indenté en dessous, et renvoyez un résultat avec return : def area(w, h): return w * h. L’appel area(4, 3) donne alors 12.\n\nCe guide explique tout ce qu’il faut savoir sur les fonctions Python : paramètres et arguments, return ou print, valeurs par défaut, arguments nommés, *args et **kwargs, variables locales et globales, docstrings et annotations de type, lambda et récursivité. Six exercices corrigés vous attendent à la fin. Tous les exemples tournent en Python 3.",
+ "sections": [
+  {
+   "h2": "Définir et appeler une fonction",
+   "paragraphs": [
+    "def crée la fonction, mais rien ne s’exécute encore. Le code à l’intérieur ne tourne que lorsque vous appelez la fonction par son nom, avec des parenthèses. Vous pouvez l’appeler aussi souvent que vous voulez, avec des valeurs différentes à chaque fois."
+   ],
+   "code": "def greet(name):\n    print(f\"Hello, {name}!\")\n\ngreet(\"Ada\")      # Hello, Ada!\ngreet(\"Linus\")    # Hello, Linus!"
+  },
+  {
+   "h2": "Paramètres, arguments et autres termes",
+   "table": {
+    "head": [
+     "Terme",
+     "Signification",
+     "Dans def area(width, height): ..."
+    ],
+    "rows": [
+     [
+      "paramètre",
+      "nom dans la définition",
+      "`width`, `height`"
+     ],
+     [
+      "argument",
+      "valeur passée lors de l’appel",
+      "`area(4, 3.5)` : 4 et 3.5"
+     ],
+     [
+      "valeur de retour",
+      "ce que la fonction renvoie",
+      "`width * height`"
+     ],
+     [
+      "corps",
+      "lignes indentées sous def",
+      "la ligne return"
+     ],
+     [
+      "appel",
+      "exécution de la fonction",
+      "`area(4, 3.5)`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "return : récupérer un résultat",
+   "paragraphs": [
+    "return termine la fonction et transmet une valeur à l’appelant, qui peut la stocker ou calculer avec. Une fonction sans return renvoie None. Pour renvoyer plusieurs valeurs, séparez-les par des virgules : Python les regroupe dans un tuple, que vous pouvez décomposer dans plusieurs noms."
+   ],
+   "code": "def area(width, height):\n    return width * height\n\nroom = area(4, 3.5)\nprint(room)                 # 14.0\nprint(area(2, 2) + 1)       # 5\n\ndef no_return():\n    x = 1\n\nprint(no_return())          # None\n\ndef min_max(numbers):\n    return min(numbers), max(numbers)   # a tuple\n\nlow, high = min_max([7, 2, 9])\nprint(low, high)            # 2 9"
+  },
+  {
+   "h2": "return ou print ?",
+   "paragraphs": [
+    "C’est la confusion la plus fréquente chez les débutants. print() se contente d’afficher une valeur à l’écran. return la renvoie pour que le reste du programme puisse s’en servir. En règle générale, les fonctions qui calculent quelque chose le renvoient, et seule la partie principale du programme affiche."
+   ],
+   "code": "def double_print(x):\n    print(x * 2)\n\ndef double_return(x):\n    return x * 2\n\na = double_print(5)     # shows 10, but a is None\nb = double_return(5)    # shows nothing, b is 10\nprint(a, b)             # None 10"
+  },
+  {
+   "h2": "Valeurs par défaut et arguments nommés",
+   "paragraphs": [
+    "Un paramètre avec = a une valeur par défaut et devient facultatif. À l’appel, vous pouvez passer les arguments par position ou par nom. Les paramètres avec valeur par défaut doivent venir après ceux qui n’en ont pas."
+   ],
+   "code": "def make_tea(kind, sugar=0, milk=False):\n    extra = \" with milk\" if milk else \"\"\n    return f\"{kind} tea, {sugar} sugar{extra}\"\n\nprint(make_tea(\"green\"))                  # defaults\nprint(make_tea(\"black\", 2))               # positional\nprint(make_tea(\"black\", milk=True))       # keyword argument\nprint(make_tea(sugar=1, kind=\"mint\"))     # order does not matter"
+  },
+  {
+   "h2": "Le piège des valeurs par défaut modifiables",
+   "paragraphs": [
+    "Les valeurs par défaut sont créées une seule fois, quand Python lit la ligne def, et non à chaque appel. Une liste ou un dictionnaire par défaut est donc partagé entre les appels. Mettez None par défaut et créez la liste à l’intérieur."
+   ],
+   "code": "def add_item_bad(item, basket=[]):       # the list is created ONCE\n    basket.append(item)\n    return basket\n\nprint(add_item_bad(\"apple\"))   # ['apple']\nprint(add_item_bad(\"pear\"))    # ['apple', 'pear']  surprise!\n\ndef add_item(item, basket=None):         # the fix\n    if basket is None:\n        basket = []\n    basket.append(item)\n    return basket\n\nprint(add_item(\"apple\"))       # ['apple']\nprint(add_item(\"pear\"))        # ['pear']"
+  },
+  {
+   "h2": "*args et **kwargs",
+   "paragraphs": [
+    "*args rassemble un nombre quelconque d’arguments positionnels supplémentaires dans un tuple, **kwargs rassemble les arguments nommés supplémentaires dans un dictionnaire. Les noms args et kwargs ne sont qu’une convention ; ce sont les étoiles qui font le travail. À l’appel, * et ** font l’inverse et décompressent une liste ou un dictionnaire en arguments."
+   ],
+   "code": "def total(*numbers):\n    \"\"\"Any number of positional arguments arrive as a tuple.\"\"\"\n    return sum(numbers)\n\nprint(total(1, 2))            # 3\nprint(total(4, 5, 6, 7))      # 22\n\ndef profile(name, **details):\n    \"\"\"Extra keyword arguments arrive as a dict.\"\"\"\n    print(name)\n    for key, value in details.items():\n        print(f\"  {key}: {value}\")\n\nprofile(\"Ada\", born=1815, job=\"mathematician\")\n\nvalues = [1, 2, 3]\nprint(total(*values))         # unpack a list into arguments: 6\noptions = {\"born\": 1906, \"job\": \"computer scientist\"}\nprofile(\"Grace\", **options)   # unpack a dict",
+   "table": {
+    "head": [
+     "Type",
+     "Définition",
+     "Appel",
+     "Arrive sous forme de"
+    ],
+    "rows": [
+     [
+      "positionnel",
+      "`def f(a, b)`",
+      "`f(1, 2)`",
+      "par position"
+     ],
+     [
+      "nommé",
+      "`def f(a, b)`",
+      "`f(b=2, a=1)`",
+      "par nom"
+     ],
+     [
+      "par défaut",
+      "`def f(a, b=0)`",
+      "`f(1)`",
+      "b vaut 0 s’il n’est pas passé"
+     ],
+     [
+      "*args",
+      "`def f(*args)`",
+      "`f(1, 2, 3)`",
+      "tuple (1, 2, 3)"
+     ],
+     [
+      "**kwargs",
+      "`def f(**kwargs)`",
+      "`f(x=1, y=2)`",
+      "dict {\"x\": 1, \"y\": 2}"
+     ],
+     [
+      "nommé obligatoire",
+      "`def f(a, *, sep=\",\")`",
+      "`f(1, sep=\";\")`",
+      "doit être nommé"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Portée : variables locales et globales",
+   "paragraphs": [
+    "Les variables créées dans une fonction sont locales : elles n’existent que pendant l’exécution de la fonction. Une fonction peut lire une variable globale, mais une affectation au même nom crée une nouvelle variable locale. global permet de modifier la variable globale, nonlocal fait de même pour une variable d’une fonction englobante. La plupart du temps, passer des valeurs en entrée et renvoyer des résultats est plus propre que global."
+   ],
+   "code": "count = 0                 # global variable\n\ndef show():\n    print(count)          # reading a global works\n\ndef increase_wrong():\n    count = 10            # creates a NEW local variable\n    return count\n\ndef increase():\n    global count          # now count refers to the global one\n    count += 1\n\nshow()                    # 0\nincrease_wrong()\nshow()                    # still 0\nincrease()\nshow()                    # 1\n\ndef counter():\n    n = 0\n    def step():\n        nonlocal n        # n from the enclosing function\n        n += 1\n        return n\n    return step\n\ntick = counter()\nprint(tick(), tick())     # 1 2"
+  },
+  {
+   "h2": "Docstrings et annotations de type",
+   "paragraphs": [
+    "Une docstring est une chaîne entre triples guillemets juste après la ligne def. Elle explique ce que fait la fonction et s’affiche dans help(). Les annotations de type (type hints) comme weight_kg: float et -> float indiquent les types attendus ; Python ne les impose pas, mais les éditeurs et les outils s’en servent."
+   ],
+   "code": "def bmi(weight_kg: float, height_m: float) -> float:\n    \"\"\"Return the body mass index, rounded to one decimal.\n\n    weight_kg: body weight in kilograms\n    height_m: height in metres\n    \"\"\"\n    return round(weight_kg / height_m ** 2, 1)\n\nprint(bmi(70, 1.75))      # 22.9\nprint(bmi.__doc__.splitlines()[0])\nhelp(bmi)                 # shows the signature and docstring"
+  },
+  {
+   "h2": "lambda : petites fonctions anonymes",
+   "paragraphs": [
+    "lambda arguments: expression crée une petite fonction sur une ligne, sans nom et sans return. Elle sert surtout de key pour sorted(), min() et max(). Si vous donnez un nom à une lambda, un def classique est en général plus lisible."
+   ],
+   "code": "square = lambda x: x * x\nprint(square(5))                          # 25\n\nwords = [\"banana\", \"kiwi\", \"apple\"]\nprint(sorted(words, key=len))             # by length\nprint(sorted(words, key=lambda w: w[-1])) # by last letter\n\nstudents = [(\"Ada\", 2.0), (\"Bob\", 1.3), (\"Cy\", 2.7)]\nprint(min(students, key=lambda s: s[1]))  # best grade: ('Bob', 1.3)\n\nnumbers = [1, 2, 3, 4, 5]\nprint(list(map(lambda n: n * 10, numbers)))\nprint(list(filter(lambda n: n % 2 == 0, numbers)))",
+   "table": {
+    "head": [
+     "Fonction intégrée",
+     "Prend une fonction ?",
+     "Exemple"
+    ],
+    "rows": [
+     [
+      "`sorted(lst, key=f)`",
+      "oui, comme key",
+      "`sorted(words, key=len)`"
+     ],
+     [
+      "`min()`, `max()` avec key",
+      "oui, comme key",
+      "`max(people, key=lambda p: p[\"age\"])`"
+     ],
+     [
+      "`map(f, lst)`",
+      "oui",
+      "`list(map(str.upper, words))`"
+     ],
+     [
+      "`filter(f, lst)`",
+      "oui",
+      "`list(filter(str.isdigit, items))`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Récursivité : une fonction qui s’appelle elle-même",
+   "paragraphs": [
+    "Une fonction récursive résout un problème en s’appelant elle-même sur une version plus petite de ce problème. Il lui faut toujours un cas de base qui arrête les appels. Sans lui, Python s’arrête avec une RecursionError après environ 1000 niveaux, une limite que vous pouvez consulter avec sys.getrecursionlimit()."
+   ],
+   "code": "def factorial(n):\n    if n <= 1:            # base case: stops the recursion\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))       # 120"
+  },
+  {
+   "h2": "main() et if __name__ == \"__main__\"",
+   "paragraphs": [
+    "Les programmes plus longs placent leur déroulement principal dans une fonction main(). La ligne if ne l’exécute que si vous lancez le fichier directement ; quand un autre fichier l’importe, seules les fonctions sont définies. Vous pouvez ainsi réutiliser vos fonctions sans lancer tout le programme. La [calculatrice en Python](guide:python-calculator) utilise ce schéma."
+   ],
+   "code": "def main():\n    name = input(\"Your name: \")\n    print(f\"Hi {name}!\")\n\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+   "h2": "Exercice 1 : un nombre est-il pair ?",
+   "paragraphs": [
+    "Écrivez is_even(n), qui renvoie True ou False."
+   ],
+   "code": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(4), is_even(7))   # True False"
+  },
+  {
+   "h2": "Exercice 2 : Celsius en Fahrenheit",
+   "paragraphs": [
+    "Écrivez une fonction de conversion et appelez-la dans une boucle."
+   ],
+   "code": "def celsius_to_fahrenheit(c):\n    return c * 9 / 5 + 32\n\nfor c in (0, 20, 37, 100):\n    print(c, \"->\", celsius_to_fahrenheit(c))"
+  },
+  {
+   "h2": "Exercice 3 : moyenne avec une liste vide",
+   "paragraphs": [
+    "Renvoyez la moyenne d’une liste, et None si la liste est vide, au lieu de planter avec une ZeroDivisionError."
+   ],
+   "code": "def average(numbers):\n    if not numbers:\n        return None\n    return sum(numbers) / len(numbers)\n\nprint(average([2, 3, 1, 4]))    # 2.5\nprint(average([]))              # None"
+  },
+  {
+   "h2": "Exercice 4 : compter les voyelles",
+   "paragraphs": [
+    "Comptez les voyelles a, e, i, o, u dans un texte, sans tenir compte des majuscules."
+   ],
+   "code": "def count_vowels(text):\n    return sum(1 for ch in text.lower() if ch in \"aeiou\")\n\nprint(count_vowels(\"Programming in Python\"))   # 5"
+  },
+  {
+   "h2": "Exercice 5 : tester si un nombre est premier",
+   "paragraphs": [
+    "Écrivez is_prime(n). Un return anticipé à l’intérieur de la boucle termine la fonction dès qu’un diviseur est trouvé."
+   ],
+   "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            return False\n    return True\n\nprint([n for n in range(30) if is_prime(n)])"
+  },
+  {
+   "h2": "Exercice 6 : une appréciation à partir de points, avec valeur par défaut",
+   "paragraphs": [
+    "Convertissez des points en appréciation sous forme de lettre (A, B, C, F). max_points vaut 100 par défaut, donc grade(95) et grade(30, 40) fonctionnent tous les deux."
+   ],
+   "code": "def grade(points, max_points=100):\n    percent = points / max_points * 100\n    if percent >= 90:\n        return \"A\"\n    if percent >= 75:\n        return \"B\"\n    if percent >= 50:\n        return \"C\"\n    return \"F\"\n\nprint(grade(95), grade(30, 40), grade(20))   # A B F"
+  },
+  {
+   "h2": "S’entraîner aux fonctions sur iPhone ou iPad",
+   "paragraphs": [
+    "Pylet exécute Python 3 sur iPhone et iPad, même hors ligne. Sa barre au-dessus du clavier propose des blocs comme def, if et for, et les lignes s’indentent toutes seules après les deux-points, ce qui aide beaucoup pour le corps des fonctions sur écran tactile. Pour une vue d’ensemble compacte du reste de la syntaxe, voir l’[aide-mémoire Python](guide:python-cheat-sheet) ; pour les boucles dans les fonctions, [boucles for et listes en Python](guide:python-loops-and-lists). Quand un appel échoue, [les messages d’erreur Python expliqués](guide:python-errors-explained) détaille TypeError, NameError et les autres."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment définir une fonction en Python ?",
+   "a": "Écrivez def, le nom, les paramètres entre parenthèses et deux-points, puis le corps indenté : def greet(name): suivi de print(\"Hi\", name) sur la ligne suivante, indentée. Appelez-la avec greet(\"Ada\")."
+  },
+  {
+   "q": "Quelle différence entre un paramètre et un argument ?",
+   "a": "Un paramètre est le nom dans la définition de la fonction, comme width dans def area(width, height). Un argument est la valeur réelle passée à l’appel, comme 4 dans area(4, 3)."
+  },
+  {
+   "q": "À quoi sert return en Python ?",
+   "a": "return termine la fonction et renvoie une valeur à l’appelant, par exemple result = area(4, 3). Sans return, une fonction renvoie None."
+  },
+  {
+   "q": "Que sont *args et **kwargs ?",
+   "a": "*args rassemble les arguments positionnels supplémentaires dans un tuple, **kwargs rassemble les arguments nommés supplémentaires dans un dictionnaire. Ils permettent à une fonction d’accepter un nombre quelconque d’arguments, comme le fait print()."
+  },
+  {
+   "q": "Pourquoi ma fonction renvoie-t-elle None ?",
+   "a": "Soit elle n’a pas d’instruction return, soit le return n’est jamais atteint (par exemple dans un if qui est faux), soit vous avez utilisé print() au lieu de return. print affiche la valeur, mais ne la renvoie pas."
+  },
+  {
+   "q": "Qu’est-ce qu’une fonction lambda en Python ?",
+   "a": "Une petite fonction anonyme écrite sur une ligne : lambda x: x * 2. On l’utilise surtout comme key pour sorted(), min() et max(), comme dans sorted(words, key=lambda w: w[-1])."
+  },
+  {
+   "q": "Une fonction Python peut-elle renvoyer plusieurs valeurs ?",
+   "a": "Oui. return a, b renvoie un tuple, que vous pouvez décomposer : low, high = min_max(numbers)."
+  },
+  {
+   "q": "Comment modifier une variable globale dans une fonction ?",
+   "a": "Déclarez-la avec global nom dans la fonction avant de lui affecter une valeur. En général, il est plus propre de passer la valeur en argument et de renvoyer la nouvelle valeur."
+  }
+ ]
+}

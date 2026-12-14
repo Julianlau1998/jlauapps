@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bild in LaTeX einfügen: includegraphics, figure, Größe</title>
+<meta name="description" content="Bild in LaTeX einfügen: graphicx und \includegraphics, Größe und Position, Bildunterschrift, Bilder nebeneinander mit subcaption und häufige Fehler.">
+<link rel="canonical" href="https://jlauapps.com/de/ratgeber/latex-bild-einfuegen/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/latex-insert-image/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/latex-bild-einfuegen/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/insertar-imagen-latex/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/inserer-image-latex/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/latex-insert-image/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/latex-insert-image/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Bild in LaTeX einfügen: includegraphics, figure, Größe">
+<meta property="og:description" content="Bild in LaTeX einfügen: graphicx und \includegraphics, Größe und Position, Bildunterschrift, Bilder nebeneinander mit subcaption und häufige Fehler.">
+<meta property="og:url" content="https://jlauapps.com/de/ratgeber/latex-bild-einfuegen/">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/de-latex-bild-einfuegen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=1621591035">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bild in LaTeX einfügen", "description": "Bild in LaTeX einfügen: graphicx und \\includegraphics, Größe und Position, Bildunterschrift, Bilder nebeneinander mit subcaption und häufige Fehler.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/latex-bild-einfuegen/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/de/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Bild in LaTeX einfügen", "item": "https://jlauapps.com/de/ratgeber/latex-bild-einfuegen/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie füge ich ein Bild in LaTeX ein?", "acceptedAnswer": {"@type": "Answer", "text": "\\usepackage{graphicx} in die Präambel, dann \\includegraphics[width=0.8\\textwidth]{dateiname} in den Text. Für eine Bildunterschrift kommt das Ganze in \\begin{figure} … \\end{figure} mit \\caption{…}."}}, {"@type": "Question", "name": "Wie ändere ich die Bildgröße in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Mit width oder height in den Optionen, zum Beispiel \\includegraphics[width=0.5\\textwidth]{foto} oder [height=4cm]. Gibst du nur eins davon an, bleiben die Proportionen erhalten."}}, {"@type": "Question", "name": "Wie bleibt ein Bild genau an seiner Stelle?", "acceptedAnswer": {"@type": "Answer", "text": "Paket float laden und \\begin{figure}[H] schreiben. Ohne das platziert LaTeX die Abbildung mit [htbp] in der Nähe, was meist besser aussieht."}}, {"@type": "Question", "name": "Wie setze ich zwei Bilder nebeneinander?", "acceptedAnswer": {"@type": "Answer", "text": "subcaption laden und zwei subfigure-Umgebungen mit je 0.48\\textwidth in eine figure setzen, getrennt durch \\hfill. Für nur eine gemeinsame Unterschrift reichen zwei \\includegraphics mit \\hfill dazwischen."}}, {"@type": "Question", "name": "Kann ich SVG-Bilder in LaTeX verwenden?", "acceptedAnswer": {"@type": "Answer", "text": "Nicht direkt mit \\includegraphics. Wandle die SVG in PDF um, etwa mit Inkscape, oder nutze das Paket svg, das ein installiertes Inkscape und Shell-Escape braucht."}}, {"@type": "Question", "name": "Warum meldet LaTeX File not found für mein Bild?", "acceptedAnswer": {"@type": "Answer", "text": "Die Datei liegt nicht dort, wo LaTeX sucht: neben der .tex-Datei oder in einem Ordner aus \\graphicspath. Prüfe Groß- und Kleinschreibung, den Ordnernamen und in Overleaf, ob die Datei hochgeladen ist."}}, {"@type": "Question", "name": "Wie zentriere ich ein Bild in LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "\\centering in die figure-Umgebung vor \\includegraphics schreiben. Außerhalb einer figure nimmst du \\begin{center} … \\end{center}."}}, {"@type": "Question", "name": "Wie schneide ich ein Bild in LaTeX zu?", "acceptedAnswer": {"@type": "Answer", "text": "Mit trim und clip: \\includegraphics[trim=1cm 0 1cm 2cm,clip]{foto} schneidet links 1 cm, unten 0, rechts 1 cm und oben 2 cm ab."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#f43f6b">
+<header class="topbar">
+  <a class="brand" href="/de/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/de/#apps">Apps</a>
+    <a href="/de/ratgeber/">Ratgeber</a>
+    <a class="nav-contact" href="/de/#contact">Kontakt</a>
+    <details class="lang-menu"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Deutsch</span></summary><ul><li><a href="/guides/latex-insert-image/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/latex-bild-einfuegen/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="/es/guias/insertar-imagen-latex/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/inserer-image-latex/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/latex-insert-image/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">JL Apps</a> › <a href="/de/ratgeber/">Ratgeber</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Ratgeber zu Texlet</p>
+    <h1>Bild in LaTeX einfügen</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">Stand: Dezember 2026</time></p>
+    <div class="guide-intro"><p>Ein Bild fügst du in LaTeX mit dem Paket graphicx ein: \usepackage{graphicx} in die Präambel, dann \includegraphics[width=0.8\textwidth]{dateiname} an die Stelle, wo das Bild hin soll. In einer figure-Umgebung mit \caption und \label bekommt es eine nummerierte Bildunterschrift, auf die du verweisen kannst.</p><p>Hier geht es um das, was danach meistens schiefgeht: welche Dateiformate funktionieren, wohin die Bilddateien gehören, Größe und Zuschnitt, warum Abbildungen auf die nächste Seite rutschen, Bilder nebeneinander mit subcaption, Text, der um ein Bild fließt, und die häufigsten Fehlermeldungen.</p><p>graphicx, subcaption, float und wrapfig sind Standardpakete, die in TeX Live, MiKTeX und Overleaf dabei sind. In Overleaf lädst du das Bild zuerst ins Projekt hoch; am Rechner muss die Datei im selben Ordner wie die .tex-Datei liegen oder in einem Ordner, den du mit \graphicspath angibst.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
+      <div><p class="kicker">Die passende App</p><a class="name" href="/de/latex-editor/">Texlet: LaTeX &amp; Mathe Editor</a><p>Formeln, Gleichungen &amp; Physik</p></div>
+      <a class="store-badge" href="https://apps.apple.com/de/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    </div>
+    <details class="toc" open><summary>Auf dieser Seite</summary><ol><li><a href="#kurze-antwort-abbildung-mit-bildunterschrift-zum-kopieren">Kurze Antwort: Abbildung mit Bildunterschrift zum Kopieren</a></li><li><a href="#welche-bildformate-funktionieren">Welche Bildformate funktionieren?</a></li><li><a href="#bilder-in-einem-ordner-graphicspath">Bilder in einem Ordner: \graphicspath</a></li><li><a href="#groe-drehung-und-zuschnitt">Größe, Drehung und Zuschnitt</a></li><li><a href="#position-warum-das-bild-woanders-landet">Position: Warum das Bild woanders landet</a></li><li><a href="#zwei-bilder-nebeneinander-mit-subcaption">Zwei Bilder nebeneinander mit subcaption</a></li><li><a href="#nebeneinander-ohne-eigene-unterschriften">Nebeneinander ohne eigene Unterschriften</a></li><li><a href="#text-um-ein-bild-flieen-lassen">Text um ein Bild fließen lassen</a></li><li><a href="#haufige-fehler-und-losungen">Häufige Fehler und Lösungen</a></li><li><a href="#bildunterschrift-verweise-und-abbildungsverzeichnis">Bildunterschrift, Verweise und Abbildungsverzeichnis</a></li></ol></details>
+    <section id="kurze-antwort-abbildung-mit-bildunterschrift-zum-kopieren"><h2>Kurze Antwort: Abbildung mit Bildunterschrift zum Kopieren</h2><p>Dieses Dokument lässt sich kompilieren, sobald eine Datei diagramm.pdf, diagramm.png oder diagramm.jpg neben der .tex-Datei liegt. Die Dateiendung darfst du weglassen, LaTeX probiert die unterstützten Formate durch. \centering zentriert das Bild, und \label gehört hinter \caption, damit \ref die richtige Nummer ausgibt.</p><p>Mit \usepackage[ngerman]{babel} heißt es „Abbildung“ statt „Figure“. Bei Abbildungen steht die Beschriftung üblicherweise unter dem Bild, bei Tabellen darüber.</p><pre><code>\documentclass{article}
+\usepackage[ngerman]{babel}
+\usepackage{graphicx}
+
+\begin{document}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{diagramm}
+  \caption{Ergebnisse der Umfrage}
+  \label{fig:umfrage}
+\end{figure}
+
+Abbildung~\ref{fig:umfrage} zeigt ...
+
+\end{document}</code></pre></section><section id="welche-bildformate-funktionieren"><h2>Welche Bildformate funktionieren?</h2><p>Das hängt davon ab, womit du kompilierst. Die meisten Editoren und Overleaf nutzen standardmäßig pdfLaTeX. Nimm PDF für Diagramme und Grafiken, weil Vektorgrafiken bei jedem Zoom scharf bleiben, und PNG oder JPG für Fotos und Screenshots.</p><div class="table-wrap"><table><thead><tr><th>Programm</th><th>Formate</th><th>Hinweis</th></tr></thead><tbody><tr><td>pdfLaTeX, LuaLaTeX</td><td>PDF, PNG, JPG</td><td>EPS wandeln aktuelles TeX Live und MiKTeX automatisch in PDF um</td></tr><tr><td>XeLaTeX</td><td>PDF, PNG, JPG, EPS</td><td></td></tr><tr><td>latex (DVI-Ausgabe)</td><td>EPS</td><td>heute selten</td></tr><tr><td>alle</td><td>SVG</td><td>nicht direkt: in PDF umwandeln oder das Paket svg mit installiertem Inkscape nutzen</td></tr></tbody></table></div></section><section id="bilder-in-einem-ordner-graphicspath"><h2>Bilder in einem Ordner: \graphicspath</h2><p>Bei vielen Bildern lohnt sich ein Unterordner. \graphicspath in der Präambel sagt LaTeX, wo es suchen soll; achte auf die doppelten geschweiften Klammern und den Schrägstrich am Ende. Mehrere Ordner schreibst du hintereinander: \graphicspath{{bilder/}{plots/}}.</p><p class="callout note"><strong>Tipp</strong>Vermeide Leerzeichen, Umlaute und zusätzliche Punkte im Dateinamen. Namen wie umfrage-ergebnisse-2025.png funktionieren überall, Namen mit Leerzeichen machen in manchen Umgebungen Ärger.</p><pre><code>% Projektordner
+% arbeit.tex
+% bilder/diagramm.pdf
+% bilder/foto.jpg
+
+% Präambel: auch im Ordner bilder/ suchen
+\graphicspath{{bilder/}}
+
+% im Text: ohne Ordner, ohne Dateiendung
+\includegraphics[width=\linewidth]{foto}</code></pre></section><section id="groe-drehung-und-zuschnitt"><h2>Größe, Drehung und Zuschnitt</h2><p>Gibst du nur die Breite oder nur die Höhe an, behält das Bild seine Proportionen. Relative Größen wie 0.8\textwidth passen sich an, wenn sich das Seitenlayout ändert, das ist besser als feste Zentimeter. Mehrere Optionen trennst du in den eckigen Klammern mit Kommas.</p><div class="table-wrap"><table><thead><tr><th>Option</th><th>Wirkung</th></tr></thead><tbody><tr><td><code>width=0.8\textwidth</code></td><td>80 % der Textbreite, Höhe passt sich an</td></tr><tr><td><code>width=\linewidth</code></td><td>volle Breite der aktuellen Zeile, auch in Spalten und Minipages</td></tr><tr><td><code>height=5cm</code></td><td>feste Höhe, Breite passt sich an</td></tr><tr><td><code>width=6cm,height=4cm,keepaspectratio</code></td><td>so groß wie möglich innerhalb 6 × 4 cm, ohne Verzerrung</td></tr><tr><td><code>scale=0.5</code></td><td>halbe Originalgröße</td></tr><tr><td><code>angle=90</code></td><td>um 90 Grad gegen den Uhrzeigersinn drehen</td></tr><tr><td><code>trim=1cm 0 1cm 2cm,clip</code></td><td>schneidet links, unten, rechts, oben ab</td></tr><tr><td><code>page=3</code></td><td>Seite 3 einer mehrseitigen PDF</td></tr><tr><td><code>draft</code></td><td>nur ein Rahmen mit Dateinamen, kompiliert schneller</td></tr></tbody></table></div></section><section id="position-warum-das-bild-woanders-landet"><h2>Position: Warum das Bild woanders landet</h2><p>Eine figure ist ein Gleitobjekt: LaTeX schiebt sie dorthin, wo sie ohne große Lücke passt, notfalls auf die nächste Seite. Das optionale Argument nach \begin{figure} legt die erlaubten Positionen fest. Nimm [htbp] und verweise mit \ref auf die Abbildung, statt „das Bild unten“ zu schreiben.</p><p>Muss das Bild genau an seiner Stelle im Text bleiben, lädst du das Paket float und schreibst \begin{figure}[H]. Ein Bild ohne figure-Umgebung bleibt auch stehen, bekommt aber keine Beschriftung und keine Nummer. Tabellen gleiten genauso, siehe <a href="/de/ratgeber/latex-tabellen/">Tabelle in LaTeX erstellen</a>.</p><div class="table-wrap"><table><thead><tr><th>Angabe</th><th>Bedeutung</th></tr></thead><tbody><tr><td><code>h</code></td><td>hier, an dieser Stelle im Text, wenn es passt</td></tr><tr><td><code>t</code></td><td>oben auf einer Seite</td></tr><tr><td><code>b</code></td><td>unten auf einer Seite</td></tr><tr><td><code>p</code></td><td>auf einer eigenen Seite nur mit Gleitobjekten</td></tr><tr><td><code>!</code></td><td>einige interne Grenzen von LaTeX ignorieren</td></tr><tr><td><code>H</code></td><td>genau hier, ohne Gleiten (Paket float)</td></tr><tr><td><code>htbp</code></td><td>alle Positionen erlaubt, meist die beste Wahl</td></tr></tbody></table></div></section><a class="guide-feature" href="/de/latex-editor/" style="--accent:#f43f6b"><span class="gf-phone"><picture><source srcset="/assets/apps/latex-editor/card-de-home.webp" type="image/webp"><img src="/assets/apps/latex-editor/card-de-home.jpg" alt="Texlet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Mit Texlet geht&#x27;s einfacher</b><small>Formeln, Gleichungen &amp; Physik</small><em>Mehr erfahren →</em></span></a><section id="zwei-bilder-nebeneinander-mit-subcaption"><h2>Zwei Bilder nebeneinander mit subcaption</h2><p>Mit dem Paket subcaption bekommt jedes Bild eine eigene Unterschrift (a), (b) und dazu eine gemeinsame Hauptunterschrift. Jede subfigure bekommt eine Breite; zweimal 0.48\textwidth plus \hfill füllen die Zeile. [b] richtet die Teilbilder unten aus, so stehen die Unterschriften auf einer Linie, auch wenn die Bilder unterschiedlich hoch sind.</p><p class="callout note"><strong>Hinweis</strong>Die älteren Pakete subfigure und subfig machen dasselbe, vertragen sich aber nicht mit subcaption. Nimm nur eins davon, in neuen Dokumenten subcaption.</p><pre><code>% Präambel: \usepackage{graphicx} \usepackage{subcaption}
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{vorher}
+    \caption{Vorher}
+    \label{fig:vorher}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{nachher}
+    \caption{Nachher}
+    \label{fig:nachher}
+  \end{subfigure}
+  \caption{Vergleich vorher und nachher}
+  \label{fig:vergleich}
+\end{figure}
+
+Abbildung~\ref{fig:nachher} verweist auf das rechte Bild, (b).</code></pre></section><section id="nebeneinander-ohne-eigene-unterschriften"><h2>Nebeneinander ohne eigene Unterschriften</h2><p>Brauchen beide Bilder nur eine gemeinsame Beschriftung, setzt du zwei \includegraphics in eine figure und \hfill dazwischen. Zusammen müssen sie schmaler als die Zeile sein, sonst rutscht das zweite Bild in die nächste Zeile.</p><pre><code>\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.45\textwidth]{links}
+  \hfill
+  \includegraphics[width=0.45\textwidth]{rechts}
+  \caption{Zwei Bilder mit einer Beschriftung}
+\end{figure}</code></pre></section><section id="text-um-ein-bild-flieen-lassen"><h2>Text um ein Bild fließen lassen</h2><p>Mit wrapfig fließt der Absatz um das Bild. {r} oder {l} legt die Seite fest, das zweite Argument die Breite des freigehaltenen Platzes. Setz wrapfigure direkt vor einen Absatz, nicht unmittelbar vor eine Liste oder Überschrift, sonst landet die Lücke an der falschen Stelle.</p><pre><code>% Präambel: \usepackage{wrapfig}
+\begin{wrapfigure}{r}{0.4\textwidth}
+  \centering
+  \includegraphics[width=0.38\textwidth]{logo}
+  \caption{Das Logo}
+\end{wrapfigure}
+Der Text dieses Absatzes fließt rechts um das Bild herum ...</code></pre></section><section id="haufige-fehler-und-losungen"><h2>Häufige Fehler und Lösungen</h2><div class="table-wrap"><table><thead><tr><th>Fehlermeldung</th><th>Ursache</th><th>Lösung</th></tr></thead><tbody><tr><td>File `diagramm&#x27; not found</td><td>falscher Name oder Ordner, oder Groß- und Kleinschreibung</td><td>Pfad und <code>\graphicspath</code> prüfen; unter Linux und in Overleaf zählt die Schreibweise</td></tr><tr><td>Undefined control sequence (\includegraphics)</td><td>graphicx ist nicht geladen</td><td><code>\usepackage{graphicx}</code> ergänzen</td></tr><tr><td>Unknown graphics extension: .svg</td><td>das Programm kann dieses Format nicht lesen</td><td>in PDF oder PNG umwandeln</td></tr><tr><td>Cannot determine size of graphic (no BoundingBox)</td><td>PNG oder JPG mit latex nach DVI kompiliert</td><td>mit pdfLaTeX kompilieren</td></tr><tr><td>Not in outer par mode</td><td>figure in einer Minipage, Tabellenzelle oder einem anderen Gleitobjekt</td><td>dort das Bild ohne figure einfügen oder subcaption nehmen</td></tr><tr><td>Too many unprocessed floats</td><td>viele Abbildungen hintereinander, die LaTeX nicht unterbringt</td><td><code>[htbp]</code> erlauben oder mit <code>\clearpage</code> ausgeben lassen</td></tr><tr><td><code>h&#x27; float specifier changed to </code>ht&#x27;</td><td>nur <code>[h]</code> angegeben und es passte nicht</td><td><code>[htbp]</code> oder <code>[H]</code> nehmen</td></tr></tbody></table></div></section><section id="bildunterschrift-verweise-und-abbildungsverzeichnis"><h2>Bildunterschrift, Verweise und Abbildungsverzeichnis</h2><p>\caption nummeriert Abbildungen automatisch und trägt sie in \listoffigures ein, das ein Abbildungsverzeichnis mit Seitenzahlen ausgibt. Für einen kürzeren Eintrag im Verzeichnis gibst du ihn in eckigen Klammern an: \caption[Umfrage]{Ergebnisse der Umfrage unter 200 Studierenden}.</p><p>Bearbeitest du deine .tex-Dateien unterwegs, öffnet <a class="app-mention" href="/de/latex-editor/">Texlet</a> sie aus iCloud Drive oder anderen Apps und bearbeitet sie direkt dort, praktisch, um schnell eine Bildunterschrift oder einen Satz zu korrigieren. Die Fassung mit Bildern kompilierst du am Rechner oder in Overleaf, wie in <a href="/de/ratgeber/latex-auf-dem-ipad/">LaTeX auf dem iPad</a> beschrieben.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">Die passende App</p>
+        <h2><a href="/de/latex-editor/">Texlet: LaTeX &amp; Mathe Editor</a></h2>
+        <p>Tipp LaTeX und sieh es sofort gesetzt: mit Live-Vorschau, Bausteinen über der Tastatur, auch offline. Mit Texlet Pro: Formeln als Bild kopieren oder als PDF exportieren.</p>
+        <a class="store-badge" href="https://apps.apple.com/de/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+        <a class="text-link" href="/de/latex-editor/">Mehr erfahren →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Häufige Fragen</h2><div class="faq-list"><details><summary>Wie füge ich ein Bild in LaTeX ein?</summary><p>\usepackage{graphicx} in die Präambel, dann \includegraphics[width=0.8\textwidth]{dateiname} in den Text. Für eine Bildunterschrift kommt das Ganze in \begin{figure} … \end{figure} mit \caption{…}.</p></details><details><summary>Wie ändere ich die Bildgröße in LaTeX?</summary><p>Mit width oder height in den Optionen, zum Beispiel \includegraphics[width=0.5\textwidth]{foto} oder [height=4cm]. Gibst du nur eins davon an, bleiben die Proportionen erhalten.</p></details><details><summary>Wie bleibt ein Bild genau an seiner Stelle?</summary><p>Paket float laden und \begin{figure}[H] schreiben. Ohne das platziert LaTeX die Abbildung mit [htbp] in der Nähe, was meist besser aussieht.</p></details><details><summary>Wie setze ich zwei Bilder nebeneinander?</summary><p>subcaption laden und zwei subfigure-Umgebungen mit je 0.48\textwidth in eine figure setzen, getrennt durch \hfill. Für nur eine gemeinsame Unterschrift reichen zwei \includegraphics mit \hfill dazwischen.</p></details><details><summary>Kann ich SVG-Bilder in LaTeX verwenden?</summary><p>Nicht direkt mit \includegraphics. Wandle die SVG in PDF um, etwa mit Inkscape, oder nutze das Paket svg, das ein installiertes Inkscape und Shell-Escape braucht.</p></details><details><summary>Warum meldet LaTeX File not found für mein Bild?</summary><p>Die Datei liegt nicht dort, wo LaTeX sucht: neben der .tex-Datei oder in einem Ordner aus \graphicspath. Prüfe Groß- und Kleinschreibung, den Ordnernamen und in Overleaf, ob die Datei hochgeladen ist.</p></details><details><summary>Wie zentriere ich ein Bild in LaTeX?</summary><p>\centering in die figure-Umgebung vor \includegraphics schreiben. Außerhalb einer figure nimmst du \begin{center} … \end{center}.</p></details><details><summary>Wie schneide ich ein Bild in LaTeX zu?</summary><p>Mit trim und clip: \includegraphics[trim=1cm 0 1cm 2cm,clip]{foto} schneidet links 1 cm, unten 0, rechts 1 cm und oben 2 cm ab.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Stand: Dezember 2026</p><p>Julian Lau ist unabhängiger Entwickler aus Bonn. Er baut die Apps auf dieser Seite und schreibt diese Ratgeber selbst.</p><a class="text-link" href="/de/#apps">Alle Apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Texlet">
+    <img src="/assets/apps/latex-editor/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/de/latex-editor/">Texlet</a>
+    <p>Formeln, Gleichungen &amp; Physik</p>
+    <a class="store-badge" href="https://apps.apple.com/de/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    <span class="fine">Gratis im App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/latex-tabellen/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Tabelle in LaTeX erstellen</h3>
+  <p>Tabelle in LaTeX erstellen: Spaltentypen, Linien mit booktabs, Zellen verbinden mit multicolumn und multirow, volle Breite, Beschriftung und Fehler.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/latex-literaturverzeichnis/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Literaturverzeichnis in LaTeX erstellen</h3>
+  <p>Literaturverzeichnis in LaTeX erstellen: biblatex mit biber oder BibTeX, .bib-Einträge, Zitierbefehle, Zitierstile, deutsche Einstellungen und Fehler.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/latex-grundlagen-schueler/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>LaTeX lernen in der Schule: deine ersten Formeln</h3>
+  <p>LaTeX für den Matheunterricht lernen: Formeln im Text, Potenzen, Brüche, Wurzeln, griechische Buchstaben und Funktionen, mit Übungen und Lösungen zum Kopieren.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/latex-auf-dem-ipad/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>LaTeX auf dem iPad schreiben</h3>
+  <p>LaTeX auf dem iPad und iPhone schreiben: Overleaf in Safari und Offline-Apps im Vergleich, dazu Grundaufbau, Formeln und Export. Ohne TeX-Installation.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/de/app/id1621591035" rel="noopener">
+  <img src="/assets/apps/latex-editor/icon.webp" alt="" width="40" height="40"><span><b>Texlet</b><small>Gratis im App Store</small></span><em>Laden</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Schreiben & programmieren</h3><ul><li><a href="/de/code-editor/">Code Editor</a></li><li><a href="/de/python-editor/">Pylet</a></li><li><a href="/de/dbeditor/">DB Editor</a></li><li><a href="/de/serverline/">Serverline</a></li><li><a href="/de/latex-editor/">Texlet</a></li><li><a href="/de/markdown-editor/">Markdown Editor &amp; Viewer</a></li><li><a href="/de/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Spielen & lernen</h3><ul><li><a href="https://yarnspace.app/de/">YarnSpace</a></li><li><a href="/de/cardfox/">Cardfox</a></li><li><a href="/de/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Geld & Business</h3><ul><li><a href="/de/adnumbers/">AdNumbers</a></li><li><a href="/de/connect-insights/">Connect Insights</a></li><li><a href="/de/ranktutor/">RankTutor</a></li><li><a href="/de/netora/">Netora</a></li><li><a href="/de/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Gesundheit & Fitness</h3><ul><li><a href="/de/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Rechner für den Alltag</h3><ul><li><a href="/de/finance-tracker/">Finance Tracker</a></li><li><a href="/de/gas-cost-calculator/">Spritkosten Rechner &amp; Tankbuch</a></li><li><a href="/de/mwst-rechner/">MwSt Rechner</a></li><li><a href="/de/paypal-fee-calculator/">PayPal Gebührenrechner</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/de/ratgeber/">Ratgeber</a></li><li><a href="/de/#contact">Kontakt</a></li><li><a href="/de/impressum/">Impressum</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Sprache"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

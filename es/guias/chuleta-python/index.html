@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chuleta de Python: sintaxis y comandos con ejemplos</title>
+<meta name="description" content="Chuleta de Python para principiantes: variables, strings, listas, diccionarios, if, bucles, funciones, archivos y errores en tablas, con ejemplos para copiar.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/chuleta-python/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/python-cheat-sheet/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/python-spickzettel/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/chuleta-python/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/aide-memoire-python/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/python-cheat-sheet/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/python-cheat-sheet/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Chuleta de Python: sintaxis y comandos con ejemplos">
+<meta property="og:description" content="Chuleta de Python para principiantes: variables, strings, listas, diccionarios, if, bucles, funciones, archivos y errores en tablas, con ejemplos para copiar.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/chuleta-python/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-python-cheat-sheet.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6450125642">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Chuleta de Python: la sintaxis básica en una sola página", "description": "Chuleta de Python para principiantes: variables, strings, listas, diccionarios, if, bucles, funciones, archivos y errores en tablas, con ejemplos para copiar.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/es/guias/chuleta-python/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Pylet", "url": "https://jlauapps.com/es/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Chuleta de Python: la sintaxis básica en una sola página", "item": "https://jlauapps.com/es/guias/chuleta-python/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué debe incluir una chuleta de Python?", "acceptedAnswer": {"@type": "Answer", "text": "La sintaxis básica: variables y tipos de datos, operadores, strings, listas, diccionarios, if/elif/else, bucles for y while, funciones, archivos con open(), try/except y algunos módulos estándar como math y random. Esta página los cubre todos con ejemplos."}}, {"@type": "Question", "name": "¿Cuáles son los comandos básicos de Python?", "acceptedAnswer": {"@type": "Answer", "text": "print() para la salida, input() para la entrada del usuario, len(), type(), int(), float() y str() para convertir, range() para secuencias de números, y las palabras clave if, for, while, def, return, import, try y with. Las tablas de arriba los recogen con ejemplos."}}, {"@type": "Question", "name": "¿Cuántas palabras clave tiene Python?", "acceptedAnswer": {"@type": "Answer", "text": "Python 3.12 tiene 35 palabras clave, como if, else, for, while, def, return, class, import, try, except, with, True, False y None. Puedes listarlas con import keyword y print(keyword.kwlist)."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre una lista y una tupla?", "acceptedAnswer": {"@type": "Answer", "text": "Una lista se puede modificar después de crearla (append, remove, sort). Una tupla no. Usa una tupla para grupos fijos como coordenadas y una lista para colecciones que crecen o se reducen."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre = y ==?", "acceptedAnswer": {"@type": "Answer", "text": "= asigna un valor a un nombre. == compara dos valores y da True o False. Escribir if x = 5: es un SyntaxError."}}, {"@type": "Question", "name": "¿Por qué input() no me da un número?", "acceptedAnswer": {"@type": "Answer", "text": "input() siempre devuelve un string. Conviértelo con int(input()) o float(input()). Si el usuario escribe algo que no es un número, se produce un ValueError, que puedes capturar con try y except."}}, {"@type": "Question", "name": "¿Cómo escribo un comentario en Python?", "acceptedAnswer": {"@type": "Answer", "text": "Empieza la línea con #. Todo lo que va detrás de # en esa línea se ignora. Para explicaciones más largas de una función, usa un docstring entre comillas triples como primera línea dentro de la función."}}, {"@type": "Question", "name": "¿Puedo practicar Python en el móvil?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Pylet ejecuta Python 3 en iPhone y iPad, sin conexión y sin cuenta, así que puedes probar cada ejemplo de esta chuleta directamente en el dispositivo."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f8cff">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/python-cheat-sheet/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-spickzettel/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/chuleta-python/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/aide-memoire-python/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-cheat-sheet/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Pylet</p>
+    <h1>Chuleta de Python: la sintaxis básica en una sola página</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">Actualizado: diciembre 2026</time></p>
+    <div class="guide-intro"><p>Esta chuleta de Python recoge los comandos que más vas a necesitar, cada uno con un ejemplo corto: print() e input(), tipos de datos, operadores, strings, listas, diccionarios, if, for y while, funciones, archivos, errores y los módulos más útiles. Todos los bloques de código funcionan tal cual en Python 3.</p><p>Usa las tablas para consultar algo rápido y copia un bloque cuando quieras probarlo. Si quieres profundizar, cada sección enlaza a una guía completa sobre ese tema.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Pylet app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/python-editor/">Pylet: Python Editor &amp; IDE</a><p>Código offline, Jupyter e IA</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#lo-basico-variables-print-y-comentarios">Lo básico: variables, print() y comentarios</a></li><li><a href="#leer-datos-con-input">Leer datos con input()</a></li><li><a href="#las-funciones-integradas-mas-importantes">Las funciones integradas más importantes</a></li><li><a href="#tipos-de-datos-de-un-vistazo">Tipos de datos de un vistazo</a></li><li><a href="#operadores">Operadores</a></li><li><a href="#strings-cadenas-de-texto">Strings (cadenas de texto)</a></li><li><a href="#listas">Listas</a></li><li><a href="#diccionarios-sets-y-tuplas">Diccionarios, sets y tuplas</a></li><li><a href="#if-elif-y-else">if, elif y else</a></li><li><a href="#bucles-for-y-while">Bucles: for y while</a></li><li><a href="#funciones">Funciones</a></li><li><a href="#leer-y-escribir-archivos">Leer y escribir archivos</a></li><li><a href="#controlar-errores-con-try-y-except">Controlar errores con try y except</a></li><li><a href="#modulos-utiles-de-la-biblioteca-estandar">Módulos útiles de la biblioteca estándar</a></li><li><a href="#prueba-la-chuleta-en-el-iphone-o-el-ipad">Prueba la chuleta en el iPhone o el iPad</a></li></ol></details>
+    <section id="lo-basico-variables-print-y-comentarios"><h2>Lo básico: variables, print() y comentarios</h2><p>Una variable es un nombre para un valor. La creas asignando con = y Python deduce el tipo solo. Los nombres distinguen mayúsculas y minúsculas, pueden llevar letras, cifras y guiones bajos, y no pueden empezar por una cifra. Las líneas dentro de un bloque se sangran con 4 espacios.</p><pre><code># Un comentario empieza con #
+name = &quot;Ada&quot;          # str
+age = 36              # int
+height = 1.68         # float
+is_student = False    # bool
+nothing = None        # sin valor
+
+print(&quot;Hola,&quot;, name)
+print(f&quot;{name} tiene {age} años&quot;)
+print(type(height))   # &lt;class &#x27;float&#x27;&gt;
+
+age += 1              # igual que age = age + 1
+a, b = 1, 2           # asignar dos nombres a la vez
+a, b = b, a           # intercambiar: a vale 2, b vale 1</code></pre></section><section id="leer-datos-con-input"><h2>Leer datos con input()</h2><p>input() muestra un mensaje y espera al usuario. Siempre devuelve texto, así que conviértelo con int() o float() antes de calcular con él.</p><pre><code>name = input(&quot;Tu nombre: &quot;)              # siempre devuelve un str
+year = int(input(&quot;Año de nacimiento: &quot;)) # convertir a int
+print(f&quot;Hola, {name}, este año cumples {2026 - year}.&quot;)</code></pre></section><section id="las-funciones-integradas-mas-importantes"><h2>Las funciones integradas más importantes</h2><div class="table-wrap"><table><thead><tr><th>Función</th><th>Qué hace</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>print()</code></td><td>Muestra la salida</td><td><code>print(&quot;Hola&quot;, 5)</code></td></tr><tr><td><code>input()</code></td><td>Lee texto del usuario (siempre un str)</td><td><code>name = input(&quot;Nombre: &quot;)</code></td></tr><tr><td><code>len()</code></td><td>Número de elementos o caracteres</td><td><code>len([1, 2, 3])</code> da 3</td></tr><tr><td><code>type()</code></td><td>Tipo de un valor</td><td><code>type(3.0)</code> da float</td></tr><tr><td><code>int()</code>, <code>float()</code>, <code>str()</code></td><td>Convierte entre tipos</td><td><code>int(&quot;42&quot;)</code> da 42</td></tr><tr><td><code>round()</code></td><td>Redondea un número</td><td><code>round(3.567, 2)</code> da 3.57</td></tr><tr><td><code>range()</code></td><td>Secuencia de números enteros</td><td><code>range(1, 4)</code> da 1, 2, 3</td></tr><tr><td><code>sum()</code>, <code>min()</code>, <code>max()</code></td><td>Suma, mínimo, máximo</td><td><code>max([3, 9, 2])</code> da 9</td></tr><tr><td><code>sorted()</code></td><td>Nueva lista ordenada</td><td><code>sorted([3, 1, 2])</code></td></tr><tr><td><code>abs()</code></td><td>Valor absoluto</td><td><code>abs(-7)</code> da 7</td></tr><tr><td><code>enumerate()</code></td><td>Índice y elemento en un bucle</td><td><code>for i, x in enumerate(lst):</code></td></tr><tr><td><code>zip()</code></td><td>Recorre dos listas a la vez</td><td><code>for a, b in zip(xs, ys):</code></td></tr><tr><td><code>isinstance()</code></td><td>Comprueba un tipo</td><td><code>isinstance(5, int)</code> da True</td></tr><tr><td><code>help()</code></td><td>Muestra la documentación</td><td><code>help(str.split)</code></td></tr></tbody></table></div></section><section id="tipos-de-datos-de-un-vistazo"><h2>Tipos de datos de un vistazo</h2><p>Los tipos modificables (mutables) se pueden cambiar después de crearlos. Eso importa cuando dos nombres apuntan a la misma lista: un cambio hecho con un nombre se ve también con el otro.</p><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Ejemplo</th><th>¿Modificable?</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><code>int</code></td><td><code>42</code>, <code>-7</code></td><td>no</td><td>números enteros</td></tr><tr><td><code>float</code></td><td><code>3.14</code>, <code>1e6</code></td><td>no</td><td>números decimales</td></tr><tr><td><code>str</code></td><td><code>&quot;texto&quot;</code>, <code>&#x27;texto&#x27;</code></td><td>no</td><td>texto</td></tr><tr><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>no</td><td>valores sí/no</td></tr><tr><td><code>NoneType</code></td><td><code>None</code></td><td>no</td><td>«todavía sin valor»</td></tr><tr><td><code>list</code></td><td><code>[1, 2, 3]</code></td><td>sí</td><td>elementos ordenados que cambias</td></tr><tr><td><code>tuple</code></td><td><code>(1, 2)</code></td><td>no</td><td>grupos fijos como coordenadas</td></tr><tr><td><code>dict</code></td><td><code>{&quot;a&quot;: 1}</code></td><td>sí</td><td>buscar valores por clave</td></tr><tr><td><code>set</code></td><td><code>{1, 2, 3}</code></td><td>sí</td><td>elementos únicos, comprobaciones «in» rápidas</td></tr></tbody></table></div></section><section id="operadores"><h2>Operadores</h2><p>Python sigue el orden de operaciones habitual: primero **, luego * / // % y después + y -. Si dudas, usa paréntesis.</p><div class="table-wrap"><table><thead><tr><th>Operador</th><th>Significado</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>+ - *</code></td><td>sumar, restar, multiplicar</td><td><code>2 + 3 * 4</code></td><td>14</td></tr><tr><td><code>/</code></td><td>dividir (siempre float)</td><td><code>7 / 2</code></td><td>3.5</td></tr><tr><td><code>//</code></td><td>división entera</td><td><code>7 // 2</code></td><td>3</td></tr><tr><td><code>%</code></td><td>resto (módulo)</td><td><code>7 % 2</code></td><td>1</td></tr><tr><td><code>**</code></td><td>potencia</td><td><code>2 ** 10</code></td><td>1024</td></tr><tr><td><code>== !=</code></td><td>igual, distinto</td><td><code>3 == 3.0</code></td><td>True</td></tr><tr><td><code>&lt; &lt;= &gt; &gt;=</code></td><td>comparar</td><td><code>1 &lt; 2 &lt; 3</code></td><td>True</td></tr><tr><td><code>and or not</code></td><td>lógica</td><td><code>True and not False</code></td><td>True</td></tr><tr><td><code>in</code>, <code>not in</code></td><td>contenido en</td><td><code>&quot;a&quot; in &quot;gato&quot;</code></td><td>True</td></tr><tr><td><code>is</code></td><td>mismo objeto (úsalo con None)</td><td><code>x is None</code></td><td>True o False</td></tr></tbody></table></div></section><section id="strings-cadenas-de-texto"><h2>Strings (cadenas de texto)</h2><p>Los strings son texto entre comillas simples o dobles. No se pueden modificar directamente: cada método devuelve un string nuevo. Los índices empiezan en 0, y los negativos cuentan desde el final.</p><pre><code>s = &quot;  Hola, mundo  &quot;
+print(s.strip())              # &quot;Hola, mundo&quot;
+print(s.lower(), s.upper())
+print(&quot;mundo&quot; in s)           # True
+print(s.strip().split(&quot;, &quot;))  # [&#x27;Hola&#x27;, &#x27;mundo&#x27;]
+print(&quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))  # a-b-c
+
+word = &quot;Python&quot;
+print(word[0], word[-1])      # P n
+print(word[0:3])              # Pyt
+print(len(word))              # 6
+
+price = 3.14159
+print(f&quot;{price:.2f}&quot;)         # 3.14
+print(f&quot;{42:&gt;5}|&quot;)            # &quot;   42|&quot;</code></pre><div class="table-wrap"><table><thead><tr><th>Método</th><th>Qué hace</th><th>Ejemplo</th><th>Resultado</th></tr></thead><tbody><tr><td><code>s.upper()</code>, <code>s.lower()</code></td><td>mayúsculas, minúsculas</td><td><code>&quot;Hola&quot;.upper()</code></td><td><code>&quot;HOLA&quot;</code></td></tr><tr><td><code>s.strip()</code></td><td>quita espacios en los dos extremos</td><td><code>&quot; hola &quot;.strip()</code></td><td><code>&quot;hola&quot;</code></td></tr><tr><td><code>s.split(sep)</code></td><td>corta en una lista</td><td><code>&quot;a,b&quot;.split(&quot;,&quot;)</code></td><td><code>[&#x27;a&#x27;, &#x27;b&#x27;]</code></td></tr><tr><td><code>sep.join(list)</code></td><td>une una lista</td><td><code>&quot;-&quot;.join([&quot;a&quot;, &quot;b&quot;])</code></td><td><code>&quot;a-b&quot;</code></td></tr><tr><td><code>s.replace(a, b)</code></td><td>sustituye texto</td><td><code>&quot;gato&quot;.replace(&quot;g&quot;, &quot;p&quot;)</code></td><td><code>&quot;pato&quot;</code></td></tr><tr><td><code>s.find(x)</code></td><td>posición de x, o -1</td><td><code>&quot;hello&quot;.find(&quot;l&quot;)</code></td><td><code>2</code></td></tr><tr><td><code>s.count(x)</code></td><td>cuántas veces aparece x</td><td><code>&quot;banana&quot;.count(&quot;a&quot;)</code></td><td><code>3</code></td></tr><tr><td><code>s.startswith(x)</code>, <code>s.endswith(x)</code></td><td>¿empieza o termina con x?</td><td><code>&quot;file.py&quot;.endswith(&quot;.py&quot;)</code></td><td><code>True</code></td></tr><tr><td><code>s.isdigit()</code></td><td>¿solo cifras?</td><td><code>&quot;123&quot;.isdigit()</code></td><td><code>True</code></td></tr><tr><td><code>s[a:b]</code></td><td>trozo de a hasta b menos 1</td><td><code>&quot;Python&quot;[1:4]</code></td><td><code>&quot;yth&quot;</code></td></tr><tr><td><code>f&quot;{x:.2f}&quot;</code></td><td>da formato a un número</td><td><code>f&quot;{2/3:.2f}&quot;</code></td><td><code>&quot;0.67&quot;</code></td></tr></tbody></table></div></section><section id="listas"><h2>Listas</h2><p>Una lista guarda elementos en orden y se puede modificar. Para recorrer listas con bucles, list comprehensions y ejercicios, consulta <a href="/es/guias/bucles-for-listas-python/">bucles for y listas en Python</a>.</p><pre><code>fruits = [&quot;manzana&quot;, &quot;plátano&quot;, &quot;cereza&quot;]
+fruits.append(&quot;dátil&quot;)      # añadir al final
+fruits.insert(0, &quot;kiwi&quot;)    # añadir en la posición 0
+fruits.remove(&quot;plátano&quot;)    # quitar por valor
+last = fruits.pop()         # quitar y devolver el último elemento
+print(fruits)               # [&#x27;kiwi&#x27;, &#x27;manzana&#x27;, &#x27;cereza&#x27;]
+print(fruits[1], fruits[-1])
+print(fruits[1:])           # trozo: [&#x27;manzana&#x27;, &#x27;cereza&#x27;]
+print(len(fruits), &quot;manzana&quot; in fruits)
+
+numbers = [5, 2, 9, 1]
+numbers.sort()              # ordena en el sitio: [1, 2, 5, 9]
+print(sorted(numbers, reverse=True))  # lista nueva: [9, 5, 2, 1]
+print(sum(numbers), min(numbers), max(numbers))</code></pre><div class="table-wrap"><table><thead><tr><th>Método</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>lst.append(x)</code></td><td>añade x al final</td></tr><tr><td><code>lst.extend(other)</code></td><td>añade todos los elementos de otra lista</td></tr><tr><td><code>lst.insert(i, x)</code></td><td>inserta x en la posición i</td></tr><tr><td><code>lst.remove(x)</code></td><td>quita el primer x (ValueError si no está)</td></tr><tr><td><code>lst.pop()</code>, <code>lst.pop(i)</code></td><td>quita y devuelve el último elemento o el elemento i</td></tr><tr><td><code>lst.sort()</code></td><td>ordena en el sitio, devuelve None</td></tr><tr><td><code>lst.reverse()</code></td><td>invierte el orden en el sitio</td></tr><tr><td><code>lst.index(x)</code></td><td>posición del primer x</td></tr><tr><td><code>lst.count(x)</code></td><td>cuántas veces aparece x</td></tr><tr><td><code>lst.copy()</code></td><td>una copia real (no solo un segundo nombre)</td></tr><tr><td><code>lst.clear()</code></td><td>lo borra todo</td></tr></tbody></table></div></section><a class="guide-feature" href="/es/python-editor/" style="--accent:#4f8cff"><span class="gf-phone"><picture><source srcset="/assets/apps/python-editor/card-es-editor.webp" type="image/webp"><img src="/assets/apps/python-editor/card-es-editor.jpg" alt="Pylet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/python-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Hazlo con Pylet</b><small>Código offline, Jupyter e IA</small><em>Más información →</em></span></a><section id="diccionarios-sets-y-tuplas"><h2>Diccionarios, sets y tuplas</h2><p>Un diccionario asocia claves con valores, como una palabra con su traducción. Los sets guardan cada elemento una sola vez, y las tuplas son listas fijas.</p><pre><code>person = {&quot;name&quot;: &quot;Ada&quot;, &quot;age&quot;: 36}
+person[&quot;city&quot;] = &quot;Londres&quot;        # añadir o cambiar una clave
+print(person[&quot;name&quot;])             # Ada
+print(person.get(&quot;email&quot;, &quot;-&quot;))   # &quot;-&quot; si la clave no existe
+del person[&quot;age&quot;]
+
+for key, value in person.items():
+    print(key, &quot;=&quot;, value)
+
+colors = {&quot;rojo&quot;, &quot;verde&quot;, &quot;rojo&quot;}  # set: sin duplicados
+colors.add(&quot;azul&quot;)
+print(len(colors))                # 3
+point = (3, 4)                    # tupla: no se puede modificar
+x, y = point</code></pre><div class="table-wrap"><table><thead><tr><th>Código</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>d[key]</code></td><td>valor de la clave (KeyError si no existe)</td></tr><tr><td><code>d.get(key, default)</code></td><td>valor o default, sin error</td></tr><tr><td><code>d[key] = value</code></td><td>añadir o cambiar</td></tr><tr><td><code>del d[key]</code>, <code>d.pop(key)</code></td><td>quitar una clave</td></tr><tr><td><code>key in d</code></td><td>¿existe la clave?</td></tr><tr><td><code>d.keys()</code>, <code>d.values()</code>, <code>d.items()</code></td><td>claves, valores, pares para bucles</td></tr><tr><td><code>d.update(other)</code></td><td>fusiona otro dict</td></tr></tbody></table></div></section><section id="if-elif-y-else"><h2>if, elif y else</h2><p>El bloque bajo if solo se ejecuta cuando la condición es verdadera. No olvides los dos puntos ni la sangría. Se compara con == y se asigna con =.</p><pre><code>points = 73
+
+if points &gt;= 90:
+    grade = &quot;sobresaliente&quot;
+elif points &gt;= 70:
+    grade = &quot;notable&quot;
+else:
+    grade = &quot;aprobado&quot;
+print(grade)                      # notable
+
+# versión en una línea (expresión condicional)
+result = &quot;aprobado&quot; if points &gt;= 50 else &quot;suspenso&quot;
+
+if 0 &lt; points &lt;= 100 and grade != &quot;aprobado&quot;:
+    print(&quot;dentro del rango y bien&quot;)</code></pre></section><section id="bucles-for-y-while"><h2>Bucles: for y while</h2><p>for recorre una lista, un string o un range(). while repite mientras una condición sea verdadera. break sale del bucle y continue salta a la siguiente vuelta.</p><pre><code>for fruit in [&quot;manzana&quot;, &quot;plátano&quot;]:
+    print(fruit)
+
+for i in range(3):               # 0, 1, 2
+    print(i)
+
+for i, fruit in enumerate([&quot;a&quot;, &quot;b&quot;], start=1):
+    print(i, fruit)              # 1 a, después 2 b
+
+count = 3
+while count &gt; 0:
+    print(count)
+    count -= 1
+
+for n in range(10):
+    if n == 5:
+        break                    # salir del bucle
+    if n % 2 == 0:
+        continue                 # saltar a la siguiente vuelta
+    print(n)                     # 1, 3
+
+squares = [n * n for n in range(5)]   # [0, 1, 4, 9, 16]</code></pre></section><section id="funciones"><h2>Funciones</h2><p>def define una función y return devuelve un valor. Una función sin return devuelve None. Más sobre parámetros, *args, **kwargs y ámbito en <a href="/es/guias/funciones-python/">funciones de Python explicadas</a>.</p><pre><code>def greet(name, greeting=&quot;Hola&quot;):
+    &quot;&quot;&quot;Devuelve un saludo para name.&quot;&quot;&quot;
+    return f&quot;¡{greeting}, {name}!&quot;
+
+print(greet(&quot;Ada&quot;))               # ¡Hola, Ada!
+print(greet(&quot;Bob&quot;, &quot;Buenas&quot;))     # ¡Buenas, Bob!
+print(greet(greeting=&quot;Hey&quot;, name=&quot;Cy&quot;))
+
+def stats(numbers):
+    return min(numbers), max(numbers)   # devuelve una tupla
+
+low, high = stats([4, 8, 1])
+
+double = lambda x: x * 2          # pequeña función anónima
+print(sorted([&quot;bb&quot;, &quot;a&quot;, &quot;ccc&quot;], key=len))</code></pre></section><section id="leer-y-escribir-archivos"><h2>Leer y escribir archivos</h2><p>Abre siempre los archivos con with: Python cierra el archivo por ti, incluso después de un error. Para datos CSV y JSON con más detalle, lee <a href="/es/guias/python-leer-csv-json/">cómo leer archivos CSV y JSON en Python</a>.</p><pre><code># escribir (crea el archivo o lo sobrescribe)
+with open(&quot;notes.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;primera línea\n&quot;)
+    f.write(&quot;segunda línea\n&quot;)
+
+# añadir al final
+with open(&quot;notes.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;tercera línea\n&quot;)
+
+# leer línea a línea
+with open(&quot;notes.txt&quot;, encoding=&quot;utf-8&quot;) as f:
+    for line in f:
+        print(line.strip())
+
+import json
+data = {&quot;name&quot;: &quot;Ada&quot;, &quot;scores&quot;: [90, 85]}
+with open(&quot;data.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    json.dump(data, f)
+with open(&quot;data.json&quot;, encoding=&quot;utf-8&quot;) as f:
+    print(json.load(f)[&quot;scores&quot;])</code></pre><div class="table-wrap"><table><thead><tr><th>Modo</th><th>Significado</th></tr></thead><tbody><tr><td><code>&quot;r&quot;</code></td><td>leer (por defecto); error si el archivo no existe</td></tr><tr><td><code>&quot;w&quot;</code></td><td>escribir; crea el archivo o vacía uno existente</td></tr><tr><td><code>&quot;a&quot;</code></td><td>añadir al final</td></tr><tr><td><code>&quot;x&quot;</code></td><td>crear; error si el archivo ya existe</td></tr><tr><td><code>&quot;rb&quot;</code>, <code>&quot;wb&quot;</code></td><td>binario, para imágenes y otros archivos que no son texto</td></tr></tbody></table></div></section><section id="controlar-errores-con-try-y-except"><h2>Controlar errores con try y except</h2><p>try ejecuta código que podría fallar y except captura un error concreto. Indica el error que esperas en lugar de un except a secas, para que los fallos reales sigan apareciendo. Qué significa cada mensaje lo tienes en <a href="/es/guias/errores-python-explicados/">errores de Python explicados</a>.</p><pre><code>try:
+    number = int(&quot;abc&quot;)
+except ValueError as e:
+    print(&quot;No es un número:&quot;, e)
+else:
+    print(&quot;solo se ejecuta si no hubo error&quot;)
+finally:
+    print(&quot;se ejecuta siempre&quot;)
+
+def divide(a, b):
+    if b == 0:
+        raise ValueError(&quot;b no puede ser 0&quot;)
+    return a / b</code></pre><div class="table-wrap"><table><thead><tr><th>Error</th><th>Causa típica</th></tr></thead><tbody><tr><td><code>SyntaxError</code></td><td>faltan dos puntos, un paréntesis o una comilla</td></tr><tr><td><code>IndentationError</code></td><td>las líneas de un bloque no tienen la misma sangría</td></tr><tr><td><code>NameError</code></td><td>errata en un nombre, o se usa antes de definirlo</td></tr><tr><td><code>TypeError</code></td><td>tipo incorrecto, p. ej. <code>&quot;5&quot; + 3</code></td></tr><tr><td><code>ValueError</code></td><td>tipo correcto pero valor incorrecto, p. ej. <code>int(&quot;abc&quot;)</code></td></tr><tr><td><code>IndexError</code></td><td>índice de lista demasiado grande</td></tr><tr><td><code>KeyError</code></td><td>la clave no está en el dict</td></tr><tr><td><code>ZeroDivisionError</code></td><td>división entre 0</td></tr><tr><td><code>FileNotFoundError</code></td><td>el archivo no está en la carpeta que esperas</td></tr></tbody></table></div></section><section id="modulos-utiles-de-la-biblioteca-estandar"><h2>Módulos útiles de la biblioteca estándar</h2><p>La biblioteca estándar viene con cualquier instalación de Python. Importa cada módulo una vez al principio del archivo.</p><pre><code>import math
+import random
+from datetime import date
+
+print(math.sqrt(16), math.pi)     # 4.0 3.14159...
+print(random.randint(1, 6))       # tirada de dado de 1 a 6
+print(random.choice([&quot;a&quot;, &quot;b&quot;]))
+print(date.today().year)</code></pre><div class="table-wrap"><table><thead><tr><th>Módulo</th><th>Sirve para</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>math</code></td><td>raíces cuadradas, pi, redondeo, trigonometría</td><td><code>math.sqrt(2)</code></td></tr><tr><td><code>random</code></td><td>números y elecciones aleatorias</td><td><code>random.randint(1, 6)</code></td></tr><tr><td><code>datetime</code></td><td>fechas y horas</td><td><code>datetime.date.today()</code></td></tr><tr><td><code>json</code></td><td>leer y escribir JSON</td><td><code>json.load(f)</code></td></tr><tr><td><code>csv</code></td><td>leer y escribir tablas CSV</td><td><code>csv.DictReader(f)</code></td></tr><tr><td><code>collections</code></td><td>Counter, defaultdict</td><td><code>Counter(&quot;banana&quot;)</code></td></tr><tr><td><code>statistics</code></td><td>media, mediana</td><td><code>statistics.mean([1, 2, 3])</code></td></tr><tr><td><code>time</code></td><td>pausas y medir tiempos</td><td><code>time.sleep(1)</code></td></tr></tbody></table></div></section><section id="prueba-la-chuleta-en-el-iphone-o-el-ipad"><h2>Prueba la chuleta en el iPhone o el iPad</h2><p>Puedes ejecutar todos los ejemplos de esta página en el móvil o la tablet con <a class="app-mention" href="/es/python-editor/">Pylet</a>. Python 3 funciona dentro de la app, también sin conexión, input() funciona en una consola parecida a un terminal y los errores vienen con su número de línea y una pista. Cómo configurarlo lo explica <a href="/es/guias/ejecutar-python-iphone/">cómo ejecutar Python en iPhone y iPad</a>.</p><p class="callout note"><strong>Consejo</strong>no te limites a leer una chuleta. Cambia un valor de un ejemplo, adivina qué va a salir y luego ejecútalo. Así es como se te queda la sintaxis.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Pylet app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/python-editor/">Pylet: Python Editor &amp; IDE</a></h2>
+        <p>Nuevo: Pylet AI explica errores y corrige tu código, además de Git y GitHub. Python 3 sin conexión con numpy, matplotlib, turtle y Jupyter.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/python-editor/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Qué debe incluir una chuleta de Python?</summary><p>La sintaxis básica: variables y tipos de datos, operadores, strings, listas, diccionarios, if/elif/else, bucles for y while, funciones, archivos con open(), try/except y algunos módulos estándar como math y random. Esta página los cubre todos con ejemplos.</p></details><details><summary>¿Cuáles son los comandos básicos de Python?</summary><p>print() para la salida, input() para la entrada del usuario, len(), type(), int(), float() y str() para convertir, range() para secuencias de números, y las palabras clave if, for, while, def, return, import, try y with. Las tablas de arriba los recogen con ejemplos.</p></details><details><summary>¿Cuántas palabras clave tiene Python?</summary><p>Python 3.12 tiene 35 palabras clave, como if, else, for, while, def, return, class, import, try, except, with, True, False y None. Puedes listarlas con import keyword y print(keyword.kwlist).</p></details><details><summary>¿Qué diferencia hay entre una lista y una tupla?</summary><p>Una lista se puede modificar después de crearla (append, remove, sort). Una tupla no. Usa una tupla para grupos fijos como coordenadas y una lista para colecciones que crecen o se reducen.</p></details><details><summary>¿Qué diferencia hay entre = y ==?</summary><p>= asigna un valor a un nombre. == compara dos valores y da True o False. Escribir if x = 5: es un SyntaxError.</p></details><details><summary>¿Por qué input() no me da un número?</summary><p>input() siempre devuelve un string. Conviértelo con int(input()) o float(input()). Si el usuario escribe algo que no es un número, se produce un ValueError, que puedes capturar con try y except.</p></details><details><summary>¿Cómo escribo un comentario en Python?</summary><p>Empieza la línea con #. Todo lo que va detrás de # en esa línea se ignora. Para explicaciones más largas de una función, usa un docstring entre comillas triples como primera línea dentro de la función.</p></details><details><summary>¿Puedo practicar Python en el móvil?</summary><p>Sí. Pylet ejecuta Python 3 en iPhone y iPad, sin conexión y sin cuenta, así que puedes probar cada ejemplo de esta chuleta directamente en el dispositivo.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Pylet">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/es/python-editor/">Pylet</a>
+    <p>Código offline, Jupyter e IA</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/bucles-for-listas-python/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Bucles for y listas en Python: explicación con ejemplos y ejercicios</h3>
+  <p>Bucles for y listas en Python para principiantes: for, while, range(), enumerate, métodos de listas, listas por comprensión y 8 ejercicios resueltos.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/funciones-python/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Funciones en Python explicadas: def, return, argumentos y lambda</h3>
+  <p>Las funciones en Python explicadas con ejemplos: def, parámetros, return, valores por defecto, *args y **kwargs, ámbito, docstrings, lambda y ejercicios.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/errores-python-explicados/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Mensajes de error de Python explicados para principiantes</h3>
+  <p>Los mensajes de error de Python explicados: cómo leer un traceback y arreglar SyntaxError, NameError, TypeError, KeyError y otros errores. Busca el tuyo.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ejecutar-python-iphone/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Cómo ejecutar Python en iPhone y iPad (sin conexión)</h3>
+  <p>Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6450125642" rel="noopener">
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Pylet</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Escribir y programar</h3><ul><li><a href="/es/code-editor/">Code Editor</a></li><li><a href="/es/python-editor/">Pylet</a></li><li><a href="/es/dbeditor/">DB Editor</a></li><li><a href="/es/serverline/">Serverline</a></li><li><a href="/es/latex-editor/">Texlet</a></li><li><a href="/es/markdown-editor/">Markdown Editor y Visor</a></li><li><a href="/es/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jugar y aprender</h3><ul><li><a href="https://yarnspace.app/es/">YarnSpace</a></li><li><a href="/es/cardfox/">Cardfox</a></li><li><a href="/es/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Dinero y negocios</h3><ul><li><a href="/es/adnumbers/">AdNumbers</a></li><li><a href="/es/connect-insights/">Connect Insights</a></li><li><a href="/es/ranktutor/">RankTutor</a></li><li><a href="/es/netora/">Netora</a></li><li><a href="/es/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Salud y fitness</h3><ul><li><a href="/es/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculadoras para el día a día</h3><ul><li><a href="/es/finance-tracker/">Finance Tracker</a></li><li><a href="/es/gas-cost-calculator/">Coste Gasolina y Consumo</a></li><li><a href="/es/mwst-rechner/">Calculadora IVA</a></li><li><a href="/es/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/es/guias/">Guías</a></li><li><a href="/es/#contact">Contacto</a></li><li><a href="/imprint/">Aviso legal</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

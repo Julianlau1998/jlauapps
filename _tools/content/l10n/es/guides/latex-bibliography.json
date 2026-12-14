@@ -1,0 +1,308 @@
+{
+ "source": "latex-bibliography",
+ "app": "latex-editor",
+ "slug": "bibliografia-latex",
+ "title": "Bibliografía en LaTeX: biblatex, biber y BibTeX",
+ "description": "Cómo hacer la bibliografía en LaTeX: biblatex con biber o BibTeX, entradas .bib, comandos para citar, estilos como authoryear y numeric, y errores típicos.",
+ "h1": "Cómo hacer una bibliografía en LaTeX",
+ "intro": "Para hacer una bibliografía en LaTeX, guarda tus fuentes en un archivo .bib, carga biblatex con \\usepackage[style=authoryear]{biblatex} y \\addbibresource{references.bib}, cita con \\parencite{clave} e imprime la lista con \\printbibliography. Después compila con LaTeX, biber y otra vez LaTeX: sin el paso de biber, las citas se quedan vacías.\n\nEse paso extra es el origen de la mayoría de los problemas. En esta página tienes un ejemplo que funciona, la diferencia entre biblatex y el BibTeX clásico, cómo escribir entradas .bib, los comandos de cita y estilos que puedes elegir y qué significan los mensajes de error más habituales.\n\nbiblatex y biber vienen incluidos en TeX Live, MiKTeX y Overleaf. Overleaf y latexmk ejecutan biber automáticamente; en otros editores puede que tengas que elegirlo como herramienta de bibliografía.",
+ "sections": [
+  {
+   "h2": "Respuesta rápida: un ejemplo que funciona",
+   "paragraphs": [
+    "Guarda los dos archivos en la misma carpeta. La clave que va tras la llave de apertura de cada entrada, aquí knuth1984, es lo que citas en el texto. \\parencite pone la cita entre paréntesis y \\textcite convierte al autor en parte de la frase."
+   ],
+   "code": "% main.tex\n\\documentclass{article}\n\\usepackage[style=authoryear,backend=biber]{biblatex}\n\\addbibresource{references.bib}\n\n\\begin{document}\n\n\\TeX{} cambió la composición tipográfica para siempre \\parencite{knuth1984}.\n\\textcite{lamport1994} describe \\LaTeX.\n\n\\printbibliography\n\n\\end{document}"
+  },
+  {
+   "h2": "El archivo .bib del ejemplo",
+   "paragraphs": [
+    "Un archivo .bib es texto plano con una entrada por fuente. Varios autores se unen con and y cada uno se escribe como Apellido, Nombre. Las llaves alrededor de {\\TeX} evitan que el estilo cambie sus mayúsculas."
+   ],
+   "code": "% references.bib\n@book{knuth1984,\n  author    = {Knuth, Donald E.},\n  title     = {The {\\TeX}book},\n  publisher = {Addison-Wesley},\n  location  = {Reading, MA},\n  date      = {1984}\n}\n\n@book{lamport1994,\n  author    = {Lamport, Leslie},\n  title     = {{\\LaTeX}: A Document Preparation System},\n  edition   = {2},\n  publisher = {Addison-Wesley},\n  location  = {Reading, MA},\n  date      = {1994}\n}"
+  },
+  {
+   "h2": "Compilar: LaTeX, biber, LaTeX",
+   "paragraphs": [
+    "Primero LaTeX anota qué fuentes citas, luego biber las busca en el archivo .bib y las ordena, y las siguientes pasadas de LaTeX meten el resultado en el documento. Cada vez que añades una cita nueva, hay que volver a ejecutar biber.",
+    "Consejo: latexmk detecta biber y lo ejecuta todo en el orden correcto. En TeXstudio, configura biber como herramienta de bibliografía predeterminada en las opciones de compilación; si no, llama a bibtex y las citas quedan sin definir."
+   ],
+   "code": "pdflatex main\nbiber main\npdflatex main\npdflatex main\n\n# o deja que latexmk averigüe los pasos\nlatexmk -pdf main"
+  },
+  {
+   "h2": "¿biblatex con biber o el BibTeX clásico?",
+   "paragraphs": [
+    "Para un documento nuevo, biblatex con biber es la opción más cómoda: cambias el estilo de cita con una sola opción, las tildes y la ñ funcionan en el .bib y tienes comandos para cualquier forma de citar. El BibTeX clásico sigue siendo habitual cuando una revista o una plantilla trae su propio archivo de estilo .bst. Los dos leen el mismo formato .bib, así que cambiar más adelante consiste sobre todo en modificar el preámbulo."
+   ],
+   "table": {
+    "head": [
+     "",
+     "biblatex + biber",
+     "BibTeX"
+    ],
+    "rows": [
+     [
+      "Programa que se ejecuta tras LaTeX",
+      "biber",
+      "bibtex"
+     ],
+     [
+      "Preámbulo",
+      "`\\usepackage{biblatex}`, `\\addbibresource{file.bib}`",
+      "`\\bibliographystyle{plain}` y `\\bibliography{file}` al final"
+     ],
+     [
+      "Cambiar el estilo",
+      "una opción como `style=authoryear`, escrita en LaTeX",
+      "un archivo .bst, difícil de modificar"
+     ],
+     [
+      "Tildes, ñ y UTF-8 en el .bib",
+      "sí",
+      "limitado, usa {\\'a}, {\\~n} y similares"
+     ],
+     [
+      "Comandos de cita",
+      "`\\parencite`, `\\textcite`, `\\footcite`, `\\autocite`",
+      "`\\cite`, con natbib `\\citep`, `\\citet`"
+     ],
+     [
+      "Varias bibliografías",
+      "integrado (por tipo, palabra clave, capítulo)",
+      "necesita paquetes adicionales"
+     ],
+     [
+      "Uso típico",
+      "TFG, TFM, tesis, humanidades, la mayoría de documentos nuevos",
+      "plantillas de revistas que incluyen un archivo .bst"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tipos de entrada y campos",
+   "paragraphs": [
+    "biblatex llama journaltitle al campo de la revista y location al lugar; los nombres de BibTeX journal y address se aceptan como alias. Escribe las fechas como date = {2020} o {2020-05-17}, los intervalos de páginas con dos guiones y la fecha de consulta de las páginas web en urldate."
+   ],
+   "code": "@article{smith2020,\n  author       = {Smith, Jane and Doe, John},\n  title        = {A Short Title},\n  journaltitle = {Journal of Examples},\n  volume       = {12},\n  number       = {3},\n  pages        = {45--67},\n  date         = {2020},\n  doi          = {10.1234/example.2020.003}\n}\n\n@incollection{miller2018,\n  author    = {Miller, Anna},\n  title     = {A Chapter in an Edited Book},\n  editor    = {Brown, Peter},\n  booktitle = {The Edited Book},\n  publisher = {Example Press},\n  location  = {London},\n  date      = {2018},\n  pages     = {101--120}\n}\n\n@online{ctan,\n  title   = {CTAN: Comprehensive TeX Archive Network},\n  url     = {https://ctan.org},\n  urldate = {2026-12-01}\n}\n\n@thesis{lee2023,\n  author      = {Lee, Sam},\n  title       = {Title of the Thesis},\n  type        = {mathesis},\n  institution = {Example University},\n  date        = {2023}\n}",
+   "table": {
+    "head": [
+     "Tipo",
+     "Para",
+     "Campos importantes"
+    ],
+    "rows": [
+     [
+      "`@article`",
+      "artículo de revista",
+      "author, title, journaltitle, date, volume, pages"
+     ],
+     [
+      "`@book`",
+      "libro",
+      "author, title, publisher, location, date"
+     ],
+     [
+      "`@incollection`",
+      "capítulo de una obra colectiva",
+      "author, title, editor, booktitle, publisher, date, pages"
+     ],
+     [
+      "`@inproceedings`",
+      "ponencia de congreso",
+      "author, title, booktitle, date"
+     ],
+     [
+      "`@online`",
+      "página web",
+      "title, url, urldate, author u organization"
+     ],
+     [
+      "`@thesis`",
+      "tesis o trabajo final (con `type = {phdthesis}` o `{mathesis}`)",
+      "author, title, type, institution, date"
+     ],
+     [
+      "`@report`",
+      "informe, documento de trabajo",
+      "author, title, type, institution, date"
+     ],
+     [
+      "`@misc`",
+      "cualquier otra cosa",
+      "tantos campos como tenga sentido"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Comandos para citar",
+   "paragraphs": [
+    "Un argumento opcional tras el comando añade la página: \\parencite[45]{clave} da «p. 45». Con dos argumentos opcionales, el primero es un prefijo como «véase» y el segundo la página. \\autocite se adapta al estilo: paréntesis en authoryear, notas al pie en verbose."
+   ],
+   "code": "\\cite{smith2020}            % cita simple\n\\parencite{smith2020}       % entre paréntesis: (Smith and Doe 2020)\n\\textcite{smith2020}        % en la frase: Smith and Doe (2020)\n\\parencite[45]{smith2020}   % con página: (Smith and Doe 2020, p. 45)\n\\parencite[véase][45]{smith2020} % prefijo y página\n\\footcite{smith2020}        % en una nota al pie\n\\autocite{smith2020}        % lo que prefiera el estilo\n\\citeauthor{smith2020}, \\citeyear{smith2020}\n\\parencite{smith2020,miller2018} % varias fuentes\n\\nocite{*}                  % todas las entradas del .bib, citadas o no"
+  },
+  {
+   "h2": "Estilos de cita: authoryear, numeric y más",
+   "paragraphs": [
+    "La opción style define tanto el aspecto de las citas en el texto como la forma de ordenar y presentar la bibliografía. Normalmente tu departamento o la revista te dice cuál usar. apa e ieee vienen como paquetes aparte, biblatex-apa y biblatex-ieee, incluidos en TeX Live y MiKTeX."
+   ],
+   "table": {
+    "head": [
+     "Estilo",
+     "En el texto",
+     "Habitual en"
+    ],
+    "rows": [
+     [
+      "`numeric`",
+      "[1], [2] según el orden de la bibliografía",
+      "ciencias, ingenierías"
+     ],
+     [
+      "`numeric-comp`",
+      "`[1–3]` en lugar de `[1, 2, 3]`",
+      "lo mismo, compacto"
+     ],
+     [
+      "`alphabetic`",
+      "[Knu84]",
+      "matemáticas, informática"
+     ],
+     [
+      "`authoryear`",
+      "(Knuth 1984)",
+      "ciencias sociales, economía, muchos TFG y tesis"
+     ],
+     [
+      "`authortitle`",
+      "Knuth, The TeXbook",
+      "humanidades"
+     ],
+     [
+      "`verbose`",
+      "referencia completa en la primera nota al pie, abreviada después",
+      "derecho, historia, humanidades con notas al pie"
+     ],
+     [
+      "`apa`",
+      "APA 7.ª edición (paquete biblatex-apa)",
+      "psicología, educación"
+     ],
+     [
+      "`ieee`",
+      "IEEE (paquete biblatex-ieee)",
+      "ingeniería eléctrica, informática"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Personalizar el título de la bibliografía",
+   "paragraphs": [
+    "El título predeterminado depende de la clase de documento y del idioma. title define el tuyo y heading=bibintoc añade además la bibliografía al índice. Opciones como maxcitenames=2 limitan cuántos autores aparecen antes de «et al.»"
+   ],
+   "code": "% título en el índice, título propio\n\\printbibliography[heading=bibintoc,title={Referencias}]\n\n% solo algunos tipos de entrada, p. ej. fuentes en línea aparte\n\\printbibliography[type=online,title={Fuentes en línea}]\n\\printbibliography[nottype=online,title={Bibliografía}]"
+  },
+  {
+   "h2": "BibTeX clásico con natbib",
+   "paragraphs": [
+    "Sin biblatex, eliges un archivo de estilo con \\bibliographystyle (plain, alpha, abbrv o unsrt, o plainnat con natbib) y nombras el archivo .bib sin extensión en \\bibliography. natbib añade \\citet para citas dentro de la frase y \\citep para citas entre paréntesis. El programa que hay que ejecutar es bibtex en lugar de biber."
+   ],
+   "code": "% BibTeX clásico: sin el paquete biblatex\n\\documentclass{article}\n\\usepackage{natbib}        % opcional, añade \\citet y \\citep\n\n\\begin{document}\n\\citet{knuth1984} muestra ... \\citep{lamport1994}.\n\n\\bibliographystyle{plainnat}\n\\bibliography{references}  % sin .bib\n\\end{document}\n\n% compilar: pdflatex, bibtex, pdflatex, pdflatex"
+  },
+  {
+   "h2": "Errores habituales y cómo solucionarlos",
+   "table": {
+    "head": [
+     "Error o síntoma",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "Citation 'x' undefined, el texto muestra la clave en negrita",
+      "no se ejecutó biber o bibtex, o la clave está mal escrita",
+      "ejecuta biber y otra vez LaTeX; compara la clave con el .bib"
+     ],
+     [
+      "Please (re)run Biber on the file",
+      "las citas han cambiado desde la última ejecución de biber",
+      "ejecuta biber y luego LaTeX"
+     ],
+     [
+      "Bibliografía vacía",
+      "no se cita nada o biber no se ejecutó",
+      "cita algo o añade `\\nocite{*}` y ejecuta biber"
+     ],
+     [
+      "I found no \\citation commands (de bibtex)",
+      "se ejecutó bibtex en un documento que usa biblatex con biber",
+      "ejecuta biber en su lugar o configúralo como herramienta de bibliografía en tu editor"
+     ],
+     [
+      "I couldn't open database file (de bibtex)",
+      "nombre incorrecto en `\\bibliography{…}`",
+      "nombre sin .bib, archivo en la misma carpeta"
+     ],
+     [
+      "Biber no encuentra el archivo .bib",
+      "nombre incorrecto en `\\addbibresource`",
+      "pon el nombre con .bib y revisa la carpeta"
+     ],
+     [
+      "Un & o un % en un título rompe la compilación",
+      "caracteres especiales en el .bib",
+      "escribe `\\&` y `\\%`"
+     ],
+     [
+      "Las mayúsculas pasan a minúsculas (NASA → Nasa)",
+      "el estilo cambia las mayúsculas de los títulos",
+      "protégelas con llaves: `{NASA}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Reunir fuentes y escribir en cualquier sitio",
+   "paragraphs": [
+    "Los gestores de referencias como Zotero, JabRef o Citavi exportan archivos .bib, así que no tienes que escribir las entradas a mano. En Zotero, el complemento Better BibTeX mantiene estables las claves de cita y el archivo siempre actualizado.",
+    "Como los archivos .tex y .bib son texto plano, puedes redactar capítulos en cualquier parte. Texlet edita archivos .tex en el iPhone y el iPad y los abre desde iCloud Drive; para la bibliografía en sí necesitas biber, así que compila la versión final en un ordenador o en Overleaf, como se explica en [LaTeX en el iPad y el iPhone](guide:latex-on-ipad). Las figuras y las tablas siguen el mismo ciclo de compilación: consulta [insertar imágenes](guide:latex-insert-image) y [tablas en LaTeX](guide:latex-tables)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo se hace una bibliografía en LaTeX?",
+   "a": "Pon tus fuentes en un archivo .bib, añade \\usepackage{biblatex} y \\addbibresource{references.bib} al preámbulo, cita con \\cite o \\parencite y escribe \\printbibliography donde deba aparecer la lista. Después compila con LaTeX, biber y LaTeX."
+  },
+  {
+   "q": "¿Qué diferencia hay entre biblatex, biber y BibTeX?",
+   "a": "biblatex es el paquete de LaTeX que da formato a las citas y a la bibliografía. biber es el programa que lee el archivo .bib para biblatex. BibTeX es el programa más antiguo, con sus propios archivos de estilo .bst, y se usa sin biblatex."
+  },
+  {
+   "q": "¿Por qué no aparece mi bibliografía en LaTeX?",
+   "a": "Normalmente porque no se ejecutó biber o bibtex, o se ejecutó el que no era. Compila con LaTeX, luego biber (para biblatex) o bibtex (para \\bibliography) y después LaTeX dos veces. La lista también sale vacía si no citas nada; \\nocite{*} muestra todas las entradas."
+  },
+  {
+   "q": "¿Cómo cito un número de página en LaTeX?",
+   "a": "Ponlo entre corchetes: \\parencite[45]{clave} da (Autor 2020, p. 45) en el estilo authoryear. \\parencite[véase][45]{clave} añade además un prefijo."
+  },
+  {
+   "q": "¿Cómo cito una página web en LaTeX?",
+   "a": "Usa una entrada @online con title, url y urldate (la fecha de consulta), y author u organization si los conoces. Con el BibTeX clásico, usa @misc con howpublished = {\\url{…}} y carga el paquete url."
+  },
+  {
+   "q": "¿Cómo añado la bibliografía al índice?",
+   "a": "Con biblatex, escribe \\printbibliography[heading=bibintoc]. Con el BibTeX clásico, lo hace el paquete tocbibind."
+  },
+  {
+   "q": "¿Cómo uso el estilo APA en LaTeX?",
+   "a": "Carga biblatex con style=apa, que viene del paquete biblatex-apa, y usa biber. Para un documento en español, carga también babel con la opción spanish y csquotes."
+  },
+  {
+   "q": "¿Puedo usar Zotero con LaTeX?",
+   "a": "Sí. Exporta tu biblioteca o una colección como archivo .bib. El complemento Better BibTeX mantiene estables las claves y puede actualizar el archivo automáticamente."
+  }
+ ]
+}

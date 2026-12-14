@@ -1,0 +1,237 @@
+{
+ "source": "ssh-port-forwarding",
+ "app": "serverline",
+ "slug": "ssh-port-forwarding",
+ "title": "SSHポートフォワーディング：-L・-R・-Dの使い方",
+ "description": "SSHポートフォワーディングとトンネルを解説。ローカル（-L）、リモート（-R）、ダイナミック（-D）をコピーできるコマンドで。-N -f、踏み台、安全対策も。",
+ "h1": "SSHポートフォワーディングを解説：ローカル、リモート、ダイナミックのトンネル",
+ "intro": "SSHポートフォワーディングは、TCP接続を暗号化されたSSH接続の中に通す仕組みです。`ssh -L 8080:localhost:80 user@server`はサーバー上のポートを手元のパソコンから使えるようにし（ローカルフォワード）、`ssh -R 9000:localhost:3000 user@server`はパソコンのポートをサーバーから使えるようにし（リモートフォワード）、`ssh -D 1080 user@server`はsshをSOCKSプロキシにします（ダイナミックフォワード）。シェルは要らずトンネルだけ欲しいときは`-N`を付けます。\n\nこのガイドでは、それぞれの種類を言葉による図解とコピーできるコマンドで紹介し、さらにバックグラウンドでのトンネル、GatewayPorts、踏み台ホスト、対応する~/.ssh/configの行、セキュリティ設定、よく出会うエラーメッセージを説明します。",
+ "sections": [
+  {
+   "h2": "3つの種類の概要",
+   "table": {
+    "head": [
+     "種類",
+     "オプション",
+     "待ち受ける場所",
+     "転送先",
+     "主な用途"
+    ],
+    "rows": [
+     [
+      "ローカル",
+      "`-L`",
+      "自分のパソコン",
+      "SSHサーバーから見たホストとポート",
+      "ファイアウォールの内側のデータベースや管理画面"
+     ],
+     [
+      "リモート",
+      "`-R`",
+      "SSHサーバー",
+      "自分のパソコンから見たホストとポート",
+      "ローカルの開発サーバーを見せる、NATの内側のマシンに届く"
+     ],
+     [
+      "ダイナミック",
+      "`-D`",
+      "自分のパソコン（SOCKSプロキシ）",
+      "アプリが求める任意の接続先",
+      "サーバー経由でブラウズ、多数の内部ホストに届く"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ローカルポートフォワーディング（ssh -L）",
+   "paragraphs": [
+    "構文：`ssh -L [bind_address:]local_port:destination:destination_port user@ssh_server`。",
+    "言葉で説明すると、アプリはlocalhost:local_portに接続します。sshはデータを暗号化された接続でSSHサーバーまで運び、サーバーがdestination:destination_portへの接続を開きます。接続先はサーバーから見て解決されるので、そこでの`localhost`はサーバー自身を、10.0.1.20のようなプライベートIPはサーバーのネットワーク内のマシンを指します。",
+    "-Lを何回も指定すれば、1つの接続で複数のトンネルを開けます。"
+   ],
+   "code": "# サーバー上で127.0.0.1:8080だけで待ち受けるWeb管理画面\nssh -N -L 8080:localhost:8080 admin@203.0.113.10\n# その後ブラウザで http://localhost:8080 を開く\n\n# サーバーのプライベートネットワーク内の別マシンのPostgreSQL\nssh -N -L 5433:10.0.1.20:5432 admin@bastion.example.com\n\n# 2つのトンネルを同時に\nssh -N -L 5433:10.0.1.20:5432 -L 6380:10.0.1.21:6379 admin@bastion.example.com"
+  },
+  {
+   "h2": "例：ファイアウォールの内側のデータベース",
+   "paragraphs": [
+    "-Lのいちばん多い使い方です。データベースはプライベートアドレスだけで待ち受け、インターネットに開いているのはSSHだけ。トンネルを動かしておけば、データベースクライアントはlocalhost:5433に、まるでデータベースが手元にあるかのように接続します。データベース側の変更は不要で、そのポートはファイアウォールで閉じたままです。",
+    "手元で動いているデータベースとぶつからないよう、空いているローカルポート（5432ではなく5433）を選びましょう。鍵、known_hosts、設定を含む詳しい手順は[データベースへのSSHトンネル](guide:ssh-tunnel-database)にあります。"
+   ],
+   "code": "ssh -N -L 5433:127.0.0.1:5432 deploy@vps.example.com\n# 別のターミナルで\npsql \"host=localhost port=5433 dbname=app user=readonly\""
+  },
+  {
+   "h2": "リモートポートフォワーディング（ssh -R）",
+   "paragraphs": [
+    "構文：`ssh -R [bind_address:]remote_port:destination:destination_port user@ssh_server`。",
+    "言葉で説明すると、SSHサーバーがremote_portを開きます。そこに接続してきたものはSSH接続を通ってパソコンに戻り、パソコンが自分から見たdestination:destination_portに接続します。-Lの鏡像です。",
+    "用途：ノートPCで動いている開発サーバーを、サーバーに届く誰かに見せる。ローカルのアプリでWebhookを受け取る。ルーターのポートを開けずに、NATの内側にある自宅のマシンに届く。"
+   ],
+   "code": "# ノートPCのlocalhost:3000の開発サーバーが、サーバーのポート9000に\nssh -N -R 9000:localhost:3000 deploy@vps.example.com\n\n# サーバー上で：\ncurl http://localhost:9000"
+  },
+  {
+   "h2": "GatewayPorts：リモートフォワードを外から使えるようにする",
+   "paragraphs": [
+    "標準では、-Rのポートはサーバーのループバックインターフェースでしか待ち受けないため、使えるのはサーバー上のプログラムだけです。インターネットから使うには、サーバーの/etc/ssh/sshd_configのGatewayPortsで許可する必要があります。`no`（標準）、`yes`（常にすべてのインターフェースで待ち受ける）、`clientspecified`（クライアントがバインドアドレスを選ぶ）のいずれかです。",
+    "クライアント側の-Lポートも、標準ではlocalhostだけで待ち受けます。`-g`か、`0.0.0.0:8080:...`のような明示的なバインドアドレスで、ネットワーク内のほかのマシンにも開放されます。信頼できるネットワークでだけ使いましょう。"
+   ],
+   "code": "# サーバーの /etc/ssh/sshd_config\nGatewayPorts clientspecified\n\n# テストして再読み込み（FedoraとRHELではサービス名はsshd）\nsudo sshd -t && sudo systemctl reload ssh\n\n# これでクライアントがすべてのインターフェースにバインドできる\nssh -N -R 0.0.0.0:9000:localhost:3000 deploy@vps.example.com"
+  },
+  {
+   "h2": "ダイナミックポートフォワーディング（ssh -D）：SOCKSプロキシ",
+   "paragraphs": [
+    "`ssh -D 1080 user@server`は、localhost:1080にSOCKS4/SOCKS5プロキシを開きます。このプロキシを使うよう設定したアプリは、求める接続先がどこであれ、接続をサーバー経由で送ります。ポートごとに-Lを用意せずに複数の内部Web画面を開きたいときや、サーバーのIPアドレスからブラウズしたいときに便利です。",
+    "VPNではありません。プロキシを使うよう設定したアプリだけが通ります。ホスト名の解決もプロキシにさせましょう（curlではsocks5h、Firefoxでは「SOCKS v5を使用するときはDNSもプロキシを使用する」）。そうしないと内部の名前が解決できず、DNSの問い合わせがトンネルを通らなくなります。"
+   ],
+   "code": "ssh -N -D 1080 admin@bastion.example.com\n\n# テスト：サーバーのグローバルIPが表示されるはず\ncurl --proxy socks5h://localhost:1080 https://ifconfig.me\n\n# プロキシ経由で内部のページを名前で開く\ncurl --proxy socks5h://localhost:1080 http://grafana.internal:3000"
+  },
+  {
+   "h2": "トンネルをバックグラウンドで動かす：-N、-fと便利なオプション",
+   "table": {
+    "head": [
+     "オプション",
+     "働き"
+    ],
+    "rows": [
+     [
+      "`-N`",
+      "リモートコマンドもシェルもなし。ポートの転送だけ"
+     ],
+     [
+      "`-f`",
+      "ログイン後にバックグラウンドへ（パスワードやパスフレーズの入力はできます）"
+     ],
+     [
+      "`-o ExitOnForwardFailure=yes`",
+      "転送を設定できなければ、転送なしで動き続けずに終了"
+     ],
+     [
+      "`-o ServerAliveInterval=60`",
+      "キープアライブで、死んだ接続を検知して閉じる"
+     ],
+     [
+      "`-g`",
+      "ほかのホストがローカルの転送ポートに接続できるようにする"
+     ],
+     [
+      "`-C`",
+      "データを圧縮。遅い回線で効果あり"
+     ],
+     [
+      "`-J user@jumphost`",
+      "踏み台ホスト経由でSSHサーバーに届く"
+     ]
+    ]
+   },
+   "code": "ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=60 \\\n    -L 5433:10.0.1.20:5432 admin@bastion.example.com\n\n# あとで見つけて止める\npgrep -af 'ssh -f -N'\nkill <PID>",
+   "paragraphs": [
+    "補足：バックグラウンドのトンネルは、ネットワークが切れても再起動しません。常設のトンネルには、autosshか、sshを再起動するsystemdサービスを使いましょう。"
+   ]
+  },
+  {
+   "h2": "踏み台ホスト経由のポートフォワーディング（-J）",
+   "paragraphs": [
+    "目的のサーバーに踏み台ホスト経由でしか届かない場合、方法は2つあります。踏み台から直接転送する方法では、踏み台がデータベースに接続するので、データベースのホストにSSHは要りません。もう一つは、-Jで踏み台を経由して内部のSSHサーバーに入り、そこから転送する方法です。この場合、転送先の`localhost`は内部のサーバーを指します。"
+   ],
+   "code": "# 1) 踏み台が10.0.1.20:5432のデータベースに接続\nssh -N -L 5433:10.0.1.20:5432 admin@bastion.example.com\n\n# 2) 踏み台経由で10.0.1.20にSSHし、そのlocalhostへ転送\nssh -N -J admin@bastion.example.com -L 5433:localhost:5432 admin@10.0.1.20"
+  },
+  {
+   "h2": "~/.ssh/configでのポートフォワーディング",
+   "paragraphs": [
+    "よく使うトンネルは設定ファイルに書いておきましょう。構文に注意してください。ローカルポートと転送先の間は空白です。このブロックがあれば、`ssh -N db-tunnel`で2つのトンネルが開きます。そのほかのオプションは[SSH configファイルの解説](guide:ssh-config-file)をご覧ください。"
+   ],
+   "code": "Host db-tunnel\n    HostName bastion.example.com\n    User admin\n    LocalForward 5433 10.0.1.20:5432\n    LocalForward 8080 127.0.0.1:8080\n    ExitOnForwardFailure yes\n    ServerAliveInterval 60\n\nHost share-dev\n    HostName vps.example.com\n    User deploy\n    RemoteForward 9000 localhost:3000\n\nHost proxy\n    HostName bastion.example.com\n    User admin\n    DynamicForward 1080"
+  },
+  {
+   "h2": "セキュリティの注意点",
+   "list": [
+    "転送はlocalhostにとどめましょう。-gやGatewayPortsで0.0.0.0にバインドしたポートは、そのマシンに届く誰にでも開かれます。",
+    "SSHで暗号化されるのは、あなたとSSHサーバーの間だけです。サーバーから接続先までは、サービス自体がTLSを使っていない限り平文です。",
+    "標準では、SSHでログインできる人なら誰でもポートを転送できます（AllowTcpForwarding yes）。踏み台では、sshd_configでAllowTcpForwarding localかno、許可する接続先にPermitOpen、-RのポートにPermitListenを使って制限しましょう。たとえばMatch Userブロックの中で設定します。",
+    "トンネル専用の鍵は、authorized_keysで制限します。`restrict,port-forwarding,permitopen=\"10.0.1.20:5432\" ssh-ed25519 AAAA...`なら、ちょうど1つの転送だけが許可され、ほかには何もできません。",
+    "初回接続時にホスト鍵のフィンガープリントを確認しましょう。なりすましのサーバーへのトンネルは、データベースのパスワードを間違った相手に送ってしまいます。",
+    "使わなくなったトンネルは閉じましょう。特に自分のパソコンを公開する-Rのトンネルは要注意です。"
+   ]
+  },
+  {
+   "h2": "よくあるエラーと対処法",
+   "table": {
+    "head": [
+     "メッセージ",
+     "原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "bind [127.0.0.1]:5433: Address already in use",
+      "ローカルポートが使用中。古いトンネルのことが多い",
+      "別のポートを選ぶか、古いsshを止める"
+     ],
+     [
+      "channel 2: open failed: connect failed: Connection refused",
+      "サーバーから見た接続先で何も待ち受けていない",
+      "サーバーからホストとポートを確認（例：`ss -tlnp`）"
+     ],
+     [
+      "open failed: administratively prohibited",
+      "転送が無効、またはこの接続先が許可されていない",
+      "サーバーのAllowTcpForwardingとPermitOpenを確認"
+     ],
+     [
+      "Warning: remote port forwarding failed for listen port 9000",
+      "サーバーでポートが使用中、または許可されていない",
+      "別のポートを選び、PermitListenを確認"
+     ],
+     [
+      "サーバー上では動くが外からは使えない",
+      "-Rのポートがループバックにバインドされている",
+      "サーバーでGatewayPortsを設定（上記参照）"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneとiPadでのポートフォワーディング",
+   "paragraphs": [
+    "iOSではトンネルはアプリの中で動き、iOSはバックグラウンドのアプリのネットワーク接続を切断するため、転送はアプリを使っている間のためのものです。Serverlineは、踏み台ホストの背後にあるサーバー向けに踏み台ホストとポートフォワーディングに対応しており（Serverline Proの機能）、アプリに戻ると自動で再接続します。データベースだけが目的なら、DB EditorがSSHトンネルを作ってくれます。[データベースへのSSHトンネル](guide:ssh-tunnel-database)をご覧ください。はじめての方は[iPhoneとiPadでSSH](guide:ssh-on-iphone)から。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "ssh -Lとssh -Rの違いは？",
+   "a": "-Lはパソコンにポートを開き、サーバーから見た接続先へ転送します。-Rはサーバーにポートを開き、パソコンから見た接続先へ転送し返します。-Lはリモートのサービスを手元に持ってきて、-Rはローカルのサービスをサーバー上に公開します。"
+  },
+  {
+   "q": "SSHトンネルを作るには？",
+   "a": "ssh -N -L ローカルポート:接続先:ポート user@serverを実行します。たとえばssh -N -L 8080:localhost:80 admin@203.0.113.10を実行して、localhost:8080に接続します。トンネルはsshコマンドが動いている間開いています。"
+  },
+  {
+   "q": "ssh -Nは何をしますか？",
+   "a": "-Nは、リモートコマンドを実行せず、シェルも開かないようsshに指示します。接続はポートの転送だけを運びます。-fと組み合わせると、sshをバックグラウンドに送れます。"
+  },
+  {
+   "q": "SSHトンネルはVPNと同じですか？",
+   "a": "いいえ。VPNはデバイスのすべての通信をネットワークに流します。SSHトンネルは個々のポートを転送するか、-Dなら設定したアプリだけが使うSOCKSプロキシになります。データベースやWeb管理画面が1つだけなら、トンネルのほうが簡単です。"
+  },
+  {
+   "q": "バックグラウンドで動くSSHトンネルを閉じるには？",
+   "a": "pgrep -af 'ssh -f -N'（またはps aux | grep ssh）でプロセスを探し、killとプロセスIDで終了します。フォアグラウンドのトンネルはCtrl+Cで閉じます。"
+  },
+  {
+   "q": "転送したポートにほかのパソコンから届かないのはなぜ？",
+   "a": "転送は標準でlocalhostだけで待ち受けます。-Lなら-gか、0.0.0.0:8080:host:portのようなバインドアドレスを使います。-Rなら、サーバーのsshd_configでGatewayPorts yesかclientspecifiedを許可する必要があります。"
+  },
+  {
+   "q": "すでに開いているSSHセッションにポートフォワードを追加できますか？",
+   "a": "エスケープシーケンス~Cを使えば、実行中のセッションで-L、-R、-Dを入力できます。OpenSSH 9.2以降、このコマンドラインは標準で無効になっており、ssh configにEnableEscapeCommandline yesが必要です。"
+  },
+  {
+   "q": "SSHポートフォワーディングはWindowsでも使えますか？",
+   "a": "はい。Windows 10と11にはOpenSSHクライアントが入っているので、PowerShellやコマンドプロンプトで同じ構文のssh -L、-R、-Dが使えます。"
+  },
+  {
+   "q": "SSHポートフォワーディングは安全ですか？",
+   "a": "SSHサーバーまでの経路は暗号化され、認証されています。転送はlocalhostにバインドし、ホスト鍵を確認し、サーバーではAllowTcpForwarding、PermitOpen、制限付きの鍵で転送を制限しましょう。"
+  }
+ ]
+}

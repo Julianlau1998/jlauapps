@@ -1,0 +1,242 @@
+{
+ "source": "ssh-connection-refused",
+ "app": "serverline",
+ "slug": "ssh-connection-refused",
+ "title": "SSHのConnection refusedを直す方法",
+ "description": "「ssh: connect to host port 22: Connection refused」と「Connection timed out」の対処法。sshd停止、ポート、ufw、クラウドのファイアウォール、fail2ban。",
+ "h1": "SSHの「Connection refused」と「Connection timed out」を解決する方法",
+ "intro": "「ssh: connect to host example.com port 22: Connection refused」は、パソコンからホストには届いたものの、そのポートで接続を受け付けるものがなかったという意味です。SSHサーバがインストールされていないか動いていない、別のポートで待ち受けている、またはファイアウォールが能動的に拒否している（fail2banによるブロックもよくこう見えます）のどれかです。「Connection timed out」は、まったく応答がなかったという意味です。IPアドレスの間違い、サーバの停止、ファイアウォールやクラウドのセキュリティグループがパケットを黙って破棄している、などが原因です。\n\n2つのメッセージは原因の場所が違います。このガイドでは、まず両者を見分ける簡単なテストを行い、そのあと原因ごとに確認と解決のコマンドを紹介します。SSHサービス、ポート、ufwとfirewalld、クラウドのファイアウォール、fail2ban、そしてRaspberry PiやMacがある自宅のネットワークです。",
+ "sections": [
+  {
+   "h2": "refused、timed out、no route：各メッセージの意味",
+   "table": {
+    "head": [
+     "メッセージ",
+     "何が起きたか",
+     "最初に確認すること"
+    ],
+    "rows": [
+     [
+      "`Connection refused`",
+      "ホストは応答したが、そのポートでの接続を拒否した",
+      "sshdは動いている？ポートは正しい？fail2ban、REJECTのファイアウォール"
+     ],
+     [
+      "`Connection timed out`（macOS: `Operation timed out`）",
+      "まったく応答がない",
+      "IPアドレス、サーバは起動している？クラウドのセキュリティグループ、DROPのファイアウォール"
+     ],
+     [
+      "`No route to host`",
+      "ネットワークがホストに到達できないと返した",
+      "ホストの電源オフ、サブネットの誤り、ICMPで拒否するファイアウォール"
+     ],
+     [
+      "`Could not resolve hostname`",
+      "DNSの名前解決に失敗した",
+      "ホスト名のタイプミス、DNS、~/.ssh/configの`HostName`"
+     ],
+     [
+      "`kex_exchange_identification: Connection closed by remote host`",
+      "TCPはつながったが、SSHが始まる前にサーバが閉じた",
+      "同時ログインが多すぎる（MaxStartups）、TCPラッパー、そのポートで別のものが動いている"
+     ],
+     [
+      "`Permission denied (publickey)`",
+      "接続はできたが、ログインが拒否された",
+      "ユーザーと鍵。別のガイドを参照"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "まず正確な文面を読んでください。メッセージごとに原因が違います。接続そのものはできていてログインだけが失敗する場合は、[Permission denied (publickey)](guide:ssh-permission-denied-publickey)のガイドを見てください。"
+   ]
+  },
+  {
+   "h2": "ステップ1：手元のパソコンからポートをテストする",
+   "paragraphs": [
+    "nc（netcat）を使うと、SSHを介さずにTCPポートが応答するかを確認できます。macOSとほとんどのLinuxに標準で入っています。結果によって、このガイドのどちらの半分があなたに当てはまるかがわかります。"
+   ],
+   "code": "# 手元のパソコンから：ポートは開いている？\nnc -vz -w 5 203.0.113.10 22\n#   succeeded / open        -> ポートに到達できる。SSH自体を確認\n#   Connection refused      -> ホストは応答するが、待ち受けがないかファイアウォールが拒否\n#   timed out（応答なし）    -> IPの誤り、ホストの停止、またはファイアウォールがパケットを破棄\n\n# 別のポートでSSH\nssh -p 2222 deploy@203.0.113.10\n\n# 接続の試行の詳細\nssh -v deploy@203.0.113.10"
+  },
+  {
+   "h2": "ステップ2：SSHサーバはインストールされ、動いているか",
+   "paragraphs": [
+    "新しいサーバでは、これがConnection refusedのいちばん多い原因です。UbuntuやDebianのデスクトップ版の多くにはopenssh-serverが入っておらず、Raspberry Pi OSは最初SSHがオフになっています。これらのコマンドを実行するには、別の入り口が必要です。ホスティング事業者のWebコンソール、またはキーボードとディスプレイです。",
+    "サービスが起動しない場合、原因はほぼ必ず /etc/ssh/sshd_config か /etc/ssh/sshd_config.d/ 以下のファイルのタイプミスです。sshd -tがエラーのある行を表示します。"
+   ],
+   "code": "# Debian, Ubuntu（サービス名はssh）\nsudo systemctl status ssh\nsudo apt install openssh-server        # インストールされていない場合\nsudo systemctl enable --now ssh\n\n# Fedora, RHEL, Rocky, Alma（サービス名はsshd）\nsudo systemctl status sshd\nsudo dnf install openssh-server\nsudo systemctl enable --now sshd\n\n# サービスが起動しない？設定をテストしてログを読む\nsudo sshd -t\nsudo journalctl -u ssh -n 30 --no-pager   # または -u sshd"
+  },
+  {
+   "h2": "ステップ3：SSHは使っているポートで待ち受けているか",
+   "paragraphs": [
+    "誰かがポートを変更していれば、ポート22は拒否され、新しいポートを指定して ssh -p を使う必要があります（または[~/.ssh/config](guide:ssh-config-file)のPort）。ListenAddressも確認してください。sshdが127.0.0.1やプライベートIPだけで待ち受けていると、外からの接続は拒否されます。",
+    "Ubuntu 22.10以降は、SSHをssh.socket経由で起動します。sshd_configで変えたPortは、systemctl daemon-reload とssh.socketの再起動のあとでないと反映されません。ssh.serviceだけを再起動すると古いポートのままで、新しいポートへの接続が拒否されたように見えることがよくあります。"
+   ],
+   "code": "# sshdはどのポートとアドレスで待ち受けている？\nsudo ss -tlnp | grep -E 'sshd|systemd'\nsudo sshd -T | grep -E '^(port|listenaddress) '\n\n# Ubuntu 22.10以降はソケットアクティベーション（ssh.socket）を使用。\n# sshd_configでPortを変更したあと：\nsudo systemctl daemon-reload\nsudo systemctl restart ssh.socket"
+  },
+  {
+   "h2": "ステップ4：サーバのファイアウォール",
+   "paragraphs": [
+    "REJECTのファイアウォールルールはConnection refusedに、DROPのルール（ufwの受信のデフォルトポリシー）はタイムアウトになります。ファイアウォールを有効にする前にSSHを許可し、ポートを変える前に新しいポートを許可しましょう。",
+    "重要：ufw enable の前に ufw allow OpenSSH を実行してください。このルールなしでSSH越しにufwを有効にすると、ルールが読み込まれた瞬間に締め出されます。"
+   ],
+   "code": "# ufw（Ubuntu, Debian）\nsudo ufw status verbose\nsudo ufw allow OpenSSH          # ポート22\nsudo ufw allow 2222/tcp         # SSHが別のポートで動いている場合\n\n# firewalld（Fedora, RHEL, Rocky, Alma）\nsudo firewall-cmd --list-all\nsudo firewall-cmd --permanent --add-service=ssh\nsudo firewall-cmd --permanent --add-port=2222/tcp\nsudo firewall-cmd --reload\n\n# iptables / nftablesのルールを直接確認\nsudo iptables -L INPUT -n --line-numbers\nsudo nft list ruleset"
+  },
+  {
+   "h2": "ステップ5：クラウドのファイアウォールとセキュリティグループ",
+   "paragraphs": [
+    "クラウド事業者は、通信がサーバに届く前にフィルタリングします。サーバは動いているのにncがタイムアウトする場合は、Webコンソールで事業者のファイアウォールを確認してください。これらのルールはたいていパケットを破棄するので、refusedではなくConnection timed outになります。"
+   ],
+   "table": {
+    "head": [
+     "事業者",
+     "TCP 22を許可する場所"
+    ],
+    "rows": [
+     [
+      "AWS EC2",
+      "インスタンスのセキュリティグループ、自分のIPからのSSH（TCP 22）のインバウンドルール"
+     ],
+     [
+      "Google Cloud",
+      "TCP 22のVPCファイアウォールルール（defaultネットワークには`default-allow-ssh`があります）"
+     ],
+     [
+      "Azure",
+      "VMまたはサブネットのネットワークセキュリティグループ（NSG）"
+     ],
+     [
+      "Oracle Cloud",
+      "サブネットのセキュリティリストまたはネットワークセキュリティグループ、さらにイメージ内のファイアウォール"
+     ],
+     [
+      "Hetzner Cloud",
+      "サーバに割り当てたCloud Firewall（作成している場合）"
+     ],
+     [
+      "DigitalOcean",
+      "Dropletに割り当てたCloud Firewall（作成している場合）"
+     ]
+    ]
+   },
+   "list": [
+    "SSHを「マイIP」に制限している場合、自宅やモバイル回線のIPアドレスが変わった時点でルールが合わなくなります。",
+    "インスタンスを停止して起動し直したあとにパブリックIPが変わるのも定番です。コンソールで現在のアドレスを確認しましょう。"
+   ]
+  },
+  {
+   "h2": "ステップ6：fail2banにブロックされている",
+   "paragraphs": [
+    "1分前まで使えていたSSHが急に拒否される、あるいはスマートフォンのモバイル通信からはつながるのに自宅からはつながらない場合、ログインに何度か失敗したせいでfail2banがIPをブロックしている可能性が高いです。一般的なデフォルトでは、10分以内に5回失敗すると10分間ブロックされます。ブロックの方式によって、ブロックされたアドレスにはConnection refusedかタイムアウトが表示されます。",
+    "ブロックが解けるのを待つか、別のIPやWebコンソールから自分のブロックを解除します。固定IPがあるなら、ignoreipに追加しておきましょう。"
+   ],
+   "code": "# サーバ上で（Webコンソールまたは別のIPから）\nsudo fail2ban-client status sshd\nsudo fail2ban-client set sshd unbanip 198.51.100.7\n\n# 自分のアドレスを二度とブロックしない：/etc/fail2ban/jail.local\n[DEFAULT]\nignoreip = 127.0.0.1/8 ::1 198.51.100.7"
+  },
+  {
+   "h2": "自宅のネットワーク：Raspberry Pi、Mac、ポート転送",
+   "list": [
+    "Raspberry Pi OS：SSHはデフォルトでオフです。書き込む前にRaspberry Pi Imagerで有効にするか、Pi上で sudo raspi-config の「Interface Options」から有効にします。",
+    "Mac：「システム設定」›「一般」›「共有」で「リモートログイン」をオンにします。オンにするまで、ポート22は拒否されます。",
+    "ローカルIPが変わった：ルーターは新しいアドレスを割り当てることがあります。ルーターで現在のIPを確認するか、デバイスに固定アドレスを割り当てましょう（DHCP予約）。",
+    "外から接続する：192.168.x.xのアドレスは自宅のネットワーク内でしか使えません。モバイル通信から接続するには、WireGuardやTailscaleなどのVPNか、ルーターのポート転送（ポート開放）が必要です。キャリアグレードNATを使っている回線も多く、その場合はポート転送そのものができません。"
+   ],
+   "paragraphs": [
+    "自宅のデバイスには、それ特有の原因もあります。Piの設定手順は、[iPhoneからRaspberry PiにSSH接続する](guide:raspberry-pi-ssh-iphone)ガイドで順に説明しています。"
+   ]
+  },
+  {
+   "h2": "iPhoneやiPadからのConnection refused",
+   "paragraphs": [
+    "原因はパソコンと同じですが、スマートフォン特有のものが2つあります。1つ目に、iOSアプリが自宅のネットワーク内のデバイスに接続するには許可が必要です。許可しなかった場合、192.168.x.xのアドレスへの接続は失敗します。「設定」›「プライバシーとセキュリティ」›「ローカルネットワーク」でアプリをオンに戻してください。2つ目に、上で説明したとおり、モバイル通信からは自宅ネットワークのプライベートアドレスに届きません。",
+    "Serverline: SSHクライアント&SFTPでは、サーバごとにポートを設定でき、既存の ~/.ssh/config を読み込めるので、標準以外のポートやホスト名もそのまま引き継げます。初めての接続については[iPhoneでSSHを使う](guide:ssh-on-iphone)ガイドで説明しています。"
+   ]
+  },
+  {
+   "h2": "順番に確認するチェックリスト",
+   "table": {
+    "head": [
+     "#",
+     "確認すること",
+     "コマンドまたは場所"
+    ],
+    "rows": [
+     [
+      "1",
+      "IPまたはホスト名は正しい？",
+      "`ping host`、事業者のコンソール"
+     ],
+     [
+      "2",
+      "ポートは応答する？",
+      "`nc -vz -w 5 host 22`"
+     ],
+     [
+      "3",
+      "sshdは動いている？",
+      "`systemctl status ssh` / `sshd`"
+     ],
+     [
+      "4",
+      "設定は正しい？",
+      "`sudo sshd -t`"
+     ],
+     [
+      "5",
+      "そのポートとアドレスで待ち受けている？",
+      "`sudo ss -tlnp`、`sshd -T`"
+     ],
+     [
+      "6",
+      "サーバのファイアウォールで許可されている？",
+      "`ufw status`、`firewall-cmd --list-all`"
+     ],
+     [
+      "7",
+      "クラウドのファイアウォールで許可されている？",
+      "セキュリティグループ、NSG、Cloud Firewall"
+     ],
+     [
+      "8",
+      "IPがブロックされていない？",
+      "`fail2ban-client status sshd`"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "「ssh: connect to host port 22: Connection refused」はどういう意味ですか？",
+   "a": "ホストには届いていますが、ポート22で接続を受け付けるものがありませんでした。SSHサーバが動いていないかインストールされていない、別のポートで待ち受けている、またはファイアウォールかfail2banがあなたのIPを拒否しています。"
+  },
+  {
+   "q": "ポート22の「Connection refused」を直すには？",
+   "a": "nc -vz host 22 でポートをテストします。次に事業者のWebコンソールから systemctl status ssh（またはsshd）を確認し、必要ならopenssh-serverをインストールし、sshd -tで設定エラーを調べ、ss -tlnpでポートを確認し、ufwやfirewalldでSSHを許可します。"
+  },
+  {
+   "q": "Connection refusedとConnection timed outの違いは何ですか？",
+   "a": "refusedは、ホストが能動的に拒否したという意味です。マシンは動いていて、問題はその上（サービス、ポート、REJECTルール）にあります。timed outは応答が返ってこなかったという意味で、IPの誤り、サーバの停止、ファイアウォールやクラウドのセキュリティグループによるパケットの破棄が原因です。"
+  },
+  {
+   "q": "SSHで「Connection timed out」と表示されるのはなぜですか？",
+   "a": "送ったパケットに応答がありませんでした。IPアドレスが最新か、サーバが動いているか、クラウド事業者のファイアウォール（AWSのセキュリティグループ、AzureのNSG、HetznerやDigitalOceanのCloud Firewall）とサーバのufwでポート22が許可されているかを確認してください。"
+  },
+  {
+   "q": "前は使えていたSSHが、Connection refusedになりました。なぜですか？",
+   "a": "多いのは、ログイン失敗のあとfail2banがIPをブロックした、設定変更や更新のあとsshdが起動しなくなった、ポートが変更された、のどれかです。別のネットワークから試し、Webコンソールで sudo fail2ban-client status sshd と sudo sshd -t を確認してください。"
+  },
+  {
+   "q": "別のポートでSSH接続するには？",
+   "a": "ssh -p 2222 user@host を使うか、~/.ssh/configのホストの下に Port 2222 を追加します。scpの場合は大文字の -P です。"
+  },
+  {
+   "q": "UbuntuでSSHを有効にするには？",
+   "a": "sudo apt install openssh-server と sudo systemctl enable --now ssh でサーバをインストールして起動します。ufwが有効なら sudo ufw allow OpenSSH を実行します。systemctl status ssh で確認してください。"
+  },
+  {
+   "q": "Raspberry PiでConnection refusedになるのはなぜですか？",
+   "a": "Raspberry Pi OSではSSHはデフォルトで無効です。カードに書き込むときにRaspberry Pi Imagerで有効にするか、sudo raspi-config の「Interface Options」で有効にします。Piの現在のIPアドレスを使っているかも確認してください。"
+  }
+ ]
+}

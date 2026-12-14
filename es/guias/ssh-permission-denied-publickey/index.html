@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Permission denied (publickey) en SSH: cómo solucionarlo</title>
+<meta name="description" content="Soluciona «Permission denied (publickey)» en SSH: usuario incorrecto, clave fuera de authorized_keys, permisos, clave equivocada, ssh -v y sshd_config.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/ssh-permission-denied-publickey/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/ssh-permission-denied-publickey/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Permission denied (publickey) en SSH: cómo solucionarlo">
+<meta property="og:description" content="Soluciona «Permission denied (publickey)» en SSH: usuario incorrecto, clave fuera de authorized_keys, permisos, clave equivocada, ssh -v y sshd_config.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/ssh-permission-denied-publickey/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-ssh-permission-denied-publickey.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo solucionar «Permission denied (publickey)» en SSH", "description": "Soluciona «Permission denied (publickey)» en SSH: usuario incorrecto, clave fuera de authorized_keys, permisos, clave equivocada, ssh -v y sshd_config.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/es/guias/ssh-permission-denied-publickey/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/es/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Cómo solucionar «Permission denied (publickey)» en SSH", "item": "https://jlauapps.com/es/guias/ssh-permission-denied-publickey/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo soluciono «Permission denied (publickey)»?", "acceptedAnswer": {"@type": "Answer", "text": "Comprueba el nombre de usuario, asegúrate de que tu clave pública está en ~/.ssh/authorized_keys de ese usuario, pon ~/.ssh a 700 y authorized_keys a 600, y haz que ssh ofrezca la clave correcta con -i e IdentitiesOnly=yes. ssh -v y el log SSH del servidor te dicen cuál de estas es la causa."}}, {"@type": "Question", "name": "¿Por qué sale «Permission denied (publickey)» si la clave está en authorized_keys?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente por los permisos: si otros pueden escribir en el directorio personal, en ~/.ssh o en authorized_keys, sshd ignora el archivo. Otras causas son una clave partida en dos líneas, el usuario equivocado, que se ofrezca otra clave o que AuthorizedKeysFile apunte a otro sitio."}}, {"@type": "Question", "name": "¿Cómo veo qué clave está usando ssh?", "acceptedAnswer": {"@type": "Answer", "text": "Ejecuta ssh -v usuario@host y busca las líneas Offering public key. Muestran el archivo y la huella SHA256 de cada clave enviada. ssh-add -l lista las claves de tu agente."}}, {"@type": "Question", "name": "¿Cuál es el usuario SSH por defecto en AWS EC2?", "acceptedAnswer": {"@type": "Answer", "text": "ec2-user en Amazon Linux, RHEL y SUSE, ubuntu en Ubuntu y admin en Debian. Usa la clave .pem del par de claves que elegiste al lanzar la instancia, con chmod 400 o 600 en el archivo."}}, {"@type": "Question", "name": "¿Puedo entrar con contraseña en su lugar?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si el servidor lo permite. (publickey) en el mensaje significa que PasswordAuthentication está desactivado. Se puede volver a activar en sshd_config, pero reduce la seguridad. Es mejor añadir tu clave por la consola web del proveedor."}}, {"@type": "Question", "name": "¿OpenSSH sigue admitiendo claves RSA?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Desde OpenSSH 8.8 solo está desactivada por defecto la antigua firma ssh-rsa con SHA-1. Las claves RSA siguen funcionando con rsa-sha2-256 y rsa-sha2-512. Los servidores o clientes muy antiguos que solo conocen ssh-rsa fallan, y pasarse a Ed25519 lo resuelve."}}, {"@type": "Question", "name": "¿Qué significa «Too many authentication failures»?", "acceptedAnswer": {"@type": "Answer", "text": "Tu agente ha ofrecido más claves de las que permite MaxAuthTries en el servidor (6 por defecto) antes de llegar a la correcta. Usa -o IdentitiesOnly=yes con -i, o IdentitiesOnly yes en ~/.ssh/config, para que solo se ofrezca la clave prevista."}}, {"@type": "Question", "name": "¿Dónde está el log de SSH en el servidor?", "acceptedAnswer": {"@type": "Answer", "text": "En Debian y Ubuntu, usa journalctl -u ssh o /var/log/auth.log. En Fedora, RHEL, Rocky y Alma, journalctl -u sshd o /var/log/secure. El log indica el motivo, por ejemplo bad ownership or modes."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/ssh-permission-denied-publickey/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/ssh-permission-denied-publickey/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/ssh-permission-denied-publickey/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/ssh-permission-denied-publickey/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/ssh-permission-denied-publickey/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Serverline</p>
+    <h1>Cómo solucionar «Permission denied (publickey)» en SSH</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Actualizado: diciembre 2026</time></p>
+    <div class="guide-intro"><p>«Permission denied (publickey).» significa que el servidor solo acepta el acceso con clave y que ninguna de las claves que ofreció tu cliente SSH se ha aceptado para ese usuario. En la mayoría de los casos estás usando un nombre de usuario incorrecto, tu clave pública no está en ~/.ssh/authorized_keys en el servidor, los permisos de ~/.ssh en el servidor son demasiado abiertos o tu cliente ofrece otra clave distinta de la que añadiste. Ejecuta ssh -v para ver qué claves se prueban y revisa el log SSH del servidor para conocer el motivo exacto.</p><p>Esta lista repasa todas las causas en el orden en que conviene comprobarlas, con los comandos para verificar y corregir cada una: usuarios por defecto de los grandes proveedores de nube, authorized_keys y permisos, IdentityFile e IdentitiesOnly, cómo leer la salida de ssh -v, los ajustes de sshd_config y la antigua firma ssh-rsa que rechazan las versiones nuevas de OpenSSH.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/serverline/">Serverline: Cliente SSH y SFTP</a><p>Terminal, tmux y widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#lista-rapida">Lista rápida</a></li><li><a href="#que-significa-el-mensaje">Qué significa el mensaje</a></li><li><a href="#1-usa-el-nombre-de-usuario-correcto">1. Usa el nombre de usuario correcto</a></li><li><a href="#2-pon-la-clave-publica-en-authorized-keys">2. Pon la clave pública en authorized_keys</a></li><li><a href="#3-corrige-los-permisos">3. Corrige los permisos</a></li><li><a href="#4-asegurate-de-que-se-ofrece-la-clave-correcta">4. Asegúrate de que se ofrece la clave correcta</a></li><li><a href="#5-depura-con-ssh-v-las-lineas-que-importan">5. Depura con ssh -v: las líneas que importan</a></li><li><a href="#6-revisa-el-lado-del-servidor-logs-y-sshd-config">6. Revisa el lado del servidor: logs y sshd_config</a></li><li><a href="#ajustes-de-sshd-config-que-bloquean-el-acceso-con-clave">Ajustes de sshd_config que bloquean el acceso con clave</a></li><li><a href="#claves-rsa-y-el-cambio-de-ssh-rsa-sha-1">Claves RSA y el cambio de ssh-rsa (SHA-1)</a></li><li><a href="#permission-denied-publickey-en-iphone-y-ipad">Permission denied (publickey) en iPhone y iPad</a></li></ol></details>
+    <section id="lista-rapida"><h2>Lista rápida</h2><div class="table-wrap"><table><thead><tr><th>Causa</th><th>Cómo comprobarlo</th><th>Solución</th></tr></thead><tbody><tr><td>Nombre de usuario incorrecto</td><td>Documentación del proveedor, tipo de imagen de nube</td><td><code>ssh ubuntu@host</code>, <code>ssh ec2-user@host</code>, ...</td></tr><tr><td>La clave pública no está en el servidor</td><td><code>cat ~/.ssh/authorized_keys</code> en el servidor</td><td><code>ssh-copy-id</code> o añadir la línea a mano</td></tr><tr><td>Permisos demasiado abiertos</td><td><code>ls -ld ~ ~/.ssh ~/.ssh/authorized_keys</code></td><td><code>chmod 700 ~/.ssh</code>, <code>chmod 600 ~/.ssh/authorized_keys</code></td></tr><tr><td>Se ofrece la clave equivocada</td><td>Líneas <code>Offering public key</code> en <code>ssh -v</code></td><td><code>ssh -i clave -o IdentitiesOnly=yes</code></td></tr><tr><td>Clave privada ignorada</td><td>Aviso <code>UNPROTECTED PRIVATE KEY FILE</code></td><td><code>chmod 600</code> en la clave privada</td></tr><tr><td>El servidor rechaza el acceso con clave</td><td><code>sudo sshd -T</code>, log SSH del servidor</td><td><code>PubkeyAuthentication yes</code>, revisa <code>AllowUsers</code></td></tr><tr><td>Firma ssh-rsa antigua</td><td><code>no mutual signature algorithm</code> en <code>ssh -v</code></td><td>Pásate a una clave Ed25519</td></tr></tbody></table></div></section><section id="que-significa-el-mensaje"><h2>Qué significa el mensaje</h2><p>El texto entre paréntesis indica los métodos de inicio de sesión que el servidor aún permite. (publickey) significa que solo se puede entrar con clave: el acceso con contraseña está desactivado con PasswordAuthentication no, que es lo predeterminado en la mayoría de las imágenes de nube. Así que escribir la contraseña correcta no sirve de nada, y el problema siempre está en las claves, el nombre de usuario o la configuración del servidor. Si ves (publickey,password), el servidor también aceptaría una contraseña.</p></section><section id="1-usa-el-nombre-de-usuario-correcto"><h2>1. Usa el nombre de usuario correcto</h2><p>Una clave se acepta por usuario. Si inicias sesión como root pero tu clave está en el authorized_keys de ubuntu, obtienes Permission denied. Las imágenes de nube vienen con un usuario por defecto fijo:</p><pre><code>ssh ubuntu@203.0.113.10
+ssh -i ~/.ssh/aws-key.pem ec2-user@ec2-203-0-113-10.compute-1.amazonaws.com</code></pre><div class="table-wrap"><table><thead><tr><th>Servidor</th><th>Usuario por defecto</th></tr></thead><tbody><tr><td>AWS Amazon Linux, RHEL, SUSE</td><td><code>ec2-user</code></td></tr><tr><td>AWS Ubuntu</td><td><code>ubuntu</code></td></tr><tr><td>AWS Debian</td><td><code>admin</code></td></tr><tr><td>Imágenes Ubuntu en otras nubes, p. ej. Oracle Cloud</td><td><code>ubuntu</code></td></tr><tr><td>Oracle Cloud Oracle Linux</td><td><code>opc</code></td></tr><tr><td>Azure</td><td>El usuario administrador que elegiste al crear la VM</td></tr><tr><td>Google Cloud</td><td>El nombre de usuario asociado a tu clave SSH en la consola</td></tr><tr><td>DigitalOcean, Hetzner, la mayoría de los proveedores de VPS</td><td><code>root</code></td></tr><tr><td>Raspberry Pi OS</td><td>El usuario que definiste en Raspberry Pi Imager (ya no existe el usuario pi por defecto)</td></tr></tbody></table></div></section><section id="2-pon-la-clave-publica-en-authorized-keys"><h2>2. Pon la clave pública en authorized_keys</h2><p>El servidor solo conoce las claves que aparecen en ~/.ssh/authorized_keys del usuario de destino, una por línea. Si aún tienes otra forma de entrar (contraseña, consola, otra clave), ssh-copy-id lo hace todo por ti, permisos incluidos. Si no, añade la línea a mano.</p><p>Copia la línea completa de la clave pública (empieza por ssh-ed25519, ecdsa-sha2-nistp256 o ssh-rsa) como una sola línea. Los saltos de línea que aparecen al copiar desde una ventana estrecha o una app de chat rompen la clave sin dar ningún error.</p><pre><code># desde tu ordenador, si aún puedes entrar de otra forma
+ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10
+
+# a mano en el servidor (por la consola web)
+mkdir -p ~/.ssh
+echo &#x27;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... ana@portatil&#x27; &gt;&gt; ~/.ssh/authorized_keys
+
+# compara huellas: clave local frente a claves del servidor
+ssh-keygen -lf ~/.ssh/id_ed25519.pub       # en tu ordenador
+ssh-keygen -lf ~/.ssh/authorized_keys      # en el servidor, una línea por clave</code></pre></section><section id="3-corrige-los-permisos"><h2>3. Corrige los permisos</h2><p>sshd ignora authorized_keys si otros usuarios podrían modificarlo (StrictModes, activado por defecto). Eso vale para el archivo, la carpeta ~/.ssh y el propio directorio personal. El log del servidor dice entonces Authentication refused: bad ownership or modes, mientras que el cliente solo muestra Permission denied.</p><p>En el lado del cliente, ssh rechaza una clave privada que otros pueden leer y muestra WARNING: UNPROTECTED PRIVATE KEY FILE! con Permissions 0644 ... are too open. La clave se salta y, si era la única, el inicio de sesión falla.</p><pre><code># en el servidor, con el usuario con el que inicias sesión
+chmod go-w ~
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+chown -R &quot;$USER&quot;:&quot;$USER&quot; ~/.ssh
+
+# RHEL, Fedora, Rocky, Alma: restaura también las etiquetas de SELinux
+restorecon -Rv ~/.ssh
+
+# en tu propio ordenador: la clave privada solo debe poder leerla tú
+chmod 600 ~/.ssh/id_ed25519</code></pre><div class="table-wrap"><table><thead><tr><th>Ruta</th><th>Permisos</th><th>Propietario</th></tr></thead><tbody><tr><td>Directorio personal <code>~</code></td><td>sin escritura para el grupo ni para otros (p. ej. <code>755</code> o <code>750</code>)</td><td>el usuario</td></tr><tr><td><code>~/.ssh</code></td><td><code>700</code></td><td>el usuario</td></tr><tr><td><code>~/.ssh/authorized_keys</code></td><td><code>600</code></td><td>el usuario</td></tr><tr><td>Clave privada en el cliente</td><td><code>600</code> (o <code>400</code>)</td><td>tú</td></tr></tbody></table></div></section><a class="guide-feature" href="/es/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Hazlo con Serverline</b><small>Terminal, tmux y widgets</small><em>Más información →</em></span></a><section id="4-asegurate-de-que-se-ofrece-la-clave-correcta"><h2>4. Asegúrate de que se ofrece la clave correcta</h2><p>Sin opciones, ssh prueba las claves cargadas en tu agente SSH y los archivos por defecto (~/.ssh/id_ed25519, id_ecdsa, id_rsa y otros). Si tu clave tiene otro nombre, como aws-key.pem o github_deploy, ssh no la prueba salvo que la indiques con -i o IdentityFile.</p><p>Con muchas claves en el agente, el servidor puede cortarte antes de que llegue la buena: tras MaxAuthTries intentos (6 por defecto) se desconecta con Too many authentication failures. IdentitiesOnly yes hace que ssh ofrezca solo la clave que configuraste.</p><pre><code># una sola vez
+ssh -i ~/.ssh/aws-key.pem -o IdentitiesOnly=yes ec2-user@203.0.113.10
+
+# de forma permanente, en ~/.ssh/config
+Host myserver
+    HostName 203.0.113.10
+    User deploy
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+
+# ¿qué claves tiene el agente?
+ssh-add -l</code></pre><ul><li>Nuestra guía del <a href="/es/guias/archivo-config-ssh/">archivo ~/.ssh/config</a> explica en detalle Host, User, IdentityFile y las demás opciones.</li></ul></section><section id="5-depura-con-ssh-v-las-lineas-que-importan"><h2>5. Depura con ssh -v: las líneas que importan</h2><p>ssh -v muestra cada paso del inicio de sesión. No hace falta leerlo todo. Busca estas líneas cerca del final:</p><pre><code>$ ssh -v deploy@203.0.113.10
+...
+debug1: Authentications that can continue: publickey
+debug1: Next authentication method: publickey
+debug1: Will attempt key: /home/ana/.ssh/id_ed25519 ED25519 SHA256:4mQ...  agent
+debug1: Will attempt key: /home/ana/.ssh/id_rsa
+debug1: Offering public key: /home/ana/.ssh/id_ed25519 ED25519 SHA256:4mQ... agent
+debug1: Authentications that can continue: publickey
+debug1: Trying private key: /home/ana/.ssh/id_rsa
+debug1: No more authentication methods to try.
+deploy@203.0.113.10: Permission denied (publickey).</code></pre><ul><li>Usa -vvv para ver aún más detalle. Compara la huella SHA256 de la línea Offering con ssh-keygen -lf ~/.ssh/authorized_keys en el servidor: si no está en la lista, la clave simplemente no está allí.</li></ul><div class="table-wrap"><table><thead><tr><th>Línea</th><th>Significado</th></tr></thead><tbody><tr><td><code>Will attempt key: ...</code></td><td>Las claves que ssh va a probar, en este orden</td></tr><tr><td><code>Offering public key: ...</code></td><td>Esta clave se ha enviado al servidor</td></tr><tr><td><code>Authentications that can continue: publickey</code> justo después de ofrecer una</td><td>El servidor no ha aceptado esa clave para este usuario</td></tr><tr><td><code>Server accepts key: ...</code></td><td>La clave está bien. Si el inicio de sesión sigue fallando, el problema es la clave privada o su frase de contraseña</td></tr><tr><td><code>Trying private key: ...</code> / <code>no such identity</code></td><td>ssh ha buscado un archivo de clave por defecto que no existe</td></tr><tr><td><code>send_pubkey_test: no mutual signature algorithm</code></td><td>Clave RSA con un algoritmo de firma que el otro lado no acepta (ver más abajo)</td></tr><tr><td><code>No more authentication methods to try.</code></td><td>Se han rechazado todas las claves y el inicio de sesión ha fallado</td></tr></tbody></table></div></section><section id="6-revisa-el-lado-del-servidor-logs-y-sshd-config"><h2>6. Revisa el lado del servidor: logs y sshd_config</h2><p>El cliente nunca se entera de por qué se rechazó una clave. El log del servidor lo dice claramente, por ejemplo Authentication refused: bad ownership or modes for directory /home/deploy, o Invalid user admin from 198.51.100.7 cuando el usuario no existe. Si puedes llegar al servidor por una consola, mira ahí primero:</p><pre><code># Debian, Ubuntu
+sudo journalctl -u ssh -n 50 --no-pager
+sudo tail -n 50 /var/log/auth.log
+
+# Fedora, RHEL, Rocky, Alma
+sudo journalctl -u sshd -n 50 --no-pager
+sudo tail -n 50 /var/log/secure</code></pre></section><section id="ajustes-de-sshd-config-que-bloquean-el-acceso-con-clave"><h2>Ajustes de sshd_config que bloquean el acceso con clave</h2><p>Los valores por defecto permiten el acceso con clave, así que un problema aquí significa que alguien ha cambiado algo. Lee los valores efectivos con sshd -T, porque las distribuciones modernas añaden archivos en /etc/ssh/sshd_config.d/ y, en la mayoría de las opciones, gana el primer valor que lee sshd.</p><pre><code># ajustes efectivos, tras aplicar todos los Include
+sudo sshd -T | grep -iE &#x27;pubkeyauthentication|authorizedkeysfile|permitrootlogin|passwordauthentication|allowusers|allowgroups|pubkeyacceptedalgorithms&#x27;
+
+# busca errores en la configuración antes de reiniciar
+sudo sshd -t
+
+# Debian, Ubuntu
+sudo systemctl restart ssh
+# Fedora, RHEL y la mayoría de las demás
+sudo systemctl restart sshd</code></pre><div class="table-wrap"><table><thead><tr><th>Ajuste</th><th>Por defecto</th><th>Problema si</th></tr></thead><tbody><tr><td><code>PubkeyAuthentication</code></td><td><code>yes</code></td><td>está en <code>no</code></td></tr><tr><td><code>AuthorizedKeysFile</code></td><td><code>.ssh/authorized_keys .ssh/authorized_keys2</code></td><td>apunta a otra ruta distinta de donde está tu clave</td></tr><tr><td><code>PermitRootLogin</code></td><td><code>prohibit-password</code></td><td><code>no</code> e inicias sesión como root</td></tr><tr><td><code>AllowUsers</code> / <code>AllowGroups</code></td><td>sin definir</td><td>está definido y tu usuario no aparece</td></tr><tr><td><code>PubkeyAcceptedAlgorithms</code></td><td>algoritmos modernos, sin <code>ssh-rsa</code></td><td>tu cliente solo sabe firmar con ssh-rsa (SHA-1)</td></tr></tbody></table></div></section><section id="claves-rsa-y-el-cambio-de-ssh-rsa-sha-1"><h2>Claves RSA y el cambio de ssh-rsa (SHA-1)</h2><p>Desde OpenSSH 8.8 (2021), el algoritmo de firma ssh-rsa, que usa SHA-1, está desactivado por defecto. Las claves RSA siguen funcionando: los clientes y servidores modernos firman con rsa-sha2-256 o rsa-sha2-512. Los problemas aparecen cuando uno de los dos lados es antiguo. Un cliente nuevo hablando con un servidor o dispositivo muy antiguo muestra send_pubkey_test: no mutual signature algorithm en ssh -v. Un cliente o una librería antiguos hablando con un servidor nuevo fallan, y el log del servidor indica que ssh-rsa no está en PubkeyAcceptedAlgorithms.</p><p>La solución limpia es una clave Ed25519 nueva, que admiten todas las versiones de OpenSSH de la última década. Reactivar ssh-rsa con PubkeyAcceptedAlgorithms +ssh-rsa para un único host sirve como parche, pero recupera las débiles firmas SHA-1.</p><pre><code>ssh-keygen -t ed25519 -C &quot;ana@portatil&quot;
+ssh-copy-id -i ~/.ssh/id_ed25519.pub deploy@203.0.113.10
+
+# parche solo para un host antiguo, en ~/.ssh/config
+Host old-nas
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa</code></pre></section><section id="permission-denied-publickey-en-iphone-y-ipad"><h2>Permission denied (publickey) en iPhone y iPad</h2><p>En las apps SSH de iOS las causas son las mismas, más una: una clave que creas en la app es nueva, así que su clave pública tiene que añadirse al authorized_keys del servidor antes del primer inicio de sesión, igual que una clave de otro ordenador. Copia la clave pública desde la app, añádela en el servidor y conéctate con el nombre de usuario correcto.</p><p><a class="app-mention" href="/es/serverline/">Serverline</a>: Cliente SSH y SFTP puede generar o importar claves Ed25519, ECDSA y RSA, y puede guardar claves en el Secure Enclave para que nunca salgan del dispositivo. Solo usa algoritmos modernos sin SHA-1, así que un servidor muy antiguo que solo ofrece ssh-rsa necesita una actualización o un tipo de clave más nuevo. Nuestra guía para <a href="/es/guias/clave-ssh-iphone/">crear una clave SSH en el iPhone</a> explica paso a paso cómo añadir la clave a un servidor.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/serverline/">Serverline: Cliente SSH y SFTP</a></h2>
+        <p>Tus servidores en el bolsillo: un terminal de verdad, tmux que aguanta los cortes, editor SFTP, widgets de CPU, RAM y disco y alertas cuando algo se cae.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/serverline/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cómo soluciono «Permission denied (publickey)»?</summary><p>Comprueba el nombre de usuario, asegúrate de que tu clave pública está en ~/.ssh/authorized_keys de ese usuario, pon ~/.ssh a 700 y authorized_keys a 600, y haz que ssh ofrezca la clave correcta con -i e IdentitiesOnly=yes. ssh -v y el log SSH del servidor te dicen cuál de estas es la causa.</p></details><details><summary>¿Por qué sale «Permission denied (publickey)» si la clave está en authorized_keys?</summary><p>Normalmente por los permisos: si otros pueden escribir en el directorio personal, en ~/.ssh o en authorized_keys, sshd ignora el archivo. Otras causas son una clave partida en dos líneas, el usuario equivocado, que se ofrezca otra clave o que AuthorizedKeysFile apunte a otro sitio.</p></details><details><summary>¿Cómo veo qué clave está usando ssh?</summary><p>Ejecuta ssh -v usuario@host y busca las líneas Offering public key. Muestran el archivo y la huella SHA256 de cada clave enviada. ssh-add -l lista las claves de tu agente.</p></details><details><summary>¿Cuál es el usuario SSH por defecto en AWS EC2?</summary><p>ec2-user en Amazon Linux, RHEL y SUSE, ubuntu en Ubuntu y admin en Debian. Usa la clave .pem del par de claves que elegiste al lanzar la instancia, con chmod 400 o 600 en el archivo.</p></details><details><summary>¿Puedo entrar con contraseña en su lugar?</summary><p>Solo si el servidor lo permite. (publickey) en el mensaje significa que PasswordAuthentication está desactivado. Se puede volver a activar en sshd_config, pero reduce la seguridad. Es mejor añadir tu clave por la consola web del proveedor.</p></details><details><summary>¿OpenSSH sigue admitiendo claves RSA?</summary><p>Sí. Desde OpenSSH 8.8 solo está desactivada por defecto la antigua firma ssh-rsa con SHA-1. Las claves RSA siguen funcionando con rsa-sha2-256 y rsa-sha2-512. Los servidores o clientes muy antiguos que solo conocen ssh-rsa fallan, y pasarse a Ed25519 lo resuelve.</p></details><details><summary>¿Qué significa «Too many authentication failures»?</summary><p>Tu agente ha ofrecido más claves de las que permite MaxAuthTries en el servidor (6 por defecto) antes de llegar a la correcta. Usa -o IdentitiesOnly=yes con -i, o IdentitiesOnly yes en ~/.ssh/config, para que solo se ofrezca la clave prevista.</p></details><details><summary>¿Dónde está el log de SSH en el servidor?</summary><p>En Debian y Ubuntu, usa journalctl -u ssh o /var/log/auth.log. En Fedora, RHEL, Rocky y Alma, journalctl -u sshd o /var/log/secure. El log indica el motivo, por ejemplo bad ownership or modes.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/es/serverline/">Serverline</a>
+    <p>Terminal, tmux y widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/ssh-connection-refused-puerto-22/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH «Connection refused» y «Connection timed out»: cómo solucionarlos</h3>
+  <p>Soluciona «ssh: connect to host port 22: Connection refused» y «Connection timed out»: sshd parado, puerto erróneo, ufw, firewall en la nube, fail2ban.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/clave-ssh-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Clave SSH en iPhone y iPad: créala, añádela a tu servidor y olvídate de las contraseñas</h3>
+  <p>Genera una clave SSH en iPhone o iPad (Ed25519 o Secure Enclave), añádela a authorized_keys con los permisos correctos y desactiva el acceso con contraseña.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/archivo-config-ssh/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>El archivo de configuración SSH explicado: ~/.ssh/config con ejemplos</h3>
+  <p>Cómo funciona ~/.ssh/config: Host, HostName, User, Port, IdentityFile, ProxyJump y comodines, con ejemplos para copiar, un archivo completo y errores comunes.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ssh-clave-host-cambiada/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSH «REMOTE HOST IDENTIFICATION HAS CHANGED»: qué significa y cómo solucionarlo</h3>
+  <p>Soluciona «WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!» y «Host key verification failed»: comprueba la nueva huella y ejecuta ssh-keygen -R host.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Escribir y programar</h3><ul><li><a href="/es/code-editor/">Code Editor</a></li><li><a href="/es/python-editor/">Pylet</a></li><li><a href="/es/dbeditor/">DB Editor</a></li><li><a href="/es/serverline/">Serverline</a></li><li><a href="/es/latex-editor/">Texlet</a></li><li><a href="/es/markdown-editor/">Markdown Editor y Visor</a></li><li><a href="/es/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jugar y aprender</h3><ul><li><a href="https://yarnspace.app/es/">YarnSpace</a></li><li><a href="/es/cardfox/">Cardfox</a></li><li><a href="/es/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Dinero y negocios</h3><ul><li><a href="/es/adnumbers/">AdNumbers</a></li><li><a href="/es/connect-insights/">Connect Insights</a></li><li><a href="/es/ranktutor/">RankTutor</a></li><li><a href="/es/netora/">Netora</a></li><li><a href="/es/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Salud y fitness</h3><ul><li><a href="/es/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculadoras para el día a día</h3><ul><li><a href="/es/finance-tracker/">Finance Tracker</a></li><li><a href="/es/gas-cost-calculator/">Coste Gasolina y Consumo</a></li><li><a href="/es/mwst-rechner/">Calculadora IVA</a></li><li><a href="/es/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/es/guias/">Guías</a></li><li><a href="/es/#contact">Contacto</a></li><li><a href="/imprint/">Aviso legal</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibliografía en LaTeX: biblatex, biber y BibTeX</title>
+<meta name="description" content="Cómo hacer la bibliografía en LaTeX: biblatex con biber o BibTeX, entradas .bib, comandos para citar, estilos como authoryear y numeric, y errores típicos.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/bibliografia-latex/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/latex-bibliography/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/latex-literaturverzeichnis/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/bibliografia-latex/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/bibliographie-latex/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/latex-bibliography/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/latex-bibliography/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Bibliografía en LaTeX: biblatex, biber y BibTeX">
+<meta property="og:description" content="Cómo hacer la bibliografía en LaTeX: biblatex con biber o BibTeX, entradas .bib, comandos para citar, estilos como authoryear y numeric, y errores típicos.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/bibliografia-latex/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-latex-bibliography.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=1621591035">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cómo hacer una bibliografía en LaTeX", "description": "Cómo hacer la bibliografía en LaTeX: biblatex con biber o BibTeX, entradas .bib, comandos para citar, estilos como authoryear y numeric, y errores típicos.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/es/guias/bibliografia-latex/", "image": "https://jlauapps.com/assets/apps/latex-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Texlet", "url": "https://jlauapps.com/es/latex-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Cómo hacer una bibliografía en LaTeX", "item": "https://jlauapps.com/es/guias/bibliografia-latex/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se hace una bibliografía en LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Pon tus fuentes en un archivo .bib, añade \\usepackage{biblatex} y \\addbibresource{references.bib} al preámbulo, cita con \\cite o \\parencite y escribe \\printbibliography donde deba aparecer la lista. Después compila con LaTeX, biber y LaTeX."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre biblatex, biber y BibTeX?", "acceptedAnswer": {"@type": "Answer", "text": "biblatex es el paquete de LaTeX que da formato a las citas y a la bibliografía. biber es el programa que lee el archivo .bib para biblatex. BibTeX es el programa más antiguo, con sus propios archivos de estilo .bst, y se usa sin biblatex."}}, {"@type": "Question", "name": "¿Por qué no aparece mi bibliografía en LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente porque no se ejecutó biber o bibtex, o se ejecutó el que no era. Compila con LaTeX, luego biber (para biblatex) o bibtex (para \\bibliography) y después LaTeX dos veces. La lista también sale vacía si no citas nada; \\nocite{*} muestra todas las entradas."}}, {"@type": "Question", "name": "¿Cómo cito un número de página en LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Ponlo entre corchetes: \\parencite[45]{clave} da (Autor 2020, p. 45) en el estilo authoryear. \\parencite[véase][45]{clave} añade además un prefijo."}}, {"@type": "Question", "name": "¿Cómo cito una página web en LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Usa una entrada @online con title, url y urldate (la fecha de consulta), y author u organization si los conoces. Con el BibTeX clásico, usa @misc con howpublished = {\\url{…}} y carga el paquete url."}}, {"@type": "Question", "name": "¿Cómo añado la bibliografía al índice?", "acceptedAnswer": {"@type": "Answer", "text": "Con biblatex, escribe \\printbibliography[heading=bibintoc]. Con el BibTeX clásico, lo hace el paquete tocbibind."}}, {"@type": "Question", "name": "¿Cómo uso el estilo APA en LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Carga biblatex con style=apa, que viene del paquete biblatex-apa, y usa biber. Para un documento en español, carga también babel con la opción spanish y csquotes."}}, {"@type": "Question", "name": "¿Puedo usar Zotero con LaTeX?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Exporta tu biblioteca o una colección como archivo .bib. El complemento Better BibTeX mantiene estables las claves y puede actualizar el archivo automáticamente."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#f43f6b">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/latex-bibliography/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/latex-literaturverzeichnis/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/bibliografia-latex/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/bibliographie-latex/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/latex-bibliography/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Texlet</p>
+    <h1>Cómo hacer una bibliografía en LaTeX</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">Actualizado: diciembre 2026</time></p>
+    <div class="guide-intro"><p>Para hacer una bibliografía en LaTeX, guarda tus fuentes en un archivo .bib, carga biblatex con \usepackage[style=authoryear]{biblatex} y \addbibresource{references.bib}, cita con \parencite{clave} e imprime la lista con \printbibliography. Después compila con LaTeX, biber y otra vez LaTeX: sin el paso de biber, las citas se quedan vacías.</p><p>Ese paso extra es el origen de la mayoría de los problemas. En esta página tienes un ejemplo que funciona, la diferencia entre biblatex y el BibTeX clásico, cómo escribir entradas .bib, los comandos de cita y estilos que puedes elegir y qué significan los mensajes de error más habituales.</p><p>biblatex y biber vienen incluidos en TeX Live, MiKTeX y Overleaf. Overleaf y latexmk ejecutan biber automáticamente; en otros editores puede que tengas que elegirlo como herramienta de bibliografía.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/latex-editor/">Texlet: Editor de LaTeX</a><p>Fórmulas, ecuaciones y mates</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#respuesta-rapida-un-ejemplo-que-funciona">Respuesta rápida: un ejemplo que funciona</a></li><li><a href="#el-archivo-bib-del-ejemplo">El archivo .bib del ejemplo</a></li><li><a href="#compilar-latex-biber-latex">Compilar: LaTeX, biber, LaTeX</a></li><li><a href="#biblatex-con-biber-o-el-bibtex-clasico">¿biblatex con biber o el BibTeX clásico?</a></li><li><a href="#tipos-de-entrada-y-campos">Tipos de entrada y campos</a></li><li><a href="#comandos-para-citar">Comandos para citar</a></li><li><a href="#estilos-de-cita-authoryear-numeric-y-mas">Estilos de cita: authoryear, numeric y más</a></li><li><a href="#personalizar-el-titulo-de-la-bibliografia">Personalizar el título de la bibliografía</a></li><li><a href="#bibtex-clasico-con-natbib">BibTeX clásico con natbib</a></li><li><a href="#errores-habituales-y-como-solucionarlos">Errores habituales y cómo solucionarlos</a></li><li><a href="#reunir-fuentes-y-escribir-en-cualquier-sitio">Reunir fuentes y escribir en cualquier sitio</a></li></ol></details>
+    <section id="respuesta-rapida-un-ejemplo-que-funciona"><h2>Respuesta rápida: un ejemplo que funciona</h2><p>Guarda los dos archivos en la misma carpeta. La clave que va tras la llave de apertura de cada entrada, aquí knuth1984, es lo que citas en el texto. \parencite pone la cita entre paréntesis y \textcite convierte al autor en parte de la frase.</p><pre><code>% main.tex
+\documentclass{article}
+\usepackage[style=authoryear,backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\begin{document}
+
+\TeX{} cambió la composición tipográfica para siempre \parencite{knuth1984}.
+\textcite{lamport1994} describe \LaTeX.
+
+\printbibliography
+
+\end{document}</code></pre></section><section id="el-archivo-bib-del-ejemplo"><h2>El archivo .bib del ejemplo</h2><p>Un archivo .bib es texto plano con una entrada por fuente. Varios autores se unen con and y cada uno se escribe como Apellido, Nombre. Las llaves alrededor de {\TeX} evitan que el estilo cambie sus mayúsculas.</p><pre><code>% references.bib
+@book{knuth1984,
+  author    = {Knuth, Donald E.},
+  title     = {The {\TeX}book},
+  publisher = {Addison-Wesley},
+  location  = {Reading, MA},
+  date      = {1984}
+}
+
+@book{lamport1994,
+  author    = {Lamport, Leslie},
+  title     = {{\LaTeX}: A Document Preparation System},
+  edition   = {2},
+  publisher = {Addison-Wesley},
+  location  = {Reading, MA},
+  date      = {1994}
+}</code></pre></section><section id="compilar-latex-biber-latex"><h2>Compilar: LaTeX, biber, LaTeX</h2><p>Primero LaTeX anota qué fuentes citas, luego biber las busca en el archivo .bib y las ordena, y las siguientes pasadas de LaTeX meten el resultado en el documento. Cada vez que añades una cita nueva, hay que volver a ejecutar biber.</p><p class="callout note"><strong>Consejo</strong>latexmk detecta biber y lo ejecuta todo en el orden correcto. En TeXstudio, configura biber como herramienta de bibliografía predeterminada en las opciones de compilación; si no, llama a bibtex y las citas quedan sin definir.</p><pre><code>pdflatex main
+biber main
+pdflatex main
+pdflatex main
+
+# o deja que latexmk averigüe los pasos
+latexmk -pdf main</code></pre></section><section id="biblatex-con-biber-o-el-bibtex-clasico"><h2>¿biblatex con biber o el BibTeX clásico?</h2><p>Para un documento nuevo, biblatex con biber es la opción más cómoda: cambias el estilo de cita con una sola opción, las tildes y la ñ funcionan en el .bib y tienes comandos para cualquier forma de citar. El BibTeX clásico sigue siendo habitual cuando una revista o una plantilla trae su propio archivo de estilo .bst. Los dos leen el mismo formato .bib, así que cambiar más adelante consiste sobre todo en modificar el preámbulo.</p><div class="table-wrap"><table><thead><tr><th></th><th>biblatex + biber</th><th>BibTeX</th></tr></thead><tbody><tr><td>Programa que se ejecuta tras LaTeX</td><td>biber</td><td>bibtex</td></tr><tr><td>Preámbulo</td><td><code>\usepackage{biblatex}</code>, <code>\addbibresource{file.bib}</code></td><td><code>\bibliographystyle{plain}</code> y <code>\bibliography{file}</code> al final</td></tr><tr><td>Cambiar el estilo</td><td>una opción como <code>style=authoryear</code>, escrita en LaTeX</td><td>un archivo .bst, difícil de modificar</td></tr><tr><td>Tildes, ñ y UTF-8 en el .bib</td><td>sí</td><td>limitado, usa {\&#x27;a}, {\~n} y similares</td></tr><tr><td>Comandos de cita</td><td><code>\parencite</code>, <code>\textcite</code>, <code>\footcite</code>, <code>\autocite</code></td><td><code>\cite</code>, con natbib <code>\citep</code>, <code>\citet</code></td></tr><tr><td>Varias bibliografías</td><td>integrado (por tipo, palabra clave, capítulo)</td><td>necesita paquetes adicionales</td></tr><tr><td>Uso típico</td><td>TFG, TFM, tesis, humanidades, la mayoría de documentos nuevos</td><td>plantillas de revistas que incluyen un archivo .bst</td></tr></tbody></table></div></section><section id="tipos-de-entrada-y-campos"><h2>Tipos de entrada y campos</h2><p>biblatex llama journaltitle al campo de la revista y location al lugar; los nombres de BibTeX journal y address se aceptan como alias. Escribe las fechas como date = {2020} o {2020-05-17}, los intervalos de páginas con dos guiones y la fecha de consulta de las páginas web en urldate.</p><pre><code>@article{smith2020,
+  author       = {Smith, Jane and Doe, John},
+  title        = {A Short Title},
+  journaltitle = {Journal of Examples},
+  volume       = {12},
+  number       = {3},
+  pages        = {45--67},
+  date         = {2020},
+  doi          = {10.1234/example.2020.003}
+}
+
+@incollection{miller2018,
+  author    = {Miller, Anna},
+  title     = {A Chapter in an Edited Book},
+  editor    = {Brown, Peter},
+  booktitle = {The Edited Book},
+  publisher = {Example Press},
+  location  = {London},
+  date      = {2018},
+  pages     = {101--120}
+}
+
+@online{ctan,
+  title   = {CTAN: Comprehensive TeX Archive Network},
+  url     = {https://ctan.org},
+  urldate = {2026-12-01}
+}
+
+@thesis{lee2023,
+  author      = {Lee, Sam},
+  title       = {Title of the Thesis},
+  type        = {mathesis},
+  institution = {Example University},
+  date        = {2023}
+}</code></pre><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Para</th><th>Campos importantes</th></tr></thead><tbody><tr><td><code>@article</code></td><td>artículo de revista</td><td>author, title, journaltitle, date, volume, pages</td></tr><tr><td><code>@book</code></td><td>libro</td><td>author, title, publisher, location, date</td></tr><tr><td><code>@incollection</code></td><td>capítulo de una obra colectiva</td><td>author, title, editor, booktitle, publisher, date, pages</td></tr><tr><td><code>@inproceedings</code></td><td>ponencia de congreso</td><td>author, title, booktitle, date</td></tr><tr><td><code>@online</code></td><td>página web</td><td>title, url, urldate, author u organization</td></tr><tr><td><code>@thesis</code></td><td>tesis o trabajo final (con <code>type = {phdthesis}</code> o <code>{mathesis}</code>)</td><td>author, title, type, institution, date</td></tr><tr><td><code>@report</code></td><td>informe, documento de trabajo</td><td>author, title, type, institution, date</td></tr><tr><td><code>@misc</code></td><td>cualquier otra cosa</td><td>tantos campos como tenga sentido</td></tr></tbody></table></div></section><a class="guide-feature" href="/es/latex-editor/" style="--accent:#f43f6b"><span class="gf-phone"><picture><source srcset="/assets/apps/latex-editor/card-es-home.webp" type="image/webp"><img src="/assets/apps/latex-editor/card-es-home.jpg" alt="Texlet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Hazlo con Texlet</b><small>Fórmulas, ecuaciones y mates</small><em>Más información →</em></span></a><section id="comandos-para-citar"><h2>Comandos para citar</h2><p>Un argumento opcional tras el comando añade la página: \parencite[45]{clave} da «p. 45». Con dos argumentos opcionales, el primero es un prefijo como «véase» y el segundo la página. \autocite se adapta al estilo: paréntesis en authoryear, notas al pie en verbose.</p><pre><code>\cite{smith2020}            % cita simple
+\parencite{smith2020}       % entre paréntesis: (Smith and Doe 2020)
+\textcite{smith2020}        % en la frase: Smith and Doe (2020)
+\parencite[45]{smith2020}   % con página: (Smith and Doe 2020, p. 45)
+\parencite[véase][45]{smith2020} % prefijo y página
+\footcite{smith2020}        % en una nota al pie
+\autocite{smith2020}        % lo que prefiera el estilo
+\citeauthor{smith2020}, \citeyear{smith2020}
+\parencite{smith2020,miller2018} % varias fuentes
+\nocite{*}                  % todas las entradas del .bib, citadas o no</code></pre></section><section id="estilos-de-cita-authoryear-numeric-y-mas"><h2>Estilos de cita: authoryear, numeric y más</h2><p>La opción style define tanto el aspecto de las citas en el texto como la forma de ordenar y presentar la bibliografía. Normalmente tu departamento o la revista te dice cuál usar. apa e ieee vienen como paquetes aparte, biblatex-apa y biblatex-ieee, incluidos en TeX Live y MiKTeX.</p><div class="table-wrap"><table><thead><tr><th>Estilo</th><th>En el texto</th><th>Habitual en</th></tr></thead><tbody><tr><td><code>numeric</code></td><td>[1], [2] según el orden de la bibliografía</td><td>ciencias, ingenierías</td></tr><tr><td><code>numeric-comp</code></td><td><code>[1–3]</code> en lugar de <code>[1, 2, 3]</code></td><td>lo mismo, compacto</td></tr><tr><td><code>alphabetic</code></td><td>[Knu84]</td><td>matemáticas, informática</td></tr><tr><td><code>authoryear</code></td><td>(Knuth 1984)</td><td>ciencias sociales, economía, muchos TFG y tesis</td></tr><tr><td><code>authortitle</code></td><td>Knuth, The TeXbook</td><td>humanidades</td></tr><tr><td><code>verbose</code></td><td>referencia completa en la primera nota al pie, abreviada después</td><td>derecho, historia, humanidades con notas al pie</td></tr><tr><td><code>apa</code></td><td>APA 7.ª edición (paquete biblatex-apa)</td><td>psicología, educación</td></tr><tr><td><code>ieee</code></td><td>IEEE (paquete biblatex-ieee)</td><td>ingeniería eléctrica, informática</td></tr></tbody></table></div></section><section id="personalizar-el-titulo-de-la-bibliografia"><h2>Personalizar el título de la bibliografía</h2><p>El título predeterminado depende de la clase de documento y del idioma. title define el tuyo y heading=bibintoc añade además la bibliografía al índice. Opciones como maxcitenames=2 limitan cuántos autores aparecen antes de «et al.»</p><pre><code>% título en el índice, título propio
+\printbibliography[heading=bibintoc,title={Referencias}]
+
+% solo algunos tipos de entrada, p. ej. fuentes en línea aparte
+\printbibliography[type=online,title={Fuentes en línea}]
+\printbibliography[nottype=online,title={Bibliografía}]</code></pre></section><section id="bibtex-clasico-con-natbib"><h2>BibTeX clásico con natbib</h2><p>Sin biblatex, eliges un archivo de estilo con \bibliographystyle (plain, alpha, abbrv o unsrt, o plainnat con natbib) y nombras el archivo .bib sin extensión en \bibliography. natbib añade \citet para citas dentro de la frase y \citep para citas entre paréntesis. El programa que hay que ejecutar es bibtex en lugar de biber.</p><pre><code>% BibTeX clásico: sin el paquete biblatex
+\documentclass{article}
+\usepackage{natbib}        % opcional, añade \citet y \citep
+
+\begin{document}
+\citet{knuth1984} muestra ... \citep{lamport1994}.
+
+\bibliographystyle{plainnat}
+\bibliography{references}  % sin .bib
+\end{document}
+
+% compilar: pdflatex, bibtex, pdflatex, pdflatex</code></pre></section><section id="errores-habituales-y-como-solucionarlos"><h2>Errores habituales y cómo solucionarlos</h2><div class="table-wrap"><table><thead><tr><th>Error o síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Citation &#x27;x&#x27; undefined, el texto muestra la clave en negrita</td><td>no se ejecutó biber o bibtex, o la clave está mal escrita</td><td>ejecuta biber y otra vez LaTeX; compara la clave con el .bib</td></tr><tr><td>Please (re)run Biber on the file</td><td>las citas han cambiado desde la última ejecución de biber</td><td>ejecuta biber y luego LaTeX</td></tr><tr><td>Bibliografía vacía</td><td>no se cita nada o biber no se ejecutó</td><td>cita algo o añade <code>\nocite{*}</code> y ejecuta biber</td></tr><tr><td>I found no \citation commands (de bibtex)</td><td>se ejecutó bibtex en un documento que usa biblatex con biber</td><td>ejecuta biber en su lugar o configúralo como herramienta de bibliografía en tu editor</td></tr><tr><td>I couldn&#x27;t open database file (de bibtex)</td><td>nombre incorrecto en <code>\bibliography{…}</code></td><td>nombre sin .bib, archivo en la misma carpeta</td></tr><tr><td>Biber no encuentra el archivo .bib</td><td>nombre incorrecto en <code>\addbibresource</code></td><td>pon el nombre con .bib y revisa la carpeta</td></tr><tr><td>Un &amp; o un % en un título rompe la compilación</td><td>caracteres especiales en el .bib</td><td>escribe <code>\&amp;</code> y <code>\%</code></td></tr><tr><td>Las mayúsculas pasan a minúsculas (NASA → Nasa)</td><td>el estilo cambia las mayúsculas de los títulos</td><td>protégelas con llaves: <code>{NASA}</code></td></tr></tbody></table></div></section><section id="reunir-fuentes-y-escribir-en-cualquier-sitio"><h2>Reunir fuentes y escribir en cualquier sitio</h2><p>Los gestores de referencias como Zotero, JabRef o Citavi exportan archivos .bib, así que no tienes que escribir las entradas a mano. En Zotero, el complemento Better BibTeX mantiene estables las claves de cita y el archivo siempre actualizado.</p><p>Como los archivos .tex y .bib son texto plano, puedes redactar capítulos en cualquier parte. <a class="app-mention" href="/es/latex-editor/">Texlet</a> edita archivos .tex en el iPhone y el iPad y los abre desde iCloud Drive; para la bibliografía en sí necesitas biber, así que compila la versión final en un ordenador o en Overleaf, como se explica en <a href="/es/guias/latex-en-ipad/">LaTeX en el iPad y el iPhone</a>. Las figuras y las tablas siguen el mismo ciclo de compilación: consulta <a href="/es/guias/insertar-imagen-latex/">insertar imágenes</a> y <a href="/es/guias/tablas-latex/">tablas en LaTeX</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/latex-editor/">Texlet: Editor de LaTeX</a></h2>
+        <p>Escribe LaTeX y míralo compuesto al instante: vista previa en directo, bloques sobre el teclado, sin conexión. Con Texlet Pro: fórmulas como imagen, PDF y PNG.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/latex-editor/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cómo se hace una bibliografía en LaTeX?</summary><p>Pon tus fuentes en un archivo .bib, añade \usepackage{biblatex} y \addbibresource{references.bib} al preámbulo, cita con \cite o \parencite y escribe \printbibliography donde deba aparecer la lista. Después compila con LaTeX, biber y LaTeX.</p></details><details><summary>¿Qué diferencia hay entre biblatex, biber y BibTeX?</summary><p>biblatex es el paquete de LaTeX que da formato a las citas y a la bibliografía. biber es el programa que lee el archivo .bib para biblatex. BibTeX es el programa más antiguo, con sus propios archivos de estilo .bst, y se usa sin biblatex.</p></details><details><summary>¿Por qué no aparece mi bibliografía en LaTeX?</summary><p>Normalmente porque no se ejecutó biber o bibtex, o se ejecutó el que no era. Compila con LaTeX, luego biber (para biblatex) o bibtex (para \bibliography) y después LaTeX dos veces. La lista también sale vacía si no citas nada; \nocite{*} muestra todas las entradas.</p></details><details><summary>¿Cómo cito un número de página en LaTeX?</summary><p>Ponlo entre corchetes: \parencite[45]{clave} da (Autor 2020, p. 45) en el estilo authoryear. \parencite[véase][45]{clave} añade además un prefijo.</p></details><details><summary>¿Cómo cito una página web en LaTeX?</summary><p>Usa una entrada @online con title, url y urldate (la fecha de consulta), y author u organization si los conoces. Con el BibTeX clásico, usa @misc con howpublished = {\url{…}} y carga el paquete url.</p></details><details><summary>¿Cómo añado la bibliografía al índice?</summary><p>Con biblatex, escribe \printbibliography[heading=bibintoc]. Con el BibTeX clásico, lo hace el paquete tocbibind.</p></details><details><summary>¿Cómo uso el estilo APA en LaTeX?</summary><p>Carga biblatex con style=apa, que viene del paquete biblatex-apa, y usa biber. Para un documento en español, carga también babel con la opción spanish y csquotes.</p></details><details><summary>¿Puedo usar Zotero con LaTeX?</summary><p>Sí. Exporta tu biblioteca o una colección como archivo .bib. El complemento Better BibTeX mantiene estables las claves y puede actualizar el archivo automáticamente.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Texlet">
+    <img src="/assets/apps/latex-editor/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/es/latex-editor/">Texlet</a>
+    <p>Fórmulas, ecuaciones y mates</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/insertar-imagen-latex/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Cómo insertar una imagen en LaTeX</h3>
+  <p>Cómo insertar una imagen en LaTeX: graphicx e \includegraphics, tamaño y posición, pies de figura, imágenes lado a lado con subcaption y errores típicos.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/tablas-latex/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Cómo hacer una tabla en LaTeX</h3>
+  <p>Cómo hacer una tabla en LaTeX: tabular y tipos de columna, líneas con booktabs, celdas combinadas con multicolumn y multirow, ancho completo y errores.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/latex-en-ipad/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Cómo escribir LaTeX en el iPad y el iPhone</h3>
+  <p>Escribe LaTeX en el iPad y el iPhone con vista previa en directo, sin instalar TeX ni internet. Además: estructura básica, modo matemático, exportar y Overleaf.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/chuleta-simbolos-matematicos-latex/" style="--accent:#f43f6b">
+  <span class="genre"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Texlet</span>
+  <h3>Chuleta de matemáticas en LaTeX: fracciones, raíces, integrales, letras griegas</h3>
+  <p>Chuleta de símbolos matemáticos en LaTeX: fracciones, raíces, sumatorios, integrales, letras griegas, relaciones, flechas y paréntesis en tablas, con amsmath.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id1621591035" rel="noopener">
+  <img src="/assets/apps/latex-editor/icon.webp" alt="" width="40" height="40"><span><b>Texlet</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Escribir y programar</h3><ul><li><a href="/es/code-editor/">Code Editor</a></li><li><a href="/es/python-editor/">Pylet</a></li><li><a href="/es/dbeditor/">DB Editor</a></li><li><a href="/es/serverline/">Serverline</a></li><li><a href="/es/latex-editor/">Texlet</a></li><li><a href="/es/markdown-editor/">Markdown Editor y Visor</a></li><li><a href="/es/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jugar y aprender</h3><ul><li><a href="https://yarnspace.app/es/">YarnSpace</a></li><li><a href="/es/cardfox/">Cardfox</a></li><li><a href="/es/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Dinero y negocios</h3><ul><li><a href="/es/adnumbers/">AdNumbers</a></li><li><a href="/es/connect-insights/">Connect Insights</a></li><li><a href="/es/ranktutor/">RankTutor</a></li><li><a href="/es/netora/">Netora</a></li><li><a href="/es/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Salud y fitness</h3><ul><li><a href="/es/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculadoras para el día a día</h3><ul><li><a href="/es/finance-tracker/">Finance Tracker</a></li><li><a href="/es/gas-cost-calculator/">Coste Gasolina y Consumo</a></li><li><a href="/es/mwst-rechner/">Calculadora IVA</a></li><li><a href="/es/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/es/guias/">Guías</a></li><li><a href="/es/#contact">Contacto</a></li><li><a href="/imprint/">Aviso legal</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

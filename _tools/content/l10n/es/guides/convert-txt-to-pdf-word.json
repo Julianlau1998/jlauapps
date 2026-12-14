@@ -1,0 +1,144 @@
+{
+ "source": "convert-txt-to-pdf-word",
+ "app": "txt-editor",
+ "slug": "convertir-txt-a-pdf-word",
+ "title": "Convertir TXT a PDF o Word: iPhone, Mac y Windows",
+ "description": "Convierte un archivo .txt a PDF o Word gratis en iPhone, Mac y Windows: imprimir como PDF, Pages, TextEdit, Word y comandos para muchos archivos a la vez.",
+ "h1": "Cómo convertir un archivo .txt a PDF o Word",
+ "intro": "Para convertir un .txt en PDF o en un documento de Word no necesitas ninguna web de conversión. En el iPhone, abre el archivo, elige Imprimir en el menú de compartir y guarda la vista previa como PDF, o ábrelo en Pages y expórtalo como Word. En el Mac, TextEdit exporta a PDF y guarda en .docx. En Windows, imprime con «Microsoft Print to PDF» o abre el archivo en Word y usa Guardar como.\n\nAbajo tienes los pasos exactos para cada dispositivo, todos gratis, además de comandos de Terminal para convertir muchos archivos de golpe y consejos para que el resultado quede bien. Un archivo de texto no tiene formato, así que obtienes tu texto en una fuente por defecto: los saltos de línea y los espacios se mantienen; la negrita y los colores, sencillamente, no existen.",
+ "sections": [
+  {
+   "h2": "Todas las opciones de un vistazo",
+   "table": {
+    "head": [
+     "Dispositivo",
+     "A PDF",
+     "A Word (.docx)"
+    ],
+    "rows": [
+     [
+      "iPhone, iPad",
+      "Compartir › Imprimir y guardar la vista previa como PDF",
+      "Abrir en Pages › Exportar › Word"
+     ],
+     [
+      "Mac",
+      "TextEdit: Archivo › Exportar como PDF",
+      "TextEdit: Formato › Convertir a texto enriquecido y guardar como Word 2007"
+     ],
+     [
+      "Mac, Terminal",
+      "`cupsfilter notes.txt > notes.pdf`",
+      "`textutil -convert docx notes.txt`"
+     ],
+     [
+      "Windows",
+      "Bloc de notas: Imprimir › Microsoft Print to PDF",
+      "Word: abrir el .txt y Guardar como › Documento de Word"
+     ],
+     [
+      "Cualquier dispositivo con navegador",
+      "Google Docs: Archivo › Descargar › PDF",
+      "Google Docs: Archivo › Descargar › Microsoft Word"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "De TXT a PDF en el iPhone y el iPad",
+   "paragraphs": [
+    "Solo usas lo que iOS ya trae. Si escribes tus notas en Texta, ya son archivos .txt en la app Archivos, en «En mi iPhone › Texta txt Editor», así que puedes empezar ahí por el paso 1 o compartir la nota directamente desde Texta."
+   ],
+   "list": [
+    "Abre la app Archivos y toca el archivo .txt para verlo.",
+    "Toca el botón de compartir y elige Imprimir.",
+    "En las opciones de impresión, separa dos dedos sobre la vista previa de la página. Se abre como PDF.",
+    "Vuelve a tocar el botón de compartir y elige Guardar en Archivos, o envía el PDF directamente por Mail o Mensajes."
+   ]
+  },
+  {
+   "h2": "De TXT a PDF con un atajo",
+   "paragraphs": [
+    "Si conviertes archivos a menudo, un atajo te ahorra el rodeo de imprimir. En la app Atajos, crea un atajo nuevo, activa Mostrar en la hoja de compartir en sus detalles y añade las acciones Crear PDF y Guardar archivo. A partir de entonces, el atajo aparece en el menú de compartir de cualquier archivo de texto: compartes, tocas el atajo y eliges una carpeta."
+   ]
+  },
+  {
+   "h2": "De TXT a Word en el iPhone y el iPad",
+   "paragraphs": [
+    "Pages, el procesador de textos gratuito de Apple, abre archivos de texto plano. En la app Archivos, comparte el .txt y elige Pages, o abre Pages y busca el archivo. Después toca el botón Más (…) › Exportar › Word y elige dónde enviar o guardar el .docx. El mismo menú también exporta a PDF, y así controlas mejor la fuente y los márgenes que con la vía de imprimir.",
+    "Consejo: cambia la fuente y el tamaño en Pages antes de exportar. Un archivo de texto llega con la fuente por defecto, y un tamaño algo mayor o una fuente monoespaciada suele leerse mejor."
+   ]
+  },
+  {
+   "h2": "De TXT a PDF o Word en el Mac",
+   "paragraphs": [
+    "PDF: abre el archivo en TextEdit y elige Archivo › Exportar como PDF. Otra opción es Archivo › Imprimir y luego PDF › Guardar como PDF abajo a la izquierda del cuadro de impresión, que además te deja ajustar el tamaño del papel y los márgenes.",
+    "Word: en TextEdit, elige Formato › Convertir a texto enriquecido, luego Archivo › Guardar (o Duplicar y guardar) y elige Word 2007 (.docx) como formato. Pages también sirve: abre el .txt y luego Archivo › Exportar a › Word.",
+    "Terminal: textutil y cupsfilter vienen con macOS. Hemos probado los comandos de abajo. La opción -inputencoding UTF-8 asegura que las tildes, la ñ y otros acentos salgan bien."
+   ],
+   "code": "# un archivo a Word\ntextutil -inputencoding UTF-8 -convert docx notes.txt\n\n# todos los .txt de la carpeta a Word\ntextutil -inputencoding UTF-8 -convert docx *.txt\n\n# un archivo a PDF\ncupsfilter notes.txt > notes.pdf 2>/dev/null\n\n# todos los .txt a PDF\nfor f in *.txt; do cupsfilter \"$f\" > \"${f%.txt}.pdf\" 2>/dev/null; done"
+  },
+  {
+   "h2": "De TXT a PDF o Word en Windows",
+   "paragraphs": [
+    "PDF: abre el archivo en el Bloc de notas, elige Archivo › Imprimir y selecciona la impresora Microsoft Print to PDF. Windows te pregunta dónde guardar el PDF.",
+    "Word: en Word, elige Archivo › Abrir y selecciona el archivo .txt (si no aparece, cambia el filtro de tipo a Todos los archivos o Archivos de texto). Puede que Word te pregunte por la codificación; si el texto lleva tildes o eñes y la vista previa sale rara, elige Unicode (UTF-8). Después, Archivo › Guardar como › Documento de Word (.docx), o PDF en la misma lista.",
+    "Sin Word: LibreOffice Writer es gratis, abre archivos .txt y los guarda como .docx o los exporta a PDF."
+   ]
+  },
+  {
+   "h2": "Online y con Google Docs",
+   "paragraphs": [
+    "Google Docs funciona en cualquier dispositivo con navegador: sube el .txt a Google Drive, ábrelo con Google Docs y luego Archivo › Descargar › Microsoft Word (.docx) o Documento PDF.",
+    "Ojo: las webs de conversión online suben tu texto al servidor de otra persona. Para diarios, contraseñas, contratos o cualquier cosa privada, usa una de las opciones sin conexión de arriba."
+   ]
+  },
+  {
+   "h2": "Cómo conseguir que el resultado quede bien",
+   "list": [
+    "Arregla primero la codificación. Si en el archivo de texto la ñ aparece como Ã±, en el PDF también. La [guía de codificación](guide:fix-text-file-encoding) explica cómo repararlo.",
+    "Las tablas o columnas alineadas con espacios solo siguen alineadas con una fuente monoespaciada como Courier, Menlo o Consolas. Cambia la fuente en Pages, TextEdit o Word antes de exportar.",
+    "Las líneas largas sin saltos se cortan en el borde de la página. Para prosa no pasa nada, pero para logs o código ayuda una página apaisada o una fuente más pequeña.",
+    "Los tabuladores se convierten a las tabulaciones del programa de destino y pueden verse más anchos que en tu editor.",
+    "Los títulos, la negrita y las listas no existen en texto plano. Si quieres formato, escribe en Markdown y convierte eso: mira [Markdown a PDF en el iPhone](guide:markdown-to-pdf-iphone)."
+   ]
+  },
+  {
+   "h2": "Pandoc para texto con estilo Markdown",
+   "paragraphs": [
+    "Pandoc, un conversor gratuito de línea de comandos para Mac, Windows y Linux, convierte texto en .docx, PDF y muchos otros formatos. Lee un archivo .txt como Markdown, lo que significa que une los saltos de línea simples en párrafos. Si cada línea de tu archivo debe seguir siendo una línea, añade la extensión hard_line_breaks como abajo."
+   ],
+   "code": "pandoc notes.txt -o notes.docx\npandoc -f markdown+hard_line_breaks notes.txt -o notes.docx"
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo convierto un archivo .txt a PDF en el iPhone?",
+   "a": "Abre el archivo en la app Archivos, toca el botón de compartir, elige Imprimir y separa dos dedos sobre la vista previa. Se abre como PDF, que puedes guardar en Archivos o enviar."
+  },
+  {
+   "q": "¿Cómo convierto un archivo .txt a Word?",
+   "a": "En el iPhone y el Mac, abre el archivo en Pages y expórtalo como Word. En el Mac, TextEdit también guarda como Word 2007 (.docx) después de Formato › Convertir a texto enriquecido. En Windows, abre el .txt en Word y usa Guardar como."
+  },
+  {
+   "q": "¿Puedo convertir TXT a PDF gratis?",
+   "a": "Sí. Todos los sistemas traen una forma gratuita: imprimir como PDF en iPhone, Mac y Windows, Pages y TextEdit en los dispositivos de Apple y Google Docs en cualquier navegador."
+  },
+  {
+   "q": "¿Cómo convierto muchos archivos .txt a la vez?",
+   "a": "En el Mac, textutil -inputencoding UTF-8 -convert docx *.txt convierte a Word todos los archivos de una carpeta, y un bucle corto con cupsfilter genera los PDF. Pandoc funciona en todos los sistemas."
+  },
+  {
+   "q": "¿Por qué salen mal las tildes y la ñ en mi PDF o Word?",
+   "a": "El archivo de texto se leyó con la codificación equivocada. Elige UTF-8 cuando Word te pregunte, usa textutil con -inputencoding UTF-8 o arregla antes la codificación del archivo de texto."
+  },
+  {
+   "q": "¿Se mantiene el formato al convertir un archivo .txt?",
+   "a": "Un .txt no tiene formato que mantener. Los saltos de línea, los espacios y los tabuladores se conservan; la fuente, el tamaño y los márgenes los pone el programa con el que conviertes."
+  },
+  {
+   "q": "¿Es seguro usar un conversor online de TXT a PDF?",
+   "a": "Tu texto se sube al servidor de un tercero. Para contenido privado, usa mejor las opciones integradas sin conexión de tu iPhone, Mac o PC."
+  }
+ ]
+}

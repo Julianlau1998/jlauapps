@@ -1,0 +1,212 @@
+{
+ "source": "new-vps-setup",
+ "app": "serverline",
+ "slug": "configurer-nouveau-vps",
+ "title": "Configurer un nouveau VPS : les premiers pas sous Linux",
+ "description": "Configurer un nouveau VPS dans le bon ordre : mises à jour, utilisateur sudo, clé SSH, sans root ni mot de passe, pare-feu ufw, mises à jour auto, heure, swap.",
+ "h1": "Configurer un nouveau VPS : les premières étapes sur un serveur Linux, dans un ordre sûr",
+ "intro": "Sur un nouveau VPS Ubuntu ou Debian, procédez dans cet ordre : installez les mises à jour, créez un utilisateur avec sudo, ajoutez votre clé SSH pour cet utilisateur et testez la connexion dans un deuxième terminal, puis désactivez la connexion root et par mot de passe, autorisez SSH dans le pare-feu avant d’activer ufw, et activez les mises à jour de sécurité automatiques. Le fuseau horaire, le nom d’hôte et le swap viennent en dernier. L’ordre compte : si vous désactivez la connexion par mot de passe avant que votre clé fonctionne, ou activez le pare-feu avant d’autoriser SSH, vous vous enfermez dehors.\n\nChaque étape ci-dessous contient des commandes à copier pour Ubuntu 22.04/24.04 et Debian 12, la façon de vérifier que cela a fonctionné, et la différence pour Fedora/RHEL quand il y en a une. Comptez environ 20 minutes.",
+ "sections": [
+  {
+   "h2": "L’ordre en un coup d’œil",
+   "table": {
+    "head": [
+     "Étape",
+     "Commande principale",
+     "Pourquoi"
+    ],
+    "rows": [
+     [
+      "1. Mise à jour",
+      "`apt update && apt full-upgrade`",
+      "Les images fraîches ont souvent des semaines de retard sur les correctifs de sécurité"
+     ],
+     [
+      "2. Utilisateur sudo",
+      "`adduser julie` + `usermod -aG sudo julie`",
+      "Travailler sans root, garder une trace des commandes d’admin"
+     ],
+     [
+      "3. Clé SSH",
+      "`ssh-copy-id julie@IP`",
+      "La connexion par clé est indispensable avant l’étape 4"
+     ],
+     [
+      "4. Test",
+      "`ssh julie@IP` + `sudo whoami`",
+      "Prouver que la nouvelle connexion marche pendant que root est encore ouvert"
+     ],
+     [
+      "5. Verrouiller SSH",
+      "`PermitRootLogin no`, `PasswordAuthentication no`",
+      "Fin des tentatives de devinette de mot de passe contre votre serveur"
+     ],
+     [
+      "6. Pare-feu",
+      "`ufw allow OpenSSH`, puis `ufw enable`",
+      "Seuls les ports que vous choisissez sont joignables"
+     ],
+     [
+      "7. Mises à jour auto",
+      "`dpkg-reconfigure -plow unattended-upgrades`",
+      "Les correctifs de sécurité s’installent seuls"
+     ],
+     [
+      "8. Heure et nom",
+      "`timedatectl set-timezone`, `hostnamectl`",
+      "Des logs et des horaires cron lisibles"
+     ],
+     [
+      "9. Swap",
+      "`fallocate -l 2G /swapfile` …",
+      "Les petits VPS ne plantent pas quand la mémoire manque"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Avant de commencer",
+   "list": [
+    "L’adresse IP du serveur et la première connexion fournie par votre hébergeur : en général root avec un mot de passe ou avec une clé SSH que vous avez envoyée. Certaines images (souvent sur AWS et consorts) vous donnent un utilisateur comme ubuntu ou admin avec sudo au lieu de root. Sautez alors l’étape 2 ou utilisez cet utilisateur.",
+    "Une clé SSH sur votre ordinateur. Si vous n’en avez pas : `ssh-keygen -t ed25519`. Sur iPhone ou iPad, voyez [créer une clé SSH sur iPhone](guide:ssh-key-iphone).",
+    "La console web de l’hébergeur (console VNC ou série dans le panneau de contrôle). Elle fonctionne sans SSH et c’est votre porte de secours si quelque chose tourne mal."
+   ]
+  },
+  {
+   "h2": "1. Se connecter et installer les mises à jour",
+   "paragraphs": [
+    "Connectez-vous, actualisez la liste des paquets et installez toutes les mises à jour. Si le noyau a été mis à jour, redémarrez tout de suite, tant que rien d’important ne tourne encore."
+   ],
+   "code": "ssh root@203.0.113.10\n\napt update && apt full-upgrade -y\n\n# Ubuntu : redémarrer si ce fichier existe\n[ -f /var/run/reboot-required ] && cat /var/run/reboot-required\nreboot\n\n# Fedora, RHEL, Rocky, Alma\ndnf upgrade -y"
+  },
+  {
+   "h2": "2. Créer un utilisateur avec les droits sudo",
+   "paragraphs": [
+    "Travaillez avec un utilisateur normal et utilisez sudo pour les tâches d’administration. adduser demande un mot de passe : choisissez-en un solide, sudo vous le demandera. Dans les exemples, l’utilisateur s’appelle julie, remplacez-le par votre nom."
+   ],
+   "code": "adduser julie\nusermod -aG sudo julie        # Debian, Ubuntu\n\n# Fedora, RHEL : le groupe s’appelle wheel\nuseradd -m julie && passwd julie\nusermod -aG wheel julie"
+  },
+  {
+   "h2": "3. Ajouter votre clé SSH pour le nouvel utilisateur",
+   "paragraphs": [
+    "Depuis votre propre ordinateur, `ssh-copy-id` copie votre clé publique dans le fichier ~/.ssh/authorized_keys du nouvel utilisateur, avec les bonnes permissions. Il demande une fois le mot de passe de julie.",
+    "Si root se connecte déjà avec votre clé, vous pouvez à la place copier le authorized_keys de root vers le nouvel utilisateur sur le serveur. La commande `install` crée le dossier et le fichier avec le bon propriétaire et les bonnes permissions en une seule fois."
+   ],
+   "code": "# sur votre ordinateur\nssh-copy-id -i ~/.ssh/id_ed25519.pub julie@203.0.113.10\n\n# ou sur le serveur, en root : copier les clés de root pour julie\ninstall -d -m 700 -o julie -g julie /home/julie/.ssh\ninstall -m 600 -o julie -g julie /root/.ssh/authorized_keys /home/julie/.ssh/authorized_keys"
+  },
+  {
+   "h2": "4. Tester la nouvelle connexion avant de changer quoi que ce soit d’autre",
+   "paragraphs": [
+    "Important : gardez votre session root ouverte. Ouvrez un deuxième terminal et connectez-vous avec le nouvel utilisateur. Ne continuez que lorsque la connexion par clé et sudo fonctionnent tous les deux. Si ssh demande un mot de passe au lieu d’utiliser la clé, réglez cela d’abord : notre guide sur [Permission denied (publickey)](guide:ssh-permission-denied-publickey) liste les causes habituelles."
+   ],
+   "code": "# deuxième terminal sur votre ordinateur\nssh julie@203.0.113.10\nsudo whoami                   # doit afficher : root"
+  },
+  {
+   "h2": "5. Désactiver la connexion root et par mot de passe",
+   "paragraphs": [
+    "Placez vos réglages dans un fichier à part sous /etc/ssh/sshd_config.d/. sshd utilise la première valeur qu’il trouve pour chaque réglage, et les fichiers de ce dossier sont lus par ordre alphabétique avant le reste de sshd_config. C’est important sur Ubuntu : les images cloud et l’installateur peuvent créer 50-cloud-init.conf avec `PasswordAuthentication yes`, qui l’emporterait sur une ligne ultérieure. Un fichier nommé 10-hardening.conf passe en premier.",
+    "Vérifiez ensuite la syntaxe, regardez les réglages que sshd utilisera réellement et redémarrez le service. Les sessions SSH existantes restent ouvertes pendant un redémarrage."
+   ],
+   "code": "sudo nano /etc/ssh/sshd_config.d/10-hardening.conf\n\n# /etc/ssh/sshd_config.d/10-hardening.conf\nPermitRootLogin no\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\n\n# vérifier la syntaxe et les valeurs effectives\nsudo sshd -t\nsudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication|kbdinteractive'\n\nsudo systemctl restart ssh    # le service s’appelle sshd sur Fedora et RHEL",
+   "list": [
+    "Testez de nouveau dans un nouveau terminal : `ssh julie@203.0.113.10` doit toujours fonctionner.",
+    "`ssh -o PubkeyAuthentication=no julie@203.0.113.10` doit maintenant échouer avec Permission denied (publickey).",
+    "`ssh root@203.0.113.10` doit être refusé.",
+    "Vous voulez une connexion à deux facteurs en plus de la clé ? Voyez [l’authentification à deux facteurs pour SSH](guide:ssh-two-factor-authentication)."
+   ]
+  },
+  {
+   "h2": "6. Pare-feu avec ufw : autoriser SSH d’abord, activer ensuite",
+   "paragraphs": [
+    "Important : lancez `ufw allow OpenSSH` avant `ufw enable`. ufw bloque par défaut toutes les connexions entrantes, et l’activer sans règle SSH vous coupe l’accès. Si SSH tourne sur un autre port, autorisez plutôt ce port.",
+    "N’ouvrez que ce dont le serveur a besoin, par exemple 80 et 443 pour un serveur web. ufw est préinstallé sur Ubuntu ; sur Debian, installez-le d’abord."
+   ],
+   "code": "sudo apt install ufw           # Debian\nsudo ufw default deny incoming # déjà le comportement par défaut, à fixer explicitement\nsudo ufw default allow outgoing\nsudo ufw allow OpenSSH         # ou : sudo ufw allow 22/tcp (2222/tcp pour un port personnalisé)\nsudo ufw allow 80,443/tcp      # seulement pour un serveur web\nsudo ufw enable\nsudo ufw status verbose",
+   "list": [
+    "Beaucoup d’hébergeurs ont aussi un pare-feu cloud ou un groupe de sécurité dans le panneau de contrôle. Le trafic doit être autorisé des deux côtés. Si SSH ne marche plus, vérifiez les deux, comme expliqué dans [SSH connection refused](guide:ssh-connection-refused).",
+    "Docker écrit ses propres règles de pare-feu : les ports publiés avec `-p` sont joignables même si ufw ne les autorise pas. Liez les services internes à 127.0.0.1, par exemple `-p 127.0.0.1:5432:5432`.",
+    "Sur Fedora et RHEL, le pare-feu est firewalld : `sudo firewall-cmd --permanent --add-service=ssh` puis `sudo firewall-cmd --reload`."
+   ]
+  },
+  {
+   "h2": "7. Mises à jour de sécurité automatiques",
+   "paragraphs": [
+    "unattended-upgrades installe les mises à jour de sécurité chaque jour. Ubuntu Server le fournit d’office, sur Debian vous l’installez. L’étape dpkg-reconfigure active l’exécution quotidienne. Les mises à jour du noyau demandent toujours un redémarrage : redémarrez vous-même de temps en temps, ou laissez unattended-upgrades le faire la nuit."
+   ],
+   "code": "sudo apt install unattended-upgrades\nsudo dpkg-reconfigure -plow unattended-upgrades   # répondre Oui\n\n# tester sans rien installer\nsudo unattended-upgrade --dry-run --debug\n\n# facultatif : redémarrage automatique la nuit\n# dans /etc/apt/apt.conf.d/50unattended-upgrades\nUnattended-Upgrade::Automatic-Reboot \"true\";\nUnattended-Upgrade::Automatic-Reboot-Time \"04:00\";"
+  },
+  {
+   "h2": "8. Fuseau horaire, nom d’hôte et synchronisation de l’heure",
+   "paragraphs": [
+    "Les serveurs démarrent souvent en UTC. Cela convient à beaucoup, mais si les tâches cron et les heures des logs doivent correspondre à votre heure locale, réglez le fuseau horaire. Vérifiez que l’horloge est synchronisée : une horloge fausse casse les certificats TLS et les codes 2FA."
+   ],
+   "code": "timedatectl                                   # cherchez : System clock synchronized: yes\nsudo timedatectl set-timezone Europe/Paris\ntimedatectl list-timezones | grep -i europe  # trouver le vôtre\n\nsudo hostnamectl set-hostname web1\n# puis ajoutez le nom à la ligne 127.0.1.1 de /etc/hosts"
+  },
+  {
+   "h2": "9. Du swap sur un petit VPS",
+   "paragraphs": [
+    "Beaucoup de VPS bon marché sont livrés sans swap. Avec 1 ou 2 Go de RAM, une mise à jour de paquets ou une compilation peut alors déclencher l’OOM killer. Un fichier d’échange de 1 à 2 Go est un filet de sécurité peu coûteux. Vérifiez d’abord s’il y a déjà du swap."
+   ],
+   "code": "swapon --show && free -h      # sortie vide de swapon = pas de swap\n\nsudo fallocate -l 2G /swapfile\nsudo chmod 600 /swapfile\nsudo mkswap /swapfile\nsudo swapon /swapfile\necho '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab",
+   "list": [
+    "Si swapon signale que le fichier a des trous (sur certains systèmes de fichiers), créez-le plutôt avec `sudo dd if=/dev/zero of=/swapfile bs=1M count=2048` qu’avec fallocate."
+   ]
+  },
+  {
+   "h2": "Étapes suivantes facultatives",
+   "list": [
+    "fail2ban, AllowUsers et les autres réglages de durcissement, et ceux qui n’en valent pas la peine : [sécuriser votre serveur SSH](guide:secure-ssh-server).",
+    "Une entrée dans ~/.ssh/config sur votre ordinateur, pour que `ssh web1` suffise : [le fichier de configuration SSH](guide:ssh-config-file).",
+    "La surveillance du CPU, de la RAM, du disque et des services : [surveiller un serveur Linux depuis l’iPhone](guide:monitor-linux-server-iphone).",
+    "Les longues tâches comme les mises à jour dans tmux, pour qu’une connexion coupée ne les interrompe pas : [garder une commande active après la déconnexion](guide:run-command-after-logout)."
+   ]
+  },
+  {
+   "h2": "Enfermé dehors ? Comment revenir",
+   "paragraphs": [
+    "Connectez-vous via la console web de votre hébergeur. Elle fonctionne comme un écran local, sans SSH et sans pare-feu. Annulez ensuite le dernier changement : `sudo ufw disable` si le pare-feu était en cause, ou déplacez le fichier de /etc/ssh/sshd_config.d/ ailleurs et redémarrez ssh. Vous vous y connectez avec le mot de passe de votre utilisateur, gardez-le donc en lieu sûr. La plupart des hébergeurs proposent aussi un mode rescue qui permet de monter le disque et de corriger des fichiers."
+   ]
+  },
+  {
+   "h2": "Configurer un VPS depuis votre iPhone ou iPad",
+   "paragraphs": [
+    "Toutes les étapes fonctionnent depuis un téléphone avec une app SSH qui a les touches Esc, Ctrl et les flèches pour nano. Créez la clé dans l’app et ajoutez sa clé publique à l’étape 3, puis testez la connexion depuis l’app avant l’étape 5.",
+    "Serverline: Client SSH et SFTP pour iPhone, iPad et Mac génère des clés Ed25519, si vous le souhaitez dans la Secure Enclave pour qu’elles ne quittent jamais l’appareil, et importe votre ~/.ssh/config. Une longue mise à jour lancée dans tmux continue de tourner quand iOS coupe la connexion, et avec Serverline Pro elle s’affiche en Activité en direct sur l’écran verrouillé, avec une notification et le code de sortie à la fin. Ensuite, les widgets de l’écran d’accueil montrent le CPU, la mémoire et le disque du nouveau serveur."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Que faire en premier sur un nouveau VPS ?",
+   "a": "Installer les mises à jour (apt update && apt full-upgrade), puis créer un utilisateur avec sudo, ajouter votre clé SSH pour cet utilisateur et tester la connexion. Seulement ensuite, désactiver la connexion root et par mot de passe et activer le pare-feu."
+  },
+  {
+   "q": "Dans quel ordre sécuriser un nouveau serveur Linux sans s’enfermer dehors ?",
+   "a": "Créez l’utilisateur sudo, ajoutez la clé SSH et testez la connexion par clé ainsi que sudo dans un deuxième terminal, pendant que la session root reste ouverte. Désactivez ensuite la connexion root et par mot de passe. Pour le pare-feu, lancez ufw allow OpenSSH avant ufw enable."
+  },
+  {
+   "q": "Faut-il désactiver la connexion root en SSH ?",
+   "a": "Oui, dès que votre propre utilisateur avec sudo peut se connecter par clé. Réglez PermitRootLogin no. Ubuntu et Debian utilisent déjà par défaut prohibit-password, qui bloque les mots de passe root mais autorise encore root avec une clé."
+  },
+  {
+   "q": "Pourquoi puis-je encore me connecter par mot de passe après avoir réglé PasswordAuthentication no ?",
+   "a": "En général parce qu’un fichier de /etc/ssh/sshd_config.d/, comme 50-cloud-init.conf, règle d’abord PasswordAuthentication yes, et sshd utilise la première valeur trouvée. Placez vos réglages dans un fichier qui passe avant dans l’ordre alphabétique, comme 10-hardening.conf, et vérifiez avec sudo sshd -T."
+  },
+  {
+   "q": "Activer ufw va-t-il couper ma connexion SSH ?",
+   "a": "Pas si vous autorisez SSH d’abord. ufw enable avertit qu’il peut perturber les connexions SSH existantes. Lancez sudo ufw allow OpenSSH (ou votre port personnalisé) avant de l’activer, et vérifiez avec sudo ufw status."
+  },
+  {
+   "q": "Ai-je besoin de fail2ban sur un nouveau serveur ?",
+   "a": "Avec la connexion par mot de passe désactivée, les attaques par devinette ne peuvent pas réussir, fail2ban est donc facultatif. Il garde tout de même les logs plus courts et bloque les scanners bruyants. Les clés seules, pas de connexion root et les mises à jour automatiques comptent davantage."
+  },
+  {
+   "q": "Faut-il changer le port SSH ?",
+   "a": "Cela réduit le bruit des bots dans les logs, mais n’apporte pas de vraie sécurité. Si vous le changez, autorisez le nouveau port dans ufw et dans le pare-feu de votre hébergeur avant de redémarrer ssh, et gardez l’ancienne session ouverte pendant le test."
+  },
+  {
+   "q": "Combien de swap faut-il à un petit VPS ?",
+   "a": "Sur un serveur avec 1 à 2 Go de RAM, un fichier d’échange de 1 à 2 Go est un bon début. Il évite les plantages pendant les mises à jour et les compilations. Vérifiez le swap existant avec swapon --show."
+  }
+ ]
+}

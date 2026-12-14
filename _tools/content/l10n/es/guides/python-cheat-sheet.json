@@ -1,0 +1,642 @@
+{
+ "source": "python-cheat-sheet",
+ "app": "python-editor",
+ "slug": "chuleta-python",
+ "title": "Chuleta de Python: sintaxis y comandos con ejemplos",
+ "description": "Chuleta de Python para principiantes: variables, strings, listas, diccionarios, if, bucles, funciones, archivos y errores en tablas, con ejemplos para copiar.",
+ "h1": "Chuleta de Python: la sintaxis básica en una sola página",
+ "intro": "Esta chuleta de Python recoge los comandos que más vas a necesitar, cada uno con un ejemplo corto: print() e input(), tipos de datos, operadores, strings, listas, diccionarios, if, for y while, funciones, archivos, errores y los módulos más útiles. Todos los bloques de código funcionan tal cual en Python 3.\n\nUsa las tablas para consultar algo rápido y copia un bloque cuando quieras probarlo. Si quieres profundizar, cada sección enlaza a una guía completa sobre ese tema.",
+ "sections": [
+  {
+   "h2": "Lo básico: variables, print() y comentarios",
+   "paragraphs": [
+    "Una variable es un nombre para un valor. La creas asignando con = y Python deduce el tipo solo. Los nombres distinguen mayúsculas y minúsculas, pueden llevar letras, cifras y guiones bajos, y no pueden empezar por una cifra. Las líneas dentro de un bloque se sangran con 4 espacios."
+   ],
+   "code": "# Un comentario empieza con #\nname = \"Ada\"          # str\nage = 36              # int\nheight = 1.68         # float\nis_student = False    # bool\nnothing = None        # sin valor\n\nprint(\"Hola,\", name)\nprint(f\"{name} tiene {age} años\")\nprint(type(height))   # <class 'float'>\n\nage += 1              # igual que age = age + 1\na, b = 1, 2           # asignar dos nombres a la vez\na, b = b, a           # intercambiar: a vale 2, b vale 1"
+  },
+  {
+   "h2": "Leer datos con input()",
+   "paragraphs": [
+    "input() muestra un mensaje y espera al usuario. Siempre devuelve texto, así que conviértelo con int() o float() antes de calcular con él."
+   ],
+   "code": "name = input(\"Tu nombre: \")              # siempre devuelve un str\nyear = int(input(\"Año de nacimiento: \")) # convertir a int\nprint(f\"Hola, {name}, este año cumples {2026 - year}.\")"
+  },
+  {
+   "h2": "Las funciones integradas más importantes",
+   "table": {
+    "head": [
+     "Función",
+     "Qué hace",
+     "Ejemplo"
+    ],
+    "rows": [
+     [
+      "`print()`",
+      "Muestra la salida",
+      "`print(\"Hola\", 5)`"
+     ],
+     [
+      "`input()`",
+      "Lee texto del usuario (siempre un str)",
+      "`name = input(\"Nombre: \")`"
+     ],
+     [
+      "`len()`",
+      "Número de elementos o caracteres",
+      "`len([1, 2, 3])` da 3"
+     ],
+     [
+      "`type()`",
+      "Tipo de un valor",
+      "`type(3.0)` da float"
+     ],
+     [
+      "`int()`, `float()`, `str()`",
+      "Convierte entre tipos",
+      "`int(\"42\")` da 42"
+     ],
+     [
+      "`round()`",
+      "Redondea un número",
+      "`round(3.567, 2)` da 3.57"
+     ],
+     [
+      "`range()`",
+      "Secuencia de números enteros",
+      "`range(1, 4)` da 1, 2, 3"
+     ],
+     [
+      "`sum()`, `min()`, `max()`",
+      "Suma, mínimo, máximo",
+      "`max([3, 9, 2])` da 9"
+     ],
+     [
+      "`sorted()`",
+      "Nueva lista ordenada",
+      "`sorted([3, 1, 2])`"
+     ],
+     [
+      "`abs()`",
+      "Valor absoluto",
+      "`abs(-7)` da 7"
+     ],
+     [
+      "`enumerate()`",
+      "Índice y elemento en un bucle",
+      "`for i, x in enumerate(lst):`"
+     ],
+     [
+      "`zip()`",
+      "Recorre dos listas a la vez",
+      "`for a, b in zip(xs, ys):`"
+     ],
+     [
+      "`isinstance()`",
+      "Comprueba un tipo",
+      "`isinstance(5, int)` da True"
+     ],
+     [
+      "`help()`",
+      "Muestra la documentación",
+      "`help(str.split)`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tipos de datos de un vistazo",
+   "paragraphs": [
+    "Los tipos modificables (mutables) se pueden cambiar después de crearlos. Eso importa cuando dos nombres apuntan a la misma lista: un cambio hecho con un nombre se ve también con el otro."
+   ],
+   "table": {
+    "head": [
+     "Tipo",
+     "Ejemplo",
+     "¿Modificable?",
+     "Para qué sirve"
+    ],
+    "rows": [
+     [
+      "`int`",
+      "`42`, `-7`",
+      "no",
+      "números enteros"
+     ],
+     [
+      "`float`",
+      "`3.14`, `1e6`",
+      "no",
+      "números decimales"
+     ],
+     [
+      "`str`",
+      "`\"texto\"`, `'texto'`",
+      "no",
+      "texto"
+     ],
+     [
+      "`bool`",
+      "`True`, `False`",
+      "no",
+      "valores sí/no"
+     ],
+     [
+      "`NoneType`",
+      "`None`",
+      "no",
+      "«todavía sin valor»"
+     ],
+     [
+      "`list`",
+      "`[1, 2, 3]`",
+      "sí",
+      "elementos ordenados que cambias"
+     ],
+     [
+      "`tuple`",
+      "`(1, 2)`",
+      "no",
+      "grupos fijos como coordenadas"
+     ],
+     [
+      "`dict`",
+      "`{\"a\": 1}`",
+      "sí",
+      "buscar valores por clave"
+     ],
+     [
+      "`set`",
+      "`{1, 2, 3}`",
+      "sí",
+      "elementos únicos, comprobaciones «in» rápidas"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Operadores",
+   "paragraphs": [
+    "Python sigue el orden de operaciones habitual: primero **, luego * / // % y después + y -. Si dudas, usa paréntesis."
+   ],
+   "table": {
+    "head": [
+     "Operador",
+     "Significado",
+     "Ejemplo",
+     "Resultado"
+    ],
+    "rows": [
+     [
+      "`+ - *`",
+      "sumar, restar, multiplicar",
+      "`2 + 3 * 4`",
+      "14"
+     ],
+     [
+      "`/`",
+      "dividir (siempre float)",
+      "`7 / 2`",
+      "3.5"
+     ],
+     [
+      "`//`",
+      "división entera",
+      "`7 // 2`",
+      "3"
+     ],
+     [
+      "`%`",
+      "resto (módulo)",
+      "`7 % 2`",
+      "1"
+     ],
+     [
+      "`**`",
+      "potencia",
+      "`2 ** 10`",
+      "1024"
+     ],
+     [
+      "`== !=`",
+      "igual, distinto",
+      "`3 == 3.0`",
+      "True"
+     ],
+     [
+      "`< <= > >=`",
+      "comparar",
+      "`1 < 2 < 3`",
+      "True"
+     ],
+     [
+      "`and or not`",
+      "lógica",
+      "`True and not False`",
+      "True"
+     ],
+     [
+      "`in`, `not in`",
+      "contenido en",
+      "`\"a\" in \"gato\"`",
+      "True"
+     ],
+     [
+      "`is`",
+      "mismo objeto (úsalo con None)",
+      "`x is None`",
+      "True o False"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Strings (cadenas de texto)",
+   "paragraphs": [
+    "Los strings son texto entre comillas simples o dobles. No se pueden modificar directamente: cada método devuelve un string nuevo. Los índices empiezan en 0, y los negativos cuentan desde el final."
+   ],
+   "code": "s = \"  Hola, mundo  \"\nprint(s.strip())              # \"Hola, mundo\"\nprint(s.lower(), s.upper())\nprint(\"mundo\" in s)           # True\nprint(s.strip().split(\", \"))  # ['Hola', 'mundo']\nprint(\"-\".join([\"a\", \"b\", \"c\"]))  # a-b-c\n\nword = \"Python\"\nprint(word[0], word[-1])      # P n\nprint(word[0:3])              # Pyt\nprint(len(word))              # 6\n\nprice = 3.14159\nprint(f\"{price:.2f}\")         # 3.14\nprint(f\"{42:>5}|\")            # \"   42|\"",
+   "table": {
+    "head": [
+     "Método",
+     "Qué hace",
+     "Ejemplo",
+     "Resultado"
+    ],
+    "rows": [
+     [
+      "`s.upper()`, `s.lower()`",
+      "mayúsculas, minúsculas",
+      "`\"Hola\".upper()`",
+      "`\"HOLA\"`"
+     ],
+     [
+      "`s.strip()`",
+      "quita espacios en los dos extremos",
+      "`\" hola \".strip()`",
+      "`\"hola\"`"
+     ],
+     [
+      "`s.split(sep)`",
+      "corta en una lista",
+      "`\"a,b\".split(\",\")`",
+      "`['a', 'b']`"
+     ],
+     [
+      "`sep.join(list)`",
+      "une una lista",
+      "`\"-\".join([\"a\", \"b\"])`",
+      "`\"a-b\"`"
+     ],
+     [
+      "`s.replace(a, b)`",
+      "sustituye texto",
+      "`\"gato\".replace(\"g\", \"p\")`",
+      "`\"pato\"`"
+     ],
+     [
+      "`s.find(x)`",
+      "posición de x, o -1",
+      "`\"hello\".find(\"l\")`",
+      "`2`"
+     ],
+     [
+      "`s.count(x)`",
+      "cuántas veces aparece x",
+      "`\"banana\".count(\"a\")`",
+      "`3`"
+     ],
+     [
+      "`s.startswith(x)`, `s.endswith(x)`",
+      "¿empieza o termina con x?",
+      "`\"file.py\".endswith(\".py\")`",
+      "`True`"
+     ],
+     [
+      "`s.isdigit()`",
+      "¿solo cifras?",
+      "`\"123\".isdigit()`",
+      "`True`"
+     ],
+     [
+      "`s[a:b]`",
+      "trozo de a hasta b menos 1",
+      "`\"Python\"[1:4]`",
+      "`\"yth\"`"
+     ],
+     [
+      "`f\"{x:.2f}\"`",
+      "da formato a un número",
+      "`f\"{2/3:.2f}\"`",
+      "`\"0.67\"`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Listas",
+   "paragraphs": [
+    "Una lista guarda elementos en orden y se puede modificar. Para recorrer listas con bucles, list comprehensions y ejercicios, consulta [bucles for y listas en Python](guide:python-loops-and-lists)."
+   ],
+   "code": "fruits = [\"manzana\", \"plátano\", \"cereza\"]\nfruits.append(\"dátil\")      # añadir al final\nfruits.insert(0, \"kiwi\")    # añadir en la posición 0\nfruits.remove(\"plátano\")    # quitar por valor\nlast = fruits.pop()         # quitar y devolver el último elemento\nprint(fruits)               # ['kiwi', 'manzana', 'cereza']\nprint(fruits[1], fruits[-1])\nprint(fruits[1:])           # trozo: ['manzana', 'cereza']\nprint(len(fruits), \"manzana\" in fruits)\n\nnumbers = [5, 2, 9, 1]\nnumbers.sort()              # ordena en el sitio: [1, 2, 5, 9]\nprint(sorted(numbers, reverse=True))  # lista nueva: [9, 5, 2, 1]\nprint(sum(numbers), min(numbers), max(numbers))",
+   "table": {
+    "head": [
+     "Método",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`lst.append(x)`",
+      "añade x al final"
+     ],
+     [
+      "`lst.extend(other)`",
+      "añade todos los elementos de otra lista"
+     ],
+     [
+      "`lst.insert(i, x)`",
+      "inserta x en la posición i"
+     ],
+     [
+      "`lst.remove(x)`",
+      "quita el primer x (ValueError si no está)"
+     ],
+     [
+      "`lst.pop()`, `lst.pop(i)`",
+      "quita y devuelve el último elemento o el elemento i"
+     ],
+     [
+      "`lst.sort()`",
+      "ordena en el sitio, devuelve None"
+     ],
+     [
+      "`lst.reverse()`",
+      "invierte el orden en el sitio"
+     ],
+     [
+      "`lst.index(x)`",
+      "posición del primer x"
+     ],
+     [
+      "`lst.count(x)`",
+      "cuántas veces aparece x"
+     ],
+     [
+      "`lst.copy()`",
+      "una copia real (no solo un segundo nombre)"
+     ],
+     [
+      "`lst.clear()`",
+      "lo borra todo"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Diccionarios, sets y tuplas",
+   "paragraphs": [
+    "Un diccionario asocia claves con valores, como una palabra con su traducción. Los sets guardan cada elemento una sola vez, y las tuplas son listas fijas."
+   ],
+   "code": "person = {\"name\": \"Ada\", \"age\": 36}\nperson[\"city\"] = \"Londres\"        # añadir o cambiar una clave\nprint(person[\"name\"])             # Ada\nprint(person.get(\"email\", \"-\"))   # \"-\" si la clave no existe\ndel person[\"age\"]\n\nfor key, value in person.items():\n    print(key, \"=\", value)\n\ncolors = {\"rojo\", \"verde\", \"rojo\"}  # set: sin duplicados\ncolors.add(\"azul\")\nprint(len(colors))                # 3\npoint = (3, 4)                    # tupla: no se puede modificar\nx, y = point",
+   "table": {
+    "head": [
+     "Código",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`d[key]`",
+      "valor de la clave (KeyError si no existe)"
+     ],
+     [
+      "`d.get(key, default)`",
+      "valor o default, sin error"
+     ],
+     [
+      "`d[key] = value`",
+      "añadir o cambiar"
+     ],
+     [
+      "`del d[key]`, `d.pop(key)`",
+      "quitar una clave"
+     ],
+     [
+      "`key in d`",
+      "¿existe la clave?"
+     ],
+     [
+      "`d.keys()`, `d.values()`, `d.items()`",
+      "claves, valores, pares para bucles"
+     ],
+     [
+      "`d.update(other)`",
+      "fusiona otro dict"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "if, elif y else",
+   "paragraphs": [
+    "El bloque bajo if solo se ejecuta cuando la condición es verdadera. No olvides los dos puntos ni la sangría. Se compara con == y se asigna con =."
+   ],
+   "code": "points = 73\n\nif points >= 90:\n    grade = \"sobresaliente\"\nelif points >= 70:\n    grade = \"notable\"\nelse:\n    grade = \"aprobado\"\nprint(grade)                      # notable\n\n# versión en una línea (expresión condicional)\nresult = \"aprobado\" if points >= 50 else \"suspenso\"\n\nif 0 < points <= 100 and grade != \"aprobado\":\n    print(\"dentro del rango y bien\")"
+  },
+  {
+   "h2": "Bucles: for y while",
+   "paragraphs": [
+    "for recorre una lista, un string o un range(). while repite mientras una condición sea verdadera. break sale del bucle y continue salta a la siguiente vuelta."
+   ],
+   "code": "for fruit in [\"manzana\", \"plátano\"]:\n    print(fruit)\n\nfor i in range(3):               # 0, 1, 2\n    print(i)\n\nfor i, fruit in enumerate([\"a\", \"b\"], start=1):\n    print(i, fruit)              # 1 a, después 2 b\n\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\n\nfor n in range(10):\n    if n == 5:\n        break                    # salir del bucle\n    if n % 2 == 0:\n        continue                 # saltar a la siguiente vuelta\n    print(n)                     # 1, 3\n\nsquares = [n * n for n in range(5)]   # [0, 1, 4, 9, 16]"
+  },
+  {
+   "h2": "Funciones",
+   "paragraphs": [
+    "def define una función y return devuelve un valor. Una función sin return devuelve None. Más sobre parámetros, *args, **kwargs y ámbito en [funciones de Python explicadas](guide:python-functions)."
+   ],
+   "code": "def greet(name, greeting=\"Hola\"):\n    \"\"\"Devuelve un saludo para name.\"\"\"\n    return f\"¡{greeting}, {name}!\"\n\nprint(greet(\"Ada\"))               # ¡Hola, Ada!\nprint(greet(\"Bob\", \"Buenas\"))     # ¡Buenas, Bob!\nprint(greet(greeting=\"Hey\", name=\"Cy\"))\n\ndef stats(numbers):\n    return min(numbers), max(numbers)   # devuelve una tupla\n\nlow, high = stats([4, 8, 1])\n\ndouble = lambda x: x * 2          # pequeña función anónima\nprint(sorted([\"bb\", \"a\", \"ccc\"], key=len))"
+  },
+  {
+   "h2": "Leer y escribir archivos",
+   "paragraphs": [
+    "Abre siempre los archivos con with: Python cierra el archivo por ti, incluso después de un error. Para datos CSV y JSON con más detalle, lee [cómo leer archivos CSV y JSON en Python](guide:python-read-csv-json)."
+   ],
+   "code": "# escribir (crea el archivo o lo sobrescribe)\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"primera línea\\n\")\n    f.write(\"segunda línea\\n\")\n\n# añadir al final\nwith open(\"notes.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"tercera línea\\n\")\n\n# leer línea a línea\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.strip())\n\nimport json\ndata = {\"name\": \"Ada\", \"scores\": [90, 85]}\nwith open(\"data.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(data, f)\nwith open(\"data.json\", encoding=\"utf-8\") as f:\n    print(json.load(f)[\"scores\"])",
+   "table": {
+    "head": [
+     "Modo",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "`\"r\"`",
+      "leer (por defecto); error si el archivo no existe"
+     ],
+     [
+      "`\"w\"`",
+      "escribir; crea el archivo o vacía uno existente"
+     ],
+     [
+      "`\"a\"`",
+      "añadir al final"
+     ],
+     [
+      "`\"x\"`",
+      "crear; error si el archivo ya existe"
+     ],
+     [
+      "`\"rb\"`, `\"wb\"`",
+      "binario, para imágenes y otros archivos que no son texto"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Controlar errores con try y except",
+   "paragraphs": [
+    "try ejecuta código que podría fallar y except captura un error concreto. Indica el error que esperas en lugar de un except a secas, para que los fallos reales sigan apareciendo. Qué significa cada mensaje lo tienes en [errores de Python explicados](guide:python-errors-explained)."
+   ],
+   "code": "try:\n    number = int(\"abc\")\nexcept ValueError as e:\n    print(\"No es un número:\", e)\nelse:\n    print(\"solo se ejecuta si no hubo error\")\nfinally:\n    print(\"se ejecuta siempre\")\n\ndef divide(a, b):\n    if b == 0:\n        raise ValueError(\"b no puede ser 0\")\n    return a / b",
+   "table": {
+    "head": [
+     "Error",
+     "Causa típica"
+    ],
+    "rows": [
+     [
+      "`SyntaxError`",
+      "faltan dos puntos, un paréntesis o una comilla"
+     ],
+     [
+      "`IndentationError`",
+      "las líneas de un bloque no tienen la misma sangría"
+     ],
+     [
+      "`NameError`",
+      "errata en un nombre, o se usa antes de definirlo"
+     ],
+     [
+      "`TypeError`",
+      "tipo incorrecto, p. ej. `\"5\" + 3`"
+     ],
+     [
+      "`ValueError`",
+      "tipo correcto pero valor incorrecto, p. ej. `int(\"abc\")`"
+     ],
+     [
+      "`IndexError`",
+      "índice de lista demasiado grande"
+     ],
+     [
+      "`KeyError`",
+      "la clave no está en el dict"
+     ],
+     [
+      "`ZeroDivisionError`",
+      "división entre 0"
+     ],
+     [
+      "`FileNotFoundError`",
+      "el archivo no está en la carpeta que esperas"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Módulos útiles de la biblioteca estándar",
+   "paragraphs": [
+    "La biblioteca estándar viene con cualquier instalación de Python. Importa cada módulo una vez al principio del archivo."
+   ],
+   "code": "import math\nimport random\nfrom datetime import date\n\nprint(math.sqrt(16), math.pi)     # 4.0 3.14159...\nprint(random.randint(1, 6))       # tirada de dado de 1 a 6\nprint(random.choice([\"a\", \"b\"]))\nprint(date.today().year)",
+   "table": {
+    "head": [
+     "Módulo",
+     "Sirve para",
+     "Ejemplo"
+    ],
+    "rows": [
+     [
+      "`math`",
+      "raíces cuadradas, pi, redondeo, trigonometría",
+      "`math.sqrt(2)`"
+     ],
+     [
+      "`random`",
+      "números y elecciones aleatorias",
+      "`random.randint(1, 6)`"
+     ],
+     [
+      "`datetime`",
+      "fechas y horas",
+      "`datetime.date.today()`"
+     ],
+     [
+      "`json`",
+      "leer y escribir JSON",
+      "`json.load(f)`"
+     ],
+     [
+      "`csv`",
+      "leer y escribir tablas CSV",
+      "`csv.DictReader(f)`"
+     ],
+     [
+      "`collections`",
+      "Counter, defaultdict",
+      "`Counter(\"banana\")`"
+     ],
+     [
+      "`statistics`",
+      "media, mediana",
+      "`statistics.mean([1, 2, 3])`"
+     ],
+     [
+      "`time`",
+      "pausas y medir tiempos",
+      "`time.sleep(1)`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Prueba la chuleta en el iPhone o el iPad",
+   "paragraphs": [
+    "Puedes ejecutar todos los ejemplos de esta página en el móvil o la tablet con Pylet. Python 3 funciona dentro de la app, también sin conexión, input() funciona en una consola parecida a un terminal y los errores vienen con su número de línea y una pista. Cómo configurarlo lo explica [cómo ejecutar Python en iPhone y iPad](guide:run-python-on-iphone).",
+    "Consejo: no te limites a leer una chuleta. Cambia un valor de un ejemplo, adivina qué va a salir y luego ejecútalo. Así es como se te queda la sintaxis."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué debe incluir una chuleta de Python?",
+   "a": "La sintaxis básica: variables y tipos de datos, operadores, strings, listas, diccionarios, if/elif/else, bucles for y while, funciones, archivos con open(), try/except y algunos módulos estándar como math y random. Esta página los cubre todos con ejemplos."
+  },
+  {
+   "q": "¿Cuáles son los comandos básicos de Python?",
+   "a": "print() para la salida, input() para la entrada del usuario, len(), type(), int(), float() y str() para convertir, range() para secuencias de números, y las palabras clave if, for, while, def, return, import, try y with. Las tablas de arriba los recogen con ejemplos."
+  },
+  {
+   "q": "¿Cuántas palabras clave tiene Python?",
+   "a": "Python 3.12 tiene 35 palabras clave, como if, else, for, while, def, return, class, import, try, except, with, True, False y None. Puedes listarlas con import keyword y print(keyword.kwlist)."
+  },
+  {
+   "q": "¿Qué diferencia hay entre una lista y una tupla?",
+   "a": "Una lista se puede modificar después de crearla (append, remove, sort). Una tupla no. Usa una tupla para grupos fijos como coordenadas y una lista para colecciones que crecen o se reducen."
+  },
+  {
+   "q": "¿Qué diferencia hay entre = y ==?",
+   "a": "= asigna un valor a un nombre. == compara dos valores y da True o False. Escribir if x = 5: es un SyntaxError."
+  },
+  {
+   "q": "¿Por qué input() no me da un número?",
+   "a": "input() siempre devuelve un string. Conviértelo con int(input()) o float(input()). Si el usuario escribe algo que no es un número, se produce un ValueError, que puedes capturar con try y except."
+  },
+  {
+   "q": "¿Cómo escribo un comentario en Python?",
+   "a": "Empieza la línea con #. Todo lo que va detrás de # en esa línea se ignora. Para explicaciones más largas de una función, usa un docstring entre comillas triples como primera línea dentro de la función."
+  },
+  {
+   "q": "¿Puedo practicar Python en el móvil?",
+   "a": "Sí. Pylet ejecuta Python 3 en iPhone y iPad, sin conexión y sin cuenta, así que puedes probar cada ejemplo de esta chuleta directamente en el dispositivo."
+  }
+ ]
+}

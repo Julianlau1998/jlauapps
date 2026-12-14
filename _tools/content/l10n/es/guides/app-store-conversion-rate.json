@@ -1,0 +1,255 @@
+{
+ "source": "app-store-conversion-rate",
+ "app": "connect-insights",
+ "slug": "tasa-de-conversion-app-store",
+ "title": "Tasa de conversión del App Store: fórmula y consejos",
+ "description": "Qué significa la tasa de conversión del App Store en App Store Connect, cómo la calcula Apple, qué valor es bueno y cómo mejorarla paso a paso.",
+ "h1": "Tasa de conversión del App Store: cómo se calcula y cómo subirla",
+ "intro": "La tasa de conversión del App Store en App Store Connect es el total de descargas dividido entre las impresiones únicas. El total de descargas son las primeras descargas más las nuevas descargas (un pedido anticipado cuenta una vez, cuando se hace), y las impresiones únicas son el número de dispositivos que vieron tu app en el App Store. Así, 50 descargas con 1.000 impresiones únicas dan una tasa de conversión del 5 %.\n\nNo hay un único valor bueno, porque la tasa depende de tu categoría, del precio y de dónde vienen tus visitantes. Las comparaciones útiles son tu propia tasa a lo largo del tiempo, por fuente de tráfico, y las referencias del grupo de apps similares (peer group benchmarks) que ofrece Apple en App Analytics. Esta guía muestra la fórmula, un ejemplo con cifras, cómo interpretar el dato y qué lo mueve de verdad.",
+ "sections": [
+  {
+   "h2": "Cómo calcula Apple la tasa de conversión",
+   "paragraphs": [
+    "Apple define la tasa de conversión como el total de descargas y pedidos anticipados dividido entre las impresiones de dispositivos únicos. Dicho de forma sencilla:"
+   ],
+   "code": "Tasa de conversión = Total de descargas ÷ Impresiones (dispositivos únicos) × 100\n\nTotal de descargas = Primeras descargas + Nuevas descargas\n(un pedido anticipado cuenta una vez, al hacerse, no otra vez al descargarse)",
+   "list": [
+    "Una impresión se cuenta cuando tu app se ve durante más de un segundo en las pestañas Hoy, Juegos, Apps o Buscar. Las visitas a la página de producto también cuentan como impresiones.",
+    "Las impresiones únicas cuentan cada dispositivo una sola vez en el periodo que miras, así que una persona que ve tu app cinco veces cuenta una vez.",
+    "Las nuevas descargas se cuentan cuando alguien vuelve a tocar el botón de descarga. Las actualizaciones automáticas, las restauraciones del dispositivo o de iCloud y las descargas automáticas en otros dispositivos de la misma cuenta no son descargas.",
+    "Las métricas del App Store aparecen cuando tu app tiene al menos cinco primeras descargas o pedidos anticipados, y App Analytics no incluye watchOS."
+   ]
+  },
+  {
+   "h2": "Tasa de conversión frente a conversión de la página de producto",
+   "paragraphs": [
+    "Es habitual confundir dos tasas. La tasa de conversión principal empieza en la impresión, así que incluye a todos los que solo pasaron por delante de tu icono en los resultados de búsqueda. La de la página de producto empieza más tarde, con quienes ya abrieron tu página. La sección Páginas de producto de App Analytics muestra la conversión de tu página de producto predeterminada y de las personalizadas.",
+    "La tercera tasa de la tabla no es una métrica de Apple, pero se calcula fácilmente y te dice si tu icono, tu nombre y las primeras capturas despiertan curiosidad. Más sobre el embudo en [impresiones frente a visitas a la página de producto](guide:impressions-vs-product-page-views)."
+   ],
+   "table": {
+    "head": [
+     "Tasa",
+     "Fórmula",
+     "Qué te dice"
+    ],
+    "rows": [
+     [
+      "Tasa de conversión",
+      "Total de descargas ÷ impresiones únicas",
+      "Lo bien que toda tu presencia en el App Store convierte visibilidad en descargas"
+     ],
+     [
+      "Conversión de la página de producto",
+      "Descargas desde la página de producto ÷ visitas únicas a la página de producto",
+      "Lo convincente que es tu página para quien la abre"
+     ],
+     [
+      "Tasa de toques (cálculo propio)",
+      "Visitas únicas a la página de producto ÷ impresiones únicas",
+      "Con qué frecuencia el icono, el nombre y las capturas en búsquedas o listas hacen que la gente toque"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Un ejemplo por fuente de tráfico",
+   "paragraphs": [
+    "Las cifras de abajo son inventadas para mostrar el cálculo. La tasa global es una media de fuentes muy distintas, y por eso puede moverse aunque no hayas cambiado nada en tu página de producto."
+   ],
+   "table": {
+    "head": [
+     "Fuente",
+     "Impresiones únicas",
+     "Total de descargas",
+     "Tasa de conversión"
+    ],
+    "rows": [
+     [
+      "Búsqueda en el App Store",
+      "20.000",
+      "1.400",
+      "7,0 %"
+     ],
+     [
+      "Exploración en el App Store",
+      "15.000",
+      "300",
+      "2,0 %"
+     ],
+     [
+      "Referencia web",
+      "800",
+      "160",
+      "20,0 %"
+     ],
+     [
+      "Referencia de app",
+      "1.200",
+      "180",
+      "15,0 %"
+     ],
+     [
+      "Total",
+      "37.000",
+      "2.040",
+      "5,5 %"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Por qué más descargas pueden significar una tasa de conversión más baja",
+   "paragraphs": [
+    "Imagina que Apple destaca tu app y las impresiones de exploración se duplican hasta 30.000, con 600 descargas desde exploración en lugar de 300. Tu total pasa a 2.340 descargas con 52.000 impresiones únicas, una tasa de conversión del 4,5 %. La tasa ha caído un punto entero y, sin embargo, has ganado 300 descargas.",
+    "Importante: lee siempre la tasa de conversión junto a las impresiones y las descargas, y divídela por tipo de fuente antes de cambiar nada. Una caída de la tasa global solo es mala noticia si también ha bajado la tasa de la misma fuente en el mismo país."
+   ]
+  },
+  {
+   "h2": "¿Qué es una buena tasa de conversión en el App Store?",
+   "paragraphs": [
+    "No hay un número que sirva para todas las apps. Las medias publicadas varían mucho según la fuente, el año y la categoría, y mezclan apps con tráfico muy distinto. Tasas que van de pocas unidades hasta bastante más del 10 % pueden ser normales, según cómo sea tu tráfico.",
+    "La mejor referencia está en el propio App Store Connect: las referencias del grupo de apps similares en App Analytics comparan tu tasa de conversión con apps de la misma categoría y el mismo modelo de negocio, con los percentiles 25, 50 y 75. Apple protege cada app con privacidad diferencial y solo muestra un grupo cuando tiene suficientes apps. También puedes cambiar el grupo de volumen de descargas para compararte con apps de un tamaño parecido."
+   ],
+   "table": {
+    "head": [
+     "Suele convertir mejor",
+     "Suele convertir peor"
+    ],
+    "rows": [
+     [
+      "Gente que busca el nombre de tu app",
+      "Búsquedas genéricas en las que tu app es una entre muchas"
+     ],
+     [
+      "Enlaces desde tu web u otra app",
+      "Tráfico de exploración desde listas, rankings y la pestaña Hoy"
+     ],
+     [
+      "Apps gratis con un propósito claro y concreto",
+      "Apps de pago, donde el precio es un obstáculo"
+     ],
+     [
+      "Una página de producto con muchas buenas valoraciones",
+      "Una app nueva con pocas valoraciones o ninguna"
+     ],
+     [
+      "Una ficha en el idioma del visitante",
+      "Una ficha solo en inglés en un país de otra lengua"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Dónde encontrarla en App Store Connect",
+   "list": [
+    "Abre App Store Connect, elige tu app y entra en Analíticas (Analytics).",
+    "La sección Adquisición muestra impresiones únicas, visitas a la página de producto, total de descargas y la tasa de conversión del periodo que elijas.",
+    "Fuentes divide visitas y descargas por tipo de fuente, por ejemplo búsqueda en el App Store, exploración en el App Store, referencia web y referencia de app.",
+    "Páginas de producto muestra el rendimiento de tu página predeterminada y de las personalizadas, conversión incluida.",
+    "Filtra por territorio y dispositivo para comparar lo comparable. Las referencias del grupo de apps similares muestran tu tasa junto a la de apps parecidas."
+   ]
+  },
+  {
+   "h2": "Por qué ha cambiado tu tasa de conversión",
+   "table": {
+    "head": [
+     "Lo que ves",
+     "Causa probable",
+     "Qué revisar"
+    ],
+    "rows": [
+     [
+      "Las impresiones se disparan y la tasa baja",
+      "Te han destacado, subes en los rankings o apareces en un término genérico",
+      "Divide por tipo de fuente: ¿exploración o búsqueda?"
+     ],
+     [
+      "La tasa baja con impresiones estables",
+      "Capturas, icono o precio nuevos, o una racha de malas reseñas",
+      "Tu último cambio en la ficha y las valoraciones recientes"
+     ],
+     [
+      "La tasa sube y las impresiones bajan",
+      "Has perdido posiciones en términos genéricos y mantienes las búsquedas de marca",
+      "Rankings de palabras clave e impresiones de búsqueda"
+     ],
+     [
+      "Cambio solo en un país",
+      "Localización, un competidor local o el nivel de precio",
+      "Filtra por territorio"
+     ],
+     [
+      "Pico repentino de la tasa",
+      "Un enlace desde una web, una newsletter u otra app",
+      "Fuentes de referencia web y de app"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo mejorar tu tasa de conversión en el App Store",
+   "paragraphs": [
+    "La mayoría de las descargas ocurren sin que nadie lea tu descripción. La gente decide por el icono, el nombre, el subtítulo, las primeras capturas y la valoración, muchas veces directamente en los resultados de búsqueda. Trabaja eso primero."
+   ],
+   "list": [
+    "Icono: sencillo, legible en tamaño pequeño y claramente distinto de las apps que tiene al lado en los resultados.",
+    "Primeras capturas: muestra la ventaja principal en las dos o tres primeras, cada una con un texto corto. En los resultados de búsqueda es todo lo que mucha gente ve.",
+    "Subtítulo: di qué hace la app con las palabras que la gente busca. Esas mismas palabras ayudan a tu posicionamiento, consulta [palabras clave del App Store](guide:aso-keywords).",
+    "Valoraciones: la media y el número de valoraciones aparecen en los resultados de búsqueda. Pide la valoración a usuarios contentos en el momento adecuado, como se explica en [cómo conseguir más valoraciones en el App Store](guide:get-more-app-store-ratings).",
+    "Respuestas a reseñas: una [respuesta a una mala reseña](guide:reply-to-app-store-reviews) tranquila y útil da confianza a quien lee tu página.",
+    "Relevancia: aparecer en búsquedas que no encajan con tu app trae impresiones que nunca convierten. Quita las palabras clave que traen impresiones pero no descargas.",
+    "Localización: una ficha en el idioma del visitante, con capturas que muestran textos localizados, suele convertir mejor que el inglés en todas partes.",
+    "Páginas de producto personalizadas: lleva a la gente de una campaña, una web o un tema concretos a una página con capturas que encajan con lo que buscaba.",
+    "Texto promocional: puedes cambiarlo cuando quieras sin publicar una versión nueva, ideal para mensajes de temporada y novedades."
+   ]
+  },
+  {
+   "h2": "Prueba cambios sin engañarte",
+   "paragraphs": [
+    "La optimización de la página de producto de App Store Connect prueba hasta tres variantes de tu icono, tus capturas y tu vista previa de la app frente a tu página original, durante un máximo de 90 días y con una prueba a la vez. Los visitantes se reparten entre las versiones, así que la estacionalidad y los destacados afectan a todas por igual. Los iconos alternativos tienen que estar incluidos en el binario de tu app. Las variantes con capturas o vistas previas nuevas necesitan la aprobación de App Review, pero no una versión nueva de la app.",
+    "El nombre, el subtítulo y las palabras clave no se pueden probar así. Para esos campos, cambia una sola cosa por versión y compara la misma fuente y el mismo país durante al menos una semana antes y después.",
+    "Consejo: apunta la fecha de cada cambio en la ficha. Si no, tres semanas después no recordarás por qué se movió la tasa."
+   ]
+  },
+  {
+   "h2": "Seguir la conversión con Connect Insights",
+   "paragraphs": [
+    "Connect Insights muestra impresiones, visitas a la página de producto, conversión y de dónde vienen tus descargas en iPhone, iPad, Mac y Apple Watch, junto a descargas e ingresos. Las marcas de lanzamiento y las notas aparecen en cada gráfico, y los cambios en la ficha muestran rankings y descargas desde la búsqueda antes y después, para que veas qué cambio movió las cifras. La analítica del App Store forma parte de Connect Insights Pro. La app usa tu propia clave de la API de App Store Connect, que se queda en el llavero de tu dispositivo."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo se calcula la tasa de conversión del App Store?",
+   "a": "Apple divide el total de descargas (primeras descargas más nuevas descargas) y los pedidos anticipados entre las impresiones de dispositivos únicos. 50 descargas con 1.000 impresiones únicas son un 5 %."
+  },
+  {
+   "q": "¿Qué es una buena tasa de conversión en el App Store?",
+   "a": "Depende de la categoría, el precio y la fuente de tráfico, así que no hay un número universal. Compara tu tasa a lo largo del tiempo, dividida por fuente, y con las referencias del grupo de apps similares en App Analytics, que muestran los percentiles 25, 50 y 75 de apps parecidas."
+  },
+  {
+   "q": "¿La tasa de conversión incluye las nuevas descargas?",
+   "a": "Sí. Apple usa el total de descargas, es decir, primeras descargas más nuevas descargas. Las actualizaciones, las restauraciones y las descargas automáticas en otros dispositivos no cuentan."
+  },
+  {
+   "q": "¿Por qué baja mi tasa de conversión mientras suben las descargas?",
+   "a": "Normalmente porque recibes más impresiones con poca intención de descarga, por ejemplo desde exploración tras un destacado o por aparecer en una búsqueda genérica. Esas convierten peor y bajan la media. Divide la tasa por tipo de fuente para ver si algo ha empeorado de verdad."
+  },
+  {
+   "q": "¿Qué diferencia hay entre la tasa de conversión y la conversión de la página de producto?",
+   "a": "La tasa de conversión empieza en las impresiones únicas, incluidas las personas que solo vieron tu icono en una lista. La conversión de la página de producto solo mira a quienes abrieron tu página y cuántos de ellos descargaron."
+  },
+  {
+   "q": "¿Por qué no aparece la tasa de conversión de mi app en App Store Connect?",
+   "a": "Las métricas del App Store solo aparecen cuando tu app tiene al menos cinco primeras descargas o pedidos anticipados. Además, App Analytics no incluye watchOS."
+  },
+  {
+   "q": "¿Cuánto debo esperar antes de valorar un cambio en la ficha?",
+   "a": "Al menos una semana, comparando la misma fuente y el mismo país antes y después. Las pruebas de optimización de la página de producto pueden durar hasta 90 días y reparten a los visitantes al mismo tiempo, lo que da resultados más limpios."
+  },
+  {
+   "q": "¿Las valoraciones influyen en la tasa de conversión del App Store?",
+   "a": "En la práctica, sí. La media de estrellas y el número de valoraciones aparecen en los resultados de búsqueda y en la página de producto, y son de lo primero que mira la gente antes de descargar."
+  }
+ ]
+}

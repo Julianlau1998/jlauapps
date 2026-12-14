@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REMOTE HOST IDENTIFICATION HAS CHANGED: solución en SSH</title>
+<meta name="description" content="Soluciona «WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!» y «Host key verification failed»: comprueba la nueva huella y ejecuta ssh-keygen -R host.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/ssh-clave-host-cambiada/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/ssh-host-key-changed/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-host-key-geaendert/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/ssh-clave-host-cambiada/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/ssh-remote-host-identification-has-changed/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/ssh-host-key-changed/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/ssh-host-key-changed/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="REMOTE HOST IDENTIFICATION HAS CHANGED: solución en SSH">
+<meta property="og:description" content="Soluciona «WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!» y «Host key verification failed»: comprueba la nueva huella y ejecuta ssh-keygen -R host.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/ssh-clave-host-cambiada/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-ssh-host-key-changed.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SSH «REMOTE HOST IDENTIFICATION HAS CHANGED»: qué significa y cómo solucionarlo", "description": "Soluciona «WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!» y «Host key verification failed»: comprueba la nueva huella y ejecuta ssh-keygen -R host.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/es/guias/ssh-clave-host-cambiada/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/es/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "SSH «REMOTE HOST IDENTIFICATION HAS CHANGED»: qué significa y cómo solucionarlo", "item": "https://jlauapps.com/es/guias/ssh-clave-host-cambiada/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo soluciono «REMOTE HOST IDENTIFICATION HAS CHANGED»?", "acceptedAnswer": {"@type": "Answer", "text": "Comprueba que la nueva huella coincide con la del servidor (por la consola del proveedor o con ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub en el servidor). Después ejecuta ssh-keygen -R nombrehost, vuelve a conectarte y acepta la nueva clave."}}, {"@type": "Question", "name": "¿Qué significa «Host key verification failed»?", "acceptedAnswer": {"@type": "Answer", "text": "SSH ha rechazado la conexión porque no ha podido confirmar la identidad del servidor. O la clave guardada no coincide (y ves también el aviso grande encima), o el host es desconocido y SSH no ha podido preguntarte, por ejemplo en un script, en git o en CI."}}, {"@type": "Question", "name": "¿«remote host identification has changed» significa que me han hackeado?", "acceptedAnswer": {"@type": "Answer", "text": "Normalmente no. La mayoría de los casos se deben a servidores reinstalados, direcciones IP reutilizadas y VM reconstruidas. Aun así puede ser un ataque de intermediario, así que compara la huella antes de confiar en la nueva clave, sobre todo en una wifi pública."}}, {"@type": "Question", "name": "¿Cómo borro un host de known_hosts?", "acceptedAnswer": {"@type": "Answer", "text": "Ejecuta ssh-keygen -R nombrehost, o ssh-keygen -R \"[nombrehost]:puerto\" para un servidor en un puerto distinto del 22. También borra las entradas con hash y guarda una copia de seguridad en ~/.ssh/known_hosts.old."}}, {"@type": "Question", "name": "¿Por qué vuelve el aviso después de ssh-keygen -R?", "acceptedAnswer": {"@type": "Answer", "text": "La entrada está guardada con otro nombre: la dirección IP, un alias o la forma [host]:puerto de un puerto no estándar. Borra también esa forma, o elimina la línea cuyo número aparece en la línea Offending key."}}, {"@type": "Question", "name": "¿Puedo borrar el archivo known_hosts entero?", "acceptedAnswer": {"@type": "Answer", "text": "Puedes, pero entonces todos los servidores vuelven a ser nuevos y pierdes la protección para todos hasta que compruebes de nuevo cada huella. Borrar solo esa entrada es más seguro."}}, {"@type": "Question", "name": "¿Pongo StrictHostKeyChecking en no?", "acceptedAnswer": {"@type": "Answer", "text": "No. Hace que SSH confíe en cualquier servidor, también en el de un atacante. Para automatizar usa StrictHostKeyChecking accept-new, que solo confía en la primera clave que ve y sigue rechazando las claves cambiadas."}}, {"@type": "Question", "name": "¿Dónde encuentro la huella de la clave de host de un servidor?", "acceptedAnswer": {"@type": "Answer", "text": "En el servidor, ejecuta ssh-keygen -lf sobre los archivos /etc/ssh/ssh_host_*_key.pub. Muchos proveedores de nube también muestran las huellas en el log de arranque o en la consola web de la instancia."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/ssh-host-key-changed/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/ssh-host-key-geaendert/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/ssh-clave-host-cambiada/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/ssh-remote-host-identification-has-changed/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/ssh-host-key-changed/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Serverline</p>
+    <h1>SSH «REMOTE HOST IDENTIFICATION HAS CHANGED»: qué significa y cómo solucionarlo</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Actualizado: diciembre 2026</time></p>
+    <div class="guide-intro"><p>«WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!» significa que el servidor ha enviado una clave de host distinta de la que SSH guardó en ~/.ssh/known_hosts la última vez que te conectaste. Lo normal es que el servidor se haya reinstalado o que su dirección IP pertenezca ahora a otra máquina, pero también puede ser un ataque de intermediario (man-in-the-middle). Comprueba la nueva huella en el propio servidor y, solo si coincide, borra la entrada antigua con ssh-keygen -R nombrehost y vuelve a conectarte.</p><p>«Host key verification failed.» es la línea que viene a continuación cuando SSH se niega a conectar. También aparece sola cuando un script, git o un trabajo de CI se conecta a un host que nunca ha visto. Esta guía muestra el mensaje completo, las causas habituales, cómo verificar la nueva clave, la solución exacta para cada caso (incluidos servidores en otros puertos) y por qué no deberías desactivar la comprobación.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/serverline/">Serverline: Cliente SSH y SFTP</a><p>Terminal, tmux y widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#el-mensaje-de-error-completo">El mensaje de error completo</a></li><li><a href="#por-que-cambia-la-clave-de-host">Por qué cambia la clave de host</a></li><li><a href="#clave-cambiada-o-ataque-real-como-distinguirlos">Clave cambiada o ataque real: cómo distinguirlos</a></li><li><a href="#como-verificar-la-nueva-huella">Cómo verificar la nueva huella</a></li><li><a href="#solucion-borra-la-clave-antigua-con-ssh-keygen-r">Solución: borra la clave antigua con ssh-keygen -R</a></li><li><a href="#servidores-en-otros-puertos-la-forma-host-puerto">Servidores en otros puertos: la forma [host]:puerto</a></li><li><a href="#alternativa-borra-la-linea-por-su-numero">Alternativa: borra la línea por su número</a></li><li><a href="#known-hosts-explicado">known_hosts explicado</a></li><li><a href="#host-key-verification-failed-sin-el-aviso-grande">«Host key verification failed» sin el aviso grande</a></li><li><a href="#stricthostkeychecking-por-que-no-deberias-desactivarlo">StrictHostKeyChecking: por qué no deberías desactivarlo</a></li><li><a href="#claves-de-host-cambiadas-en-apps-ssh-para-iphone-y-ipad">Claves de host cambiadas en apps SSH para iPhone y iPad</a></li></ol></details>
+    <section id="el-mensaje-de-error-completo"><h2>El mensaje de error completo</h2><p>Esto es lo que muestra OpenSSH cuando la clave guardada y la recibida no coinciden. Las líneas importantes son la huella que ha enviado ahora el servidor, el archivo y el número de línea de la entrada antigua (known_hosts:7) y la última línea, que te dice que SSH ha cortado la conexión.</p><pre><code>@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!
+Someone could be eavesdropping on you right now (man-in-the-middle attack)!
+It is also possible that a host key has just been changed.
+The fingerprint for the ED25519 key sent by the remote host is
+SHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE.
+Please contact your system administrator.
+Add correct host key in /home/ana/.ssh/known_hosts to get rid of this message.
+Offending ED25519 key in /home/ana/.ssh/known_hosts:7
+Host key for server.example.com has changed and you have requested strict checking.
+Host key verification failed.</code></pre><ul><li>En Debian y Ubuntu el mensaje suele terminar con una línea remove with: ssh-keygen -f ... -R ... lista para copiar.</li><li>Si StrictHostKeyChecking está en no, aparece el mismo aviso, pero SSH conecta igualmente con el inicio de sesión por contraseña y las redirecciones desactivados. Eso no es una solución.</li></ul></section><section id="por-que-cambia-la-clave-de-host"><h2>Por qué cambia la clave de host</h2><p>Cada servidor SSH tiene su propio par de claves, creado al instalar OpenSSH. Tu cliente guarda la mitad pública en la primera conexión y la comprueba a partir de entonces. Si la clave es otra, SSH no puede distinguir un cambio inofensivo de un ataque, así que se detiene. Casi siempre el motivo es de lo más aburrido:</p><div class="table-wrap"><table><thead><tr><th>Causa</th><th>Situación típica</th><th>¿Esperable?</th></tr></thead><tbody><tr><td>Servidor reinstalado o reconstruido</td><td>Nueva imagen del sistema en un VPS, droplet reconstruido, tarjeta SD de la Raspberry Pi regrabada</td><td>Sí, si lo has hecho tú</td></tr><tr><td>Dirección IP reutilizada</td><td>Borraste un servidor en la nube y el proveedor dio su IP a otro, o el DHCP dio la IP de un servidor de casa a otro dispositivo</td><td>Sí, habitual en la nube y en redes domésticas</td></tr><tr><td>El nombre DNS apunta a otro sitio</td><td>Dominio movido a un servidor nuevo, balanceador de carga con varios backends con claves distintas</td><td>Sí, tras una migración</td></tr><tr><td>Claves de host regeneradas</td><td>El administrador borró /etc/ssh/ssh_host_* o una VM clonada recibió claves nuevas</td><td>Pregunta al administrador</td></tr><tr><td>Mismo puerto local, otra máquina</td><td>Varias VM o contenedores redirigidos a localhost:2222 uno tras otro</td><td>Sí, en entornos de desarrollo</td></tr><tr><td>Ataque de intermediario</td><td>No ha cambiado nada en el servidor y estás en una wifi pública o en una red desconocida</td><td>No: no te conectes</td></tr></tbody></table></div></section><section id="clave-cambiada-o-ataque-real-como-distinguirlos"><h2>Clave cambiada o ataque real: cómo distinguirlos</h2><p>Pregúntate si le ha pasado algo a ese servidor. Si lo reinstalaste ayer, el aviso es lo esperado. Si no ha cambiado nada y estás en la red de un hotel o de una cafetería, trátalo como hostil: desconéctate y compruébalo desde otra red.</p><p>Importante: la única prueba fiable es comparar la huella del aviso con la real del servidor, obtenida por un canal que no pase por el mismo camino de red. Nunca escribas una contraseña en una conexión que haya mostrado este aviso sin haberlo comprobado antes.</p></section><section id="como-verificar-la-nueva-huella"><h2>Cómo verificar la nueva huella</h2><p>Lee las huellas del propio servidor en la consola web de tu proveedor de hosting (Hetzner, DigitalOcean, AWS y otros ofrecen una consola en el navegador) o pregunta a quien administra el servidor. Compara el tipo de clave y el valor SHA256 con los del aviso. Tienen que coincidir carácter por carácter.</p><pre><code># en el servidor (por la consola web del proveedor, no por SSH)
+for f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf &quot;$f&quot;; done
+# 256 SHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE root@server (ED25519)
+# 3072 SHA256:k9Lr0...                                   root@server (RSA)
+
+# desde otra red de confianza, sin iniciar sesión
+ssh-keyscan -t ed25519 server.example.com | ssh-keygen -lf -</code></pre><ul><li>Muchas imágenes de nube muestran las huellas de las claves de host en el log de arranque la primera vez que se inician. En AWS las ves en Get system log de la instancia, entre las líneas marcadas con BEGIN SSH HOST KEY FINGERPRINTS.</li><li>Para GitHub, GitLab y servicios parecidos, compara con las huellas que publican en su documentación. GitHub sustituyó su clave de host RSA en marzo de 2023, y eso provocó exactamente este aviso a mucha gente.</li></ul></section><section id="solucion-borra-la-clave-antigua-con-ssh-keygen-r"><h2>Solución: borra la clave antigua con ssh-keygen -R</h2><p>Cuando la huella sea correcta, borra la entrada antigua. ssh-keygen -R elimina de ~/.ssh/known_hosts todas las claves de ese host, también de las líneas con hash, y guarda una copia de seguridad en known_hosts.old. Después vuelve a conectarte: SSH te pregunta una vez si confías en la nueva clave y respondes yes.</p><pre><code># borra todas las claves guardadas para este nombre de host
+ssh-keygen -R server.example.com
+
+# puede haber entradas antiguas guardadas con la dirección IP
+ssh-keygen -R 203.0.113.10
+
+# servidor en un puerto no estándar: corchetes y puerto, entre comillas
+ssh-keygen -R &quot;[server.example.com]:2222&quot;
+
+# vuelve a conectarte, compara la huella y responde yes
+ssh server.example.com</code></pre></section><a class="guide-feature" href="/es/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Hazlo con Serverline</b><small>Terminal, tmux y widgets</small><em>Más información →</em></span></a><section id="servidores-en-otros-puertos-la-forma-host-puerto"><h2>Servidores en otros puertos: la forma [host]:puerto</h2><p>Para cualquier puerto distinto del 22, OpenSSH guarda el host como [nombre]:puerto. ssh-keygen -R server.example.com no toca esa entrada, así que el aviso vuelve una y otra vez. Usa la forma con corchetes y ponla entre comillas, porque zsh y otros shells interpretan los corchetes como un patrón.</p><pre><code>ssh-keygen -R &quot;[server.example.com]:2222&quot;
+ssh-keygen -R &quot;[localhost]:2222&quot;         # típico con Vagrant o Docker
+ssh-keygen -R &quot;[192.168.1.50]:2222&quot;</code></pre></section><section id="alternativa-borra-la-linea-por-su-numero"><h2>Alternativa: borra la línea por su número</h2><p>El aviso indica la línea exacta, por ejemplo known_hosts:7. Puedes borrar esa línea directamente. Es práctico cuando ssh-keygen -R no encuentra la entrada porque se escribió con un alias o con una IP antigua.</p><pre><code># Linux
+sed -i &#x27;7d&#x27; ~/.ssh/known_hosts
+
+# macOS (el sed de BSD necesita un argumento vacío tras -i)
+sed -i &#x27;&#x27; &#x27;7d&#x27; ~/.ssh/known_hosts</code></pre></section><section id="known-hosts-explicado"><h2>known_hosts explicado</h2><p>~/.ssh/known_hosts es un archivo de texto plano con una línea por host y tipo de clave: el nombre de host (o [nombre]:puerto), el tipo de clave y la clave pública. Un archivo del sistema en /etc/ssh/ssh_known_hosts puede añadir entradas para todos los usuarios. En Debian y Ubuntu, HashKnownHosts está activado por defecto, así que los nombres de host se guardan como hashes que empiezan por |1| y no los encuentras con grep. Usa ssh-keygen -F en su lugar.</p><pre><code># una línea por host y tipo de clave
+server.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...
+[server.example.com]:2222 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...
+|1|kU9sYq...=|3bXr...= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYA...
+
+# busca la entrada de un host (funciona también con líneas con hash)
+ssh-keygen -F server.example.com</code></pre><ul><li>Un host puede tener varias líneas, una por tipo de clave (Ed25519, ECDSA, RSA). El aviso solo aparece cuando difiere una clave del mismo tipo.</li><li>Si tu cliente recibe un tipo de clave que aún no tiene guardado, verás la pregunta normal de la primera conexión con la nota de que ya se conocen claves de otro tipo para ese host. Comprueba esa huella de la misma forma.</li><li>Desde OpenSSH 8.5 el cliente también aprende las claves adicionales que un servidor anuncia tras un inicio de sesión correcto (UpdateHostKeys), lo que hace más fáciles las rotaciones de claves.</li></ul></section><section id="host-key-verification-failed-sin-el-aviso-grande"><h2>«Host key verification failed» sin el aviso grande</h2><p>Si solo ves Host key verification failed., SSH no ha podido preguntarte. Pasa cuando el host es desconocido y no hay terminal para responder: git push, rsync o scp en un script, una tarea de cron, un pipeline de CI o ssh -o BatchMode=yes. También pasa si respondiste no a la pregunta de la huella.</p><p>Se arregla añadiendo la clave de host una vez, tras comprobarla. Para un trabajo de CI, guarda la línea de known_hosts verificada como secreto o en el repositorio en lugar de escanear en cada ejecución, porque un escaneo dentro del pipeline confiaría en cualquiera que responda.</p><pre><code># conéctate una vez a mano y responde yes tras comparar la huella
+ssh git@github.com
+
+# o añade la clave y comprueba su huella antes de fiarte de ella
+ssh-keyscan -t ed25519 github.com &gt;&gt; ~/.ssh/known_hosts
+ssh-keygen -lf ~/.ssh/known_hosts | grep -i github</code></pre></section><section id="stricthostkeychecking-por-que-no-deberias-desactivarlo"><h2>StrictHostKeyChecking: por qué no deberías desactivarlo</h2><p>Muchas respuestas de foros sugieren StrictHostKeyChecking no o UserKnownHostsFile /dev/null. Así desaparece el mensaje, porque SSH pasa a confiar en cualquier servidor, también en el de un atacante. La comprobación de la clave de host es lo único que demuestra que hablas con tu servidor y no con alguien que se ha puesto en medio.</p><pre><code># ~/.ssh/config: una opción segura para automatizar
+Host build-*
+    StrictHostKeyChecking accept-new</code></pre><div class="table-wrap"><table><thead><tr><th>Valor</th><th>Host nuevo</th><th>Clave cambiada</th><th>Úsalo para</th></tr></thead><tbody><tr><td><code>ask</code> (por defecto)</td><td>Te pregunta</td><td>Rechaza</td><td>Uso interactivo</td></tr><tr><td><code>accept-new</code></td><td>Lo guarda sin preguntar</td><td>Rechaza</td><td>Scripts y automatización, donde se confía en el primer contacto</td></tr><tr><td><code>yes</code></td><td>Rechaza</td><td>Rechaza</td><td>Entornos estrictos con un known_hosts gestionado</td></tr><tr><td><code>no</code></td><td>Lo guarda sin preguntar</td><td>Avisa y conecta con restricciones</td><td>Evítalo</td></tr></tbody></table></div></section><section id="claves-de-host-cambiadas-en-apps-ssh-para-iphone-y-ipad"><h2>Claves de host cambiadas en apps SSH para iPhone y iPad</h2><p>Las apps SSH de iOS guardan su propia lista de hosts conocidos dentro de la app, separada de ~/.ssh/known_hosts en tu Mac o PC. Por eso un servidor reinstalado puede provocar el aviso en la app aunque ya lo hayas arreglado en el ordenador, y la solución es confirmar o restablecer la clave en la app después de comprobar la huella.</p><p><a class="app-mention" href="/es/serverline/">Serverline</a>: Cliente SSH y SFTP verifica la clave de host en cada conexión y muestra un aviso claro cuando una clave cambia, para que puedas comparar la huella antes de que pase nada más. Nuestra guía de <a href="/es/guias/ssh-en-iphone/">SSH desde iPhone y iPad</a> explica la primera conexión, y la guía de <a href="/es/guias/archivo-config-ssh/">~/.ssh/config</a> explica los alias de host y las opciones por host.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/serverline/">Serverline: Cliente SSH y SFTP</a></h2>
+        <p>Tus servidores en el bolsillo: un terminal de verdad, tmux que aguanta los cortes, editor SFTP, widgets de CPU, RAM y disco y alertas cuando algo se cae.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/serverline/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cómo soluciono «REMOTE HOST IDENTIFICATION HAS CHANGED»?</summary><p>Comprueba que la nueva huella coincide con la del servidor (por la consola del proveedor o con ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub en el servidor). Después ejecuta ssh-keygen -R nombrehost, vuelve a conectarte y acepta la nueva clave.</p></details><details><summary>¿Qué significa «Host key verification failed»?</summary><p>SSH ha rechazado la conexión porque no ha podido confirmar la identidad del servidor. O la clave guardada no coincide (y ves también el aviso grande encima), o el host es desconocido y SSH no ha podido preguntarte, por ejemplo en un script, en git o en CI.</p></details><details><summary>¿«remote host identification has changed» significa que me han hackeado?</summary><p>Normalmente no. La mayoría de los casos se deben a servidores reinstalados, direcciones IP reutilizadas y VM reconstruidas. Aun así puede ser un ataque de intermediario, así que compara la huella antes de confiar en la nueva clave, sobre todo en una wifi pública.</p></details><details><summary>¿Cómo borro un host de known_hosts?</summary><p>Ejecuta ssh-keygen -R nombrehost, o ssh-keygen -R &quot;[nombrehost]:puerto&quot; para un servidor en un puerto distinto del 22. También borra las entradas con hash y guarda una copia de seguridad en ~/.ssh/known_hosts.old.</p></details><details><summary>¿Por qué vuelve el aviso después de ssh-keygen -R?</summary><p>La entrada está guardada con otro nombre: la dirección IP, un alias o la forma [host]:puerto de un puerto no estándar. Borra también esa forma, o elimina la línea cuyo número aparece en la línea Offending key.</p></details><details><summary>¿Puedo borrar el archivo known_hosts entero?</summary><p>Puedes, pero entonces todos los servidores vuelven a ser nuevos y pierdes la protección para todos hasta que compruebes de nuevo cada huella. Borrar solo esa entrada es más seguro.</p></details><details><summary>¿Pongo StrictHostKeyChecking en no?</summary><p>No. Hace que SSH confíe en cualquier servidor, también en el de un atacante. Para automatizar usa StrictHostKeyChecking accept-new, que solo confía en la primera clave que ve y sigue rechazando las claves cambiadas.</p></details><details><summary>¿Dónde encuentro la huella de la clave de host de un servidor?</summary><p>En el servidor, ejecuta ssh-keygen -lf sobre los archivos /etc/ssh/ssh_host_*_key.pub. Muchos proveedores de nube también muestran las huellas en el log de arranque o en la consola web de la instancia.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/es/serverline/">Serverline</a>
+    <p>Terminal, tmux y widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/ssh-en-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Cómo conectarte por SSH desde tu iPhone o iPad</h3>
+  <p>Cómo usar SSH desde iPhone o iPad: elige un cliente, introduce host, usuario y puerto, verifica la clave de host, entra con clave y mantén la sesión con tmux.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/archivo-config-ssh/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>El archivo de configuración SSH explicado: ~/.ssh/config con ejemplos</h3>
+  <p>Cómo funciona ~/.ssh/config: Host, HostName, User, Port, IdentityFile, ProxyJump y comodines, con ejemplos para copiar, un archivo completo y errores comunes.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ssh-permission-denied-publickey/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Cómo solucionar «Permission denied (publickey)» en SSH</h3>
+  <p>Soluciona «Permission denied (publickey)» en SSH: usuario incorrecto, clave fuera de authorized_keys, permisos, clave equivocada, ssh -v y sshd_config.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/mejor-cliente-ssh-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Los mejores clientes SSH para iPhone y iPad, comparados</h3>
+  <p>Las mejores apps SSH para iPhone y iPad comparadas: Termius, Blink Shell, Prompt 3, ShellFish, WebSSH, Serverline y shells gratis. Sync, mosh, SFTP, precio.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Escribir y programar</h3><ul><li><a href="/es/code-editor/">Code Editor</a></li><li><a href="/es/python-editor/">Pylet</a></li><li><a href="/es/dbeditor/">DB Editor</a></li><li><a href="/es/serverline/">Serverline</a></li><li><a href="/es/latex-editor/">Texlet</a></li><li><a href="/es/markdown-editor/">Markdown Editor y Visor</a></li><li><a href="/es/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jugar y aprender</h3><ul><li><a href="https://yarnspace.app/es/">YarnSpace</a></li><li><a href="/es/cardfox/">Cardfox</a></li><li><a href="/es/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Dinero y negocios</h3><ul><li><a href="/es/adnumbers/">AdNumbers</a></li><li><a href="/es/connect-insights/">Connect Insights</a></li><li><a href="/es/ranktutor/">RankTutor</a></li><li><a href="/es/netora/">Netora</a></li><li><a href="/es/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Salud y fitness</h3><ul><li><a href="/es/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculadoras para el día a día</h3><ul><li><a href="/es/finance-tracker/">Finance Tracker</a></li><li><a href="/es/gas-cost-calculator/">Coste Gasolina y Consumo</a></li><li><a href="/es/mwst-rechner/">Calculadora IVA</a></li><li><a href="/es/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/es/guias/">Guías</a></li><li><a href="/es/#contact">Contacto</a></li><li><a href="/imprint/">Aviso legal</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

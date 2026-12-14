@@ -1,0 +1,266 @@
+{
+ "source": "secure-ssh-server",
+ "app": "serverline",
+ "slug": "securiser-serveur-ssh",
+ "title": "Sécuriser un serveur SSH : checklist et fail2ban",
+ "description": "Sécuriser SSH : connexion par clé seule, pas de root, AllowUsers, pare-feu ufw, fail2ban, mises à jour automatiques et vérification sshd -t, dans un ordre sûr.",
+ "h1": "Comment sécuriser un serveur SSH : la checklist de durcissement",
+ "intro": "Pour sécuriser un serveur SSH, n’autorisez que la connexion par clé (PasswordAuthentication no), interdisez la connexion root (PermitRootLogin no), limitez SSH aux utilisateurs qui en ont besoin (AllowUsers), n’ouvrez que le port SSH dans un pare-feu comme ufw, bannissez les échecs de connexion répétés avec fail2ban, et installez automatiquement les mises à jour de sécurité. Ces six étapes arrêtent presque toutes les attaques réelles contre SSH. Le reste n’est que réglage fin.\n\nCette checklist parcourt chaque étape dans un ordre sûr, avec les réglages exacts de sshd_config et les commandes pour les vérifier. La règle la plus importante vient en premier : gardez une deuxième session ouverte et lancez sshd -t avant chaque rechargement, pour qu’une faute de frappe ne vous enferme jamais hors de votre propre serveur. À la fin, vous trouverez un fichier de durcissement complet à copier, et une courte liste de conseils populaires dont vous pouvez vous passer.",
+ "sections": [
+  {
+   "h2": "La checklist de durcissement SSH en un coup d’œil",
+   "table": {
+    "head": [
+     "Étape",
+     "Réglage ou commande",
+     "Ce que cela bloque"
+    ],
+    "rows": [
+     [
+      "1. Clés seulement",
+      "`PasswordAuthentication no`",
+      "La devinette de mots de passe, les mots de passe réutilisés ou fuités"
+     ],
+     [
+      "2. Pas de connexion root",
+      "`PermitRootLogin no`",
+      "Les attaques sur le seul nom d’utilisateur que tout serveur possède"
+     ],
+     [
+      "3. Liste blanche",
+      "`AllowUsers deploy`",
+      "Les connexions via des comptes oubliés ou de service"
+     ],
+     [
+      "4. Moins de surface d’attaque",
+      "`MaxAuthTries 3`, `X11Forwarding no`",
+      "Les longues sessions de devinette, les fonctions inutilisées"
+     ],
+     [
+      "5. Pare-feu",
+      "`ufw allow OpenSSH`, `ufw enable`",
+      "L’accès à tous les autres ports"
+     ],
+     [
+      "6. fail2ban",
+      "`[sshd] enabled = true`",
+      "Le bruit dans les logs et les tentatives répétées d’une même IP"
+     ],
+     [
+      "7. Mises à jour",
+      "`unattended-upgrades`",
+      "Les failles connues d’OpenSSH et du système"
+     ],
+     [
+      "8. Facultatif : 2FA",
+      "`AuthenticationMethods publickey,keyboard-interactive`",
+      "Une clé volée seule ne suffit plus"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Avant de toucher à quoi que ce soit : comment ne pas s’enfermer dehors",
+   "paragraphs": [
+    "Chaque erreur dans sshd_config peut vous coûter l’accès au serveur. Quatre habitudes rendent le durcissement sûr : gardez la session actuelle ouverte et ouvrez-en une deuxième en secours, vérifiez le fichier avec sshd -t après chaque changement, appliquez-le avec reload plutôt qu’un redémarrage, et testez avec une nouvelle connexion avant de fermer les anciennes. Un reload ou un restart de sshd ne met pas fin aux sessions déjà ouvertes : votre session de secours reste utilisable même si les nouveaux réglages sont faux.",
+    "Important : trouvez avant de commencer comment joindre votre serveur sans SSH. Presque tous les hébergeurs ont une console web ou un système de secours (KVM ou mode rescue chez OVHcloud, console chez Scaleway, Hetzner et DigitalOcean, EC2 Serial Console chez AWS, Console Connection chez Oracle Cloud). Pour un Raspberry Pi ou un serveur à la maison, c’est un clavier et un écran."
+   ],
+   "code": "# 1. gardez cette session ouverte, ouvrez-en une DEUXIÈME et restez-y connecté aussi\n# 2. après chaque changement : vérifier la syntaxe\nsudo sshd -t && echo OK\n# 3. appliquer sans couper les sessions existantes\nsudo systemctl reload ssh      # Debian, Ubuntu\nsudo systemctl reload sshd     # Fedora, RHEL, Rocky, Alma, Arch\n# 4. tester avec une NOUVELLE connexion avant de fermer les anciennes\nssh deploy@203.0.113.10"
+  },
+  {
+   "h2": "Où placer vos réglages : sshd_config.d et « la première valeur gagne »",
+   "paragraphs": [
+    "Sur Debian, Ubuntu, Fedora et RHEL, /etc/ssh/sshd_config commence par Include /etc/ssh/sshd_config.d/*.conf. Pour la plupart des options, sshd utilise la première valeur qu’il lit : un fichier de sshd_config.d l’emporte donc sur tout ce qui se trouve plus bas dans le fichier principal. C’est pourquoi modifier PasswordAuthentication dans le fichier principal reste parfois sans effet : les images cloud fournissent souvent /etc/ssh/sshd_config.d/50-cloud-init.conf avec PasswordAuthentication yes.",
+    "La méthode propre est un fichier à vous qui passe avant tous les autres dans l’ordre alphabétique, par exemple 00-hardening.conf. Il est lu en premier, survit aux mises à jour de paquets et regroupe vos changements au même endroit. sshd -T montre quelle valeur l’emporte réellement."
+   ],
+   "code": "# quels fichiers complémentaires existent, et que règlent-ils ?\nls /etc/ssh/sshd_config.d/\ngrep -r . /etc/ssh/sshd_config.d/\n\n# la ligne Include est-elle en haut du fichier principal ?\ngrep -n Include /etc/ssh/sshd_config\n\n# créer votre propre fichier, lu en premier\nsudo nano /etc/ssh/sshd_config.d/00-hardening.conf"
+  },
+  {
+   "h2": "Étape 1 : n’autoriser que la connexion par clé SSH",
+   "paragraphs": [
+    "Les mots de passe peuvent être devinés, réutilisés ou fuiter. Une clé SSH ne se devine pas : désactiver la connexion par mot de passe supprime la cible principale des bots qui scannent Internet toute la journée. Assurez-vous d’abord que votre connexion par clé fonctionne : connectez-vous avec la clé dans une nouvelle fenêtre, et seulement ensuite désactivez les mots de passe. Si la connexion par clé échoue, notre guide sur [Permission denied (publickey)](guide:ssh-permission-denied-publickey) passe toutes les causes en revue.",
+    "KbdInteractiveAuthentication no compte aussi : avec UsePAM yes, keyboard-interactive peut demander le mot de passe via PAM, ce qui serait une deuxième façon de se connecter par mot de passe. Ne le laissez activé que si vous ajoutez la connexion à deux facteurs (étape 8)."
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-hardening.conf\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no"
+  },
+  {
+   "h2": "Étape 2 : désactiver la connexion root en SSH",
+   "paragraphs": [
+    "Chaque serveur Linux a un utilisateur nommé root, les bots l’essaient donc en premier. Connectez-vous avec un utilisateur normal et utilisez sudo à la place. La valeur par défaut d’OpenSSH est PermitRootLogin prohibit-password, qui autorise encore root avec une clé. PermitRootLogin no ferme aussi cette porte, et chaque action d’administration apparaît ensuite dans le log avec un nom d’utilisateur personnel.",
+    "Chez beaucoup d’hébergeurs de VPS, vous n’avez d’abord que root. Créez votre propre utilisateur avant de changer le réglage, copiez-lui la clé et testez la connexion et sudo dans une deuxième fenêtre."
+   ],
+   "code": "# sur le serveur, en root : créer un utilisateur avec les droits sudo\nadduser deploy\nusermod -aG sudo deploy        # Debian, Ubuntu\n# usermod -aG wheel deploy     # Fedora, RHEL, Rocky, Alma\n\n# donner au nouvel utilisateur la même clé SSH que root\nmkdir -p /home/deploy/.ssh\ncp /root/.ssh/authorized_keys /home/deploy/.ssh/\nchown -R deploy:deploy /home/deploy/.ssh\nchmod 700 /home/deploy/.ssh\nchmod 600 /home/deploy/.ssh/authorized_keys\n\n# tester dans une nouvelle fenêtre : connexion et sudo doivent marcher\nssh deploy@203.0.113.10\nsudo whoami                    # affiche : root"
+  },
+  {
+   "h2": "Étape 3 : n’autoriser que les utilisateurs qui ont besoin de SSH",
+   "paragraphs": [
+    "AllowUsers transforme SSH en liste blanche : seuls les utilisateurs listés peuvent se connecter, tous les autres sont refusés même avec une clé valide. Cela vous protège des comptes de service ou des anciens utilisateurs oubliés. Un motif comme user@198.51.100.0/24 n’autorise un utilisateur que depuis un réseau. AllowGroups fonctionne de la même façon avec des noms de groupe et simplifie les choses quand plusieurs admins partagent un serveur.",
+    "Important : mettez votre propre utilisateur dans la liste. Si vous réglez AllowUsers en vous oubliant, la prochaine connexion échoue. Gardez la session de secours ouverte jusqu’à ce que vous ayez testé une nouvelle connexion."
+   ],
+   "code": "# seuls ces utilisateurs peuvent se connecter en SSH\nAllowUsers deploy anna\n\n# deploy seulement depuis le réseau du bureau, anna de partout\nAllowUsers deploy@198.51.100.0/24 anna\n\n# ou par groupe : ajoutez des utilisateurs avec  sudo usermod -aG sshusers anna\nAllowGroups sshusers"
+  },
+  {
+   "h2": "Étape 4 : réduire la surface d’attaque",
+   "paragraphs": [
+    "Ces réglages sont de petits gains. Désactivez ce que vous n’utilisez pas et gardez le reste : si vous utilisez des tunnels SSH pour des bases de données ou des interfaces web, laissez AllowTcpForwarding activé."
+   ],
+   "table": {
+    "head": [
+     "Option",
+     "Par défaut",
+     "Recommandé",
+     "Remarque"
+    ],
+    "rows": [
+     [
+      "`MaxAuthTries`",
+      "6",
+      "3",
+      "Trop bas, cela donne « Too many authentication failures » si votre agent contient beaucoup de clés"
+     ],
+     [
+      "`LoginGraceTime`",
+      "120",
+      "30",
+      "Secondes pour terminer la connexion"
+     ],
+     [
+      "`X11Forwarding`",
+      "no (Debian/Ubuntu mettent yes)",
+      "no",
+      "Utile seulement pour des apps graphiques via SSH"
+     ],
+     [
+      "`AllowAgentForwarding`",
+      "yes",
+      "no",
+      "Sauf si vous utilisez ssh -A exprès"
+     ],
+     [
+      "`AllowTcpForwarding`",
+      "yes",
+      "no, ou garder",
+      "Nécessaire pour les tunnels SSH et la redirection de port"
+     ],
+     [
+      "`PermitEmptyPasswords`",
+      "no",
+      "no",
+      "Ne jamais changer"
+     ],
+     [
+      "`DisableForwarding`",
+      "no",
+      "yes pour les utilisateurs restreints",
+      "Désactive toutes les redirections d’un coup"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Appliquer et vérifier : sshd -t, sshd -T et reload",
+   "paragraphs": [
+    "sshd -t ne vérifie que la syntaxe. sshd -T affiche la configuration effective, après tous les fichiers Include et les valeurs par défaut : c’est la seule réponse fiable à la question « la connexion par mot de passe est-elle vraiment désactivée ? ». Rechargez ensuite et testez depuis l’extérieur : une tentative par mot de passe doit se terminer par Permission denied (publickey)."
+   ],
+   "code": "# 1. vérification de la syntaxe (aucune sortie = tout va bien)\nsudo sshd -t\n\n# 2. les réglages que sshd utilise vraiment, après tous les fichiers Include\nsudo sshd -T | grep -iE '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|allowusers|allowgroups|maxauthtries|x11forwarding)'\n\n# 3. appliquer\nsudo systemctl reload ssh      # Debian, Ubuntu (sshd sur les autres distributions)\n\n# 4. depuis votre ordinateur : la connexion par mot de passe doit être refusée\nssh -o PubkeyAuthentication=no -o PreferredAuthentications=password deploy@203.0.113.10\n# attendu : deploy@203.0.113.10: Permission denied (publickey)."
+  },
+  {
+   "h2": "Étape 5 : pare-feu avec ufw",
+   "paragraphs": [
+    "Un pare-feu garantit que seuls les ports voulus sont joignables. Sur Debian et Ubuntu, ufw est l’option la plus simple. Autorisez d’abord SSH, puis seulement activez le pare-feu : ufw vous avertit quand vous l’activez via SSH, car une règle manquante vous couperait l’accès.",
+    "ufw limit bloque une IP qui ouvre 6 connexions ou plus en 30 secondes. C’est une alternative légère à fail2ban, mais elle vous touche aussi si vous ouvrez beaucoup de sessions rapidement, par exemple avec des scripts.",
+    "À noter : les serveurs cloud ont souvent un deuxième pare-feu dans le panneau de l’hébergeur (groupes de sécurité AWS, Hetzner Cloud Firewall, pare-feu réseau OVHcloud, listes de sécurité Oracle). Les deux doivent autoriser le port 22. Si SSH ne marche plus après un changement de pare-feu, notre guide sur [Connection refused et les timeouts](guide:ssh-connection-refused) vous aide."
+   ],
+   "code": "sudo apt install ufw\nsudo ufw app list              # affiche le profil \"OpenSSH\"\n\n# autoriser SSH AVANT d’activer le pare-feu\nsudo ufw allow OpenSSH         # ou : sudo ufw allow 22/tcp\n# facultatif à la place : bloquer les IP avec 6+ connexions en 30 secondes\n# sudo ufw limit OpenSSH\n\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw enable\nsudo ufw status verbose"
+  },
+  {
+   "h2": "Étape 6 : fail2ban pour SSH",
+   "paragraphs": [
+    "fail2ban lit le log SSH et bloque les adresses IP qui échouent trop souvent, par défaut pendant 10 minutes après 5 échecs en 10 minutes. Avec la connexion par clé seule, les bots ne peuvent de toute façon pas entrer, mais fail2ban garde le log lisible et ralentit ceux qui insistent. Placez vos réglages dans /etc/fail2ban/jail.local, jamais dans jail.conf.",
+    "Debian 12 et les versions suivantes n’écrivent pas /var/log/auth.log par défaut : le jail sshd refuse alors de démarrer avec « Have not found any log file for sshd jail ». backend = systemd fait lire le journal systemd à fail2ban. Ajoutez votre propre IP à ignoreip pour que quelques fautes de frappe ne vous enferment pas dehors."
+   ],
+   "code": "sudo apt install fail2ban\n\n# /etc/fail2ban/jail.local  (ne modifiez jamais jail.conf, les mises à jour l’écrasent)\n[DEFAULT]\nbantime  = 1h\nfindtime = 10m\nmaxretry = 5\n# les récidivistes sont bannis plus longtemps\nbantime.increment = true\nbantime.maxtime   = 1w\n# ne jamais vous bannir vous-même (IP de la maison ou du bureau)\nignoreip = 127.0.0.1/8 ::1 198.51.100.7\n\n[sshd]\nenabled = true\n# Debian 12 et suivantes écrivent dans le journal, pas dans /var/log/auth.log\nbackend = systemd"
+  },
+  {
+   "h2": "Les commandes fail2ban dont vous aurez besoin",
+   "code": "sudo systemctl enable --now fail2ban\nsudo systemctl restart fail2ban          # après avoir modifié jail.local\n\nsudo fail2ban-client status sshd         # tentatives échouées et IP bannies\nsudo fail2ban-client set sshd unbanip 198.51.100.7\nsudo journalctl -u fail2ban -n 50        # erreurs au démarrage"
+  },
+  {
+   "h2": "Étape 7 : installer automatiquement les mises à jour de sécurité",
+   "paragraphs": [
+    "La plupart des intrusions exploitent des failles connues qui ont déjà un correctif. unattended-upgrades installe les mises à jour de sécurité chaque jour. Ubuntu Server l’a activé par défaut, sur Debian vous l’activez en deux commandes. Certaines mises à jour (noyau, OpenSSL) ne prennent effet qu’après un redémarrage : vérifiez de temps en temps si l’une d’elles est en attente."
+   ],
+   "code": "# Debian (Ubuntu Server l’a déjà installé et activé)\nsudo apt install unattended-upgrades\nsudo dpkg-reconfigure -plow unattended-upgrades\n\n# vérifier qu’il tourne\nsystemctl status unattended-upgrades\nsudo unattended-upgrade --dry-run --debug | tail\n\n# Ubuntu : le serveur doit-il redémarrer après les mises à jour ?\nls /var/run/reboot-required 2>/dev/null && echo \"redémarrage nécessaire\""
+  },
+  {
+   "h2": "Étape 8 (facultative) : authentification à deux facteurs",
+   "paragraphs": [
+    "Avec AuthenticationMethods publickey,keyboard-interactive, sshd demande après la clé un code à usage unique issu d’une app d’authentification. Un ordinateur volé ou une clé copiée ne suffit alors plus. Cela vaut la peine pour les serveurs accessibles à plusieurs personnes ou qui contiennent des données sensibles. Comment la mettre en place sans vous enfermer dehors : voyez notre guide sur [l’authentification à deux facteurs pour SSH](guide:ssh-two-factor-authentication)."
+   ]
+  },
+  {
+   "h2": "Vérifier le résultat : logs et ssh-audit",
+   "paragraphs": [
+    "Le log montre si les bots échouent désormais au bon endroit : avec la connexion par clé seule, vous voyez des lignes comme Connection closed by authenticating user ou Invalid user, mais plus d’échecs de mot de passe. ssh-audit (paquet ssh-audit sur Debian et Ubuntu) vérifie le serveur depuis l’extérieur et liste les algorithmes faibles, s’il y en a. Les versions actuelles d’OpenSSH utilisent des valeurs par défaut sûres, vous ne trouverez donc en général rien à corriger."
+   ],
+   "code": "# connexions échouées aujourd’hui (l’unité est \"ssh\" sur Debian/Ubuntu, \"sshd\" ailleurs)\nsudo journalctl -u ssh --since today | grep -iE 'failed|invalid user'\n\n# connexions réussies\nsudo journalctl -u ssh --since today | grep Accepted\n\n# auditer les algorithmes et réglages du serveur depuis votre ordinateur\nssh-audit 203.0.113.10"
+  },
+  {
+   "h2": "Ce dont vous pouvez vous passer",
+   "list": [
+    "Changer le port SSH : cela réduit le bruit dans les logs, mais ce n’est pas une protection, les scanners de ports le trouvent en quelques secondes. Si vous le faites, ouvrez d’abord le nouveau port dans tous les pare-feux. Sur Ubuntu 22.10 et suivantes, sshd démarre via ssh.socket : un nouveau Port demande aussi sudo systemctl daemon-reload et sudo systemctl restart ssh.socket.",
+    "Vos propres listes Ciphers, MACs et KexAlgorithms : les valeurs par défaut d’OpenSSH sont modernes. Les listes copiées d’anciens articles de blog retirent souvent de bons algorithmes ou cassent d’anciens clients.",
+    "Le port knocking et le blocage de pays entiers : beaucoup d’efforts, et avec la connexion par clé seule, cela n’apporte presque rien.",
+    "Des bannissements très longs ou permanents : les bots changent d’IP sans arrêt. Une heure avec bantime.increment suffit.",
+    "OpenSSH 9.8 et suivants (Debian 13, Fedora récent) intègrent PerSourcePenalties et ralentissent les adresses qui échouent sans cesse. fail2ban reste utile en plus, mais moins urgent."
+   ]
+  },
+  {
+   "h2": "Le fichier de durcissement complet à copier",
+   "paragraphs": [
+    "Adaptez AllowUsers à vos noms d’utilisateur, enregistrez le fichier, lancez sudo sshd -t, rechargez et testez dans une nouvelle fenêtre pendant que l’ancienne session reste ouverte."
+   ],
+   "code": "# /etc/ssh/sshd_config.d/00-hardening.conf\n# Vérifier avec : sudo sshd -t && sudo sshd -T\n\n# Connexion : clés seulement, pas de root\nPubkeyAuthentication yes\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitEmptyPasswords no\nPermitRootLogin no\n\n# Qui peut se connecter\nAllowUsers deploy anna\n\n# Moins de chances pour la devinette et les connexions qui traînent\nMaxAuthTries 3\nLoginGraceTime 30\n\n# Désactiver ce que vous n’utilisez pas\nX11Forwarding no\nAllowAgentForwarding no\n# AllowTcpForwarding no      # seulement si vous n’utilisez jamais de tunnels SSH"
+  },
+  {
+   "h2": "Gérer un serveur durci depuis l’iPhone, l’iPad ou le Mac",
+   "paragraphs": [
+    "La connexion par clé seule et la 2FA fonctionnent tout aussi bien sur un téléphone. Serverline: Client SSH et SFTP pour iPhone, iPad et Mac peut générer des clés Ed25519, ECDSA et RSA ou garder une clé dans la Secure Enclave, d’où elle ne peut jamais sortir. La connexion à deux facteurs (keyboard-interactive) fait partie de la version gratuite, et l’app vous avertit clairement quand la clé d’hôte d’un serveur change. Notre guide sur [les clés SSH sur iPhone](guide:ssh-key-iphone) montre comment ajouter la clé à un serveur avant de désactiver les mots de passe."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment sécuriser mon serveur SSH ?",
+   "a": "N’autorisez que la connexion par clé (PasswordAuthentication no), désactivez la connexion root (PermitRootLogin no), limitez les utilisateurs avec AllowUsers, n’autorisez que le port SSH dans un pare-feu, lancez fail2ban et activez les mises à jour de sécurité automatiques. Vérifiez chaque changement avec sudo sshd -t et gardez une deuxième session ouverte pendant vos tests."
+  },
+  {
+   "q": "Qu’est-ce que le durcissement SSH ?",
+   "a": "Durcir SSH, c’est modifier les réglages par défaut du serveur SSH pour que moins d’attaques puissent réussir : pas de mots de passe, pas de connexion root, moins d’utilisateurs et de fonctions autorisés, plus un pare-feu, fail2ban et des mises à jour autour."
+  },
+  {
+   "q": "Ai-je encore besoin de fail2ban si la connexion par mot de passe est désactivée ?",
+   "a": "Ce n’est plus indispensable, car les bots ne peuvent pas deviner une clé. fail2ban garde quand même les logs lisibles, bloque tôt les scanners et protège les autres services que vous ajouterez plus tard. Sur un petit serveur, il ne coûte presque rien."
+  },
+  {
+   "q": "Pourquoi fail2ban ne démarre-t-il pas le jail sshd sur Debian 12 ?",
+   "a": "Debian 12 et suivantes écrivent les logs SSH dans le journal systemd et n’ont pas de /var/log/auth.log sauf si rsyslog est installé. Mettez backend = systemd dans la section [sshd] de /etc/fail2ban/jail.local et redémarrez fail2ban."
+  },
+  {
+   "q": "J’ai réglé PasswordAuthentication no mais les mots de passe fonctionnent encore. Pourquoi ?",
+   "a": "Un autre fichier le règle avant. sshd utilise la première valeur qu’il lit, et les fichiers de /etc/ssh/sshd_config.d/ comme 50-cloud-init.conf passent avant le reste du fichier principal. Lancez sudo sshd -T | grep passwordauthentication et placez votre réglage dans un fichier comme 00-hardening.conf."
+  },
+  {
+   "q": "Faut-il changer le port SSH 22 ?",
+   "a": "C’est facultatif. Un autre port signifie moins de lignes de bots dans le log, mais aucune vraie protection. La connexion par clé seule compte bien davantage. Si vous le changez, autorisez d’abord le nouveau port dans tous les pare-feux et testez avant de fermer votre session."
+  },
+  {
+   "q": "Redémarrer sshd coupe-t-il ma session SSH actuelle ?",
+   "a": "Non. Recharger ou redémarrer le service SSH garde les sessions existantes ouvertes, seules les nouvelles connexions utilisent les nouveaux réglages. C’est pourquoi vous testez avec une deuxième connexion pendant que la première reste ouverte."
+  },
+  {
+   "q": "Comment débannir ma propre IP dans fail2ban ?",
+   "a": "Connectez-vous depuis un autre réseau ou via la console de votre hébergeur et lancez sudo fail2ban-client set sshd unbanip VOTRE_IP. Ajoutez votre IP à ignoreip dans jail.local pour que cela ne se reproduise pas."
+  }
+ ]
+}

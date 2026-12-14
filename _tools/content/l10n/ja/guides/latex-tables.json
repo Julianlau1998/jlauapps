@@ -1,0 +1,232 @@
+{
+ "source": "latex-tables",
+ "app": "latex-editor",
+ "slug": "latex-tables",
+ "title": "LaTeXで表を作る：tabular、booktabs",
+ "description": "LaTeXで表を作る方法。tabularと列の指定、booktabsの罫線、multicolumnとmultirowによるセルの結合、ページ幅の表、キャプション、よくあるエラーをコード付きで解説。",
+ "h1": "LaTeXで表を作る方法",
+ "intro": "LaTeXで表を作るにはtabular環境を使います。{lcr}のような列指定で1列ごとに1文字（左揃え、中央揃え、右揃え）を指定し、&でセルを区切り、\\\\で行を終えます。tabularをtable環境の中に入れれば、キャプションと番号が付きます。\n\nこのページでは、実際の文書で必要になる要素を、コピーして使えるコード付きで紹介します。列の種類、罫線、多くの学術誌や論文で使われるbooktabsのスタイル、セルの結合、ページ幅いっぱいの表、間隔、小数点揃え、そしてよく出るエラーです。\n\ntabular、\\hline、\\multicolumnはLaTeX本体の機能です。booktabs、multirow、tabularx、array、siunitxは、TeX Live、MiKTeX、Overleafに含まれる標準のパッケージです。プリアンブルで\\usepackageを使って読み込みます。",
+ "sections": [
+  {
+   "h2": "すぐ使える完成した表のコード",
+   "paragraphs": [
+    "この文書はそのままコンパイルできます。table環境で表を番号とキャプション付きのフロートにし、\\centeringで中央に揃え、tabularに中身を入れます。{lrr}は3列という意味で、1列目は左揃え、残りの2列は数値に向いた右揃えです。",
+    "\\labelは\\captionの後に書きます。そうしないと\\refが違う番号を指してしまいます。表ではキャプションを中身の上に、図では下に置くのが一般的です。"
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{booktabs}\n\n\\begin{document}\n\n\\begin{table}[htbp]\n  \\centering\n  \\caption{Test results}\n  \\label{tab:results}\n  \\begin{tabular}{lrr}\n    \\toprule\n    Name  & Points & Grade \\\\\n    \\midrule\n    Anna  & 87     & 2     \\\\\n    Ben   & 94     & 1     \\\\\n    Clara & 72     & 3     \\\\\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n\nAs Table~\\ref{tab:results} shows, ...\n\n\\end{document}"
+  },
+  {
+   "h2": "列の種類",
+   "paragraphs": [
+    "列指定には、1列につき1つの項目を並べます。項目の数は各行のセルの数と一致させる必要があります。列よりセルが多いと「Extra alignment tab has been changed to \\cr」というエラーになります。"
+   ],
+   "table": {
+    "head": [
+     "指定子",
+     "結果",
+     "パッケージ"
+    ],
+    "rows": [
+     [
+      "`l`",
+      "左揃え、いちばん長い項目の幅",
+      "LaTeX本体"
+     ],
+     [
+      "`c`",
+      "中央揃え",
+      "LaTeX本体"
+     ],
+     [
+      "`r`",
+      "右揃え、数値に向く",
+      "LaTeX本体"
+     ],
+     [
+      "`p{3cm}`",
+      "固定幅、テキストは折り返し、上揃え",
+      "LaTeX本体"
+     ],
+     [
+      "`m{3cm}`",
+      "固定幅、上下中央揃え",
+      "array"
+     ],
+     [
+      "`b{3cm}`",
+      "固定幅、下揃え",
+      "array"
+     ],
+     [
+      "`X`",
+      "残りの幅を使う（tabularxの中で）",
+      "tabularx"
+     ],
+     [
+      "`S`",
+      "数値を小数点で揃える",
+      "siunitx"
+     ],
+     [
+      "`|`",
+      "列の間の縦線",
+      "LaTeX本体"
+     ],
+     [
+      "`*{4}{c}`",
+      "`cccc`の省略形",
+      "LaTeX本体"
+     ],
+     [
+      "`>{\\centering\\arraybackslash}p{2cm}`",
+      "固定幅の列で中央揃え",
+      "array"
+     ],
+     [
+      "`@{}`",
+      "表の端の余白を消す",
+      "LaTeX本体"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "罫線：\\hline、\\cline、縦線",
+   "paragraphs": [
+    "\\hlineは表全体に横線を引き、\\cline{2-3}は2〜3列目の下だけに線を引きます。どちらも前の行の\\\\の直後に書きます。縦線は列指定の|で引きます。",
+    "すべてを格子にするのは簡単ですが、読みにくくなります。booktabsのドキュメントを含め、多くのスタイルガイドは縦線を使わず、横線も少なくすることを勧めています。次の節のとおりです。"
+   ],
+   "code": "% 罫線で格子にする（LaTeX本体）\n\\begin{tabular}{|l|c|r|}\n  \\hline\n  left & centered & right \\\\\n  \\hline\n  a    & b        & c     \\\\\n  \\hline\n\\end{tabular}\n\n% 一部の列だけ：\\cline{開始-終了}\n\\begin{tabular}{lcc}\n  \\hline\n  & 2024 & 2025 \\\\\n  \\cline{2-3}\n  Sales & 120 & 140 \\\\\n  \\hline\n\\end{tabular}"
+  },
+  {
+   "h2": "booktabsで見栄えの良い表にする",
+   "paragraphs": [
+    "booktabsには、太さと間隔が整った3本の罫線があります。上端の\\toprule、見出しの下の\\midrule、末尾の\\bottomruleです。\\cmidrule(lr){2-3}は2〜3列目の下に短い線を引きます。(lr)で両端を少し短くするので、隣の線とくっつきません。\\addlinespaceで行のグループの間に少し間隔を空けられます。",
+    "ヒント：booktabsの罫線は縦線とつながらず、交わるところに小さな隙間ができます。booktabsを使うときは列指定に|を入れないようにしましょう。"
+   ],
+   "code": "% プリアンブル： \\usepackage{booktabs}\n\\begin{tabular}{lcc}\n  \\toprule\n           & \\multicolumn{2}{c}{Year} \\\\\n  \\cmidrule(lr){2-3}\n  Product  & 2024 & 2025 \\\\\n  \\midrule\n  Apples   & 120  & 140  \\\\\n  Pears    & 80   & 95   \\\\\n  \\addlinespace\n  Total    & 200  & 235  \\\\\n  \\bottomrule\n\\end{tabular}"
+  },
+  {
+   "h2": "セルの結合：\\multicolumnと\\multirow",
+   "paragraphs": [
+    "\\multicolumn{2}{c}{テキスト}は、行の2つのセルを1つにまとめて中央に揃えます。LaTeX本体の機能で、1つのセルだけ揃え方を変えるのにも使えます。\\multicolumn{1}{c}{Name}なら、l列の見出しセルを1つだけ中央揃えにできます。",
+    "multirowパッケージの\\multirow{2}{*}{テキスト}は2行にまたがります。*は自然な幅という意味です。下のセルは&だけを書いて空にしておきます。pやXの列では、*の代わりに=と書くと、列の幅でテキストが折り返されます。"
+   ],
+   "code": "% プリアンブル： \\usepackage{booktabs} \\usepackage{multirow}\n\\begin{tabular}{llr}\n  \\toprule\n  Group & Name & Points \\\\\n  \\midrule\n  \\multirow{2}{*}{A} & Anna & 87 \\\\\n                     & Ben  & 94 \\\\\n  \\midrule\n  \\multirow{2}{*}{B} & Clara & 72 \\\\\n                     & David & 65 \\\\\n  \\midrule\n  \\multicolumn{2}{l}{Average} & 79.5 \\\\\n  \\bottomrule\n\\end{tabular}"
+  },
+  {
+   "h2": "ページ幅いっぱいの表",
+   "paragraphs": [
+    "tabularxは1つ目の引数に全体の幅を取り、残りの幅をX列に割り振ります。X列では長いテキストが折り返されます。\\textwidthは本文の幅です。リストの中や2段組では、代わりに\\linewidthを使います。",
+    "固定幅の列が1つだけなら、p{3cm}で十分です。その列で中央揃えや右揃えにするには、arrayを読み込んで列の前に>{\\centering\\arraybackslash}か>{\\raggedleft\\arraybackslash}を付けます。\\arraybackslashは、\\\\を行の終わりとして使えるように戻します。"
+   ],
+   "code": "% プリアンブル： \\usepackage{tabularx} \\usepackage{booktabs}\n\\begin{tabularx}{\\textwidth}{lX}\n  \\toprule\n  Term   & Explanation \\\\\n  \\midrule\n  Float  & A table or figure that LaTeX places where it fits best,\n           not necessarily where it appears in the source. \\\\\n  Caption & The title of a table or figure, numbered automatically. \\\\\n  \\bottomrule\n\\end{tabularx}\n\n% p{...}で固定幅、arrayパッケージで中央揃え\n% プリアンブル： \\usepackage{array}\n\\begin{tabular}{p{3cm}>{\\centering\\arraybackslash}p{2cm}}\n  long text that wraps inside the column & centered \\\\\n\\end{tabular}"
+  },
+  {
+   "h2": "行の高さ、列の間隔、小数点揃え",
+   "paragraphs": [
+    "\\arraystretchはすべての行の高さを倍率で変え、\\tabcolsepは列の左右の余白を設定します（デフォルトは6pt）。table環境の中で設定すればその表だけ、プリアンブルで設定すれば文書全体が変わります。",
+    "siunitxのS列は、数値を小数点で揃えます。table-format=3.2で、小数点の前に3桁、後に2桁を確保します。見出しのような文字のセルは、siunitxが数値として読まないよう波括弧で囲みます。"
+   ],
+   "code": "% この表だけに適用：table環境の中に書く\n\\renewcommand{\\arraystretch}{1.3} % 行の高さを1.3倍に\n\\setlength{\\tabcolsep}{4pt}       % デフォルトは列の左右に6pt\n\n% siunitxで小数点揃え\n% プリアンブル： \\usepackage{siunitx}\n\\begin{tabular}{lS[table-format=3.2]}\n  \\toprule\n  Item & {Price} \\\\\n  \\midrule\n  Pen  & 1.50   \\\\\n  Book & 24.90  \\\\\n  Desk & 149.00 \\\\\n  \\bottomrule\n\\end{tabular}"
+  },
+  {
+   "h2": "配置：表が移動してしまう理由",
+   "paragraphs": [
+    "table環境はフロートです。LaTeXは大きな空白ができないよう、収まる場所に表を移動します。オプション引数で置き場所を提案します。hはここ、tはページの上、bはページの下、pはフロート用の別ページ、!は内部の制限をゆるめます。[htbp]ならすべてを許可し、たいていいちばんうまくいきます。",
+    "表をどうしてもその位置に置きたいなら、floatパッケージを読み込んで[H]を使います。注意：[h]だけでは厳しすぎることが多く、LaTeXは「`h' float specifier changed to `ht'」という警告を出します。table環境なしのtabularはフロートしませんが、キャプションも付きません。",
+    "1ページに収まらない長い表には、longtableパッケージが必要です。表をページをまたいで分割し、見出しを繰り返します。図の配置も同じ仕組みです。[LaTeXで画像を挿入する方法](guide:latex-insert-image)を参考にしてください。"
+   ]
+  },
+  {
+   "h2": "よくあるエラーと対処法",
+   "table": {
+    "head": [
+     "エラーメッセージ",
+     "原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "Extra alignment tab has been changed to \\cr",
+      "列指定より多くの&がある行がある",
+      "列の文字を追加するか、`&`を1つ削除"
+     ],
+     [
+      "Misplaced \\noalign",
+      "`\\hline`や`\\midrule`が`\\\\`の直後にない",
+      "前の行を`\\\\`で終える"
+     ],
+     [
+      "Undefined control sequence (\\toprule)",
+      "booktabsを読み込んでいない",
+      "`\\usepackage{booktabs}`を追加"
+     ],
+     [
+      "Undefined control sequence (\\multirow)",
+      "multirowを読み込んでいない",
+      "`\\usepackage{multirow}`を追加"
+     ],
+     [
+      "Illegal pream-token (m): `c' used",
+      "arrayパッケージなしで`m{…}`や`b{…}`を使っている",
+      "`\\usepackage{array}`を追加"
+     ],
+     [
+      "Misplaced alignment tab character &",
+      "通常の本文に`&`がある",
+      "`\\&`と書く"
+     ],
+     [
+      "Overfull \\hbox",
+      "表が本文より広い",
+      "tabularx、`p{…}`の列、小さめの`\\tabcolsep`を使う"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "セルの中の特殊文字にはバックスラッシュが必要です：\\%、\\$、\\#、\\_、\\&。付けないとLaTeXがコマンドとして読み、もっと後の場所でエラーになって止まります。"
+   ]
+  },
+  {
+   "h2": "iPhoneとiPadで表を書く",
+   "paragraphs": [
+    "&や\\\\を1つ忘れたときの影響がいちばん大きいのが表です。Texletでは、\\begin{tabular}の後で改行すると対応する\\end{tabular}が追加され、キーボードの上のパーツで環境を入力できます。ライブプレビューは文書全体の表も入力しながら組版するので、足りないセルにすぐ気づけます。準備については[iPadとiPhoneでLaTeXを書く方法](guide:latex-on-ipad)を、数式の中で数値を格子状に並べるなら[LaTeXの行列ガイド](guide:latex-matrix)を参考にしてください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "LaTeXで表を作るには？",
+   "a": "\\begin{tabular}{lcr} … \\end{tabular}を使います。1文字が1列で（lは左、cは中央、rは右揃え）、&でセルを区切り、\\\\で行を終えます。番号付きのキャプションを付けるなら、\\captionと一緒に\\begin{table} … \\end{table}で囲みます。"
+  },
+  {
+   "q": "LaTeXの表でセルを結合するには？",
+   "a": "横方向はLaTeXに組み込まれている\\multicolumn{2}{c}{テキスト}で結合します。縦方向はmultirowパッケージの\\multirow{2}{*}{テキスト}を使い、下のセルは空にしておきます。"
+  },
+  {
+   "q": "LaTeXの表をページ幅に合わせるには？",
+   "a": "tabularxを読み込み、\\begin{tabularx}{\\textwidth}{lX}と書きます。X列が残りの幅を使い、長いテキストを折り返します。\\resizeboxで縮小する方法もありますが、文字サイズが変わるので最後の手段にしましょう。"
+  },
+  {
+   "q": "表のキャプションは上と下のどちらに置きますか？",
+   "a": "多くのスタイルガイドでは、表のキャプションは上、図のキャプションは下です。LaTeXではどちらもできます。\\captionをtabularの前か後に置き、\\labelは\\captionの後に書きます。"
+  },
+  {
+   "q": "縦線をなくして、見栄えの良い表にするには？",
+   "a": "列指定から|を外し、\\hlineの代わりにbooktabsの\\toprule、\\midrule、\\bottomruleを使います。多くの本や学術誌で使われているスタイルです。"
+  },
+  {
+   "q": "LaTeXの表で行の高さを広げるには？",
+   "a": "table環境の中、tabularの前に\\renewcommand{\\arraystretch}{1.5}と書きます。1行だけ後ろに間隔を足したいときは、その行の終わりに\\\\[4pt]と書きます。"
+  },
+  {
+   "q": "LaTeXの表のセルでテキストを折り返すには？",
+   "a": "p{4cm}のような固定幅の列か、tabularxのX列を使います。l、c、rの列は折り返されません。"
+  },
+  {
+   "q": "表が別のページに表示されるのはなぜですか？",
+   "a": "tableはフロートなので、LaTeXが次に収まる場所へ移動します。[htbp]で置ける位置を増やすか、floatパッケージの[H]でその位置に固定します。"
+  }
+ ]
+}

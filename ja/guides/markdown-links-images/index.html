@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Markdownのリンクと画像の書き方</title>
+<meta name="description" content="Markdownでリンクや画像を挿入する方法。インラインリンクと参照リンク、相対パス、見出しへのリンク、HTMLでの画像サイズ指定、クリックできる画像まで解説。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/markdown-links-images/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/markdown-links-images/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/markdown-links-bilder/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/enlaces-imagenes-markdown/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/liens-et-images-markdown/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/markdown-links-images/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/markdown-links-images/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Markdownのリンクと画像の書き方">
+<meta property="og:description" content="Markdownでリンクや画像を挿入する方法。インラインリンクと参照リンク、相対パス、見出しへのリンク、HTMLでの画像サイズ指定、クリックできる画像まで解説。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/markdown-links-images/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-markdown-links-images.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=1617814051">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Markdownのリンクと画像：書き方、サイズ、アンカー", "description": "Markdownでリンクや画像を挿入する方法。インラインリンクと参照リンク、相対パス、見出しへのリンク、HTMLでの画像サイズ指定、クリックできる画像まで解説。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/ja/guides/markdown-links-images/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor", "url": "https://jlauapps.com/ja/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "Markdownのリンクと画像：書き方、サイズ、アンカー", "item": "https://jlauapps.com/ja/guides/markdown-links-images/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Markdownでリンクを貼るには？", "acceptedAnswer": {"@type": "Answer", "text": "リンクテキストを角かっこで、アドレスをそのすぐ後に丸かっこで囲んで書きます：[例](https://example.com)。2つのかっこの間にスペースを入れてはいけません。"}}, {"@type": "Question", "name": "Markdownで画像を挿入するには？", "acceptedAnswer": {"@type": "Answer", "text": "![代替テキスト](image.png)と書きます。感嘆符、角かっこの中の代替テキスト、丸かっこの中のパスかWebアドレスの順です。相対パスはMarkdownファイルのあるフォルダから始まります。"}}, {"@type": "Question", "name": "Markdownで画像のサイズを変えるには？", "acceptedAnswer": {"@type": "Answer", "text": "標準のMarkdownではできません。代わりにHTMLを使います：<img src=\"image.png\" alt=\"\" width=\"300\">。Obsidianでは![[image.png|300]]、Pandocでは![Alt](image.png){width=300px}も使えます。"}}, {"@type": "Question", "name": "Markdownで見出しにリンクするには？", "acceptedAnswer": {"@type": "Answer", "text": "#を付けて見出しのidにリンクします：`[Setup](#setup)`。GitHubでは、idは見出しを小文字にし、スペースをハイフンに変え、記号を除いたものです。Obsidianでは[[#見出し]]と書きます。"}}, {"@type": "Question", "name": "Markdownのリンクを新しいタブで開けますか？", "acceptedAnswer": {"@type": "Answer", "text": "Markdownの記法ではできません。HTMLが使える場所なら<a href=\"...\" target=\"_blank\">を使えますが、GitHubなどのプラットフォームはtarget属性を削除します。"}}, {"@type": "Question", "name": "Markdownでクリックできる画像を作るには？", "acceptedAnswer": {"@type": "Answer", "text": "画像の記法をリンクテキストの中に入れます：`[![代替テキスト](image.png)](https://example.com)`。"}}, {"@type": "Question", "name": "ファイル名にスペースがあるファイルにリンクするには？", "acceptedAnswer": {"@type": "Answer", "text": "スペースをそれぞれ%20に置き換えて`[メモ](My%20Notes.md)`とするか、アドレスを山かっこで囲んで`[メモ](<My Notes.md>)`と書きます。"}}, {"@type": "Question", "name": "インラインリンクと参照リンクの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "インラインリンクはテキストのすぐ後にアドレスを書きます。参照リンクは本文に短いラベルを書き、アドレスを別の場所で定義するので、長いURLが文中に入りません。表示結果は同じです。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#6d7cff">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/markdown-links-images/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/markdown-links-bilder/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/enlaces-imagenes-markdown/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/liens-et-images-markdown/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/markdown-links-images/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Markdown Editorのガイド</p>
+    <h1>Markdownのリンクと画像：書き方、サイズ、アンカー</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>Markdownのリンクは、角かっこで囲んだリンクテキストの後に、丸かっこで囲んだアドレスを続けて書きます：[例](https://example.com)。画像も同じ書き方で、先頭に感嘆符を付けます：![説明](image.png)。「]」と「(」の間にスペースを入れてはいけません。</p><p>たいていの場合はこれで十分です。このガイドの残りでは、その次に出てくる疑問を扱います。長い文章向けの参照リンク、GitHubのREADMEでの相対リンク、同じページの見出しへのリンク、画像のサイズ指定（Markdown自体ではできません）、クリックできる画像、新しいタブで開くリンク、そしてリンクや画像が表示されない理由です。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/markdown-editor/">Markdown Editor: マークダウン</a><p>メモを書いてmdファイルをプレビュー</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">リンクと画像の早見表</a></li><li><a href="#s2">インラインリンク</a></li><li><a href="#s3">長い文章には参照リンク</a></li><li><a href="#s4">ファイルやフォルダへの相対リンク</a></li><li><a href="#s5">同じページの見出しへのリンク</a></li><li><a href="#s6">画像</a></li><li><a href="#s7">画像のサイズと配置</a></li><li><a href="#s8">リンクを新しいタブで開く</a></li><li><a href="#s9">リンクや画像が表示されないときは</a></li><li><a href="#iphoneipad">iPhoneとiPadでリンクや画像を書く</a></li></ol></details>
+    <section id="s1"><h2>リンクと画像の早見表</h2><p>最初の9行は標準のCommonMarkで、ほぼすべてのMarkdownアプリで使えます。かっこなしのURLは、GitHub Flavored Markdown（GFM）の拡張機能です。</p><div class="table-wrap"><table><thead><tr><th>種類</th><th>書き方</th></tr></thead><tbody><tr><td>リンク</td><td><code>[Example](https://example.com)</code></td></tr><tr><td>ツールチップのタイトル付きリンク</td><td><code>[Example](https://example.com &quot;Title&quot;)</code></td></tr><tr><td>参照リンク</td><td><code>[Example][ex]</code>と<code>[ex]: https://example.com</code></td></tr><tr><td>自動リンク</td><td><code>&lt;https://example.com&gt;</code></td></tr><tr><td>メールアドレスのリンク</td><td><code>&lt;name@example.com&gt;</code></td></tr><tr><td>見出しへのリンク</td><td><code></code>[Setup](#setup)<code></code></td></tr><tr><td>別のファイルへのリンク</td><td><code>[Changelog](docs/changelog.md)</code></td></tr><tr><td>画像</td><td><code>![Alt text](image.png)</code></td></tr><tr><td>タイトル付きの画像</td><td><code>![Alt text](image.png &quot;Title&quot;)</code></td></tr><tr><td>クリックできる画像</td><td><code>[![Alt text](image.png)](https://example.com)</code></td></tr><tr><td>かっこなしのURL（GFM）</td><td><code>https://example.com</code>または<code>www.example.com</code></td></tr><tr><td>幅を指定した画像（HTML）</td><td><code>&lt;img src=&quot;image.png&quot; alt=&quot;Alt text&quot; width=&quot;300&quot;&gt;</code></td></tr></tbody></table></div></section><section id="s2"><h2>インラインリンク</h2><p>角かっこの中のテキストが読者に見える部分で、丸かっこの中のアドレスがリンク先です。アドレスの後に引用符で囲んだタイトルを付けると、マウスを重ねたときにツールチップとして表示されます。リンクテキストには太字やコードなどの書式も使えますが、多くのレンダラーでは1行に収める必要があります。</p><pre><code>[Markdownチートシート](https://jlauapps.com/guides/markdown-cheat-sheet/)を読む。
+
+[**公式の仕様**](https://spec.commonmark.org &quot;CommonMark&quot;)にすべて書かれています。
+
+&lt;hello@example.com&gt; にメールするか、&lt;https://example.com&gt; をご覧ください。</code></pre></section><section id="s3"><h2>長い文章には参照リンク</h2><p>参照リンクを使うと、長いURLが文中に入らずに済みます。本文には短いラベルを書き、アドレスは文書内のどこか（たいていは最後）で一度だけ定義します。定義そのものは表示されません。ラベルは大文字と小文字を区別せず、同じラベルを何度でも使えます。</p><p>短い書き方は3つあります。自分で決めたラベルを使う[テキスト][ラベル]、ラベルがリンクテキストと同じときの[テキスト][]、そしてまったく同じテキストの定義があるときの[テキスト]だけの形です。</p><pre><code>Markdownは2004年に[John Gruber][gruber]が作りました。
+現在のアプリの多くは[CommonMark][]か[GFM]に従っています。
+
+[gruber]: https://daringfireball.net/projects/markdown/
+[CommonMark]: https://commonmark.org
+[GFM]: https://github.github.com/gfm/ &quot;GitHub Flavored Markdown&quot;</code></pre></section><section id="s4"><h2>ファイルやフォルダへの相対リンク</h2><p>READMEやドキュメントでは、ほかのファイルへ、今のファイルからの相対パスでリンクします。絶対リンクはフォークやクローンで切れることがあるため、GitHubは相対リンクを推奨しており、表示中のブランチに合わせてリンクを調整してくれます。GitHubでは、/で始まるリンクはリポジトリのルートからの相対パスになります。</p><p>GitHubではパスの大文字と小文字が区別されます。Docs/Setup.mdとdocs/setup.mdは別のファイルです。パスにスペースがある場合は%20と書くか、アドレス全体を山かっこ（&lt; &gt;）で囲みます。</p><pre><code>[セットアップガイド](docs/setup.md)
+[1つ上のフォルダ](../README.md)
+[リポジトリのルートから](/docs/setup.md)
+[別ファイルのセクション](docs/setup.md#installation)
+[スペースを含むファイル](My%20Notes.md)
+[スペースを含むファイル](&lt;My Notes.md&gt;)</code></pre></section><section id="s5"><h2>同じページの見出しへのリンク</h2><p>ほとんどのレンダラーは見出しごとにidを付けるので、#とそのidで見出しへリンクできます。GitHubのidの作り方は次のとおりです。英字は小文字になり、スペースはハイフンになり、それ以外の記号は削除され、同じテキストの2つ目の見出しには-1が付きます。日本語の見出しでは、文字はそのまま残ります（例：「## はじめに」は#はじめに）。ほかのレンダラーも似たルールですが、まったく同じではありません。リンクがジャンプしないときは、生成されたidを確認しましょう（GitHubなら見出しにカーソルを重ね、リンクアイコンをコピーします）。</p><p>Obsidianでは、同じノートの見出しにはWiki形式の[[#見出し]]、別のノートには[[ノート#見出し]]を使います。GitHubでは&lt;a name=&quot;my-anchor&quot;&gt;&lt;/a&gt;で独自のアンカーを置き、#my-anchorへリンクすることもできます。</p><pre><code>## 目次
+- [Installation &amp; setup](#installation--setup)
+- [What&#x27;s new in 2.0?](#whats-new-in-20)
+- [はじめに](#はじめに)
+
+## Installation &amp; setup
+## What&#x27;s new in 2.0?
+## はじめに</code></pre><div class="table-wrap"><table><thead><tr><th>見出し</th><th>GitHubのアンカー</th></tr></thead><tbody><tr><td><code>## Getting Started</code></td><td><code>#getting-started</code></td></tr><tr><td><code>## Installation &amp; setup</code></td><td><code>#installation--setup</code></td></tr><tr><td><code>## What&#x27;s new in 2.0?</code></td><td><code>#whats-new-in-20</code></td></tr><tr><td><code>## FAQ</code>（2回目）</td><td><code>#faq-1</code></td></tr></tbody></table></div></section><a class="guide-feature" href="/ja/markdown-editor/" style="--accent:#6d7cff"><span class="gf-phone"><picture><source srcset="/assets/apps/markdown-editor/card-ja-home.webp" type="image/webp"><img src="/assets/apps/markdown-editor/card-ja-home.jpg" alt="Markdown Editor" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Markdown Editorならもっと簡単</b><small>メモを書いてmdファイルをプレビュー</small><em>詳しく見る →</em></span></a><section id="s6"><h2>画像</h2><p>画像は、先頭に感嘆符を付けたリンクです。角かっこの中のテキストは代替テキスト（altテキスト）で、スクリーンリーダーが読み上げ、画像が読み込めないときにも表示されるので、画像に写っている内容を書きましょう。パスはリンクと同じで、Webアドレスか、Markdownファイルからの相対パスです。同じフォルダにある画像なら、単に![ロゴ](logo.png)と書きます。</p><pre><code>![設定画面のスクリーンショット](images/settings.png)
+
+![ロゴ](https://example.com/logo.png &quot;私たちのロゴ&quot;)
+
+&lt;!-- クリックできる画像：リンクの中に画像を入れる --&gt;
+[![Build status](images/badge.svg)](https://example.com/build)</code></pre></section><section id="s7"><h2>画像のサイズと配置</h2><p>標準のMarkdownには、画像のサイズを指定する記法がありません。一般的なのは、width属性を付けたHTMLの&lt;img&gt;タグで、GitHubを含むほとんどのレンダラーが受け付けます。幅だけを指定すれば、高さは縦横比に合わせて決まります。GitHubはstyle属性を削除するので、CSSではなくwidthとheightを使いましょう。READMEで中央に寄せるには、外側の&lt;p&gt;や&lt;div&gt;にalign属性を付ける方法がGitHubで使えます。</p><p>独自のサイズ指定記法を持つアプリもあります（下の表）。使えるのはそのアプリの中だけで、ほかの場所では記法がそのまま表示されるか、サイズ指定なしの画像になります。</p><pre><code>&lt;img src=&quot;images/screenshot.png&quot; alt=&quot;アプリのスクリーンショット&quot; width=&quot;300&quot;&gt;
+
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;logo.png&quot; alt=&quot;ロゴ&quot; width=&quot;120&quot;&gt;
+&lt;/p&gt;</code></pre><div class="table-wrap"><table><thead><tr><th>環境</th><th>幅300ピクセルの書き方</th></tr></thead><tbody><tr><td>GitHub、VS Code、ほとんどのレンダラー（HTML）</td><td><code>&lt;img src=&quot;pic.png&quot; alt=&quot;&quot; width=&quot;300&quot;&gt;</code></td></tr><tr><td>Obsidian、保管庫内の画像</td><td><code>![[pic.png|300]]</code></td></tr><tr><td>Obsidian、外部の画像</td><td><code>![Alt|300](https://example.com/pic.png)</code></td></tr><tr><td>Pandoc</td><td><code>![Alt](pic.png){width=300px}</code></td></tr></tbody></table></div></section><section id="s8"><h2>リンクを新しいタブで開く</h2><p>Markdownにはそのための記法がありません。HTMLが使える場所なら、target=&quot;_blank&quot;を付けた&lt;a&gt;タグでリンクを書けます。GitHubをはじめ多くのプラットフォームはこの属性を除去して独自に判断するため、GitHubではリンクは常に同じタブで開きます。自分のWebサイトなら、小さなスクリプトかサイトジェネレーターの設定を使うほうがすっきりします。</p><pre><code>&lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Example&lt;/a&gt;</code></pre></section><section id="s9"><h2>リンクや画像が表示されないときは</h2><ul><li>「]」と「(」の間にスペースがあります。[テキスト] (url)はリンクになりません。</li><li>かっこが全角になっています。日本語入力のまま打った「［］」や「（）」はMarkdownの記号として認識されません。半角で入力しましょう。</li><li>感嘆符がないため画像ではなくリンクになっている、または感嘆符が1つ多すぎます。</li><li>アドレスにスペースがあります。%20と書くか、アドレスを山かっこで囲みます：`[テキスト](&lt;my file.md&gt;)`。</li><li>多くのWikipediaのリンクのように、アドレスにかっこが含まれています。CommonMarkでは対になっていれば問題ありませんが、そうでなければ%28と%29と書きます。</li><li>パスが間違っています。相対パスは、開いたフォルダではなくMarkdownファイルのあるフォルダから始まります。GitHubでは大文字と小文字も確認しましょう。</li><li>画像が非公開のリポジトリやログインの必要な場所にあるため、ほかの人は読み込めません。</li><li>リンクがバッククォートの中にあります。コードスパンの中はすべて文字どおりに表示されます。</li><li>&lt;img&gt;タグが文字として表示される：アプリやサイトがHTMLを許可していません。そこでは通常の![...](...)の書き方を使います。</li></ul></section><section id="iphoneipad"><h2>iPhoneとiPadでリンクや画像を書く</h2><p>スマートフォンのキーボードでは、かっこを入力するのに何度もタップが必要で、リンクを書くのは面倒です。<a class="app-mention" href="/ja/markdown-editor/">Markdown Editor</a>では、キーボードの上の書式バーからリンクや画像の記法をワンタップで挿入でき、iPadのキーボードなら⌘Kでリンクを追加できます。プレビューではリンクや画像が整形されて表示されるので、ファイルを共有する前に仕上がりを確認できます。画像やリンクを含むREADMEをスマートフォンで開く方法は<a href="/ja/guides/open-readme-md-iphone/">iPhoneでREADME.mdを開く</a>で、そのほかの記法は<a href="/ja/guides/markdown-cheat-sheet/">Markdownチートシート</a>で紹介しています。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/markdown-editor/">Markdown Editor: マークダウン</a></h2>
+        <p>シンタックスハイライト、書式バー、ライブプレビューでMarkdownを快適に。本物の.mdファイル、フォルダ、PDF・HTML書き出しに対応。アカウント登録は不要です。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/markdown-editor/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>Markdownでリンクを貼るには？</summary><p>リンクテキストを角かっこで、アドレスをそのすぐ後に丸かっこで囲んで書きます：[例](https://example.com)。2つのかっこの間にスペースを入れてはいけません。</p></details><details><summary>Markdownで画像を挿入するには？</summary><p>![代替テキスト](image.png)と書きます。感嘆符、角かっこの中の代替テキスト、丸かっこの中のパスかWebアドレスの順です。相対パスはMarkdownファイルのあるフォルダから始まります。</p></details><details><summary>Markdownで画像のサイズを変えるには？</summary><p>標準のMarkdownではできません。代わりにHTMLを使います：&lt;img src=&quot;image.png&quot; alt=&quot;&quot; width=&quot;300&quot;&gt;。Obsidianでは![[image.png|300]]、Pandocでは![Alt](image.png){width=300px}も使えます。</p></details><details><summary>Markdownで見出しにリンクするには？</summary><p>#を付けて見出しのidにリンクします：`[Setup](#setup)`。GitHubでは、idは見出しを小文字にし、スペースをハイフンに変え、記号を除いたものです。Obsidianでは[[#見出し]]と書きます。</p></details><details><summary>Markdownのリンクを新しいタブで開けますか？</summary><p>Markdownの記法ではできません。HTMLが使える場所なら&lt;a href=&quot;...&quot; target=&quot;_blank&quot;&gt;を使えますが、GitHubなどのプラットフォームはtarget属性を削除します。</p></details><details><summary>Markdownでクリックできる画像を作るには？</summary><p>画像の記法をリンクテキストの中に入れます：`[![代替テキスト](image.png)](https://example.com)`。</p></details><details><summary>ファイル名にスペースがあるファイルにリンクするには？</summary><p>スペースをそれぞれ%20に置き換えて`[メモ](My%20Notes.md)`とするか、アドレスを山かっこで囲んで`[メモ](&lt;My Notes.md&gt;)`と書きます。</p></details><details><summary>インラインリンクと参照リンクの違いは？</summary><p>インラインリンクはテキストのすぐ後にアドレスを書きます。参照リンクは本文に短いラベルを書き、アドレスを別の場所で定義するので、長いURLが文中に入りません。表示結果は同じです。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Markdown Editor">
+    <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/markdown-editor/">Markdown Editor</a>
+    <p>メモを書いてmdファイルをプレビュー</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/markdown-cheat-sheet/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <h3>Markdown記法チートシート：すべての書き方を一覧で</h3>
+  <p>Markdownの書き方を一覧で。見出し、太字、斜体、リンク、画像、リスト、コード、引用に加え、GFMの表、タスクリスト、取り消し線まで。ブックマークしてコピーして使えます。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/open-readme-md-iphone/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <h3>iPhoneでREADME.mdファイルを開いて読む方法</h3>
+  <p>iPhoneやiPadでREADME.mdを読む方法。GitHubで整形表示、メールの添付ファイル、「ファイル」Appからの開き方と、Markdownアプリでの編集方法を解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/markdown-line-break/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <h3>Markdownの改行：行を変える方法</h3>
+  <p>Markdownで改行するには行末に半角スペース2つ、バックスラッシュ、または&lt;br&gt;。空行と段落、GitHubとObsidianの違い、全角スペースの落とし穴も解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/markdown-tables/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor</span>
+  <h3>Markdownで表を作る方法</h3>
+  <p>Markdownの表をかんたんに。縦棒と見出し行、コロンでの列の揃え、|のエスケープ、セル内の書式と改行、できないことまで、例を交えて解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id1617814051" rel="noopener">
+  <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="40" height="40"><span><b>Markdown Editor</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

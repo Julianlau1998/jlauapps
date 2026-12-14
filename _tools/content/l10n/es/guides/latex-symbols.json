@@ -1,0 +1,1103 @@
+{
+ "source": "latex-symbols",
+ "app": "latex-editor",
+ "slug": "simbolos-latex",
+ "title": "Símbolos en LaTeX: letras griegas, flechas y conjuntos",
+ "description": "Lista de símbolos de LaTeX con comandos para copiar: letras griegas, flechas, relaciones, operadores, conjuntos, lógica, acentos y caracteres especiales.",
+ "h1": "Símbolos en LaTeX: la lista completa con comandos",
+ "intro": "Cada símbolo de LaTeX es un comando con barra invertida que escribes en modo matemático: \\alpha da α, \\rightarrow da →, \\leq da ≤, \\in da ∈. Las tablas de abajo recogen los símbolos que más vas a necesitar, agrupados por tipo, con el comando para copiar y el paquete que requieren.\n\nLa mayoría de los símbolos forman parte del núcleo de LaTeX. Algunos vienen de amsmath o amssymb, incluidos en todas las distribuciones de TeX y en Overleaf; las tablas lo indican. Carga los dos en el preámbulo y casi todos los símbolos de esta página funcionarán. En Markdown con MathJax o KaTeX, por ejemplo en Jupyter u Obsidian, funcionan sin \\usepackage.\n\nLos símbolos matemáticos solo funcionan entre $…$ o \\[…\\]. Los acentos y caracteres especiales para el texto normal tienen su propia tabla más abajo. Para fracciones, raíces, sumatorios e integrales, consulta la [chuleta de matemáticas en LaTeX](guide:latex-math-cheat-sheet).",
+ "sections": [
+  {
+   "h2": "Respuesta rápida: un documento con los paquetes habituales",
+   "paragraphs": [
+    "Este documento compila tal cual y usa símbolos de todos los grupos de esta página. amssymb carga también amsfonts, que aporta \\mathbb."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}  % \\implies, \\text, \\dddot\n\\usepackage{amssymb}  % \\mathbb, \\varnothing, \\therefore, ...\n\n\\begin{document}\n\n$\\alpha + \\beta \\to \\gamma$, \\quad\n$x \\leq y \\Rightarrow f(x) \\leq f(y)$, \\quad\n$A \\subseteq \\mathbb{R}$, \\quad\n$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0$\n\n\\end{document}"
+  },
+  {
+   "h2": "Cómo encontrar cualquier símbolo de LaTeX",
+   "paragraphs": [
+    "Si un símbolo no está en esta página, hay dos herramientas que ayudan. Detexify (detexify.kirelabs.org) te deja dibujar el símbolo con el dedo o el ratón y te sugiere el comando y el paquete. The Comprehensive LaTeX Symbol List, de Scott Pakin, disponible en CTAN y con texdoc symbols, recoge miles de símbolos de muchos paquetes.",
+    "Consejo: mira la columna del paquete antes de usar un símbolo en un documento para una revista o tu universidad. Los paquetes poco comunes pueden chocar con una plantilla obligatoria; amsmath y amssymb casi nunca dan problemas."
+   ]
+  },
+  {
+   "h2": "Letras griegas en LaTeX",
+   "paragraphs": [
+    "Las letras griegas minúsculas son su nombre en inglés con una barra invertida: \\alpha, \\beta, \\gamma. Ojo, porque a veces difiere del español: fi es \\phi, ji es \\chi, ípsilon es \\upsilon. Para las mayúsculas, pon en mayúscula la inicial del comando, pero solo donde la letra se distingue de una latina: no existen \\Alpha ni \\Beta, escribes una A o una B normales. La ómicron es una o normal.",
+    "\\varepsilon, \\vartheta, \\varphi, \\varrho, \\varsigma y \\varpi son variantes; mucha gente prefiere \\varepsilon y \\varphi porque se parecen a la escritura a mano. Las mayúsculas en cursiva vienen de amsmath con \\varGamma, \\varDelta, etc. Las letras griegas en negrita necesitan \\boldsymbol{\\alpha} de amsmath; \\mathbf no cambia las griegas minúsculas."
+   ],
+   "table": {
+    "head": [
+     "Nombre",
+     "Minúscula",
+     "Comando",
+     "Mayúscula"
+    ],
+    "rows": [
+     [
+      "Alfa",
+      "α",
+      "`\\alpha`",
+      "`A` normal"
+     ],
+     [
+      "Beta",
+      "β",
+      "`\\beta`",
+      "`B` normal"
+     ],
+     [
+      "Gamma",
+      "γ",
+      "`\\gamma`",
+      "Γ `\\Gamma`"
+     ],
+     [
+      "Delta",
+      "δ",
+      "`\\delta`",
+      "Δ `\\Delta`"
+     ],
+     [
+      "Épsilon",
+      "ϵ, ε",
+      "`\\epsilon, \\varepsilon`",
+      "`E` normal"
+     ],
+     [
+      "Dseta (zeta)",
+      "ζ",
+      "`\\zeta`",
+      "`Z` normal"
+     ],
+     [
+      "Eta",
+      "η",
+      "`\\eta`",
+      "`H` normal"
+     ],
+     [
+      "Theta",
+      "θ, ϑ",
+      "`\\theta, \\vartheta`",
+      "Θ `\\Theta`"
+     ],
+     [
+      "Iota",
+      "ι",
+      "`\\iota`",
+      "`I` normal"
+     ],
+     [
+      "Kappa",
+      "κ",
+      "`\\kappa`",
+      "`K` normal"
+     ],
+     [
+      "Lambda",
+      "λ",
+      "`\\lambda`",
+      "Λ `\\Lambda`"
+     ],
+     [
+      "Mu (mi)",
+      "μ",
+      "`\\mu`",
+      "`M` normal"
+     ],
+     [
+      "Nu (ni)",
+      "ν",
+      "`\\nu`",
+      "`N` normal"
+     ],
+     [
+      "Xi",
+      "ξ",
+      "`\\xi`",
+      "Ξ `\\Xi`"
+     ],
+     [
+      "Ómicron",
+      "ο",
+      "`o`",
+      "`O` normal"
+     ],
+     [
+      "Pi",
+      "π, ϖ",
+      "`\\pi, \\varpi`",
+      "Π `\\Pi`"
+     ],
+     [
+      "Rho",
+      "ρ, ϱ",
+      "`\\rho, \\varrho`",
+      "`P` normal"
+     ],
+     [
+      "Sigma",
+      "σ, ς",
+      "`\\sigma, \\varsigma`",
+      "Σ `\\Sigma`"
+     ],
+     [
+      "Tau",
+      "τ",
+      "`\\tau`",
+      "`T` normal"
+     ],
+     [
+      "Ípsilon",
+      "υ",
+      "`\\upsilon`",
+      "Υ `\\Upsilon`"
+     ],
+     [
+      "Fi",
+      "ϕ, φ",
+      "`\\phi, \\varphi`",
+      "Φ `\\Phi`"
+     ],
+     [
+      "Ji",
+      "χ",
+      "`\\chi`",
+      "`X` normal"
+     ],
+     [
+      "Psi",
+      "ψ",
+      "`\\psi`",
+      "Ψ `\\Psi`"
+     ],
+     [
+      "Omega",
+      "ω",
+      "`\\omega`",
+      "Ω `\\Omega`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Flechas",
+   "paragraphs": [
+    "Las flechas cortas tienen dos nombres: \\to es lo mismo que \\rightarrow y \\gets lo mismo que \\leftarrow. Las flechas que empiezan por mayúscula son dobles. \\implies, \\impliedby e \\iff son flechas dobles largas con espacio extra a ambos lados, pensadas para implicaciones lógicas entre fórmulas.",
+    "Para flechas con etiqueta, usa \\xrightarrow{texto} y \\xleftarrow{texto} de amsmath; crecen con la etiqueta. Un argumento opcional entre corchetes pone texto debajo de la flecha."
+   ],
+   "code": "% flechas con texto encima o debajo (amsmath)\n\\[\nA \\xrightarrow{f} B \\xrightarrow[\\text{sobreyectiva}]{g} C\n\\qquad\nf\\colon X \\to Y,\\; x \\mapsto x^2\n\\]\n\n% flechas en el texto normal, fuera del modo matemático\nA $\\rightarrow$ B, o con un comando de texto: A \\textrightarrow{} B",
+   "table": {
+    "head": [
+     "Símbolo",
+     "Comando",
+     "Forma corta",
+     "Paquete"
+    ],
+    "rows": [
+     [
+      "←",
+      "`\\leftarrow`",
+      "`\\gets`",
+      "núcleo de LaTeX"
+     ],
+     [
+      "→",
+      "`\\rightarrow`",
+      "`\\to`",
+      "núcleo de LaTeX"
+     ],
+     [
+      "↔",
+      "`\\leftrightarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⇐",
+      "`\\Leftarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⇒",
+      "`\\Rightarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⇔",
+      "`\\Leftrightarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⟶",
+      "`\\longrightarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⟵",
+      "`\\longleftarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⟷",
+      "`\\longleftrightarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⟹",
+      "`\\Longrightarrow`",
+      "`\\implies`",
+      "amsmath para \\implies"
+     ],
+     [
+      "⟸",
+      "`\\Longleftarrow`",
+      "`\\impliedby`",
+      "amsmath para \\impliedby"
+     ],
+     [
+      "⟺",
+      "`\\Longleftrightarrow`",
+      "`\\iff`",
+      "núcleo de LaTeX"
+     ],
+     [
+      "↑ ↓ ↕",
+      "`\\uparrow \\downarrow \\updownarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⇑ ⇓",
+      "`\\Uparrow \\Downarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "↗ ↘ ↙ ↖",
+      "`\\nearrow \\searrow \\swarrow \\nwarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "↦",
+      "`\\mapsto`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⟼",
+      "`\\longmapsto`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "↪ ↩",
+      "`\\hookrightarrow \\hookleftarrow`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⇀",
+      "`\\rightharpoonup`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⇌",
+      "`\\rightleftharpoons`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "↠",
+      "`\\twoheadrightarrow`",
+      "",
+      "amssymb"
+     ],
+     [
+      "⇉",
+      "`\\rightrightarrows`",
+      "",
+      "amssymb"
+     ],
+     [
+      "⇝",
+      "`\\rightsquigarrow`",
+      "",
+      "amssymb"
+     ],
+     [
+      "↺ ↻",
+      "`\\circlearrowleft \\circlearrowright`",
+      "",
+      "amssymb"
+     ],
+     [
+      "↛ ⇏",
+      "`\\nrightarrow \\nRightarrow`",
+      "",
+      "amssymb"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Relaciones: igual, menor que, aproximadamente",
+   "paragraphs": [
+    "\\le, \\ge y \\ne son formas cortas de \\leq, \\geq y \\neq. \\leqslant y \\geqslant de amssymb dan la forma inclinada que prefiere alguna gente. Cualquier relación se puede tachar poniendo \\not delante, pero las negaciones ya hechas suelen quedar mejor."
+   ],
+   "code": "% negar una relación con \\not\n\\[ a \\not\\equiv b \\pmod{n} \\qquad x \\not\\in A \\qquad A \\not\\subset B \\]\n\n% mejor: las negaciones ya hechas\n\\[ a \\neq b \\qquad x \\notin A \\qquad A \\nsubseteq B \\] % \\nsubseteq necesita amssymb",
+   "table": {
+    "head": [
+     "Símbolo",
+     "Comando",
+     "Forma corta",
+     "Paquete"
+    ],
+    "rows": [
+     [
+      "=",
+      "`=`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≠",
+      "`\\neq`",
+      "`\\ne`",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≤ ≥",
+      "`\\leq \\geq`",
+      "`\\le \\ge`",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⩽ ⩾",
+      "`\\leqslant \\geqslant`",
+      "",
+      "amssymb"
+     ],
+     [
+      "≪ ≫",
+      "`\\ll \\gg`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≈",
+      "`\\approx`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∼",
+      "`\\sim`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≃",
+      "`\\simeq`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≅",
+      "`\\cong`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≡",
+      "`\\equiv`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∝",
+      "`\\propto`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≐",
+      "`\\doteq`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "≔",
+      "`\\coloneqq`",
+      "",
+      "mathtools"
+     ],
+     [
+      "≜",
+      "`\\triangleq`",
+      "",
+      "amssymb"
+     ],
+     [
+      "∥",
+      "`\\parallel`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⊥",
+      "`\\perp`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∣",
+      "`\\mid`",
+      "",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∤",
+      "`\\nmid`",
+      "",
+      "amssymb"
+     ],
+     [
+      "≺ ≻",
+      "`\\prec \\succ`",
+      "",
+      "núcleo de LaTeX"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Operadores: más menos, por, punto, división",
+   "paragraphs": [
+    "El símbolo de grado en una fórmula es un círculo en superíndice, 90^\\circ. LaTeX escribe en redonda los nombres de funciones como \\sin, \\log y \\max cuando los pones con barra invertida. Los operadores grandes \\sum, \\prod e \\int llevan límites con _ y ^; la [chuleta](guide:latex-math-cheat-sheet) los muestra en detalle."
+   ],
+   "table": {
+    "head": [
+     "Símbolo",
+     "Comando",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "±  ∓",
+      "`\\pm \\mp`",
+      "más o menos, menos o más"
+     ],
+     [
+      "×",
+      "`\\times`",
+      "por, producto vectorial"
+     ],
+     [
+      "⋅",
+      "`\\cdot`",
+      "punto de multiplicación, producto escalar"
+     ],
+     [
+      "÷",
+      "`\\div`",
+      "signo de división"
+     ],
+     [
+      "∗  ⋆",
+      "`\\ast \\star`",
+      "asterisco, estrella"
+     ],
+     [
+      "∘",
+      "`\\circ`",
+      "composición de funciones"
+     ],
+     [
+      "∙",
+      "`\\bullet`",
+      "viñeta"
+     ],
+     [
+      "⊕  ⊗  ⊙",
+      "`\\oplus \\otimes \\odot`",
+      "operadores en círculo"
+     ],
+     [
+      "∇",
+      "`\\nabla`",
+      "nabla, gradiente"
+     ],
+     [
+      "∂",
+      "`\\partial`",
+      "derivada parcial"
+     ],
+     [
+      "∞",
+      "`\\infty`",
+      "infinito"
+     ],
+     [
+      "°",
+      "`90^\\circ`",
+      "grado en modo matemático"
+     ],
+     [
+      "∑  ∏",
+      "`\\sum \\prod`",
+      "sumatorio, productorio"
+     ],
+     [
+      "∫  ∮",
+      "`\\int \\oint`",
+      "integral, integral de línea cerrada"
+     ],
+     [
+      "√",
+      "`\\sqrt{x}`",
+      "raíz cuadrada"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Símbolos de conjuntos",
+   "paragraphs": [
+    "Las llaves de los conjuntos necesitan barra invertida, \\{ y \\}, porque las llaves normales solo agrupan. \\mid da la barra vertical con el espaciado correcto para definir conjuntos por comprensión."
+   ],
+   "table": {
+    "head": [
+     "Símbolo",
+     "Comando",
+     "Significado",
+     "Paquete"
+    ],
+    "rows": [
+     [
+      "∈  ∉  ∋",
+      "`\\in \\notin \\ni`",
+      "pertenece, no pertenece, contiene",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⊂  ⊆",
+      "`\\subset \\subseteq`",
+      "subconjunto, subconjunto o igual",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⊊",
+      "`\\subsetneq`",
+      "subconjunto propio",
+      "amssymb"
+     ],
+     [
+      "⊃  ⊇",
+      "`\\supset \\supseteq`",
+      "superconjunto",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∪  ∩",
+      "`\\cup \\cap`",
+      "unión, intersección",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⋃  ⋂",
+      "`\\bigcup_{i} \\bigcap_{i}`",
+      "unión o intersección de muchos conjuntos",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∖",
+      "`A \\setminus B`",
+      "diferencia de conjuntos",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∅",
+      "`\\emptyset`",
+      "conjunto vacío",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∅ (redondo)",
+      "`\\varnothing`",
+      "conjunto vacío, forma redonda",
+      "amssymb"
+     ],
+     [
+      "ℕ ℤ ℚ ℝ ℂ",
+      "`\\mathbb{N} \\mathbb{Z} \\mathbb{Q} \\mathbb{R} \\mathbb{C}`",
+      "conjuntos numéricos",
+      "amssymb"
+     ],
+     [
+      "∁",
+      "`\\complement`",
+      "complementario",
+      "amssymb"
+     ],
+     [
+      "{ x ∣ x > 0 }",
+      "`\\{ x \\mid x > 0 \\}`",
+      "conjunto por comprensión",
+      "núcleo de LaTeX"
+     ],
+     [
+      "ℵ",
+      "`\\aleph`",
+      "álef, cardinalidad",
+      "núcleo de LaTeX"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Símbolos de lógica",
+   "paragraphs": [
+    "\\land, \\lor y \\lnot son los nombres lógicos; \\wedge, \\vee y \\neg dan los mismos símbolos. Cuál escribas es cuestión de gustos, el resultado es idéntico."
+   ],
+   "table": {
+    "head": [
+     "Símbolo",
+     "Comando",
+     "Equivale a",
+     "Significado",
+     "Paquete"
+    ],
+    "rows": [
+     [
+      "∧",
+      "`\\land`",
+      "`\\wedge`",
+      "y",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∨",
+      "`\\lor`",
+      "`\\vee`",
+      "o",
+      "núcleo de LaTeX"
+     ],
+     [
+      "¬",
+      "`\\lnot`",
+      "`\\neg`",
+      "no",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∀  ∃",
+      "`\\forall \\exists`",
+      "",
+      "para todo, existe",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∄",
+      "`\\nexists`",
+      "",
+      "no existe",
+      "amssymb"
+     ],
+     [
+      "⇒  ⇔",
+      "`\\Rightarrow \\Leftrightarrow`",
+      "",
+      "implica, equivale",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⊤  ⊥",
+      "`\\top \\bot`",
+      "",
+      "verdadero, falso",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⊢  ⊨",
+      "`\\vdash \\models`",
+      "",
+      "demuestra, satisface",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⊻",
+      "`\\veebar`",
+      "",
+      "o exclusivo",
+      "amssymb"
+     ],
+     [
+      "∴  ∵",
+      "`\\therefore \\because`",
+      "",
+      "por tanto, porque",
+      "amssymb"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Otros símbolos habituales",
+   "table": {
+    "head": [
+     "Símbolo",
+     "Comando",
+     "Significado",
+     "Paquete"
+    ],
+    "rows": [
+     [
+      "ℏ",
+      "`\\hbar`",
+      "constante de Planck reducida",
+      "núcleo de LaTeX"
+     ],
+     [
+      "ℓ",
+      "`\\ell`",
+      "l caligráfica",
+      "núcleo de LaTeX"
+     ],
+     [
+      "ℜ  ℑ",
+      "`\\Re \\Im`",
+      "parte real e imaginaria",
+      "núcleo de LaTeX"
+     ],
+     [
+      "∠",
+      "`\\angle`",
+      "ángulo",
+      "núcleo de LaTeX"
+     ],
+     [
+      "△",
+      "`\\triangle`",
+      "triángulo",
+      "núcleo de LaTeX"
+     ],
+     [
+      "□  ■",
+      "`\\square \\blacksquare`",
+      "cuadrado, fin de demostración",
+      "amssymb"
+     ],
+     [
+      "✓",
+      "`\\checkmark`",
+      "marca de verificación",
+      "amssymb"
+     ],
+     [
+      "†  ‡",
+      "`\\dagger \\ddagger`",
+      "daga, obelisco",
+      "núcleo de LaTeX"
+     ],
+     [
+      "′",
+      "`f'(x)`",
+      "prima",
+      "núcleo de LaTeX"
+     ],
+     [
+      "…  ⋯",
+      "`\\ldots \\cdots`",
+      "puntos sobre la línea, centrados",
+      "núcleo de LaTeX"
+     ],
+     [
+      "⋮  ⋱",
+      "`\\vdots \\ddots`",
+      "puntos verticales, diagonales",
+      "núcleo de LaTeX"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Acentos en modo matemático",
+   "paragraphs": [
+    "Los acentos matemáticos se aplican al siguiente carácter o grupo entre llaves. Para varias letras, usa las formas anchas \\widehat, \\widetilde, \\overline o \\overrightarrow. Bajo un acento, usa \\imath y \\jmath para una i o una j sin punto. \\dddot, para tres puntos, viene de amsmath."
+   ],
+   "table": {
+    "head": [
+     "Resultado",
+     "Comando",
+     "Uso"
+    ],
+    "rows": [
+     [
+      "â",
+      "`\\hat{a}`",
+      "circunflejo"
+     ],
+     [
+      "âbc",
+      "`\\widehat{abc}`",
+      "circunflejo ancho sobre varias letras"
+     ],
+     [
+      "ã",
+      "`\\tilde{a}`",
+      "tilde"
+     ],
+     [
+      "ãbc",
+      "`\\widetilde{abc}`",
+      "tilde ancha"
+     ],
+     [
+      "ā",
+      "`\\bar{a}`",
+      "barra, media"
+     ],
+     [
+      "AB con raya",
+      "`\\overline{AB}`",
+      "raya sobre varias letras"
+     ],
+     [
+      "a con flecha",
+      "`\\vec{a}`",
+      "vector"
+     ],
+     [
+      "AB con flecha",
+      "`\\overrightarrow{AB}`",
+      "flecha sobre varias letras"
+     ],
+     [
+      "ȧ  ä",
+      "`\\dot{a} \\ddot{a}`",
+      "derivadas respecto al tiempo"
+     ],
+     [
+      "á  à",
+      "`\\acute{a} \\grave{a}`",
+      "agudo, grave"
+     ],
+     [
+      "ǎ  ă",
+      "`\\check{a} \\breve{a}`",
+      "anticircunflejo, breve"
+     ],
+     [
+      "a subrayada",
+      "`\\underline{a}`",
+      "subrayado"
+     ],
+     [
+      "llave con etiqueta",
+      "`\\underbrace{a+b}_{n}`",
+      "llave debajo, etiqueta n"
+     ],
+     [
+      "llave con etiqueta",
+      "`\\overbrace{a+b}^{n}`",
+      "llave encima, etiqueta n"
+     ],
+     [
+      "î sin punto",
+      "`\\hat{\\imath}`",
+      "i sin punto bajo un acento"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Acentos y caracteres especiales en el texto",
+   "paragraphs": [
+    "El LaTeX actual lee UTF-8 por defecto, así que puedes escribir á, ñ, ü o ¿ directamente. Los comandos son útiles cuando al teclado le falta la letra o cuando un archivo tiene que quedarse en ASCII puro. Diez caracteres tienen un significado especial en LaTeX, y la tabla muestra cómo imprimirlos. \\texteuro y \\textdegree funcionan sin paquete en LaTeX desde 2020; las instalaciones más antiguas necesitan \\usepackage{textcomp}.",
+    "Nota: \\\\ en el texto es un salto de línea, no una barra invertida. Para imprimir una barra invertida, usa \\textbackslash."
+   ],
+   "table": {
+    "head": [
+     "Resultado",
+     "Comando",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "é  è  ê",
+      "`\\'{e} \\`{e} \\^{e}`",
+      "agudo, grave, circunflejo"
+     ],
+     [
+      "ä  ö  ü",
+      "`\\\"{a} \\\"{o} \\\"{u}`",
+      "diéresis"
+     ],
+     [
+      "ñ",
+      "`\\~{n}`",
+      "eñe (tilde)"
+     ],
+     [
+      "¿  ¡",
+      "`\\textquestiondown \\textexclamdown`",
+      "signos de apertura"
+     ],
+     [
+      "ç",
+      "`\\c{c}`",
+      "cedilla"
+     ],
+     [
+      "š",
+      "`\\v{s}`",
+      "carón"
+     ],
+     [
+      "ő",
+      "`\\H{o}`",
+      "doble acento agudo húngaro"
+     ],
+     [
+      "å  ø  æ  ß",
+      "`\\aa \\o \\ae \\ss`",
+      "letras nórdicas, eszett alemana"
+     ],
+     [
+      "#  $  %  &  _",
+      "`\\# \\$ \\% \\& \\_`",
+      "caracteres que usa el propio LaTeX"
+     ],
+     [
+      "{  }",
+      "`\\{ \\}`",
+      "llaves en el texto"
+     ],
+     [
+      "\\",
+      "`\\textbackslash`",
+      "barra invertida"
+     ],
+     [
+      "~  ^",
+      "`\\textasciitilde \\textasciicircum`",
+      "virgulilla, acento circunflejo"
+     ],
+     [
+      "°",
+      "`\\textdegree`",
+      "signo de grado en el texto"
+     ],
+     [
+      "€",
+      "`\\texteuro`",
+      "signo del euro"
+     ],
+     [
+      "©  ®  ™",
+      "`\\copyright \\textregistered \\texttrademark`",
+      "copyright, marca registrada, marca comercial"
+     ],
+     [
+      "§  ¶",
+      "`\\S \\P`",
+      "signo de sección, de párrafo"
+     ],
+     [
+      "`–`",
+      "`--`",
+      "semirraya para intervalos: 1--5"
+     ],
+     [
+      "`—`",
+      "`---`",
+      "raya"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Errores habituales con símbolos",
+   "table": {
+    "head": [
+     "Mensaje de error",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "Missing $ inserted",
+      "un símbolo matemático como `\\alpha` o `\\leq` en el texto normal",
+      "ponlo entre `$…$`"
+     ],
+     [
+      "Undefined control sequence",
+      "falta un paquete (p. ej. `\\mathbb` sin amssymb) o el comando no existe, como `\\Alpha`",
+      "carga el paquete que indican las tablas o escribe una A normal"
+     ],
+     [
+      "Command \\texteuro unavailable in encoding OT1",
+      "instalación antigua sin textcomp",
+      "actualiza LaTeX o añade `\\usepackage{textcomp}`"
+     ],
+     [
+      "Espaciado incorrecto alrededor de un símbolo",
+      "letras escritas sin barra invertida, p. ej. `sin x`",
+      "escribe `\\sin x`, o `\\operatorname{nombre}` para las tuyas"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Escribir símbolos en el iPhone y el iPad",
+   "paragraphs": [
+    "Los nombres largos como \\Longleftrightarrow cuestan de teclear en una pantalla táctil. Texlet tiene bloques encima del teclado para letras griegas, relaciones, flechas y paréntesis, y su vista previa en directo muestra cada símbolo mientras escribes, también sin conexión. Más en [LaTeX en el iPad y el iPhone](guide:latex-on-ipad)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo escribo letras griegas en LaTeX?",
+   "a": "Escribe el nombre en inglés con barra invertida en modo matemático: $\\alpha$, $\\beta$, $\\pi$. Para las mayúsculas, pon en mayúscula la inicial del comando: $\\Gamma$, $\\Delta$, $\\Omega$. Las mayúsculas que son iguales a letras latinas, como la alfa, se escriben con una A normal."
+  },
+  {
+   "q": "¿Cómo escribo una flecha en LaTeX?",
+   "a": "En modo matemático: \\rightarrow (o \\to) para →, \\leftarrow para ←, \\Rightarrow para ⇒, \\Leftrightarrow para ⇔ y \\longrightarrow para una flecha larga. En el texto normal, escribe $\\rightarrow$ o \\textrightarrow."
+  },
+  {
+   "q": "¿Cuál es el comando de LaTeX para ≤, ≥ y ≠?",
+   "a": "\\leq (o \\le) para ≤, \\geq (o \\ge) para ≥ y \\neq (o \\ne) para ≠. \\approx da ≈ y \\equiv da ≡."
+  },
+  {
+   "q": "¿Cómo escribo el símbolo de los números reales ℝ en LaTeX?",
+   "a": "Carga amssymb y escribe $\\mathbb{R}$. Lo mismo funciona para ℕ, ℤ, ℚ y ℂ con \\mathbb{N}, \\mathbb{Z}, \\mathbb{Q} y \\mathbb{C}."
+  },
+  {
+   "q": "¿Cómo escribo el símbolo de pertenencia en LaTeX?",
+   "a": "$x \\in A$ da x ∈ A y $x \\notin A$ da x ∉ A. Los subconjuntos son \\subset y \\subseteq."
+  },
+  {
+   "q": "¿Cómo encuentro el comando de LaTeX de un símbolo?",
+   "a": "Dibuja el símbolo en Detexify, que te sugiere el comando y el paquete, o búscalo en The Comprehensive LaTeX Symbol List de CTAN."
+  },
+  {
+   "q": "¿Por qué no existe \\Alpha en LaTeX?",
+   "a": "La alfa mayúscula es idéntica a la A latina, así que LaTeX no tiene un comando aparte. Lo mismo pasa con beta, épsilon, dseta, eta, iota, kappa, mu, nu, ómicron, rho, tau y ji."
+  },
+  {
+   "q": "¿Cómo escribo el símbolo de grado en LaTeX?",
+   "a": "En una fórmula, usa un círculo en superíndice: $90^\\circ$. En el texto normal, \\textdegree imprime °."
+  }
+ ]
+}

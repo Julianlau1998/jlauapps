@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Markdown Codeblock: Backticks, Sprachen, Escaping</title>
+<meta name="description" content="Codeblock in Markdown erstellen: Inline-Code, Codeblöcke mit ```, Syntax-Highlighting, Backticks im Code, diff-Blöcke und typische Fehler.">
+<link rel="canonical" href="https://jlauapps.com/de/ratgeber/markdown-codeblock/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/markdown-code-blocks/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/markdown-codeblock/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/bloques-de-codigo-markdown/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/bloc-de-code-markdown/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/markdown-code-blocks/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/markdown-code-blocks/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Markdown Codeblock: Backticks, Sprachen, Escaping">
+<meta property="og:description" content="Codeblock in Markdown erstellen: Inline-Code, Codeblöcke mit ```, Syntax-Highlighting, Backticks im Code, diff-Blöcke und typische Fehler.">
+<meta property="og:url" content="https://jlauapps.com/de/ratgeber/markdown-codeblock/">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/de-markdown-codeblock.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=1617814051">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Codeblöcke in Markdown", "description": "Codeblock in Markdown erstellen: Inline-Code, Codeblöcke mit ```, Syntax-Highlighting, Backticks im Code, diff-Blöcke und typische Fehler.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/markdown-codeblock/", "image": "https://jlauapps.com/assets/apps/markdown-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Markdown Editor & Viewer", "url": "https://jlauapps.com/de/markdown-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Codeblöcke in Markdown", "item": "https://jlauapps.com/de/ratgeber/markdown-codeblock/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie erstelle ich einen Codeblock in Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Schreib drei Backticks in eine Zeile vor den Code und drei in eine Zeile danach. Für Syntax-Highlighting kommt die Sprache hinter die öffnenden Backticks, zum Beispiel ```python."}}, {"@type": "Question", "name": "Wie schreibe ich Inline-Code in Markdown?", "acceptedAnswer": {"@type": "Answer", "text": "Setz den Code in einfache Backticks: `git status`. Enthält der Code selbst einen Backtick, nimm zwei Backticks drumherum."}}, {"@type": "Question", "name": "Wie bekomme ich Syntax-Highlighting in einem Markdown-Codeblock?", "acceptedAnswer": {"@type": "Answer", "text": "Schreib den Sprachnamen direkt hinter den öffnenden Zaun: ```js, ```bash, ```json. Ob Farben erscheinen, hängt von App oder Website ab. GitHub, GitLab, Obsidian und VS Code können es."}}, {"@type": "Question", "name": "Wie zeige ich drei Backticks in einem Codeblock?", "acceptedAnswer": {"@type": "Answer", "text": "Nimm außen einen längeren Zaun: vier Backticks um einen Block mit dreien, oder außen Tilden (~~~) und innen Backticks."}}, {"@type": "Question", "name": "Warum endet mein Codeblock nicht?", "acceptedAnswer": {"@type": "Answer", "text": "Der schließende Zaun fehlt, nutzt ein anderes Zeichen oder ist kürzer als der öffnende. CommonMark behandelt dann alles bis zum Dokumentende als Code."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen ``` und ~~~?", "acceptedAnswer": {"@type": "Answer", "text": "Im Ergebnis keiner, beide starten einen Codeblock. Tilden sind praktisch, wenn der Code selbst Backticks enthält."}}, {"@type": "Question", "name": "Wie setze ich einen Codeblock in eine Liste?", "acceptedAnswer": {"@type": "Answer", "text": "Rück den Zaun so weit ein, dass er unter dem Text des Listenpunkts steht, und lass davor und danach eine Leerzeile. Sonst endet die Liste beim Codeblock."}}, {"@type": "Question", "name": "Wo finde ich den Backtick auf der iPhone-Tastatur?", "acceptedAnswer": {"@type": "Answer", "text": "Auf vielen Layouts hältst du das Apostroph gedrückt und wählst ` aus den Varianten. Markdown-Apps mit Formatierungsleiste fügen Code auch per Knopf ein."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#6d7cff">
+<header class="topbar">
+  <a class="brand" href="/de/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/de/#apps">Apps</a>
+    <a href="/de/ratgeber/">Ratgeber</a>
+    <a class="nav-contact" href="/de/#contact">Kontakt</a>
+    <details class="lang-menu"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Deutsch</span></summary><ul><li><a href="/guides/markdown-code-blocks/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/markdown-codeblock/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="/es/guias/bloques-de-codigo-markdown/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/bloc-de-code-markdown/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/markdown-code-blocks/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">JL Apps</a> › <a href="/de/ratgeber/">Ratgeber</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Ratgeber zu Markdown Editor &amp; Viewer</p>
+    <h1>Codeblöcke in Markdown</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">Stand: Dezember 2026</time></p>
+    <div class="guide-intro"><p>Für einen Codeblock in Markdown schreibst du drei Backticks (```) in eine Zeile vor den Code und drei in eine Zeile danach. Direkt hinter die öffnenden Backticks kommt die Sprache, etwa ```python, dann wird der Code farbig hervorgehoben. Code mitten im Satz setzt du in einfache Backticks: `npm install`.</p><p>Hier findest du alles, was danach kommt: welche Sprachnamen funktionieren, wie du Backticks im Code zeigst, Codeblöcke in Listen, diff- und Mermaid-Blöcke auf GitHub, die alte eingerückte Schreibweise und warum ein Codeblock manchmal den ganzen Rest des Dokuments verschluckt.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor &amp; Viewer app icon" width="56" height="56">
+      <div><p class="kicker">Die passende App</p><a class="name" href="/de/markdown-editor/">Markdown Editor &amp; Viewer</a><p>md-Dateien ansehen &amp; schreiben</p></div>
+      <a class="store-badge" href="https://apps.apple.com/de/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    </div>
+    <details class="toc" open><summary>Auf dieser Seite</summary><ol><li><a href="#inline-code-und-codeblocke-auf-einen-blick">Inline-Code und Codeblöcke auf einen Blick</a></li><li><a href="#codeblocke-mit-zaun-fenced">Codeblöcke mit Zaun (fenced)</a></li><li><a href="#syntax-highlighting-die-sprachnamen">Syntax-Highlighting: die Sprachnamen</a></li><li><a href="#backticks-im-code">Backticks im Code</a></li><li><a href="#eingeruckte-codeblocke">Eingerückte Codeblöcke</a></li><li><a href="#codeblocke-in-listen">Codeblöcke in Listen</a></li><li><a href="#diff-mermaid-und-math-blocke-auf-github">diff-, Mermaid- und math-Blöcke auf GitHub</a></li><li><a href="#typische-fehler">Typische Fehler</a></li><li><a href="#codeblocke-auf-iphone-und-ipad">Codeblöcke auf iPhone und iPad</a></li></ol></details>
+    <section id="inline-code-und-codeblocke-auf-einen-blick"><h2>Inline-Code und Codeblöcke auf einen Blick</h2><div class="table-wrap"><table><thead><tr><th>Was</th><th>Syntax</th><th>Wofür</th></tr></thead><tbody><tr><td>Inline-Code</td><td>ein Backtick auf jeder Seite</td><td>Befehle, Dateinamen, kurze Schnipsel im Satz</td></tr><tr><td>Inline-Code mit Backtick darin</td><td>zwei Backticks auf jeder Seite</td><td>Code, der selbst einen Backtick enthält</td></tr><tr><td>Codeblock mit Zaun</td><td>drei Backticks in eigener Zeile davor und danach</td><td>Jeder mehrzeilige Code</td></tr><tr><td>Codeblock mit Highlighting</td><td>drei Backticks plus <code>python</code>, <code>js</code>, <code>bash</code> ...</td><td>Code mit Syntaxfarben</td></tr><tr><td>Codeblock mit Tilden</td><td><code>~~~</code> davor und danach</td><td>Wie Backticks, praktisch, wenn der Code ``` enthält</td></tr><tr><td>Eingerückter Codeblock</td><td>jede Zeile vier Leerzeichen eingerückt</td><td>Ältere Dokumente, keine Sprache möglich</td></tr></tbody></table></div></section><section id="codeblocke-mit-zaun-fenced"><h2>Codeblöcke mit Zaun (fenced)</h2><p>Ein Zaun besteht aus mindestens drei Backticks oder drei Tilden in einer eigenen Zeile. Der schließende Zaun muss dasselbe Zeichen verwenden und mindestens so lang sein wie der öffnende. Alles dazwischen erscheint genau so, wie du es tippst: kein Fett, keine Links, kein HTML. Leerzeilen im Block sind kein Problem.</p><p>Fehlt der schließende Zaun, lässt CommonMark den Block bis zum Ende des Dokuments offen, und der ganze restliche Text erscheint als Code. Das ist der häufigste Grund für eine „kaputte“ Markdown-Datei.</p><pre><code>```python
+def gruss(name):
+    return f&quot;Hallo, {name}!&quot;
+
+print(gruss(&quot;Welt&quot;))
+```
+
+~~~bash
+echo &quot;Mit Tilden geht es genauso&quot;
+~~~</code></pre></section><section id="syntax-highlighting-die-sprachnamen"><h2>Syntax-Highlighting: die Sprachnamen</h2><p>Das Wort hinter dem öffnenden Zaun heißt Info-String. Markdown reicht ihn nur weiter, ob und wie der Code eingefärbt wird, entscheidet die App oder Website. GitHub nutzt seine Linguist-Sprachliste, Obsidian nutzt Prism. Beide verstehen die vollen Namen unten, die Kurzformen in der letzten Spalte akzeptiert GitHub. Für reine Ausgaben wie Logzeilen nimmst du text oder lässt die Sprache weg.</p><div class="table-wrap"><table><thead><tr><th>Sprache</th><th>Info-String</th><th>Kurzformen, die auf GitHub auch gehen</th></tr></thead><tbody><tr><td>Python</td><td><code>python</code></td><td><code>py</code></td></tr><tr><td>JavaScript</td><td><code>javascript</code></td><td><code>js</code></td></tr><tr><td>TypeScript</td><td><code>typescript</code></td><td><code>ts</code></td></tr><tr><td>Shell / Terminal</td><td><code>bash</code></td><td><code>sh</code>, <code>shell</code>, <code>zsh</code></td></tr><tr><td>JSON</td><td><code>json</code></td><td>keine</td></tr><tr><td>YAML</td><td><code>yaml</code></td><td><code>yml</code></td></tr><tr><td>HTML / CSS</td><td><code>html</code> / <code>css</code></td><td>keine</td></tr><tr><td>SQL</td><td><code>sql</code></td><td>keine</td></tr><tr><td>Swift / Kotlin</td><td><code>swift</code> / <code>kotlin</code></td><td>keine</td></tr><tr><td>Markdown</td><td><code>markdown</code></td><td><code>md</code></td></tr><tr><td>Änderungen (+/- Zeilen)</td><td><code>diff</code></td><td>keine</td></tr><tr><td>Ohne Hervorhebung</td><td><code>text</code></td><td>keine</td></tr></tbody></table></div></section><section id="backticks-im-code"><h2>Backticks im Code</h2><p>Im Text: Enthält dein Code einen Backtick, umschließt du ihn mit zwei Backticks statt einem. Beginnt oder endet der Code mit einem Backtick, setz auf beiden Seiten ein Leerzeichen. CommonMark entfernt an jedem Ende genau eins.</p><p>Im Block: Um einen Codeblock in einem Codeblock zu zeigen (etwa in einer Markdown-Anleitung), machst du den äußeren Zaun länger, also vier Backticks um drei, oder du nimmst außen Tilden und innen Backticks.</p><pre><code>Schreib `` `code` `` für Inline-Code.
+
+````markdown
+```js
+console.log(&quot;innerer Block&quot;);
+```
+````</code></pre></section><a class="guide-feature" href="/de/markdown-editor/" style="--accent:#6d7cff"><span class="gf-phone"><picture><source srcset="/assets/apps/markdown-editor/card-de-home.webp" type="image/webp"><img src="/assets/apps/markdown-editor/card-de-home.jpg" alt="Markdown Editor &amp; Viewer" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Mit Markdown Editor &amp; Viewer geht&#x27;s einfacher</b><small>md-Dateien ansehen &amp; schreiben</small><em>Mehr erfahren →</em></span></a><section id="eingeruckte-codeblocke"><h2>Eingerückte Codeblöcke</h2><p>Im ursprünglichen Markdown war Code einfach mit vier Leerzeichen (oder einem Tab) eingerückt, mit einer Leerzeile davor. CommonMark unterstützt das weiterhin, aber du kannst keine Sprache angeben, und in Listen verwechselt man die Einrückung leicht mit einer Verschachtelung. Nimm für alles Neue Zäune.</p><pre><code>Normaler Absatz.
+
+    Diese Zeile ist Code,
+    weil sie vier Leerzeichen eingerückt ist.</code></pre></section><section id="codeblocke-in-listen"><h2>Codeblöcke in Listen</h2><p>Damit ein Codeblock in einer nummerierten oder Aufzählungsliste bleibt, rückst du den Zaun so weit ein, dass er unter dem Text des Listenpunkts steht: drei Leerzeichen unter 1., zwei unter einem Strich. Lass davor und danach eine Leerzeile. Beginnt der Zaun am linken Rand, endet die Liste dort, und die Nummerierung fängt nach dem Block wieder bei 1 an. Eine Release-Checkliste mit Befehlen unter jeder Aufgabe zeigt der Ratgeber <a href="/de/ratgeber/markdown-checkliste/">Markdown-Checkliste</a>.</p><pre><code>1. Abhängigkeiten installieren:
+
+   ```bash
+   npm install
+   ```
+
+2. Entwicklungsserver starten:
+
+   ```bash
+   npm run dev
+   ```</code></pre></section><section id="diff-mermaid-und-math-blocke-auf-github"><h2>diff-, Mermaid- und math-Blöcke auf GitHub</h2><p>Manche Info-Strings haben auf GitHub eine besondere Bedeutung. diff färbt Zeilen mit + am Anfang grün und Zeilen mit - rot, praktisch, um in einem Issue eine Änderung zu zeigen. mermaid macht aus dem Block ein Diagramm, das kann auch Obsidian. math setzt eine LaTeX-Formel. Anderswo erscheinen diese Blöcke als normaler Code.</p><pre><code>```diff
+- const timeout = 30;
++ const timeout = 60;
+```
+
+```mermaid
+graph LR
+  A[Schreiben] --&gt; B[Vorschau] --&gt; C[Teilen]
+```</code></pre></section><section id="typische-fehler"><h2>Typische Fehler</h2><ul><li>Der Rest des Dokuments ist Code: Der schließende Zaun fehlt oder ist kürzer als der öffnende.</li><li>Keine Farben: Der Sprachname ist falsch geschrieben, der App unbekannt oder steht in einem strengen Renderer mit Leerzeichen hinter den Backticks. Schreib sicherheitshalber ```python ohne Leerzeichen.</li><li>Der Zaun erscheint als Text: Davor stehen mehr als drei Leerzeichen, oder die Zeichen sind keine echten Backticks. Am Handy sehen ´ (Akut) oder ‘ ähnlich aus, funktionieren aber nicht.</li><li>Der Codeblock zerreißt die Liste: Zaun bis zum Text des Listenpunkts einrücken, siehe oben.</li><li>Code in einer Tabellenzelle: Dort geht nur Inline-Code. Einen senkrechten Strich im Code schreibst du als \|.</li><li>Zeilennummern: Dafür hat Markdown keine Syntax. Manche Website-Generatoren und Apps fügen sie über eigene Optionen hinzu.</li></ul></section><section id="codeblocke-auf-iphone-und-ipad"><h2>Codeblöcke auf iPhone und iPad</h2><p>Den Backtick findet man auf der Bildschirmtastatur schwer. Auf vielen Tastaturlayouts hältst du dafür das Apostroph gedrückt und wählst ` aus den Varianten. In <a class="app-mention" href="/de/markdown-editor/">Markdown Editor</a> hat die Formatierungsleiste über der Tastatur einen Code-Knopf, und der Editor hebt Code schon beim Tippen hervor. Die Vorschau zeigt Codeblöcke formatiert, auf dem iPad direkt neben deinem Text. Die übrige Syntax steht im <a href="/de/ratgeber/markdown-spickzettel/">Markdown-Spickzettel</a>.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/markdown-editor/icon.webp" alt="Markdown Editor &amp; Viewer app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">Die passende App</p>
+        <h2><a href="/de/markdown-editor/">Markdown Editor &amp; Viewer</a></h2>
+        <p>Markdown schreiben mit Syntax-Highlighting, Formatierungsleiste und Live-Vorschau. Echte .md-Dateien, Ordner und Export als PDF und HTML, ganz ohne Konto.</p>
+        <a class="store-badge" href="https://apps.apple.com/de/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+        <a class="text-link" href="/de/markdown-editor/">Mehr erfahren →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Häufige Fragen</h2><div class="faq-list"><details><summary>Wie erstelle ich einen Codeblock in Markdown?</summary><p>Schreib drei Backticks in eine Zeile vor den Code und drei in eine Zeile danach. Für Syntax-Highlighting kommt die Sprache hinter die öffnenden Backticks, zum Beispiel ```python.</p></details><details><summary>Wie schreibe ich Inline-Code in Markdown?</summary><p>Setz den Code in einfache Backticks: `git status`. Enthält der Code selbst einen Backtick, nimm zwei Backticks drumherum.</p></details><details><summary>Wie bekomme ich Syntax-Highlighting in einem Markdown-Codeblock?</summary><p>Schreib den Sprachnamen direkt hinter den öffnenden Zaun: ```js, ```bash, ```json. Ob Farben erscheinen, hängt von App oder Website ab. GitHub, GitLab, Obsidian und VS Code können es.</p></details><details><summary>Wie zeige ich drei Backticks in einem Codeblock?</summary><p>Nimm außen einen längeren Zaun: vier Backticks um einen Block mit dreien, oder außen Tilden (~~~) und innen Backticks.</p></details><details><summary>Warum endet mein Codeblock nicht?</summary><p>Der schließende Zaun fehlt, nutzt ein anderes Zeichen oder ist kürzer als der öffnende. CommonMark behandelt dann alles bis zum Dokumentende als Code.</p></details><details><summary>Was ist der Unterschied zwischen ``` und ~~~?</summary><p>Im Ergebnis keiner, beide starten einen Codeblock. Tilden sind praktisch, wenn der Code selbst Backticks enthält.</p></details><details><summary>Wie setze ich einen Codeblock in eine Liste?</summary><p>Rück den Zaun so weit ein, dass er unter dem Text des Listenpunkts steht, und lass davor und danach eine Leerzeile. Sonst endet die Liste beim Codeblock.</p></details><details><summary>Wo finde ich den Backtick auf der iPhone-Tastatur?</summary><p>Auf vielen Layouts hältst du das Apostroph gedrückt und wählst ` aus den Varianten. Markdown-Apps mit Formatierungsleiste fügen Code auch per Knopf ein.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Stand: Dezember 2026</p><p>Julian Lau ist unabhängiger Entwickler aus Bonn. Er baut die Apps auf dieser Seite und schreibt diese Ratgeber selbst.</p><a class="text-link" href="/de/#apps">Alle Apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Markdown Editor &amp; Viewer">
+    <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/de/markdown-editor/">Markdown Editor &amp; Viewer</a>
+    <p>md-Dateien ansehen &amp; schreiben</p>
+    <a class="store-badge" href="https://apps.apple.com/de/app/id1617814051" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    <span class="fine">Gratis im App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/markdown-spickzettel/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
+  <h3>Markdown Spickzettel: alle Befehle auf einen Blick</h3>
+  <p>Markdown-Spickzettel: Überschriften, fett, kursiv, Links, Bilder, Listen, Code, Zitate, dazu GFM-Tabellen, Checklisten und Durchstreichen. Zum Nachschlagen.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/markdown-checkliste/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
+  <h3>Checklisten und Aufgabenlisten in Markdown</h3>
+  <p>So erstellst du eine Checkliste in Markdown: Syntax, verschachtelte Aufgaben, Codeblöcke in Aufgaben und wo die Kästchen anklickbar sind und wo nicht.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/readme-md-auf-dem-iphone-oeffnen/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
+  <h3>README.md-Dateien auf dem iPhone öffnen und lesen</h3>
+  <p>So liest du eine README.md auf iPhone oder iPad: formatiert auf GitHub, als Mail-Anhang oder aus der Dateien-App, und so bearbeitest du sie per Markdown-App.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/markdown-tabelle-erstellen/" style="--accent:#6d7cff">
+  <span class="genre"><img src="/assets/apps/markdown-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Markdown Editor &amp; Viewer</span>
+  <h3>Tabelle in Markdown erstellen</h3>
+  <p>Markdown Tabelle erstellen: Vorlage zum Kopieren, Spalten ausrichten, | und Zeilenumbrüche in Zellen, Tabellen auf GitHub, Titel, verbundene Zellen, Excel.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/de/app/id1617814051" rel="noopener">
+  <img src="/assets/apps/markdown-editor/icon.webp" alt="" width="40" height="40"><span><b>Markdown Editor &amp; Viewer</b><small>Gratis im App Store</small></span><em>Laden</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Schreiben & programmieren</h3><ul><li><a href="/de/code-editor/">Code Editor</a></li><li><a href="/de/python-editor/">Pylet</a></li><li><a href="/de/dbeditor/">DB Editor</a></li><li><a href="/de/serverline/">Serverline</a></li><li><a href="/de/latex-editor/">Texlet</a></li><li><a href="/de/markdown-editor/">Markdown Editor &amp; Viewer</a></li><li><a href="/de/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Spielen & lernen</h3><ul><li><a href="https://yarnspace.app/de/">YarnSpace</a></li><li><a href="/de/cardfox/">Cardfox</a></li><li><a href="/de/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Geld & Business</h3><ul><li><a href="/de/adnumbers/">AdNumbers</a></li><li><a href="/de/connect-insights/">Connect Insights</a></li><li><a href="/de/ranktutor/">RankTutor</a></li><li><a href="/de/netora/">Netora</a></li><li><a href="/de/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Gesundheit & Fitness</h3><ul><li><a href="/de/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Rechner für den Alltag</h3><ul><li><a href="/de/finance-tracker/">Finance Tracker</a></li><li><a href="/de/gas-cost-calculator/">Spritkosten Rechner &amp; Tankbuch</a></li><li><a href="/de/mwst-rechner/">MwSt Rechner</a></li><li><a href="/de/paypal-fee-calculator/">PayPal Gebührenrechner</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/de/ratgeber/">Ratgeber</a></li><li><a href="/de/#contact">Kontakt</a></li><li><a href="/de/impressum/">Impressum</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Sprache"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

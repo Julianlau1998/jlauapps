@@ -1,0 +1,1098 @@
+{
+ "source": "latex-symbols",
+ "app": "latex-editor",
+ "slug": "latex-symbols",
+ "title": "LaTeX記号一覧：ギリシャ文字、矢印、集合",
+ "description": "LaTeXの記号をコマンド付きで一覧に。ギリシャ文字、矢印、関係演算子、演算子、集合と論理の記号、アクセント、特殊文字まで、コピーしてすぐ使えます。",
+ "h1": "LaTeXの記号一覧：コマンド付きの完全リスト",
+ "intro": "LaTeXの記号はどれも、数式モードで書くバックスラッシュ付きのコマンドです。\\alphaでα、\\rightarrowで→、\\leqで≤、\\inで∈になります。下の表では、よく使う記号を種類ごとに、コピー用のコマンドと必要なパッケージと一緒にまとめています。\n\nほとんどの記号はLaTeX本体に含まれています。一部はamsmathやamssymbのもので、どちらもすべてのTeXディストリビューションとOverleafに入っています。表ではそれを示しています。この2つをプリアンブルで読み込めば、このページの記号はほぼすべて使えます。JupyterやObsidianなど、MathJaxやKaTeXを使うMarkdownでは、\\usepackageなしで使えます。\n\n数式の記号は$…$か\\[…\\]の中でしか使えません。通常の本文で使うアクセントと特殊文字は、下のほうに別の表があります。分数、ルート、総和、積分は[LaTeX数式チートシート](guide:latex-math-cheat-sheet)を参考にしてください。",
+ "sections": [
+  {
+   "h2": "すぐ使える、よく使うパッケージ入りの文書",
+   "paragraphs": [
+    "この文書はそのままコンパイルでき、このページのすべてのグループから記号を使っています。amssymbはamsfontsも読み込み、そこに\\mathbbが含まれています。"
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}  % \\implies, \\text, \\dddot\n\\usepackage{amssymb}  % \\mathbb, \\varnothing, \\therefore, ...\n\n\\begin{document}\n\n$\\alpha + \\beta \\to \\gamma$, \\quad\n$x \\leq y \\Rightarrow f(x) \\leq f(y)$, \\quad\n$A \\subseteq \\mathbb{R}$, \\quad\n$\\forall \\varepsilon > 0 \\; \\exists \\delta > 0$\n\n\\end{document}"
+  },
+  {
+   "h2": "どんなLaTeX記号でも見つける方法",
+   "paragraphs": [
+    "このページにない記号は、2つのツールで探せます。Detexify（detexify.kirelabs.org）では、指やマウスで記号を描くと、コマンドとパッケージを提案してくれます。Scott PakinによるComprehensive LaTeX Symbol Listは、CTANやtexdoc symbolsで読めるリストで、多くのパッケージの何千もの記号が載っています。",
+    "ヒント：学術誌や大学に提出する文書で記号を使う前に、パッケージの列を確認しましょう。珍しいパッケージは指定のテンプレートとぶつかることがあります。amsmathとamssymbなら、ほぼ問題ありません。"
+   ]
+  },
+  {
+   "h2": "LaTeXでギリシャ文字を書く",
+   "paragraphs": [
+    "小文字のギリシャ文字は、英語の名前にバックスラッシュを付けたものです：\\alpha、\\beta、\\gamma。大文字はコマンドの頭文字を大文字にしますが、ラテン文字と形が違う文字だけです。\\Alphaや\\Betaはなく、普通のAやBを書きます。オミクロンは普通のoです。",
+    "\\varepsilon、\\vartheta、\\varphi、\\varrho、\\varsigma、\\varpiは異体字です。手書きに近いので、\\varepsilonと\\varphiを好む人がたくさんいます。斜体の大文字は、amsmathの\\varGamma、\\varDeltaなどで書けます。太字のギリシャ文字にはamsmathの\\boldsymbol{\\alpha}が必要です。\\mathbfでは小文字のギリシャ文字は変わりません。"
+   ],
+   "table": {
+    "head": [
+     "名前",
+     "小文字",
+     "コマンド",
+     "大文字"
+    ],
+    "rows": [
+     [
+      "アルファ",
+      "α",
+      "`\\alpha`",
+      "`A`をそのまま"
+     ],
+     [
+      "ベータ",
+      "β",
+      "`\\beta`",
+      "`B`をそのまま"
+     ],
+     [
+      "ガンマ",
+      "γ",
+      "`\\gamma`",
+      "Γ `\\Gamma`"
+     ],
+     [
+      "デルタ",
+      "δ",
+      "`\\delta`",
+      "Δ `\\Delta`"
+     ],
+     [
+      "イプシロン",
+      "ϵ, ε",
+      "`\\epsilon, \\varepsilon`",
+      "`E`をそのまま"
+     ],
+     [
+      "ゼータ",
+      "ζ",
+      "`\\zeta`",
+      "`Z`をそのまま"
+     ],
+     [
+      "イータ",
+      "η",
+      "`\\eta`",
+      "`H`をそのまま"
+     ],
+     [
+      "シータ",
+      "θ, ϑ",
+      "`\\theta, \\vartheta`",
+      "Θ `\\Theta`"
+     ],
+     [
+      "イオタ",
+      "ι",
+      "`\\iota`",
+      "`I`をそのまま"
+     ],
+     [
+      "カッパ",
+      "κ",
+      "`\\kappa`",
+      "`K`をそのまま"
+     ],
+     [
+      "ラムダ",
+      "λ",
+      "`\\lambda`",
+      "Λ `\\Lambda`"
+     ],
+     [
+      "ミュー",
+      "μ",
+      "`\\mu`",
+      "`M`をそのまま"
+     ],
+     [
+      "ニュー",
+      "ν",
+      "`\\nu`",
+      "`N`をそのまま"
+     ],
+     [
+      "クシー（グザイ）",
+      "ξ",
+      "`\\xi`",
+      "Ξ `\\Xi`"
+     ],
+     [
+      "オミクロン",
+      "ο",
+      "`o`",
+      "`O`をそのまま"
+     ],
+     [
+      "パイ",
+      "π, ϖ",
+      "`\\pi, \\varpi`",
+      "Π `\\Pi`"
+     ],
+     [
+      "ロー",
+      "ρ, ϱ",
+      "`\\rho, \\varrho`",
+      "`P`をそのまま"
+     ],
+     [
+      "シグマ",
+      "σ, ς",
+      "`\\sigma, \\varsigma`",
+      "Σ `\\Sigma`"
+     ],
+     [
+      "タウ",
+      "τ",
+      "`\\tau`",
+      "`T`をそのまま"
+     ],
+     [
+      "ウプシロン",
+      "υ",
+      "`\\upsilon`",
+      "Υ `\\Upsilon`"
+     ],
+     [
+      "ファイ",
+      "ϕ, φ",
+      "`\\phi, \\varphi`",
+      "Φ `\\Phi`"
+     ],
+     [
+      "カイ",
+      "χ",
+      "`\\chi`",
+      "`X`をそのまま"
+     ],
+     [
+      "プサイ",
+      "ψ",
+      "`\\psi`",
+      "Ψ `\\Psi`"
+     ],
+     [
+      "オメガ",
+      "ω",
+      "`\\omega`",
+      "Ω `\\Omega`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "矢印",
+   "paragraphs": [
+    "短い矢印には2つの名前があります。\\toは\\rightarrowと、\\getsは\\leftarrowと同じです。頭文字が大文字の矢印は二重矢印です。\\implies、\\impliedby、\\iffは両側に余白の入った長い二重矢印で、数式どうしの論理的な含意に使います。",
+    "ラベル付きの矢印には、amsmathの\\xrightarrow{テキスト}と\\xleftarrow{テキスト}を使います。矢印はラベルに合わせて伸びます。角括弧のオプション引数を使うと、矢印の下にテキストを入れられます。"
+   ],
+   "code": "% 上や下にテキストの付いた矢印（amsmath）\n\\[\nA \\xrightarrow{f} B \\xrightarrow[\\text{onto}]{g} C\n\\qquad\nf\\colon X \\to Y,\\; x \\mapsto x^2\n\\]\n\n% 数式モードの外、通常の本文での矢印\nA $\\rightarrow$ B, or with a text command: A \\textrightarrow{} B",
+   "table": {
+    "head": [
+     "記号",
+     "コマンド",
+     "短縮形",
+     "パッケージ"
+    ],
+    "rows": [
+     [
+      "←",
+      "`\\leftarrow`",
+      "`\\gets`",
+      "LaTeX本体"
+     ],
+     [
+      "→",
+      "`\\rightarrow`",
+      "`\\to`",
+      "LaTeX本体"
+     ],
+     [
+      "↔",
+      "`\\leftrightarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⇐",
+      "`\\Leftarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⇒",
+      "`\\Rightarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⇔",
+      "`\\Leftrightarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⟶",
+      "`\\longrightarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⟵",
+      "`\\longleftarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⟷",
+      "`\\longleftrightarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⟹",
+      "`\\Longrightarrow`",
+      "`\\implies`",
+      "\\impliesはamsmath"
+     ],
+     [
+      "⟸",
+      "`\\Longleftarrow`",
+      "`\\impliedby`",
+      "\\impliedbyはamsmath"
+     ],
+     [
+      "⟺",
+      "`\\Longleftrightarrow`",
+      "`\\iff`",
+      "LaTeX本体"
+     ],
+     [
+      "↑ ↓ ↕",
+      "`\\uparrow \\downarrow \\updownarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⇑ ⇓",
+      "`\\Uparrow \\Downarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "↗ ↘ ↙ ↖",
+      "`\\nearrow \\searrow \\swarrow \\nwarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "↦",
+      "`\\mapsto`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⟼",
+      "`\\longmapsto`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "↪ ↩",
+      "`\\hookrightarrow \\hookleftarrow`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⇀",
+      "`\\rightharpoonup`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⇌",
+      "`\\rightleftharpoons`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "↠",
+      "`\\twoheadrightarrow`",
+      "",
+      "amssymb"
+     ],
+     [
+      "⇉",
+      "`\\rightrightarrows`",
+      "",
+      "amssymb"
+     ],
+     [
+      "⇝",
+      "`\\rightsquigarrow`",
+      "",
+      "amssymb"
+     ],
+     [
+      "↺ ↻",
+      "`\\circlearrowleft \\circlearrowright`",
+      "",
+      "amssymb"
+     ],
+     [
+      "↛ ⇏",
+      "`\\nrightarrow \\nRightarrow`",
+      "",
+      "amssymb"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "関係演算子：イコール、不等号、ニアリーイコール",
+   "paragraphs": [
+    "\\le、\\ge、\\neは\\leq、\\geq、\\neqの短縮形です。amssymbの\\leqslantと\\geqslantは斜めの形（⩽ ⩾）に、同じくamssymbの\\leqqと\\geqqは日本の教科書でおなじみの≦ ≧になります。どの関係演算子も前に\\notを付ければ打ち消し線を入れられますが、用意されている否定形のほうがたいていきれいです。"
+   ],
+   "code": "% \\notで関係演算子を否定する\n\\[ a \\not\\equiv b \\pmod{n} \\qquad x \\not\\in A \\qquad A \\not\\subset B \\]\n\n% よりよい方法：用意されている否定形\n\\[ a \\neq b \\qquad x \\notin A \\qquad A \\nsubseteq B \\] % \\nsubseteqにはamssymbが必要",
+   "table": {
+    "head": [
+     "記号",
+     "コマンド",
+     "短縮形",
+     "パッケージ"
+    ],
+    "rows": [
+     [
+      "=",
+      "`=`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "≠",
+      "`\\neq`",
+      "`\\ne`",
+      "LaTeX本体"
+     ],
+     [
+      "≤ ≥",
+      "`\\leq \\geq`",
+      "`\\le \\ge`",
+      "LaTeX本体"
+     ],
+     [
+      "⩽ ⩾",
+      "`\\leqslant \\geqslant`",
+      "",
+      "amssymb"
+     ],
+     [
+      "≪ ≫",
+      "`\\ll \\gg`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "≈",
+      "`\\approx`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "∼",
+      "`\\sim`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "≃",
+      "`\\simeq`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "≅",
+      "`\\cong`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "≡",
+      "`\\equiv`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "∝",
+      "`\\propto`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "≐",
+      "`\\doteq`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "≔",
+      "`\\coloneqq`",
+      "",
+      "mathtools"
+     ],
+     [
+      "≜",
+      "`\\triangleq`",
+      "",
+      "amssymb"
+     ],
+     [
+      "∥",
+      "`\\parallel`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "⊥",
+      "`\\perp`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "∣",
+      "`\\mid`",
+      "",
+      "LaTeX本体"
+     ],
+     [
+      "∤",
+      "`\\nmid`",
+      "",
+      "amssymb"
+     ],
+     [
+      "≺ ≻",
+      "`\\prec \\succ`",
+      "",
+      "LaTeX本体"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "演算子：プラスマイナス、掛け算、点、割り算",
+   "paragraphs": [
+    "数式の中の度記号は、上付きの丸で書きます：90^\\circ。\\sin、\\log、\\maxのような関数名は、バックスラッシュを付けて書くとLaTeXが立体で組みます。大きな演算子の\\sum、\\prod、\\intは、_と^で範囲を付けます。詳しくは[チートシート](guide:latex-math-cheat-sheet)を見てください。"
+   ],
+   "table": {
+    "head": [
+     "記号",
+     "コマンド",
+     "意味"
+    ],
+    "rows": [
+     [
+      "±  ∓",
+      "`\\pm \\mp`",
+      "プラスマイナス、マイナスプラス"
+     ],
+     [
+      "×",
+      "`\\times`",
+      "掛け算、外積"
+     ],
+     [
+      "⋅",
+      "`\\cdot`",
+      "掛け算の点、内積"
+     ],
+     [
+      "÷",
+      "`\\div`",
+      "割り算の記号"
+     ],
+     [
+      "∗  ⋆",
+      "`\\ast \\star`",
+      "アスタリスク、星"
+     ],
+     [
+      "∘",
+      "`\\circ`",
+      "関数の合成"
+     ],
+     [
+      "∙",
+      "`\\bullet`",
+      "黒丸"
+     ],
+     [
+      "⊕  ⊗  ⊙",
+      "`\\oplus \\otimes \\odot`",
+      "丸で囲んだ演算子"
+     ],
+     [
+      "∇",
+      "`\\nabla`",
+      "ナブラ、勾配"
+     ],
+     [
+      "∂",
+      "`\\partial`",
+      "偏微分"
+     ],
+     [
+      "∞",
+      "`\\infty`",
+      "無限大"
+     ],
+     [
+      "°",
+      "`90^\\circ`",
+      "数式モードでの度"
+     ],
+     [
+      "∑  ∏",
+      "`\\sum \\prod`",
+      "総和、総乗"
+     ],
+     [
+      "∫  ∮",
+      "`\\int \\oint`",
+      "積分、周回積分"
+     ],
+     [
+      "√",
+      "`\\sqrt{x}`",
+      "平方根"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "集合の記号",
+   "paragraphs": [
+    "集合の波括弧には、\\{と\\}のようにバックスラッシュが必要です。普通の波括弧はグループ化にしか使われないからです。\\midは、内包的記法に合った間隔の縦棒になります。"
+   ],
+   "table": {
+    "head": [
+     "記号",
+     "コマンド",
+     "意味",
+     "パッケージ"
+    ],
+    "rows": [
+     [
+      "∈  ∉  ∋",
+      "`\\in \\notin \\ni`",
+      "属する、属さない、含む",
+      "LaTeX本体"
+     ],
+     [
+      "⊂  ⊆",
+      "`\\subset \\subseteq`",
+      "部分集合、部分集合または等しい",
+      "LaTeX本体"
+     ],
+     [
+      "⊊",
+      "`\\subsetneq`",
+      "真部分集合",
+      "amssymb"
+     ],
+     [
+      "⊃  ⊇",
+      "`\\supset \\supseteq`",
+      "上位集合",
+      "LaTeX本体"
+     ],
+     [
+      "∪  ∩",
+      "`\\cup \\cap`",
+      "和集合、共通部分",
+      "LaTeX本体"
+     ],
+     [
+      "⋃  ⋂",
+      "`\\bigcup_{i} \\bigcap_{i}`",
+      "多数の集合の和集合や共通部分",
+      "LaTeX本体"
+     ],
+     [
+      "∖",
+      "`A \\setminus B`",
+      "差集合",
+      "LaTeX本体"
+     ],
+     [
+      "∅",
+      "`\\emptyset`",
+      "空集合",
+      "LaTeX本体"
+     ],
+     [
+      "∅（丸い形）",
+      "`\\varnothing`",
+      "空集合、丸い形",
+      "amssymb"
+     ],
+     [
+      "ℕ ℤ ℚ ℝ ℂ",
+      "`\\mathbb{N} \\mathbb{Z} \\mathbb{Q} \\mathbb{R} \\mathbb{C}`",
+      "数の集合",
+      "amssymb"
+     ],
+     [
+      "∁",
+      "`\\complement`",
+      "補集合",
+      "amssymb"
+     ],
+     [
+      "{ x ∣ x > 0 }",
+      "`\\{ x \\mid x > 0 \\}`",
+      "内包的記法",
+      "LaTeX本体"
+     ],
+     [
+      "ℵ",
+      "`\\aleph`",
+      "アレフ、濃度",
+      "LaTeX本体"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "論理記号",
+   "paragraphs": [
+    "\\land、\\lor、\\lnotは論理学での名前で、\\wedge、\\vee、\\negでも同じ記号になります。どちらを書くかは好みの問題で、結果は同じです。"
+   ],
+   "table": {
+    "head": [
+     "記号",
+     "コマンド",
+     "同じもの",
+     "意味",
+     "パッケージ"
+    ],
+    "rows": [
+     [
+      "∧",
+      "`\\land`",
+      "`\\wedge`",
+      "かつ",
+      "LaTeX本体"
+     ],
+     [
+      "∨",
+      "`\\lor`",
+      "`\\vee`",
+      "または",
+      "LaTeX本体"
+     ],
+     [
+      "¬",
+      "`\\lnot`",
+      "`\\neg`",
+      "否定",
+      "LaTeX本体"
+     ],
+     [
+      "∀  ∃",
+      "`\\forall \\exists`",
+      "",
+      "すべての、存在する",
+      "LaTeX本体"
+     ],
+     [
+      "∄",
+      "`\\nexists`",
+      "",
+      "存在しない",
+      "amssymb"
+     ],
+     [
+      "⇒  ⇔",
+      "`\\Rightarrow \\Leftrightarrow`",
+      "",
+      "ならば、同値",
+      "LaTeX本体"
+     ],
+     [
+      "⊤  ⊥",
+      "`\\top \\bot`",
+      "",
+      "真、偽",
+      "LaTeX本体"
+     ],
+     [
+      "⊢  ⊨",
+      "`\\vdash \\models`",
+      "",
+      "証明できる、満たす",
+      "LaTeX本体"
+     ],
+     [
+      "⊻",
+      "`\\veebar`",
+      "",
+      "排他的論理和",
+      "amssymb"
+     ],
+     [
+      "∴  ∵",
+      "`\\therefore \\because`",
+      "",
+      "ゆえに、なぜならば",
+      "amssymb"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "そのほかのよく使う記号",
+   "table": {
+    "head": [
+     "記号",
+     "コマンド",
+     "意味",
+     "パッケージ"
+    ],
+    "rows": [
+     [
+      "ℏ",
+      "`\\hbar`",
+      "換算プランク定数",
+      "LaTeX本体"
+     ],
+     [
+      "ℓ",
+      "`\\ell`",
+      "筆記体のl",
+      "LaTeX本体"
+     ],
+     [
+      "ℜ  ℑ",
+      "`\\Re \\Im`",
+      "実部と虚部",
+      "LaTeX本体"
+     ],
+     [
+      "∠",
+      "`\\angle`",
+      "角",
+      "LaTeX本体"
+     ],
+     [
+      "△",
+      "`\\triangle`",
+      "三角形",
+      "LaTeX本体"
+     ],
+     [
+      "□  ■",
+      "`\\square \\blacksquare`",
+      "四角、証明終わり",
+      "amssymb"
+     ],
+     [
+      "✓",
+      "`\\checkmark`",
+      "チェックマーク",
+      "amssymb"
+     ],
+     [
+      "†  ‡",
+      "`\\dagger \\ddagger`",
+      "ダガー",
+      "LaTeX本体"
+     ],
+     [
+      "′",
+      "`f'(x)`",
+      "プライム（ダッシュ）",
+      "LaTeX本体"
+     ],
+     [
+      "…  ⋯",
+      "`\\ldots \\cdots`",
+      "下付きの点、中央の点",
+      "LaTeX本体"
+     ],
+     [
+      "⋮  ⋱",
+      "`\\vdots \\ddots`",
+      "縦の点、斜めの点",
+      "LaTeX本体"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "数式モードのアクセント",
+   "paragraphs": [
+    "数式のアクセントは、次の1文字か波括弧で囲んだグループにかかります。複数の文字には、\\widehat、\\widetilde、\\overline、\\overrightarrowのような幅広の形を使います。アクセントの下では、点のないiとjとして\\imathと\\jmathを使います。3つの点の\\dddotはamsmathのものです。"
+   ],
+   "table": {
+    "head": [
+     "結果",
+     "コマンド",
+     "用途"
+    ],
+    "rows": [
+     [
+      "â",
+      "`\\hat{a}`",
+      "ハット"
+     ],
+     [
+      "âbc",
+      "`\\widehat{abc}`",
+      "複数の文字にかかる広いハット"
+     ],
+     [
+      "ã",
+      "`\\tilde{a}`",
+      "チルダ"
+     ],
+     [
+      "ãbc",
+      "`\\widetilde{abc}`",
+      "広いチルダ"
+     ],
+     [
+      "ā",
+      "`\\bar{a}`",
+      "バー、平均"
+     ],
+     [
+      "線付きのAB",
+      "`\\overline{AB}`",
+      "複数の文字の上の線"
+     ],
+     [
+      "矢印付きのa",
+      "`\\vec{a}`",
+      "ベクトル"
+     ],
+     [
+      "矢印付きのAB",
+      "`\\overrightarrow{AB}`",
+      "複数の文字の上の矢印"
+     ],
+     [
+      "ȧ  ä",
+      "`\\dot{a} \\ddot{a}`",
+      "時間微分"
+     ],
+     [
+      "á  à",
+      "`\\acute{a} \\grave{a}`",
+      "アキュート、グレーブ"
+     ],
+     [
+      "ǎ  ă",
+      "`\\check{a} \\breve{a}`",
+      "チェック、ブレーヴェ"
+     ],
+     [
+      "下線付きのa",
+      "`\\underline{a}`",
+      "下線"
+     ],
+     [
+      "ラベル付きの波括弧",
+      "`\\underbrace{a+b}_{n}`",
+      "下に波括弧、ラベルn"
+     ],
+     [
+      "ラベル付きの波括弧",
+      "`\\overbrace{a+b}^{n}`",
+      "上に波括弧、ラベルn"
+     ],
+     [
+      "点なしのî",
+      "`\\hat{\\imath}`",
+      "アクセントの下の点なしi"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "本文中のアクセントと特殊文字",
+   "paragraphs": [
+    "現在のLaTeXはデフォルトでUTF-8を読むので、é、ü、ßを直接入力できます。キーボードにない文字や、ファイルを純粋なASCIIに保つ必要があるときにはコマンドが便利です。LaTeXで特別な意味を持つ文字が10個あり、表にその出し方を載せています。\\texteuroと\\textdegreeは、2020年以降のLaTeXならパッケージなしで使えます。古い環境では\\usepackage{textcomp}が必要です。日本語の本文そのものは、upLaTeXやLuaLaTeXなど日本語に対応したエンジンで組みます。",
+    "注意：本文中の\\\\は改行で、バックスラッシュではありません。バックスラッシュを表示するには\\textbackslashを使います。"
+   ],
+   "table": {
+    "head": [
+     "結果",
+     "コマンド",
+     "意味"
+    ],
+    "rows": [
+     [
+      "é  è  ê",
+      "`\\'{e} \\`{e} \\^{e}`",
+      "アキュート、グレーブ、サーカムフレックス"
+     ],
+     [
+      "ä  ö  ü",
+      "`\\\"{a} \\\"{o} \\\"{u}`",
+      "ウムラウト"
+     ],
+     [
+      "ñ",
+      "`\\~{n}`",
+      "チルダ"
+     ],
+     [
+      "ç",
+      "`\\c{c}`",
+      "セディーユ"
+     ],
+     [
+      "š",
+      "`\\v{s}`",
+      "キャロン"
+     ],
+     [
+      "ő",
+      "`\\H{o}`",
+      "ハンガリーのウムラウト"
+     ],
+     [
+      "å  ø  æ  ß",
+      "`\\aa \\o \\ae \\ss`",
+      "北欧の文字、エスツェット"
+     ],
+     [
+      "#  $  %  &  _",
+      "`\\# \\$ \\% \\& \\_`",
+      "LaTeX自体が使う文字"
+     ],
+     [
+      "{  }",
+      "`\\{ \\}`",
+      "本文中の波括弧"
+     ],
+     [
+      "\\",
+      "`\\textbackslash`",
+      "バックスラッシュ"
+     ],
+     [
+      "~  ^",
+      "`\\textasciitilde \\textasciicircum`",
+      "チルダ、キャレット"
+     ],
+     [
+      "°",
+      "`\\textdegree`",
+      "本文中の度記号"
+     ],
+     [
+      "€",
+      "`\\texteuro`",
+      "ユーロ記号"
+     ],
+     [
+      "©  ®  ™",
+      "`\\copyright \\textregistered \\texttrademark`",
+      "著作権、登録商標、商標"
+     ],
+     [
+      "§  ¶",
+      "`\\S \\P`",
+      "節記号、段落記号"
+     ],
+     [
+      "`–`",
+      "`--`",
+      "範囲を表すenダッシュ：1--5"
+     ],
+     [
+      "`—`",
+      "`---`",
+      "emダッシュ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "記号でよくあるエラー",
+   "table": {
+    "head": [
+     "エラーメッセージ",
+     "原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "Missing $ inserted",
+      "`\\alpha`や`\\leq`のような数式の記号が通常の本文にある",
+      "`$…$`で囲む"
+     ],
+     [
+      "Undefined control sequence",
+      "パッケージがない（amssymbなしの`\\mathbb`など）、または`\\Alpha`のように存在しないコマンド",
+      "表にあるパッケージを読み込むか、普通のAを書く"
+     ],
+     [
+      "Command \\texteuro unavailable in encoding OT1",
+      "textcompのない古い環境",
+      "LaTeXを更新するか、`\\usepackage{textcomp}`を追加"
+     ],
+     [
+      "記号の周りの間隔がおかしい",
+      "`sin x`のようにバックスラッシュなしで文字を書いている",
+      "`\\sin x`と書く。独自の関数名は`\\operatorname{name}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneとiPadで記号を入力する",
+   "paragraphs": [
+    "\\Longleftrightarrowのような長い名前を画面のキーボードで入力するのは大変です。Texletには、ギリシャ文字、関係演算子、矢印、括弧のパーツがキーボードの上にあり、ライブプレビューが入力中の記号をその場で表示します。オフラインでも使えます。詳しくは[iPadとiPhoneでLaTeXを書く方法](guide:latex-on-ipad)を見てください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "LaTeXでギリシャ文字はどう書きますか？",
+   "a": "数式モードで名前にバックスラッシュを付けて書きます：$\\alpha$、$\\beta$、$\\pi$。大文字はコマンドの頭文字を大文字にします：$\\Gamma$、$\\Delta$、$\\Omega$。アルファのようにラテン文字と同じ形の大文字は、普通のAで書きます。"
+  },
+  {
+   "q": "LaTeXで矢印はどう書きますか？",
+   "a": "数式モードで、→は\\rightarrow（または\\to）、←は\\leftarrow、⇒は\\Rightarrow、⇔は\\Leftrightarrow、長い矢印は\\longrightarrowです。通常の本文では$\\rightarrow$か\\textrightarrowと書きます。"
+  },
+  {
+   "q": "≤、≥、≠のLaTeXコマンドは？",
+   "a": "≤は\\leq（または\\le）、≥は\\geq（または\\ge）、≠は\\neq（または\\ne）です。≈は\\approx、≡は\\equivです。"
+  },
+  {
+   "q": "LaTeXで実数の記号ℝはどう書きますか？",
+   "a": "amssymbを読み込んで$\\mathbb{R}$と書きます。ℕ、ℤ、ℚ、ℂも同じように、\\mathbb{N}、\\mathbb{Z}、\\mathbb{Q}、\\mathbb{C}で書けます。"
+  },
+  {
+   "q": "LaTeXで「属する」の記号∈はどう書きますか？",
+   "a": "$x \\in A$でx ∈ A、$x \\notin A$でx ∉ Aになります。部分集合は\\subsetと\\subseteqです。"
+  },
+  {
+   "q": "記号のLaTeXコマンドを調べるには？",
+   "a": "Detexifyで記号を描くとコマンドとパッケージを提案してくれます。CTANのComprehensive LaTeX Symbol Listで調べることもできます。"
+  },
+  {
+   "q": "LaTeXに\\Alphaがないのはなぜですか？",
+   "a": "大文字のアルファはラテン文字のAとまったく同じ形なので、LaTeXには別のコマンドがありません。ベータ、イプシロン、ゼータ、イータ、イオタ、カッパ、ミュー、ニュー、オミクロン、ロー、タウ、カイも同じです。"
+  },
+  {
+   "q": "LaTeXで度記号はどう書きますか？",
+   "a": "数式の中では上付きの丸を使います：$90^\\circ$。通常の本文では\\textdegreeで°になります。"
+  }
+ ]
+}

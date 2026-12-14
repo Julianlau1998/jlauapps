@@ -1,0 +1,208 @@
+{
+ "source": "ssh-host-key-changed",
+ "app": "serverline",
+ "slug": "ssh-host-key-changed",
+ "title": "SSHのホスト鍵が変わった警告の対処法",
+ "description": "「REMOTE HOST IDENTIFICATION HAS CHANGED!」と「Host key verification failed」の対処法。新しいフィンガープリントを確認してからssh-keygen -Rを実行します。",
+ "h1": "SSHの「REMOTE HOST IDENTIFICATION HAS CHANGED」の意味と解決方法",
+ "intro": "「WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!」は、前回接続したときにSSHが~/.ssh/known_hostsに保存したホスト鍵とは別の鍵を、サーバーが送ってきたという意味です。たいていはサーバーが再インストールされたか、そのIPアドレスが新しいマシンに割り当てられたのが原因ですが、中間者攻撃の可能性もあります。サーバー自身で新しいフィンガープリントを確認し、一致した場合にだけssh-keygen -R ホスト名で古いエントリを削除して接続し直しましょう。\n\n「Host key verification failed.」は、SSHが接続を拒否したときに続けて表示される行です。スクリプト、git、CIジョブが初めてのホストに接続したときに単独で表示されることもあります。このガイドでは、メッセージの全文、よくある原因、新しい鍵の確認方法、ケースごとの正確な対処法（標準以外のポートのサーバーも含む）、そして確認を無効にしてはいけない理由を説明します。",
+ "sections": [
+  {
+   "h2": "エラーメッセージの全文",
+   "paragraphs": [
+    "保存された鍵と受け取った鍵が違うとき、OpenSSHは次のように表示します。重要なのは、サーバーが今回送ってきたフィンガープリント、古いエントリのファイルと行番号（known_hosts:7）、そしてSSHが接続を止めたことを示す最後の行です。"
+   ],
+   "code": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the ED25519 key sent by the remote host is\nSHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE.\nPlease contact your system administrator.\nAdd correct host key in /home/anna/.ssh/known_hosts to get rid of this message.\nOffending ED25519 key in /home/anna/.ssh/known_hosts:7\nHost key for server.example.com has changed and you have requested strict checking.\nHost key verification failed.",
+   "list": [
+    "DebianとUbuntuでは、メッセージの最後にたいていコピーして使えるremove with: ssh-keygen -f ... -R ...という行が表示されます。",
+    "StrictHostKeyCheckingがnoになっていても同じ警告が出ますが、SSHはパスワードログインと転送を無効にした状態で接続してしまいます。これは解決ではありません。"
+   ]
+  },
+  {
+   "h2": "ホスト鍵が変わる理由",
+   "paragraphs": [
+    "SSHサーバーにはそれぞれ、OpenSSHのインストール時に作られた専用の鍵ペアがあります。クライアントは初回の接続でその公開鍵を保存し、以後は毎回確認します。鍵が違うと、SSHには無害な変更と攻撃の区別がつかないため、接続を止めます。理由はたいてい平凡なものです。"
+   ],
+   "table": {
+    "head": [
+     "原因",
+     "よくある状況",
+     "想定内？"
+    ],
+    "rows": [
+     [
+      "サーバーの再インストール・再構築",
+      "VPSに新しいOSイメージ、Dropletの再構築、Raspberry PiのSDカードの書き直し",
+      "自分でやったのなら想定内"
+     ],
+     [
+      "IPアドレスの再利用",
+      "クラウドのサーバーを削除し、事業者がそのIPを新しいサーバーに割り当てた。またはDHCPが自宅サーバーのIPを別の機器に割り当てた",
+      "想定内、クラウドや家庭内ネットワークでよくある"
+     ],
+     [
+      "DNS名が別の場所を指している",
+      "ドメインを新しいサーバーに移した。鍵の違う複数のバックエンドを持つロードバランサー",
+      "移行後なら想定内"
+     ],
+     [
+      "ホスト鍵の再生成",
+      "管理者が/etc/ssh/ssh_host_*を削除した、またはクローンしたVMに新しい鍵ができた",
+      "管理者に確認"
+     ],
+     [
+      "同じローカルポートで別のマシン",
+      "複数のVMやコンテナを順番にlocalhost:2222へ転送した",
+      "開発環境なら想定内"
+     ],
+     [
+      "中間者攻撃",
+      "サーバー側は何も変わっていない。公衆Wi-Fiや知らないネットワークにいる",
+      "想定外：接続しないこと"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "鍵の変更か本当の攻撃か：見分け方",
+   "paragraphs": [
+    "そのサーバーに何かあったか、思い出してみましょう。昨日再インストールしたのなら、警告は想定どおりです。何も変えていないのに、ホテルやカフェのネットワークにいるなら、攻撃とみなしてください。接続を切り、別のネットワークから確認しましょう。",
+    "重要：確実な確認方法はただ一つ、警告に表示されたフィンガープリントを、同じネットワーク経路を通らない手段で得たサーバーの本物の値と比べることです。この警告が出た接続には、確認が済むまで絶対にパスワードを入力しないでください。"
+   ]
+  },
+  {
+   "h2": "新しいフィンガープリントを確認する方法",
+   "paragraphs": [
+    "ホスティング事業者のWebコンソール（ConoHa、さくらのVPS、AWS、DigitalOceanなど多くの事業者がブラウザのコンソールを用意しています）でサーバーのフィンガープリントを読み取るか、サーバーの管理者に尋ねましょう。鍵の種類とSHA256の値を、警告に表示されたものと比べます。1文字残らず一致している必要があります。"
+   ],
+   "code": "# サーバー上で（SSHではなく事業者のWebコンソールから）\nfor f in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf \"$f\"; done\n# 256 SHA256:Xq2v8M3kT0d9hFZb1yQe6nLwR4sPpGcJ7uVaKt5oBmE root@server (ED25519)\n# 3072 SHA256:k9Lr0...                                   root@server (RSA)\n\n# 信頼できる別のネットワークから、ログインせずに\nssh-keyscan -t ed25519 server.example.com | ssh-keygen -lf -",
+   "list": [
+    "多くのクラウドイメージは、初回起動時にホスト鍵のフィンガープリントを起動ログに出力します。AWSでは、インスタンスの「システムログを取得」で、BEGIN SSH HOST KEY FINGERPRINTSと書かれた行の間に表示されます。",
+    "GitHubやGitLabなどのサービスは、ドキュメントで公開しているフィンガープリントと比べます。GitHubは2023年3月にRSAのホスト鍵を差し替え、多くの人がまさにこの警告を目にしました。"
+   ]
+  },
+  {
+   "h2": "対処法：ssh-keygen -Rで古い鍵を削除する",
+   "paragraphs": [
+    "フィンガープリントが正しいと確認できたら、古いエントリを削除します。ssh-keygen -Rは、~/.ssh/known_hostsからそのホストの鍵をすべて（ハッシュ化された行も含めて）削除し、known_hosts.oldにバックアップを残します。そのあと接続し直すと、SSHが新しい鍵を信頼するか一度だけ尋ねるので、yesと答えます。"
+   ],
+   "code": "# このホスト名で保存されたすべての鍵を削除\nssh-keygen -R server.example.com\n\n# 古いエントリがIPアドレスで保存されていることも\nssh-keygen -R 203.0.113.10\n\n# 標準以外のポートのサーバー：角かっことポートを引用符で囲む\nssh-keygen -R \"[server.example.com]:2222\"\n\n# 接続し直し、フィンガープリントを比べてからyesと答える\nssh server.example.com"
+  },
+  {
+   "h2": "標準以外のポートのサーバー：[ホスト]:ポートの形式",
+   "paragraphs": [
+    "ポート22以外の場合、OpenSSHはホストを[名前]:ポートの形で保存します。ssh-keygen -R server.example.comではこのエントリが消えないため、警告が何度も出ます。角かっこの形式を使い、引用符で囲みましょう。zshなどのシェルは角かっこをパターンとして扱うからです。"
+   ],
+   "code": "ssh-keygen -R \"[server.example.com]:2222\"\nssh-keygen -R \"[localhost]:2222\"         # VagrantやDockerでよくある\nssh-keygen -R \"[192.168.1.50]:2222\""
+  },
+  {
+   "h2": "別の方法：行番号で削除する",
+   "paragraphs": [
+    "警告には、known_hosts:7のように正確な行が示されています。その行を直接削除することもできます。エントリがエイリアスや古いIPで書かれていて、ssh-keygen -Rで見つからない場合に便利です。"
+   ],
+   "code": "# Linux\nsed -i '7d' ~/.ssh/known_hosts\n\n# macOS（BSDのsedは -i の後に空の引数が必要）\nsed -i '' '7d' ~/.ssh/known_hosts"
+  },
+  {
+   "h2": "known_hostsの仕組み",
+   "paragraphs": [
+    "~/.ssh/known_hostsは、ホストと鍵の種類ごとに1行ずつ書かれたテキストファイルです。各行にはホスト名（または[名前]:ポート）、鍵の種類、公開鍵が入っています。システム全体のファイル/etc/ssh/ssh_known_hostsで、すべてのユーザー向けのエントリを追加することもできます。DebianとUbuntuではHashKnownHostsが標準で有効なため、ホスト名は|1|で始まるハッシュとして保存され、grepでは見つかりません。代わりにssh-keygen -Fを使いましょう。"
+   ],
+   "code": "# ホストと鍵の種類ごとに1行\nserver.example.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...\n[server.example.com]:2222 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI...\n|1|kU9sYq...=|3bXr...= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYA...\n\n# ホストのエントリを探す（ハッシュ化された行でも使える）\nssh-keygen -F server.example.com",
+   "list": [
+    "1つのホストに、鍵の種類（Ed25519、ECDSA、RSA）ごとに複数の行があることもあります。警告が出るのは、同じ種類の鍵が違う場合だけです。",
+    "まだ保存していない種類の鍵に出会った場合は、このホストでは別の種類の鍵がすでに知られているという注記付きで、通常の初回接続の確認が表示されます。そのフィンガープリントも同じ方法で確認しましょう。",
+    "OpenSSH 8.5以降、クライアントはログイン成功後にサーバーが通知する追加の鍵も覚えるようになり（UpdateHostKeys）、鍵の入れ替えがスムーズになりました。"
+   ]
+  },
+  {
+   "h2": "大きな警告なしの「Host key verification failed」",
+   "paragraphs": [
+    "Host key verification failed.だけが表示される場合、SSHはあなたに尋ねることができませんでした。ホストが未知で、質問に答える端末がないときに起こります。スクリプト内のgit push、rsync、scp、cronジョブ、CIパイプライン、ssh -o BatchMode=yesなどです。フィンガープリントの確認にnoと答えた場合にも表示されます。",
+    "確認したうえでホスト鍵を一度追加すれば解決します。CIジョブでは、毎回スキャンするのではなく、確認済みのknown_hostsの行をシークレットかリポジトリに保存しましょう。パイプライン内でスキャンすると、応答した相手を何でも信頼してしまうからです。"
+   ],
+   "code": "# 一度手動で接続し、フィンガープリントを比べてからyesと答える\nssh git@github.com\n\n# または鍵を追加し、使う前にフィンガープリントを確認する\nssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts\nssh-keygen -lf ~/.ssh/known_hosts | grep -i github"
+  },
+  {
+   "h2": "StrictHostKeyChecking：無効にしてはいけない理由",
+   "paragraphs": [
+    "掲示板などではStrictHostKeyChecking noやUserKnownHostsFile /dev/nullがよく勧められています。これは、攻撃者のものも含めてすべてのサーバーをSSHに信頼させることで、メッセージを消しているだけです。相手が自分のサーバーで、間に誰もいないことを証明できるのは、ホスト鍵の確認だけです。"
+   ],
+   "table": {
+    "head": [
+     "値",
+     "新しいホスト",
+     "鍵が変わった場合",
+     "用途"
+    ],
+    "rows": [
+     [
+      "`ask`（標準）",
+      "確認する",
+      "拒否",
+      "対話的な利用"
+     ],
+     [
+      "`accept-new`",
+      "黙って保存",
+      "拒否",
+      "初回接続を信頼するスクリプトや自動化"
+     ],
+     [
+      "`yes`",
+      "拒否",
+      "拒否",
+      "known_hostsファイルを管理する厳格な環境"
+     ],
+     [
+      "`no`",
+      "黙って保存",
+      "警告し、制限付きで接続",
+      "使わない"
+     ]
+    ]
+   },
+   "code": "# ~/.ssh/config：自動化に安全な選択\nHost build-*\n    StrictHostKeyChecking accept-new"
+  },
+  {
+   "h2": "iPhone・iPadのSSHアプリでホスト鍵が変わった場合",
+   "paragraphs": [
+    "iOSのSSHアプリは、MacやPCの~/.ssh/known_hostsとは別に、アプリ内に既知のホストの一覧を持っています。そのため、パソコンで直したあとでも、再インストールしたサーバーでアプリに警告が出ることがあります。フィンガープリントを確認したうえで、アプリ内で鍵を承認するかリセットしてください。",
+    "Serverline: SSHクライアント&SFTPは接続のたびにホスト鍵を確認し、鍵が変わったときははっきり警告するので、何かが起こる前にフィンガープリントを比べられます。初回の接続については[iPhoneとiPadからSSH](guide:ssh-on-iphone)のガイドで、ホストのエイリアスやホストごとのオプションについては[~/.ssh/config](guide:ssh-config-file)のガイドで説明しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "「REMOTE HOST IDENTIFICATION HAS CHANGED」を直すには？",
+   "a": "新しいフィンガープリントがサーバー上の値と一致するか確認します（事業者のコンソールか、サーバーでssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub）。そのあとssh-keygen -R ホスト名を実行し、接続し直して新しい鍵を承認します。"
+  },
+  {
+   "q": "「Host key verification failed」の意味は？",
+   "a": "サーバーの身元を確認できなかったため、SSHが接続を拒否しました。保存された鍵が一致しない（その上に大きな警告も出ます）か、ホストが未知でSSHがあなたに尋ねられなかった（スクリプト、git、CIなど）かのどちらかです。"
+  },
+  {
+   "q": "「remote host identification has changed」はハッキングですか？",
+   "a": "たいていは違います。サーバーの再インストール、IPアドレスの再利用、VMの再構築がほとんどの原因です。ただし中間者攻撃の可能性もあるので、特に公衆Wi-Fiでは、新しい鍵を信頼する前にフィンガープリントを比べましょう。"
+  },
+  {
+   "q": "known_hostsからホストを削除するには？",
+   "a": "ssh-keygen -R ホスト名を実行します。ポート22以外のサーバーならssh-keygen -R \"[ホスト名]:ポート\"です。ハッシュ化されたエントリも削除され、~/.ssh/known_hosts.oldにバックアップが保存されます。"
+  },
+  {
+   "q": "ssh-keygen -Rのあとも警告が出るのはなぜ？",
+   "a": "エントリが別の名前で保存されています。IPアドレス、エイリアス、標準以外のポートの[ホスト]:ポート形式などです。その形式でも削除するか、Offending keyの行に表示された行番号を削除してください。"
+  },
+  {
+   "q": "known_hostsファイルを丸ごと削除してもいいですか？",
+   "a": "できますが、すべてのサーバーが再び初めての扱いになり、一つずつフィンガープリントを確認し直すまで、すべての保護が失われます。該当するエントリだけを削除するほうが安全です。"
+  },
+  {
+   "q": "StrictHostKeyCheckingをnoにすべき？",
+   "a": "いいえ。攻撃者のものも含めてどんなサーバーでも信頼するようになります。自動化にはStrictHostKeyChecking accept-newを使いましょう。最初に見た鍵だけを信頼し、変わった鍵は引き続き拒否します。"
+  },
+  {
+   "q": "サーバーのホスト鍵のフィンガープリントはどこで確認できますか？",
+   "a": "サーバー上で、/etc/ssh/ssh_host_*_key.pubのファイルにssh-keygen -lfを実行します。多くのクラウド事業者は、インスタンスの起動ログやWebコンソールにもフィンガープリントを表示しています。"
+  }
+ ]
+}

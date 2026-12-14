@@ -1,0 +1,198 @@
+{
+ "source": "markdown-line-break",
+ "app": "markdown-editor",
+ "slug": "saut-de-ligne-markdown",
+ "title": "Saut de ligne en Markdown : deux espaces, \\ ou <br>",
+ "description": "Faire un saut de ligne en Markdown : deux espaces en fin de ligne, une barre oblique inverse ou <br>. Lignes vides, paragraphes, et GitHub face à Obsidian.",
+ "h1": "Saut de ligne en Markdown : comment aller à la ligne",
+ "intro": "Pour forcer un saut de ligne en Markdown, terminez la ligne par deux espaces ou par une barre oblique inverse (\\), ou écrivez <br> là où la ligne doit se couper. Appuyer une fois sur Entrée ne suffit pas en Markdown standard : le moteur de rendu joint les deux lignes avec une espace. Une ligne vide, elle, commence un nouveau paragraphe.\n\nQu’un seul Entrée suffise ou non dépend de l’endroit où le texte s’affiche. Les commentaires GitHub et Obsidian (dans son réglage par défaut) le transforment en saut de ligne, un README.md sur GitHub et la plupart des générateurs de sites non. Ce guide montre chaque méthode avec des exemples à copier, les différences entre moteurs de rendu dans un tableau, et les solutions aux pièges habituels : listes, tableaux, citations, lignes vides supplémentaires et éditeurs qui suppriment les espaces en fin de ligne.",
+ "sections": [
+  {
+   "h2": "Trois façons de faire un saut de ligne",
+   "paragraphs": [
+    "Les trois donnent le même résultat, un <br> HTML à l’intérieur du paragraphe. La barre oblique inverse est le choix le plus robuste en CommonMark et en GitHub Flavored Markdown (GFM), parce qu’elle se voit. Les deux espaces en fin de ligne sont la méthode la plus ancienne et fonctionnent dans presque tous les moteurs de rendu, mais elles sont invisibles et faciles à perdre. Dans l’exemple ci-dessous, le dernier bloc contient deux espaces invisibles après « Le ciel est bleu, »."
+   ],
+   "code": "Le ciel est bleu,\\\nla mer est calme.\n\nLe ciel est bleu,<br>\nla mer est calme.\n\nLe ciel est bleu,  \nla mer est calme.",
+   "table": {
+    "head": [
+     "Méthode",
+     "Comment l’écrire",
+     "Avantage",
+     "Attention"
+    ],
+    "rows": [
+     [
+      "Barre oblique inverse",
+      "`ligne\\` en fin de ligne",
+      "Visible, fait partie de CommonMark et GFM",
+      "Les anciens moteurs basés sur le Markdown.pl d’origine affichent un \\ littéral"
+     ],
+     [
+      "Deux espaces",
+      "deux espaces en fin de ligne",
+      "Fonctionne presque partout, Markdown d’origine",
+      "Invisibles, beaucoup d’éditeurs et de hooks Git suppriment les espaces en fin de ligne"
+     ],
+     [
+      "Balise HTML",
+      "`<br>` ou `<br />`",
+      "Fonctionne aussi dans les cellules de tableau",
+      "Seulement là où le moteur laisse passer le HTML"
+     ],
+     [
+      "Ligne vide",
+      "une ligne vide entre deux lignes",
+      "Fonctionne toujours",
+      "Commence un nouveau paragraphe avec plus d’espace, ce n’est pas un saut de ligne"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Saut de ligne ou nouveau paragraphe ?",
+   "paragraphs": [
+    "Un saut de ligne garde le texte dans le même paragraphe et commence simplement une nouvelle ligne, comme dans une adresse ou les vers d’un poème. Une ligne vide termine le paragraphe et en commence un nouveau, que la plupart des mises en page affichent avec un espace au-dessus. Utilisez un paragraphe pour une nouvelle idée, et un saut de ligne seulement quand les lignes vont ensemble.",
+    "Voici ce qu’en fait un moteur de rendu CommonMark :"
+   ],
+   "code": "Jeanne Dupont\\\n12 rue de la Paix\\\n75002 Paris\n\nUn nouveau paragraphe.\n\n<!-- Résultat HTML -->\n<p>Jeanne Dupont<br />\n12 rue de la Paix<br />\n75002 Paris</p>\n<p>Un nouveau paragraphe.</p>"
+  },
+  {
+   "h2": "Pourquoi un seul Entrée ne fait-il pas de nouvelle ligne ?",
+   "paragraphs": [
+    "Markdown a été conçu pour se lire facilement en texte brut, y compris un texte coupé à la main vers 70 caractères, comme dans les e-mails. Une simple fin de ligne à l’intérieur d’un paragraphe est donc un « saut de ligne souple » : la spécification CommonMark le rend comme une fin de ligne dans le HTML, que le navigateur affiche comme une espace. Seul un saut de ligne dur (barre oblique inverse ou deux espaces) devient une nouvelle ligne visible.",
+    "L’avantage : vous pouvez écrire une phrase par ligne dans votre fichier source. Les diffs dans Git restent petits, et le lecteur voit quand même des paragraphes normaux."
+   ]
+  },
+  {
+   "h2": "GitHub, Obsidian, CommonMark : qui fait quoi",
+   "paragraphs": [
+    "Certaines apps enfreignent volontairement la règle et affichent chaque Entrée comme une nouvelle ligne. C’est pratique pendant l’écriture, mais le même texte s’affiche autrement une fois ailleurs. Si un fichier doit s’afficher correctement partout, utilisez une barre oblique inverse ou une ligne vide."
+   ],
+   "table": {
+    "head": [
+     "Où",
+     "Un Entrée",
+     "Deux espaces ou barre oblique inverse",
+     "`<br>`"
+    ],
+    "rows": [
+     [
+      "Spécification CommonMark",
+      "Espace",
+      "Saut de ligne",
+      "Saut de ligne"
+     ],
+     [
+      "GitHub : README et autres fichiers .md",
+      "Espace",
+      "Saut de ligne",
+      "Saut de ligne"
+     ],
+     [
+      "GitHub : issues, pull requests, commentaires, discussions",
+      "Saut de ligne",
+      "Saut de ligne",
+      "Saut de ligne"
+     ],
+     [
+      "Obsidian, réglage par défaut",
+      "Saut de ligne en mode lecture",
+      "Saut de ligne",
+      "Saut de ligne"
+     ],
+     [
+      "Obsidian avec Sauts de ligne stricts activé",
+      "Espace",
+      "Saut de ligne",
+      "Saut de ligne"
+     ],
+     [
+      "Aperçu Markdown de VS Code",
+      "Espace (réglage `markdown.preview.breaks`)",
+      "Saut de ligne",
+      "Saut de ligne"
+     ],
+     [
+      "Pandoc",
+      "Espace",
+      "Saut de ligne",
+      "Saut de ligne en sortie HTML"
+     ],
+     [
+      "Hugo (Goldmark, par défaut)",
+      "Espace",
+      "Saut de ligne",
+      "Seulement si le HTML non sûr est autorisé"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Sauts de ligne dans les listes, citations et tableaux",
+   "paragraphs": [
+    "Dans un élément de liste, terminez la ligne par une barre oblique inverse et indentez la ligne suivante pour l’aligner sur le texte de l’élément. Sans indentation, certains moteurs terminent la liste. Dans une citation, chaque ligne garde son signe >. Les lignes de tableau doivent tenir sur une seule ligne de source, le seul moyen d’aller à la ligne dans une cellule est donc <br>, que GitHub accepte. Plus de détails dans le [guide des tableaux Markdown](guide:markdown-tables)."
+   ],
+   "code": "- Récupérer le colis\\\n  La poste ferme à 18 h\n- Acheter des timbres\n\n> Première ligne de la citation\\\n> deuxième ligne de la citation\n\n| Nom           | Adresse                        |\n| ------------- | ------------------------------ |\n| Jeanne Dupont | 12 rue de la Paix<br>75002 Paris |"
+  },
+  {
+   "h2": "Lignes vides supplémentaires et plus d’espace",
+   "paragraphs": [
+    "Plusieurs lignes vides à la suite comptent pour une seule, vous ne pouvez donc pas ajouter d’espace vertical en appuyant plus souvent sur Entrée. Deux astuces sont courantes. Une ligne contenant seulement <br> ajoute une ligne vide dans les moteurs qui autorisent le HTML, GitHub compris. Une ligne contenant seulement &nbsp; (une espace insécable) crée un paragraphe vide, ce qui fonctionne aussi dans la plupart des moteurs. Ce sont des bricolages : si vous avez besoin d’un vrai espacement, une ligne horizontale (---) ou un nouveau titre est en général plus propre."
+   ],
+   "code": "Premier paragraphe.\n\n<br>\n\nDeuxième paragraphe, avec une ligne vide en plus au-dessus.\n\n&nbsp;\n\nTroisième paragraphe, avec un paragraphe vide au-dessus."
+  },
+  {
+   "h2": "Pourquoi mon saut de ligne ne fonctionne-t-il pas ?",
+   "list": [
+    "Votre éditeur a supprimé les deux espaces en fin de ligne à l’enregistrement. VS Code (files.trimTrailingWhitespace), EditorConfig (trim_trailing_whitespace) et beaucoup de formateurs le font. Passez à la barre oblique inverse ou désactivez l’option pour les fichiers .md.",
+    "Vous voyez une barre oblique inverse littérale : le moteur suit le Markdown d’origine et ne connaît pas ce type de saut. Utilisez deux espaces ou <br>.",
+    "Le saut est à la fin d’un paragraphe. Un saut de ligne dur tout à la fin d’un bloc est ignoré ; utilisez plutôt une ligne vide ou <br> sur sa propre ligne.",
+    "Vous voyez le texte <br> : le site filtre le HTML par sécurité. Utilisez une barre oblique inverse ou deux espaces.",
+    "Une seule espace avant la fin de ligne. Il en faut au moins deux.",
+    "Tout allait bien dans Obsidian ou dans un commentaire GitHub, mais pas dans le README : ces endroits affichent chaque Entrée comme un saut, un fichier .md sur GitHub non. Ajoutez des barres obliques inverses ou des lignes vides.",
+    "Un titre ne peut pas contenir de saut de ligne en Markdown. Raccourcissez le titre ou écrivez la deuxième partie comme paragraphe normal en dessous."
+   ]
+  },
+  {
+   "h2": "Les sauts de ligne sur iPhone et iPad",
+   "paragraphs": [
+    "Les deux espaces en fin de ligne sont particulièrement piégeux sur un clavier tactile, car iOS peut transformer une double espace en point si le raccourci « . » est activé (Réglages › Général › Clavier). La barre oblique inverse est plus sûre : elle se trouve sur la couche de symboles, derrière 123 puis #+= sur le clavier français.",
+    "Dans Markdown Editor, vous vérifiez le résultat tout de suite : un toucher sur l’œil affiche l’aperçu, et sur iPad le texte et l’aperçu en direct sont côte à côte, vous voyez donc immédiatement si un saut de ligne passe. Le document reste un simple fichier .md dans l’app Fichiers. D’autres conseils pour écrire sur le téléphone se trouvent dans [Markdown sur iPhone et iPad](guide:markdown-on-iphone), et toute la syntaxe dans l’[aide-mémoire Markdown](guide:markdown-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment faire un saut de ligne en Markdown ?",
+   "a": "Terminez la ligne par une barre oblique inverse (\\) ou par deux espaces, puis appuyez sur Entrée. Vous pouvez aussi écrire <br> en fin de ligne. Une ligne vide commence un nouveau paragraphe, pas un saut de ligne."
+  },
+  {
+   "q": "Pourquoi mon saut de ligne Markdown ne fonctionne-t-il pas ?",
+   "a": "Le plus souvent, votre éditeur a supprimé les espaces en fin de ligne, il n’y avait qu’une espace, ou le moteur de rendu filtre le HTML et <br> ne marche pas. Une barre oblique inverse en fin de ligne est la solution la plus fiable en CommonMark et sur GitHub."
+  },
+  {
+   "q": "Quelle différence entre deux espaces et une barre oblique inverse ?",
+   "a": "Aucune dans le résultat : les deux créent un <br>. Les deux espaces sont invisibles et vite supprimées. La barre oblique inverse se voit, mais certains anciens moteurs qui suivent le Markdown d’origine ne la comprennent pas."
+  },
+  {
+   "q": "Est-ce que <br> fonctionne en Markdown ?",
+   "a": "Oui, presque partout, car Markdown autorise le HTML en ligne. GitHub, Obsidian et VS Code l’affichent. Certains sites et systèmes de commentaires suppriment le HTML ; vous ne voyez alors rien, ou le texte tel quel."
+  },
+  {
+   "q": "Comment ajouter une ligne vide en Markdown ?",
+   "a": "Plusieurs lignes vides se réduisent à une seule. Placez <br> ou &nbsp; sur une ligne à part, entourée de lignes vides, pour obtenir une ligne vide en plus dans les moteurs qui l’autorisent."
+  },
+  {
+   "q": "Pourquoi GitHub affiche-t-il mes sauts de ligne dans les commentaires mais pas dans le README ?",
+   "a": "Dans les issues, pull requests, commentaires et discussions, GitHub transforme chaque Entrée en saut de ligne. Dans les fichiers .md d’un dépôt, il suit la norme : utilisez-y une barre oblique inverse, deux espaces ou une ligne vide."
+  },
+  {
+   "q": "Comment désactiver les sauts de ligne automatiques dans Obsidian ?",
+   "a": "Activez Sauts de ligne stricts (Strict line breaks) dans Réglages › Éditeur. Obsidian suit alors le Markdown standard en mode lecture, et un seul Entrée devient une espace."
+  },
+  {
+   "q": "Comment aller à la ligne dans une cellule de tableau Markdown ?",
+   "a": "Écrivez <br> là où la nouvelle ligne doit commencer. Vous ne pouvez pas appuyer sur Entrée dans une cellule, car chaque ligne de tableau doit tenir sur une seule ligne."
+  }
+ ]
+}

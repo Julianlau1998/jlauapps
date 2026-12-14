@@ -1,0 +1,281 @@
+{
+ "source": "latex-fractions-roots",
+ "app": "latex-editor",
+ "slug": "fraction-racine-carree-latex",
+ "title": "Fraction et racine carrée en LaTeX : \\frac, \\dfrac, \\sqrt",
+ "description": "Écrire fractions et racines en LaTeX : \\frac, \\dfrac, \\tfrac, fractions imbriquées et continues, \\sqrt[n], coefficients binomiaux et tailles.",
+ "h1": "Fractions et racines en LaTeX",
+ "intro": "En LaTeX, une fraction s’écrit \\frac{numérateur}{dénominateur}, par exemple \\frac{1}{2}, et une racine carrée \\sqrt{x}. Pour une racine n-ième, mettez d’abord l’indice entre crochets : \\sqrt[3]{x} est la racine cubique. Les deux commandes ne fonctionnent qu’en mode mathématique, entre $…$ ou \\[…\\].\n\nCette page va plus loin que les bases : quand utiliser \\dfrac et \\tfrac, pourquoi les fractions imbriquées rapetissent, les fractions continues, les fractions obliques comme ½, les coefficients binomiaux, les parenthèses qui s’adaptent à une fraction et les erreurs qui donnent un mauvais résultat sans message d’erreur.\n\n\\frac et \\sqrt font partie de LaTeX de base. \\dfrac, \\tfrac, \\cfrac et \\binom viennent d’amsmath : ajoutez \\usepackage{amsmath} au préambule. En Markdown avec MathJax ou KaTeX, elles fonctionnent sans cela. Les autres commandes de formules sont dans l’[aide-mémoire LaTeX pour les maths](guide:latex-math-cheat-sheet).",
+ "sections": [
+  {
+   "h2": "Réponse rapide : fractions et racines à copier",
+   "paragraphs": [
+    "Ce document compile tel quel. Le premier argument de \\frac est le numérateur, le second le dénominateur ; chacun se met entre accolades, même s’il ne compte qu’un caractère. Le radical de \\sqrt s’étend à tout ce qui se trouve entre les accolades."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}  % \\dfrac, \\tfrac, \\cfrac, \\binom\n\n\\begin{document}\n\nEn ligne : $\\frac{1}{2}$ et $\\sqrt{2} \\approx 1.414$.\n\n\\[\n\\frac{a+b}{c}\n\\qquad\n\\sqrt{x^2 + y^2}\n\\qquad\n\\sqrt[3]{27} = 3\n\\qquad\n\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}\n\\]\n\n\\end{document}"
+  },
+  {
+   "h2": "Toutes les commandes de fraction en un coup d’œil",
+   "table": {
+    "head": [
+     "Quoi",
+     "Commande",
+     "Résultat",
+     "Package"
+    ],
+    "rows": [
+     [
+      "Fraction",
+      "`\\frac{a}{b}`",
+      "taille automatique : petite en ligne, grande en formule centrée",
+      "LaTeX de base"
+     ],
+     [
+      "Fraction taille display",
+      "`\\dfrac{a}{b}`",
+      "toujours en grande taille, même dans le texte",
+      "amsmath"
+     ],
+     [
+      "Fraction taille texte",
+      "`\\tfrac{a}{b}`",
+      "toujours petite, même dans les formules centrées",
+      "amsmath"
+     ],
+     [
+      "Fraction continue",
+      "`\\cfrac{1}{1+\\cfrac{1}{x}}`",
+      "chaque niveau garde la grande taille",
+      "amsmath"
+     ],
+     [
+      "Fraction avec barre oblique",
+      "`a/b`",
+      "sur une ligne, bien dans les exposants",
+      "LaTeX de base"
+     ],
+     [
+      "Fraction oblique surélevée",
+      "`\\sfrac{1}{2}`",
+      "petit 1 surélevé, barre oblique",
+      "xfrac"
+     ],
+     [
+      "Nicefrac",
+      "`\\nicefrac{1}{2}`",
+      "proche de \\sfrac, plus simple",
+      "nicefrac"
+     ],
+     [
+      "Coefficient binomial",
+      "`\\binom{n}{k}`",
+      "n sur k entre parenthèses",
+      "amsmath"
+     ],
+     [
+      "Binomial, taille display / texte",
+      "`\\dbinom{n}{k}, \\tbinom{n}{k}`",
+      "taille fixe comme \\dfrac, \\tfrac",
+      "amsmath"
+     ],
+     [
+      "Fraction générale",
+      "`\\genfrac{(}{)}{0pt}{}{a}{b}`",
+      "délimiteurs, épaisseur du trait et style au choix",
+      "amsmath"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Taille des fractions : \\frac, \\dfrac et \\tfrac",
+   "paragraphs": [
+    "\\frac choisit sa taille selon le contexte. Dans une ligne de texte, elle est petite pour que l’interligne reste régulier ; dans une formule centrée, elle est grande. À l’intérieur d’une fraction centrée, numérateur et dénominateur sont composés une taille en dessous : une fraction dans une fraction sort donc petite. \\dfrac impose la grande taille, \\tfrac la petite.",
+    "Dans les exposants et les indices, une \\frac devient minuscule et difficile à lire. On y utilise plutôt la barre oblique : e^{-x^2/2} au lieu de e^{-\\frac{x^2}{2}}.",
+    "Astuce : n’utilisez \\dfrac dans le texte courant que si c’est vraiment nécessaire. Une fraction en grande taille écarte les lignes ; si une formule demande autant de place, composez-la en formule centrée."
+   ],
+   "code": "% en ligne : \\frac est petite, \\dfrac en grande taille\nLa part vaut $\\frac{3}{4}$, ou avec une grande fraction $\\dfrac{3}{4}$.\n\n% centrée : les fractions imbriquées rapetissent, \\dfrac les garde grandes\n\\[\n\\frac{1}{1 + \\frac{1}{x}}\n\\qquad\n\\frac{1}{1 + \\dfrac{1}{x}}\n\\]\n\n% fractions dans les exposants : la barre oblique se lit mieux\n\\[\ne^{-\\frac{x^2}{2}} \\quad\\text{contre}\\quad e^{-x^2/2}\n\\]"
+  },
+  {
+   "h2": "Fractions continues avec \\cfrac",
+   "paragraphs": [
+    "Avec \\frac, chaque niveau d’une fraction continue devient plus petit. \\cfrac d’amsmath garde tous les niveaux à la même taille et ajoute un espacement correct. L’option [l] ou [r] décale le numérateur à gauche ou à droite."
+   ],
+   "code": "\\[\nx = a_0 + \\cfrac{1}{a_1 + \\cfrac{1}{a_2 + \\cfrac{1}{a_3 + \\cdots}}}\n\\]\n\n% numérateur à gauche au lieu d'être centré\n\\[\n\\cfrac[l]{1}{1 + \\cfrac[l]{1}{2}}\n\\]"
+  },
+  {
+   "h2": "Parenthèses, unités et nombres fractionnaires",
+   "paragraphs": [
+    "De simples parenthèses restent petites à côté d’une grande fraction. \\left( et \\right) grandissent avec le contenu ; ils vont toujours par paire. Les unités s’écrivent en romain avec \\mathrm, et \\, ajoute une espace fine entre le nombre et l’unité. Pour un nombre fractionnaire, \\tfrac garde la fraction à la hauteur du nombre entier."
+   ],
+   "code": "% parenthèses qui grandissent avec la fraction\n\\[\n\\left( \\frac{a}{b} \\right)^{2}\n\\qquad\n\\left[ \\frac{x+1}{x-1} \\right]\n\\qquad\n\\left| \\frac{p}{q} \\right|\n\\]\n\n% unités et nombres fractionnaires\n\\[\nv = 30\\,\\frac{\\mathrm{m}}{\\mathrm{s}}\n\\qquad\n2\\tfrac{1}{2} = \\frac{5}{2}\n\\]"
+  },
+  {
+   "h2": "Fractions obliques et \\genfrac",
+   "paragraphs": [
+    "Pour une recette, une mesure ou un ½ dans le texte courant, \\sfrac du package xfrac compose un petit numérateur surélevé, une barre oblique et un petit dénominateur. Elle fonctionne dans le texte comme en mode mathématique.",
+    "\\genfrac d’amsmath est la forme générale derrière \\frac et \\binom. Ses six arguments sont le délimiteur gauche et le droit, l’épaisseur du trait (0pt pour aucun trait, vide pour la valeur par défaut), le style (0 display, 1 texte, 2 script, 3 scriptscript, vide pour automatique), puis la partie haute et la partie basse."
+   ],
+   "code": "% préambule : \\usepackage{xfrac}\nIl faut \\sfrac{1}{2} tasse de lait, et $\\sfrac{1}{2}$ fonctionne aussi dans une formule.\n\n% \\genfrac{gauche}{droite}{épaisseur}{style}{haut}{bas}  (amsmath)\n\\[\n\\genfrac{[}{]}{0pt}{}{n}{k}\n\\qquad\n\\genfrac{}{}{1pt}{}{a}{b}\n\\]"
+  },
+  {
+   "h2": "Racines carrées et racines n-ièmes",
+   "paragraphs": [
+    "\\sqrt{…} place tout ce qui est entre les accolades sous le radical. Pour une racine n-ième, l’indice se met entre crochets avant les accolades : \\sqrt[3]{x}, \\sqrt[n]{x}. Une racine sur une fraction grandit automatiquement, \\sqrt{\\frac{a}{b}} ne demande donc rien de plus.",
+    "Important : \\sqrt{x}[3] ne donne pas une racine cubique. LaTeX compose une racine carrée suivie de [3], sans erreur. L’indice vient toujours en premier."
+   ],
+   "code": "\\[\n\\sqrt{2}\n\\qquad\n\\sqrt[3]{x}\n\\qquad\n\\sqrt[n]{a^m} = a^{m/n}\n\\qquad\n\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}\n\\]\n\n\\[\nx_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n\\qquad\n\\sqrt{1 + \\sqrt{1 + \\sqrt{x}}}\n\\]",
+   "table": {
+    "head": [
+     "Quoi",
+     "Commande",
+     "Résultat"
+    ],
+    "rows": [
+     [
+      "Racine carrée",
+      "`\\sqrt{x}`",
+      "√x, le radical grandit avec son contenu"
+     ],
+     [
+      "Racine cubique",
+      "`\\sqrt[3]{x}`",
+      "indice 3 en haut à gauche"
+     ],
+     [
+      "Racine n-ième",
+      "`\\sqrt[n]{x}`",
+      "indice n"
+     ],
+     [
+      "Racine d’une somme",
+      "`\\sqrt{a^2 + b^2}`",
+      "radical sur toute la somme"
+     ],
+     [
+      "Racine d’une fraction",
+      "`\\sqrt{\\frac{a}{b}}`",
+      "radical sur la fraction"
+     ],
+     [
+      "Fraction de racines",
+      "`\\frac{\\sqrt{a}}{\\sqrt{b}}`",
+      "radicaux séparés"
+     ],
+     [
+      "Racines imbriquées",
+      "`\\sqrt{2 + \\sqrt{2}}`",
+      "radicaux les uns dans les autres"
+     ],
+     [
+      "Racine sous forme de puissance",
+      "`x^{1/2}, x^{\\frac{1}{n}}`",
+      "exposant au lieu du radical"
+     ],
+     [
+      "Signe radical seul",
+      "`\\surd`",
+      "√ sans barre"
+     ],
+     [
+      "Déplacer l’indice (amsmath)",
+      "`\\sqrt[\\leftroot{-1}\\uproot{2}3]{x}`",
+      "indice un peu plus haut"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Coefficients binomiaux",
+   "paragraphs": [
+    "\\binom{n}{k} d’amsmath compose n sur k entre parenthèses, avec une taille choisie comme pour \\frac. \\dbinom et \\tbinom fixent la taille. La forme TeX de base {n \\choose k} fonctionne encore mais ne suit pas la syntaxe LaTeX ; utilisez \\binom."
+   ],
+   "code": "\\[\n\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}\n\\qquad\n(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k\n\\]\n\nDans le texte : $\\binom{5}{2} = 10$ est petit, $\\dbinom{5}{2}$ est en grande taille."
+  },
+  {
+   "h2": "Erreurs qui donnent un mauvais résultat",
+   "table": {
+    "head": [
+     "Symptôme ou erreur",
+     "Cause",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "`Missing $ inserted`",
+      "`\\frac` ou `\\sqrt` dans le texte normal",
+      "mettez la formule entre `$…$`"
+     ],
+     [
+      "`Undefined control sequence` (\\dfrac)",
+      "amsmath n’est pas chargé",
+      "ajoutez `\\usepackage{amsmath}`"
+     ],
+     [
+      "`Missing } inserted` / `Extra }, or forgotten $`",
+      "une accolade manque ou est en trop",
+      "comptez les accolades de `\\frac{…}{…}`"
+     ],
+     [
+      "`Foreign command \\over`",
+      "syntaxe TeX de base `{a \\over b}` avec amsmath",
+      "écrivez `\\frac{a}{b}`"
+     ],
+     [
+      "12/3 donne ½ suivi de 3",
+      "`\\frac 123` sans accolades",
+      "mettez toujours les accolades : `\\frac{12}{3}`"
+     ],
+     [
+      "racine carrée au lieu de racine cubique",
+      "indice après les accolades : `\\sqrt{x}[3]`",
+      "indice en premier : `\\sqrt[3]{x}`"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "\\frac12 sans accolades fonctionne, car LaTeX prend le caractère suivant comme argument. Cela casse dès qu’un nombre a deux chiffres : mettez donc les accolades à chaque fois."
+   ]
+  },
+  {
+   "h2": "Écrire fractions et racines sur iPhone et iPad",
+   "paragraphs": [
+    "Les accolades imbriquées sont ce qu’il y a de plus pénible avec les fractions sur un clavier tactile. Texlet propose des blocs pour fraction, racine, exposant et indice au-dessus du clavier, les parenthèses se ferment toutes seules, et l’aperçu en direct montre aussitôt si la fraction s’arrête là où vous le vouliez, même hors ligne. Pour coller une fraction finie dans des diapositives, voir [formule LaTeX en image](guide:latex-formula-as-image)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment écrire une fraction en LaTeX ?",
+   "a": "Utilisez \\frac{numérateur}{dénominateur} en mode mathématique, par exemple $\\frac{1}{2}$ ou \\[ \\frac{a+b}{c} \\]. Chaque partie se met entre accolades."
+  },
+  {
+   "q": "Comment écrire une racine carrée en LaTeX ?",
+   "a": "Utilisez \\sqrt{x}, par exemple $\\sqrt{2}$ ou $\\sqrt{x^2 + y^2}$. Le radical grandit avec son contenu."
+  },
+  {
+   "q": "Comment écrire une racine cubique ou n-ième en LaTeX ?",
+   "a": "Mettez l’indice entre crochets avant les accolades : \\sqrt[3]{x} pour la racine cubique, \\sqrt[n]{x} pour la racine n-ième."
+  },
+  {
+   "q": "Quelle différence entre \\frac, \\dfrac et \\tfrac ?",
+   "a": "\\frac adapte sa taille : petite dans le texte, grande dans les formules centrées. \\dfrac est toujours grande, \\tfrac toujours petite. \\dfrac et \\tfrac nécessitent amsmath."
+  },
+  {
+   "q": "Pourquoi ma fraction est-elle si petite ?",
+   "a": "Les fractions en ligne et les fractions dans d’autres fractions sont composées plus petites. Utilisez \\dfrac pour la grande taille, ou une formule centrée avec \\[ … \\]."
+  },
+  {
+   "q": "Comment écrire une fraction oblique comme ½ en LaTeX ?",
+   "a": "Écrivez a/b pour une simple barre oblique, ou chargez xfrac et utilisez \\sfrac{1}{2} pour une petite fraction surélevée avec barre oblique."
+  },
+  {
+   "q": "Comment écrire « k parmi n » en LaTeX ?",
+   "a": "Chargez amsmath et écrivez \\binom{n}{k}. \\dbinom donne la grande taille et \\tbinom la petite."
+  },
+  {
+   "q": "Comment écrire une fraction continue en LaTeX ?",
+   "a": "Utilisez \\cfrac d’amsmath, par exemple 1 + \\cfrac{1}{2 + \\cfrac{1}{3}}. Contrairement aux \\frac imbriquées, tous les niveaux gardent la même taille."
+  }
+ ]
+}

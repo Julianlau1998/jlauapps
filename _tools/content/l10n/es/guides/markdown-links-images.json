@@ -1,0 +1,227 @@
+{
+ "source": "markdown-links-images",
+ "app": "markdown-editor",
+ "slug": "enlaces-imagenes-markdown",
+ "title": "Enlaces e imágenes en Markdown: sintaxis, tamaño, anclas",
+ "description": "Enlaces e imágenes en Markdown: enlaces en línea y de referencia, rutas relativas, enlaces a títulos, tamaño de imagen con HTML e imágenes clicables.",
+ "h1": "Enlaces e imágenes en Markdown",
+ "intro": "Un enlace en Markdown es el texto del enlace entre corchetes seguido de la dirección entre paréntesis: [Ejemplo](https://example.com). Una imagen funciona igual, con un signo de exclamación delante: ![Descripción](imagen.png). Entre ] y ( no puede haber ningún espacio.\n\nCon eso cubres la mayoría de los casos. El resto de esta guía responde a las preguntas que vienen después: enlaces de referencia para textos largos, enlaces relativos en un README de GitHub, enlaces a un título de la misma página, cómo fijar el tamaño de una imagen (Markdown por sí solo no puede), imágenes clicables, enlaces que se abren en una pestaña nueva y por qué a veces un enlace o una imagen no aparece.",
+ "sections": [
+  {
+   "h2": "Enlaces e imágenes de un vistazo",
+   "paragraphs": [
+    "Las nueve primeras filas son CommonMark estándar y funcionan prácticamente en cualquier app de Markdown. Las URL sueltas sin corchetes son una extensión de GitHub Flavored Markdown (GFM)."
+   ],
+   "table": {
+    "head": [
+     "Qué",
+     "Sintaxis"
+    ],
+    "rows": [
+     [
+      "Enlace",
+      "`[Ejemplo](https://example.com)`"
+     ],
+     [
+      "Enlace con título emergente",
+      "`[Ejemplo](https://example.com \"Título\")`"
+     ],
+     [
+      "Enlace de referencia",
+      "`[Ejemplo][ej]` más `[ej]: https://example.com`"
+     ],
+     [
+      "Enlace automático",
+      "`<https://example.com>`"
+     ],
+     [
+      "Enlace de correo",
+      "`<nombre@example.com>`"
+     ],
+     [
+      "Enlace a un título",
+      "`[Instalación](#instalación)`"
+     ],
+     [
+      "Enlace a otro archivo",
+      "`[Cambios](docs/changelog.md)`"
+     ],
+     [
+      "Imagen",
+      "`![Texto alternativo](imagen.png)`"
+     ],
+     [
+      "Imagen con título",
+      "`![Texto alternativo](imagen.png \"Título\")`"
+     ],
+     [
+      "Imagen clicable",
+      "`[![Texto alternativo](imagen.png)](https://example.com)`"
+     ],
+     [
+      "URL suelta (GFM)",
+      "`https://example.com` o `www.example.com`"
+     ],
+     [
+      "Imagen con ancho fijo (HTML)",
+      "`<img src=\"imagen.png\" alt=\"Texto alternativo\" width=\"300\">`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Enlaces en línea",
+   "paragraphs": [
+    "El texto entre corchetes es lo que ven los lectores; la dirección entre paréntesis, adónde lleva el enlace. Un título opcional entre comillas tras la dirección aparece como texto emergente al pasar el ratón. El texto del enlace puede llevar formato, como negrita o código, pero en muchos renderizadores tiene que quedarse en una sola línea."
+   ],
+   "code": "Lee la [chuleta de Markdown](https://jlauapps.com/guides/markdown-cheat-sheet/).\n\nLa [**especificación oficial**](https://spec.commonmark.org \"CommonMark\") tiene todos los detalles.\n\nEscribe a <hola@example.com> o visita <https://example.com>."
+  },
+  {
+   "h2": "Enlaces de referencia para textos largos",
+   "paragraphs": [
+    "Los enlaces de referencia sacan las URL largas de tus frases. Escribes una etiqueta corta en el texto y defines la dirección una sola vez, en cualquier parte del documento, normalmente al final. Las definiciones no se muestran. Las etiquetas no distinguen mayúsculas de minúsculas, y puedes usar la misma etiqueta tantas veces como quieras.",
+    "Hay tres formas cortas: [texto][etiqueta] con tu propia etiqueta, [texto][] cuando la etiqueta es el propio texto del enlace, y solo [texto] cuando existe una definición con ese texto exacto."
+   ],
+   "code": "Markdown lo creó [John Gruber][gruber] en 2004.\nHoy la mayoría de las apps siguen [CommonMark][] o [GFM].\n\n[gruber]: https://daringfireball.net/projects/markdown/\n[CommonMark]: https://commonmark.org\n[GFM]: https://github.github.com/gfm/ \"GitHub Flavored Markdown\""
+  },
+  {
+   "h2": "Enlaces relativos a archivos y carpetas",
+   "paragraphs": [
+    "En un README o en documentación enlazas otros archivos por su ruta relativa al archivo actual. GitHub recomienda los enlaces relativos porque los absolutos pueden romperse en forks y clones, y los ajusta a la rama que estás viendo. Un enlace que empieza por / es relativo a la raíz del repositorio en GitHub.",
+    "En GitHub las rutas distinguen mayúsculas y minúsculas: Docs/Setup.md y docs/setup.md son archivos distintos. Los espacios de una ruta se escriben como %20, o pones toda la dirección entre ángulos (< >)."
+   ],
+   "code": "[Guía de instalación](docs/setup.md)\n[Una carpeta más arriba](../README.md)\n[Desde la raíz del repo](/docs/setup.md)\n[Sección de otro archivo](docs/setup.md#instalación)\n[Archivo con espacios](Mis%20notas.md)\n[Archivo con espacios](<Mis notas.md>)"
+  },
+  {
+   "h2": "Enlace a un título de la misma página",
+   "paragraphs": [
+    "La mayoría de los renderizadores dan un id a cada título, así que puedes enlazarlo con # y ese id. GitHub crea el id así: las letras pasan a minúsculas (las tildes se conservan), los espacios se convierten en guiones, el resto de signos de puntuación se elimina y un segundo título con el mismo texto recibe -1 al final. Otros renderizadores usan reglas parecidas, pero no idénticas; si un enlace no salta, mira el id generado (en GitHub, pasa el ratón por el título y copia el icono del enlace).",
+    "En Obsidian, usa el estilo wiki [[#Título]] para un título de la misma nota y [[Nota#Título]] para otra nota. En GitHub también puedes colocar tu propia ancla con <a name=\"mi-ancla\"></a> y enlazar a #mi-ancla."
+   ],
+   "code": "## Índice\n- [Instalación & configuración](#instalación--configuración)\n- [¿Qué hay de nuevo en la 2.0?](#qué-hay-de-nuevo-en-la-20)\n- [Preguntas frecuentes](#preguntas-frecuentes)\n\n## Instalación & configuración\n## ¿Qué hay de nuevo en la 2.0?\n## Preguntas frecuentes",
+   "table": {
+    "head": [
+     "Título",
+     "Ancla en GitHub"
+    ],
+    "rows": [
+     [
+      "`## Primeros pasos`",
+      "`#primeros-pasos`"
+     ],
+     [
+      "`## Instalación & configuración`",
+      "`#instalación--configuración`"
+     ],
+     [
+      "`## ¿Qué hay de nuevo en la 2.0?`",
+      "`#qué-hay-de-nuevo-en-la-20`"
+     ],
+     [
+      "`## FAQ` (por segunda vez)",
+      "`#faq-1`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Imágenes",
+   "paragraphs": [
+    "Una imagen es un enlace con un signo de exclamación delante. El texto entre corchetes es el texto alternativo: los lectores de pantalla lo leen en voz alta y aparece cuando la imagen no se puede cargar, así que describe lo que muestra la imagen. La ruta funciona como en un enlace: una dirección web o una ruta relativa al archivo Markdown. Una imagen en la misma carpeta es simplemente ![Logo](logo.png)."
+   ],
+   "code": "![Captura de la pantalla de ajustes](images/ajustes.png)\n\n![Logo](https://example.com/logo.png \"Nuestro logo\")\n\n<!-- Imagen clicable: una imagen dentro de un enlace -->\n[![Estado de la compilación](images/badge.svg)](https://example.com/build)"
+  },
+  {
+   "h2": "Tamaño y alineación de imágenes",
+   "paragraphs": [
+    "El Markdown estándar no tiene sintaxis para el tamaño de una imagen. Lo habitual es una etiqueta HTML <img> con el atributo width, que GitHub y la mayoría de los renderizadores aceptan. Indica solo el ancho y la altura se ajusta a la proporción. GitHub elimina los atributos style, así que allí usa width y height en lugar de CSS. Para centrar en un README, el atributo align en un <p> o <div> que la rodee funciona en GitHub.",
+    "Algunas apps tienen su propia sintaxis de tamaño, que ves en la tabla. Solo funciona en esa app; en otros sitios verás el texto en bruto o una imagen sin tamaño."
+   ],
+   "code": "<img src=\"images/captura.png\" alt=\"Captura de la app\" width=\"300\">\n\n<p align=\"center\">\n  <img src=\"logo.png\" alt=\"Logo\" width=\"120\">\n</p>",
+   "table": {
+    "head": [
+     "Dónde",
+     "Sintaxis para 300 píxeles de ancho"
+    ],
+    "rows": [
+     [
+      "GitHub, VS Code y la mayoría de los renderizadores (HTML)",
+      "`<img src=\"foto.png\" alt=\"\" width=\"300\">`"
+     ],
+     [
+      "Obsidian, imagen del vault",
+      "`![[foto.png|300]]`"
+     ],
+     [
+      "Obsidian, imagen externa",
+      "`![Alt|300](https://example.com/foto.png)`"
+     ],
+     [
+      "Pandoc",
+      "`![Alt](foto.png){width=300px}`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Abrir un enlace en una pestaña nueva",
+   "paragraphs": [
+    "Markdown no tiene sintaxis para eso. Donde se permite HTML, puedes escribir el enlace como etiqueta <a> con target=\"_blank\". Muchas plataformas, GitHub entre ellas, filtran ese atributo y deciden por su cuenta, así que en GitHub los enlaces siempre se abren en la misma pestaña. En tu propia web, un pequeño script o un ajuste de tu generador de sitios es la forma más limpia."
+   ],
+   "code": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">Ejemplo</a>"
+  },
+  {
+   "h2": "¿Por qué no aparece mi enlace o mi imagen?",
+   "list": [
+    "Hay un espacio entre ] y (. [texto] (url) no es un enlace.",
+    "Falta el signo de exclamación, así que obtienes un enlace en lugar de una imagen, o sobra uno.",
+    "Hay espacios en la dirección. Escribe %20 o pon la dirección entre ángulos: `[texto](<mi archivo.md>)`.",
+    "Hay paréntesis en la dirección, como en muchos enlaces de Wikipedia. Los pares equilibrados no dan problema en CommonMark; si no, escribe %28 y %29.",
+    "Ruta equivocada: las rutas relativas parten de la carpeta del archivo Markdown, no de la carpeta que abriste. En GitHub, revisa también mayúsculas y minúsculas.",
+    "La imagen está en un repositorio privado o tras un inicio de sesión, así que otras personas no pueden cargarla.",
+    "El enlace está entre backticks. Todo lo que va en un fragmento de código se muestra tal cual.",
+    "La etiqueta <img> aparece como texto: la app o la web no permite HTML. Usa ahí la sintaxis normal ![...](...)."
+   ]
+  },
+  {
+   "h2": "Enlaces e imágenes en iPhone y iPad",
+   "paragraphs": [
+    "En el teclado del móvil, los corchetes están a tres toques, lo que hace pesados los enlaces. En Markdown Editor, la barra de formato sobre el teclado inserta la sintaxis de enlace y de imagen con un toque, y ⌘K añade un enlace con un teclado de iPad. La vista previa muestra los enlaces y las imágenes ya formateados, así que puedes comprobar el resultado antes de compartir el archivo. Cómo abrir en el móvil un README con imágenes y enlaces se explica en [Abrir un README.md en el iPhone](guide:open-readme-md-iphone); para el resto de la sintaxis, mira la [chuleta de Markdown](guide:markdown-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo pongo un enlace en Markdown?",
+   "a": "Escribe el texto del enlace entre corchetes y justo después la dirección entre paréntesis: [Ejemplo](https://example.com). No puede haber ningún espacio entre los corchetes y los paréntesis."
+  },
+  {
+   "q": "¿Cómo inserto una imagen en Markdown?",
+   "a": "Usa ![Texto alternativo](imagen.png): un signo de exclamación, el texto alternativo entre corchetes y la ruta o dirección web entre paréntesis. Una ruta relativa parte de la carpeta del archivo Markdown."
+  },
+  {
+   "q": "¿Cómo cambio el tamaño de una imagen en Markdown?",
+   "a": "El Markdown estándar no puede. Usa HTML: <img src=\"imagen.png\" alt=\"\" width=\"300\">. Obsidian también acepta ![[imagen.png|300]], y Pandoc ![Alt](imagen.png){width=300px}."
+  },
+  {
+   "q": "¿Cómo enlazo a un título en Markdown?",
+   "a": "Enlaza al id del título con #: `[Instalación](#instalación)`. En GitHub, el id es el título en minúsculas, con los espacios convertidos en guiones y sin signos de puntuación. En Obsidian, escribe [[#Título]]."
+  },
+  {
+   "q": "¿Un enlace de Markdown puede abrirse en una pestaña nueva?",
+   "a": "No con sintaxis Markdown. Donde se permite HTML puedes usar <a href=\"...\" target=\"_blank\">, pero plataformas como GitHub eliminan el atributo target."
+  },
+  {
+   "q": "¿Cómo hago una imagen clicable en Markdown?",
+   "a": "Pon la sintaxis de la imagen dentro del texto del enlace: `[![Texto alternativo](imagen.png)](https://example.com)`."
+  },
+  {
+   "q": "¿Cómo enlazo un archivo con espacios en el nombre?",
+   "a": "Sustituye cada espacio por %20, como en `[Notas](Mis%20notas.md)`, o pon la dirección entre ángulos: `[Notas](<Mis notas.md>)`."
+  },
+  {
+   "q": "¿Qué diferencia hay entre enlaces en línea y de referencia?",
+   "a": "Un enlace en línea lleva la dirección justo después del texto. Un enlace de referencia usa una etiqueta corta en el texto y define la dirección en otro sitio, lo que saca las URL largas de tus frases. Los dos se muestran igual."
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "source": "termius-alternative",
+ "app": "serverline",
+ "slug": "termius-alternative",
+ "title": "Termiusの代わりになるSSHアプリ（iPhone・Mac）",
+ "description": "Termiusの代替を探している方へ。アカウント不要、iCloud同期、買い切り、無料のものまで、iPhone・iPad向けSSHアプリを比較します。",
+ "h1": "iPhone、iPad、Mac向けTermiusの代替アプリ",
+ "intro": "iPhoneとiPadでTermiusの代わりになる主なアプリは、Serverline（アカウント不要、サーバーのウィジェットとアラート、サーバー3台まで無料）、Blink Shell（moshと充実したSSH機能）、Prompt 3（すべてのAppleデバイスで使える洗練されたターミナル）、Secure ShellFish（サーバーのファイルを「ファイル」アプリで）、WebSSH（買い切り）、そして無料のa-ShellやiSHです。どれが合うかは、乗り換えたい理由によって変わります。\n\nTermiusはしっかりしたアプリで、人によっては今後もいちばんの選択肢です。このガイドでは、Termiusの強み、ほかのアプリを探す理由、ホストの移し方を説明します。ほかのアプリに関する情報は、2026年12月時点の各アプリのApp Storeページと公式サイトによるものです。Serverlineは私たち自身のアプリです。",
+ "sections": [
+  {
+   "h2": "Termiusが得意なこと",
+   "paragraphs": [
+    "TermiusはiPhone、iPad、Mac、Windows、Linux、Androidで動き、これはここで紹介するほかのアプリにはない特長です。無料のStarterプランには、SSH、SFTP、mosh、Telnet、ポートフォワーディング、踏み台ホスト、キーバー、画面分割、Secure Enclave鍵、FIDO2ハードウェアキー、そして説明文からシェルコマンドを作るAIアシストが含まれます。Proでは、ホストと鍵をすべてのデバイスで同期する暗号化クラウドVault、セッションログ、AWS、DigitalOcean、Azureとの連携が加わります。チームではVaultを共有できます。"
+   ]
+  },
+  {
+   "h2": "Termiusの代わりを探す理由",
+   "list": [
+    "アカウント：Termiusは初回起動時にサインインかアカウント作成を求めます。ヘルプセンターによるとログアウトしてローカルで使えますが、そもそも聞かれないアプリを望む人も多くいます。",
+    "同期はサブスクリプションが前提：iPhone、iPad、パソコン間の同期にはアカウントとProが必要です。",
+    "料金体系：Proはサブスクリプションです。一度の支払いで済ませたい人もいます。",
+    "Appleデバイスだけ：WindowsやAndroidを使わないなら、クロスプラットフォームの利点はありません。",
+    "重視する点が違う：サーバーのホーム画面ウィジェット、「ファイル」アプリでのファイル操作、違った使い心地のmoshが欲しい。"
+   ]
+  },
+  {
+   "h2": "Termiusの代替アプリを比較",
+   "paragraphs": [
+    "「記載なし」は開発元が触れていないという意味で、確実に非対応という意味ではありません。"
+   ],
+   "table": {
+    "head": [
+     "アプリ",
+     "対応プラットフォーム",
+     "同期",
+     "Mosh",
+     "SFTP",
+     "料金体系",
+     "向いている用途"
+    ],
+    "rows": [
+     [
+      "Serverline",
+      "iPhone、iPad、Mac",
+      "iCloud（Pro）",
+      "非対応、代わりにtmux再開",
+      "対応（Pro）",
+      "サーバー3台まで無料、Proは月額または年額",
+      "数台のサーバーの監視、アカウント不要"
+     ],
+     [
+      "Blink Shell",
+      "iPhone、iPad",
+      "iCloud",
+      "対応",
+      "対応",
+      "無料トライアル後、年額サブスクリプション",
+      "mosh、パワーユーザー、VS Code"
+     ],
+     [
+      "Prompt 3",
+      "iPhone、iPad、Mac、Vision Pro",
+      "Panic Sync",
+      "対応、Eternal Terminalも",
+      "記載なし",
+      "年額または買い切り",
+      "すべてのAppleデバイスですっきりしたターミナル"
+     ],
+     [
+      "Secure ShellFish",
+      "iPhone、iPad、Mac",
+      "iCloud",
+      "対応（試験的）",
+      "対応、「ファイル」アプリで",
+      "制限付き無料、サブスクリプションまたは永久ライセンス",
+      "ほかのアプリからサーバーのファイルを扱う"
+     ],
+     [
+      "WebSSH",
+      "iPhone、iPad、Mac",
+      "iCloud（任意）",
+      "対応",
+      "対応",
+      "無料、Proは買い切り",
+      "一度の支払い、ネットワークツール"
+     ],
+     [
+      "a-Shell / iSH",
+      "iPhone、iPad",
+      "なし",
+      "非対応",
+      "`scp` / apkで導入",
+      "無料、オープンソース",
+      "手早い接続、スクリプト"
+     ],
+     [
+      "Termius",
+      "iPhone、iPad、Mac、Windows、Linux、Android",
+      "クラウドVault（Pro、アカウント必要）",
+      "対応",
+      "対応",
+      "無料のStarter、Proはサブスクリプション",
+      "クロスプラットフォーム、チーム"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ServerlineとTermiusの比較",
+   "paragraphs": [
+    "どちらも鍵、キーバー、ハードウェアキーボードに対応した本格的なSSHクライアントです。違いはアカウント、同期、そしてターミナル以外の機能にあります。Termiusの項目は、App Storeページと料金ページに基づいています。"
+   ],
+   "table": {
+    "head": [
+     "",
+     "Serverline",
+     "Termius"
+    ],
+    "rows": [
+     [
+      "アカウント",
+      "不要",
+      "初回起動時にサインイン、ログアウト後はローカルで利用可"
+     ],
+     [
+      "同期",
+      "自分のiCloud経由（Pro）",
+      "TermiusのクラウドVault（Pro）"
+     ],
+     [
+      "無料版",
+      "サーバー3台まで、ターミナル全機能、鍵、2要素認証、履歴",
+      "Starterプラン：SSH、SFTP、mosh、ポートフォワーディング"
+     ],
+     [
+      "対応プラットフォーム",
+      "iPhone、iPad、Mac",
+      "iPhone、iPad、Mac、Windows、Linux、Android"
+     ],
+     [
+      "Mosh",
+      "非対応",
+      "対応"
+     ],
+     [
+      "セッションの維持",
+      "自動再接続、tmux再開（Pro）",
+      "Mosh"
+     ],
+     [
+      "サーバーのウィジェットとアラート",
+      "CPU、RAM、ディスク、systemd、Docker（Pro）",
+      "記載なし"
+     ],
+     [
+      "Secure Enclave鍵",
+      "対応",
+      "対応"
+     ],
+     [
+      "~/.ssh/configの読み込み",
+      "対応",
+      "iOS版の記載なし"
+     ],
+     [
+      "チーム機能",
+      "なし",
+      "あり（TeamプランとBusinessプラン）"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ServerlineがTermiusの代わりにおすすめな理由",
+   "paragraphs": [
+    "Serverline: SSHクライアント&SFTPは、数台のサーバーやVPS、ホームラボをiPhoneから管理する人のためのアプリです。アカウントはありません。サーバー、コマンド、ファイルはアプリとあなたのサーバーの間でのみやり取りされ、パスワードと鍵はキーチェーンに保存されます。Face IDで保護することもできます。ホスト鍵は確認され、変わった場合ははっきり警告されます。本番サーバーは赤で表示されます。",
+    "無料版ではサーバー3台まで、ターミナルの全機能、鍵、2要素認証ログイン、履歴が使えます。月額または年額のサブスクリプションのProでは、サーバー無制限、tmux再開、エディタ付きSFTP、ウィジェットとアラート、長時間コマンドのライブアクティビティ、踏み台ホスト、ポートフォワーディング、スニペット、全テーマ、iCloud同期が加わります。"
+   ]
+  },
+  {
+   "h2": "Termiusのほうが合う場合",
+   "paragraphs": [
+    "Windows、Linux、Androidでも同じホストを使いたい、チームでVaultやセッションログを共有している、AWS、DigitalOcean、Azureとの連携を使っている、moshやFIDO2ハードウェアキーが欠かせない。こうした場合はTermiusを使い続けましょう。Apple専用のアプリでは完全には置き換えられません。"
+   ]
+  },
+  {
+   "h2": "無料でTermiusの代わりになるアプリは？",
+   "paragraphs": [
+    "あります。a-ShellとiSHは無料のオープンソースで、sshコマンドが使えますが、サーバーリストは保存できません。Serverlineはサーバー3台まで無料で、Secure ShellFishとWebSSHにも制限付きの無料版があります。Termius自体もStarterプランなら無料で使い続けられます。ただし同期はありません。"
+   ]
+  },
+  {
+   "h2": "Termiusからホストを移すには？",
+   "paragraphs": [
+    "いちばん簡単な共通フォーマットはSSH configファイルです。パソコンにすでにあれば、Serverlineを含む多くのアプリで読み込めます。なければ、ホストを書き込んで作りましょう。[~/.ssh/configのガイド](guide:ssh-config-file)で各行を説明しています。",
+    "ヒント：秘密鍵をアプリ間で移すのではなく、iPhoneで新しい鍵を作り、その公開鍵をサーバーに追加しましょう。そうすればデバイスごとに鍵が分かれ、1台分の鍵を削除してもほかに影響しません。やり方は[iPhoneでSSH鍵](guide:ssh-key-iphone)で紹介しています。"
+   ],
+   "code": "Host web\n    HostName 203.0.113.10\n    User deploy\n    Port 22\n    IdentityFile ~/.ssh/id_ed25519\n\nHost pi\n    HostName 192.168.1.20\n    User pi"
+  },
+  {
+   "h2": "関連ガイド",
+   "paragraphs": [
+    "SSHアプリ全体を見渡すなら[SSHクライアントの比較](guide:best-ssh-client-iphone)を。スマートフォンでのSSHが初めてなら、[iPhoneでSSH](guide:ssh-on-iphone)から始めましょう。サーバー経由でデータベースに接続するなら、[SSHトンネルのガイド](guide:ssh-tunnel-database)をご覧ください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneでTermiusの代わりにいちばんおすすめのアプリは？",
+   "a": "乗り換える理由によります。アカウント不要とサーバーのウィジェットならServerline、moshならBlink Shell、すべてのAppleデバイスで洗練されたターミナルならPrompt 3、「ファイル」アプリでのファイル操作ならSecure ShellFish、買い切りならWebSSHです。"
+  },
+  {
+   "q": "無料でTermiusの代わりになるアプリはありますか？",
+   "a": "はい。a-ShellとiSHは無料のオープンソースです。Serverlineはサーバー3台まで無料で、Secure ShellFishとWebSSHにも制限付きの無料版があります。"
+  },
+  {
+   "q": "アカウント不要でTermiusの代わりになるアプリは？",
+   "a": "Serverline、a-Shell、iSHはアカウント不要です。Serverlineは、同期したい場合は自分のiCloudで同期します。"
+  },
+  {
+   "q": "買い切りでTermiusの代わりになるアプリは？",
+   "a": "WebSSHはProを買い切りで販売しています。Prompt 3には買い切りの選択肢があり、Secure ShellFishには永久ライセンスがあります。"
+  },
+  {
+   "q": "Termiusはアカウントなしで使えますか？",
+   "a": "Termiusは初回起動時にサインインを求めます。ヘルプセンターによると、ログアウトしてローカルで使えます。同期にはアカウントとProサブスクリプションが必要です。"
+  },
+  {
+   "q": "Termiusは無料ですか？",
+   "a": "Starterプランは無料で、SSH、SFTP、mosh、ポートフォワーディングが含まれます。デバイス間の同期、セッションログ、クラウド連携にはProが必要です。"
+  },
+  {
+   "q": "TermiusのホストをServerlineに読み込めますか？",
+   "a": "Serverlineは~/.ssh/configファイルを読み込めます。ホストをその形式で書くか、ホスト、ポート、ユーザー、鍵を手動で追加してください。"
+  },
+  {
+   "q": "WindowsやAndroidで動くTermiusの代替アプリは？",
+   "a": "ここで紹介したiOSアプリにはありません。Windows、Linux、Androidが必要なら、Termiusのほうが合っています。"
+  }
+ ]
+}

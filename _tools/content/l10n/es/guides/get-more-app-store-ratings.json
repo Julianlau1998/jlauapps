@@ -1,0 +1,228 @@
+{
+ "source": "get-more-app-store-ratings",
+ "app": "connect-insights",
+ "slug": "conseguir-mas-valoraciones-app-store",
+ "title": "Cómo conseguir más valoraciones en el App Store",
+ "description": "Cómo conseguir más valoraciones y reseñas en el App Store: requestReview en SwiftUI y UIKit, el límite de 3 al año, el mejor momento y lo que Apple no permite.",
+ "h1": "Cómo conseguir más valoraciones y reseñas en el App Store",
+ "intro": "La forma más eficaz de conseguir más valoraciones en el App Store es la solicitud de valoración integrada de Apple: llama a requestReview (RequestReviewAction en SwiftUI, AppStore.requestReview(in:) en UIKit) justo después de que alguien termine algo con éxito en tu app. El sistema muestra la solicitud como mucho tres veces en 365 días a quien no ha valorado tu app en ese dispositivo, así que cada oportunidad cuenta. Añade un enlace fijo para escribir una reseña en los ajustes, responde a las reseñas y arregla aquello de lo que se queja la gente.\n\nLo que no debes hacer: crear tu propio diálogo de valoración, exigir una valoración para usar una función u ofrecer algo a cambio de una reseña. Esta guía muestra código que funciona en SwiftUI y UIKit, las reglas exactas de la solicitud, los buenos y malos momentos para pedirla y lo que dicen las directrices de revisión del App Store de Apple.",
+ "sections": [
+  {
+   "h2": "La versión corta",
+   "list": [
+    "Usa la solicitud del sistema, nunca un diálogo de valoración propio.",
+    "Pide la valoración tras un éxito: una tarea terminada, una exportación, un entrenamiento o un nivel. Nunca al abrir la app, durante el onboarding ni en mitad de una tarea.",
+    "Espera a que haya uso real, por ejemplo la cuarta tarea completada, y pídela como mucho una vez por versión de la app.",
+    "Ofrece un enlace fijo para escribir una reseña en la pantalla de ajustes. Ese enlace puede ser un botón; la solicitud del sistema no.",
+    "Responde a las reseñas y arregla los problemas que mencionan. Tener menos valoraciones malas cuenta tanto como tener más buenas.",
+    "Nunca premies, fuerces ni filtres las valoraciones."
+   ]
+  },
+  {
+   "h2": "Cómo funciona la solicitud de valoración",
+   "paragraphs": [
+    "Tú solo le pides a StoreKit que muestre la solicitud. Si de verdad aparece lo decide el sistema, y tu app no se entera. La solicitud permite dar una puntuación en estrellas con un toque y, si se quiere, escribir una reseña sin salir de tu app.",
+    "Importante: como la solicitud puede no aparecer, Apple recomienda no llamarla al pulsar un botón ni como respuesta a otra acción del usuario. Un botón que a veces no hace nada parece roto."
+   ],
+   "table": {
+    "head": [
+     "Situación",
+     "Qué hace StoreKit"
+    ],
+    "rows": [
+     [
+      "La persona no ha valorado tu app en este dispositivo",
+      "Muestra la solicitud como mucho tres veces en 365 días"
+     ],
+     [
+      "La persona ya ha valorado o escrito una reseña en este dispositivo",
+      "Solo la vuelve a mostrar con una versión nueva de la app y si han pasado más de 365 días desde su última reseña"
+     ],
+     [
+      "Tu app se ejecuta desde Xcode en desarrollo",
+      "La muestra siempre, para que puedas probar el flujo"
+     ],
+     [
+      "Tu app está instalada con TestFlight",
+      "La llamada no tiene efecto"
+     ],
+     [
+      "La persona ha desactivado las solicitudes de valoración",
+      "No la muestra nunca en ninguna app (Ajustes › App Store, Valoraciones y reseñas)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "requestReview en SwiftUI",
+   "paragraphs": [
+    "En SwiftUI, lee el valor requestReview del entorno y llámalo como una función (iOS 16 y posterior). El ejemplo sigue la misma idea que el código de muestra de Apple: cuenta las exportaciones correctas, pide la valoración tras la cuarta, espera un momento y nunca la pide dos veces en la misma versión de la app."
+   ],
+   "code": "import SwiftUI\nimport StoreKit\n\nstruct ExportFinishedView: View {\n    @Environment(\\.requestReview) private var requestReview\n    @AppStorage(\"completedExports\") private var completedExports = 0\n    @AppStorage(\"lastVersionPromptedForReview\") private var lastVersionPrompted = \"\"\n\n    var body: some View {\n        Text(\"Exportación terminada\")\n            .task {\n                completedExports += 1\n                let version = Bundle.main.object(\n                    forInfoDictionaryKey: \"CFBundleShortVersionString\") as? String ?? \"\"\n\n                // Pedir solo tras un uso real, y solo una vez por versión de la app\n                guard completedExports >= 4, version != lastVersionPrompted else { return }\n\n                // Dejar antes un momento para que se vea el resultado\n                try? await Task.sleep(for: .seconds(2))\n                requestReview()\n                lastVersionPrompted = version\n            }\n    }\n}"
+  },
+  {
+   "h2": "requestReview en UIKit y AppKit",
+   "paragraphs": [
+    "En UIKit, pasa la escena de ventana actual a AppStore.requestReview(in:), disponible desde iOS 16. En el Mac, la misma función recibe un NSViewController (macOS 13 y posterior). El antiguo SKStoreReviewController está obsoleto desde iOS 18, pero sigue funcionando si das soporte a sistemas anteriores."
+   ],
+   "code": "import StoreKit\nimport UIKit\n\n@MainActor\nfunc requestReviewIfAppropriate(from viewController: UIViewController) {\n    guard let scene = viewController.view.window?.windowScene else { return }\n    AppStore.requestReview(in: scene)   // iOS 16 y posterior\n}"
+  },
+  {
+   "h2": "Añade un enlace para escribir una reseña",
+   "paragraphs": [
+    "Cualquiera puede valorar tu app en el App Store en cualquier momento. Apple sugiere expresamente poner un enlace permanente a tu página de producto en los ajustes de tu app. Añade el parámetro action=write-review y el App Store se abre directamente en el formulario de reseña. Este enlace no está limitado a tres veces al año, y puedes ponerlo detrás de un botón sin problema, porque siempre hace lo que dice."
+   ],
+   "code": "// Apple ID de tu app: App Store Connect > tu app > Información de la app\nlet reviewURL = URL(string: \"https://apps.apple.com/app/id1234567890?action=write-review\")!\n\n// SwiftUI\nLink(\"Escribir una reseña\", destination: reviewURL)\n\n// UIKit\nUIApplication.shared.open(reviewURL)"
+  },
+  {
+   "h2": "Cuándo pedirla: buenos y malos momentos",
+   "paragraphs": [
+    "Las directrices de diseño de Apple recomiendan pedir la valoración solo cuando la persona ya ha mostrado interés, evitar el primer arranque y el onboarding, y dejar al menos una o dos semanas entre solicitudes. En la práctica:"
+   ],
+   "table": {
+    "head": [
+     "Tipo de app",
+     "Buen momento",
+     "Mal momento"
+    ],
+    "rows": [
+     [
+      "Productividad o herramientas",
+      "Tras una exportación terminada, un documento guardado o una lista completada",
+      "Al abrir la app o con un documento abierto"
+     ],
+     [
+      "Fitness",
+      "En la pantalla de resumen tras un entrenamiento completado",
+      "Durante el entrenamiento o tras saltarse uno"
+     ],
+     [
+      "Juegos",
+      "Tras ganar un nivel o batir un récord",
+      "Tras perder un nivel, en plena partida o en una pantalla de carga"
+     ],
+     [
+      "Aprendizaje",
+      "Tras terminar una lección con buena nota",
+      "Tras suspender un test"
+     ],
+     [
+      "Finanzas o utilidades",
+      "Tras un cálculo correcto o al alcanzar un objetivo",
+      "Justo después de un error o de una sincronización fallida"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Lo que Apple no permite",
+   "paragraphs": [
+    "La directriz 5.6.1 te pide usar la API de Apple para solicitar reseñas y prohíbe las solicitudes de reseña personalizadas. La directriz 3.2.2 prohíbe obligar a valorar o reseñar la app para acceder a funciones o contenido. La introducción de la sección 3 considera manipulación las opiniones pagadas, incentivadas, filtradas o falsas, algo que puede llevar a la expulsión del Apple Developer Program, y la directriz 5.6.3 prohíbe manipular reseñas, rankings o búsquedas."
+   ],
+   "table": {
+    "head": [
+     "Práctica",
+     "¿Permitida?",
+     "Norma"
+    ],
+    "rows": [
+     [
+      "Solicitud del sistema con `requestReview`",
+      "Sí",
+      "5.6.1"
+     ],
+     [
+      "Enlace fijo para escribir una reseña en los ajustes",
+      "Sí",
+      "La documentación de StoreKit de Apple lo sugiere"
+     ],
+     [
+      "Pedirla en las notas de la versión, una newsletter o tu web, sin recompensa",
+      "Sí",
+      "Ninguna norma lo prohíbe"
+     ],
+     [
+      "Tu propio diálogo de estrellas dentro de la app",
+      "No",
+      "5.6.1: se prohíben las solicitudes de reseña personalizadas"
+     ],
+     [
+      "Monedas, días de Pro o funciones extra a cambio de una valoración",
+      "No",
+      "Sección 3: opiniones incentivadas"
+     ],
+     [
+      "Función bloqueada hasta que el usuario valore",
+      "No",
+      "3.2.2: las apps no pueden forzar valoraciones ni reseñas"
+     ],
+     [
+      "Enviar al App Store solo a los usuarios contentos",
+      "Arriesgado",
+      "La sección 3 menciona las opiniones filtradas"
+     ],
+     [
+      "Reseñas compradas, intercambios de reseñas o servicios de reseñas",
+      "No",
+      "Sección 3 y 5.6.3"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Menos valoraciones malas también cuenta",
+   "paragraphs": [
+    "Muchas valoraciones de una estrella vienen de un bug, de un muro de pago confuso o de no encontrar cómo contactar con soporte. Dale a la gente una forma fácil de escribirte desde la app, por ejemplo un enlace de contacto en los ajustes, para que un problema te llegue a ti antes que al App Store.",
+    "Responde a las reseñas críticas y avisa cuando publiques la solución. Quien escribió la reseña recibe una notificación y puede actualizar su valoración. Cómo hacerlo, con plantillas, lo tienes en [cómo responder a las reseñas del App Store](guide:reply-to-app-store-reviews).",
+    "Si un problema antiguo hundió tu media, puedes restablecer la valoración resumida al publicar una versión nueva. La valoración resumida es independiente en cada territorio, y las reseñas escritas siguen visibles. Apple recomienda hacerlo con moderación, porque una página de producto con pocas valoraciones también puede echar para atrás."
+   ]
+  },
+  {
+   "h2": "Mide si funciona",
+   "paragraphs": [
+    "En App Store Connect las valoraciones aparecen por país, así que compara el número de valoraciones nuevas por semana antes y después de cambiar la lógica de tu solicitud. Si suben las valoraciones pero baja la media, probablemente estás pidiendo demasiado pronto. Más y mejores valoraciones también se notan en tu [tasa de conversión](guide:app-store-conversion-rate), porque la media de estrellas se ve en los resultados de búsqueda.",
+    "Nota: la solicitud nunca aparece en compilaciones de TestFlight, así que su efecto solo se puede medir tras publicar en el App Store."
+   ]
+  },
+  {
+   "h2": "Seguimiento con Connect Insights",
+   "paragraphs": [
+    "Connect Insights reúne en un solo sitio las reseñas de todos los países, con resúmenes en el dispositivo y sugerencias de respuesta, en iPhone, iPad y Mac. Con Connect Insights Pro puedes responder a las reseñas desde la propia app y recibir notificaciones de las nuevas, para que una reseña crítica tras un lanzamiento no se quede días sin respuesta. Las marcas de lanzamiento en cada gráfico muestran cómo cambiaron las valoraciones y las descargas después de una versión."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuántas veces puedo mostrar la solicitud de valoración del App Store?",
+   "a": "El sistema la muestra como mucho tres veces en 365 días a quien no ha valorado tu app en ese dispositivo. Puedes llamar a requestReview más a menudo, pero StoreKit decide si aparece."
+  },
+  {
+   "q": "¿Por qué requestReview no muestra nada?",
+   "a": "O se ha alcanzado el límite para esa persona, o ya ha valorado, o ha desactivado las solicitudes de valoración en los ajustes del App Store. En compilaciones de TestFlight la llamada no tiene ningún efecto. Si ejecutas desde Xcode en desarrollo, la solicitud aparece siempre."
+  },
+  {
+   "q": "¿SKStoreReviewController está obsoleto?",
+   "a": "Sí, desde iOS 18. Usa RequestReviewAction en SwiftUI o AppStore.requestReview(in:) en UIKit, ambos disponibles desde iOS 16. Las reglas para mostrar la solicitud son las mismas."
+  },
+  {
+   "q": "¿Puedo poner requestReview detrás de un botón «Valorar esta app»?",
+   "a": "Apple lo desaconseja, porque la solicitud puede no aparecer y el botón no haría nada. Para un botón, usa un enlace a tu página de producto con ?action=write-review, que siempre abre el formulario de reseña."
+  },
+  {
+   "q": "¿Puedo dar una recompensa a quien valore mi app?",
+   "a": "No. Las directrices de revisión del App Store tratan las opiniones incentivadas como manipulación de reseñas, lo que puede llevar a la expulsión del Apple Developer Program. Tampoco puedes bloquear funciones hasta que alguien valore."
+  },
+  {
+   "q": "¿Puedo preguntar si les gusta la app antes de mostrar la solicitud?",
+   "a": "Apple no detalla dónde empieza a ser un problema una pregunta así, pero sus directrices consideran manipulación las opiniones filtradas y prohíben las solicitudes de reseña personalizadas. Lo seguro es la solicitud del sistema sola, más un contacto de soporte fácil de encontrar en otra parte de la app."
+  },
+  {
+   "q": "¿Cuál es el mejor momento para pedir una valoración en el App Store?",
+   "a": "Justo después de un éxito, como una tarea terminada, una exportación, un entrenamiento o un nivel ganado, y solo cuando la persona ya lleva un tiempo usando la app. Evita el primer arranque, el onboarding y los momentos justo después de un error."
+  },
+  {
+   "q": "¿Restablecer la valoración borra mis reseñas?",
+   "a": "No. Restablecer la valoración resumida con una versión nueva solo reinicia la media de estrellas en ese territorio. Las reseñas escritas y tus respuestas siguen visibles."
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "source": "impressions-vs-product-page-views",
+ "app": "connect-insights",
+ "slug": "impresiones-vs-visitas-pagina-producto",
+ "title": "Impresiones y visitas a la página de producto del App Store",
+ "description": "Impresiones y visitas a la página de producto en App Store Connect: qué cuenta cada una, el embudo hasta la descarga y las fuentes búsqueda y exploración.",
+ "h1": "Impresiones frente a visitas a la página de producto en el App Store: el embudo explicado",
+ "intro": "Una impresión se cuenta cada vez que tu app se ve en el App Store durante más de un segundo, por ejemplo en los resultados de búsqueda o en las pestañas Hoy, Juegos o Apps. Una visita a la página de producto solo se cuenta cuando alguien abre tu página de producto completa. Las visitas a la página de producto están incluidas en las impresiones, así que siempre son la cifra más pequeña, y muchas descargas se saltan la página por completo porque la gente toca Obtener directamente en los resultados de búsqueda.\n\nEsta guía recorre el embudo desde la impresión hasta la descarga, la diferencia entre cifras totales y únicas, qué significan los tipos de fuente búsqueda, exploración, referencia web y referencia de app, y cómo interpretar los huecos entre los pasos.",
+ "sections": [
+  {
+   "h2": "Impresiones y visitas a la página de producto de un vistazo",
+   "table": {
+    "head": [
+     "Métrica",
+     "Impresiones",
+     "Visitas a la página de producto"
+    ],
+    "rows": [
+     [
+      "Qué se cuenta",
+      "Tu app se vio durante más de un segundo",
+      "Se abrió tu página de producto"
+     ],
+     [
+      "Dónde",
+      "Pestañas Hoy, Juegos, Apps y Buscar, incluida tu página de producto",
+      "Tu página de producto predeterminada o una personalizada, también cuando otra app la abre con StoreKit"
+     ],
+     [
+      "Versión única",
+      "Impresiones (dispositivos únicos)",
+      "Visitas a la página de producto (dispositivos únicos)"
+     ],
+     [
+      "Se usa para",
+      "Tasa de conversión (descargas ÷ impresiones únicas)",
+      "Conversión de la página de producto"
+     ],
+     [
+      "Te dice",
+      "Lo visible que es tu app",
+      "Cuánta gente tuvo curiosidad suficiente para mirar más de cerca"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "El embudo del App Store, de la impresión a la descarga",
+   "paragraphs": [
+    "Piénsalo como tres pasos con un atajo. Alguien ve tu app en una lista o en los resultados de búsqueda (impresión). Algunos la tocan y abren la página de producto (visita a la página de producto). Algunos de esos la descargan. El atajo: en los resultados de búsqueda hay un botón Obtener justo al lado de tu icono, así que una descarga puede producirse directamente tras una impresión.",
+    "Aquí tienes un mes con cifras inventadas:"
+   ],
+   "code": "50.000  impresiones únicas\n 6.000  visitas únicas a la página de producto   (12 % de las impresiones)\n 2.500  descargas totales\n        1.200 desde la página de producto\n        1.300 directamente desde búsquedas o listas\n\nTasa de conversión                    2.500 ÷ 50.000 = 5 %\nConversión de la página de producto   1.200 ÷  6.000 = 20 %",
+   "list": [
+    "Las impresiones sin toque hablan de tu icono, tu nombre, tu subtítulo, tu valoración y tus primeras capturas, porque es todo lo que vio la gente.",
+    "Las visitas a la página de producto sin descarga hablan del resto de la página: todas las capturas, el vídeo de vista previa, la descripción, las reseñas y el precio.",
+    "Las descargas sin visita a la página de producto son normales y, en apps que se encuentran por búsqueda, a menudo son mayoría. Más sobre las tasas en la guía de la [tasa de conversión del App Store](guide:app-store-conversion-rate)."
+   ]
+  },
+  {
+   "h2": "Cifras totales frente a únicas",
+   "paragraphs": [
+    "App Store Connect muestra las dos. Las impresiones totales cuentan cada vez que se mostró tu app, así que si una persona pasa tres veces por delante de tu icono cuenta tres veces. Las impresiones únicas cuentan cada dispositivo una sola vez en el periodo que miras. Lo mismo vale para las visitas a la página de producto.",
+    "La tasa de conversión siempre se calcula con impresiones únicas. Las cifras únicas se deduplican dentro del periodo que ves, así que la suma de siete valores únicos diarios suele ser mayor que el valor único de toda la semana. Compara cifras únicas solo con periodos de la misma duración.",
+    "Nota: los recuentos de App Analytics proceden de dispositivos con iOS 8, macOS 10.14.1, tvOS 9, visionOS 1 o posterior. watchOS no está incluido, y las métricas del App Store solo aparecen cuando tu app tiene al menos cinco primeras descargas o pedidos anticipados."
+   ]
+  },
+  {
+   "h2": "De dónde vienen las impresiones: tipos de fuente",
+   "paragraphs": [
+    "App Analytics asigna cada visita y cada descarga a un tipo de fuente. La fuente se registra cuando alguien toca para descargar, y se reinicia cada vez que una persona vuelve a descargar tu app manualmente."
+   ],
+   "table": {
+    "head": [
+     "Tipo de fuente",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "Búsqueda en el App Store",
+      "Tu app se vio o se descargó desde la búsqueda del App Store"
+     ],
+     [
+      "Exploración en el App Store",
+      "Se vio o se descargó navegando, por ejemplo en las pestañas Hoy, Juegos o Apps"
+     ],
+     [
+      "Referencia web",
+      "Un enlace en una web llevó a tu página de producto. Con una cadena de redirecciones en Safari, cuenta la última URL"
+     ],
+     [
+      "Referencia de app",
+      "Un enlace en una app llevó a tu página de producto, incluidas apps que la abren con StoreKit y apps de Apple como Mensajes, pero no Safari"
+     ],
+     [
+      "App Clip",
+      "Un enlace en tu App Clip llevó a tu página de producto"
+     ],
+     [
+      "Compra institucional",
+      "Descargada a través de Apple Business o Apple School Manager"
+     ],
+     [
+      "No disponible",
+      "Fuente desconocida, por ejemplo descargas anteriores al 15 de abril de 2017, códigos promocionales, tarjetas regalo o gestión de dispositivos"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tipos de página: dónde se produjo la descarga",
+   "paragraphs": [
+    "El filtro de tipo de página responde a otra pregunta: no de dónde venía la persona, sino dónde tocó para descargar.",
+    "Consejo: en iPhone y iPad, los toques en enlaces de navegadores distintos de Safari, como Chrome, cuentan como referencia de app, no como referencia web. En el Mac cuentan como referencia web."
+   ],
+   "table": {
+    "head": [
+     "Tipo de página",
+     "La descarga se produjo en"
+    ],
+    "rows": [
+     [
+      "Página de producto",
+      "Tu página de producto predeterminada o una personalizada"
+     ],
+     [
+      "Hoja de la tienda (store sheet)",
+      "Una hoja con la página de producto que otra app mostró con StoreKit"
+     ],
+     [
+      "Evento dentro de la app",
+      "Una tarjeta de evento dentro de la app o su página de detalles"
+     ],
+     [
+      "Página de la app",
+      "En cualquier otro sitio, por ejemplo directamente desde los resultados de búsqueda"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo interpretar los huecos entre los pasos",
+   "table": {
+    "head": [
+     "Patrón",
+     "Qué suele significar",
+     "Qué probar"
+    ],
+    "rows": [
+     [
+      "Muchas impresiones, pocas visitas a la página de producto",
+      "Te ven pero no tocan: el icono, el nombre o las primeras capturas no encajan con la búsqueda",
+      "Un icono y unas primeras capturas más claros, palabras clave más relevantes"
+     ],
+     [
+      "Muchas visitas a la página de producto, pocas descargas",
+      "Hay interés, pero la página no convence",
+      "Orden de las capturas, textos, valoraciones, precio, textos localizados"
+     ],
+     [
+      "Más descargas que visitas a la página de producto",
+      "La mayoría toca Obtener en los resultados de búsqueda",
+      "Normal en apps que se encuentran buscando: tus primeras capturas son tu página de producto"
+     ],
+     [
+      "Las impresiones se disparan y las tasas caen",
+      "Tráfico de exploración por un destacado o los rankings",
+      "Juzga las tasas por tipo de fuente, no en conjunto"
+     ],
+     [
+      "Las impresiones bajan poco a poco",
+      "Has perdido posiciones en palabras clave o hay menos demanda",
+      "Revisa rankings e impresiones de búsqueda por país"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Por qué las cifras no siempre cuadran",
+   "list": [
+    "Las visitas a la página de producto que abre otra app con StoreKit cuentan como visitas a la página de producto, y las descargas resultantes tienen el tipo de página hoja de la tienda.",
+    "Los valores únicos de periodos distintos no se pueden sumar, como se explica arriba.",
+    "Los datos de analítica llegan más tarde que los de Ventas y tendencias, así que el último día o los dos últimos aún pueden cambiar.",
+    "Las descargas de App Analytics incluyen las nuevas descargas, mientras que las unidades de Ventas y tendencias no. La [guía de métricas de App Store Connect](guide:app-store-connect-metrics) explica las diferencias entre las pantallas.",
+    "Las métricas de uso, como sesiones y dispositivos activos, solo incluyen a quienes comparten datos de análisis con los desarrolladores. Las impresiones, las visitas a la página de producto y las descargas no tienen esa limitación."
+   ]
+  },
+  {
+   "h2": "Qué cifra mejorar primero",
+   "paragraphs": [
+    "Si las impresiones son bajas, el problema es la visibilidad: apareces en muy pocas búsquedas, o en búsquedas que nadie escribe. Empieza por el nombre, el subtítulo y el campo de palabras clave, como se explica en [palabras clave del App Store](guide:aso-keywords).",
+    "Si las impresiones están bien pero poca gente toca o descarga, el problema es la presentación: icono, capturas, valoraciones y precio. Aquí también ayudan más valoraciones, consulta [cómo conseguir más valoraciones en el App Store](guide:get-more-app-store-ratings).",
+    "Si ambas cosas están bien pero la gente borra la app enseguida, puede que la ficha prometa algo que la app no cumple. Entonces la solución está en la app o en una ficha más honesta."
+   ]
+  },
+  {
+   "h2": "Ver el embudo en Connect Insights",
+   "paragraphs": [
+    "Connect Insights muestra impresiones, visitas a la página de producto, conversión y de dónde vienen tus descargas en iPhone, iPad, Mac y Apple Watch, junto a tus rankings de palabras clave y las descargas desde la búsqueda. Así ves si una mejor posición trae de verdad impresiones y descargas. La analítica del App Store forma parte de Connect Insights Pro. La app usa tu propia clave de la API de App Store Connect, que se queda en el llavero de tu dispositivo."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué diferencia hay entre impresiones y visitas a la página de producto?",
+   "a": "Una impresión se cuenta cuando tu app se ve en el App Store durante más de un segundo, en resultados de búsqueda, listas o en tu página de producto. Una visita a la página de producto solo se cuenta cuando alguien abre tu página de producto. Las visitas a la página de producto forman parte de las impresiones."
+  },
+  {
+   "q": "¿Las impresiones incluyen las visitas a la página de producto?",
+   "a": "Sí. Apple cuenta también las visitas a la página de producto como impresiones, así que las impresiones siempre son al menos tantas como las visitas."
+  },
+  {
+   "q": "¿Por qué tengo más descargas que visitas a la página de producto?",
+   "a": "Porque se puede descargar directamente desde los resultados de búsqueda con el botón Obtener, sin abrir tu página de producto. En apps que se encuentran sobre todo buscando, es normal."
+  },
+  {
+   "q": "¿Qué son las impresiones únicas?",
+   "a": "El número de dispositivos que vieron tu app en el periodo elegido, contando cada dispositivo una vez. Apple usa las impresiones únicas para calcular la tasa de conversión."
+  },
+  {
+   "q": "¿Qué significa exploración en el App Store en App Store Connect?",
+   "a": "Visitas y descargas que llegan navegando por el App Store en lugar de buscando, por ejemplo en las pestañas Hoy, Juegos o Apps, en los rankings o en las categorías. Un salto en el tráfico de exploración suele significar que te han destacado."
+  },
+  {
+   "q": "¿Qué diferencia hay entre referencia web y referencia de app?",
+   "a": "Referencia web significa que un enlace en una web llevó a la gente a tu página de producto. Referencia de app significa que lo hizo un enlace en una app, incluidas apps de Apple como Mensajes. En iPhone y iPad, los enlaces tocados en navegadores distintos de Safari cuentan como referencia de app."
+  },
+  {
+   "q": "¿Cuál es una buena proporción entre visitas a la página de producto e impresiones?",
+   "a": "Apple no publica ninguna, y varía mucho según la fuente y la categoría. Sigue tu propia proporción por tipo de fuente a lo largo del tiempo y observa cómo reacciona a los cambios de icono y capturas."
+  },
+  {
+   "q": "¿Por qué no aparecen las impresiones de mi app nueva?",
+   "a": "Las métricas del App Store aparecen cuando tu app tiene al menos cinco primeras descargas o pedidos anticipados. Además, los datos de analítica llegan algo más tarde que los de Ventas y tendencias."
+  }
+ ]
+}

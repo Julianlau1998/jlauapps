@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>インプレッションとプロダクトページ閲覧数の違い</title>
+<meta name="description" content="App Store Connectのインプレッションとプロダクトページの閲覧数の違い。それぞれ何を数えるか、ダウンロードまでのファネル、検索やブラウズなど流入元の意味を解説。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/impressions-vs-product-page-views/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/impressions-vs-product-page-views/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/impressionen-produktseitenaufrufe/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/impresiones-vs-visitas-pagina-producto/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/impressions-vues-page-produit-app-store/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/impressions-vs-product-page-views/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/impressions-vs-product-page-views/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="インプレッションとプロダクトページ閲覧数の違い">
+<meta property="og:description" content="App Store Connectのインプレッションとプロダクトページの閲覧数の違い。それぞれ何を数えるか、ダウンロードまでのファネル、検索やブラウズなど流入元の意味を解説。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/impressions-vs-product-page-views/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-impressions-vs-product-page-views.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6830901660">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "App Storeのインプレッションとプロダクトページの閲覧数：ファネルを解説", "description": "App Store Connectのインプレッションとプロダクトページの閲覧数の違い。それぞれ何を数えるか、ダウンロードまでのファネル、検索やブラウズなど流入元の意味を解説。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/ja/guides/impressions-vs-product-page-views/", "image": "https://jlauapps.com/assets/apps/connect-insights/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Connect Insights", "url": "https://jlauapps.com/ja/connect-insights/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "App Storeのインプレッションとプロダクトページの閲覧数：ファネルを解説", "item": "https://jlauapps.com/ja/guides/impressions-vs-product-page-views/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "インプレッションとプロダクトページの閲覧数の違いは？", "acceptedAnswer": {"@type": "Answer", "text": "インプレッションは、検索結果、一覧、プロダクトページで、アプリがApp Storeに1秒以上表示されたときに数えられます。プロダクトページの閲覧数は、誰かがプロダクトページを開いたときにだけ数えられます。プロダクトページの閲覧はインプレッションの一部です。"}}, {"@type": "Question", "name": "インプレッションにプロダクトページの閲覧は含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Appleはプロダクトページの閲覧もインプレッションとして数えるので、インプレッションは常にプロダクトページの閲覧数以上になります。"}}, {"@type": "Question", "name": "プロダクトページの閲覧数よりダウンロード数が多いのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "人はプロダクトページを開かずに、検索結果の「入手」ボタンから直接ダウンロードできるからです。主に検索で見つかるアプリなら、それが普通です。"}}, {"@type": "Question", "name": "ユニークインプレッションとは？", "acceptedAnswer": {"@type": "Answer", "text": "選んだ期間にアプリを目にしたデバイスの数で、各デバイスを1回として数えます。Appleはコンバージョン率の計算にユニークインプレッションを使います。"}}, {"@type": "Question", "name": "App Store ConnectのApp Storeのブラウズとは？", "acceptedAnswer": {"@type": "Answer", "text": "検索ではなく、App Storeを見て回っている間の閲覧とダウンロードです。たとえば「Today」「ゲーム」「App」タブ、ランキング、カテゴリなどです。ブラウズの流入が急増したら、特集された可能性が高いです。"}}, {"@type": "Question", "name": "WebリファラとAppリファラの違いは？", "acceptedAnswer": {"@type": "Answer", "text": "Webリファラは、Webサイトのリンクからプロダクトページに来たことを意味します。Appリファラは、メッセージなどのAppleのアプリを含め、アプリ内のリンクから来たことを意味します。iPhoneとiPadでは、Safari以外のブラウザでタップされたリンクはAppリファラとして数えられます。"}}, {"@type": "Question", "name": "インプレッションに対するプロダクトページの閲覧数の良い比率は？", "acceptedAnswer": {"@type": "Answer", "text": "Appleは公表しておらず、流入元やカテゴリによって大きく違います。流入元の種類ごとに自分の比率を時系列で追い、アイコンやスクリーンショットの変更にどう反応するかを見ましょう。"}}, {"@type": "Question", "name": "新しいアプリでインプレッションが表示されないのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "App Storeの指標は、アプリの初回ダウンロードか予約注文が5件以上になって初めて表示されます。アナリティクスのデータは、売上とトレンドより少し遅れて届きます。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f7cff">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/impressions-vs-product-page-views/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/impressionen-produktseitenaufrufe/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/impresiones-vs-visitas-pagina-producto/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/impressions-vues-page-produit-app-store/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/impressions-vs-product-page-views/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Connect Insightsのガイド</p>
+    <h1>App Storeのインプレッションとプロダクトページの閲覧数：ファネルを解説</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>インプレッションは、検索結果や「Today」「ゲーム」「App」タブなどで、アプリがApp Storeに1秒以上表示されるたびに数えられます。プロダクトページの閲覧数は、誰かがプロダクトページ全体を開いたときにだけ数えられます。プロダクトページの閲覧はインプレッションに含まれるため、常に小さい数字になります。また、人は検索結果で直接「入手」をタップするので、多くのダウンロードはプロダクトページをまったく経由しません。</p><p>このガイドでは、インプレッションからダウンロードまでのファネル、合計とユニークの違い、流入元の種類（検索、ブラウズ、Webリファラ、Appリファラ）の意味、そして各段階の間のギャップの読み方を説明します。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/connect-insights/icon.webp" alt="Connect Insights app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/connect-insights/">Connect Insights: Analytics</a><p>アプリ開発者のためのASOと売上</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">インプレッションとプロダクトページの閲覧数の概要</a></li><li><a href="#app-store">インプレッションからダウンロードまでのApp Storeのファネル</a></li><li><a href="#s3">合計とユニークの違い</a></li><li><a href="#s4">インプレッションの出どころ：流入元の種類</a></li><li><a href="#s5">ページの種類：どこでダウンロードされたか</a></li><li><a href="#s6">各段階の間のギャップの読み方</a></li><li><a href="#s7">数字が必ずしも合わない理由</a></li><li><a href="#s8">どの数字から改善すべき？</a></li><li><a href="#connect-insights">Connect Insightsでファネルを見る</a></li></ol></details>
+    <section id="s1"><h2>インプレッションとプロダクトページの閲覧数の概要</h2><div class="table-wrap"><table><thead><tr><th>指標</th><th>インプレッション</th><th>プロダクトページの閲覧数</th></tr></thead><tbody><tr><td>数えるもの</td><td>アプリが1秒以上表示された</td><td>プロダクトページが開かれた</td></tr><tr><td>場所</td><td>「Today」「ゲーム」「App」「検索」タブ、プロダクトページを含む</td><td>デフォルトまたはカスタムのプロダクトページ。ほかのアプリがStoreKitで開いた場合も</td></tr><tr><td>ユニーク版</td><td>インプレッション（ユニークデバイス）</td><td>プロダクトページの閲覧数（ユニークデバイス）</td></tr><tr><td>使われる計算</td><td>コンバージョン率（ダウンロード数 ÷ ユニークインプレッション）</td><td>プロダクトページのコンバージョン率</td></tr><tr><td>わかること</td><td>アプリがどれだけ目に触れているか</td><td>どれだけの人が詳しく見たいと思ったか</td></tr></tbody></table></div></section><section id="app-store"><h2>インプレッションからダウンロードまでのApp Storeのファネル</h2><p>近道のある3つのステップと考えましょう。誰かが一覧や検索結果でアプリを見る（インプレッション）。そのうち何人かがタップしてプロダクトページを開く（プロダクトページの閲覧）。そのうち何人かがダウンロードする。近道とは、検索結果ではアイコンのすぐ隣に「入手」ボタンがあるので、インプレッションの直後にダウンロードが起こりうることです。</p><p>架空の数字で1か月を見てみましょう。</p><pre><code>50,000  ユニークインプレッション
+ 6,000  プロダクトページのユニーク閲覧数   （インプレッションの12 %）
+ 2,500  総ダウンロード数
+        1,200 プロダクトページから
+        1,300 検索結果や一覧から直接
+
+コンバージョン率                  2,500 ÷ 50,000 = 5 %
+プロダクトページのコンバージョン率  1,200 ÷  6,000 = 20 %</code></pre><ul><li>タップされなかったインプレッションは、アイコン、名前、サブタイトル、評価、最初のスクリーンショットについて教えてくれます。人が見たのはそれだけだからです。</li><li>ダウンロードにつながらなかったプロダクトページの閲覧は、ページの残りの部分について教えてくれます。すべてのスクリーンショット、プレビュー動画、説明文、レビュー、価格です。</li><li>プロダクトページを経由しないダウンロードは普通のことで、検索で見つかるアプリでは過半数になることもよくあります。率については<a href="/ja/guides/app-store-conversion-rate/">App Storeのコンバージョン率</a>のガイドで詳しく説明しています。</li></ul></section><section id="s3"><h2>合計とユニークの違い</h2><p>App Store Connectは両方を表示します。インプレッションの合計は、アプリが表示されたすべての回数を数えるので、1人がアイコンの前を3回スクロールすれば3回です。ユニークインプレッションは、見ている期間の中で各デバイスを1回として数えます。プロダクトページの閲覧数も同じです。</p><p>コンバージョン率は常にユニークインプレッションで計算されます。ユニークの数字は表示している期間の中で重複が除かれるため、7日分の日ごとのユニーク値の合計は、たいてい1週間全体のユニーク値より大きくなります。ユニークの数字は、同じ長さの期間どうしでだけ比べましょう。</p><p>補足：App アナリティクスの数値は、iOS 8、macOS 10.14.1、tvOS 9、visionOS 1以降のデバイスから集計されます。watchOSは含まれず、App Storeの指標はアプリの初回ダウンロードか予約注文が5件以上になって初めて表示されます。</p></section><section id="s4"><h2>インプレッションの出どころ：流入元の種類</h2><p>App アナリティクスは、各閲覧とダウンロードを流入元の種類に割り当てます。流入元はダウンロードのタップ時に記録され、ユーザーが手動で再ダウンロードするたびにリセットされます。</p><div class="table-wrap"><table><thead><tr><th>流入元の種類</th><th>意味</th></tr></thead><tbody><tr><td>App Storeの検索</td><td>App Storeの検索でアプリが表示された、またはダウンロードされた</td></tr><tr><td>App Storeのブラウズ</td><td>「Today」「ゲーム」「App」タブなどを見ている間に表示された、またはダウンロードされた</td></tr><tr><td>Webリファラ</td><td>Webサイトのリンクからプロダクトページに来た。Safariでリダイレクトが続いた場合は最後のURLが記録される</td></tr><tr><td>Appリファラ</td><td>アプリ内のリンクからプロダクトページに来た。StoreKitで開くアプリや、メッセージなどのAppleのアプリも含むが、Safariは含まない</td></tr><tr><td>App Clip</td><td>App Clip内のリンクからプロダクトページに来た</td></tr><tr><td>機関による購入</td><td>Apple BusinessまたはApple School Manager経由でダウンロードされた</td></tr><tr><td>利用不可</td><td>流入元が不明。たとえば2017年4月15日より前のダウンロード、プロモーションコード、ギフトカード、デバイス管理</td></tr></tbody></table></div></section><a class="guide-feature" href="/ja/connect-insights/" style="--accent:#4f7cff"><span class="gf-phone"><picture><source srcset="/assets/apps/connect-insights/card-en-overview.webp" type="image/webp"><img src="/assets/apps/connect-insights/card-en-overview.jpg" alt="Connect Insights" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Connect Insightsならもっと簡単</b><small>アプリ開発者のためのASOと売上</small><em>詳しく見る →</em></span></a><section id="s5"><h2>ページの種類：どこでダウンロードされたか</h2><p>ページの種類のフィルタは、別の問いに答えます。どこから来たかではなく、どこでダウンロードをタップしたかです。</p><p class="callout note"><strong>ヒント</strong>iPhoneとiPadでは、ChromeなどSafari以外のブラウザでタップされたリンクは、WebリファラではなくAppリファラとして数えられます。MacではWebリファラです。</p><div class="table-wrap"><table><thead><tr><th>ページの種類</th><th>ダウンロードが起きた場所</th></tr></thead><tbody><tr><td>プロダクトページ</td><td>デフォルトまたはカスタムのプロダクトページ</td></tr><tr><td>ストアシート</td><td>ほかのアプリがStoreKitで表示したプロダクトページのシート</td></tr><tr><td>App内イベント</td><td>App内イベントのカード、またはその詳細ページ</td></tr><tr><td>Appページ</td><td>それ以外の場所。たとえば検索結果から直接</td></tr></tbody></table></div></section><section id="s6"><h2>各段階の間のギャップの読み方</h2><div class="table-wrap"><table><thead><tr><th>パターン</th><th>たいていの意味</th><th>試すこと</th></tr></thead><tbody><tr><td>インプレッションは多いが、プロダクトページの閲覧が少ない</td><td>見られているがタップされない。アイコン、名前、最初のスクリーンショットが検索に合っていない</td><td>よりわかりやすいアイコンと最初のスクリーンショット、より関連性の高いキーワード</td></tr><tr><td>プロダクトページの閲覧は多いが、ダウンロードが少ない</td><td>興味はあるが、ページに説得力がない</td><td>スクリーンショットの順番、キャプション、評価、価格、ローカライズした文言</td></tr><tr><td>プロダクトページの閲覧よりダウンロードが多い</td><td>ほとんどの人が検索結果で「入手」をタップしている</td><td>検索で見つかるアプリなら普通。最初のスクリーンショットがあなたのプロダクトページ</td></tr><tr><td>インプレッションが急増し、率が下がる</td><td>特集やランキングからのブラウズの流入</td><td>全体ではなく流入元の種類ごとに率を判断する</td></tr><tr><td>インプレッションがじわじわ減る</td><td>キーワード順位の低下か需要の減少</td><td>国ごとに順位と検索のインプレッションを確認</td></tr></tbody></table></div></section><section id="s7"><h2>数字が必ずしも合わない理由</h2><ul><li>ほかのアプリがStoreKitで開いたプロダクトページはプロダクトページの閲覧として数えられ、そこからのダウンロードはページの種類がストアシートになります。</li><li>上で説明したとおり、異なる期間のユニーク値は足し合わせられません。</li><li>アナリティクスのデータは売上とトレンドより遅れて届くので、直近の1〜2日分はまだ変わることがあります。</li><li>App アナリティクスのダウンロード数には再ダウンロードが含まれますが、売上とトレンドのユニット数には含まれません。画面ごとの違いは<a href="/ja/guides/app-store-connect-metrics/">App Store Connectの指標</a>のガイドで説明しています。</li><li>セッション数やアクティブデバイス数などの利用状況の指標には、デベロッパとの解析データの共有に同意した人だけが含まれます。インプレッション、プロダクトページの閲覧数、ダウンロード数にはこの制限はありません。</li></ul></section><section id="s8"><h2>どの数字から改善すべき？</h2><p>インプレッションが少ないなら、問題は見つけてもらえるかどうかです。順位が付いている検索が少なすぎるか、誰も入力しない検索でしか順位が付いていません。<a href="/ja/guides/aso-keywords/">App Storeのキーワード</a>で説明しているように、名前、サブタイトル、キーワード欄から始めましょう。</p><p>インプレッションは十分なのにタップやダウンロードが少ないなら、問題は見せ方です。アイコン、スクリーンショット、評価、価格です。ここでも評価を増やすことが役立ちます。<a href="/ja/guides/get-more-app-store-ratings/">App Storeの評価を増やす方法</a>をご覧ください。</p><p>どちらも問題なさそうなのにすぐ削除されるなら、ストアの掲載情報がアプリにできないことを約束しているのかもしれません。その場合の解決策は、アプリ自体の改善か、より正直な掲載情報です。</p></section><section id="connect-insights"><h2>Connect Insightsでファネルを見る</h2><p><a class="app-mention" href="/ja/connect-insights/">Connect Insights</a>は、インプレッション、プロダクトページの閲覧数、コンバージョン率、ダウンロードの流入元を、キーワード順位や検索経由のダウンロード数と並べて、iPhone、iPad、Mac、Apple Watchで表示します。順位が上がったことで実際にインプレッションとダウンロードが増えているかがわかります。App Storeの分析はConnect Insights Proの機能です。アプリはあなた自身のApp Store Connect APIキーを使い、キーはデバイスのキーチェーンに保存されます。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/connect-insights/icon.webp" alt="Connect Insights app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/connect-insights/">Connect Insights: Analytics</a></h2>
+        <p>アプリの検索順位、次にやるべきこととその効果、ダウンロード数、収益、リアルタイムのサブスクリプションを確認。ASOはAPIキーなしで使えます。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/connect-insights/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>インプレッションとプロダクトページの閲覧数の違いは？</summary><p>インプレッションは、検索結果、一覧、プロダクトページで、アプリがApp Storeに1秒以上表示されたときに数えられます。プロダクトページの閲覧数は、誰かがプロダクトページを開いたときにだけ数えられます。プロダクトページの閲覧はインプレッションの一部です。</p></details><details><summary>インプレッションにプロダクトページの閲覧は含まれますか？</summary><p>はい。Appleはプロダクトページの閲覧もインプレッションとして数えるので、インプレッションは常にプロダクトページの閲覧数以上になります。</p></details><details><summary>プロダクトページの閲覧数よりダウンロード数が多いのはなぜ？</summary><p>人はプロダクトページを開かずに、検索結果の「入手」ボタンから直接ダウンロードできるからです。主に検索で見つかるアプリなら、それが普通です。</p></details><details><summary>ユニークインプレッションとは？</summary><p>選んだ期間にアプリを目にしたデバイスの数で、各デバイスを1回として数えます。Appleはコンバージョン率の計算にユニークインプレッションを使います。</p></details><details><summary>App Store ConnectのApp Storeのブラウズとは？</summary><p>検索ではなく、App Storeを見て回っている間の閲覧とダウンロードです。たとえば「Today」「ゲーム」「App」タブ、ランキング、カテゴリなどです。ブラウズの流入が急増したら、特集された可能性が高いです。</p></details><details><summary>WebリファラとAppリファラの違いは？</summary><p>Webリファラは、Webサイトのリンクからプロダクトページに来たことを意味します。Appリファラは、メッセージなどのAppleのアプリを含め、アプリ内のリンクから来たことを意味します。iPhoneとiPadでは、Safari以外のブラウザでタップされたリンクはAppリファラとして数えられます。</p></details><details><summary>インプレッションに対するプロダクトページの閲覧数の良い比率は？</summary><p>Appleは公表しておらず、流入元やカテゴリによって大きく違います。流入元の種類ごとに自分の比率を時系列で追い、アイコンやスクリーンショットの変更にどう反応するかを見ましょう。</p></details><details><summary>新しいアプリでインプレッションが表示されないのはなぜ？</summary><p>App Storeの指標は、アプリの初回ダウンロードか予約注文が5件以上になって初めて表示されます。アナリティクスのデータは、売上とトレンドより少し遅れて届きます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Connect Insights">
+    <img src="/assets/apps/connect-insights/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/connect-insights/">Connect Insights</a>
+    <p>アプリ開発者のためのASOと売上</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/app-store-conversion-rate/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>App Storeのコンバージョン率：計算方法と上げ方</h3>
+  <p>App Store Connectのコンバージョン率の意味、Appleの計算方法、どのくらいなら良いのか、そして一歩ずつ改善する方法を解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/app-store-connect-metrics/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>App Store Connectの指標を解説：ユニット数、収益、コンバージョン率</h3>
+  <p>App Store Connectのインプレッション、プロダクトページの閲覧数、コンバージョン率、ユニット数、再ダウンロード、売上、収益の意味と、数字が食い違う理由を解説。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/aso-keywords/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>App Storeのキーワード（ASO）：アプリ名、サブタイトル、キーワード欄</h3>
+  <p>App Storeの100文字のキーワード欄の仕組み、アプリ名とサブタイトルに入れるASOキーワードの選び方、変更の検証と順位の追跡方法を解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/reply-to-app-store-reviews/" style="--accent:#4f7cff">
+  <span class="genre"><img src="/assets/apps/connect-insights/icon.webp" alt="" width="22" height="22" loading="lazy">Connect Insights</span>
+  <h3>App Storeのレビューに返信する方法（例文付き）</h3>
+  <p>App Store Connectでレビューに返信する方法。適切なトーン、避けたいこと、バグ報告、機能の要望、怒ったレビューへの返信例文を紹介します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6830901660" rel="noopener">
+  <img src="/assets/apps/connect-insights/icon.webp" alt="" width="40" height="40"><span><b>Connect Insights</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

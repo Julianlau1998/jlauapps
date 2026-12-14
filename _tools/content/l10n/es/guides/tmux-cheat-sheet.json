@@ -1,0 +1,398 @@
+{
+ "source": "tmux-cheat-sheet",
+ "app": "serverline",
+ "slug": "chuleta-tmux",
+ "title": "Chuleta de tmux: comandos, atajos y configuración",
+ "description": "Chuleta de tmux con todos los comandos y atajos importantes: sesiones, ventanas, paneles, modo copia, historial y un ~/.tmux.conf pequeño. Tablas para copiar.",
+ "h1": "Chuleta de tmux: sesiones, ventanas, paneles y atajos",
+ "intro": "tmux mantiene en marcha las sesiones de terminal en el servidor cuando te desconectas. Abre una con tmux new -s work, sal de ella con Ctrl-b y después d, lista las sesiones con tmux ls y vuelve con tmux attach -t work. Todos los atajos empiezan con el prefijo Ctrl-b: pulsa Ctrl y b a la vez, suelta y después pulsa la tecla.\n\nEsta chuleta recoge los comandos y atajos predeterminados que de verdad se usan, agrupados por sesiones, ventanas, paneles y modo copia, seguidos de un ~/.tmux.conf corto y del motivo por el que tmux importa tanto cuando trabajas por SSH desde el móvil. Todos los atajos son los predeterminados de tmux, así que funcionan en cualquier servidor sin configurar nada.",
+ "sections": [
+  {
+   "h2": "Para empezar: los cinco comandos que necesitas primero",
+   "paragraphs": [
+    "Si solo te quedas con una cosa: ejecuta los trabajos largos dentro de tmux, desengánchate con Ctrl-b d y vuelve a engancharte más tarde. El trabajo sigue en marcha aunque se corte tu conexión SSH."
+   ],
+   "code": "tmux new -s work          # nueva sesión llamada work\n# ... lanza algo largo y pulsa Ctrl-b d para desengancharte\ntmux ls                   # lista las sesiones\ntmux attach -t work       # vuelve a engancharte\ntmux new -A -s work       # se engancha si existe y, si no, la crea",
+   "list": [
+    "Instálalo con sudo apt install tmux (Debian, Ubuntu, Raspberry Pi OS), sudo dnf install tmux (Fedora, RHEL) o brew install tmux (macOS).",
+    "tmux -V muestra la versión instalada. Los atajos de esta página son los predeterminados de tmux en todas las versiones actuales."
+   ]
+  },
+  {
+   "h2": "Comandos de sesión (en el shell)",
+   "paragraphs": [
+    "Una sesión es un conjunto de ventanas que vive en el servidor. Estos comandos se ejecutan en el shell normal, fuera o dentro de tmux. Las formas cortas entre paréntesis también funcionan."
+   ],
+   "table": {
+    "head": [
+     "Comando",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "`tmux`",
+      "Abre una sesión nueva sin nombre"
+     ],
+     [
+      "`tmux new -s name`",
+      "Abre una sesión nueva llamada name (`new-session`)"
+     ],
+     [
+      "`tmux new -A -s name`",
+      "Se engancha a name si existe y, si no, la crea"
+     ],
+     [
+      "`tmux ls`",
+      "Lista las sesiones (`list-sessions`)"
+     ],
+     [
+      "`tmux attach -t name`",
+      "Se engancha a la sesión name (`a -t name`)"
+     ],
+     [
+      "`tmux attach -d -t name`",
+      "Se engancha y desengancha a todos los demás clientes (arregla una ventana demasiado pequeña)"
+     ],
+     [
+      "`tmux rename-session -t old new`",
+      "Renombra una sesión"
+     ],
+     [
+      "`tmux kill-session -t name`",
+      "Cierra una sesión y todo lo que se ejecuta en ella"
+     ],
+     [
+      "`tmux kill-server`",
+      "Cierra todas las sesiones"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Atajos de sesión (dentro de tmux)",
+   "table": {
+    "head": [
+     "Teclas",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "`Ctrl-b d`",
+      "Desengancharse de la sesión (sigue en marcha)"
+     ],
+     [
+      "`Ctrl-b s`",
+      "Elegir una sesión de una lista"
+     ],
+     [
+      "`Ctrl-b $`",
+      "Renombrar la sesión actual"
+     ],
+     [
+      "`Ctrl-b (` / `Ctrl-b )`",
+      "Sesión anterior / siguiente"
+     ],
+     [
+      "`Ctrl-b L`",
+      "Volver a la última sesión"
+     ],
+     [
+      "`Ctrl-b D`",
+      "Elegir otro cliente para desengancharlo"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Atajos de ventana",
+   "paragraphs": [
+    "Las ventanas son como pestañas: cada una ocupa toda la pantalla, y la barra de estado de abajo las lista con su número y su nombre."
+   ],
+   "table": {
+    "head": [
+     "Teclas",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "`Ctrl-b c`",
+      "Crear una ventana nueva"
+     ],
+     [
+      "`Ctrl-b ,`",
+      "Renombrar la ventana actual"
+     ],
+     [
+      "`Ctrl-b n` / `Ctrl-b p`",
+      "Ventana siguiente / anterior"
+     ],
+     [
+      "`Ctrl-b 0` a `Ctrl-b 9`",
+      "Ir a la ventana por número"
+     ],
+     [
+      "`Ctrl-b l`",
+      "Última ventana usada"
+     ],
+     [
+      "`Ctrl-b w`",
+      "Elegir una ventana en un árbol con todas las sesiones y ventanas"
+     ],
+     [
+      "`Ctrl-b f`",
+      "Buscar una ventana por texto"
+     ],
+     [
+      "`Ctrl-b &`",
+      "Cerrar la ventana actual (pregunta antes)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Atajos de panel: dividir, moverse, redimensionar, ampliar",
+   "paragraphs": [
+    "Los paneles dividen una ventana en varios terminales. Los nombres confunden: % pone dos paneles uno al lado del otro (con un separador vertical), \" los pone uno encima del otro."
+   ],
+   "table": {
+    "head": [
+     "Teclas",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "`Ctrl-b %`",
+      "Dividir en izquierda y derecha"
+     ],
+     [
+      "`Ctrl-b \"`",
+      "Dividir en arriba y abajo"
+     ],
+     [
+      "`Ctrl-b` y una flecha",
+      "Ir al panel en esa dirección"
+     ],
+     [
+      "`Ctrl-b o`",
+      "Ir al siguiente panel"
+     ],
+     [
+      "`Ctrl-b ;`",
+      "Ir al panel activo anterior"
+     ],
+     [
+      "`Ctrl-b q`",
+      "Mostrar los números de los paneles (pulsa un número para saltar)"
+     ],
+     [
+      "`Ctrl-b z`",
+      "Ampliar el panel a toda la ventana y volver"
+     ],
+     [
+      "`Ctrl-b Ctrl-flecha`",
+      "Redimensionar el panel una celda"
+     ],
+     [
+      "`Ctrl-b Alt-flecha`",
+      "Redimensionar el panel cinco celdas"
+     ],
+     [
+      "`Ctrl-b {` / `Ctrl-b }`",
+      "Intercambiar con el panel anterior / siguiente"
+     ],
+     [
+      "`Ctrl-b Espacio`",
+      "Recorrer las distribuciones predefinidas"
+     ],
+     [
+      "`Ctrl-b !`",
+      "Mover el panel a su propia ventana"
+     ],
+     [
+      "`Ctrl-b x`",
+      "Cerrar el panel (pregunta antes)"
+     ]
+    ]
+   },
+   "code": "# lo mismo como comandos, p. ej. con Ctrl-b :\nsplit-window -h            # izquierda/derecha, como %\nsplit-window -v            # arriba/abajo, como \"\nresize-pane -D 10          # 10 líneas hacia abajo (-U -L -R)\nselect-layout tiled        # even-horizontal, even-vertical, main-vertical\nsetw synchronize-panes on  # escribir en todos los paneles a la vez"
+  },
+  {
+   "h2": "Modo copia e historial",
+   "paragraphs": [
+    "Dentro de tmux, el desplazamiento propio de tu terminal no ve el historial. Entra en el modo copia para desplazarte hacia atrás, buscar y copiar. Que se usen las teclas de vi o de emacs depende de la opción mode-keys: por defecto es emacs, salvo que tu variable VISUAL o EDITOR contenga vi."
+   ],
+   "table": {
+    "head": [
+     "Acción",
+     "Modo vi",
+     "Modo emacs"
+    ],
+    "rows": [
+     [
+      "Entrar en modo copia",
+      "`Ctrl-b [`",
+      "`Ctrl-b [`"
+     ],
+     [
+      "Entrar y subir una página",
+      "`Ctrl-b PgUp`",
+      "`Ctrl-b PgUp`"
+     ],
+     [
+      "Moverse",
+      "flechas, `h j k l`, `Ctrl-u` / `Ctrl-d`",
+      "flechas, `PgUp` / `PgDn`"
+     ],
+     [
+      "Buscar hacia abajo / arriba",
+      "`/` / `?`",
+      "`Ctrl-s` / `Ctrl-r`"
+     ],
+     [
+      "Siguiente coincidencia",
+      "`n`",
+      "`n`"
+     ],
+     [
+      "Empezar selección",
+      "`Space`",
+      "`Ctrl-Space`"
+     ],
+     [
+      "Copiar selección",
+      "`Enter`",
+      "`Alt-w`"
+     ],
+     [
+      "Salir del modo copia",
+      "`q`",
+      "`q` o `Esc`"
+     ],
+     [
+      "Pegar lo último copiado",
+      "`Ctrl-b ]`",
+      "`Ctrl-b ]`"
+     ]
+    ]
+   },
+   "code": "# guarda en un archivo las últimas 3000 líneas del panel actual\ntmux capture-pane -p -S -3000 > ~/pane.txt",
+   "list": [
+    "Con el ratón activado (ver la configuración de abajo) te desplazas con la rueda del ratón o el trackpad y seleccionas texto arrastrando.",
+    "tmux guarda 2000 líneas por panel por defecto. history-limit lo amplía, pero solo para los paneles creados después del cambio."
+   ]
+  },
+  {
+   "h2": "Otros atajos útiles",
+   "table": {
+    "head": [
+     "Teclas",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "`Ctrl-b ?`",
+      "Listar todos los atajos"
+     ],
+     [
+      "`Ctrl-b :`",
+      "Línea de comandos para cualquier comando de tmux"
+     ],
+     [
+      "`Ctrl-b t`",
+      "Mostrar un reloj grande"
+     ],
+     [
+      "`Ctrl-b Ctrl-b`",
+      "Enviar Ctrl-b al programa de dentro (o a un tmux anidado)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Un ~/.tmux.conf pequeño",
+   "paragraphs": [
+    "tmux funciona perfectamente sin archivo de configuración. Estas líneas cambian lo que la mayoría modifica primero. tmux lee ~/.tmux.conf al arrancar; desde tmux 3.2 también vale ~/.config/tmux/tmux.conf."
+   ],
+   "code": "# Prefijo Ctrl-a en lugar de Ctrl-b\nunbind C-b\nset -g prefix C-a\nbind C-a send-prefix\n\n# Ratón: desplazar, seleccionar, redimensionar paneles, hacer clic en ventanas\nset -g mouse on\n\n# Más historial (por defecto 2000)\nset -g history-limit 50000\n\n# Numerar ventanas y paneles desde 1 y cerrar huecos\nset -g base-index 1\nsetw -g pane-base-index 1\nset -g renumber-windows on\n\n# Sin retraso tras Esc (ayuda en vim)\nset -sg escape-time 10\n\n# Divisiones que conservan la carpeta actual\nbind | split-window -h -c \"#{pane_current_path}\"\nbind - split-window -v -c \"#{pane_current_path}\"\n\n# Recargar este archivo con prefijo r\nbind r source-file ~/.tmux.conf \\; display \"Configuración recargada\"",
+   "list": [
+    "Aplica los cambios sin reiniciar: tmux source-file ~/.tmux.conf, o prefijo r con el atajo de arriba.",
+    "Con el nuevo prefijo, todos los atajos de esta página pasan a ser Ctrl-a en lugar de Ctrl-b.",
+    "Elige Ctrl-a solo si no lo usas en el shell, donde normalmente salta al principio de la línea. Pulsar Ctrl-a dos veces lo envía igualmente gracias a send-prefix."
+   ]
+  },
+  {
+   "h2": "Por qué tmux importa cuando usas SSH desde el móvil",
+   "paragraphs": [
+    "En un ordenador, una sesión SSH sobrevive mientras el portátil esté abierto. En un iPhone no: iOS suspende las apps en segundo plano, así que cambiar a otra app, bloquear la pantalla o pasar de la wifi a los datos móviles corta la conexión. Sin tmux, el shell y todo lo que se ejecutaba en él desaparecen, incluido un apt upgrade o una migración de base de datos a medias.",
+    "Con tmux el trabajo se ejecuta en el servidor, no en tu app. Vuelves a conectarte, ejecutas tmux attach (o tmux new -A -s main, que nunca falla) y estás de nuevo en la misma pantalla con toda la salida. Por eso todas las guías de [SSH desde el iPhone](guide:ssh-on-iphone) lo recomiendan.",
+    "Consejo: en el teclado del iPhone, envía el prefijo con la tecla Ctrl de la barra de teclas de tu app y después b. Un teclado físico funciona exactamente igual que en un ordenador.",
+    "Serverline tiene una barra de teclas con Esc, Ctrl, Tab y flechas, y se reconecta automáticamente cuando iOS corta la conexión. Con Serverline Pro reanuda tu sesión de tmux por sí sola y muestra los comandos largos de tmux como Actividad en directo en la pantalla bloqueada, con una notificación y el código de salida cuando terminan."
+   ]
+  },
+  {
+   "h2": "Errores habituales de tmux",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Significado y solución"
+    ],
+    "rows": [
+     [
+      "`no server running on /tmp/tmux-1000/default`",
+      "Todavía no existe ninguna sesión. Abre una con `tmux new -s name`."
+     ],
+     [
+      "`can't find session: name`",
+      "Errata o la sesión se cerró. Compruébalo con `tmux ls`."
+     ],
+     [
+      "`sessions should be nested with care, unset $TMUX to force`",
+      "Ya estás dentro de tmux. Usa `Ctrl-b s` para cambiar en lugar de abrir tmux otra vez."
+     ],
+     [
+      "La ventana es demasiado pequeña o está llena de puntos",
+      "Hay otro cliente más pequeño enganchado. Usa `tmux attach -d -t name`."
+     ],
+     [
+      "`command not found: tmux`",
+      "No está instalado. Instálalo con tu gestor de paquetes."
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cuáles son los comandos de tmux más importantes?",
+   "a": "tmux new -s nombre para empezar, Ctrl-b d para desengancharte, tmux ls para listar, tmux attach -t nombre para volver y tmux kill-session -t nombre para cerrar una sesión. Dentro de tmux, Ctrl-b c abre una ventana y Ctrl-b % o Ctrl-b \" divide en paneles."
+  },
+  {
+   "q": "¿Cuál es la tecla de prefijo de tmux?",
+   "a": "Ctrl-b por defecto. Pulsa Ctrl y b a la vez, suelta las dos y después pulsa la tecla del atajo. Puedes cambiarla en ~/.tmux.conf, por ejemplo a Ctrl-a."
+  },
+  {
+   "q": "¿Cómo me desplazo hacia arriba en tmux?",
+   "a": "Pulsa Ctrl-b [ o Ctrl-b PgUp para entrar en el modo copia y usa las flechas o PgUp. Pulsa q para salir. Con set -g mouse on también puedes desplazarte con la rueda del ratón o el trackpad."
+  },
+  {
+   "q": "¿Cómo divido la pantalla en tmux?",
+   "a": "Ctrl-b % divide en izquierda y derecha, Ctrl-b \" en arriba y abajo. Muévete entre paneles con Ctrl-b y una flecha, y amplía un panel con Ctrl-b z."
+  },
+  {
+   "q": "¿Una sesión de tmux sobrevive a un corte de la conexión SSH?",
+   "a": "Sí. La sesión se ejecuta en el servidor, así que los programas siguen en marcha tras una desconexión. Vuelve a conectarte y ejecuta tmux attach para continuar. Solo la cierran un reinicio del servidor o tmux kill-server."
+  },
+  {
+   "q": "¿Cómo renombro una sesión o una ventana de tmux?",
+   "a": "Ctrl-b $ renombra la sesión y Ctrl-b , la ventana. Desde el shell: tmux rename-session -t antiguo nuevo."
+  },
+  {
+   "q": "¿Cómo cierro todas las sesiones de tmux?",
+   "a": "tmux kill-server cierra todas las sesiones y los programas que se ejecutan en ellas. Para cerrar solo una, usa tmux kill-session -t nombre."
+  },
+  {
+   "q": "¿Qué diferencia hay entre tmux y screen?",
+   "a": "Los dos mantienen vivas las sesiones tras una desconexión. tmux tiene paneles, barra de estado y un lenguaje de comandos más coherente, y hoy es la opción más habitual. screen usa Ctrl-a como prefijo y aún viene preinstalado en algunos sistemas antiguos."
+  }
+ ]
+}

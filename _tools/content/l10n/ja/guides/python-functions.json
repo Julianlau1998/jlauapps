@@ -1,0 +1,282 @@
+{
+ "source": "python-functions",
+ "app": "python-editor",
+ "slug": "python-functions",
+ "title": "Pythonの関数を解説：def、return、引数、lambda",
+ "description": "Pythonの関数を例付きで解説。def、引数、return、デフォルト値、*argsと**kwargs、スコープ、docstring、lambda、練習問題まで紹介します。",
+ "h1": "Pythonの関数を解説：def、return、引数、lambda",
+ "intro": "Pythonの関数は、何度でも実行できる名前付きのコードのまとまりです。def、名前、かっこに入れた引数、コロンで定義し、その下にインデントした本体を書いて、returnで結果を返します：def area(w, h): return w * h。area(4, 3)と呼び出すと12になります。\n\nこのガイドでは、Pythonの関数について知っておきたいことをすべて説明します。引数（パラメーターと実引数）、returnとprintの違い、デフォルト値、キーワード引数、*argsと**kwargs、ローカル変数とグローバル変数、docstringと型ヒント、lambda、再帰です。最後に解答付きの練習問題が6つあります。どの例もPython 3で動きます。",
+ "sections": [
+  {
+   "h2": "関数を定義して呼び出す",
+   "paragraphs": [
+    "defで関数を作っても、その時点では何も実行されません。中のコードが動くのは、名前にかっこを付けて関数を呼び出したときだけです。何度でも、そのたびに違う値で呼び出せます。"
+   ],
+   "code": "def greet(name):\n    print(f\"Hello, {name}!\")\n\ngreet(\"Ada\")      # Hello, Ada!\ngreet(\"Linus\")    # Hello, Linus!"
+  },
+  {
+   "h2": "パラメーター、引数などの用語",
+   "table": {
+    "head": [
+     "用語",
+     "意味",
+     "def area(width, height): ... の場合"
+    ],
+    "rows": [
+     [
+      "パラメーター（仮引数）",
+      "定義の中の名前",
+      "`width`, `height`"
+     ],
+     [
+      "引数（実引数）",
+      "呼び出すときに渡す値",
+      "`area(4, 3.5)`の4と3.5"
+     ],
+     [
+      "戻り値",
+      "関数が返すもの",
+      "`width * height`"
+     ],
+     [
+      "本体",
+      "defの下のインデントされた行",
+      "returnの行"
+     ],
+     [
+      "呼び出し",
+      "関数を実行すること",
+      "`area(4, 3.5)`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "return：結果を返す",
+   "paragraphs": [
+    "returnは関数を終了し、呼び出し元に値を渡します。呼び出し元はそれを保存したり計算に使ったりできます。returnのない関数はNoneを返します。複数の値を返すにはカンマで区切ります。Pythonはそれをタプルにまとめ、複数の名前に分けて受け取れます。"
+   ],
+   "code": "def area(width, height):\n    return width * height\n\nroom = area(4, 3.5)\nprint(room)                 # 14.0\nprint(area(2, 2) + 1)       # 5\n\ndef no_return():\n    x = 1\n\nprint(no_return())          # None\n\ndef min_max(numbers):\n    return min(numbers), max(numbers)   # a tuple\n\nlow, high = min_max([7, 2, 9])\nprint(low, high)            # 2 9"
+  },
+  {
+   "h2": "returnとprint、どちらを使う？",
+   "paragraphs": [
+    "初心者が最も混乱しやすいポイントです。print()は値を画面に表示するだけです。returnは値を返すので、プログラムのほかの部分で使えます。基本的に、何かを計算する関数はreturnで返し、表示はプログラムのメインの部分だけで行いましょう。"
+   ],
+   "code": "def double_print(x):\n    print(x * 2)\n\ndef double_return(x):\n    return x * 2\n\na = double_print(5)     # shows 10, but a is None\nb = double_return(5)    # shows nothing, b is 10\nprint(a, b)             # None 10"
+  },
+  {
+   "h2": "デフォルト値とキーワード引数",
+   "paragraphs": [
+    "=の付いたパラメーターにはデフォルト値があり、省略できるようになります。呼び出すときは、引数を位置で渡すことも名前で渡すこともできます。デフォルト値のあるパラメーターは、デフォルト値のないものより後ろに置く必要があります。"
+   ],
+   "code": "def make_tea(kind, sugar=0, milk=False):\n    extra = \" with milk\" if milk else \"\"\n    return f\"{kind} tea, {sugar} sugar{extra}\"\n\nprint(make_tea(\"green\"))                  # defaults\nprint(make_tea(\"black\", 2))               # positional\nprint(make_tea(\"black\", milk=True))       # keyword argument\nprint(make_tea(sugar=1, kind=\"mint\"))     # order does not matter"
+  },
+  {
+   "h2": "ミュータブルなデフォルト値の落とし穴",
+   "paragraphs": [
+    "デフォルト値は、呼び出しのたびではなく、Pythonがdefの行を読んだときに一度だけ作られます。そのため、デフォルト値にリストや辞書を使うと、呼び出しの間で共有されてしまいます。デフォルト値にはNoneを使い、リストは関数の中で作りましょう。"
+   ],
+   "code": "def add_item_bad(item, basket=[]):       # the list is created ONCE\n    basket.append(item)\n    return basket\n\nprint(add_item_bad(\"apple\"))   # ['apple']\nprint(add_item_bad(\"pear\"))    # ['apple', 'pear']  surprise!\n\ndef add_item(item, basket=None):         # the fix\n    if basket is None:\n        basket = []\n    basket.append(item)\n    return basket\n\nprint(add_item(\"apple\"))       # ['apple']\nprint(add_item(\"pear\"))        # ['pear']"
+  },
+  {
+   "h2": "*argsと**kwargs",
+   "paragraphs": [
+    "*argsは任意の数の追加の位置引数をタプルにまとめ、**kwargsは追加のキーワード引数を辞書にまとめます。argsやkwargsという名前は慣習にすぎず、働きをしているのはアスタリスクです。呼び出すときの*と**は逆の働きをし、リストや辞書を引数に展開します。"
+   ],
+   "code": "def total(*numbers):\n    \"\"\"Any number of positional arguments arrive as a tuple.\"\"\"\n    return sum(numbers)\n\nprint(total(1, 2))            # 3\nprint(total(4, 5, 6, 7))      # 22\n\ndef profile(name, **details):\n    \"\"\"Extra keyword arguments arrive as a dict.\"\"\"\n    print(name)\n    for key, value in details.items():\n        print(f\"  {key}: {value}\")\n\nprofile(\"Ada\", born=1815, job=\"mathematician\")\n\nvalues = [1, 2, 3]\nprint(total(*values))         # unpack a list into arguments: 6\noptions = {\"born\": 1906, \"job\": \"computer scientist\"}\nprofile(\"Grace\", **options)   # unpack a dict",
+   "table": {
+    "head": [
+     "種類",
+     "定義",
+     "呼び出し",
+     "受け取り方"
+    ],
+    "rows": [
+     [
+      "位置引数",
+      "`def f(a, b)`",
+      "`f(1, 2)`",
+      "位置で"
+     ],
+     [
+      "キーワード引数",
+      "`def f(a, b)`",
+      "`f(b=2, a=1)`",
+      "名前で"
+     ],
+     [
+      "デフォルト値",
+      "`def f(a, b=0)`",
+      "`f(1)`",
+      "渡さなければbは0"
+     ],
+     [
+      "*args",
+      "`def f(*args)`",
+      "`f(1, 2, 3)`",
+      "タプル (1, 2, 3)"
+     ],
+     [
+      "**kwargs",
+      "`def f(**kwargs)`",
+      "`f(x=1, y=2)`",
+      "辞書 {\"x\": 1, \"y\": 2}"
+     ],
+     [
+      "キーワード専用引数",
+      "`def f(a, *, sep=\",\")`",
+      "`f(1, sep=\";\")`",
+      "名前の指定が必須"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "スコープ：ローカル変数とグローバル変数",
+   "paragraphs": [
+    "関数の中で作った変数はローカル変数で、関数の実行中だけ存在します。関数はグローバル変数を読めますが、同じ名前に代入すると新しいローカル変数ができます。globalを使うとグローバル変数を変更でき、nonlocalは外側の関数の変数に対して同じことをします。たいていの場合、globalを使うより、値を引数で渡して結果を返すほうがすっきりします。"
+   ],
+   "code": "count = 0                 # global variable\n\ndef show():\n    print(count)          # reading a global works\n\ndef increase_wrong():\n    count = 10            # creates a NEW local variable\n    return count\n\ndef increase():\n    global count          # now count refers to the global one\n    count += 1\n\nshow()                    # 0\nincrease_wrong()\nshow()                    # still 0\nincrease()\nshow()                    # 1\n\ndef counter():\n    n = 0\n    def step():\n        nonlocal n        # n from the enclosing function\n        n += 1\n        return n\n    return step\n\ntick = counter()\nprint(tick(), tick())     # 1 2"
+  },
+  {
+   "h2": "docstringと型ヒント",
+   "paragraphs": [
+    "docstringは、defの行のすぐ後に三重引用符で書く文字列です。関数が何をするかを説明し、help()で表示されます。weight_kg: floatや-> floatのような型ヒントは、どの型を想定しているかを示します。Pythonは型ヒントを強制しませんが、エディタやツールが活用します。"
+   ],
+   "code": "def bmi(weight_kg: float, height_m: float) -> float:\n    \"\"\"Return the body mass index, rounded to one decimal.\n\n    weight_kg: body weight in kilograms\n    height_m: height in metres\n    \"\"\"\n    return round(weight_kg / height_m ** 2, 1)\n\nprint(bmi(70, 1.75))      # 22.9\nprint(bmi.__doc__.splitlines()[0])\nhelp(bmi)                 # shows the signature and docstring"
+  },
+  {
+   "h2": "lambda：小さな無名関数",
+   "paragraphs": [
+    "lambda 引数: 式 と書くと、名前もreturnもない小さな関数を1行で作れます。最も役立つのは、sorted()、min()、max()のkeyとして使う場面です。lambdaに名前を付けるくらいなら、普通のdefで書いたほうがたいていわかりやすくなります。"
+   ],
+   "code": "square = lambda x: x * x\nprint(square(5))                          # 25\n\nwords = [\"banana\", \"kiwi\", \"apple\"]\nprint(sorted(words, key=len))             # by length\nprint(sorted(words, key=lambda w: w[-1])) # by last letter\n\nstudents = [(\"Ada\", 2.0), (\"Bob\", 1.3), (\"Cy\", 2.7)]\nprint(min(students, key=lambda s: s[1]))  # best grade: ('Bob', 1.3)\n\nnumbers = [1, 2, 3, 4, 5]\nprint(list(map(lambda n: n * 10, numbers)))\nprint(list(filter(lambda n: n % 2 == 0, numbers)))",
+   "table": {
+    "head": [
+     "組み込み関数",
+     "関数を受け取る？",
+     "例"
+    ],
+    "rows": [
+     [
+      "`sorted(lst, key=f)`",
+      "はい、keyとして",
+      "`sorted(words, key=len)`"
+     ],
+     [
+      "keyを指定した`min()`、`max()`",
+      "はい、keyとして",
+      "`max(people, key=lambda p: p[\"age\"])`"
+     ],
+     [
+      "`map(f, lst)`",
+      "はい",
+      "`list(map(str.upper, words))`"
+     ],
+     [
+      "`filter(f, lst)`",
+      "はい",
+      "`list(filter(str.isdigit, items))`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "再帰：自分自身を呼び出す関数",
+   "paragraphs": [
+    "再帰関数は、問題を小さくした自分自身を呼び出すことで問題を解きます。呼び出しを止めるベースケースが必ず必要です。ベースケースがないと、Pythonは約1000段でRecursionErrorを出して止まります。この上限はsys.getrecursionlimit()で確認できます。"
+   ],
+   "code": "def factorial(n):\n    if n <= 1:            # base case: stops the recursion\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(5))       # 120"
+  },
+  {
+   "h2": "main()とif __name__ == \"__main__\"",
+   "paragraphs": [
+    "大きなプログラムでは、メインの流れをmain()関数にまとめます。このifの行は、ファイルを直接実行したときだけmain()を動かします。別のファイルからインポートされた場合は、関数が定義されるだけです。これで、プログラム全体を動かさずに関数を再利用できます。[Pythonの電卓](guide:python-calculator)でもこのパターンを使っています。"
+   ],
+   "code": "def main():\n    name = input(\"Your name: \")\n    print(f\"Hi {name}!\")\n\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+   "h2": "練習問題1：偶数かどうか",
+   "paragraphs": [
+    "TrueまたはFalseを返すis_even(n)を書きましょう。"
+   ],
+   "code": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(4), is_even(7))   # True False"
+  },
+  {
+   "h2": "練習問題2：摂氏から華氏へ",
+   "paragraphs": [
+    "変換する関数を書き、ループの中で呼び出しましょう。"
+   ],
+   "code": "def celsius_to_fahrenheit(c):\n    return c * 9 / 5 + 32\n\nfor c in (0, 20, 37, 100):\n    print(c, \"->\", celsius_to_fahrenheit(c))"
+  },
+  {
+   "h2": "練習問題3：空のリストの平均",
+   "paragraphs": [
+    "リストの平均を返し、リストが空ならZeroDivisionErrorで止まるのではなくNoneを返しましょう。"
+   ],
+   "code": "def average(numbers):\n    if not numbers:\n        return None\n    return sum(numbers) / len(numbers)\n\nprint(average([2, 3, 1, 4]))    # 2.5\nprint(average([]))              # None"
+  },
+  {
+   "h2": "練習問題4：母音を数える",
+   "paragraphs": [
+    "テキストに含まれる母音a、e、i、o、uを、大文字と小文字を区別せずに数えましょう。"
+   ],
+   "code": "def count_vowels(text):\n    return sum(1 for ch in text.lower() if ch in \"aeiou\")\n\nprint(count_vowels(\"Programming in Python\"))   # 5"
+  },
+  {
+   "h2": "練習問題5：素数の判定",
+   "paragraphs": [
+    "is_prime(n)を書きましょう。ループの中から早めにreturnすれば、約数が見つかった時点で関数が終わります。"
+   ],
+   "code": "def is_prime(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            return False\n    return True\n\nprint([n for n in range(30) if is_prime(n)])"
+  },
+  {
+   "h2": "練習問題6：デフォルト値付きで点数から成績を出す",
+   "paragraphs": [
+    "点数をアルファベットの成績に変換します。max_pointsのデフォルト値は100なので、grade(95)とgrade(30, 40)のどちらも動きます。"
+   ],
+   "code": "def grade(points, max_points=100):\n    percent = points / max_points * 100\n    if percent >= 90:\n        return \"A\"\n    if percent >= 75:\n        return \"B\"\n    if percent >= 50:\n        return \"C\"\n    return \"F\"\n\nprint(grade(95), grade(30, 40), grade(20))   # A B F"
+  },
+  {
+   "h2": "iPhoneやiPadで関数を練習する",
+   "paragraphs": [
+    "PyletはiPhoneとiPadでPython 3を実行でき、オフラインでも使えます。キーボードの上のバーにはdef、if、forなどの部品があり、コロンの後は自動でインデントされるので、タッチ画面で関数の本体を書くときにとても便利です。そのほかの文法をざっと見るなら[Pythonチートシート](guide:python-cheat-sheet)を、関数の中のループについては[Pythonのforループとリスト](guide:python-loops-and-lists)をご覧ください。呼び出しが失敗したときは、[Pythonのエラーメッセージを解説](guide:python-errors-explained)でTypeErrorやNameErrorなどを説明しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pythonで関数を定義するには？",
+   "a": "def、名前、かっこに入れたパラメーター、コロンを書き、その下にインデントした本体を書きます：def greet(name):の次の行に、インデントしてprint(\"Hi\", name)。greet(\"Ada\")で呼び出します。"
+  },
+  {
+   "q": "パラメーターと引数の違いは何ですか？",
+   "a": "パラメーターは、def area(width, height)のwidthのような、関数定義の中の名前です。引数は、area(4, 3)の4のような、呼び出すときに実際に渡す値です。"
+  },
+  {
+   "q": "Pythonのreturnは何をしますか？",
+   "a": "returnは関数を終了し、result = area(4, 3)のように呼び出し元に値を返します。returnがなければ、関数はNoneを返します。"
+  },
+  {
+   "q": "*argsと**kwargsとは何ですか？",
+   "a": "*argsは追加の位置引数をタプルに、**kwargsは追加のキーワード引数を辞書にまとめます。print()のように、関数が任意の数の引数を受け取れるようになります。"
+  },
+  {
+   "q": "関数がNoneを返すのはなぜですか？",
+   "a": "return文がない、returnに到達しない（たとえば偽になるifの中にある）、またはreturnの代わりにprint()を使った、のいずれかです。printは値を表示しますが、返しはしません。"
+  },
+  {
+   "q": "Pythonのlambda関数とは何ですか？",
+   "a": "lambda x: x * 2のように1行で書く小さな無名関数です。主に、sorted(words, key=lambda w: w[-1])のようにsorted()、min()、max()のkeyとして使います。"
+  },
+  {
+   "q": "Pythonの関数は複数の値を返せますか？",
+   "a": "はい。return a, bはタプルを返すので、low, high = min_max(numbers)のように分けて受け取れます。"
+  },
+  {
+   "q": "関数の中でグローバル変数を変更するには？",
+   "a": "代入する前に、関数の中でglobal 名前と宣言します。ただし、たいていは値を引数として渡し、新しい値を返すほうがすっきりします。"
+  }
+ ]
+}

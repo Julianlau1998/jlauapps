@@ -1,0 +1,233 @@
+{
+ "source": "python-calculator",
+ "app": "python-editor",
+ "slug": "python-calculator",
+ "title": "Pythonで電卓を作る：コード付きで手順を解説",
+ "description": "Pythonで電卓を作るコードを初心者向けに解説。input、演算子、エラー処理、ループ、関数から、式の計算、tkinterのウィンドウまで。全コード付き。",
+ "h1": "Pythonで電卓を作る：全コード付きで一歩ずつ",
+ "intro": "Pythonのシンプルな電卓は、float(input())で2つの数を読み込み、演算子を尋ね、if/elifで+、-、*、/のどれを使うかを選びます。try/exceptを加えて文字の入力やゼロ除算でも止まらないようにし、whileループで囲めば、30行ほどで動く電卓の完成です。\n\nこのガイドでは、8つのステップで電卓を作ります。各ステップで新しい考え方を1つずつ加え、どのステップも単独で動きます。ステップ6はコンソール版の完成形、ステップ7は(2 + 3) * 4のような式全体をeval()を使わずに安全に計算し、ステップ8ではボタン付きのウィンドウにします。",
+ "sections": [
+  {
+   "h2": "全体の流れ：8つのステップ",
+   "table": {
+    "head": [
+     "ステップ",
+     "新しい考え方",
+     "できること"
+    ],
+    "rows": [
+     [
+      "1",
+      "`input()` and `float()`",
+      "2つの数を足す"
+     ],
+     [
+      "2",
+      "`if`/`elif`/`else`",
+      "四則演算"
+     ],
+     [
+      "3",
+      "`try`/`except`",
+      "文字やゼロ除算でも止まらない"
+     ],
+     [
+      "4",
+      "`while`ループ",
+      "何度でも計算できる"
+     ],
+     [
+      "5",
+      "関数と辞書",
+      "短く、拡張しやすい"
+     ],
+     [
+      "6",
+      "完成したプログラム",
+      "履歴、べき乗、見やすい出力"
+     ],
+     [
+      "7",
+      "`eval()`の代わりに`ast`",
+      "(2 + 3) * 4のような式全体"
+     ],
+     [
+      "8",
+      "`tkinter`",
+      "ボタン付きのウィンドウ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ステップ1：2つの数を読み込んで足す",
+   "paragraphs": [
+    "input()は常にテキストを返すので、\"2\" + \"3\"は\"23\"になってしまいます。そこでfloat()で先にテキストを数値に変換します。intではなくfloatを使えば、2.5のような数も扱えます。"
+   ],
+   "code": "a = float(input(\"First number: \"))\nb = float(input(\"Second number: \"))\nprint(\"Sum:\", a + b)"
+  },
+  {
+   "h2": "ステップ2：ifとelifで演算子を選ぶ",
+   "paragraphs": [
+    "今度は演算子も入力してもらいます。if/elif/elseで正しい計算を選び、elseで想定外の入力を受け止めます。"
+   ],
+   "code": "a = float(input(\"First number: \"))\nop = input(\"Operator (+, -, *, /): \").strip()\nb = float(input(\"Second number: \"))\n\nif op == \"+\":\n    result = a + b\nelif op == \"-\":\n    result = a - b\nelif op == \"*\":\n    result = a * b\nelif op == \"/\":\n    result = a / b\nelse:\n    result = None\n    print(\"Unknown operator:\", op)\n\nif result is not None:\n    print(f\"{a} {op} {b} = {result}\")",
+   "table": {
+    "head": [
+     "記号",
+     "演算",
+     "例",
+     "結果"
+    ],
+    "rows": [
+     [
+      "`+`",
+      "足し算",
+      "`7 + 2`",
+      "9"
+     ],
+     [
+      "`-`",
+      "引き算",
+      "`7 - 2`",
+      "5"
+     ],
+     [
+      "`*`",
+      "掛け算",
+      "`7 * 2`",
+      "14"
+     ],
+     [
+      "`/`",
+      "割り算",
+      "`7 / 2`",
+      "3.5"
+     ],
+     [
+      "`//`",
+      "整数の割り算（切り捨て）",
+      "`7 // 2`",
+      "3"
+     ],
+     [
+      "`%`",
+      "余り",
+      "`7 % 2`",
+      "1"
+     ],
+     [
+      "`**`",
+      "べき乗",
+      "`7 ** 2`",
+      "49"
+     ],
+     [
+      "`** 0.5`",
+      "平方根",
+      "`16 ** 0.5`",
+      "4.0"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ステップ3：間違った入力とゼロ除算に対処する",
+   "paragraphs": [
+    "文字を入力するとfloat()がValueErrorを出し、ゼロで割るとZeroDivisionErrorが出ます。try/exceptで両方を受け止めます。read_number()は数値が入力されるまで聞き直し、小数点としてのカンマも受け付けます。これらのエラーの意味は[Pythonのエラーメッセージを解説](guide:python-errors-explained)で説明しています。"
+   ],
+   "code": "def read_number(prompt):\n    while True:\n        text = input(prompt).replace(\",\", \".\").strip()\n        try:\n            return float(text)\n        except ValueError:\n            print(\"That is not a number, please try again.\")\n\na = read_number(\"First number: \")\nb = read_number(\"Second number: \")\ntry:\n    print(\"Result:\", a / b)\nexcept ZeroDivisionError:\n    print(\"You cannot divide by zero.\")"
+  },
+  {
+   "h2": "ステップ4：ループで何度でも計算する",
+   "paragraphs": [
+    "while Trueループを使うと、qが入力されるまで電卓が動き続けます。ここでは12 * 4のように計算を1行で入力し、split()で3つの部分に分けます。"
+   ],
+   "code": "while True:\n    line = input(\"Calculation like 12 * 4 (q to quit): \").strip()\n    if line.lower() == \"q\":\n        break\n    parts = line.replace(\",\", \".\").split()\n    if len(parts) != 3:\n        print(\"Please type number, operator, number with spaces.\")\n        continue\n    a, op, b = parts\n    try:\n        a, b = float(a), float(b)\n        if op == \"+\":\n            print(a + b)\n        elif op == \"-\":\n            print(a - b)\n        elif op == \"*\":\n            print(a * b)\n        elif op == \"/\":\n            print(a / b)\n        else:\n            print(\"Unknown operator:\", op)\n    except ValueError:\n        print(\"Those are not numbers.\")\n    except ZeroDivisionError:\n        print(\"You cannot divide by zero.\")\nprint(\"Bye!\")"
+  },
+  {
+   "h2": "ステップ5：関数と演算子の辞書",
+   "paragraphs": [
+    "operatorモジュールには、各算術演算が関数として用意されています。辞書で記号とその関数を対応させれば、新しい演算を追加するにはelifを増やすのではなく1行足すだけで済みます。defとreturnについては[Pythonの関数を解説](guide:python-functions)を参照してください。"
+   ],
+   "code": "import operator\n\nOPERATIONS = {\n    \"+\": operator.add,\n    \"-\": operator.sub,\n    \"*\": operator.mul,\n    \"/\": operator.truediv,\n    \"**\": operator.pow,\n    \"%\": operator.mod,\n}\n\ndef calculate(a, op, b):\n    if op not in OPERATIONS:\n        raise ValueError(f\"unknown operator {op!r}\")\n    return OPERATIONS[op](a, b)\n\nprint(calculate(7, \"*\", 6))     # 42\nprint(calculate(2, \"**\", 10))   # 1024\nprint(calculate(17, \"%\", 5))    # 2"
+  },
+  {
+   "h2": "ステップ6：電卓プログラムの完成形",
+   "paragraphs": [
+    "このバージョンはすべてを組み合わせたものです。入力チェック、**と%を含む6つの演算子、hで表示できる履歴、そして4.0ではなく4と表示するすっきりした出力。if __name__ == \"__main__\"は、ファイルを直接実行したときだけmain()を動かし、インポートしたときには動かしません。"
+   ],
+   "list": [
+    "x.is_integer()で、4.0を4と表示するかどうかを判断します。",
+    "round(x, 10)で、0.1 + 0.2 = 0.30000000000000004のような浮動小数点の誤差を隠します。",
+    "Pythonでは負の数を0.5乗すると複素数になるので、プログラムでそれをチェックしています。"
+   ],
+   "code": "import operator\n\nOPERATIONS = {\n    \"+\": operator.add,\n    \"-\": operator.sub,\n    \"*\": operator.mul,\n    \"/\": operator.truediv,\n    \"**\": operator.pow,\n    \"%\": operator.mod,\n}\n\ndef read_number(prompt):\n    \"\"\"Ask until the user types a valid number. Accepts 2,5 and 2.5.\"\"\"\n    while True:\n        text = input(prompt).replace(\",\", \".\").strip()\n        try:\n            return float(text)\n        except ValueError:\n            print(\"Please enter a number, for example 12 or 2.5.\")\n\ndef read_operator():\n    while True:\n        op = input(\"Operator (+ - * / ** %): \").strip()\n        if op in OPERATIONS:\n            return op\n        print(\"Unknown operator.\")\n\ndef format_number(x):\n    \"\"\"Show 4.0 as 4, and round away float noise like 0.30000000000000004.\"\"\"\n    return str(int(x)) if x.is_integer() else str(round(x, 10))\n\ndef main():\n    history = []\n    print(\"Calculator. Press Enter to start a calculation.\")\n    while True:\n        command = input(\"\\nEnter = calculate, h = history, q = quit: \").strip().lower()\n        if command == \"q\":\n            break\n        if command == \"h\":\n            print(\"\\n\".join(history) or \"No calculations yet.\")\n            continue\n\n        a = read_number(\"First number: \")\n        op = read_operator()\n        b = read_number(\"Second number: \")\n\n        try:\n            result = OPERATIONS[op](a, b)\n        except ZeroDivisionError:\n            print(\"You cannot divide by zero.\")\n            continue\n        except OverflowError:\n            print(\"The result is too large.\")\n            continue\n        if isinstance(result, complex):\n            print(\"There is no real result, e.g. a root of a negative number.\")\n            continue\n\n        line = f\"{format_number(a)} {op} {format_number(b)} = {format_number(result)}\"\n        history.append(line)\n        print(line)\n    print(\"Bye!\")\n\nif __name__ == \"__main__\":\n    main()"
+  },
+  {
+   "h2": "ステップ7：eval()を使わずに式全体を計算する",
+   "paragraphs": [
+    "多くのチュートリアルでは、2 + 3 * 4のような計算にeval(input())を使っています。これはやめましょう。eval()は、ファイルを削除するコードも含め、ユーザーが入力したPythonコードを何でも実行してしまいます。代わりにastモジュールでテキストを木構造に解析し、下の関数では数値、6つの演算子、かっこだけを許可します。演算子の優先順位とかっこは、Pythonとまったく同じように働きます。"
+   ],
+   "list": [
+    "ast.parse(..., mode=\"eval\")は、\"2 + 3 * 4\"をBinOpノードとConstantノードの木に変換します。",
+    "walk()は木を葉の側から計算し、名前や関数呼び出しなどそれ以外のものにはValueErrorを出します。",
+    "指数の上限があるので、9 ** 9 ** 9のような入力でプログラムが固まりません。"
+   ],
+   "code": "import ast\nimport operator\n\nOPS = {\n    ast.Add: operator.add, ast.Sub: operator.sub,\n    ast.Mult: operator.mul, ast.Div: operator.truediv,\n    ast.Pow: operator.pow, ast.Mod: operator.mod,\n    ast.USub: operator.neg, ast.UAdd: operator.pos,\n}\n\ndef evaluate(expression):\n    \"\"\"Calculate an expression like (2 + 3) * 4 without eval().\"\"\"\n    def walk(node):\n        if isinstance(node, ast.Expression):\n            return walk(node.body)\n        if isinstance(node, ast.Constant) and type(node.value) in (int, float):\n            return node.value\n        if isinstance(node, ast.BinOp) and type(node.op) in OPS:\n            left, right = walk(node.left), walk(node.right)\n            if isinstance(node.op, ast.Pow) and abs(right) > 100:\n                raise ValueError(\"exponent too large\")\n            return OPS[type(node.op)](left, right)\n        if isinstance(node, ast.UnaryOp) and type(node.op) in OPS:\n            return OPS[type(node.op)](walk(node.operand))\n        raise ValueError(\"only numbers, + - * / ** % and brackets are allowed\")\n    return walk(ast.parse(expression.replace(\",\", \".\"), mode=\"eval\"))\n\nprint(evaluate(\"2 + 3 * 4\"))     # 14\nprint(evaluate(\"(2 + 3) * 4\"))   # 20\nprint(evaluate(\"-2 ** 2\"))       # -4, the same as in Python\nprint(evaluate(\"10 / 4\"))        # 2.5\n\nwhile True:\n    line = input(\"Expression (empty to stop): \")\n    if not line.strip():\n        break\n    try:\n        print(\"=\", evaluate(line))\n    except ZeroDivisionError:\n        print(\"You cannot divide by zero.\")\n    except (ValueError, SyntaxError):\n        print(\"I cannot calculate that.\")"
+  },
+  {
+   "h2": "ステップ8：tkinterで電卓のウィンドウを作る",
+   "paragraphs": [
+    "tkinterは、WindowsとmacOS向けの標準のPythonインストーラーに含まれています（DebianやUbuntuではpython3-tkをインストールします）。同じファイルの先頭にステップ7のevaluate()関数を置き、その下にこのコードを書きます。各ボタンは自分の文字を表示欄に追加し、=で計算、Cでクリアします。",
+    "注意：tkinterはデスクトップのウィンドウを開くので、このステップはパソコンのPython向けです。ステップ1から7はコンソールだけで動きます。"
+   ],
+   "code": "import tkinter as tk\n\n# evaluate() from the previous section goes above this line\n\ndef press(key):\n    if key == \"C\":\n        display.set(\"\")\n    elif key == \"=\":\n        try:\n            display.set(str(evaluate(display.get())))\n        except (ValueError, SyntaxError, ZeroDivisionError, OverflowError):\n            display.set(\"Error\")\n    else:\n        display.set(display.get() + key)\n\nroot = tk.Tk()\nroot.title(\"Calculator\")\ndisplay = tk.StringVar()\nentry = tk.Entry(root, textvariable=display, font=(\"Arial\", 22), justify=\"right\")\nentry.grid(row=0, column=0, columnspan=4, sticky=\"nsew\")\n\nkeys = [\"7\", \"8\", \"9\", \"/\",\n        \"4\", \"5\", \"6\", \"*\",\n        \"1\", \"2\", \"3\", \"-\",\n        \"0\", \".\", \"=\", \"+\"]\nfor i, key in enumerate(keys):\n    button = tk.Button(root, text=key, font=(\"Arial\", 18), width=4,\n                       command=lambda k=key: press(k))\n    button.grid(row=1 + i // 4, column=i % 4)\n\nclear = tk.Button(root, text=\"C\", font=(\"Arial\", 18), command=lambda: press(\"C\"))\nclear.grid(row=5, column=0, columnspan=4, sticky=\"nsew\")\nroot.mainloop()"
+  },
+  {
+   "h2": "電卓を発展させるアイデア",
+   "list": [
+    "math.sqrt()で平方根を加え、負の数をチェックする。",
+    "open(\"history.txt\", \"a\")で履歴をテキストファイルに保存する。",
+    "単位換算モードを加える：kmとマイル、摂氏と華氏。",
+    "直前の結果をansとして保存し、次の計算で使えるようにする。"
+   ]
+  },
+  {
+   "h2": "iPhoneやiPadで作る",
+   "paragraphs": [
+    "ステップ1から7は、PyletがあればiPhoneやiPadで動きます。input()はターミナルのようなコンソールで数値を尋ね、オフラインでも使えます。間違いがあれば、エラーに行番号とヒントが表示されます。ほかの小さなプログラムを作るなら、[初心者向けのPythonゲーム](guide:python-games-for-beginners)や[Python初心者向けプロジェクト](guide:python-projects-for-beginners)を試してみましょう。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pythonで簡単な電卓を作るには？",
+   "a": "float(input())で2つの数を読み込み、input()で演算子を読み込んで、if/elifで足し算、引き算、掛け算、割り算のどれを計算するかを選びます。間違った入力にはtry/exceptを、繰り返しにはwhileループを加えます。上のステップ4が、約25行の完成したバージョンです。"
+  },
+  {
+   "q": "関数を使ってPythonで電卓を作るには？",
+   "a": "数値を読み込む関数、計算する関数、ループを持つmain()関数を書きます。\"+\"をoperator.addなどに対応させる辞書を使えば、計算の関数を短く保てます。ステップ6に全コードがあります。"
+  },
+  {
+   "q": "Pythonの電卓にeval()を使ってもいいですか？",
+   "a": "いいえ。eval()は計算だけでなく、ユーザーが入力したPythonコードを何でも実行します。数値、演算子、かっこだけを受け付ける、ステップ7のastベースのevaluate()を使いましょう。"
+  },
+  {
+   "q": "ゼロ除算で電卓が止まらないようにするには？",
+   "a": "割り算をtryブロックに入れ、ZeroDivisionErrorを受け止めます：except ZeroDivisionError: print(\"You cannot divide by zero.\")。"
+  },
+  {
+   "q": "電卓で0.30000000000000004と表示されるのはなぜですか？",
+   "a": "浮動小数点数は2進数で保存されるため、0.1 + 0.2はちょうど0.3にはなりません。round(x, 10)で丸めるか、f\"{x:.2f}\"で書式を整えましょう。お金の計算には、正確に計算できるdecimalモジュールが向いています。"
+  },
+  {
+   "q": "Pythonでボタン付きの電卓を作るには？",
+   "a": "tkinterを使います。表示用のStringVar、それを表示するEntry、そして文字を追加するか計算するcommandを持つキーごとのButtonを用意します。ステップ8に全コードがあります。"
+  },
+  {
+   "q": "Pythonで平方根を計算するには？",
+   "a": "import mathのあとにmath.sqrt(16)を使うか、16 ** 0.5と書きます。math.sqrt()は負の数に対してValueErrorを出します。"
+  }
+ ]
+}

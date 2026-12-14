@@ -1,0 +1,204 @@
+{
+ "source": "ssh-broken-pipe",
+ "app": "serverline",
+ "slug": "ssh-broken-pipe",
+ "title": "SSHのBroken pipeを直す方法",
+ "description": "「client_loop: send disconnect: Broken pipe」やSSHのタイムアウトの対処法。ServerAliveInterval、NAT、スリープ、tmux、moshを解説します。",
+ "h1": "SSHの「Broken pipe」とタイムアウトを解決する方法",
+ "intro": "「client_loop: send disconnect: Broken pipe」は、SSHクライアントがすでに切れている接続にデータを送ろうとしたという意味です。たいていはセッションが放置されている間に、途中のルーター、NATゲートウェイ、ファイアウォールが黙って接続を切ったか、ネットワークが変わった（別のWi-Fi、ノートパソコンのスリープ、VPNの再接続）のが原因です。放置による切断にはキープアライブが効きます。~/.ssh/configに ServerAliveInterval 60 を追加すると、sshが60秒ごとに小さなメッセージを送り、接続が放置状態に見えなくなります。\n\nIPアドレスが変わったり、デバイスがスリープしたりした場合は、キープアライブでも接続は守れません。その場合は長い作業をtmuxの中で実行して再アタッチできるようにするか、moshを使います。このガイドでは、切断メッセージの違い、クライアント側とサーバ側の設定、シェルの自動ログアウト、iPhoneとiPadでの事情を説明します。",
+ "sections": [
+  {
+   "h2": "SSHの切断メッセージの意味",
+   "paragraphs": [
+    "OpenSSHのバージョンや状況によって、表示されるメッセージは異なります。メッセージごとに原因が違うので、まず正確な文面を読んでください。そもそも接続できない場合は別の問題です。[SSHのConnection refusedとConnection timed out](guide:ssh-connection-refused)を参照してください。"
+   ],
+   "table": {
+    "head": [
+     "メッセージ",
+     "意味",
+     "よくある原因"
+    ],
+    "rows": [
+     [
+      "`client_loop: send disconnect: Broken pipe`",
+      "sshが書き込もうとしたとき、TCP接続はすでになくなっていた",
+      "NATやファイアウォールによる放置接続の切断、ネットワークの変更、スリープ"
+     ],
+     [
+      "`packet_write_wait: Connection to ... port 22: Broken pipe`",
+      "上と同じ。古いOpenSSHで表示される",
+      "上と同じ"
+     ],
+     [
+      "`Timeout, server ... not responding.`",
+      "ServerAliveIntervalが設定されていて、サーバがServerAliveCountMax回応答しなかった",
+      "ネットワークの切断、サーバのフリーズや過負荷"
+     ],
+     [
+      "`Connection reset by ... port 22`",
+      "相手側または途中の機器が接続を能動的にリセットした",
+      "ファイアウォール、サーバの再起動、sshdの強制終了"
+     ],
+     [
+      "`Connection to ... closed by remote host.`",
+      "サーバがセッションを閉じた",
+      "sshdの再起動、ClientAliveのタイムアウト、サーバのシャットダウン"
+     ],
+     [
+      "`timed out waiting for input: auto-logout`",
+      "しばらく操作がなかったためシェルがログアウトさせた",
+      "サーバで`TMOUT`が設定されている"
+     ],
+     [
+      "`ssh: connect to host ... Connection timed out`",
+      "最初から接続できていない",
+      "ファイアウォール、IPやポートの誤り、sshdに届かない"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "放置したSSH接続が切れる理由",
+   "paragraphs": [
+    "何もしていないSSHセッションは、パケットをまったく送りません。家庭用ルーター、携帯キャリア、社内ファイアウォール、クラウドのNATゲートウェイは開いている接続の表を持っていて、しばらく静かな接続はそこから消します。たとえばAWSのNATゲートウェイは350秒、Azureのロードバランサーはデフォルトで4分で放置接続を切ります。どちらの端もそれに気づきません。次に入力したとき、sshはもう存在しない接続に書き込み、Broken pipeになります。",
+    "デフォルトで有効なTCPKeepAliveは、ここでは役に立ちません。OSがTCPのキープアライブを送るのは約2時間の無通信のあとで、たいていのNATの表はそのずっと前にあなたを忘れています。"
+   ],
+   "list": [
+    "NATやファイアウォールの内側で放置したセッション：ServerAliveIntervalで解決します。",
+    "ノートパソコンのスリープ、Wi-Fiの切り替え、モバイル通信の切り替え、VPNの再接続：IPアドレスが変わるので、どんな設定でもTCP接続は維持できません。tmuxかmoshを使いましょう。",
+    "サーバ側の放置制限（TMOUT、ChannelTimeout）：サーバ側で解決します。",
+    "サーバの再起動、sshdの再起動、メモリ不足による強制終了：サーバのログを確認します。"
+   ]
+  },
+  {
+   "h2": "対策1：~/.ssh/configでServerAliveIntervalを設定する",
+   "paragraphs": [
+    "Broken pipeのほとんどはこの設定で解決します。ServerAliveInterval 60 にすると、サーバから60秒間何も受け取らなかったとき、sshが暗号化されたチャネルでリクエストを送ります。この通信でNATの表の項目が保たれます。サーバが応答しなくなると、sshはServerAliveCountMax回（デフォルト3回）応答がなかった時点であきらめるので、切れた接続はいつまでも固まらず、約3分で検出されます。",
+    "ServerAliveIntervalのデフォルトは0で、オフという意味です。15〜60秒の値なら、ほぼどのネットワークでも使えます。すべてのサーバに適用するには、Host * の下に書きます。Hostブロックがどう照合されるかは、[~/.ssh/configファイル](guide:ssh-config-file)のガイドで説明しています。"
+   ],
+   "code": "# 手元のパソコンの ~/.ssh/config\nHost *\n    ServerAliveInterval 60\n    ServerAliveCountMax 3\n\n# 1回の接続だけに使う場合\nssh -o ServerAliveInterval=60 deploy@203.0.113.10"
+  },
+  {
+   "h2": "対策2：サーバでClientAliveIntervalを設定する",
+   "paragraphs": [
+    "サーバ側からもClientAliveIntervalで同じことができます。チームなどですべてのクライアントを変更できない場合に役立ち、クライアントが消えたセッションをsshdが片付けられるようにもなります。デフォルトは0（オフ）、ClientAliveCountMaxは3です。ClientAliveCountMaxを0にすると切断はまったく行われず、サーバはキープアライブを送るだけになります。",
+    "メモ：sshdをリロードしても既存のセッションは終わらず、新しい値は新しい接続から適用されます。新しいログインが成功するまで、今のセッションは開いたままにしておきましょう。"
+   ],
+   "code": "# サーバの /etc/ssh/sshd_config.d/keepalive.conf\nClientAliveInterval 60\nClientAliveCountMax 3\n\n# 設定を確認してからリロード\nsudo sshd -t\nsudo systemctl reload ssh     # Debian, Ubuntu\nsudo systemctl reload sshd    # Fedora, RHELなど多くのディストリビューション"
+  },
+  {
+   "h2": "意図的にログアウトさせるサーバの設定",
+   "paragraphs": [
+    "毎回まったく同じ放置時間で切断されるなら、サーバが意図的にそうしています。セキュリティを強化したサーバでは、/etc/profile.d/ でシェル変数TMOUTを設定していることが多く、readonlyになっている場合もあります。するとbashは、その秒数だけ入力がないとセッションを終了します。新しいOpenSSHには、sshd_configのChannelTimeoutとUnusedConnectionTimeoutもあり、使われていないセッションを閉じます。どちらもデフォルトではオフです。",
+    "TMOUTが管理者によってコンプライアンス上の理由で設定されている場合は、外す前に確認してください。TMOUTはキーボード入力だけを数えるので、キープアライブではリセットされません。"
+   ],
+   "code": "# シェルの自動ログアウト？（bashは \"timed out waiting for input: auto-logout\" と表示）\necho $TMOUT\ngrep -rn TMOUT /etc/profile /etc/profile.d/ /etc/bash.bashrc ~/.bashrc 2>/dev/null\n\n# 実際のsshd設定にあるタイムアウト\nsudo sshd -T | grep -iE 'clientalive|channeltimeout|unusedconnectiontimeout'"
+  },
+  {
+   "h2": "モバイル通信、スリープ、VPN：tmuxかmoshを使う",
+   "paragraphs": [
+    "SSH接続は、2つのIPアドレスの間のTCP接続です。ノートパソコンが1時間スリープしたり、スマートフォンがWi-Fiからモバイル通信に切り替わったりすると、その接続は完全に失われ、キープアライブではどうにもなりません。守れるのは、サーバで動いている作業のほうです。",
+    "時間のかかる作業はtmuxの中で始めましょう。接続が切れてもプログラムはサーバで動き続け、tmux attachで同じ画面に戻れます。ショートカットは[tmuxチートシート](guide:tmux-cheat-sheet)に、tmuxとscreen、nohup、systemd-runの比較は[ログアウト後もコマンドを実行し続ける方法](guide:run-command-after-logout)にまとめています。",
+    "moshは、不安定なネットワーク向けの、通常のSSHの代わりになるツールです。SSHでログインしたあとUDPに切り替え、IPの変更やスリープを乗り越え、入力した文字をすぐに表示します。サーバにmoshをインストールし、ファイアウォールでUDPポート60000〜61000を開ける必要があり、ポートフォワーディングには対応していません。"
+   ],
+   "code": "tmux new -s work        # 名前付きセッションを開始し、その中でコマンドを実行\n# 接続が切れる……\nssh deploy@203.0.113.10\ntmux attach -t work     # 中断したところにそのまま戻る\n\n# mosh：ネットワークをまたいで使える。mosh-serverとUDP 60000-61000の開放が必要\nsudo apt install mosh   # サーバ側で\nmosh deploy@203.0.113.10"
+  },
+  {
+   "h2": "どの設定をどこに書くか",
+   "table": {
+    "head": [
+     "設定",
+     "場所",
+     "デフォルト",
+     "おすすめ"
+    ],
+    "rows": [
+     [
+      "`ServerAliveInterval`",
+      "クライアント、`~/.ssh/config`",
+      "`0`（オフ）",
+      "`60`（非常に厳しいネットワークでは`15`〜`30`）"
+     ],
+     [
+      "`ServerAliveCountMax`",
+      "クライアント",
+      "`3`",
+      "`3`"
+     ],
+     [
+      "`ClientAliveInterval`",
+      "サーバ、`sshd_config`",
+      "`0`（オフ）",
+      "`60`"
+     ],
+     [
+      "`ClientAliveCountMax`",
+      "サーバ",
+      "`3`",
+      "`3`、切断しないなら`0`"
+     ],
+     [
+      "`TCPKeepAlive`",
+      "クライアントとサーバ",
+      "`yes`",
+      "オンのままでよいが、上の設定の代わりにはならない"
+     ],
+     [
+      "`TMOUT`",
+      "サーバのシェル",
+      "未設定",
+      "ポリシーで必要な場合だけ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneとiPadでのSSHの切断",
+   "paragraphs": [
+    "iOSでいちばん多い原因はネットワークではありません。iOSはほかのアプリに切り替えた少しあとにアプリを停止するため、アプリがバックグラウンドにある間にSSH接続が切れます。アプリの実行自体が許されないので、キープアライブの設定では防げません。",
+    "Serverline: SSHクライアント&SFTPは、戻ってきたときに自動で再接続し、tmuxを使えば実行中のコマンドの途中でも、中断したところからそのまま再開できます（tmux再開はServerline Proの機能です）。それがない場合はノートパソコンと同じルールです。1分以上かかる作業はtmuxの中で始めましょう。そのほかのヒントは[iPhoneでSSHを使う](guide:ssh-on-iphone)ガイドにあります。"
+   ]
+  },
+  {
+   "h2": "それでも切れる場合：切断をデバッグする",
+   "paragraphs": [
+    "クライアントのデバッグ出力をファイルに書き出して切断の時刻をメモし、同じ時刻のサーバのログを見ます。サーバに何も記録がなければ、接続はネットワークの途中で切れています。Timeoutやセッション終了が記録されていれば、サーバが終了させており、ログの行に理由が書かれています。"
+   ],
+   "code": "# クライアント側：切断までのタイムスタンプと詳細\nssh -v -E ~/ssh-debug.log deploy@203.0.113.10\n\n# サーバ側：sshdがセッションを閉じた理由\nsudo journalctl -u ssh --since \"1 hour ago\"     # Debian, Ubuntu\nsudo journalctl -u sshd --since \"1 hour ago\"    # Fedora, RHEL"
+  }
+ ],
+ "faq": [
+  {
+   "q": "「client_loop: send disconnect: Broken pipe」はどういう意味ですか？",
+   "a": "SSHクライアントがデータを送ろうとしたものの、サーバへのTCP接続はすでに閉じられていた、という意味です。たいていはルーターやファイアウォールが放置された接続を切ったか、ネットワークが変わったことが原因です。~/.ssh/configに ServerAliveInterval 60 を追加すると、放置中も接続が保たれます。"
+  },
+  {
+   "q": "SSHがタイムアウトしないようにするには？",
+   "a": "手元のパソコンの ~/.ssh/config で、Host * の下に ServerAliveInterval 60 を設定します。サーバ側でもsshd_configに ClientAliveInterval 60 を追加できます。それでも決まった放置時間でログアウトされる場合は、サーバのTMOUT変数を確認してください。"
+  },
+  {
+   "q": "ServerAliveIntervalはいくつに設定すればいいですか？",
+   "a": "たいていのネットワークでは60秒で十分です。それでも切れる場合は30か15を試してください。値を小さくすると通信量はわずかに増えますが、切れた接続を早く検出できます（間隔×ServerAliveCountMax）。"
+  },
+  {
+   "q": "SSHセッションが切断されずに固まるのはなぜですか？",
+   "a": "ServerAliveIntervalがないと、sshは接続が切れたことに気づけず、いつまでも待ち続けます。ServerAliveInterval 60 とデフォルトのServerAliveCountMax 3なら、約3分であきらめます。固まったセッションをすぐに終わらせるには、Enterを押してから ~.（チルダ、ピリオド）と入力します。"
+  },
+  {
+   "q": "TCPKeepAliveでBroken pipeは防げますか？",
+   "a": "たいてい防げません。デフォルトで有効ですが、OSがTCPのキープアライブを送るのは約2時間の無通信のあとで、ほとんどのNAT機器はそれよりずっと早く放置接続を切ります。ServerAliveIntervalはSSHのレベルで動き、間隔を自由に設定できます。"
+  },
+  {
+   "q": "SSHが切れてもプログラムを動かし続けるには？",
+   "a": "tmuxの中で起動し（tmux new -s work）、再接続したら tmux attach -t work で戻ります。ほかにはscreen、nohup、ターミナルが不要な処理ならsystemd-runも使えます。"
+  },
+  {
+   "q": "ノートパソコンがスリープするとSSHが切れるのはなぜですか？",
+   "a": "スリープ中はキープアライブが送られず、サーバかNAT機器が接続を閉じます。復帰後の最初のキー入力が切れた接続に届き、Broken pipeになります。作業を再開できるようtmuxを使うか、スリープやネットワークの変更に耐えるmoshを使いましょう。"
+  },
+  {
+   "q": "iPhoneのSSHがバックグラウンドで切れるのはなぜですか？",
+   "a": "iOSはアプリから離れた少しあとにアプリを停止するので、キープアライブをどう設定しても接続は切れます。自動で再接続するアプリを使い、作業はサーバのtmuxの中で続けて、あとから再開できるようにしましょう。"
+  }
+ ]
+}

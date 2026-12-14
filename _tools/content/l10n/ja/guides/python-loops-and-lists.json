@@ -1,0 +1,352 @@
+{
+ "source": "python-loops-and-lists",
+ "app": "python-editor",
+ "slug": "python-loops-and-lists",
+ "title": "Pythonのforループとリストを例で解説",
+ "description": "初心者向けにPythonのforループとリストを解説。for、while、range()、enumerate、リストのメソッド、リスト内包表記、解答付きの練習問題8問。",
+ "h1": "Pythonのforループとリスト：例と練習問題で解説",
+ "intro": "Pythonのforループは、リスト、文字列、range()の要素ごとに1回ずつブロックを繰り返します。for name in names:と書くと、nameに各要素を順に入れながら、インデントされた行を実行します。リストは[3, 1, 2]のように角かっこで書く、順番のある変更可能な集まりです。ほとんどのループはリストをたどるので、ループとリストはセットで覚えましょう。\n\nこのガイドでは、forとwhile、range()、breakとcontinue、enumerate()とzip()、必要なリストのメソッド、スライス、リスト内包表記を扱います。最後に、授業や課題でよく出る練習問題8問を解答付きで紹介します。どの例もPython 3で動きます。",
+ "sections": [
+  {
+   "h2": "forループの仕組み",
+   "paragraphs": [
+    "forの行はコロンで終わります。その下でインデントされた部分がすべてループの本体で、要素ごとに1回実行されます。インデントされていない最初の行は、ループが終わった後に実行されます。"
+   ],
+   "code": "names = [\"Ada\", \"Linus\", \"Grace\"]\n\nfor name in names:\n    print(\"Hello\", name)\n\nfor letter in \"abc\":\n    print(letter)\n\nprint(\"done\")   # not indented: runs once, after the loop"
+  },
+  {
+   "h2": "range()で数える",
+   "paragraphs": [
+    "range()は整数をその場で作ります。終わりの値は含まれないので、range(1, 11)は1から10になります。3つ目の数で刻み幅を指定でき、負の刻み幅にするとカウントダウンになります。"
+   ],
+   "code": "for i in range(5):          # 0 1 2 3 4\n    print(i, end=\" \")\nprint()\n\nfor i in range(1, 11):      # 1 to 10\n    print(i, end=\" \")\nprint()\n\nfor i in range(0, 21, 5):   # 0 5 10 15 20\n    print(i, end=\" \")\nprint()\n\nfor i in range(10, 0, -1):  # countdown 10 to 1\n    print(i, end=\" \")\nprint()",
+   "table": {
+    "head": [
+     "呼び出し",
+     "生成される値",
+     "用途"
+    ],
+    "rows": [
+     [
+      "`range(5)`",
+      "0, 1, 2, 3, 4",
+      "5回繰り返す"
+     ],
+     [
+      "`range(1, 6)`",
+      "1, 2, 3, 4, 5",
+      "1から数える。終わりの値は含まない"
+     ],
+     [
+      "`range(0, 10, 2)`",
+      "0, 2, 4, 6, 8",
+      "1つおきの数"
+     ],
+     [
+      "`range(5, 0, -1)`",
+      "5, 4, 3, 2, 1",
+      "カウントダウン"
+     ],
+     [
+      "`range(len(lst))`",
+      "0から`len(lst) - 1`",
+      "リストのインデックス"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "whileループ",
+   "paragraphs": [
+    "whileは条件が真である間、繰り返します。正しい入力があるまで聞き直すときのように、何回繰り返すか事前にわからない場合に使います。ループの中で条件を変える処理を必ず入れましょう。そうしないと永遠に終わりません。"
+   ],
+   "code": "total = 0\nn = 1\nwhile total < 100:\n    total += n\n    n += 1\nprint(f\"Added 1 to {n - 1} to pass 100: total {total}\")\n\n# ask until the input is valid\nwhile True:\n    answer = input(\"Type yes or no: \").strip().lower()\n    if answer in (\"yes\", \"no\"):\n        break\n    print(\"Please type yes or no.\")\nprint(\"You said\", answer)"
+  },
+  {
+   "h2": "forとwhile、どちらを使う？",
+   "table": {
+    "head": [
+     "",
+     "for",
+     "while"
+    ],
+    "rows": [
+     [
+      "繰り返す単位",
+      "要素や数ごとに1回",
+      "条件が真である間"
+     ],
+     [
+      "回数がわかっている？",
+      "はい、またはリストがある",
+      "いいえ、入力や結果しだい"
+     ],
+     [
+      "よくある用途",
+      "リストをたどる、range()で数える",
+      "メニュー、入力チェック、ゲーム"
+     ],
+     [
+      "リスク",
+      "ほとんどない",
+      "条件が偽にならないと無限ループ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "break、continue、else",
+   "paragraphs": [
+    "breakはすぐにループを抜けます。continueは現在の回の残りを飛ばします。ループにはelseブロックも付けられ、ループがbreakせずに終わったときだけ実行されます。探索をするときに便利です。"
+   ],
+   "code": "numbers = [4, 7, 12, 15, 20]\n\nfor n in numbers:\n    if n % 2 == 1:\n        continue            # skip odd numbers\n    if n > 15:\n        break               # stop completely\n    print(n)                # 4, 12\n\nfor n in numbers:\n    if n > 100:\n        print(\"found a big one\")\n        break\nelse:\n    print(\"no number over 100\")   # runs when the loop did not break"
+  },
+  {
+   "h2": "enumerate()とzip()",
+   "paragraphs": [
+    "要素と一緒に位置も必要なら、range(len(...))ではなくenumerate()を使いましょう。zip()は2つのリストを並べてたどり、短いほうで止まります。"
+   ],
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprices = [0.5, 0.25, 3.0]\n\nfor i, fruit in enumerate(fruits, start=1):\n    print(f\"{i}. {fruit}\")\n\nfor fruit, price in zip(fruits, prices):\n    print(f\"{fruit}: {price:.2f}\")\n\nfor i in range(len(fruits)):      # works, but enumerate is clearer\n    print(i, fruits[i])"
+  },
+  {
+   "h2": "Pythonのリスト：作る、読む、変える",
+   "paragraphs": [
+    "リストにはどんな値でも入れられ、型を混ぜることもできます。インデックスは0から始まり、-1が最後の要素です。存在しないインデックスを読むとIndexErrorになります。"
+   ],
+   "code": "grades = [2, 1, 3, 2]\nempty = []\nmixed = [\"text\", 42, 3.5, True]\n\nprint(grades[0])      # first item: 2\nprint(grades[-1])     # last item: 2\nprint(grades[1:3])    # items 1 and 2: [1, 3]\nprint(grades[::-1])   # reversed copy: [2, 3, 1, 2]\n\ngrades[0] = 1         # change an item\ngrades.append(4)      # add at the end\nprint(grades, len(grades))\nprint(3 in grades)    # True",
+   "table": {
+    "head": [
+     "スライス（s = [10, 20, 30, 40, 50]）",
+     "結果"
+    ],
+    "rows": [
+     [
+      "`s[0]`",
+      "10"
+     ],
+     [
+      "`s[-1]`",
+      "50"
+     ],
+     [
+      "`s[1:3]`",
+      "[20, 30]"
+     ],
+     [
+      "`s[:2]`",
+      "[10, 20]"
+     ],
+     [
+      "`s[2:]`",
+      "[30, 40, 50]"
+     ],
+     [
+      "`s[::2]`",
+      "[10, 30, 50]"
+     ],
+     [
+      "`s[::-1]`",
+      "[50, 40, 30, 20, 10]"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "リストのメソッド",
+   "paragraphs": [
+    "append()やsort()のようなメソッドはリストそのものを変更し、Noneを返します。sorted()のような関数は元のリストを変えずに、新しいリストを返します。"
+   ],
+   "table": {
+    "head": [
+     "メソッド",
+     "働き",
+     "例（lst = [3, 1, 2]）"
+    ],
+    "rows": [
+     [
+      "`append(x)`",
+      "末尾に追加",
+      "`lst.append(4)`で[3, 1, 2, 4]"
+     ],
+     [
+      "`insert(i, x)`",
+      "位置iに挿入",
+      "`lst.insert(0, 9)`で[9, 3, 1, 2]"
+     ],
+     [
+      "`extend(other)`",
+      "複数の要素を追加",
+      "`lst.extend([7, 8])`"
+     ],
+     [
+      "`remove(x)`",
+      "最初のxを削除",
+      "`lst.remove(1)`で[3, 2]"
+     ],
+     [
+      "`pop()`, `pop(i)`",
+      "削除して返す",
+      "`lst.pop()`は2を返す"
+     ],
+     [
+      "`sort()`",
+      "その場で並べ替え",
+      "`lst.sort()`で[1, 2, 3]"
+     ],
+     [
+      "`sorted(lst)`",
+      "並べ替えた新しいリスト",
+      "`sorted(lst, reverse=True)`"
+     ],
+     [
+      "`reverse()`",
+      "その場で逆順にする",
+      "`lst.reverse()`で[2, 1, 3]"
+     ],
+     [
+      "`index(x)`",
+      "xの位置",
+      "`lst.index(1)`は1を返す"
+     ],
+     [
+      "`count(x)`",
+      "xが出てくる回数",
+      "`lst.count(3)`は1を返す"
+     ],
+     [
+      "`len(lst)`",
+      "要素の数",
+      "`len(lst)`は3を返す"
+     ],
+     [
+      "`sum()`, `min()`, `max()`",
+      "合計、最小値、最大値",
+      "`sum(lst)`は6を返す"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "リスト内包表記",
+   "paragraphs": [
+    "リスト内包表記は、新しいリストを1行で作ります：[式 for 要素 in リスト if 条件]。その下のループとまったく同じことをします。短い変換や絞り込みに使い、それより長い処理には普通のループのほうが読みやすくなります。"
+   ],
+   "code": "numbers = [3, 8, 1, 6, 5]\n\nsquares = [n * n for n in numbers]\nevens = [n for n in numbers if n % 2 == 0]\nlabels = [\"even\" if n % 2 == 0 else \"odd\" for n in numbers]\n\nprint(squares)   # [9, 64, 1, 36, 25]\nprint(evens)     # [8, 6]\nprint(labels)\n\n# the same as the first line, written as a normal loop\nsquares = []\nfor n in numbers:\n    squares.append(n * n)"
+  },
+  {
+   "h2": "入れ子のリストと入れ子のループ",
+   "paragraphs": [
+    "リストのリストは表のように使えます。1つ目のインデックスで行を、2つ目で列を選びます。格子を作るには内包表記を使いましょう。[[0] * 3] * 3は同じ行への参照を3つ作るので、1つのマスを変えるとすべての行が変わってしまいます。"
+   ],
+   "code": "grid = [\n    [1, 2, 3],\n    [4, 5, 6],\n]\nprint(grid[1][0])            # row 1, column 0: 4\n\nfor row in grid:\n    for value in row:\n        print(value, end=\" \")\n    print()\n\n# create a 3 x 3 grid of zeros: do it like this\nboard = [[0] * 3 for _ in range(3)]\nboard[0][0] = 1\nprint(board)                 # only the first row changes"
+  },
+  {
+   "h2": "ループとリストでよくある間違い",
+   "paragraphs": [
+    "思わぬ結果の多くは、次の3つが原因です。エラーメッセージそのものについては、[Pythonのエラーメッセージを解説](guide:python-errors-explained)を参照してください。"
+   ],
+   "list": [
+    "IndexError: list index out of rangeは、たいてい1つずれのミスです。range(len(lst))はすでに最後の有効なインデックスで止まります。",
+    "forやwhileの後のコロンを忘れるとSyntaxErrorに、インデントを忘れるとIndentationErrorになります。",
+    "whileが無限ループになるのは、条件が偽にならないからです。条件の変数がループの中で変わっているか確認しましょう。"
+   ],
+   "code": "# 1. Copy vs. second name\na = [1, 2, 3]\nb = a            # b is the SAME list\nb.append(4)\nprint(a)         # [1, 2, 3, 4]\nc = a.copy()     # a real copy\nc.append(5)\nprint(a)         # still [1, 2, 3, 4]\n\n# 2. sort() returns None\nnums = [3, 1, 2]\nresult = nums.sort()\nprint(result, nums)          # None [1, 2, 3]\n\n# 3. Removing items while looping: loop over a copy or build a new list\nnums = [1, 2, 2, 3]\nnums = [n for n in nums if n != 2]\nprint(nums)                  # [1, 3]"
+  },
+  {
+   "h2": "練習問題1：合計と平均",
+   "paragraphs": [
+    "sum()を使わずにリストのすべての数を足し、平均を表示しましょう。"
+   ],
+   "code": "numbers = [4, 8, 15, 16, 23, 42]\ntotal = 0\nfor n in numbers:\n    total += n\nprint(\"Sum:\", total)            # 108\nprint(\"Average:\", total / len(numbers))"
+  },
+  {
+   "h2": "練習問題2：最大の数を探す",
+   "paragraphs": [
+    "max()を使わずに最大の数を探しましょう。最初の要素から始め、それより大きい数が見つかるたびに置き換えます。"
+   ],
+   "code": "numbers = [4, 8, 15, 16, 23, 42]\nlargest = numbers[0]\nfor n in numbers:\n    if n > largest:\n        largest = n\nprint(\"Largest:\", largest)      # 42"
+  },
+  {
+   "h2": "練習問題3：偶数を数える",
+   "paragraphs": [
+    "リストの中に偶数がいくつあるかを数えましょう。n % 2 == 0なら偶数です。"
+   ],
+   "code": "numbers = [4, 8, 15, 16, 23, 42]\ncount = 0\nfor n in numbers:\n    if n % 2 == 0:\n        count += 1\nprint(count, \"even numbers\")    # 4 even numbers"
+  },
+  {
+   "h2": "練習問題4：単語を逆にする",
+   "paragraphs": [
+    "ループを使って文字列を逆にしましょう（短く書くならword[::-1]です）。"
+   ],
+   "code": "word = \"Python\"\nresult = \"\"\nfor letter in word:\n    result = letter + result\nprint(result)                   # nohtyP"
+  },
+  {
+   "h2": "練習問題5：九九の表",
+   "paragraphs": [
+    "7の段を表示しましょう。書式の:2と:3で数字の位置がそろいます。"
+   ],
+   "code": "n = 7\nfor i in range(1, 11):\n    print(f\"{i:2} x {n} = {i * n:3}\")"
+  },
+  {
+   "h2": "練習問題6：FizzBuzz",
+   "paragraphs": [
+    "1から20までを表示しますが、3の倍数ではFizz、5の倍数ではBuzz、両方の倍数ではFizzBuzzと表示します。先に15をチェックしないと、Fizzが優先されてしまいます。"
+   ],
+   "code": "for i in range(1, 21):\n    if i % 15 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)"
+  },
+  {
+   "h2": "練習問題7：重複を取り除く",
+   "paragraphs": [
+    "各値を1回だけ含み、順番を保った新しいリストを作りましょう（list(dict.fromkeys(items))でも同じことが1行でできます）。"
+   ],
+   "code": "items = [3, 1, 3, 2, 1, 4]\nunique = []\nfor x in items:\n    if x not in unique:\n        unique.append(x)\nprint(unique)                   # [3, 1, 2, 4], order kept"
+  },
+  {
+   "h2": "練習問題8：forとelseで素数を求める",
+   "paragraphs": [
+    "50未満の素数をすべて求めましょう。内側のループは平方根までの約数を試し、そのelseブロックは約数が見つからなかったときだけ実行されます。"
+   ],
+   "code": "primes = []\nfor n in range(2, 50):\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            break\n    else:\n        primes.append(n)\nprint(primes)"
+  },
+  {
+   "h2": "iPhoneやiPadで練習する",
+   "paragraphs": [
+    "ループは、数を1つ変えてもう一度実行してみると理解しやすくなります。PyletはiPhoneとiPadでPython 3をオフラインで実行でき、キーボードの上のバーにはTabとforやifなどの部品があります。コロンの後は自動でインデントされます。ループとリストを使った大きめのプログラムなら[Python初心者向けプロジェクト](guide:python-projects-for-beginners)を試し、文法の確認には[Pythonチートシート](guide:python-cheat-sheet)を開いておきましょう。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pythonでforループを書くには？",
+   "a": "for、変数名、in、繰り返す対象を書き、最後にコロンを付けます：for n in [1, 2, 3]:。繰り返したい行はスペース4つでインデントします。10回繰り返すなら、for i in range(10):を使います。"
+  },
+  {
+   "q": "インデックス付きでリストをループするには？",
+   "a": "enumerate()を使います。for i, item in enumerate(my_list):で、位置と要素の両方が得られます。1から数えたいならstart=1を加えます。"
+  },
+  {
+   "q": "range(1, 10)が9で止まるのはなぜですか？",
+   "a": "range()の終わりの値は含まれないからです。range(1, 10)は1から9になります。1から10が欲しいなら、range(1, 11)と書きます。"
+  },
+  {
+   "q": "Pythonでリストに要素を追加するには？",
+   "a": "append(x)で末尾に1つ追加し、insert(i, x)で位置iに入れ、extend(other_list)で複数の要素をまとめて追加します。"
+  },
+  {
+   "q": "sort()とsorted()の違いは何ですか？",
+   "a": "my_list.sort()はリストそのものを並べ替え、Noneを返します。sorted(my_list)は並べ替えた新しいリストを返し、元のリストは変わりません。"
+  },
+  {
+   "q": "リスト内包表記とは何ですか？",
+   "a": "ループからリストを作る短い書き方です：[n * 2 for n in numbers if n > 0]。append()を使ったforループと同じことを1行で行います。"
+  },
+  {
+   "q": "whileループを止めるには？",
+   "a": "条件を偽にするか、ループの中でbreakを使います。プログラムが無限ループで止まらなくなったら、中断して、ループの変数が本当に変わっているか確認しましょう。"
+  },
+  {
+   "q": "リストを逆順にループするには？",
+   "a": "reversed()を使います：for x in reversed(my_list):。数なら、range(10, 0, -1)で10から1まで数え下ろせます。"
+  }
+ ]
+}

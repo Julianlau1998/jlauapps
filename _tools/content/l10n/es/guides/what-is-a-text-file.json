@@ -1,0 +1,258 @@
+{
+ "source": "what-is-a-text-file",
+ "app": "txt-editor",
+ "slug": "que-es-un-archivo-de-texto",
+ "title": "¿Qué es un archivo de texto? Texto plano y .txt",
+ "description": "Un archivo de texto (texto plano) solo contiene caracteres, sin formato. Qué hay dentro, .txt frente a Word, RTF y PDF, y cómo abrirlo en cualquier equipo.",
+ "h1": "¿Qué es un archivo de texto? El texto plano y el .txt, explicados",
+ "intro": "Respuesta corta: un archivo de texto, también llamado archivo de texto plano, es un archivo que solo contiene caracteres: letras, cifras, signos de puntuación, espacios y saltos de línea. No tiene tipo de letra, ni negrita, ni imágenes, ni maquetación. La extensión más habitual es .txt, pero los archivos .csv, .md, .json, .html y .log también son archivos de texto. Cualquier editor de texto de cualquier dispositivo puede abrirlos.\n\nEsta página explica qué se guarda realmente dentro de un archivo de texto, en qué se diferencia de los documentos de Word, RTF, Pages y PDF, cómo abrir y crear uno en iPhone, Mac, Windows y Android, para qué se usan los archivos de texto y por qué a veces los caracteres se convierten en un galimatías.",
+ "sections": [
+  {
+   "h2": "Qué hay dentro de un archivo de texto",
+   "paragraphs": [
+    "Un ordenador guarda cualquier archivo como una secuencia de bytes. En un archivo de texto, esos bytes representan caracteres y nada más. Una codificación decide qué bytes corresponden a qué carácter. Hoy en día casi siempre es UTF-8, que cubre todos los sistemas de escritura del mundo y los emojis.",
+    "Un salto de línea también es un carácter, solo que invisible. macOS, iOS, Linux y Android usan un único salto de línea (LF); Windows usa tradicionalmente retorno de carro más salto de línea (CRLF). Los editores actuales leen ambos.",
+    "Así se ve en bytes UTF-8 la palabra «Hi» seguida de un salto de línea y una «ñ»:"
+   ],
+   "table": {
+    "head": [
+     "Carácter",
+     "Bytes (hex)",
+     "Nota"
+    ],
+    "rows": [
+     [
+      "H",
+      "`48`",
+      "Las letras ASCII simples ocupan 1 byte"
+     ],
+     [
+      "i",
+      "`69`",
+      ""
+     ],
+     [
+      "salto de línea (LF)",
+      "`0A`",
+      "En Windows, a menudo `0D 0A` (CRLF)"
+     ],
+     [
+      "ñ",
+      "`C3 B1`",
+      "2 bytes en UTF-8, 1 byte (`F1`) en el antiguo Windows-1252"
+     ],
+     [
+      "€",
+      "`E2 82 AC`",
+      "3 bytes en UTF-8"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Texto plano frente a .txt: muchos tipos de archivo son de texto",
+   "paragraphs": [
+    "«Texto plano» describe el contenido; «.txt» es solo una extensión. Muchos formatos son texto plano con unas pocas reglas acordadas encima, así que puedes abrirlos y editarlos todos en un editor de texto:"
+   ],
+   "table": {
+    "head": [
+     "Extensión",
+     "Qué es",
+     "Uso típico"
+    ],
+    "rows": [
+     [
+      "`.txt`",
+      "Texto sin ninguna regla",
+      "Notas, listas, archivos léeme, borradores"
+     ],
+     [
+      "`.md`",
+      "Markdown: # para títulos, * para listas",
+      "Documentación, apps de notas, README.md"
+     ],
+     [
+      "`.csv`",
+      "Valores separados por comas o punto y coma",
+      "Tablas, exportaciones de Excel, importar tarjetas"
+     ],
+     [
+      "`.json`",
+      "Datos estructurados entre llaves y comillas",
+      "Ajustes, datos de apps y webs"
+     ],
+     [
+      "`.xml`",
+      "Datos entre etiquetas",
+      "Feeds, exportaciones, archivos de configuración"
+     ],
+     [
+      "`.html`",
+      "Páginas web entre etiquetas",
+      "Sitios web"
+     ],
+     [
+      "`.log`",
+      "Líneas de eventos con fecha y hora",
+      "Registros de errores y de servidores"
+     ],
+     [
+      "`.srt`",
+      "Subtítulos numerados con códigos de tiempo",
+      "Subtítulos de vídeo"
+     ],
+     [
+      "`.py`, `.js`, `.css`",
+      "Código fuente",
+      "Programación"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Archivo de texto frente a Word, RTF, Pages y PDF",
+   "paragraphs": [
+    "Los procesadores de texto guardan el formato, la maquetación de página y las imágenes junto con el texto. Eso requiere un formato especial, y por eso un archivo .docx no se puede leer con sentido en un editor de texto."
+   ],
+   "table": {
+    "head": [
+     "Formato",
+     "¿Es un archivo de texto?",
+     "Formato del texto",
+     "Se abre con"
+    ],
+    "rows": [
+     [
+      "`.txt`",
+      "Sí",
+      "Ninguno",
+      "Cualquier editor de texto en cualquier dispositivo"
+     ],
+     [
+      "`.rtf`",
+      "Técnicamente sí, pero lleno de códigos de formato",
+      "Tipos de letra, negrita, colores",
+      "TextEdit, Word, WordPad, LibreOffice"
+     ],
+     [
+      "`.docx` (Word)",
+      "No: un paquete ZIP con archivos XML dentro",
+      "Maquetación completa, imágenes, tablas",
+      "Word, Pages, LibreOffice, Google Docs"
+     ],
+     [
+      "`.pages`",
+      "No: un formato de paquete de Apple",
+      "Maquetación completa, imágenes",
+      "Pages; para otras apps hay que exportar"
+     ],
+     [
+      "`.pdf`",
+      "No: un formato de descripción de páginas",
+      "Maquetación fija",
+      "Visores de PDF, navegadores"
+     ],
+     [
+      "`.odt`",
+      "No: un paquete ZIP (OpenDocument)",
+      "Maquetación completa, imágenes",
+      "LibreOffice, Word"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Por qué se usan archivos de texto",
+   "list": [
+    "Se abren en todas partes, en cualquier sistema operativo, sin una app concreta, y se seguirán abriendo dentro de décadas. Por eso son buenos para [las notas que quieres conservar](guide:plain-text-notes).",
+    "Ocupan muy poco: una página de texto son unos pocos kilobytes.",
+    "Los programas y herramientas los leen: archivos de configuración, scripts, importaciones CSV, subtítulos, ajustes de routers e impresoras.",
+    "Funcionan con la búsqueda, el control de versiones y las herramientas de sincronización, porque cada cambio se ve línea a línea.",
+    "No esconden nada: ni macros, ni control de cambios, ni imágenes incrustadas."
+   ]
+  },
+  {
+   "h2": "Cómo abrir y crear un archivo de texto",
+   "table": {
+    "head": [
+     "Dispositivo",
+     "Abrir",
+     "Crear"
+    ],
+    "rows": [
+     [
+      "iPhone, iPad",
+      "La app Archivos muestra una vista previa; para editar, una app de editor de texto",
+      "Un editor de texto que guarde en Archivos, o la app Atajos"
+     ],
+     [
+      "Mac",
+      "Con doble clic se abre TextEdit",
+      "TextEdit con Formato › Convertir a texto normal, o touch en Terminal"
+     ],
+     [
+      "Windows",
+      "Con doble clic se abre el Bloc de notas",
+      "Clic derecho › Nuevo › Documento de texto, o guardar desde el Bloc de notas"
+     ],
+     [
+      "Android",
+      "Un gestor de archivos o una app de editor de texto",
+      "Una app de editor de texto"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "Guías paso a paso: [crear un archivo .txt en iPhone y iPad](guide:create-txt-file-on-iphone) y [crear un archivo .txt en Mac](guide:create-txt-file-on-mac). Para archivos .csv, .json y .log en el iPhone, mira [cómo abrir archivos CSV, JSON y log](guide:open-csv-json-log-files-iphone).",
+    "En el iPhone y el iPad, Texta guarda cada nota como un archivo .txt de verdad en la app Archivos y abre archivos .txt, .md, .csv, .json, .xml y .log de iCloud Drive o de otras apps para editarlos justo donde están."
+   ]
+  },
+  {
+   "h2": "Cuando los caracteres salen mal: problemas de codificación",
+   "paragraphs": [
+    "Si un archivo muestra «EspaÃ±a» en lugar de «España», o rombos negros con signos de interrogación, el texto está bien, pero se ha leído con la codificación equivocada. Suele pasar con archivos antiguos de Windows guardados en Windows-1252 (a menudo llamado ANSI) que ahora se abren como UTF-8, o al revés.",
+    "Ojo: cambiar el nombre de un archivo no cambia su contenido. Un archivo de Word renombrado a .txt sigue siendo un archivo de Word, y un archivo de texto con caracteres rotos sigue roto hasta que lo vuelves a abrir con la codificación correcta y lo guardas como UTF-8. La [guía para arreglar la codificación de un archivo de texto](guide:fix-text-file-encoding) explica cómo hacerlo en iPhone, Mac, Windows y VS Code."
+   ]
+  },
+  {
+   "h2": "En resumen",
+   "paragraphs": [
+    "Un archivo de texto son caracteres y saltos de línea guardados como bytes en una codificación como UTF-8, sin ningún formato. .txt es la extensión clásica, pero los archivos CSV, Markdown, JSON, HTML y log también son archivos de texto. Los de Word, Pages y PDF no lo son. Guarda tus archivos de texto nuevos en UTF-8 y cualquier dispositivo podrá leerlos."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué es un archivo de texto plano?",
+   "a": "Un archivo que solo contiene caracteres, como letras, cifras, espacios y saltos de línea, sin tipos de letra, formato ni imágenes. Archivo de texto plano y archivo de texto significan lo mismo; .txt es la extensión más habitual."
+  },
+  {
+   "q": "¿Qué es un archivo .txt?",
+   "a": "Un archivo de texto plano con la extensión .txt. La extensión le indica a tu dispositivo que lo abra en un editor de texto, como el Bloc de notas en Windows o TextEdit en un Mac."
+  },
+  {
+   "q": "¿Con qué programa se abre un archivo .txt?",
+   "a": "Con cualquier editor de texto: el Bloc de notas en Windows, TextEdit en Mac, la vista previa de la app Archivos o una app de editor de texto en iPhone y iPad, un gestor de archivos o un editor en Android. Word y los navegadores web también pueden mostrarlos."
+  },
+  {
+   "q": "¿Un PDF es un archivo de texto?",
+   "a": "No. Un PDF describe páginas con maquetación fija, tipos de letra e imágenes en un formato binario. Puede contener texto que se puede copiar, pero abierto en un editor de texto muestra sobre todo datos ilegibles."
+  },
+  {
+   "q": "¿Un documento de Word es un archivo de texto?",
+   "a": "No. Un archivo .docx es un paquete ZIP con archivos XML, estilos e imágenes dentro. Para obtener un archivo de texto, usa Archivo › Guardar como en Word y elige Texto sin formato (.txt)."
+  },
+  {
+   "q": "¿Un archivo CSV es un archivo de texto?",
+   "a": "Sí. Un CSV es texto plano en el que cada línea es una fila y las comas o los puntos y coma separan las columnas. Puedes abrirlo en cualquier editor de texto y también en una app de hojas de cálculo."
+  },
+  {
+   "q": "¿Qué diferencia hay entre un archivo de texto y un archivo RTF?",
+   "a": "Un archivo RTF también guarda tipos de letra, negritas y colores como códigos, por ejemplo \\b para la negrita. Un editor de texto muestra esos códigos; un procesador de texto muestra el texto ya formateado. Un .txt normal no tiene esos códigos."
+  },
+  {
+   "q": "¿Qué codificación debe usar un archivo de texto?",
+   "a": "UTF-8. Cubre todos los idiomas y los emojis, y los editores actuales de Mac, iPhone, Windows (Bloc de notas) y Linux guardan los archivos nuevos en UTF-8 por defecto."
+  }
+ ]
+}

@@ -1,0 +1,370 @@
+{
+ "source": "how-to-exit-vim",
+ "app": "serverline",
+ "slug": "como-salir-de-vim",
+ "title": "Cómo salir de Vim (guardar y salir) y usar nano",
+ "description": "Cómo salir de Vim: pulsa Esc y escribe :wq para guardar y salir o :q! para salir sin guardar. Además, guardar y salir en nano y editar configuraciones por SSH.",
+ "h1": "Cómo salir de Vim (y guardar), más lo básico de nano",
+ "intro": "Para salir de Vim, pulsa Esc, escribe :q! y pulsa Intro para salir sin guardar, o :wq e Intro para guardar y salir. Esc te asegura que estás en modo normal, los dos puntos abren la línea de comandos abajo y el signo de exclamación le dice a Vim que descarte tus cambios. Lo mismo funciona en vi y en Neovim.\n\nEn nano es más sencillo: Ctrl+O e Intro guarda, Ctrl+X sale, y nano te pregunta si quieres guardar si has cambiado algo. Esta página reúne todas las formas de salir de Vim, los mensajes de error que te dejan atascado, la docena de teclas de Vim que necesitas para editar un archivo de configuración en un servidor, los atajos de nano y cómo cambiar tu editor por defecto para no volver a caer en Vim.",
+ "sections": [
+  {
+   "h2": "¿Cómo salgo de Vim?",
+   "paragraphs": [
+    "Vim tiene modos. Cuando escribes texto estás en modo inserción (la línea inferior muestra -- INSERT -- o -- INSERTAR --), y todo lo que escribas ahí, incluido :q, pasa a formar parte del archivo. Pulsa primero Esc para volver al modo normal y luego escribe el comando. Lo verás aparecer en la línea inferior. Pulsa Intro para ejecutarlo."
+   ],
+   "code": "Esc        # sal del modo inserción (púlsalo dos veces si dudas)\n:wq        # luego Intro: guardar y salir\n:q!        # luego Intro: salir y descartar todos los cambios",
+   "list": [
+    "¿Tu teclado no tiene tecla Esc? Ctrl-[ hace lo mismo en cualquier terminal.",
+    "¿No sabes si has cambiado algo? Escribe :q. Si Vim se niega con E37, hay cambios sin guardar: elige entre :wq y :q!.",
+    "¿Pulsaste Ctrl-C y Vim te dijo que escribieras :qa!? Eso cierra todos los archivos abiertos sin guardar."
+   ]
+  },
+  {
+   "h2": "Comandos de Vim para guardar y salir",
+   "paragraphs": [
+    "Todos los comandos que empiezan por dos puntos necesitan Intro al final. ZZ y ZQ se escriben en modo normal, sin dos puntos y sin Intro."
+   ],
+   "table": {
+    "head": [
+     "Comando",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`:q`",
+      "Salir. Se niega si hay cambios sin guardar"
+     ],
+     [
+      "`:q!`",
+      "Salir y descartar todos los cambios"
+     ],
+     [
+      "`:w`",
+      "Guardar y seguir en Vim"
+     ],
+     [
+      "`:wq`",
+      "Guardar y salir"
+     ],
+     [
+      "`:x`",
+      "Guardar solo si algo cambió, y salir"
+     ],
+     [
+      "`ZZ`",
+      "Igual que `:x`"
+     ],
+     [
+      "`ZQ`",
+      "Igual que `:q!`"
+     ],
+     [
+      "`:wq!`",
+      "Guardar y salir aunque el archivo esté marcado como de solo lectura (solo funciona si tienes permiso de escritura)"
+     ],
+     [
+      "`:qa` / `:qa!`",
+      "Cerrar todos los archivos abiertos / y descartar todos los cambios"
+     ],
+     [
+      "`:wqa`",
+      "Guardar todos los archivos y salir"
+     ],
+     [
+      "`:w nuevonombre.conf`",
+      "Guardar con otro nombre"
+     ],
+     [
+      "`:w !sudo tee %`",
+      "Guardar un archivo que abriste sin sudo (truco clásico de Vim, no funciona en Neovim)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Por qué no puedo salir de Vim? Mensajes habituales",
+   "table": {
+    "head": [
+     "Lo que ves",
+     "Qué significa y cómo arreglarlo"
+    ],
+    "rows": [
+     [
+      "`E37: No write since last change (add ! to override)`",
+      "Tienes cambios sin guardar. `:wq` para guardar, `:q!` para descartar"
+     ],
+     [
+      "`E45: 'readonly' option is set (add ! to override)`",
+      "El archivo se abrió en solo lectura. `:w!` si puedes escribirlo; si no, `:q!`"
+     ],
+     [
+      "`E212: Can't open file for writing`",
+      "Sin permiso, normalmente un archivo del sistema abierto sin sudo. `:w !sudo tee %` o `:q!` y vuelve a abrirlo con `sudoedit`"
+     ],
+     [
+      "`E325: ATTENTION` … `Found a swap file`",
+      "Vim se cerró de golpe antes o el archivo está abierto en otra sesión. Pulsa `O` para abrir en solo lectura, `R` para recuperar, `D` para borrar el archivo swap antiguo, `Q` para salir"
+     ],
+     [
+      "`recording @q` en la línea inferior",
+      "Pulsaste `q` en modo normal, lo que graba una macro. Pulsa `q` otra vez para parar"
+     ],
+     [
+      "`-- INSERT --` y `:q` aparece en el texto",
+      "Estabas en modo inserción. Pulsa Esc, quita los caracteres sobrantes con `u` (deshacer) y luego `:q`"
+     ],
+     [
+      "`Type :qa! and press <Enter> to abandon all changes and exit Vim`",
+      "Aparece tras Ctrl-C. Haz exactamente eso, o `:wq` para conservar tus cambios"
+     ],
+     [
+      "Vim ha desaparecido y la shell dice `[1]+ Stopped vim`",
+      "Pulsaste Ctrl-Z, que suspende Vim. Escribe `fg` para recuperarlo y salir como es debido"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Lo básico de Vim para editar un archivo de configuración",
+   "paragraphs": [
+    "Para cambiar una línea de un archivo de configuración por SSH te basta con una docena de teclas. Abre el archivo, busca el ajuste, pulsa i para escribir, Esc al terminar y :wq para guardar. Todo lo de esta tabla se escribe en modo normal, así que pulsa Esc primero si dudas."
+   ],
+   "code": "vim /etc/ssh/sshd_config   # abrir (sudoedit para archivos del sistema)\n/PasswordAuthentication    # buscar, Intro, n para la siguiente coincidencia\ni                          # modo inserción, ahora escribe\nEsc                        # vuelta al modo normal\n:wq                        # guardar y salir",
+   "table": {
+    "head": [
+     "Teclas",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "`i` / `a`",
+      "Insertar antes / después del cursor"
+     ],
+     [
+      "`o` / `O`",
+      "Línea nueva debajo / encima e insertar"
+     ],
+     [
+      "`Esc`",
+      "Volver al modo normal"
+     ],
+     [
+      "`x`",
+      "Borrar el carácter bajo el cursor"
+     ],
+     [
+      "`dd`",
+      "Borrar (cortar) la línea entera"
+     ],
+     [
+      "`yy` / `p`",
+      "Copiar la línea / pegar debajo"
+     ],
+     [
+      "`u` / `Ctrl-r`",
+      "Deshacer / rehacer"
+     ],
+     [
+      "`/texto` y luego `n` / `N`",
+      "Buscar hacia delante, coincidencia siguiente / anterior"
+     ],
+     [
+      "`gg` / `G`",
+      "Ir a la primera / última línea"
+     ],
+     [
+      "`:42`",
+      "Ir a la línea 42"
+     ],
+     [
+      "`0` / `$`",
+      "Inicio / final de la línea"
+     ],
+     [
+      "`:set number`",
+      "Mostrar números de línea"
+     ],
+     [
+      "`:%s/viejo/nuevo/g`",
+      "Sustituir cada viejo por nuevo en el archivo (`/gc` pregunta cada vez)"
+     ],
+     [
+      "`v` y luego `d` o `y`",
+      "Seleccionar texto y luego cortarlo o copiarlo"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "nano: guardar y salir",
+   "paragraphs": [
+    "nano muestra sus atajos en la parte inferior de la pantalla. ^ significa Ctrl y M- significa Alt, así que ^X es Ctrl+X. Si Alt no funciona en tu terminal, pulsa Esc y luego la tecla.",
+    "Para guardar: Ctrl+O, revisa el nombre del archivo abajo y pulsa Intro. Ctrl+S guarda sin preguntar en cualquier nano desde la 2.9 (2017). Para salir: Ctrl+X. Si el archivo ha cambiado, nano pregunta si quieres guardar el búfer modificado: Y (o S en un nano en español) guarda (confirma el nombre con Intro), N descarta y Ctrl+C cancela y vuelve al archivo."
+   ],
+   "table": {
+    "head": [
+     "Teclas",
+     "Acción"
+    ],
+    "rows": [
+     [
+      "`Ctrl+O` y luego Intro",
+      "Guardar (escribir), con opción de cambiar el nombre del archivo"
+     ],
+     [
+      "`Ctrl+S`",
+      "Guardar al instante"
+     ],
+     [
+      "`Ctrl+X`",
+      "Salir. Pregunta Y/N si hay cambios sin guardar"
+     ],
+     [
+      "`Ctrl+W`",
+      "Buscar (`Alt+W` para la siguiente coincidencia)"
+     ],
+     [
+      "`Ctrl+\\`",
+      "Buscar y reemplazar"
+     ],
+     [
+      "`Ctrl+K`",
+      "Cortar la línea actual"
+     ],
+     [
+      "`Ctrl+U`",
+      "Pegar"
+     ],
+     [
+      "`Alt+6`",
+      "Copiar la línea actual"
+     ],
+     [
+      "`Alt+A`",
+      "Empezar una selección (mueve el cursor y luego `Ctrl+K` o `Alt+6`)"
+     ],
+     [
+      "`Alt+U` / `Alt+E`",
+      "Deshacer / rehacer"
+     ],
+     [
+      "`Ctrl+_`",
+      "Ir a un número de línea"
+     ],
+     [
+      "`Alt+N`",
+      "Mostrar u ocultar números de línea (o arranca con `nano -l archivo`)"
+     ],
+     [
+      "`Ctrl+G`",
+      "Ayuda con todos los atajos"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Vim o nano: cuál uso?",
+   "paragraphs": [
+    "Para cambiar unas pocas líneas de un archivo de configuración, nano basta y muestra sus teclas en pantalla. Vim cuesta más de aprender y es más rápido cuando lo dominas. vi (a menudo un Vim mínimo) está instalado en casi cualquier sistema Linux, y nano en la mayoría de los pensados para principiantes, como Ubuntu, Debian y Raspberry Pi OS. Las imágenes pequeñas como Alpine pueden traer solo vi."
+   ],
+   "table": {
+    "head": [
+     "",
+     "Vim / vi",
+     "nano"
+    ],
+    "rows": [
+     [
+      "Guardar y salir",
+      "Esc, `:wq`, Intro",
+      "`Ctrl+S`, `Ctrl+X`"
+     ],
+     [
+      "Salir sin guardar",
+      "Esc, `:q!`, Intro",
+      "`Ctrl+X` y luego `N`"
+     ],
+     [
+      "Atajos en pantalla",
+      "No",
+      "Sí"
+     ],
+     [
+      "Modos",
+      "Normal, inserción, visual, comando",
+      "Ninguno, escribes directamente"
+     ],
+     [
+      "Instalado por defecto",
+      "Casi en todas partes (al menos vi)",
+      "La mayoría de distribuciones de escritorio y servidor"
+     ],
+     [
+      "Ideal para",
+      "Editar a menudo, archivos grandes, macros",
+      "Cambios rápidos"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Deja de caer en Vim: cambia el editor por defecto",
+   "paragraphs": [
+    "Comandos como git commit, crontab -e, visudo y systemctl edit abren el editor de $VISUAL o $EDITOR, y a menudo recurren a vi si no hay ninguno. Configura tu favorito una vez:"
+   ],
+   "code": "export EDITOR=nano          # para esta sesión (añádelo a ~/.bashrc para conservarlo)\nselect-editor               # Debian/Ubuntu: elige el editor para crontab -e\nsudo update-alternatives --config editor   # Debian/Ubuntu: editor por defecto del sistema\ngit config --global core.editor nano       # solo para git"
+  },
+  {
+   "h2": "Editar archivos del sistema con seguridad",
+   "paragraphs": [
+    "Los archivos de /etc pertenecen a root. En lugar de sudo vim, usa sudoedit /etc/ssh/sshd_config: copia el archivo, abre la copia en tu editor con tu usuario y la vuelve a escribir al salir. Se aplican tus propios ajustes del editor y el editor no se ejecuta como root.",
+    "Importante: prueba una configuración antes de reiniciar el servicio, porque una errata puede dejarte fuera. sudo sshd -t comprueba la configuración del servidor SSH, y sudo nginx -t la de nginx. Mantén abierta tu sesión SSH actual mientras pruebas una configuración SSH nueva en una segunda sesión. Para el reinicio en sí, mira la [chuleta de systemctl](guide:systemctl-cheat-sheet)."
+   ]
+  },
+  {
+   "h2": "Vim y nano en un iPhone o iPad",
+   "paragraphs": [
+    "El teclado de iOS no tiene teclas Esc, Ctrl ni Alt, justo lo que necesitan los dos editores. Una app de SSH con barra de teclas lo resuelve: Esc para Vim, Ctrl para nano y Ctrl-[ como alternativa. Serverline, un cliente SSH para iPhone, iPad y Mac, tiene una barra de teclas con Esc, Ctrl, Tab y flechas, y es totalmente compatible con teclados físicos.",
+    "Si prefieres no usar un editor de terminal, edita el archivo por SFTP: mira [SFTP en el iPhone](guide:sftp-iphone). Serverline Pro incluye un editor SFTP con resaltado de sintaxis para YAML, Nginx, shell, Python y más. Haz las ediciones largas, o cualquier cosa que no deba interrumpirse, dentro de tmux (mira la [chuleta de tmux](guide:tmux-cheat-sheet)), para que una conexión cortada no deje atrás un archivo swap huérfano."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo salgo de Vim?",
+   "a": "Pulsa Esc, escribe :q! y pulsa Intro para salir sin guardar. Para guardar antes, escribe :wq. Si no pasa nada, seguramente sigues en modo inserción: pulsa Esc otra vez antes de escribir los dos puntos."
+  },
+  {
+   "q": "¿Cómo guardo y salgo en Vim?",
+   "a": "Pulsa Esc, escribe :wq y pulsa Intro. :x o ZZ hacen lo mismo, pero solo escriben el archivo si ha cambiado. Para guardar sin salir, usa :w."
+  },
+  {
+   "q": "¿Cómo salgo de Vim sin guardar?",
+   "a": "Pulsa Esc, escribe :q! e Intro. Si hay varios archivos abiertos, :qa! los cierra todos y descarta todos los cambios. ZQ en modo normal es un atajo de :q!."
+  },
+  {
+   "q": "¿Qué diferencia hay entre :wq y :x?",
+   "a": ":wq siempre escribe el archivo, aunque no haya cambiado nada, lo que actualiza su fecha de modificación. :x y ZZ solo escriben si hay cambios. Los dos salen después."
+  },
+  {
+   "q": "¿Por qué Vim dice E37: No write since last change?",
+   "a": "Has intentado salir con :q y el archivo tiene cambios sin guardar. Usa :wq para guardarlos o :q! para descartarlos."
+  },
+  {
+   "q": "¿Cómo guardo en nano?",
+   "a": "Pulsa Ctrl+O y luego Intro para confirmar el nombre del archivo, o Ctrl+S para guardar directamente. Ctrl+X sale. Si hay cambios sin guardar, nano pregunta: Y (S en español) guarda, N descarta."
+  },
+  {
+   "q": "¿Cómo salgo de nano sin guardar?",
+   "a": "Pulsa Ctrl+X y luego N cuando nano pregunte si quieres guardar el búfer modificado."
+  },
+  {
+   "q": "¿Cómo cambio el editor por defecto de Vim a nano?",
+   "a": "Pon export EDITOR=nano en tu ~/.bashrc. En Debian y Ubuntu, select-editor fija el editor para crontab -e y sudo update-alternatives --config editor cambia el del sistema. Para git, ejecuta git config --global core.editor nano."
+  },
+  {
+   "q": "¿Cómo pulso Esc en Vim desde un iPhone?",
+   "a": "El teclado de iOS no tiene tecla Esc. Usa la tecla Esc de la barra de teclas de tu app de SSH o un teclado físico, o pulsa Ctrl y [ a la vez, que Vim trata exactamente igual que Esc."
+  }
+ ]
+}

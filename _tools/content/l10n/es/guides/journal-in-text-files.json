@@ -1,0 +1,178 @@
+{
+ "source": "journal-in-text-files",
+ "app": "txt-editor",
+ "slug": "diario-en-archivos-txt",
+ "title": "Diario en texto plano: cómo llevarlo en archivos .txt",
+ "description": "Cómo llevar un diario en texto plano: nombres como 2026-12-14.txt, plantillas para copiar, búsqueda, privacidad sin cuenta en la nube y copias de seguridad.",
+ "h1": "Diario en texto plano: cómo escribir tu diario en archivos .txt",
+ "intro": "Un diario en texto plano es un diario guardado en archivos de texto normales, casi siempre uno por día con la fecha como nombre, por ejemplo 2026-12-14.txt. No necesitas ninguna app especial ni cuenta, los archivos se abren en cualquier editor y en cualquier dispositivo, y dentro de 30 años se seguirán pudiendo leer. La privacidad la controlas tú: los archivos guardados en el móvil se quedan ahí salvo que los sincronices o hagas copia de seguridad.\n\nEsta guía te enseña cómo nombrar los archivos para que se ordenen solos, si te conviene un archivo por día o por mes, plantillas para copiar, cómo encontrar entradas antiguas, cómo mantener el diario privado sin un servicio en la nube y cómo hacer copias para no perder nada.",
+ "sections": [
+  {
+   "h2": "¿Por qué llevar un diario en archivos de texto?",
+   "list": [
+    "Dura: el .txt lleva décadas siendo legible y no depende de ninguna empresa ni de una suscripción.",
+    "Sin ataduras: copias la carpeta y te lo llevas todo. No hace falta ninguna función de exportar.",
+    "Privado de serie: sin cuenta y sin servidor, salvo que tú decidas sincronizar.",
+    "Rápido: abrir un archivo en blanco es más rápido que cualquier app de diario con preguntas y estados de ánimo.",
+    "Se busca en todas partes: cualquier editor, Spotlight en el Mac y la línea de comandos buscan en archivos de texto."
+   ]
+  },
+  {
+   "h2": "¿Un archivo por día, por mes o por año?",
+   "paragraphs": [
+    "No hay elección incorrecta, pero cada opción tiene su pega. A la mayoría de quienes escriben a diario les va bien un archivo por día dentro de una carpeta por año. Si solo escribes unas líneas de vez en cuando, un archivo por mes lo mantiene todo ordenado."
+   ],
+   "table": {
+    "head": [
+     "Opción",
+     "Nombre de ejemplo",
+     "Ideal para",
+     "Pega"
+    ],
+    "rows": [
+     [
+      "Un archivo por día",
+      "`2026-12-14.txt`",
+      "Escribir a diario, encontrar una fecha fácilmente",
+      "Muchos archivos, unos 365 al año"
+     ],
+     [
+      "Un archivo por mes",
+      "`2026-12.txt`",
+      "Entradas cortas, unas pocas por semana",
+      "Archivos largos, hay que bajar hasta el día"
+     ],
+     [
+      "Un archivo por año",
+      "`2026.txt`",
+      "Una o dos líneas al día",
+      "Archivo muy largo, incómodo en el móvil"
+     ],
+     [
+      "Un archivo por tema o evento",
+      "`2026-12-14 Viaje a Lisboa.txt`",
+      "Diarios de viaje, ocasiones especiales",
+      "Se mezcla con las entradas diarias si no va en su propia carpeta"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Nombres de archivo que se ordenan por fecha",
+   "paragraphs": [
+    "Escribe la fecha como año, mes y día, con ceros delante: 2026-12-14. Este orden (ISO 8601) se ordena bien alfabéticamente, así que al ordenar por nombre en la app Archivos, en el Finder o en cualquier editor tus entradas quedan en orden de fecha. Formatos como 14-12-2026 o 14.12.2026 se ordenan por día y mezclan los años.",
+    "Si quieres, añade una palabra clave después de la fecha; ayuda al repasar la lista. Evita los dos puntos y las barras en los nombres de archivo: no se permiten en Mac y Windows. Para una hora, escribe 0830 en lugar de 08:30."
+   ],
+   "code": "Diario/\n  2025/\n    2025-12-30.txt\n    2025-12-31 Nochevieja.txt\n  2026/\n    2026-01-01.txt\n    2026-01-02.txt\n    2026-12-14 Viaje a Lisboa.txt"
+  },
+  {
+   "h2": "Plantillas para copiar",
+   "paragraphs": [
+    "Una plantilla te quita la barrera los días en que no sabes qué escribir. Guárdala como archivo aparte, cópiala y rellena los huecos. Mejor corta que completa: una plantilla que se rellena en dos minutos es la que se usa."
+   ],
+   "code": "2026-12-14, lunes\n\nÁnimo: 7/10\nSueño: 6,5 h\n\nQué ha pasado:\n\n\nQué ha ido bien:\n- \n\nQué he aprendido:\n- \n\nMañana:\n- \n\n#trabajo #familia\n\n----------------------------------------\nREPASO SEMANAL, semana 50\n\nMejor momento de la semana:\nQué me ha quitado energía:\nQué quiero cambiar la semana que viene:"
+  },
+  {
+   "h2": "Etiquetas y búsqueda: encontrar entradas antiguas",
+   "paragraphs": [
+    "El texto plano no tiene sistema de etiquetas, pero una convención sencilla funciona igual de bien: escribe #etiquetas al final de cada entrada (#salud, #viaje) y @nombres para las personas. Una búsqueda de #viaje te muestra entonces todas las entradas de viajes, y @ana todos los días con Ana.",
+    "En el iPhone, un editor de texto con búsqueda en todos los documentos encuentra una palabra en toda la carpeta del diario a la vez. En el Mac, Spotlight encuentra palabras dentro de archivos de texto, y el Terminal puede listar cada entrada que menciona una palabra:"
+   ],
+   "code": "# todas las entradas que mencionan Lisboa\ngrep -ril \"lisboa\" ~/Diario\n\n# todas las líneas con #salud, con el nombre del archivo\ngrep -r \"#salud\" ~/Diario"
+  },
+  {
+   "h2": "Una app de diario sin nube: privacidad",
+   "paragraphs": [
+    "Los archivos de texto de tu iPhone son tan privados como el sitio donde los guardas. Los archivos en «En mi iPhone» se quedan en el dispositivo y no se sincronizan. El iPhone cifra su almacenamiento en cuanto pones un código, así que un código seguro también protege el diario. Texta no necesita cuenta y sus notas están en «En mi iPhone › Texta txt Editor»; con Texta Pro también puedes bloquear la app y tener una carpeta privada protegida con Face ID.",
+    "Importante: si tienes activada la copia de seguridad de iCloud, la copia incluye los datos de las apps, también los archivos de tu diario. Es bueno para no perder nada, pero significa que hay una copia en los servidores de Apple. Si no lo quieres, haz la copia en un Mac o PC: en el Finder (en Windows, la app Dispositivos Apple o iTunes), elige Encriptar copia de seguridad local, que protege la copia con una contraseña."
+   ],
+   "table": {
+    "head": [
+     "Dónde están los archivos",
+     "¿Salen del dispositivo?",
+     "Nota"
+    ],
+    "rows": [
+     [
+      "En mi iPhone",
+      "No, solo en una copia de seguridad",
+      "Lo más privado, pero se pierden con el móvil si no hay copia"
+     ],
+     [
+      "iCloud Drive",
+      "Sí, se sincronizan con los servidores de Apple",
+      "En todos tus dispositivos, protegidos por tu Cuenta de Apple"
+     ],
+     [
+      "Dropbox, Google Drive, OneDrive",
+      "Sí, se sincronizan con el proveedor",
+      "Se aplican las condiciones de privacidad del proveedor"
+     ],
+     [
+      "Pendrive o disco externo",
+      "Solo cuando copias",
+      "Bien como copia adicional; guárdalo en un sitio seguro"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Copias de seguridad: no pierdas años de escritura",
+   "paragraphs": [
+    "Los archivos de texto ocupan muy poco, así que hacer copias no cuesta nada. Un diario de diez años cabe en cualquier pendrive. Ten al menos una copia que no esté en el móvil."
+   ],
+   "list": [
+    "Una vez al mes, mantén pulsada la carpeta del diario en la app Archivos, elige Comprimir y guarda el .zip en otro sitio: un pendrive conectado al iPhone, tu Mac o una carpeta en la nube que elijas.",
+    "Haz copia del iPhone en un Mac o PC con Encriptar copia de seguridad local activado.",
+    "En el Mac, Time Machine incluye automáticamente la carpeta del diario si está en el Mac.",
+    "Comprueba una copia de vez en cuando: abre un archivo antiguo de la copia y mira que se lee bien."
+   ]
+  },
+  {
+   "h2": "Consejos para mantener el hábito",
+   "list": [
+    "Escribe cada día en el mismo momento, por ejemplo con el primer café o antes de dormir.",
+    "Permítete entradas cortas. Tres líneas son mejor que nada.",
+    "Fija el archivo de hoy o la plantilla para tenerlo a un toque.",
+    "No edites entradas antiguas. Un diario es sincero porque muestra cómo veías las cosas entonces.",
+    "Lee la misma fecha de hace un año. Con fechas en el nombre, basta con buscar 2025-12-14."
+   ]
+  },
+  {
+   "h2": "Prepáralo en el iPhone en dos minutos",
+   "paragraphs": [
+    "En Texta, crea una carpeta llamada Diario y dale su propio color e icono. Crea un documento nuevo para hoy, ponle la fecha como nombre y fija la plantilla arriba para copiarla rápido. Ordena la carpeta por nombre y tus entradas quedarán en orden de fecha. Todo se guarda mientras escribes, y el contador de palabras te dice cuánto has escrito. Por qué el texto plano funciona tan bien para las notas en general lo explica [notas en texto plano](guide:plain-text-notes), y cómo crear un archivo .txt paso a paso, [crear un archivo .txt en el iPhone](guide:create-txt-file-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Qué es un diario en texto plano?",
+   "a": "Un diario guardado en archivos .txt normales en lugar de en una app de diario, normalmente un archivo por día con la fecha como nombre. Los archivos se abren en cualquier editor y en cualquier dispositivo."
+  },
+  {
+   "q": "¿Cómo debo nombrar los archivos del diario?",
+   "a": "Usa año-mes-día con ceros delante, por ejemplo 2026-12-14.txt. Así los archivos se ordenan por fecha automáticamente cuando ordenas por nombre."
+  },
+  {
+   "q": "¿Un archivo por día o un archivo grande?",
+   "a": "Un archivo por día es lo más fácil de buscar y ordenar si escribes a diario. Un archivo por mes o por año va bien para entradas cortas. Una carpeta por año mantiene ordenada cualquiera de las dos opciones."
+  },
+  {
+   "q": "¿Hay alguna app de diario para iPhone sin nube?",
+   "a": "Sí. Un editor de texto que guarde los archivos en «En mi iPhone», como Texta, mantiene tu diario en el dispositivo y sin cuenta. Ten en cuenta que una copia de seguridad de iCloud seguiría incluyendo los archivos."
+  },
+  {
+   "q": "¿Cómo mantengo privado mi diario de texto?",
+   "a": "Guárdalo en «En mi iPhone», usa un código seguro y haz copia en un Mac o PC con Encriptar copia de seguridad local si no quieres una copia en iCloud. Algunos editores también ofrecen bloqueo de la app con Face ID."
+  },
+  {
+   "q": "¿Cómo busco en mi diario?",
+   "a": "Usa la búsqueda en todos los documentos de tu editor, añade #etiquetas a las entradas y, en el Mac, usa Spotlight o grep -ril \"palabra\" ~/Diario en el Terminal."
+  },
+  {
+   "q": "¿Cómo hago copia de seguridad de un diario en texto plano?",
+   "a": "Comprime la carpeta del diario en la app Archivos y guarda el .zip en un pendrive, un ordenador o una carpeta en la nube. Repítelo cada mes y ten al menos una copia fuera del móvil."
+  }
+ ]
+}

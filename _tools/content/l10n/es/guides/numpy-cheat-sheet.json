@@ -1,0 +1,382 @@
+{
+ "source": "numpy-cheat-sheet",
+ "app": "python-editor",
+ "slug": "chuleta-numpy",
+ "title": "Chuleta de NumPy: arrays, indexación y ejemplos",
+ "description": "Chuleta de NumPy con ejemplos: crear arrays, shape, indexación, máscaras booleanas, cálculos, axis, reshape, números aleatorios, álgebra lineal y errores.",
+ "h1": "Chuleta de NumPy: los comandos que necesitas, con ejemplos",
+ "intro": "NumPy es la biblioteca de Python para hacer cálculos rápidos con arrays. Impórtala con import numpy as np, crea un array con np.array([1, 2, 3]) y cualquier operación como a * 2 o np.sqrt(a) se aplica a todos los elementos a la vez, sin bucle.\n\nEsta chuleta reúne los comandos de NumPy que más se usan: crear arrays, shape y dtype, indexación y máscaras booleanas, cálculos y estadística a lo largo de un eje, reshape y apilado, broadcasting, números aleatorios, álgebra lineal y los mensajes de error con los que se topan los principiantes. Todos los bloques de código funcionan tal cual con una versión actual de NumPy.",
+ "sections": [
+  {
+   "h2": "Por qué NumPy en lugar de listas",
+   "paragraphs": [
+    "Con una lista de Python, [1, 2] * 2 repite la lista. Con un array de NumPy, multiplica cada elemento. Los arrays guardan valores de un solo tipo en un bloque de memoria, y por eso los cálculos son mucho más rápidos que recorrer una lista con un bucle."
+   ],
+   "code": "import numpy as np\n\na = np.array([1, 2, 3, 4])\nprint(a * 2)          # [2 4 6 8]  (una lista de Python se repetiría)\nprint(a + a)          # [2 4 6 8]\nprint(a.mean())       # 2.5"
+  },
+  {
+   "h2": "Crear arrays",
+   "code": "import numpy as np\n\nprint(np.array([[1, 2], [3, 4]]))\nprint(np.zeros((2, 3)))          # 2 filas, 3 columnas de 0.0\nprint(np.ones(4, dtype=int))     # [1 1 1 1]\nprint(np.arange(0, 10, 2))       # [0 2 4 6 8]\nprint(np.linspace(0, 1, 5))      # [0.   0.25 0.5  0.75 1.  ]\nprint(np.full((2, 2), 7))\nprint(np.eye(3))                 # matriz identidad",
+   "table": {
+    "head": [
+     "Función",
+     "Crea",
+     "Ejemplo"
+    ],
+    "rows": [
+     [
+      "`np.array(list)`",
+      "array a partir de una lista o lista anidada",
+      "`np.array([[1, 2], [3, 4]])`"
+     ],
+     [
+      "`np.zeros(shape)`",
+      "todo 0.0",
+      "`np.zeros((2, 3))`"
+     ],
+     [
+      "`np.ones(shape)`",
+      "todo 1.0",
+      "`np.ones(5)`"
+     ],
+     [
+      "`np.full(shape, v)`",
+      "todo v",
+      "`np.full((3, 3), 7)`"
+     ],
+     [
+      "`np.arange(start, stop, step)`",
+      "como range(), sin incluir el final",
+      "`np.arange(0, 1, 0.25)`"
+     ],
+     [
+      "`np.linspace(start, stop, n)`",
+      "n valores equidistantes, final incluido",
+      "`np.linspace(0, 10, 11)`"
+     ],
+     [
+      "`np.eye(n)`",
+      "matriz identidad",
+      "`np.eye(3)`"
+     ],
+     [
+      "`np.empty(shape)`",
+      "sin inicializar (rápido, contenido aleatorio)",
+      "`np.empty(4)`"
+     ],
+     [
+      "`np.zeros_like(a)`",
+      "ceros con la forma de a",
+      "`np.zeros_like(m)`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Shape, size y dtype",
+   "paragraphs": [
+    "shape es lo primero que debes mirar cuando algo no encaja. Un array 1D tiene shape (n,); una tabla de 2 filas y 3 columnas tiene shape (2, 3)."
+   ],
+   "code": "import numpy as np\n\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.shape)    # (2, 3)\nprint(m.ndim)     # 2\nprint(m.size)     # 6\nprint(m.dtype)    # int64 en la mayoría de sistemas\nprint(m.astype(float))",
+   "table": {
+    "head": [
+     "Atributo",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "`a.shape`",
+      "tamaño de cada dimensión, p. ej. (2, 3)"
+     ],
+     [
+      "`a.ndim`",
+      "número de dimensiones"
+     ],
+     [
+      "`a.size`",
+      "número de elementos"
+     ],
+     [
+      "`a.dtype`",
+      "tipo de datos, p. ej. int64, float64"
+     ],
+     [
+      "`a.astype(t)`",
+      "copia con otro dtype"
+     ],
+     [
+      "`len(a)`",
+      "longitud de la primera dimensión"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Indexación, slicing y máscaras booleanas",
+   "paragraphs": [
+    "En arrays 2D, escribe m[fila, columna] en lugar de m[fila][columna]. Los dos puntos significan «todo». Una condición como a > 25 crea un array de True y False, y a[a > 25] se queda solo con los valores que la cumplen."
+   ],
+   "code": "import numpy as np\n\na = np.array([10, 20, 30, 40, 50])\nprint(a[0], a[-1])        # 10 50\nprint(a[1:4])             # [20 30 40]\nprint(a[::2])             # [10 30 50]\n\nm = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nprint(m[1, 2])            # fila 1, columna 2: 6\nprint(m[0])               # primera fila: [1 2 3]\nprint(m[:, 1])            # segunda columna: [2 5 8]\nprint(m[:2, 1:])          # bloque superior derecho\n\nprint(a[a > 25])          # máscara booleana: [30 40 50]\nprint(a[[0, 2]])          # elegir posiciones: [10 30]\na[a > 25] = 0             # cambiar todos los valores que cumplen\nprint(a)                  # [10 20  0  0  0]",
+   "list": [
+    "Combina condiciones con & (y) y | (o), cada condición entre paréntesis: a[(a > 10) & (a < 40)].",
+    "np.where(a > 25, 1, 0) sustituye valores sin modificar a."
+   ]
+  },
+  {
+   "h2": "Cálculos y estadística",
+   "paragraphs": [
+    "La aritmética funciona elemento a elemento. Las funciones de agregación como sum() o mean() actúan sobre todo el array o a lo largo de un eje."
+   ],
+   "code": "import numpy as np\n\na = np.array([1.0, 4.0, 9.0])\nprint(a + 1, a * a, a ** 2)\nprint(np.sqrt(a))              # [1. 2. 3.]\nprint(np.round(np.log(a), 2))\n\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(m.sum())                 # 21\nprint(m.sum(axis=0))           # por columna: [5 7 9]\nprint(m.sum(axis=1))           # por fila: [ 6 15]\nprint(m.mean(), m.std().round(3))\nprint(m.max(), m.argmax())     # 6 5 (posición en el array aplanado)\nprint(np.cumsum([1, 2, 3]))    # [1 3 6]",
+   "table": {
+    "head": [
+     "Función",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`+ - * / ** %`",
+      "elemento a elemento"
+     ],
+     [
+      "`np.sqrt`, `np.exp`, `np.log`",
+      "raíz cuadrada, e^x, logaritmo natural"
+     ],
+     [
+      "`np.sin`, `np.cos`",
+      "trigonometría, ángulos en radianes"
+     ],
+     [
+      "`np.abs`, `np.round(a, n)`",
+      "valor absoluto, redondear a n decimales"
+     ],
+     [
+      "`a.sum()`, `a.mean()`",
+      "suma total, media"
+     ],
+     [
+      "`a.min()`, `a.max()`",
+      "mínimo, máximo"
+     ],
+     [
+      "`a.argmin()`, `a.argmax()`",
+      "posición del mínimo, del máximo"
+     ],
+     [
+      "`a.std()`, `a.var()`",
+      "desviación típica, varianza"
+     ],
+     [
+      "`np.median(a)`",
+      "mediana"
+     ],
+     [
+      "`np.cumsum(a)`",
+      "suma acumulada"
+     ],
+     [
+      "`np.unique(a)`",
+      "valores únicos ordenados"
+     ],
+     [
+      "`np.sort(a)`",
+      "copia ordenada"
+     ],
+     [
+      "`np.where(cond, x, y)`",
+      "x donde cond es verdadera, si no y"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Qué significan axis=0 y axis=1",
+   "paragraphs": [
+    "axis=0 colapsa las filas, así que obtienes un resultado por columna. axis=1 colapsa las columnas, así que obtienes un resultado por fila."
+   ],
+   "table": {
+    "head": [
+     "Llamada con m = [[1, 2, 3], [4, 5, 6]]",
+     "Resultado",
+     "Se lee como"
+    ],
+    "rows": [
+     [
+      "`m.sum()`",
+      "21",
+      "todo"
+     ],
+     [
+      "`m.sum(axis=0)`",
+      "[5 7 9]",
+      "bajando por las filas, un valor por columna"
+     ],
+     [
+      "`m.sum(axis=1)`",
+      "[6 15]",
+      "recorriendo las columnas, un valor por fila"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "reshape, transponer y apilar",
+   "paragraphs": [
+    "reshape() cambia la forma sin cambiar los datos. El número de elementos tiene que ser el mismo; con -1 NumPy calcula una de las dimensiones por ti."
+   ],
+   "code": "import numpy as np\n\na = np.arange(6)               # [0 1 2 3 4 5]\nm = a.reshape(2, 3)            # 2 filas, 3 columnas\nprint(m)\nprint(a.reshape(3, -1).shape)  # -1: numpy lo calcula, (3, 2)\nprint(m.T)                     # traspuesta: 3 x 2\nprint(m.flatten())             # de vuelta a 1D (una copia)\n\nx = np.array([1, 2])\ny = np.array([3, 4])\nprint(np.concatenate([x, y]))  # [1 2 3 4]\nprint(np.vstack([x, y]))       # apilados como filas\nprint(np.column_stack([x, y])) # apilados como columnas"
+  },
+  {
+   "h2": "Broadcasting",
+   "paragraphs": [
+    "Cuando dos arrays tienen formas distintas, NumPy estira el más pequeño si las formas son compatibles: comparando desde la derecha, cada par de dimensiones tiene que ser igual o una de ellas tiene que valer 1."
+   ],
+   "code": "import numpy as np\n\nm = np.array([[1, 2, 3], [4, 5, 6]])   # shape (2, 3)\nrow = np.array([10, 20, 30])           # shape (3,)\nprint(m + row)          # row se suma a cada fila\n\ncol = np.array([[100], [200]])          # shape (2, 1)\nprint(m + col)          # col se suma a cada columna"
+  },
+  {
+   "h2": "Números aleatorios",
+   "paragraphs": [
+    "La forma actual es un generador creado con np.random.default_rng(). Con una semilla obtienes los mismos números en cada ejecución, algo útil para pruebas y para ejercicios de clase que quieras comprobar. El estilo antiguo con np.random.randint() sigue funcionando."
+   ],
+   "code": "import numpy as np\n\nrng = np.random.default_rng(42)        # semilla: mismos números en cada ejecución\nprint(rng.integers(1, 7, size=10))     # 10 tiradas de dado, de 1 a 6\nprint(rng.random(3))                   # decimales en [0, 1)\nprint(rng.normal(170, 10, size=3).round(1))  # media 170, desviación 10\nprint(rng.choice([\"a\", \"b\", \"c\"], size=2, replace=False))\narr = np.arange(5)\nrng.shuffle(arr)\nprint(arr)",
+   "table": {
+    "head": [
+     "Método del generador",
+     "Devuelve"
+    ],
+    "rows": [
+     [
+      "`rng.integers(low, high, size)`",
+      "números enteros, sin incluir high"
+     ],
+     [
+      "`rng.random(size)`",
+      "decimales de 0 a menos de 1"
+     ],
+     [
+      "`rng.uniform(a, b, size)`",
+      "decimales entre a y b"
+     ],
+     [
+      "`rng.normal(mean, sd, size)`",
+      "valores con distribución normal"
+     ],
+     [
+      "`rng.choice(a, size, replace)`",
+      "elecciones aleatorias de a"
+     ],
+     [
+      "`rng.shuffle(a)`",
+      "baraja a en el sitio"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Álgebra lineal: matrices y ecuaciones",
+   "paragraphs": [
+    "@ es el producto de matrices. * multiplica elemento a elemento, una confusión muy habitual. np.linalg.solve() resuelve directamente un sistema de ecuaciones lineales y es más preciso que multiplicar por la inversa."
+   ],
+   "code": "import numpy as np\n\nA = np.array([[2, 1], [1, 3]])\nb = np.array([3, 5])\n\nprint(A @ A)                    # producto de matrices (igual que np.dot(A, A))\nprint(A * A)                    # elemento a elemento, no es el producto de matrices\nprint(np.linalg.det(A).round(2))       # 5.0\nprint(np.linalg.inv(A))\nx = np.linalg.solve(A, b)       # resolver A x = b\nprint(x)                        # [0.8 1.4]"
+  },
+  {
+   "h2": "Ejemplo: estadística de notas",
+   "paragraphs": [
+    "Un ejemplo corto y práctico: valores resumen de una lista de notas sobre 10, donde a partir de 5 se aprueba. Las comparaciones dan True y False, y sum() cuenta los True."
+   ],
+   "code": "import numpy as np\n\nnotas = np.array([6.5, 8.0, 4.5, 9.2, 7.0, 3.8, 5.5])\nprint(\"media:\", notas.mean().round(2))\nprint(\"mediana:\", np.median(notas))\nprint(\"mejor:\", notas.max(), \"peor:\", notas.min())\nprint(\"aprobados:\", (notas >= 5).sum())\nprint(\"porcentaje:\", np.round((notas >= 5).mean() * 100), \"%\")"
+  },
+  {
+   "h2": "Errores habituales de NumPy",
+   "paragraphs": [
+    "La mayoría de los errores de NumPy son problemas de forma. Imprime primero a.shape."
+   ],
+   "code": "import numpy as np\n\na = np.array([1, 2, 3])\n\n# 1. las formas no coinciden\ntry:\n    a + np.array([1, 2])\nexcept ValueError as e:\n    print(e)\n\n# 2. \"if\" sobre un array entero\nif (a > 0).all():         # usa .all() o .any()\n    print(\"todos positivos\")\n\n# 3. un slice es una vista, no una copia\npart = a[:2]\npart[0] = 99\nprint(a)                  # [99  2  3]\nsafe = a[:2].copy()",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "`operands could not be broadcast together with shapes (3,) (2,)`",
+      "arrays con formas incompatibles",
+      "revisa a.shape, usa reshape o recorta"
+     ],
+     [
+      "`cannot reshape array of size 6 into shape (4,2)`",
+      "la nueva forma necesita otro número de elementos",
+      "filas x columnas debe ser igual a a.size"
+     ],
+     [
+      "`The truth value of an array with more than one element is ambiguous`",
+      "if o and/or sobre un array entero",
+      "usa .any(), .all(), o & y | con paréntesis"
+     ],
+     [
+      "`index 5 is out of bounds for axis 0 with size 2`",
+      "índice demasiado grande",
+      "los índices van de 0 a size menos 1"
+     ],
+     [
+      "`Cannot interpret '4' as a data type`",
+      "np.zeros(3, 4) en lugar de np.zeros((3, 4))",
+      "pasa la forma como una sola tupla"
+     ],
+     [
+      "`setting an array element with a sequence`",
+      "filas de distinta longitud",
+      "haz que todas las filas tengan la misma longitud"
+     ],
+     [
+      "`No module named 'numpy'`",
+      "numpy no está instalado",
+      "pip install numpy en el ordenador"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "NumPy en iPhone y iPad",
+   "paragraphs": [
+    "Puedes ejecutar todos estos ejemplos en un iPhone o iPad con Pylet: numpy y matplotlib vienen incluidos y funcionan sin conexión, así que import numpy as np funciona sin instalar nada. Para dibujar tus arrays, sigue con [matplotlib en iPhone y iPad](guide:matplotlib-on-iphone); para tablas con nombres de columna, [pandas en el iPad](guide:pandas-on-ipad) se apoya en NumPy.",
+    "Para la sintaxis básica de Python, ten a mano la [chuleta de Python](guide:python-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo importo NumPy?",
+   "a": "Escribe import numpy as np al principio del archivo. np es el nombre corto habitual, por eso todos los ejemplos en internet usan np.array(), np.zeros(), etc. En el ordenador, instálalo antes con pip install numpy."
+  },
+  {
+   "q": "¿Qué diferencia hay entre un array de NumPy y una lista?",
+   "a": "Un array guarda valores de un solo tipo y calcula elemento a elemento: np.array([1, 2]) * 2 da [2 4]. Una lista puede mezclar tipos, y [1, 2] * 2 la repite: [1, 2, 1, 2]. Con números, los arrays son mucho más rápidos."
+  },
+  {
+   "q": "¿Qué diferencia hay entre arange y linspace?",
+   "a": "np.arange(start, stop, step) usa un tamaño de paso y no incluye stop. np.linspace(start, stop, n) da exactamente n valores e incluye stop. Con pasos decimales, linspace evita sorpresas por redondeo."
+  },
+  {
+   "q": "¿Qué significa axis=0 en NumPy?",
+   "a": "axis=0 recorre las filas hacia abajo y da un resultado por columna; axis=1 recorre las columnas y da un resultado por fila. Para m = [[1, 2, 3], [4, 5, 6]], m.sum(axis=0) es [5 7 9]."
+  },
+  {
+   "q": "¿Cómo cambio la forma de un array?",
+   "a": "Usa a.reshape(filas, columnas). El número total de elementos tiene que ser el mismo, y -1 deja que NumPy calcule una dimensión, como en a.reshape(3, -1). a.T traspone y a.flatten() lo convierte en 1D."
+  },
+  {
+   "q": "¿Cómo multiplico matrices en NumPy?",
+   "a": "Usa A @ B o np.dot(A, B). A * B multiplica elemento a elemento, que da otro resultado."
+  },
+  {
+   "q": "¿Cómo genero números aleatorios con NumPy?",
+   "a": "Crea un generador con rng = np.random.default_rng() y llama a rng.integers(1, 7, size=10) para tiradas de dado o a rng.random(5) para decimales. Pasa una semilla, como default_rng(42), para obtener siempre los mismos números."
+  },
+  {
+   "q": "¿Puedo usar NumPy en un iPad?",
+   "a": "Sí. Pylet incluye numpy y matplotlib y los ejecuta en el propio dispositivo, también sin conexión."
+  }
+ ]
+}

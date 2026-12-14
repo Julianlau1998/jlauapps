@@ -1,0 +1,265 @@
+{
+ "source": "latex-insert-image",
+ "app": "latex-editor",
+ "slug": "inserer-image-latex",
+ "title": "Insérer une image en LaTeX : includegraphics, figure",
+ "description": "Insérer une image en LaTeX : graphicx et \\includegraphics, taille et placement, légendes, images côte à côte avec subcaption et erreurs fréquentes.",
+ "h1": "Comment insérer une image en LaTeX",
+ "intro": "Pour insérer une image en LaTeX, chargez le package graphicx avec \\usepackage{graphicx} et écrivez \\includegraphics[width=0.8\\textwidth]{nomdufichier} à l’endroit où l’image doit apparaître. Placez-la dans un environnement figure avec \\caption et \\label pour obtenir une légende numérotée à laquelle vous pouvez faire référence.\n\nCette page traite de ce qui coince ensuite le plus souvent : les formats de fichier acceptés, où ranger les images, les options de taille et de recadrage, pourquoi les figures partent sur une autre page, les images côte à côte avec subcaption, le texte qui habille une image et les messages d’erreur que vous rencontrerez le plus.\n\ngraphicx, subcaption, float et wrapfig sont des packages standard inclus dans TeX Live, MiKTeX et Overleaf. Sur Overleaf, importez d’abord l’image dans le projet ; sur un ordinateur, le fichier doit se trouver dans le même dossier que le fichier .tex ou dans un dossier indiqué avec \\graphicspath.",
+ "sections": [
+  {
+   "h2": "Réponse rapide : une figure avec légende à copier",
+   "paragraphs": [
+    "Ce document compile dès qu’un fichier diagramme.pdf, diagramme.png ou diagramme.jpg se trouve à côté du fichier .tex. Vous pouvez omettre l’extension ; LaTeX essaie les formats qu’il prend en charge. \\centering centre l’image, et \\label doit venir après \\caption pour que \\ref affiche le bon numéro.",
+    "Dans les figures, la légende se place en général sous l’image, dans les tableaux au-dessus."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{graphicx}\n\n\\begin{document}\n\n\\begin{figure}[htbp]\n  \\centering\n  \\includegraphics[width=0.8\\textwidth]{diagramme}\n  \\caption{Résultats de l'enquête}\n  \\label{fig:enquete}\n\\end{figure}\n\nLa figure~\\ref{fig:enquete} montre ...\n\n\\end{document}"
+  },
+  {
+   "h2": "Quels formats d’image fonctionnent ?",
+   "paragraphs": [
+    "Le format dépend du programme qui compile votre document. La plupart des éditeurs et Overleaf utilisent pdfLaTeX par défaut. Utilisez le PDF pour les schémas et les graphiques, car les images vectorielles restent nettes à tout niveau de zoom, et le PNG ou le JPG pour les photos et les captures d’écran."
+   ],
+   "table": {
+    "head": [
+     "Moteur",
+     "Formats",
+     "Remarque"
+    ],
+    "rows": [
+     [
+      "pdfLaTeX, LuaLaTeX",
+      "PDF, PNG, JPG",
+      "l’EPS est converti automatiquement en PDF dans les versions actuelles de TeX Live et MiKTeX"
+     ],
+     [
+      "XeLaTeX",
+      "PDF, PNG, JPG, EPS",
+      ""
+     ],
+     [
+      "latex (sortie DVI)",
+      "EPS",
+      "rarement utilisé aujourd’hui"
+     ],
+     [
+      "tous les moteurs",
+      "SVG",
+      "pas directement : convertissez en PDF, ou utilisez le package svg avec Inkscape installé"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Images dans un dossier : \\graphicspath",
+   "paragraphs": [
+    "Avec beaucoup d’images, rangez-les dans un sous-dossier. \\graphicspath dans le préambule indique à LaTeX où chercher ; notez les doubles accolades et la barre oblique à la fin du nom du dossier. Plusieurs dossiers s’écrivent à la suite : \\graphicspath{{images/}{graphiques/}}.",
+    "Astuce : évitez les espaces, les accents et les points en trop dans les noms de fichiers d’images. Des noms comme resultats-enquete-2025.png fonctionnent partout, alors que les noms avec des espaces posent problème dans certaines configurations."
+   ],
+   "code": "% dossier du projet\n% memoire.tex\n% images/diagramme.pdf\n% images/photo.jpg\n\n% préambule : chercher aussi dans images/\n\\graphicspath{{images/}}\n\n% dans le texte : ni dossier ni extension nécessaires\n\\includegraphics[width=\\linewidth]{photo}"
+  },
+  {
+   "h2": "Taille, rotation et recadrage",
+   "paragraphs": [
+    "Indiquez seulement la largeur ou seulement la hauteur, et l’image garde ses proportions. Les tailles relatives comme 0.8\\textwidth s’adaptent quand la mise en page change, ce qui vaut mieux que des centimètres fixes. Les options se séparent par des virgules à l’intérieur des crochets."
+   ],
+   "table": {
+    "head": [
+     "Option",
+     "Effet"
+    ],
+    "rows": [
+     [
+      "`width=0.8\\textwidth`",
+      "80 % de la largeur du texte, la hauteur suit"
+     ],
+     [
+      "`width=\\linewidth`",
+      "toute la largeur de la ligne courante, y compris dans les colonnes et les minipages"
+     ],
+     [
+      "`height=5cm`",
+      "hauteur fixe, la largeur suit"
+     ],
+     [
+      "`width=6cm,height=4cm,keepaspectratio`",
+      "aussi grande que possible dans 6 × 4 cm, sans déformation"
+     ],
+     [
+      "`scale=0.5`",
+      "la moitié de la taille d’origine"
+     ],
+     [
+      "`angle=90`",
+      "rotation de 90 degrés dans le sens inverse des aiguilles d’une montre"
+     ],
+     [
+      "`trim=1cm 0 1cm 2cm,clip`",
+      "rogne à gauche, en bas, à droite, en haut"
+     ],
+     [
+      "`page=3`",
+      "page 3 d’un PDF de plusieurs pages"
+     ],
+     [
+      "`draft`",
+      "seulement un cadre avec le nom du fichier, compilation plus rapide"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Placement : pourquoi l’image atterrit ailleurs",
+   "paragraphs": [
+    "Une figure est un flottant : LaTeX la déplace là où elle tient sans laisser de grand vide, ce qui peut être la page suivante. L’argument optionnel après \\begin{figure} liste les positions autorisées. Utilisez [htbp] et faites référence à la figure avec \\ref au lieu d’écrire « l’image ci-dessous ».",
+    "Si l’image doit rester exactement à sa place dans le texte, chargez le package float et écrivez \\begin{figure}[H]. Une image sans environnement figure reste aussi en place, mais n’a ni légende ni numéro. Les tableaux flottent de la même manière, voir [les tableaux en LaTeX](guide:latex-tables)."
+   ],
+   "table": {
+    "head": [
+     "Option",
+     "Signification"
+    ],
+    "rows": [
+     [
+      "`h`",
+      "ici, à cet endroit du texte si la place suffit"
+     ],
+     [
+      "`t`",
+      "en haut d’une page"
+     ],
+     [
+      "`b`",
+      "en bas d’une page"
+     ],
+     [
+      "`p`",
+      "sur une page séparée réservée aux flottants"
+     ],
+     [
+      "`!`",
+      "ignorer certaines limites internes de LaTeX"
+     ],
+     [
+      "`H`",
+      "exactement ici, sans flotter (package float)"
+     ],
+     [
+      "`htbp`",
+      "toutes les positions autorisées, le choix le plus fiable"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Deux images côte à côte avec subcaption",
+   "paragraphs": [
+    "Le package subcaption donne à chaque image sa propre légende (a), (b) et une légende principale commune. Chaque subfigure reçoit une largeur ; deux fois 0.48\\textwidth plus \\hfill remplissent la ligne. [b] aligne les sous-figures par le bas, ce qui garde les légendes sur une même ligne même si les images n’ont pas la même hauteur.",
+    "Remarque : les anciens packages subfigure et subfig font la même chose mais ne sont pas compatibles avec subcaption. N’en utilisez qu’un seul, et préférez subcaption dans les nouveaux documents."
+   ],
+   "code": "% préambule : \\usepackage{graphicx} \\usepackage{subcaption}\n\\begin{figure}[htbp]\n  \\centering\n  \\begin{subfigure}[b]{0.48\\textwidth}\n    \\centering\n    \\includegraphics[width=\\textwidth]{avant}\n    \\caption{Avant}\n    \\label{fig:avant}\n  \\end{subfigure}\n  \\hfill\n  \\begin{subfigure}[b]{0.48\\textwidth}\n    \\centering\n    \\includegraphics[width=\\textwidth]{apres}\n    \\caption{Après}\n    \\label{fig:apres}\n  \\end{subfigure}\n  \\caption{Comparaison avant et après}\n  \\label{fig:comparaison}\n\\end{figure}\n\nLa figure~\\ref{fig:apres} renvoie à l'image de droite, (b)."
+  },
+  {
+   "h2": "Côte à côte sans sous-légendes",
+   "paragraphs": [
+    "Si les deux images n’ont besoin que d’une seule légende commune, placez les deux \\includegraphics dans une même figure avec \\hfill entre elles. La somme de leurs largeurs doit rester inférieure à la largeur de la ligne, sinon la seconde image passe à la ligne."
+   ],
+   "code": "\\begin{figure}[htbp]\n  \\centering\n  \\includegraphics[width=0.45\\textwidth]{gauche}\n  \\hfill\n  \\includegraphics[width=0.45\\textwidth]{droite}\n  \\caption{Deux images avec une seule légende}\n\\end{figure}"
+  },
+  {
+   "h2": "Habiller une image avec du texte",
+   "paragraphs": [
+    "wrapfig permet au paragraphe de contourner une image. {r} ou {l} fixe le côté, le second argument la largeur de l’espace réservé. Placez wrapfigure juste avant un paragraphe, pas juste avant une liste ou un titre de section, sinon l’espace peut se retrouver au mauvais endroit."
+   ],
+   "code": "% préambule : \\usepackage{wrapfig}\n\\begin{wrapfigure}{r}{0.4\\textwidth}\n  \\centering\n  \\includegraphics[width=0.38\\textwidth]{logo}\n  \\caption{Le logo}\n\\end{wrapfigure}\nLe texte de ce paragraphe contourne l'image à droite ..."
+  },
+  {
+   "h2": "Erreurs fréquentes et solutions",
+   "table": {
+    "head": [
+     "Message d’erreur",
+     "Cause",
+     "Solution"
+    ],
+    "rows": [
+     [
+      "File `diagramme' not found",
+      "mauvais nom ou mauvais dossier, ou erreur de majuscules et minuscules",
+      "vérifiez le chemin et `\\graphicspath` ; les noms sont sensibles à la casse sous Linux et sur Overleaf"
+     ],
+     [
+      "`Undefined control sequence` (\\includegraphics)",
+      "graphicx n’est pas chargé",
+      "ajoutez `\\usepackage{graphicx}`"
+     ],
+     [
+      "`Unknown graphics extension: .svg`",
+      "le moteur ne lit pas ce format",
+      "convertissez en PDF ou en PNG"
+     ],
+     [
+      "`Cannot determine size of graphic` (no BoundingBox)",
+      "PNG ou JPG compilé avec latex vers DVI",
+      "compilez avec pdfLaTeX"
+     ],
+     [
+      "`Not in outer par mode`",
+      "une figure dans une minipage, une cellule de tableau ou un autre flottant",
+      "utilisez l’image sans figure à cet endroit, ou subcaption"
+     ],
+     [
+      "`Too many unprocessed floats`",
+      "beaucoup de figures à la suite que LaTeX n’arrive pas à placer",
+      "autorisez `[htbp]`, ou ajoutez `\\clearpage` pour les vider"
+     ],
+     [
+      "`h' float specifier changed to `ht'",
+      "seulement `[h]` indiqué, et la place manquait",
+      "utilisez `[htbp]` ou `[H]`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Légendes, références et liste des figures",
+   "paragraphs": [
+    "\\caption numérote les figures automatiquement et les ajoute à \\listoffigures, qui affiche la liste de toutes les figures avec leurs numéros de page. Pour une entrée plus courte dans cette liste, donnez-la entre crochets : \\caption[Enquête]{Résultats de l’enquête auprès de 200 étudiants}.",
+    "Si vous modifiez vos fichiers .tex en déplacement, Texlet les ouvre depuis iCloud Drive ou d’autres apps et les modifie là où ils se trouvent, pratique pour corriger une légende ou une phrase. Compilez la version avec les images sur un ordinateur ou dans Overleaf, comme décrit dans [LaTeX sur iPad et iPhone](guide:latex-on-ipad)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment insérer une image en LaTeX ?",
+   "a": "Ajoutez \\usepackage{graphicx} au préambule et écrivez \\includegraphics[width=0.8\\textwidth]{nomdufichier} dans le texte. Pour une légende, entourez-la de \\begin{figure} … \\end{figure} avec \\caption{…}."
+  },
+  {
+   "q": "Comment changer la taille d’une image en LaTeX ?",
+   "a": "Utilisez width ou height dans les options, par exemple \\includegraphics[width=0.5\\textwidth]{photo} ou [height=4cm]. Si vous n’en donnez qu’une, les proportions sont conservées."
+  },
+  {
+   "q": "Comment garder une image exactement là où je l’ai placée ?",
+   "a": "Chargez le package float et utilisez \\begin{figure}[H]. Sans lui, [htbp] laisse LaTeX placer la figure à proximité, ce qui rend en général mieux."
+  },
+  {
+   "q": "Comment mettre deux images côte à côte en LaTeX ?",
+   "a": "Chargez subcaption et placez deux environnements subfigure de largeur 0.48\\textwidth dans une même figure, séparés par \\hfill. Pour une seule légende commune, deux \\includegraphics avec \\hfill entre eux suffisent."
+  },
+  {
+   "q": "Peut-on utiliser des images SVG en LaTeX ?",
+   "a": "Pas directement avec \\includegraphics. Convertissez le SVG en PDF, par exemple avec Inkscape, ou utilisez le package svg, qui demande Inkscape installé et le shell escape activé."
+  },
+  {
+   "q": "Pourquoi LaTeX affiche-t-il File not found pour mon image ?",
+   "a": "Le fichier n’est pas là où LaTeX cherche : à côté du fichier .tex ou dans un dossier indiqué avec \\graphicspath. Vérifiez les majuscules et minuscules, le nom du dossier et, sur Overleaf, que le fichier a bien été importé."
+  },
+  {
+   "q": "Comment centrer une image en LaTeX ?",
+   "a": "Écrivez \\centering dans l’environnement figure, avant \\includegraphics. Hors d’une figure, utilisez \\begin{center} … \\end{center}."
+  },
+  {
+   "q": "Comment rogner une image en LaTeX ?",
+   "a": "Utilisez trim et clip : \\includegraphics[trim=1cm 0 1cm 2cm,clip]{photo} coupe 1 cm à gauche, 0 en bas, 1 cm à droite et 2 cm en haut."
+  }
+ ]
+}

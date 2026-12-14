@@ -1,0 +1,393 @@
+{
+ "source": "monitor-linux-server-iphone",
+ "app": "serverline",
+ "slug": "surveiller-serveur-linux-iphone",
+ "title": "Surveiller un serveur Linux depuis l’iPhone : commandes",
+ "description": "Surveiller un serveur Linux depuis l’iPhone : uptime, free -h, df -h, htop, systemctl et docker stats expliqués, avec les seuils et alertes qui comptent.",
+ "h1": "Surveiller un serveur Linux depuis votre iPhone",
+ "intro": "Pour surveiller un serveur Linux depuis un iPhone, connectez-vous avec une app SSH et lancez six commandes : uptime pour la charge, free -h pour la mémoire, df -h pour l’espace disque, htop pour les processus, systemctl --failed pour les services plantés et docker ps pour les conteneurs. Cela prend moins d’une minute et vous dit si le serveur va bien. Pour les problèmes que vous ne regardez pas, il vous faut aussi des alertes : une app de surveillance avec widgets et notifications, ou un outil comme Uptime Kuma ou Netdata qui vérifie à votre place.\n\nCe guide explique chaque commande et ce qu’il faut regarder dans la sortie, les seuils qui comptent vraiment (disque au-delà de 90 %, charge au-dessus du nombre de cœurs, swap qui ne cesse de grossir), comment trouver ce qui remplit un disque, et comment se comparent les outils de surveillance courants.",
+ "sections": [
+  {
+   "h2": "Le bilan de santé en une minute",
+   "paragraphs": [
+    "Connectez-vous en SSH (notre guide [SSH depuis l’iPhone et l’iPad](guide:ssh-on-iphone) couvre la mise en place) et lancez ces commandes dans l’ordre. Chacune répond à une question : le CPU est-il surchargé, la mémoire s’épuise-t-elle, un disque se remplit-il, quelque chose a-t-il planté ?"
+   ],
+   "code": "uptime                      # charge moyenne sur 1, 5 et 15 minutes\nnproc                       # nombre de cœurs CPU, à comparer avec la charge\nfree -h                     # mémoire et swap\ndf -h -x tmpfs -x devtmpfs  # espace disque par système de fichiers\nsystemctl --failed          # services plantés ou non démarrés\ndocker ps -a                # conteneurs et leur état (si vous utilisez Docker)",
+   "table": {
+    "head": [
+     "Commande",
+     "À regarder",
+     "Signe d’alerte"
+    ],
+    "rows": [
+     [
+      "`uptime`",
+      "Les trois valeurs de charge moyenne",
+      "Charge sur 15 minutes au-dessus du nombre de cœurs"
+     ],
+     [
+      "`free -h`",
+      "La colonne `available` et la ligne Swap",
+      "Disponible sous 10 % du total, swap en hausse"
+     ],
+     [
+      "`df -h`",
+      "La colonne `Use%`",
+      "Un vrai système de fichiers au-delà de 90 %"
+     ],
+     [
+      "`htop` ou `top`",
+      "Processus les plus gourmands en CPU et mémoire, `wa` et `st`",
+      "Un processus bloqué à 100 %, iowait élevé"
+     ],
+     [
+      "`systemctl --failed`",
+      "Nombre d’unités listées",
+      "La moindre unité listée"
+     ],
+     [
+      "`docker ps -a`",
+      "La colonne `STATUS`",
+      "`Restarting` ou un `Exited` inattendu"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "uptime et la charge moyenne expliqués",
+   "paragraphs": [
+    "uptime affiche depuis combien de temps le serveur tourne et trois charges moyennes : sur la dernière minute, les 5 et les 15 dernières minutes. La charge est le nombre moyen de processus en cours d’exécution ou en attente. Sous Linux, elle compte aussi les processus qui attendent le disque ou un stockage réseau (état D) : une charge élevée ne signifie donc pas toujours un CPU occupé.",
+    "Le chiffre n’a de sens qu’à côté du nombre de cœurs. Une charge de 4 va très bien sur un serveur à 8 cœurs et signifie un embouteillage sur un VPS à 2 cœurs. Divisez la charge par nproc :"
+   ],
+   "code": "$ uptime\n 14:02:11 up 41 days,  3:17,  1 user,  load average: 3.84, 2.10, 1.45\n$ nproc\n2",
+   "table": {
+    "head": [
+     "Charge par cœur",
+     "Signification"
+    ],
+    "rows": [
+     [
+      "moins de 0,7",
+      "Détendu, de la marge"
+     ],
+     [
+      "autour de 1,0",
+      "Pleinement utilisé, suit encore"
+     ],
+     [
+      "plus de 1,0 pendant 15 minutes",
+      "Le travail s’accumule, le serveur paraît lent"
+     ],
+     [
+      "charge élevée, CPU faible dans top",
+      "Les processus attendent les E/S : disque lent, disque plein, NFS ou swap"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Mémoire : free -h, available et swap",
+   "paragraphs": [
+    "Lisez la colonne available, pas free. Linux utilise la mémoire libre comme cache disque (buff/cache) et la rend quand les programmes en ont besoin : une petite valeur free est donc normale. available est ce que les programmes peuvent encore obtenir sans swapper."
+   ],
+   "code": "$ free -h\n               total        used        free      shared  buff/cache   available\nMem:           3.8Gi       2.1Gi       214Mi        45Mi       1.8Gi       1.5Gi\nSwap:          2.0Gi       310Mi       1.7Gi\n\n# le serveur swappe-t-il activement ? surveiller les colonnes si et so\nvmstat 1 5\n\n# le noyau a-t-il tué un processus faute de mémoire ?\njournalctl -k | grep -i \"out of memory\"",
+   "list": [
+    "Un peu de swap utilisé n’est pas un problème en soi. Les pages rarement utilisées sont déplacées et y restent.",
+    "Le problème, c’est le swap actif : si si et so dans vmstat affichent des valeurs non nulles seconde après seconde, le serveur manque de RAM et tout ralentit.",
+    "Out of memory: Killed process dans le journal du noyau signifie que l’OOM killer a terminé un processus, souvent une base de données ou un conteneur. Ajoutez de la RAM, limitez le service ou trouvez la fuite."
+   ]
+  },
+  {
+   "h2": "Vérifier l’espace disque sous Linux : df -h et du",
+   "paragraphs": [
+    "df -h affiche chaque système de fichiers monté avec sa taille, l’espace utilisé et Use%. Les options -x tmpfs -x devtmpfs masquent les systèmes de fichiers en mémoire qui encombrent la liste. Si les écritures échouent alors que df montre de l’espace libre, vérifiez les inodes avec df -i : des millions de petits fichiers (files d’attente mail, fichiers de session, cache) peuvent épuiser les inodes avant l’espace.",
+    "Une fois le disque plein identifié, du trouve le dossier. La commande ci-dessous reste sur un seul système de fichiers (-x), liste la taille de chaque dossier de premier niveau et place les plus gros en bas. Répétez-la dans le plus gros dossier jusqu’à trouver le coupable."
+   ],
+   "code": "df -h -x tmpfs -x devtmpfs\ndf -i                                   # inodes, si df -h semble correct\nsudo du -xh --max-depth=1 / 2>/dev/null | sort -h | tail -n 15\nsudo du -xh --max-depth=1 /var | sort -h | tail -n 10"
+  },
+  {
+   "h2": "Ce qui remplit le plus souvent le disque d’un serveur",
+   "table": {
+    "head": [
+     "Coupable",
+     "Vérifier",
+     "Nettoyer"
+    ],
+    "rows": [
+     [
+      "Journal systemd",
+      "`journalctl --disk-usage`",
+      "`sudo journalctl --vacuum-size=500M`"
+     ],
+     [
+      "Anciens fichiers de log",
+      "`sudo du -sh /var/log/*`",
+      "Corriger logrotate, supprimer les vieux fichiers `*.gz`"
+     ],
+     [
+      "Images, volumes et cache de build Docker",
+      "`docker system df`",
+      "`docker image prune`, `docker builder prune`"
+     ],
+     [
+      "Logs des conteneurs",
+      "`sudo du -sh /var/lib/docker/containers`",
+      "Définir `max-size` pour le pilote de log json-file"
+     ],
+     [
+      "Cache des paquets",
+      "`du -sh /var/cache/apt`",
+      "`sudo apt clean` (ou `sudo dnf clean all`)"
+     ],
+     [
+      "Fichiers supprimés encore ouverts",
+      "`sudo lsof +L1`",
+      "Redémarrer le processus qui les garde ouverts"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "Important : docker system prune -a --volumes supprime aussi les conteneurs arrêtés et les volumes inutilisés, qui peuvent contenir des données de base de données. Regardez d’abord docker system df et docker volume ls, et ne supprimez que ce que vous comprenez.",
+    "Sur ext4, environ 5 % du disque sont réservés à root par défaut. C’est pourquoi df peut afficher 100 % pour les utilisateurs normaux alors que root peut encore écrire un peu, ce qui garde souvent le serveur en vie assez longtemps pour faire le ménage."
+   ]
+  },
+  {
+   "h2": "CPU et processus : htop et top",
+   "paragraphs": [
+    "htop affiche une liste de processus en direct et en couleurs, avec des barres CPU et mémoire en haut. Il fonctionne bien dans un terminal de téléphone une fois que vous connaissez quelques touches. S’il n’est pas installé, sudo apt install htop (Debian, Ubuntu) ou sudo dnf install htop (Fedora, RHEL avec EPEL) l’ajoute. top est toujours là et utilise des touches d’une lettre.",
+    "Deux valeurs de la ligne CPU de top comptent sur un serveur : wa (iowait, le CPU attend le disque) et st (steal, l’hyperviseur donne à votre VPS moins de CPU qu’il n’en demande). Un steal élevé sur un VPS bon marché signale un voisin bruyant, pas un problème dans votre logiciel."
+   ],
+   "table": {
+    "head": [
+     "Tâche",
+     "htop",
+     "top"
+    ],
+    "rows": [
+     [
+      "Trier par CPU",
+      "`P` (ou `F6` pour choisir une colonne)",
+      "`P`"
+     ],
+     [
+      "Trier par mémoire",
+      "`M`",
+      "`M`"
+     ],
+     [
+      "Afficher chaque cœur",
+      "Affiché en haut",
+      "`1`"
+     ],
+     [
+      "Filtrer ou chercher",
+      "`F4` filtre, `F3` recherche",
+      "`o` puis p. ex. `COMMAND=nginx`"
+     ],
+     [
+      "Vue arborescente",
+      "`F5`",
+      "`V`"
+     ],
+     [
+      "Tuer un processus",
+      "`F9`",
+      "`k`"
+     ],
+     [
+      "Quitter",
+      "`q` ou `F10`",
+      "`q`"
+     ]
+    ]
+   },
+   "code": "# instantané sans écran interactif, pratique sur un petit écran\nps aux --sort=-%cpu | head -n 8\nps aux --sort=-%mem | head -n 8"
+  },
+  {
+   "h2": "Services : systemctl status, --failed et journalctl -u",
+   "paragraphs": [
+    "systemctl --failed liste chaque unité plantée ou qui n’a pas démarré. Une liste vide, c’est ce que vous voulez. Pour un service précis, systemctl status indique s’il est actif, depuis quand, son PID principal, sa mémoire et les dernières lignes de log. journalctl -u affiche le journal complet d’une unité."
+   ],
+   "code": "systemctl --failed\nsystemctl status nginx\njournalctl -u nginx -n 50 --no-pager     # 50 dernières lignes\njournalctl -u nginx --since \"1 hour ago\"\njournalctl -u nginx -f                   # suivre en direct, Ctrl+C pour arrêter\njournalctl -p err -b                     # toutes les erreurs depuis le dernier démarrage\nsudo systemctl restart nginx",
+   "list": [
+    "Active: active (running), c’est sain. Active: failed affiche le code de sortie et en général la raison quelques lignes plus bas.",
+    "activating (auto-restart) encore et encore signifie que le service plante en boucle. C’est le journal, pas le statut, qui vous dit pourquoi.",
+    "Le service SSH s’appelle ssh sous Debian et Ubuntu, et sshd sous Fedora, RHEL et la plupart des autres."
+   ]
+  },
+  {
+   "h2": "Conteneurs Docker : docker ps et docker stats",
+   "paragraphs": [
+    "docker ps -a liste tous les conteneurs, y compris ceux arrêtés. C’est la colonne STATUS qui compte : Up 3 days, c’est bon, Restarting signale une boucle de plantage, et Exited (137) signifie que le conteneur a été tué par SIGKILL, très souvent par l’OOM killer. docker stats affiche CPU, mémoire, réseau et E/S disque par conteneur."
+   ],
+   "code": "docker ps -a --format 'table {{.Names}}\\t{{.Status}}\\t{{.Image}}'\ndocker stats --no-stream            # un instantané au lieu d'une vue en direct\ndocker logs --tail 100 -f myapp     # 100 dernières lignes, puis suivi\ndocker inspect -f '{{.State.OOMKilled}} {{.RestartCount}}' myapp\ndocker system df                    # disque utilisé par images, conteneurs, volumes"
+  },
+  {
+   "h2": "Les seuils qui comptent",
+   "paragraphs": [
+    "Ce sont des points de départ raisonnables pour un petit serveur ou un VPS. Ajustez-les une fois que vous savez à quoi ressemble la normale sur votre machine."
+   ],
+   "table": {
+    "head": [
+     "Métrique",
+     "Avertissement",
+     "Critique",
+     "Pourquoi"
+    ],
+    "rows": [
+     [
+      "Occupation disque (`df -h`)",
+      "80 %",
+      "90 %",
+      "Bases de données, logs et mises à jour échouent quand le disque est plein"
+     ],
+     [
+      "Inodes (`df -i`)",
+      "80 %",
+      "90 %",
+      "Plus de nouveaux fichiers possibles, même avec de l’espace libre"
+     ],
+     [
+      "Charge par cœur (15 min)",
+      "1,0",
+      "2,0",
+      "Le travail s’accumule, les temps de réponse augmentent"
+     ],
+     [
+      "Mémoire disponible",
+      "moins de 15 %",
+      "moins de 5 %",
+      "Étape suivante : swap ou OOM killer"
+     ],
+     [
+      "Activité swap (`vmstat` si/so)",
+      "occasionnelle",
+      "constante",
+      "Un swap constant ralentit tout"
+     ],
+     [
+      "Unités en échec",
+      "1",
+      "tout service critique",
+      "Un service arrêté est une panne"
+     ],
+     [
+      "Redémarrages de conteneur",
+      "compteur en hausse",
+      "statut `Restarting`",
+      "Boucle de plantage ou OOM kills"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Un script de santé à lancer d’un toucher",
+   "paragraphs": [
+    "Taper six commandes sur un clavier de téléphone est fastidieux. Enregistrez une fois ce script sur le serveur, rendez-le exécutable avec chmod +x ~/health.sh, et vous obtenez les chiffres importants dans une sortie courte. Il n’affiche que les disques à 80 % ou plus, les unités en échec et les conteneurs qui ne tournent pas : un serveur en bonne santé n’affiche que trois lignes."
+   ],
+   "code": "#!/bin/sh\n# ~/health.sh : l'état du serveur sur un écran, lisible sur un téléphone\necho \"== $(hostname)  $(uptime -p)\"\necho \"load: $(cut -d' ' -f1-3 /proc/loadavg)  cores: $(nproc)\"\nfree -h | awk 'NR==2{print \"mem: used \" $3 \" of \" $2 \", available \" $7} NR==3{print \"swap: used \" $3 \" of \" $2}'\ndf -h -x tmpfs -x devtmpfs | awk 'NR>1 && $5+0 >= 80 {print \"disk \" $6 \": \" $5 \" used\"}'\nsystemctl --failed --no-legend --plain | awk '{print \"FAILED: \" $1}'\ncommand -v docker >/dev/null && docker ps -a --filter status=exited --filter status=restarting --format 'container {{.Names}}: {{.Status}}'"
+  },
+  {
+   "h2": "Alertes et widgets sur l’iPhone",
+   "paragraphs": [
+    "Vérifier à la main n’aide que quand vous regardez. Pour apprendre qu’un disque est plein ou qu’un service s’est arrêté avant vos utilisateurs, quelque chose doit vérifier régulièrement et vous prévenir. Vous avez trois options, et beaucoup les combinent :"
+   ],
+   "list": [
+    "Une app iPhone qui surveille elle-même le serveur et affiche les chiffres dans des widgets d’écran d’accueil, avec des notifications quand quelque chose ne va pas. Rapide à mettre en place, aucun logiciel supplémentaire à faire tourner.",
+    "Un outil de surveillance auto-hébergé sur le serveur ou sur une seconde machine, avec des notifications push via Telegram, ntfy, e-mail ou autre.",
+    "Un service externe de disponibilité qui interroge votre site depuis Internet. Il voit les pannes exactement comme vos visiteurs, mais ne sait rien du disque, de la mémoire ou des services."
+   ]
+  },
+  {
+   "h2": "Uptime Kuma, Netdata et autres outils comparés",
+   "paragraphs": [
+    "Les outils de surveillance règlent différentes parties du problème. Les tests de disponibilité répondent à « est-ce joignable ? », les agents de métriques à « pourquoi est-ce lent ? ». Voici comment se comparent les choix courants :"
+   ],
+   "table": {
+    "head": [
+     "Outil",
+     "Type",
+     "Ce qu’il surveille",
+     "Idéal pour"
+    ],
+    "rows": [
+     [
+      "Uptime Kuma",
+      "Auto-hébergé, open source",
+      "HTTP, TCP, ping, DNS, mots clés, certificats",
+      "Pages de statut et notifications de panne"
+     ],
+     [
+      "Netdata",
+      "Agent sur chaque serveur, open source",
+      "CPU, mémoire, disque, services, conteneurs à la seconde",
+      "Tableaux de bord détaillés en direct et alertes intégrées"
+     ],
+     [
+      "Prometheus + Grafana",
+      "Ensemble auto-hébergé",
+      "Tout ce qui a un exporter (node_exporter pour Linux)",
+      "Nombreux serveurs, tableaux de bord sur mesure, long historique"
+     ],
+     [
+      "Services de disponibilité hébergés",
+      "SaaS, offres gratuites fréquentes",
+      "Joignabilité depuis l’extérieur",
+      "Savoir quand le site est en panne pour les visiteurs"
+     ],
+     [
+      "App de surveillance iPhone",
+      "App sur votre téléphone",
+      "CPU, mémoire, disque, services, conteneurs",
+      "Un à quelques serveurs, un coup d'œil sur l’écran d’accueil"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "La surveillance avec Serverline",
+   "paragraphs": [
+    "Serverline: Client SSH et SFTP est une app SSH pour iPhone, iPad et Mac qui combine le terminal et la surveillance. Dans le terminal, htop, vim et tmux fonctionnent en couleurs complètes, et une barre de touches vous donne Esc, Ctrl, Tab et les flèches. Côté surveillance, l’app affiche CPU, mémoire, disque et état dans des widgets d’écran d’accueil, surveille les services systemd et les conteneurs Docker, peut transformer la sortie de commandes en lecture seule en métriques personnalisées, et vous alerte quand un serveur tombe, qu’un disque se remplit ou qu’un service s’arrête, avec un historique des 30 derniers jours.",
+    "La version gratuite comprend le terminal complet pour 3 serveurs au maximum. Widgets, alertes et historique sur 30 jours font partie de Serverline Pro. Si vous surveillez aussi une base de données, notre guide sur [les métriques de base de données sur l’iPhone](guide:database-monitoring-widget) montre les requêtes à garder à l'œil."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment surveiller un serveur Linux depuis mon iPhone ?",
+   "a": "Installez une app SSH, connectez-vous au serveur et lancez uptime, free -h, df -h, systemctl --failed et docker ps. Pour une surveillance continue, utilisez une app avec widgets et alertes, ou un outil comme Uptime Kuma ou Netdata qui envoie des notifications push."
+  },
+  {
+   "q": "Existe-t-il une app de surveillance de serveur pour iOS ?",
+   "a": "Oui. Certains clients SSH pour iOS intègrent la surveillance, par exemple Serverline avec widgets, alertes et contrôle des services. Vous pouvez aussi ouvrir les tableaux de bord web de Netdata, Grafana ou Uptime Kuma dans Safari et recevoir leurs notifications via des apps comme Telegram ou ntfy."
+  },
+  {
+   "q": "Comment vérifier l’espace disque sous Linux ?",
+   "a": "Lancez df -h pour voir l’espace utilisé et libre par système de fichiers. Pour trouver ce qui occupe la place, lancez sudo du -xh --max-depth=1 / | sort -h et répétez dans le plus gros dossier. Si les écritures échouent malgré de l’espace libre, vérifiez les inodes avec df -i."
+  },
+  {
+   "q": "Qu’est-ce qu’une bonne charge moyenne ?",
+   "a": "Comparez-la au nombre de cœurs CPU donné par nproc. Une charge sur 15 minutes inférieure au nombre de cœurs va bien. Durablement au-dessus, des processus attendent. Sous Linux, les processus qui attendent les E/S disque comptent aussi : regardez donc aussi si wa est élevé dans top."
+  },
+  {
+   "q": "Pourquoi la mémoire libre est-elle si basse sur mon serveur Linux ?",
+   "a": "Linux utilise la RAM inutilisée comme cache disque. Regardez plutôt la colonne available de free -h : c’est la mémoire que les programmes peuvent encore utiliser. Une mémoire disponible basse combinée à un swap actif est le vrai signe d’alerte."
+  },
+  {
+   "q": "Comment savoir pourquoi un service systemd s’est arrêté ?",
+   "a": "Lancez systemctl status nomduservice pour l’état et le code de sortie, puis journalctl -u nomduservice -n 100 --no-pager pour les lignes de log avant l’arrêt. systemctl --failed liste toutes les unités actuellement en échec."
+  },
+  {
+   "q": "Que signifie Exited (137) dans docker ps ?",
+   "a": "Le conteneur a été arrêté par SIGKILL (128 + 9). Le plus souvent, l’OOM killer du noyau l’a terminé faute de mémoire. docker inspect -f '{{.State.OOMKilled}}' nomduconteneur vous dit si c’était le cas."
+  },
+  {
+   "q": "À partir de quand s’inquiéter de l’occupation disque ?",
+   "a": "Prévoyez un nettoyage à 80 % et agissez à 90 %. Logs, bases de données et mises à jour de paquets peuvent échouer sur un disque plein, et un système de fichiers racine plein peut empêcher des services de démarrer."
+  },
+  {
+   "q": "htop est-il meilleur que top ?",
+   "a": "htop est plus facile à lire et à utiliser : barres en couleur, défilement, filtre avec F4 et vue arborescente avec F5. top est installé partout et suffit pour un coup d'œil rapide. Les deux affichent les mêmes données de processus."
+  }
+ ]
+}

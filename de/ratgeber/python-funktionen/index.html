@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Funktionen einfach erklärt: def, return, Parameter</title>
+<meta name="description" content="Python Funktionen einfach erklärt: def, Parameter, return, Standardwerte, *args und **kwargs, lokale Variablen, Docstrings, lambda und Übungen.">
+<link rel="canonical" href="https://jlauapps.com/de/ratgeber/python-funktionen/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/python-functions/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/python-funktionen/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/funciones-python/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/fonctions-python/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/python-functions/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/python-functions/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Python Funktionen einfach erklärt: def, return, Parameter">
+<meta property="og:description" content="Python Funktionen einfach erklärt: def, Parameter, return, Standardwerte, *args und **kwargs, lokale Variablen, Docstrings, lambda und Übungen.">
+<meta property="og:url" content="https://jlauapps.com/de/ratgeber/python-funktionen/">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/de-python-funktionen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6450125642">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Python Funktionen einfach erklärt: def, return, Parameter und lambda", "description": "Python Funktionen einfach erklärt: def, Parameter, return, Standardwerte, *args und **kwargs, lokale Variablen, Docstrings, lambda und Übungen.", "inLanguage": "de", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/de/ratgeber/python-funktionen/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Pylet", "url": "https://jlauapps.com/de/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/de/"}, {"@type": "ListItem", "position": 2, "name": "Ratgeber", "item": "https://jlauapps.com/de/ratgeber/"}, {"@type": "ListItem", "position": 3, "name": "Python Funktionen einfach erklärt: def, return, Parameter und lambda", "item": "https://jlauapps.com/de/ratgeber/python-funktionen/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wie definiere ich eine Funktion in Python?", "acceptedAnswer": {"@type": "Answer", "text": "def, dann der Name, die Parameter in Klammern und ein Doppelpunkt, darunter der eingerückte Rumpf: def begruessen(name): und in der nächsten Zeile eingerückt print(\"Hallo\", name). Aufrufen mit begruessen(\"Ada\")."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Parameter und Argument?", "acceptedAnswer": {"@type": "Answer", "text": "Ein Parameter ist der Name in der Definition, etwa breite in def flaeche(breite, hoehe). Ein Argument ist der konkrete Wert beim Aufruf, etwa 4 in flaeche(4, 3)."}}, {"@type": "Question", "name": "Was macht return in Python?", "acceptedAnswer": {"@type": "Answer", "text": "return beendet die Funktion und gibt einen Wert an die aufrufende Stelle zurück, zum Beispiel ergebnis = flaeche(4, 3). Ohne return gibt eine Funktion None zurück."}}, {"@type": "Question", "name": "Was sind *args und **kwargs?", "acceptedAnswer": {"@type": "Answer", "text": "*args sammelt zusätzliche Positionsargumente in einem Tupel, **kwargs zusätzliche Schlüsselwortargumente in einem dict. So kann eine Funktion beliebig viele Argumente annehmen, so wie print()."}}, {"@type": "Question", "name": "Warum gibt meine Funktion None zurück?", "acceptedAnswer": {"@type": "Answer", "text": "Entweder fehlt das return, es wird nie erreicht (etwa in einem if, das nicht zutrifft), oder du hast print() statt return benutzt. print zeigt den Wert nur an, gibt ihn aber nicht zurück."}}, {"@type": "Question", "name": "Was ist eine lambda-Funktion?", "acceptedAnswer": {"@type": "Answer", "text": "Eine kleine Funktion ohne Namen in einer Zeile: lambda x: x * 2. Meist nutzt du sie als key für sorted(), min() und max(), etwa sorted(woerter, key=lambda w: w[-1])."}}, {"@type": "Question", "name": "Kann eine Funktion mehrere Werte zurückgeben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. return a, b gibt ein Tupel zurück, das du aufteilen kannst: klein, gross = min_max(zahlen)."}}, {"@type": "Question", "name": "Wie ändere ich eine globale Variable in einer Funktion?", "acceptedAnswer": {"@type": "Answer", "text": "Schreib global name in die Funktion, bevor du etwas zuweist. Meist ist es aber sauberer, den Wert als Argument zu übergeben und den neuen Wert zurückzugeben."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f8cff">
+<header class="topbar">
+  <a class="brand" href="/de/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/de/#apps">Apps</a>
+    <a href="/de/ratgeber/">Ratgeber</a>
+    <a class="nav-contact" href="/de/#contact">Kontakt</a>
+    <details class="lang-menu"><summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Deutsch</span></summary><ul><li><a href="/guides/python-functions/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-funktionen/" hreflang="de" lang="de" aria-current="true">Deutsch</a></li><li><a href="/es/guias/funciones-python/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/fonctions-python/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-functions/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/de/">JL Apps</a> › <a href="/de/ratgeber/">Ratgeber</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Ratgeber zu Pylet</p>
+    <h1>Python Funktionen einfach erklärt: def, return, Parameter und lambda</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">Stand: Dezember 2026</time></p>
+    <div class="guide-intro"><p>Eine Funktion in Python ist ein benannter Codeblock, den du immer wieder ausführen kannst. Du definierst sie mit def, einem Namen, Parametern in Klammern und einem Doppelpunkt, schreibst den eingerückten Rumpf darunter und gibst mit return ein Ergebnis zurück: def flaeche(b, h): return b * h. Der Aufruf flaeche(4, 3) ergibt dann 12.</p><p>Hier lernst du alles, was du über Python-Funktionen wissen musst: Parameter und Argumente, return oder print, Standardwerte, Schlüsselwortargumente, *args und **kwargs, lokale und globale Variablen, Docstrings und Typangaben, lambda und Rekursion. Am Ende warten sechs Übungen mit Lösung. Alle Beispiele laufen in Python 3.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Pylet app icon" width="56" height="56">
+      <div><p class="kicker">Die passende App</p><a class="name" href="/de/python-editor/">Pylet: Python Editor &amp; IDE</a><p>Notebooks, offline &amp; mit KI</p></div>
+      <a class="store-badge" href="https://apps.apple.com/de/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    </div>
+    <details class="toc" open><summary>Auf dieser Seite</summary><ol><li><a href="#funktion-definieren-und-aufrufen">Funktion definieren und aufrufen</a></li><li><a href="#parameter-argumente-und-andere-begriffe">Parameter, Argumente und andere Begriffe</a></li><li><a href="#return-ein-ergebnis-zuruckgeben">return: ein Ergebnis zurückgeben</a></li><li><a href="#return-oder-print">return oder print?</a></li><li><a href="#standardwerte-und-schlusselwortargumente">Standardwerte und Schlüsselwortargumente</a></li><li><a href="#die-falle-mit-veranderbaren-standardwerten">Die Falle mit veränderbaren Standardwerten</a></li><li><a href="#args-und-kwargs">*args und **kwargs</a></li><li><a href="#gultigkeitsbereich-lokale-und-globale-variablen">Gültigkeitsbereich: lokale und globale Variablen</a></li><li><a href="#docstrings-und-typangaben">Docstrings und Typangaben</a></li><li><a href="#lambda-kleine-funktionen-ohne-namen">lambda: kleine Funktionen ohne Namen</a></li><li><a href="#rekursion-eine-funktion-ruft-sich-selbst-auf">Rekursion: eine Funktion ruft sich selbst auf</a></li><li><a href="#main-und-if-name-main">main() und if __name__ == &quot;__main__&quot;</a></li><li><a href="#ubung-1-ist-eine-zahl-gerade">Übung 1: Ist eine Zahl gerade?</a></li><li><a href="#ubung-2-celsius-in-fahrenheit">Übung 2: Celsius in Fahrenheit</a></li><li><a href="#ubung-3-durchschnitt-mit-leerer-liste">Übung 3: Durchschnitt mit leerer Liste</a></li><li><a href="#ubung-4-vokale-zahlen">Übung 4: Vokale zählen</a></li><li><a href="#ubung-5-primzahltest">Übung 5: Primzahltest</a></li><li><a href="#ubung-6-schulnote-aus-punkten-mit-standardwert">Übung 6: Schulnote aus Punkten mit Standardwert</a></li><li><a href="#funktionen-auf-iphone-oder-ipad-uben">Funktionen auf iPhone oder iPad üben</a></li></ol></details>
+    <section id="funktion-definieren-und-aufrufen"><h2>Funktion definieren und aufrufen</h2><p>def legt die Funktion an, ausgeführt wird dabei noch nichts. Der Code darin läuft erst, wenn du die Funktion mit ihrem Namen und Klammern aufrufst. Das geht beliebig oft und jedes Mal mit anderen Werten.</p><pre><code>def begruessen(name):
+    print(f&quot;Hallo, {name}!&quot;)
+
+begruessen(&quot;Ada&quot;)      # Hallo, Ada!
+begruessen(&quot;Linus&quot;)    # Hallo, Linus!</code></pre></section><section id="parameter-argumente-und-andere-begriffe"><h2>Parameter, Argumente und andere Begriffe</h2><div class="table-wrap"><table><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Bei def flaeche(breite, hoehe): ...</th></tr></thead><tbody><tr><td>Parameter</td><td>Name in der Definition</td><td><code>breite</code>, <code>hoehe</code></td></tr><tr><td>Argument</td><td>Wert, den du beim Aufruf übergibst</td><td><code>flaeche(4, 3.5)</code>: 4 und 3.5</td></tr><tr><td>Rückgabewert</td><td>was die Funktion zurückgibt</td><td><code>breite * hoehe</code></td></tr><tr><td>Rumpf</td><td>eingerückte Zeilen unter def</td><td>die return-Zeile</td></tr><tr><td>Aufruf</td><td>die Funktion ausführen</td><td><code>flaeche(4, 3.5)</code></td></tr></tbody></table></div></section><section id="return-ein-ergebnis-zuruckgeben"><h2>return: ein Ergebnis zurückgeben</h2><p>return beendet die Funktion und gibt einen Wert an die aufrufende Stelle zurück, die ihn speichern oder weiterverrechnen kann. Ohne return liefert eine Funktion None. Mehrere Werte trennst du mit Kommas: Python packt sie in ein Tupel, das du auf mehrere Namen verteilen kannst.</p><pre><code>def flaeche(breite, hoehe):
+    return breite * hoehe
+
+zimmer = flaeche(4, 3.5)
+print(zimmer)                 # 14.0
+print(flaeche(2, 2) + 1)      # 5
+
+def ohne_return():
+    x = 1
+
+print(ohne_return())          # None
+
+def min_max(zahlen):
+    return min(zahlen), max(zahlen)   # ein Tupel
+
+klein, gross = min_max([7, 2, 9])
+print(klein, gross)           # 2 9</code></pre></section><section id="return-oder-print"><h2>return oder print?</h2><p>Das ist die häufigste Verwechslung am Anfang. print() zeigt einen Wert nur auf dem Bildschirm an. return gibt ihn zurück, damit der Rest des Programms damit weiterarbeiten kann. Faustregel: Funktionen, die etwas ausrechnen, geben es mit return zurück, und nur das Hauptprogramm gibt aus.</p><pre><code>def double_print(x):
+    print(x * 2)
+
+def double_return(x):
+    return x * 2
+
+a = double_print(5)     # shows 10, but a is None
+b = double_return(5)    # shows nothing, b is 10
+print(a, b)             # None 10</code></pre></section><section id="standardwerte-und-schlusselwortargumente"><h2>Standardwerte und Schlüsselwortargumente</h2><p>Ein Parameter mit = hat einen Standardwert und wird optional. Beim Aufruf übergibst du Argumente nach Position oder nach Name. Parameter mit Standardwert stehen hinter denen ohne.</p><pre><code>def make_tea(kind, sugar=0, milk=False):
+    extra = &quot; with milk&quot; if milk else &quot;&quot;
+    return f&quot;{kind} tea, {sugar} sugar{extra}&quot;
+
+print(make_tea(&quot;green&quot;))                  # defaults
+print(make_tea(&quot;black&quot;, 2))               # positional
+print(make_tea(&quot;black&quot;, milk=True))       # keyword argument
+print(make_tea(sugar=1, kind=&quot;mint&quot;))     # order does not matter</code></pre></section><section id="die-falle-mit-veranderbaren-standardwerten"><h2>Die Falle mit veränderbaren Standardwerten</h2><p>Standardwerte entstehen einmal, wenn Python die def-Zeile liest, nicht bei jedem Aufruf. Eine Liste oder ein dict als Standardwert teilen sich deshalb alle Aufrufe. Nimm None als Standardwert und leg die Liste in der Funktion an.</p><pre><code>def add_item_bad(item, basket=[]):       # the list is created ONCE
+    basket.append(item)
+    return basket
+
+print(add_item_bad(&quot;apple&quot;))   # [&#x27;apple&#x27;]
+print(add_item_bad(&quot;pear&quot;))    # [&#x27;apple&#x27;, &#x27;pear&#x27;]  surprise!
+
+def add_item(item, basket=None):         # the fix
+    if basket is None:
+        basket = []
+    basket.append(item)
+    return basket
+
+print(add_item(&quot;apple&quot;))       # [&#x27;apple&#x27;]
+print(add_item(&quot;pear&quot;))        # [&#x27;pear&#x27;]</code></pre></section><section id="args-und-kwargs"><h2>*args und **kwargs</h2><p>*args sammelt beliebig viele zusätzliche Positionsargumente in einem Tupel, **kwargs sammelt zusätzliche Schlüsselwortargumente in einem dict. Die Namen args und kwargs sind nur Konvention, die Sternchen machen die Arbeit. Beim Aufruf bewirken * und ** das Gegenteil und packen eine Liste oder ein dict in einzelne Argumente aus.</p><pre><code>def total(*numbers):
+    &quot;&quot;&quot;Any number of positional arguments arrive as a tuple.&quot;&quot;&quot;
+    return sum(numbers)
+
+print(total(1, 2))            # 3
+print(total(4, 5, 6, 7))      # 22
+
+def profile(name, **details):
+    &quot;&quot;&quot;Extra keyword arguments arrive as a dict.&quot;&quot;&quot;
+    print(name)
+    for key, value in details.items():
+        print(f&quot;  {key}: {value}&quot;)
+
+profile(&quot;Ada&quot;, born=1815, job=&quot;mathematician&quot;)
+
+values = [1, 2, 3]
+print(total(*values))         # unpack a list into arguments: 6
+options = {&quot;born&quot;: 1906, &quot;job&quot;: &quot;computer scientist&quot;}
+profile(&quot;Grace&quot;, **options)   # unpack a dict</code></pre><div class="table-wrap"><table><thead><tr><th>Art</th><th>Definition</th><th>Aufruf</th><th>Kommt an als</th></tr></thead><tbody><tr><td>Positionsargument</td><td><code>def f(a, b)</code></td><td><code>f(1, 2)</code></td><td>nach Reihenfolge</td></tr><tr><td>Schlüsselwortargument</td><td><code>def f(a, b)</code></td><td><code>f(b=2, a=1)</code></td><td>nach Name</td></tr><tr><td>Standardwert</td><td><code>def f(a, b=0)</code></td><td><code>f(1)</code></td><td>b ist 0, wenn nichts übergeben wird</td></tr><tr><td>*args</td><td><code>def f(*args)</code></td><td><code>f(1, 2, 3)</code></td><td>Tupel (1, 2, 3)</td></tr><tr><td>**kwargs</td><td><code>def f(**kwargs)</code></td><td><code>f(x=1, y=2)</code></td><td>dict {&quot;x&quot;: 1, &quot;y&quot;: 2}</td></tr><tr><td>nur per Name</td><td><code>def f(a, *, sep=&quot;,&quot;)</code></td><td><code>f(1, sep=&quot;;&quot;)</code></td><td>muss benannt werden</td></tr></tbody></table></div></section><section id="gultigkeitsbereich-lokale-und-globale-variablen"><h2>Gültigkeitsbereich: lokale und globale Variablen</h2><p>Variablen, die in einer Funktion entstehen, sind lokal: Es gibt sie nur, solange die Funktion läuft. Eine Funktion darf eine globale Variable lesen, eine Zuweisung an denselben Namen erzeugt aber eine neue lokale. Mit global änderst du die globale Variable, nonlocal macht dasselbe für eine Variable der umgebenden Funktion. Meist ist es sauberer, Werte als Argument hineinzugeben und das Ergebnis zurückzugeben.</p><pre><code>count = 0                 # global variable
+
+def show():
+    print(count)          # reading a global works
+
+def increase_wrong():
+    count = 10            # creates a NEW local variable
+    return count
+
+def increase():
+    global count          # now count refers to the global one
+    count += 1
+
+show()                    # 0
+increase_wrong()
+show()                    # still 0
+increase()
+show()                    # 1
+
+def counter():
+    n = 0
+    def step():
+        nonlocal n        # n from the enclosing function
+        n += 1
+        return n
+    return step
+
+tick = counter()
+print(tick(), tick())     # 1 2</code></pre></section><section id="docstrings-und-typangaben"><h2>Docstrings und Typangaben</h2><p>Ein Docstring ist ein String in dreifachen Anführungszeichen direkt nach der def-Zeile. Er beschreibt, was die Funktion tut, und erscheint bei help(). Typangaben wie weight_kg: float und -&gt; float dokumentieren, welche Typen du erwartest. Python erzwingt sie nicht, Editoren und Prüfwerkzeuge nutzen sie aber.</p><pre><code>def bmi(weight_kg: float, height_m: float) -&gt; float:
+    &quot;&quot;&quot;Return the body mass index, rounded to one decimal.
+
+    weight_kg: body weight in kilograms
+    height_m: height in metres
+    &quot;&quot;&quot;
+    return round(weight_kg / height_m ** 2, 1)
+
+print(bmi(70, 1.75))      # 22.9
+print(bmi.__doc__.splitlines()[0])
+help(bmi)                 # shows the signature and docstring</code></pre></section><a class="guide-feature" href="/de/python-editor/" style="--accent:#4f8cff"><span class="gf-phone"><picture><source srcset="/assets/apps/python-editor/card-de-editor.webp" type="image/webp"><img src="/assets/apps/python-editor/card-de-editor.jpg" alt="Pylet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/python-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Mit Pylet geht&#x27;s einfacher</b><small>Notebooks, offline &amp; mit KI</small><em>Mehr erfahren →</em></span></a><section id="lambda-kleine-funktionen-ohne-namen"><h2>lambda: kleine Funktionen ohne Namen</h2><p>lambda argumente: ausdruck erzeugt eine kleine Funktion in einer Zeile, ohne Namen und ohne return. Am nützlichsten ist sie als key für sorted(), min() und max(). Wenn du einer lambda einen Namen gibst, ist ein normales def meist lesbarer.</p><pre><code>square = lambda x: x * x
+print(square(5))                          # 25
+
+words = [&quot;banana&quot;, &quot;kiwi&quot;, &quot;apple&quot;]
+print(sorted(words, key=len))             # by length
+print(sorted(words, key=lambda w: w[-1])) # by last letter
+
+students = [(&quot;Ada&quot;, 2.0), (&quot;Bob&quot;, 1.3), (&quot;Cy&quot;, 2.7)]
+print(min(students, key=lambda s: s[1]))  # best grade: (&#x27;Bob&#x27;, 1.3)
+
+numbers = [1, 2, 3, 4, 5]
+print(list(map(lambda n: n * 10, numbers)))
+print(list(filter(lambda n: n % 2 == 0, numbers)))</code></pre><div class="table-wrap"><table><thead><tr><th>Eingebaute Funktion</th><th>Nimmt eine Funktion?</th><th>Beispiel</th></tr></thead><tbody><tr><td><code>sorted(lst, key=f)</code></td><td>ja, als key</td><td><code>sorted(woerter, key=len)</code></td></tr><tr><td><code>min()</code>, <code>max()</code> mit key</td><td>ja, als key</td><td><code>max(personen, key=lambda p: p[&quot;alter&quot;])</code></td></tr><tr><td><code>map(f, lst)</code></td><td>ja</td><td><code>list(map(str.upper, woerter))</code></td></tr><tr><td><code>filter(f, lst)</code></td><td>ja</td><td><code>list(filter(str.isdigit, eintraege))</code></td></tr></tbody></table></div></section><section id="rekursion-eine-funktion-ruft-sich-selbst-auf"><h2>Rekursion: eine Funktion ruft sich selbst auf</h2><p>Eine rekursive Funktion löst ein Problem, indem sie sich mit einer kleineren Version davon selbst aufruft. Sie braucht immer einen Abbruchfall. Fehlt er, bricht Python nach etwa 1000 Ebenen mit einem RecursionError ab; die Grenze zeigt sys.getrecursionlimit().</p><pre><code>def factorial(n):
+    if n &lt;= 1:            # base case: stops the recursion
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))       # 120</code></pre></section><section id="main-und-if-name-main"><h2>main() und if __name__ == &quot;__main__&quot;</h2><p>Größere Programme packen ihren Hauptablauf in eine Funktion main(). Die if-Zeile startet sie nur, wenn du die Datei direkt ausführst. Importiert eine andere Datei sie, werden nur die Funktionen definiert. So kannst du deine Funktionen wiederverwenden, ohne das ganze Programm zu starten. Der <a href="/de/ratgeber/python-taschenrechner/">Python Taschenrechner</a> nutzt dieses Muster.</p><pre><code>def main():
+    name = input(&quot;Your name: &quot;)
+    print(f&quot;Hi {name}!&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></section><section id="ubung-1-ist-eine-zahl-gerade"><h2>Übung 1: Ist eine Zahl gerade?</h2><p>Schreib is_even(n), die True oder False zurückgibt.</p><pre><code>def is_even(n):
+    return n % 2 == 0
+
+print(is_even(4), is_even(7))   # True False</code></pre></section><section id="ubung-2-celsius-in-fahrenheit"><h2>Übung 2: Celsius in Fahrenheit</h2><p>Schreib eine Umrechnungsfunktion und ruf sie in einer Schleife auf.</p><pre><code>def celsius_to_fahrenheit(c):
+    return c * 9 / 5 + 32
+
+for c in (0, 20, 37, 100):
+    print(c, &quot;-&gt;&quot;, celsius_to_fahrenheit(c))</code></pre></section><section id="ubung-3-durchschnitt-mit-leerer-liste"><h2>Übung 3: Durchschnitt mit leerer Liste</h2><p>Gib den Durchschnitt einer Liste zurück und None, wenn die Liste leer ist, statt mit ZeroDivisionError abzustürzen.</p><pre><code>def average(numbers):
+    if not numbers:
+        return None
+    return sum(numbers) / len(numbers)
+
+print(average([2, 3, 1, 4]))    # 2.5
+print(average([]))              # None</code></pre></section><section id="ubung-4-vokale-zahlen"><h2>Übung 4: Vokale zählen</h2><p>Zähle die Vokale a, e, i, o, u in einem Text, egal ob groß oder klein geschrieben.</p><pre><code>def count_vowels(text):
+    return sum(1 for ch in text.lower() if ch in &quot;aeiou&quot;)
+
+print(count_vowels(&quot;Programming in Python&quot;))   # 5</code></pre></section><section id="ubung-5-primzahltest"><h2>Übung 5: Primzahltest</h2><p>Schreib is_prime(n). Das return mitten in der Schleife beendet die Funktion, sobald ein Teiler gefunden ist.</p><pre><code>def is_prime(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+print([n for n in range(30) if is_prime(n)])</code></pre></section><section id="ubung-6-schulnote-aus-punkten-mit-standardwert"><h2>Übung 6: Schulnote aus Punkten mit Standardwert</h2><p>Rechne Punkte in eine Note von 1 bis 6 um. max_punkte hat den Standardwert 100, deshalb klappen note(95) und note(30, 40). Die Prozentgrenzen sind ein Beispiel, an Schulen sind sie unterschiedlich.</p><pre><code>def note(punkte, max_punkte=100):
+    prozent = punkte / max_punkte * 100
+    if prozent &gt;= 92:
+        return 1
+    if prozent &gt;= 81:
+        return 2
+    if prozent &gt;= 67:
+        return 3
+    if prozent &gt;= 50:
+        return 4
+    if prozent &gt;= 30:
+        return 5
+    return 6
+
+print(note(95), note(30, 40), note(20))   # 1 3 6</code></pre></section><section id="funktionen-auf-iphone-oder-ipad-uben"><h2>Funktionen auf iPhone oder iPad üben</h2><p><a class="app-mention" href="/de/python-editor/">Pylet</a> führt Python 3 auf iPhone und iPad aus, auch offline. Die Leiste über der Tastatur hat Bausteine wie def, if und for, und nach dem Doppelpunkt wird automatisch eingerückt. Das hilft bei Funktionsrümpfen auf dem Touchscreen sehr. Einen kompakten Überblick über die restliche Syntax gibt der <a href="/de/ratgeber/python-spickzettel/">Python Spickzettel</a>, Schleifen in Funktionen erklärt <a href="/de/ratgeber/python-schleifen-listen/">Python for-Schleife und Listen</a>. Schlägt ein Aufruf fehl, hilft <a href="/de/ratgeber/python-fehlermeldungen-verstehen/">Python-Fehlermeldungen verstehen</a> bei TypeError, NameError und Co.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Pylet app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">Die passende App</p>
+        <h2><a href="/de/python-editor/">Pylet: Python Editor &amp; IDE</a></h2>
+        <p>Neu: Pylet AI erklärt Fehler und verbessert deinen Code, dazu Git und GitHub. Python 3 offline mit numpy, matplotlib, Turtle-Grafik und Jupyter-Notebooks.</p>
+        <a class="store-badge" href="https://apps.apple.com/de/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+        <a class="text-link" href="/de/python-editor/">Mehr erfahren →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Häufige Fragen</h2><div class="faq-list"><details><summary>Wie definiere ich eine Funktion in Python?</summary><p>def, dann der Name, die Parameter in Klammern und ein Doppelpunkt, darunter der eingerückte Rumpf: def begruessen(name): und in der nächsten Zeile eingerückt print(&quot;Hallo&quot;, name). Aufrufen mit begruessen(&quot;Ada&quot;).</p></details><details><summary>Was ist der Unterschied zwischen Parameter und Argument?</summary><p>Ein Parameter ist der Name in der Definition, etwa breite in def flaeche(breite, hoehe). Ein Argument ist der konkrete Wert beim Aufruf, etwa 4 in flaeche(4, 3).</p></details><details><summary>Was macht return in Python?</summary><p>return beendet die Funktion und gibt einen Wert an die aufrufende Stelle zurück, zum Beispiel ergebnis = flaeche(4, 3). Ohne return gibt eine Funktion None zurück.</p></details><details><summary>Was sind *args und **kwargs?</summary><p>*args sammelt zusätzliche Positionsargumente in einem Tupel, **kwargs zusätzliche Schlüsselwortargumente in einem dict. So kann eine Funktion beliebig viele Argumente annehmen, so wie print().</p></details><details><summary>Warum gibt meine Funktion None zurück?</summary><p>Entweder fehlt das return, es wird nie erreicht (etwa in einem if, das nicht zutrifft), oder du hast print() statt return benutzt. print zeigt den Wert nur an, gibt ihn aber nicht zurück.</p></details><details><summary>Was ist eine lambda-Funktion?</summary><p>Eine kleine Funktion ohne Namen in einer Zeile: lambda x: x * 2. Meist nutzt du sie als key für sorted(), min() und max(), etwa sorted(woerter, key=lambda w: w[-1]).</p></details><details><summary>Kann eine Funktion mehrere Werte zurückgeben?</summary><p>Ja. return a, b gibt ein Tupel zurück, das du aufteilen kannst: klein, gross = min_max(zahlen).</p></details><details><summary>Wie ändere ich eine globale Variable in einer Funktion?</summary><p>Schreib global name in die Funktion, bevor du etwas zuweist. Meist ist es aber sauberer, den Wert als Argument zu übergeben und den neuen Wert zurückzugeben.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Stand: Dezember 2026</p><p>Julian Lau ist unabhängiger Entwickler aus Bonn. Er baut die Apps auf dieser Seite und schreibt diese Ratgeber selbst.</p><a class="text-link" href="/de/#apps">Alle Apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Pylet">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/de/python-editor/">Pylet</a>
+    <p>Notebooks, offline &amp; mit KI</p>
+    <a class="store-badge" href="https://apps.apple.com/de/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-de-de.svg" width="162" height="54" alt="Laden im App Store"></a>
+    <span class="fine">Gratis im App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Weitere Ratgeber</h2><div class="guide-grid"><a class="guide-card" href="/de/ratgeber/python-spickzettel/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Python Spickzettel: alle wichtigen Befehle auf einer Seite</h3>
+  <p>Python Spickzettel: die wichtigsten Befehle als Liste mit Beispielen. Variablen, Strings, Listen, dicts, if, Schleifen, Funktionen, Dateien, Fehler.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/python-schleifen-listen/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Python for-Schleife und Listen: Erklärung, Beispiele und Übungen</h3>
+  <p>Python for-Schleife und Listen für Anfänger: for, while, range(), enumerate, Listenmethoden, List Comprehension und 8 Übungen mit Lösung.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/python-fehlermeldungen-verstehen/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Python-Fehlermeldungen verstehen: Hilfe für Anfänger</h3>
+  <p>Python-Fehlermeldungen verstehen: Traceback lesen und SyntaxError, NameError, TypeError, KeyError und weitere häufige Fehler beheben. Schlag deinen Fehler nach!</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a><a class="guide-card" href="/de/ratgeber/python-auf-dem-iphone/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Python auf dem iPhone und iPad ausführen, auch offline</h3>
+  <p>Python auf dem iPhone oder iPad ausführen: App mit eigenem Python 3 laden, Skript schreiben, mit einem Tipp starten. Kostenlos, offline, mit numpy.</p>
+  <span class="more-link">Zum Ratgeber →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/de/app/id6450125642" rel="noopener">
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Pylet</b><small>Gratis im App Store</small></span><em>Laden</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Schreiben & programmieren</h3><ul><li><a href="/de/code-editor/">Code Editor</a></li><li><a href="/de/python-editor/">Pylet</a></li><li><a href="/de/dbeditor/">DB Editor</a></li><li><a href="/de/serverline/">Serverline</a></li><li><a href="/de/latex-editor/">Texlet</a></li><li><a href="/de/markdown-editor/">Markdown Editor &amp; Viewer</a></li><li><a href="/de/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Spielen & lernen</h3><ul><li><a href="https://yarnspace.app/de/">YarnSpace</a></li><li><a href="/de/cardfox/">Cardfox</a></li><li><a href="/de/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Geld & Business</h3><ul><li><a href="/de/adnumbers/">AdNumbers</a></li><li><a href="/de/connect-insights/">Connect Insights</a></li><li><a href="/de/ranktutor/">RankTutor</a></li><li><a href="/de/netora/">Netora</a></li><li><a href="/de/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Gesundheit & Fitness</h3><ul><li><a href="/de/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Rechner für den Alltag</h3><ul><li><a href="/de/finance-tracker/">Finance Tracker</a></li><li><a href="/de/gas-cost-calculator/">Spritkosten Rechner &amp; Tankbuch</a></li><li><a href="/de/mwst-rechner/">MwSt Rechner</a></li><li><a href="/de/paypal-fee-calculator/">PayPal Gebührenrechner</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/de/ratgeber/">Ratgeber</a></li><li><a href="/de/#contact">Kontakt</a></li><li><a href="/de/impressum/">Impressum</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Sprache"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

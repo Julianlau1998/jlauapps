@@ -1,0 +1,357 @@
+{
+ "source": "sftp-iphone",
+ "app": "serverline",
+ "slug": "sftp-iphone",
+ "title": "SFTP en iPhone y iPad: transferir y editar archivos",
+ "description": "SFTP en iPhone y iPad: por qué la app Archivos no se conecta, qué clientes SFTP funcionan, cómo editar configs de root con seguridad, chmod y comandos sftp.",
+ "h1": "SFTP en iPhone y iPad: transfiere y edita archivos en tu servidor",
+ "intro": "Para usar SFTP en un iPhone o iPad necesitas una app: la app Archivos integrada puede conectarse a servidores de archivos SMB, pero no a SFTP. Un cliente SFTP, o una app SSH con SFTP integrado, inicia sesión con el mismo usuario, contraseña o clave que usas para SSH en el puerto 22 y te permite explorar carpetas, subir y descargar archivos y editar configuraciones directamente en el servidor. No hay que instalar nada en el servidor: si SSH funciona, SFTP casi siempre funciona también.\n\nEsta guía explica en qué se diferencia SFTP de FTP, FTPS y SCP, qué opciones tienes en iOS, cómo editar un archivo de configuración sin romper el servidor, por qué guardar archivos en /etc falla con «Permission denied» y cómo evitarlo, además de una tabla de chmod y la línea de comandos de sftp para comparar.",
+ "sections": [
+  {
+   "h2": "¿Qué es SFTP?",
+   "paragraphs": [
+    "SFTP (SSH File Transfer Protocol) es la parte de SSH dedicada a transferir archivos. Funciona dentro de una conexión SSH cifrada, normalmente en el puerto 22, y usa las mismas cuentas, contraseñas y claves SSH que el terminal. A pesar del nombre, no es FTP tunelizado por SSH: es un protocolo distinto que el servidor OpenSSH ofrece como subsistema.",
+    "Por eso es la opción por defecto para servidores Linux, VPS y Raspberry Pis: sin segundo servidor, sin puertos extra en el cortafuegos, sin contraseñas en texto plano."
+   ],
+   "table": {
+    "head": [
+     "Protocolo",
+     "Puerto",
+     "Cifrado",
+     "Qué saber"
+    ],
+    "rows": [
+     [
+      "SFTP",
+      "22 (SSH)",
+      "Sí, mediante SSH",
+      "Explorar, subir, descargar, renombrar, chmod. Mismo inicio de sesión y claves que SSH."
+     ],
+     [
+      "FTP",
+      "21 más puertos de datos",
+      "No",
+      "Usuario, contraseña y archivos viajan en texto plano. Evítalo por internet."
+     ],
+     [
+      "FTPS",
+      "21 (explícito) o 990 (implícito)",
+      "Sí, mediante TLS",
+      "FTP con TLS. Necesita un servidor FTP como vsftpd y un certificado."
+     ],
+     [
+      "SCP",
+      "22 (SSH)",
+      "Sí, mediante SSH",
+      "Copia archivos, sin explorar. Desde OpenSSH 9.0 el comando `scp` usa internamente el protocolo SFTP."
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿La app Archivos del iPhone admite SFTP?",
+   "paragraphs": [
+    "No. En Archivos puedes tocar el botón Más en la pantalla Explorar y elegir Conectarse al servidor, pero eso conecta con recursos compartidos SMB (smb://), el protocolo de las carpetas compartidas de Windows, los NAS y los Mac con compartir archivos. Escribir una dirección sftp:// no funciona. Por ahora Apple no ha añadido SFTP a Archivos.",
+    "Así que en iOS tienes tres formas de llegar a un servidor por SFTP:"
+   ],
+   "table": {
+    "head": [
+     "Opción",
+     "SFTP",
+     "Ideal para"
+    ],
+    "rows": [
+     [
+      "App Archivos, Conectarse al servidor",
+      "No (solo SMB)",
+      "NAS y carpetas compartidas de Windows o Mac en tu red local"
+     ],
+     [
+      "App SFTP con proveedor para Archivos",
+      "Sí",
+      "Abrir archivos del servidor desde otras apps a través de Archivos, por ejemplo Secure ShellFish"
+     ],
+     [
+      "App SSH con SFTP integrado",
+      "Sí",
+      "Terminal y explorador de archivos del mismo servidor en un solo sitio, por ejemplo Serverline o Termius"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo conectarte por SFTP desde iPhone o iPad",
+   "paragraphs": [
+    "Los datos de conexión son exactamente los que usas para SSH. Si ya puedes iniciar sesión desde un terminal, puedes reutilizar el servidor guardado."
+   ],
+   "list": [
+    "Host: la dirección IP o el dominio del servidor, por ejemplo 203.0.113.10 o vps.example.com.",
+    "Puerto: 22, salvo que el SSH de tu servidor use otro puerto.",
+    "Usuario: tu usuario de Linux, por ejemplo deploy o pi. Evita root (ver más abajo).",
+    "Autenticación: una clave SSH es más segura que una contraseña. Cómo crear una en el móvil lo tienes en [clave SSH en el iPhone](guide:ssh-key-iphone).",
+    "En la primera conexión, la app muestra la huella de la clave de host del servidor. Compárala con la salida del comando de abajo, ejecutado en el servidor, antes de confiar en ella."
+   ],
+   "code": "# ejecútalo en el servidor para ver la huella de su clave de host\nssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub"
+  },
+  {
+   "h2": "Edita archivos de configuración por SFTP con seguridad",
+   "paragraphs": [
+    "Editar nginx.conf, un docker-compose.yml o un archivo .env en el móvil es rápido, y romper un servicio en marcha con una errata también. Tres costumbres lo evitan: haz una copia de seguridad, comprueba la sintaxis antes de recargar y mantén una sesión de terminal abierta mientras cambias el propio SSH."
+   ],
+   "list": [
+    "Copia primero el archivo, con la fecha en el nombre, para poder volver atrás en segundos.",
+    "Edita y guarda.",
+    "Ejecuta la prueba de configuración del propio servicio. Recarga solo si la supera.",
+    "Cuando edites /etc/ssh/sshd_config, mantén abierta tu sesión SSH actual y prueba un inicio de sesión nuevo antes de cerrarla."
+   ],
+   "code": "sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.$(date +%F).bak\n# edita, después prueba y recarga solo si la prueba pasa\nsudo nginx -t && sudo systemctl reload nginx\n\n# vuelve atrás si algo sale mal\nsudo cp /etc/nginx/nginx.conf.2026-12-13.bak /etc/nginx/nginx.conf",
+   "table": {
+    "head": [
+     "Servicio",
+     "Comando de prueba"
+    ],
+    "rows": [
+     [
+      "Nginx",
+      "`sudo nginx -t`"
+     ],
+     [
+      "Apache",
+      "`sudo apachectl configtest`"
+     ],
+     [
+      "Servidor OpenSSH",
+      "`sudo sshd -t`"
+     ],
+     [
+      "Caddy",
+      "`caddy validate --config /etc/caddy/Caddyfile`"
+     ],
+     [
+      "Docker Compose",
+      "`docker compose config`"
+     ],
+     [
+      "sudoers",
+      "`sudo visudo -c`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Por qué guardar falla con «Permission denied» (y qué hacer)",
+   "paragraphs": [
+    "SFTP trabaja con los permisos del usuario con el que iniciaste sesión. Dentro de SFTP no hay sudo, así que los archivos de root, como todo lo que hay en /etc, se pueden leer pero no escribir. El editor abre nginx.conf sin problema y al guardar falla con «Permission denied». No es un fallo de la app: pasa lo mismo con cualquier cliente SFTP.",
+    "Soluciones, de la más limpia a la menos recomendable:"
+   ],
+   "list": [
+    "Edita los archivos del sistema en el terminal con sudo: `sudoedit /etc/nginx/nginx.conf` o `sudo nano /etc/nginx/nginx.conf`. sudoedit te deja editar una copia temporal como tu propio usuario y la escribe de vuelta como root.",
+    "Edita por SFTP una copia en tu carpeta personal y después muévela a su sitio con sudo: `sudo install -m 644 -o root -g root ~/nginx.conf /etc/nginx/nginx.conf`. install fija propietario y permisos en el mismo paso.",
+    "Para archivos que cambias a menudo, como una web o la carpeta de una app, da a tu usuario la propiedad o permiso de escritura de grupo una sola vez: `sudo chown -R deploy:www-data /var/www/site` y `sudo chmod -R g+w /var/www/site`. No lo hagas con /etc.",
+    "Los clientes de escritorio que permiten configurar el comando del servidor SFTP pueden lanzarlo con sudo, por ejemplo `sftp -s \"sudo /usr/lib/openssh/sftp-server\" deploy@server`. Necesita sudo sin contraseña, la ruta cambia según la distribución (/usr/libexec/openssh/sftp-server en Fedora y RHEL) y la mayoría de las apps móviles no lo ofrecen.",
+    "Iniciar sesión como root por SFTP funciona técnicamente, pero quita una capa de seguridad. Muchos servidores solo permiten el acceso de root con clave o no lo permiten en absoluto, y es una buena opción por defecto."
+   ]
+  },
+  {
+   "h2": "Lo básico de chmod: permisos de archivos explicados",
+   "paragraphs": [
+    "Cada archivo tiene permisos para tres grupos: el propietario, el grupo y todos los demás. Cada uno puede leer (r = 4), escribir (w = 2) y ejecutar (x = 1). Suma los números de cada grupo y tendrás los tres dígitos de chmod: 6 = leer + escribir, 5 = leer + ejecutar, 7 = todo. En las carpetas, x significa que puedes entrar en ellas.",
+    "La mayoría de las apps SFTP te dejan cambiar los permisos en la información del archivo. En el terminal se hace así:"
+   ],
+   "table": {
+    "head": [
+     "Modo",
+     "ls -l muestra",
+     "Significado",
+     "Uso típico"
+    ],
+    "rows": [
+     [
+      "`644`",
+      "`-rw-r--r--`",
+      "El propietario escribe, todos leen",
+      "Archivos de configuración, HTML, imágenes"
+     ],
+     [
+      "`600`",
+      "`-rw-------`",
+      "Solo el propietario lee y escribe",
+      "Claves SSH privadas, archivos .env, ~/.ssh/authorized_keys"
+     ],
+     [
+      "`640`",
+      "`-rw-r-----`",
+      "El propietario escribe, el grupo lee",
+      "Secretos que debe leer el grupo de un servicio"
+     ],
+     [
+      "`755`",
+      "`-rwxr-xr-x`",
+      "El propietario escribe, todos leen y ejecutan",
+      "Carpetas, scripts"
+     ],
+     [
+      "`700`",
+      "`drwx------`",
+      "Solo el propietario",
+      "La carpeta ~/.ssh"
+     ],
+     [
+      "`775`",
+      "`drwxrwxr-x`",
+      "Propietario y grupo escriben",
+      "Carpetas de proyecto compartidas"
+     ]
+    ]
+   },
+   "code": "chmod 644 index.html\nchmod 600 ~/.ssh/authorized_keys\nchmod 700 ~/.ssh\n# carpetas 755 y archivos 644 de una vez (X mayúscula = ejecutar solo en carpetas)\nchmod -R u=rwX,go=rX /var/www/site\nls -l /var/www/site"
+  },
+  {
+   "h2": "sftp en la línea de comandos: referencia rápida",
+   "paragraphs": [
+    "En un ordenador con macOS, Linux o Windows, el comando sftp viene incluido. Conviene conocer los comandos, porque las apps SFTP hacen lo mismo con toques. Los comandos que empiezan por l (lcd, lls, lpwd) actúan en tu propio ordenador; los demás, en el servidor.",
+    "Nota: ojo con la P mayúscula. `sftp -P 2222` fija el puerto, mientras que `ssh` usa `-p`."
+   ],
+   "code": "sftp deploy@203.0.113.10\nsftp -P 2222 -i ~/.ssh/id_ed25519 deploy@vps.example.com",
+   "table": {
+    "head": [
+     "Comando",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`ls` / `lls`",
+      "Lista los archivos en el servidor / en local"
+     ],
+     [
+      "`cd /var/www` / `lcd ~/Downloads`",
+      "Cambia de carpeta en el servidor / en local"
+     ],
+     [
+      "`pwd` / `lpwd`",
+      "Muestra la carpeta actual en el servidor / en local"
+     ],
+     [
+      "`get app.log`",
+      "Descarga un archivo"
+     ],
+     [
+      "`get -r logs`",
+      "Descarga una carpeta de forma recursiva"
+     ],
+     [
+      "`put backup.tar.gz`",
+      "Sube un archivo"
+     ],
+     [
+      "`put -r site`",
+      "Sube una carpeta de forma recursiva"
+     ],
+     [
+      "`reget` / `reput`",
+      "Reanuda una descarga / subida interrumpida"
+     ],
+     [
+      "`mkdir`, `rm`, `rmdir`, `rename`",
+      "Crea, borra y renombra en el servidor"
+     ],
+     [
+      "`chmod 644 file`",
+      "Cambia permisos en el servidor"
+     ],
+     [
+      "`!command`",
+      "Ejecuta un comando en tu ordenador local"
+     ],
+     [
+      "`exit` o `bye`",
+      "Cierra la sesión"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Errores habituales de SFTP",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "Permission denied (al guardar)",
+      "El archivo pertenece a root o a otro usuario",
+      "Usa una de las soluciones de arriba"
+     ],
+     [
+      "Permission denied (publickey)",
+      "El servidor no acepta tu clave",
+      "Consulta Permission denied (publickey)"
+     ],
+     [
+      "subsystem request failed on channel 0",
+      "SFTP está desactivado en sshd_config",
+      "Añade `Subsystem sftp internal-sftp` (o la ruta de sftp-server) y recarga sshd"
+     ],
+     [
+      "Received message too long",
+      "Un archivo de inicio del shell (.bashrc) imprime texto al iniciar sesión",
+      "Imprime solo en shells interactivos o quita el echo"
+     ],
+     [
+      "Connection refused",
+      "Puerto incorrecto o SSH no está en marcha",
+      "Revisa el puerto y `sudo systemctl status ssh`"
+     ],
+     [
+      "Host key verification failed",
+      "Ha cambiado la clave de host del servidor",
+      "Consulta la clave de host ha cambiado"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "SFTP en Serverline",
+   "paragraphs": [
+    "Serverline es un cliente SSH para iPhone, iPad y Mac con SFTP integrado, así que el servidor que guardaste para el terminal es también tu explorador de archivos. Exploras carpetas, subes y descargas archivos, cambias permisos y editas configuraciones directamente en el servidor, con resaltado de sintaxis para YAML, Nginx, shell, Python y más. Los archivos de otras apps van directos al servidor con el menú Compartir, y el terminal para los comandos con sudo está a un toque.",
+    "SFTP y el editor forman parte de Serverline Pro. La versión gratuita incluye el terminal completo, las claves y el inicio de sesión en dos pasos para hasta 3 servidores. Si es tu primera vez con SSH en el móvil, empieza por [SSH en iPhone y iPad](guide:ssh-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Puedo usar SFTP en el iPhone sin una app?",
+   "a": "No. La app Archivos solo se conecta a servidores SMB con Conectarse al servidor. Para SFTP necesitas un cliente SFTP o una app SSH con SFTP, y algunas añaden el servidor como ubicación en Archivos."
+  },
+  {
+   "q": "¿La app Archivos del iPad admite SFTP?",
+   "a": "No, iPadOS tiene la misma app Archivos que el iPhone. Conectarse al servidor solo funciona con recursos compartidos SMB. En el iPad una app SFTP es especialmente práctica porque puedes arrastrar archivos entre apps en Split View."
+  },
+  {
+   "q": "¿Qué puerto usa SFTP?",
+   "a": "El puerto de SSH, el 22 por defecto. Si tu servidor usa SSH en otro puerto, SFTP usa también ese. No hay un puerto SFTP aparte que abrir en el cortafuegos."
+  },
+  {
+   "q": "¿SFTP es lo mismo que FTPS o FTP sobre SSH?",
+   "a": "No. SFTP es el protocolo de archivos de SSH y usa los inicios de sesión y las claves de SSH. FTPS es el FTP clásico con cifrado TLS y necesita su propio servidor FTP. El FTP normal no va cifrado."
+  },
+  {
+   "q": "¿Cómo edito un archivo de un servidor desde el iPhone?",
+   "a": "Conéctate con una app SFTP o una app SSH con editor, abre el archivo, edítalo y guárdalo. Haz antes una copia de seguridad y ejecuta la prueba de configuración del servicio, por ejemplo sudo nginx -t, antes de recargarlo."
+  },
+  {
+   "q": "¿Por qué me sale Permission denied al guardar un archivo por SFTP?",
+   "a": "SFTP funciona como tu usuario de inicio de sesión y no puede usar sudo. Los archivos de /etc pertenecen a root. Edítalos con sudoedit en el terminal, o guarda una copia en tu carpeta personal y muévela con sudo install."
+  },
+  {
+   "q": "¿Tengo que instalar algo en el servidor para usar SFTP?",
+   "a": "Normalmente no. OpenSSH viene con SFTP activado en Ubuntu, Debian, Raspberry Pi OS y la mayoría de las distribuciones. Si ves «subsystem request failed», falta la línea Subsystem sftp en sshd_config."
+  },
+  {
+   "q": "¿Uso SFTP o SCP?",
+   "a": "Para explorar y editar, SFTP. Para una copia rápida en un terminal, scp está bien. De todas formas, las versiones actuales de OpenSSH ejecutan scp sobre el protocolo SFTP."
+  }
+ ]
+}

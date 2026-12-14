@@ -1,0 +1,228 @@
+{
+ "source": "get-more-app-store-ratings",
+ "app": "connect-insights",
+ "slug": "obtenir-plus-de-notes-app-store",
+ "title": "Obtenir plus de notes sur l’App Store : guide requestReview",
+ "description": "Obtenir plus de notes et d’avis sur l’App Store : requestReview en SwiftUI et UIKit, la limite de 3 par an, le meilleur moment et ce qu’Apple interdit.",
+ "h1": "Comment obtenir plus de notes et d’avis sur l’App Store",
+ "intro": "Le moyen le plus efficace d’obtenir plus de notes sur l’App Store est la demande de note intégrée d’Apple : appelez requestReview (RequestReviewAction en SwiftUI, AppStore.requestReview(in:) en UIKit) juste après que quelqu’un a réussi quelque chose dans votre app. Le système affiche la demande au maximum trois fois sur 365 jours à une personne qui n’a pas encore noté votre app sur cet appareil : chaque occasion compte. Ajoutez un lien permanent « Écrire un avis » dans vos réglages, répondez aux avis et corrigez ce dont les gens se plaignent.\n\nCe qu’il ne faut pas faire : créer votre propre boîte de dialogue de notation, exiger une note pour utiliser une fonction ou offrir quoi que ce soit en échange d’un avis. Ce guide montre du code fonctionnel pour SwiftUI et UIKit, les règles exactes de la demande, les bons et les mauvais moments pour demander, et ce que disent les règles de l’App Review d’Apple.",
+ "sections": [
+  {
+   "h2": "La version courte",
+   "list": [
+    "Utilisez la demande système, jamais une boîte de dialogue de notation maison.",
+    "Demandez après une réussite : tâche terminée, export, séance ou niveau. Jamais au lancement, pendant la prise en main ou au milieu d’une tâche.",
+    "Attendez un vrai usage, par exemple la quatrième tâche terminée, et demandez au maximum une fois par version de l’app.",
+    "Proposez un lien permanent « Écrire un avis » dans votre écran de réglages. Ce lien peut être un bouton, la demande système non.",
+    "Répondez aux avis et corrigez les problèmes qu’ils signalent. Moins de mauvaises notes compte autant que plus de bonnes.",
+    "Ne récompensez, n’imposez et ne filtrez jamais les notes."
+   ]
+  },
+  {
+   "h2": "Comment fonctionne la demande de note",
+   "paragraphs": [
+    "Vous demandez seulement à StoreKit d’afficher la demande. C’est le système qui décide si elle apparaît vraiment, et votre app n’en est pas informée. La demande permet de donner une note en étoiles d’un toucher et, si on le souhaite, d’écrire un avis sans quitter votre app.",
+    "Important : comme la demande peut ne pas apparaître, Apple déconseille de l’appeler en réponse au toucher d’un bouton ou à une autre action de l’utilisateur. Un bouton qui parfois ne fait rien donne l’impression d’être cassé."
+   ],
+   "table": {
+    "head": [
+     "Situation",
+     "Ce que fait StoreKit"
+    ],
+    "rows": [
+     [
+      "La personne n’a pas noté votre app sur cet appareil",
+      "Affiche la demande au maximum trois fois sur 365 jours"
+     ],
+     [
+      "La personne a déjà noté ou donné un avis sur cet appareil",
+      "La réaffiche seulement pour une nouvelle version de l’app et si plus de 365 jours ont passé depuis son dernier avis"
+     ],
+     [
+      "Votre app tourne depuis Xcode en développement",
+      "L’affiche toujours, pour que vous puissiez tester"
+     ],
+     [
+      "Votre app est installée via TestFlight",
+      "L’appel n’a aucun effet"
+     ],
+     [
+      "La personne a désactivé les demandes de note dans les apps",
+      "Ne l’affiche jamais, pour aucune app (Réglages › App Store, Notes et avis intégrés)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "requestReview en SwiftUI",
+   "paragraphs": [
+    "En SwiftUI, lisez la valeur requestReview dans l’environnement et appelez-la comme une fonction (iOS 16 et ultérieur). L’exemple suit la même idée que le code d’exemple d’Apple : il compte les exports réussis, demande après le quatrième, attend un instant et ne demande jamais deux fois pour la même version de l’app."
+   ],
+   "code": "import SwiftUI\nimport StoreKit\n\nstruct ExportFinishedView: View {\n    @Environment(\\.requestReview) private var requestReview\n    @AppStorage(\"completedExports\") private var completedExports = 0\n    @AppStorage(\"lastVersionPromptedForReview\") private var lastVersionPrompted = \"\"\n\n    var body: some View {\n        Text(\"Export terminé\")\n            .task {\n                completedExports += 1\n                let version = Bundle.main.object(\n                    forInfoDictionaryKey: \"CFBundleShortVersionString\") as? String ?? \"\"\n\n                // Ne demander qu'après un vrai usage, et une seule fois par version\n                guard completedExports >= 4, version != lastVersionPrompted else { return }\n\n                // Laisser d'abord un instant pour voir le résultat\n                try? await Task.sleep(for: .seconds(2))\n                requestReview()\n                lastVersionPrompted = version\n            }\n    }\n}"
+  },
+  {
+   "h2": "requestReview en UIKit et AppKit",
+   "paragraphs": [
+    "En UIKit, passez la scène de fenêtre actuelle à AppStore.requestReview(in:), disponible à partir d’iOS 16. Sur Mac, la même fonction prend un NSViewController (macOS 13 et ultérieur). L’ancien SKStoreReviewController est obsolète depuis iOS 18, mais fonctionne encore si vous prenez en charge des systèmes plus anciens."
+   ],
+   "code": "import StoreKit\nimport UIKit\n\n@MainActor\nfunc requestReviewIfAppropriate(from viewController: UIViewController) {\n    guard let scene = viewController.view.window?.windowScene else { return }\n    AppStore.requestReview(in: scene)   // iOS 16 et ultérieur\n}"
+  },
+  {
+   "h2": "Ajouter un lien « Écrire un avis »",
+   "paragraphs": [
+    "Chacun peut noter votre app sur l’App Store à tout moment. Apple suggère explicitement un lien permanent vers votre page produit dans les réglages de votre app. Ajoutez le paramètre action=write-review et l’App Store s’ouvre directement sur le formulaire d’avis. Ce lien n’est pas limité à trois fois par an, et il peut tout à fait se trouver derrière un bouton, car il fait toujours ce qu’il annonce."
+   ],
+   "code": "// L'identifiant Apple de votre app : App Store Connect > votre app > Informations sur l'app\nlet reviewURL = URL(string: \"https://apps.apple.com/app/id1234567890?action=write-review\")!\n\n// SwiftUI\nLink(\"Écrire un avis\", destination: reviewURL)\n\n// UIKit\nUIApplication.shared.open(reviewURL)"
+  },
+  {
+   "h2": "Quand demander : bons et mauvais moments",
+   "paragraphs": [
+    "Les recommandations de design d’Apple conseillent de ne demander qu’une fois que les gens se sont réellement servis de l’app, d’éviter le premier lancement et la prise en main, et de laisser au moins une à deux semaines entre deux demandes. En pratique :"
+   ],
+   "table": {
+    "head": [
+     "Type d’app",
+     "Bon moment",
+     "Mauvais moment"
+    ],
+    "rows": [
+     [
+      "Productivité ou outils",
+      "Après un export terminé, un document enregistré ou une liste cochée en entier",
+      "Au lancement ou pendant qu’un document est ouvert"
+     ],
+     [
+      "Fitness",
+      "Sur l’écran de résumé après une séance terminée",
+      "Pendant la séance ou après une séance sautée"
+     ],
+     [
+      "Jeux",
+      "Après un niveau gagné ou un nouveau record",
+      "Après un niveau perdu, en pleine partie ou sur un écran de chargement"
+     ],
+     [
+      "Apprentissage",
+      "Après une leçon terminée avec un bon score",
+      "Après un quiz raté"
+     ],
+     [
+      "Finance ou utilitaires",
+      "Après un calcul réussi ou un objectif atteint",
+      "Juste après une erreur ou une synchronisation ratée"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ce qu’Apple n’autorise pas",
+   "paragraphs": [
+    "La règle 5.6.1 vous demande d’utiliser l’API d’Apple pour solliciter des avis et interdit les demandes d’avis personnalisées. La règle 3.2.2 interdit d’obliger les gens à noter ou commenter votre app pour accéder à des fonctions ou des contenus. L’introduction de la section 3 cite les avis payés, incités, filtrés ou faux comme une manipulation pouvant entraîner votre exclusion de l’Apple Developer Program, et la règle 5.6.3 interdit de manipuler les avis, les classements ou la recherche."
+   ],
+   "table": {
+    "head": [
+     "Pratique",
+     "Autorisée ?",
+     "Règle"
+    ],
+    "rows": [
+     [
+      "Demande système via `requestReview`",
+      "Oui",
+      "5.6.1"
+     ],
+     [
+      "Lien permanent « Écrire un avis » dans les réglages",
+      "Oui",
+      "La documentation StoreKit d’Apple le suggère"
+     ],
+     [
+      "Demander dans les notes de version, une newsletter ou sur votre site, sans récompense",
+      "Oui",
+      "Aucune règle ne l’interdit"
+     ],
+     [
+      "Votre propre boîte de dialogue d’étoiles dans l’app",
+      "Non",
+      "5.6.1 : les demandes d’avis personnalisées sont interdites"
+     ],
+     [
+      "Pièces, jours Pro ou fonctions supplémentaires en échange d’une note",
+      "Non",
+      "Section 3 : avis incités"
+     ],
+     [
+      "Fonction bloquée tant que l’utilisateur n’a pas noté",
+      "Non",
+      "3.2.2 : les apps ne doivent pas imposer notes ou avis"
+     ],
+     [
+      "N’envoyer que les utilisateurs satisfaits vers l’App Store",
+      "Risqué",
+      "La section 3 cite les avis filtrés"
+     ],
+     [
+      "Avis achetés, échanges d’avis ou services d’avis",
+      "Non",
+      "Section 3 et 5.6.3"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Moins de mauvaises notes, ça compte aussi",
+   "paragraphs": [
+    "Beaucoup de notes à une étoile viennent d’un bug, d’un paywall déroutant ou d’un contact d’assistance introuvable. Donnez aux gens un moyen simple de vous joindre dans l’app, par exemple un lien de contact dans les réglages, pour qu’un problème vous parvienne avant d’arriver sur l’App Store.",
+    "Répondez aux avis critiques et prévenez quand un correctif est publié. Les auteurs reçoivent une notification et peuvent modifier leur note. Comment faire, avec des modèles, dans [répondre aux avis App Store](guide:reply-to-app-store-reviews).",
+    "Si un ancien problème a fait baisser votre moyenne, vous pouvez réinitialiser votre note globale lors de la publication d’une nouvelle version. La note globale est distincte pour chaque territoire, et les avis écrits restent visibles. Apple recommande de le faire avec modération, car une page produit avec peu de notes peut aussi rebuter."
+   ]
+  },
+  {
+   "h2": "Mesurer si cela fonctionne",
+   "paragraphs": [
+    "Dans App Store Connect, les notes sont listées par pays : comparez le nombre de nouvelles notes par semaine avant et après avoir changé votre logique de demande. Si les notes augmentent mais que la moyenne baisse, vous demandez probablement trop tôt. Des notes plus nombreuses et meilleures se voient aussi dans votre [taux de conversion](guide:app-store-conversion-rate), car la moyenne des étoiles est visible dans les résultats de recherche.",
+    "Remarque : la demande n’apparaît jamais dans les builds TestFlight, vous ne pouvez donc mesurer son effet qu’après une publication sur l’App Store."
+   ]
+  },
+  {
+   "h2": "Garder le fil avec Connect Insights",
+   "paragraphs": [
+    "Connect Insights affiche les avis de tous les pays au même endroit, avec des résumés sur l’appareil et des suggestions de réponse, sur iPhone, iPad et Mac. Avec Connect Insights Pro, vous pouvez répondre aux avis directement dans l’app et recevoir des notifications pour les nouveaux, pour qu’un avis critique après une mise à jour ne reste pas sans réponse pendant des jours. Des repères de version dans chaque graphique montrent comment notes et téléchargements ont évolué après une version."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Combien de fois puis-je afficher la demande d’avis de l’App Store ?",
+   "a": "Le système l’affiche au maximum trois fois sur 365 jours à une personne qui n’a pas noté votre app sur cet appareil. Vous pouvez appeler requestReview plus souvent, mais c’est StoreKit qui décide si la demande apparaît."
+  },
+  {
+   "q": "Pourquoi requestReview n’affiche-t-il rien ?",
+   "a": "Soit la limite est atteinte pour cette personne, soit elle a déjà noté, soit elle a désactivé les demandes de note dans ses réglages App Store. Dans les builds TestFlight, l’appel n’a aucun effet. Quand vous lancez l’app depuis Xcode en développement, la demande apparaît toujours."
+  },
+  {
+   "q": "SKStoreReviewController est-il obsolète ?",
+   "a": "Oui, depuis iOS 18. Utilisez RequestReviewAction en SwiftUI ou AppStore.requestReview(in:) en UIKit, tous deux disponibles à partir d’iOS 16. Les règles d’affichage de la demande sont les mêmes."
+  },
+  {
+   "q": "Puis-je placer requestReview derrière un bouton « Noter cette app » ?",
+   "a": "Apple le déconseille, car la demande peut ne pas apparaître et le bouton ne ferait alors rien. Pour un bouton, utilisez un lien vers votre page produit avec ?action=write-review, qui ouvre toujours le formulaire d’avis."
+  },
+  {
+   "q": "Puis-je récompenser les utilisateurs qui notent mon app ?",
+   "a": "Non. Les règles de l’App Review d’Apple considèrent les avis incités comme une manipulation, ce qui peut mener à l’exclusion de l’Apple Developer Program. Vous ne pouvez pas non plus bloquer des fonctions tant que quelqu’un n’a pas noté."
+  },
+  {
+   "q": "Puis-je demander aux utilisateurs s’ils aiment l’app avant d’afficher la demande ?",
+   "a": "Apple ne précise pas à partir de quand une telle question pose problème, mais ses règles citent les avis filtrés comme une manipulation et interdisent les demandes d’avis personnalisées. La voie sûre : la demande système seule, plus un contact d’assistance facile à trouver ailleurs dans l’app."
+  },
+  {
+   "q": "Quel est le meilleur moment pour demander une note sur l’App Store ?",
+   "a": "Juste après une réussite, comme une tâche terminée, un export, une séance ou un niveau gagné, et seulement une fois que les gens utilisent l’app depuis un moment. Évitez le premier lancement, la prise en main et les moments qui suivent une erreur."
+  },
+  {
+   "q": "Réinitialiser ma note supprime-t-il mes avis ?",
+   "a": "Non. Réinitialiser la note globale avec une nouvelle version ne fait que remettre à zéro la moyenne des étoiles dans ce territoire. Les avis écrits et vos réponses restent visibles."
+  }
+ ]
+}

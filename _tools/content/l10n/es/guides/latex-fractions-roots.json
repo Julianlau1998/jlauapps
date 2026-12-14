@@ -1,0 +1,281 @@
+{
+ "source": "latex-fractions-roots",
+ "app": "latex-editor",
+ "slug": "fracciones-raices-latex",
+ "title": "Fracciones y raíces en LaTeX: \\frac, \\dfrac, \\sqrt",
+ "description": "Cómo escribir fracciones y raíces en LaTeX: \\frac, \\dfrac, \\tfrac, fracciones anidadas y continuas, \\sqrt[n], coeficientes binomiales y tamaños.",
+ "h1": "Fracciones y raíces en LaTeX",
+ "intro": "Una fracción en LaTeX se escribe con \\frac{numerador}{denominador}, por ejemplo \\frac{1}{2}, y una raíz cuadrada con \\sqrt{x}. Para una raíz n-ésima, pon primero el índice entre corchetes: \\sqrt[3]{x} es la raíz cúbica. Los dos comandos solo funcionan en modo matemático, entre $…$ o \\[…\\].\n\nEsta página va más allá de lo básico: cuándo usar \\dfrac y \\tfrac, por qué las fracciones anidadas se encogen, fracciones continuas, fracciones inclinadas como ½, coeficientes binomiales, paréntesis que crecen con la fracción y los fallos que dan un resultado incorrecto sin ningún error.\n\n\\frac y \\sqrt forman parte del núcleo de LaTeX. \\dfrac, \\tfrac, \\cfrac y \\binom vienen de amsmath, así que añade \\usepackage{amsmath} al preámbulo. En Markdown con MathJax o KaTeX funcionan sin él. Tienes más comandos para fórmulas en la [chuleta de matemáticas en LaTeX](guide:latex-math-cheat-sheet).",
+ "sections": [
+  {
+   "h2": "Respuesta rápida: fracciones y raíces para copiar",
+   "paragraphs": [
+    "Este documento compila tal cual. El primer argumento de \\frac es el numerador y el segundo el denominador; cada uno va entre llaves, aunque sea un solo carácter. El signo radical de \\sqrt crece para abarcar lo que haya entre las llaves."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{amsmath}  % \\dfrac, \\tfrac, \\cfrac, \\binom\n\n\\begin{document}\n\nEn línea: $\\frac{1}{2}$ y $\\sqrt{2} \\approx 1{,}414$.\n\n\\[\n\\frac{a+b}{c}\n\\qquad\n\\sqrt{x^2 + y^2}\n\\qquad\n\\sqrt[3]{27} = 3\n\\qquad\n\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}\n\\]\n\n\\end{document}"
+  },
+  {
+   "h2": "Todos los comandos de fracción de un vistazo",
+   "table": {
+    "head": [
+     "Qué",
+     "Comando",
+     "Resultado",
+     "Paquete"
+    ],
+    "rows": [
+     [
+      "Fracción",
+      "`\\frac{a}{b}`",
+      "tamaño automático: pequeña en línea, grande en fórmulas destacadas",
+      "núcleo de LaTeX"
+     ],
+     [
+      "Fracción a tamaño destacado",
+      "`\\dfrac{a}{b}`",
+      "siempre a tamaño completo, también en el texto",
+      "amsmath"
+     ],
+     [
+      "Fracción a tamaño de texto",
+      "`\\tfrac{a}{b}`",
+      "siempre pequeña, también en fórmulas destacadas",
+      "amsmath"
+     ],
+     [
+      "Fracción continua",
+      "`\\cfrac{1}{1+\\cfrac{1}{x}}`",
+      "todos los niveles a tamaño completo",
+      "amsmath"
+     ],
+     [
+      "Fracción con barra",
+      "`a/b`",
+      "en una línea, buena en exponentes",
+      "núcleo de LaTeX"
+     ],
+     [
+      "Fracción inclinada",
+      "`\\sfrac{1}{2}`",
+      "un 1 pequeño y elevado sobre una barra",
+      "xfrac"
+     ],
+     [
+      "Nice fraction",
+      "`\\nicefrac{1}{2}`",
+      "parecida a \\sfrac, más sencilla",
+      "nicefrac"
+     ],
+     [
+      "Coeficiente binomial",
+      "`\\binom{n}{k}`",
+      "n sobre k entre paréntesis",
+      "amsmath"
+     ],
+     [
+      "Binomial, tamaño destacado / de texto",
+      "`\\dbinom{n}{k}, \\tbinom{n}{k}`",
+      "tamaño fijo como \\dfrac, \\tfrac",
+      "amsmath"
+     ],
+     [
+      "Fracción general",
+      "`\\genfrac{(}{)}{0pt}{}{a}{b}`",
+      "delimitadores, grosor de línea y estilo propios",
+      "amsmath"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Tamaño de la fracción: \\frac, \\dfrac y \\tfrac",
+   "paragraphs": [
+    "\\frac elige su tamaño según el entorno. En una línea de texto es pequeña para que el interlineado no cambie; en una fórmula destacada es grande. Dentro de una fracción destacada, el numerador y el denominador se componen un tamaño más pequeño, así que una fracción dentro de otra sale pequeña. \\dfrac fuerza el tamaño completo y \\tfrac el pequeño.",
+    "En exponentes y subíndices, un \\frac se queda diminuto y cuesta leerlo. Ahí lo habitual es una barra: e^{-x^2/2} en lugar de e^{-\\frac{x^2}{2}}.",
+    "Consejo: usa \\dfrac en el texto corrido solo cuando de verdad lo necesites. Una fracción a tamaño completo separa las líneas; si una fórmula necesita tanto espacio, ponla como fórmula destacada."
+   ],
+   "code": "% en línea: \\frac es pequeña, \\dfrac a tamaño completo\nLa proporción es $\\frac{3}{4}$, o con fracción grande $\\dfrac{3}{4}$.\n\n% destacada: las fracciones anidadas se encogen, \\dfrac las mantiene grandes\n\\[\n\\frac{1}{1 + \\frac{1}{x}}\n\\qquad\n\\frac{1}{1 + \\dfrac{1}{x}}\n\\]\n\n% fracciones en exponentes: con barra se leen mejor\n\\[\ne^{-\\frac{x^2}{2}} \\quad\\text{frente a}\\quad e^{-x^2/2}\n\\]"
+  },
+  {
+   "h2": "Fracciones continuas con \\cfrac",
+   "paragraphs": [
+    "Con \\frac, cada nivel de una fracción continua es más pequeño. \\cfrac, de amsmath, mantiene todos los niveles al mismo tamaño y añade el espaciado adecuado. El argumento opcional [l] o [r] lleva el numerador a la izquierda o a la derecha."
+   ],
+   "code": "\\[\nx = a_0 + \\cfrac{1}{a_1 + \\cfrac{1}{a_2 + \\cfrac{1}{a_3 + \\cdots}}}\n\\]\n\n% numerador a la izquierda en lugar de centrado\n\\[\n\\cfrac[l]{1}{1 + \\cfrac[l]{1}{2}}\n\\]"
+  },
+  {
+   "h2": "Paréntesis, unidades y números mixtos",
+   "paragraphs": [
+    "Los paréntesis normales se quedan pequeños junto a una fracción alta. \\left( y \\right) crecen con el contenido; siempre van en pareja. Las unidades se escriben en redonda con \\mathrm, y \\, añade un espacio fino entre número y unidad. Para un número mixto, \\tfrac mantiene la fracción a la altura del número entero."
+   ],
+   "code": "% paréntesis que crecen con la fracción\n\\[\n\\left( \\frac{a}{b} \\right)^{2}\n\\qquad\n\\left[ \\frac{x+1}{x-1} \\right]\n\\qquad\n\\left| \\frac{p}{q} \\right|\n\\]\n\n% unidades y números mixtos\n\\[\nv = 30\\,\\frac{\\mathrm{m}}{\\mathrm{s}}\n\\qquad\n2\\tfrac{1}{2} = \\frac{5}{2}\n\\]"
+  },
+  {
+   "h2": "Fracciones inclinadas y \\genfrac",
+   "paragraphs": [
+    "Para recetas, medidas o un ½ en el texto corrido, \\sfrac del paquete xfrac compone un numerador pequeño y elevado, una barra y un denominador pequeño. Funciona en el texto y en modo matemático.",
+    "\\genfrac, de amsmath, es la forma general que hay detrás de \\frac y \\binom. Sus seis argumentos son el delimitador izquierdo y el derecho, el grosor de la línea (0pt para no tener línea, vacío para el predeterminado), el estilo (0 destacado, 1 texto, 2 script, 3 scriptscript, vacío para automático), la parte de arriba y la de abajo."
+   ],
+   "code": "% preámbulo: \\usepackage{xfrac}\nAñade \\sfrac{1}{2} taza de leche, y en una fórmula también $\\sfrac{1}{2}$.\n\n% \\genfrac{izquierdo}{derecho}{grosor de línea}{estilo}{arriba}{abajo}  (amsmath)\n\\[\n\\genfrac{[}{]}{0pt}{}{n}{k}\n\\qquad\n\\genfrac{}{}{1pt}{}{a}{b}\n\\]"
+  },
+  {
+   "h2": "Raíces cuadradas y raíces n-ésimas",
+   "paragraphs": [
+    "\\sqrt{…} pone bajo el radical todo lo que hay entre las llaves. Para una raíz n-ésima, el índice va entre corchetes antes de las llaves: \\sqrt[3]{x}, \\sqrt[n]{x}. Una raíz sobre una fracción se hace más alta sola, así que \\sqrt{\\frac{a}{b}} no necesita nada más.",
+    "Importante: \\sqrt{x}[3] no da una raíz cúbica. LaTeX compone una raíz cuadrada seguida de [3], sin ningún error. El índice siempre va primero."
+   ],
+   "code": "\\[\n\\sqrt{2}\n\\qquad\n\\sqrt[3]{x}\n\\qquad\n\\sqrt[n]{a^m} = a^{m/n}\n\\qquad\n\\sqrt{\\frac{a}{b}} = \\frac{\\sqrt{a}}{\\sqrt{b}}\n\\]\n\n\\[\nx_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n\\qquad\n\\sqrt{1 + \\sqrt{1 + \\sqrt{x}}}\n\\]",
+   "table": {
+    "head": [
+     "Qué",
+     "Comando",
+     "Resultado"
+    ],
+    "rows": [
+     [
+      "Raíz cuadrada",
+      "`\\sqrt{x}`",
+      "√x, el radical crece con su contenido"
+     ],
+     [
+      "Raíz cúbica",
+      "`\\sqrt[3]{x}`",
+      "índice 3 arriba a la izquierda"
+     ],
+     [
+      "Raíz n-ésima",
+      "`\\sqrt[n]{x}`",
+      "índice n"
+     ],
+     [
+      "Raíz de una suma",
+      "`\\sqrt{a^2 + b^2}`",
+      "radical sobre toda la suma"
+     ],
+     [
+      "Raíz de una fracción",
+      "`\\sqrt{\\frac{a}{b}}`",
+      "radical sobre la fracción"
+     ],
+     [
+      "Fracción con raíces",
+      "`\\frac{\\sqrt{a}}{\\sqrt{b}}`",
+      "radicales separados"
+     ],
+     [
+      "Raíces anidadas",
+      "`\\sqrt{2 + \\sqrt{2}}`",
+      "un radical dentro de otro"
+     ],
+     [
+      "Raíz como potencia",
+      "`x^{1/2}, x^{\\frac{1}{n}}`",
+      "exponente en lugar de radical"
+     ],
+     [
+      "Signo radical solo",
+      "`\\surd`",
+      "√ sin barra"
+     ],
+     [
+      "Mover el índice (amsmath)",
+      "`\\sqrt[\\leftroot{-1}\\uproot{2}3]{x}`",
+      "índice un poco más alto"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Coeficientes binomiales",
+   "paragraphs": [
+    "\\binom{n}{k}, de amsmath, compone n sobre k entre paréntesis, con el tamaño elegido igual que en \\frac. \\dbinom y \\tbinom fijan el tamaño. La forma de TeX plano {n \\choose k} sigue funcionando, pero no encaja con la sintaxis de LaTeX; usa \\binom."
+   ],
+   "code": "\\[\n\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}\n\\qquad\n(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k\n\\]\n\nEn el texto: $\\binom{5}{2} = 10$ es pequeño, $\\dbinom{5}{2}$ va a tamaño completo."
+  },
+  {
+   "h2": "Fallos que dan un resultado incorrecto",
+   "table": {
+    "head": [
+     "Síntoma o error",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "Missing $ inserted",
+      "`\\frac` o `\\sqrt` en texto normal",
+      "pon la fórmula entre `$…$`"
+     ],
+     [
+      "Undefined control sequence (\\dfrac)",
+      "amsmath no está cargado",
+      "añade `\\usepackage{amsmath}`"
+     ],
+     [
+      "Missing } inserted / Extra }, or forgotten $",
+      "falta una llave o sobra una",
+      "cuenta las llaves de `\\frac{…}{…}`"
+     ],
+     [
+      "Foreign command \\over",
+      "sintaxis de TeX plano `{a \\over b}` con amsmath",
+      "escribe `\\frac{a}{b}`"
+     ],
+     [
+      "12/3 sale como ½ seguido de 3",
+      "`\\frac 123` sin llaves",
+      "usa siempre llaves: `\\frac{12}{3}`"
+     ],
+     [
+      "raíz cuadrada en lugar de cúbica",
+      "índice tras las llaves: `\\sqrt{x}[3]`",
+      "el índice primero: `\\sqrt[3]{x}`"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "\\frac12 sin llaves sí funciona, porque LaTeX toma el siguiente carácter como cada argumento. Falla en cuanto un número tiene dos cifras, así que pon llaves siempre."
+   ]
+  },
+  {
+   "h2": "Escribir fracciones y raíces en el iPhone y el iPad",
+   "paragraphs": [
+    "Las llaves anidadas son lo más difícil de las fracciones en un teclado táctil. Texlet tiene bloques de fracción, raíz, superíndice y subíndice encima del teclado, los paréntesis se cierran solos y la vista previa en directo muestra al momento si la fracción termina donde querías, también sin conexión. Si quieres pegar una fracción terminada en una presentación, consulta [fórmula de LaTeX como imagen](guide:latex-formula-as-image)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo se escribe una fracción en LaTeX?",
+   "a": "Usa \\frac{numerador}{denominador} en modo matemático, por ejemplo $\\frac{1}{2}$ o \\[ \\frac{a+b}{c} \\]. Cada parte va entre llaves."
+  },
+  {
+   "q": "¿Cómo se escribe una raíz cuadrada en LaTeX?",
+   "a": "Usa \\sqrt{x}, por ejemplo $\\sqrt{2}$ o $\\sqrt{x^2 + y^2}$. El radical crece con su contenido."
+  },
+  {
+   "q": "¿Cómo se escribe una raíz cúbica o n-ésima en LaTeX?",
+   "a": "Pon el índice entre corchetes antes de las llaves: \\sqrt[3]{x} para la raíz cúbica, \\sqrt[n]{x} para la raíz n-ésima."
+  },
+  {
+   "q": "¿Qué diferencia hay entre \\frac, \\dfrac y \\tfrac?",
+   "a": "\\frac adapta su tamaño: pequeña en el texto, grande en fórmulas destacadas. \\dfrac es siempre grande y \\tfrac siempre pequeña. \\dfrac y \\tfrac necesitan amsmath."
+  },
+  {
+   "q": "¿Por qué mi fracción sale tan pequeña?",
+   "a": "Las fracciones en línea y las que están dentro de otras fracciones se componen más pequeñas. Usa \\dfrac para el tamaño completo o una fórmula destacada con \\[ … \\]."
+  },
+  {
+   "q": "¿Cómo escribo en LaTeX una fracción con barra como ½?",
+   "a": "Escribe a/b para una barra simple, o carga xfrac y usa \\sfrac{1}{2} para una fracción pequeña y elevada con barra."
+  },
+  {
+   "q": "¿Cómo escribo «n sobre k» en LaTeX?",
+   "a": "Carga amsmath y escribe \\binom{n}{k}. \\dbinom da el tamaño grande y \\tbinom el pequeño."
+  },
+  {
+   "q": "¿Cómo escribo una fracción continua en LaTeX?",
+   "a": "Usa \\cfrac de amsmath, por ejemplo 1 + \\cfrac{1}{2 + \\cfrac{1}{3}}. A diferencia de \\frac anidado, todos los niveles mantienen el mismo tamaño."
+  }
+ ]
+}

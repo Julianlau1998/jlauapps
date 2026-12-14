@@ -1,0 +1,447 @@
+{
+ "source": "docker-commands-cheat-sheet",
+ "app": "serverline",
+ "slug": "docker-commands-cheat-sheet",
+ "title": "Dockerコマンド一覧チートシート（Compose対応）",
+ "description": "Dockerコマンドのチートシート。ps、logs -f、exec、stats、run、imagesからDocker Composeのup -d、down、pull、logsまで。安全なpruneも解説。",
+ "h1": "Dockerコマンド チートシート：コンテナ、イメージ、Compose",
+ "intro": "サーバで毎日使うDockerコマンドは、docker ps（動いているもの）、docker logs -f 名前（ログを追う）、docker exec -it 名前 sh（コンテナ内のシェル）、docker stats（CPUとメモリ）、docker restart 名前です。コンテナをcompose.yamlで定義しているなら、起動はdocker compose up -d、更新はdocker compose pullのあとにdocker compose up -d、停止と削除はdocker compose downです。\n\nこのチートシートでは、これらのコマンドと実際に必要になるその他のコマンドを、コンテナ、ログ、イメージ、Docker Compose、クリーンアップに分けて、コピーできる表にまとめました。最後に、データを削除するpruneコマンドと、必要なボリュームを失わずに使う方法を説明します。",
+ "sections": [
+  {
+   "h2": "まず覚えたいDockerコマンド",
+   "paragraphs": [
+    "サーバでの日常作業は、たいてい動いているものの確認、ログの確認、コンテナ内でのシェル操作、Composeスタックの更新です。次の7行でそれをカバーできます。webは自分のコンテナ名に置き換えてください。コンテナ名はdocker psのNAMES列に表示されます。コンテナIDの先頭数文字でも指定できます。"
+   ],
+   "code": "docker ps                         # 実行中のコンテナ\ndocker ps -a                      # 停止中も含むすべてのコンテナ\ndocker logs -f --tail 100 web     # コンテナwebのログの最後の100行を追う\ndocker exec -it web sh            # コンテナ内でシェルを開く\ndocker stats --no-stream          # コンテナごとのCPUとメモリを1回表示\ndocker compose up -d              # compose.yamlのあるフォルダでスタックを起動\ndocker compose pull && docker compose up -d   # イメージを更新し、変わったコンテナを作り直す"
+  },
+  {
+   "h2": "コンテナのコマンド：一覧、起動、停止、削除",
+   "table": {
+    "head": [
+     "コマンド",
+     "内容"
+    ],
+    "rows": [
+     [
+      "`docker ps`",
+      "実行中のコンテナを一覧表示"
+     ],
+     [
+      "`docker ps -a`",
+      "停止・終了したものも含め、すべてのコンテナを一覧表示"
+     ],
+     [
+      "`docker ps --format '{{.Names}}\\t{{.Status}}'`",
+      "名前と状態だけ。スマートフォンの画面にも収まる"
+     ],
+     [
+      "`docker start web`",
+      "停止中のコンテナを起動"
+     ],
+     [
+      "`docker stop web`",
+      "停止（SIGTERM、10秒後にSIGKILL）"
+     ],
+     [
+      "`docker restart web`",
+      "停止して再び起動"
+     ],
+     [
+      "`docker kill web`",
+      "即座に停止（SIGKILL）"
+     ],
+     [
+      "`docker rm web`",
+      "停止したコンテナを削除（`-f` で実行中のものも停止して削除）"
+     ],
+     [
+      "`docker rename old new`",
+      "コンテナの名前を変更"
+     ],
+     [
+      "`docker inspect web`",
+      "マウント、ネットワーク、環境変数、再起動ポリシーなど、設定全体をJSONで表示"
+     ],
+     [
+      "`docker port web`",
+      "公開しているポートを表示"
+     ],
+     [
+      "`docker top web`",
+      "コンテナ内で動いているプロセス"
+     ],
+     [
+      "`docker cp web:/etc/nginx/nginx.conf .`",
+      "コンテナからファイルをコピー（逆方向も可）"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ログ、シェル、リソース使用量",
+   "paragraphs": [
+    "docker logsは、メインプロセスがstdoutとstderrに書き出した内容を表示します。オプションなしだとログ全体が表示され、膨大になることがあるので--tailを付けましょう。docker execは、すでに動いているコンテナでコマンドを実行します。-itで対話型のターミナルになります。小さなイメージの多くにはbashがないので、bashが見つからなければshを試してください。"
+   ],
+   "table": {
+    "head": [
+     "コマンド",
+     "内容"
+    ],
+    "rows": [
+     [
+      "`docker logs web`",
+      "ログ全体を表示"
+     ],
+     [
+      "`docker logs -f --tail 100 web`",
+      "最後の100行を表示し、続けて新しい出力を追う（Ctrl-Cで終了）"
+     ],
+     [
+      "`docker logs --since 1h web`",
+      "直近1時間分だけ（`30m` やタイムスタンプも可）"
+     ],
+     [
+      "`docker logs -t web`",
+      "タイムスタンプ付き"
+     ],
+     [
+      "`docker logs web 2>&1 | grep -i error`",
+      "ログを検索（ログはstdoutとstderrに出る）"
+     ],
+     [
+      "`docker exec -it web sh`",
+      "コンテナ内の対話型シェル（あれば `bash`）"
+     ],
+     [
+      "`docker exec -u root -it web sh`",
+      "別ユーザーで動くイメージで、rootとしてシェルを開く"
+     ],
+     [
+      "`docker exec web cat /etc/os-release`",
+      "シェルを開かずにコマンドを1つ実行"
+     ],
+     [
+      "`docker stats`",
+      "コンテナごとのCPU、メモリ、ネットワーク、ディスクI/Oをライブ表示"
+     ],
+     [
+      "`docker stats --no-stream`",
+      "ライブ表示ではなく1回だけのスナップショット"
+     ],
+     [
+      "`docker system df`",
+      "イメージ、コンテナ、ボリューム、ビルドキャッシュのディスク使用量"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "docker run：実際に使うオプション",
+   "paragraphs": [
+    "docker runは、イメージから新しいコンテナを作成して起動します。サーバでは、ほぼ必ずバックグラウンドで、名前、再起動ポリシー、公開ポート、そして更新後も残す必要のあるデータ用のボリュームを付けて動かします。nginxの例："
+   ],
+   "code": "docker run -d \\\n  --name web \\\n  --restart unless-stopped \\\n  -p 8080:80 \\\n  -v /srv/web:/usr/share/nginx/html:ro \\\n  -e TZ=Europe/Berlin \\\n  nginx:stable",
+   "table": {
+    "head": [
+     "オプション",
+     "意味"
+    ],
+    "rows": [
+     [
+      "`-d`",
+      "バックグラウンドで実行（デタッチ）"
+     ],
+     [
+      "`--name web`",
+      "ランダムな名前ではなく固定の名前"
+     ],
+     [
+      "`--restart unless-stopped`",
+      "クラッシュや再起動のあとに再び起動。自分で停止した場合は除く（`always`、`on-failure`、`no`）"
+     ],
+     [
+      "`-p 8080:80`",
+      "ホストのポート8080をコンテナのポート80へ。`-p 127.0.0.1:8080:80` ならローカルのみで待ち受け"
+     ],
+     [
+      "`-v /srv/web:/data`",
+      "ホストのフォルダをマウント（バインドマウント）。`:ro` を付けると読み取り専用"
+     ],
+     [
+      "`-v webdata:/data`",
+      "Dockerが管理する名前付きボリュームを使う"
+     ],
+     [
+      "`-e KEY=value`",
+      "環境変数を設定（多い場合は `--env-file .env`）"
+     ],
+     [
+      "`--rm`",
+      "終了時にコンテナを削除。1回だけのコマンド向け"
+     ],
+     [
+      "`-it`",
+      "対話型ターミナル。例：`docker run --rm -it alpine sh`"
+     ],
+     [
+      "`--network mynet`",
+      "ユーザー定義ネットワークに参加し、コンテナ同士が名前で通信できるようにする"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "イメージのコマンド",
+   "table": {
+    "head": [
+     "コマンド",
+     "内容"
+    ],
+    "rows": [
+     [
+      "`docker images`",
+      "ローカルのイメージを一覧表示（`docker image ls` と同じ）"
+     ],
+     [
+      "`docker pull nginx:stable`",
+      "イメージをダウンロードまたは更新"
+     ],
+     [
+      "`docker build -t myapp:1.0 .`",
+      "現在のフォルダのDockerfileからイメージをビルド"
+     ],
+     [
+      "`docker tag myapp:1.0 registry.example.com/myapp:1.0`",
+      "イメージに別の名前を付ける（pushする場合など）"
+     ],
+     [
+      "`docker push registry.example.com/myapp:1.0`",
+      "レジストリにアップロード（`docker login` のあと）"
+     ],
+     [
+      "`docker rmi nginx:stable`",
+      "イメージを削除（コンテナが使用中だと失敗）"
+     ],
+     [
+      "`docker image prune`",
+      "`<none>` と表示される、タグのないイメージ（dangling）を削除"
+     ],
+     [
+      "`docker history myapp:1.0`",
+      "イメージのレイヤーとそのサイズ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Docker Composeのコマンド",
+   "paragraphs": [
+    "Docker Composeは、1つのファイル（通常はcompose.yaml。古いプロジェクトではdocker-compose.ymlで、どちらも使えます）から複数のコンテナを起動します。コマンドはそのファイルがあるフォルダで実行するか、-fでファイルを指定します。現在のDockerには、スペース入りのdocker composeとしてCompose V2が含まれています。ハイフン付きの古い単体版docker-composeはCompose V1で、2023年に更新が終了しました。サーバでそれしか動かない場合は、docker-compose-pluginパッケージをインストールしてください。",
+    "末尾にサービス名を付けると、そのサービスだけが対象になります。例：docker compose logs -f app、docker compose restart db。"
+   ],
+   "table": {
+    "head": [
+     "コマンド",
+     "内容"
+    ],
+    "rows": [
+     [
+      "`docker compose up -d`",
+      "すべてのサービスを作成し、バックグラウンドで起動"
+     ],
+     [
+      "`docker compose up -d --build`",
+      "先にDockerfileからイメージを再ビルド"
+     ],
+     [
+      "`docker compose up -d --force-recreate`",
+      "変更がなくてもコンテナを作り直す"
+     ],
+     [
+      "`docker compose down`",
+      "コンテナとデフォルトのネットワークを停止・削除（ボリュームは残る）"
+     ],
+     [
+      "`docker compose down -v`",
+      "ファイルの名前付きボリュームも削除。データが消えます"
+     ],
+     [
+      "`docker compose ps`",
+      "このプロジェクトのサービスの状態"
+     ],
+     [
+      "`docker compose logs -f --tail 100`",
+      "全サービスのログを追う（サービス名を付けることも可）"
+     ],
+     [
+      "`docker compose pull`",
+      "全サービスの新しいイメージをダウンロード"
+     ],
+     [
+      "`docker compose restart app`",
+      "サービスを1つ再起動（compose.yamlの変更は反映されない）"
+     ],
+     [
+      "`docker compose stop` / `start`",
+      "コンテナを削除せずに停止・起動"
+     ],
+     [
+      "`docker compose exec app sh`",
+      "実行中のサービスのコンテナでシェルを開く"
+     ],
+     [
+      "`docker compose run --rm app npm test`",
+      "そのサービスの新しいコンテナで1回だけコマンドを実行"
+     ],
+     [
+      "`docker compose config`",
+      "変数を展開した最終的な設定を表示し、YAMLのエラーも見つける"
+     ],
+     [
+      "`docker compose -f /srv/app/compose.yaml ps`",
+      "別のフォルダにあるファイルを使う"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Docker Composeのスタックを更新するには？",
+   "paragraphs": [
+    "新しいイメージをpullしてから、もう一度up -dを実行します。Composeは実行中のコンテナをファイルやイメージと比べ、変わったものだけを作り直します。コンテナは、ボリュームやバインドマウントにないものをすべて失います。だからデータはボリュームに置くのです。",
+    "注意：docker compose restartでは、compose.yamlの変更や新しいイメージは反映されません。ファイルを編集したりpullしたりしたあとは、docker compose up -dを使ってください。"
+   ],
+   "code": "cd /srv/myapp                 # compose.yamlのあるフォルダ\ndocker compose pull           # 新しいイメージをダウンロード\ndocker compose up -d          # イメージか設定が変わったコンテナだけ作り直す\ndocker compose ps             # すべてUp (healthy)か確認\ndocker compose logs -f --tail 50\ndocker image prune            # 不要になった古いイメージを削除"
+  },
+  {
+   "h2": "ディスク容量を空ける：pruneコマンドと削除される内容",
+   "paragraphs": [
+    "Dockerは古いイメージ、停止したコンテナ、ビルドキャッシュを、削除するまで残します。まずdocker system dfで確認し、問題を解決できるいちばん小さなカテゴリだけを削除しましょう。pruneコマンドは、-fを付けない限り確認を求めます。",
+    "注意：ボリュームの扱いには気をつけてください。docker system pruneは--volumesを付けない限りボリュームに触れませんが、docker compose down -vはそのプロジェクトのボリュームを削除します。Docker 23以降では、docker volume pruneはデフォルトで匿名ボリュームだけを削除し、docker volume prune -aは使われていない名前付きボリュームも削除します。今downしているスタックのデータベースのボリュームも「未使用」とみなされます。実行前にバックアップを取りましょう。"
+   ],
+   "code": "docker system df              # 何がどれだけ容量を使っているか\ndocker container prune        # 停止したコンテナ\ndocker image prune            # タグのないイメージ（<none>）\ndocker image prune -a         # どのコンテナも使っていないすべてのイメージ\ndocker builder prune          # ビルドキャッシュ\ndocker system prune           # 停止したコンテナ、未使用ネットワーク、タグのないイメージ、ビルドキャッシュ",
+   "table": {
+    "head": [
+     "コマンド",
+     "削除されるもの",
+     "リスク"
+    ],
+    "rows": [
+     [
+      "`docker image prune`",
+      "タグのないイメージ（`<none>`）",
+      "低"
+     ],
+     [
+      "`docker image prune -a`",
+      "どのコンテナも使っていないすべてのイメージ",
+      "低。必要になれば再ダウンロードされる"
+     ],
+     [
+      "`docker container prune`",
+      "停止したすべてのコンテナ",
+      "中。残したかった停止中のコンテナも消える"
+     ],
+     [
+      "`docker system prune`",
+      "停止したコンテナ、未使用ネットワーク、タグのないイメージ、ビルドキャッシュ",
+      "中"
+     ],
+     [
+      "`docker system prune -a --volumes`",
+      "上記すべてに加え、未使用のイメージすべてと未使用の匿名ボリューム",
+      "高"
+     ],
+     [
+      "`docker volume prune -a`",
+      "コンテナに接続されていないすべてのボリューム（名前付きも含む）",
+      "高。データベースが消えることも"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "よくあるDockerのエラー",
+   "paragraphs": [
+    "新しいサーバでいちばん多いのは、/var/run/docker.sockでのpermission deniedです。自分のユーザーにDockerデーモンと通信する権限がありません。sudoを使うか、ユーザーをdockerグループに追加します。"
+   ],
+   "code": "sudo usermod -aG docker $USER   # 自分をdockerグループに追加\n# ログアウトして再ログイン（またはSSHで再接続）してから：\ndocker ps",
+   "table": {
+    "head": [
+     "メッセージ",
+     "意味と対処"
+    ],
+    "rows": [
+     [
+      "`permission denied while trying to connect to the Docker daemon socket`",
+      "`sudo` を使うか、上のように `docker` グループに参加します。このグループのメンバーは実質的にroot権限を持ちます"
+     ],
+     [
+      "`Cannot connect to the Docker daemon. Is the docker daemon running?`",
+      "`sudo systemctl start docker` で起動し、`systemctl status docker` で確認"
+     ],
+     [
+      "`Bind for 0.0.0.0:80 failed: port is already allocated`",
+      "別のコンテナかサービスがそのポートを使っています。`docker ps` や `sudo ss -tlnp` で探します"
+     ],
+     [
+      "`Conflict. The container name \"/web\" is already in use`",
+      "その名前のコンテナがすでにあります（停止中かもしれません）。`docker rm web` を実行するか、別の名前にします"
+     ],
+     [
+      "`exec: \"bash\": executable file not found`",
+      "イメージにbashがありません。`sh` を使います"
+     ],
+     [
+      "`docker: 'compose' is not a docker command`",
+      "Compose V2がありません。`docker-compose-plugin` をインストールします"
+     ],
+     [
+      "`no space left on device`",
+      "`docker system df` と `df -h` で確認し、上のようにpruneします"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneからサーバのDockerを操作する",
+   "paragraphs": [
+    "これらのコマンドはすべて、スマートフォンからSSHで使えます。小さな画面では短い形が便利です。名前と状態だけのdocker ps --format、ライブ表示の代わりのdocker stats --no-stream、そしてlogsコマンドには必ず--tailを付けます。時間のかかるビルドやpullはtmuxの中で実行すれば、接続が切れても止まりません（[tmuxチートシート](guide:tmux-cheat-sheet)を参照）。サーバ全体の状態をさっと確認するなら[iPhoneでLinuxサーバを監視する](guide:monitor-linux-server-iphone)をご覧ください。systemdサービスとして動くコンテナについては[systemctlチートシート](guide:systemctl-cheat-sheet)で説明しています。",
+    "Serverlineは、iPhone、iPad、Mac向けのSSHクライアントです。Ctrl、Esc、Tabのキーバーがあるので、docker logs -fを止めるCtrl-Cもハードウェアキーボードなしで使えます。Serverline Proでは、Dockerコンテナとsystemdサービスを監視し、停止したときにアラートで知らせます。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "いちばん重要なDockerコマンドは？",
+   "a": "実行中のコンテナを一覧表示するdocker ps、ログを追うdocker logs -f 名前、シェルを開くdocker exec -it 名前 sh、CPUとメモリのdocker stats、docker restart 名前、イメージを更新するdocker pull イメージ、イメージを一覧表示するdocker imagesです。Composeスタックなら、docker compose up -d、docker compose down、docker compose pull、docker compose logs -fです。"
+  },
+  {
+   "q": "docker composeとdocker-composeの違いは？",
+   "a": "docker compose（スペース入り）はCompose V2で、Docker CLIのプラグインであり現行版です。docker-compose（ハイフン付き）は古い単体版のCompose V1で、2023年から更新されていません。コマンドもcomposeファイルも同じなので、たいていはハイフンをスペースに置き換えるだけで済みます。"
+  },
+  {
+   "q": "Dockerコンテナのログを見るには？",
+   "a": "docker logs 名前で表示、docker logs -f --tail 100 名前で最後の100行を表示して追い続け、docker logs --since 1h 名前で直近1時間に絞れます。Composeスタックではdocker compose logs -f サービス名を使います。"
+  },
+  {
+   "q": "実行中のコンテナでシェルを開くには？",
+   "a": "docker exec -it 名前 shです。イメージにbashがあればshの代わりにbashも使えます。Composeプロジェクトではdocker compose exec サービス sh。コンテナが一般ユーザーで動いていてrootが必要なら、-u rootを付けます。"
+  },
+  {
+   "q": "docker compose downとstopの違いは？",
+   "a": "stopはコンテナを停止するだけで、docker compose startで再び起動できます。downはコンテナとプロジェクトのネットワークを停止して削除します。どちらでもボリュームは残ります。docker compose down -vを実行した場合は別です。"
+  },
+  {
+   "q": "docker system pruneはボリュームを削除しますか？",
+   "a": "--volumesを付けなければ削除しません。--volumesを付けると、未使用の匿名ボリュームも削除します。Docker 23以降のdocker volume prune -aは未使用の名前付きボリュームも削除し、データベースのデータが含まれることもあるので、先にバックアップを取ってください。"
+  },
+  {
+   "q": "docker composeで起動したコンテナを更新するには？",
+   "a": "composeファイルのあるフォルダでdocker compose pull、続けてdocker compose up -dを実行します。Composeはイメージか設定が変わったコンテナだけを作り直します。古いイメージはあとでdocker image pruneで削除しましょう。"
+  },
+  {
+   "q": "/var/run/docker.sockでpermission deniedになるのはなぜ？",
+   "a": "自分のユーザーにDockerデーモンを使う権限がありません。コマンドをsudoで実行するか、sudo usermod -aG docker $USERでユーザーを追加してログインし直します。dockerグループのメンバーは、実質的にホストへのroot権限を持ちます。"
+  }
+ ]
+}

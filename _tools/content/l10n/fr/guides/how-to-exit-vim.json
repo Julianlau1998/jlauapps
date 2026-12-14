@@ -1,0 +1,370 @@
+{
+ "source": "how-to-exit-vim",
+ "app": "serverline",
+ "slug": "comment-quitter-vim",
+ "title": "Comment quitter Vim (enregistrer et quitter), et nano",
+ "description": "Quitter Vim : appuyez sur Échap, puis tapez :wq pour enregistrer et quitter ou :q! pour quitter sans enregistrer. Et nano, et modifier une config en SSH.",
+ "h1": "Comment quitter Vim (et enregistrer), plus les bases de nano",
+ "intro": "Pour quitter Vim, appuyez sur Échap, puis tapez :q! et Entrée pour quitter sans enregistrer, ou :wq et Entrée pour enregistrer et quitter. Échap vous assure d’être en mode normal, le deux-points ouvre la ligne de commande en bas, et le point d’exclamation dit à Vim d’abandonner vos modifications. Cela marche aussi dans vi et Neovim.\n\nDans nano, c’est plus simple : Ctrl+O puis Entrée enregistre, Ctrl+X quitte, et nano demande s’il faut enregistrer si vous avez modifié quelque chose. Cette page liste toutes les façons de quitter Vim, les messages d’erreur qui vous bloquent, la douzaine de touches Vim nécessaires pour modifier un fichier de configuration sur un serveur, les raccourcis de nano, et comment changer votre éditeur par défaut pour ne plus atterrir dans Vim.",
+ "sections": [
+  {
+   "h2": "Comment quitter Vim ?",
+   "paragraphs": [
+    "Vim a des modes. Quand vous tapez du texte, vous êtes en mode insertion (la ligne du bas affiche -- INSERT --, ou -- INSERTION -- en français), et tout ce que vous tapez, y compris :q, s’ajoute au fichier. Appuyez d’abord sur Échap pour revenir en mode normal, puis tapez la commande. Elle s’affiche dans la ligne du bas. Appuyez sur Entrée pour l’exécuter."
+   ],
+   "code": "Échap      # quitter le mode insertion (appuyez deux fois en cas de doute)\n:wq        # puis Entrée : enregistrer et quitter\n:q!        # puis Entrée : quitter et abandonner toutes les modifications",
+   "list": [
+    "Pas de touche Échap sur votre clavier ? Ctrl-[ fait la même chose dans tous les terminaux.",
+    "Vous ne savez pas si vous avez modifié quelque chose ? Tapez :q. Si Vim refuse avec E37, il reste des modifications non enregistrées : choisissez entre :wq et :q!.",
+    "Vous avez appuyé sur Ctrl-C et Vim vous dit de taper :qa! ? Cela quitte tous les fichiers ouverts sans enregistrer."
+   ]
+  },
+  {
+   "h2": "Les commandes Vim pour enregistrer et quitter",
+   "paragraphs": [
+    "Chaque commande qui commence par un deux-points demande Entrée à la fin. ZZ et ZQ se tapent en mode normal, sans deux-points et sans Entrée."
+   ],
+   "table": {
+    "head": [
+     "Commande",
+     "Ce qu’elle fait"
+    ],
+    "rows": [
+     [
+      "`:q`",
+      "Quitter. Refuse s’il reste des modifications non enregistrées"
+     ],
+     [
+      "`:q!`",
+      "Quitter et abandonner toutes les modifications"
+     ],
+     [
+      "`:w`",
+      "Enregistrer, rester dans Vim"
+     ],
+     [
+      "`:wq`",
+      "Enregistrer et quitter"
+     ],
+     [
+      "`:x`",
+      "Enregistrer seulement si quelque chose a changé, puis quitter"
+     ],
+     [
+      "`ZZ`",
+      "Comme `:x`"
+     ],
+     [
+      "`ZQ`",
+      "Comme `:q!`"
+     ],
+     [
+      "`:wq!`",
+      "Enregistrer et quitter même si le fichier est marqué en lecture seule (seulement si vous avez le droit d’écriture)"
+     ],
+     [
+      "`:qa` ou `:qa!`",
+      "Quitter tous les fichiers ouverts, ou en abandonnant toutes les modifications"
+     ],
+     [
+      "`:wqa`",
+      "Enregistrer tous les fichiers et quitter"
+     ],
+     [
+      "`:w nouveaunom.conf`",
+      "Enregistrer sous un autre nom"
+     ],
+     [
+      "`:w !sudo tee %`",
+      "Enregistrer un fichier ouvert sans sudo (astuce Vim classique, ne marche pas dans Neovim)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Pourquoi je n’arrive pas à quitter Vim ? Les messages courants",
+   "table": {
+    "head": [
+     "Ce que vous voyez",
+     "Signification et solution"
+    ],
+    "rows": [
+     [
+      "`E37: No write since last change (add ! to override)`",
+      "Il reste des modifications non enregistrées. `:wq` pour les garder, `:q!` pour les abandonner"
+     ],
+     [
+      "`E45: 'readonly' option is set (add ! to override)`",
+      "Le fichier a été ouvert en lecture seule. `:w!` si vous avez le droit de l’écrire, sinon `:q!`"
+     ],
+     [
+      "`E212: Can't open file for writing`",
+      "Pas de droits, en général un fichier système ouvert sans sudo. `:w !sudo tee %`, ou `:q!` puis rouvrir avec `sudoedit`"
+     ],
+     [
+      "`E325: ATTENTION` … `Found a swap file`",
+      "Vim a planté plus tôt ou le fichier est ouvert dans une autre session. `O` pour ouvrir en lecture seule, `R` pour récupérer, `D` pour supprimer l’ancien fichier d’échange, `Q` pour quitter"
+     ],
+     [
+      "`recording @q` dans la ligne du bas",
+      "Vous avez appuyé sur `q` en mode normal, ce qui enregistre une macro. Appuyez encore une fois sur `q` pour arrêter"
+     ],
+     [
+      "`-- INSERT --` et `:q` apparaît dans le texte",
+      "Vous étiez en mode insertion. Appuyez sur Échap, annulez les caractères en trop avec `u`, puis `:q`"
+     ],
+     [
+      "`Type :qa! and press <Enter> to abandon all changes and exit Vim`",
+      "S’affiche après Ctrl-C. Faites exactement cela, ou `:wq` pour garder vos modifications"
+     ],
+     [
+      "Vim a disparu, le shell affiche `[1]+ Stopped vim`",
+      "Vous avez appuyé sur Ctrl-Z, qui suspend Vim. Tapez `fg` pour le récupérer et quittez proprement"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Les bases de Vim pour modifier un fichier de configuration",
+   "paragraphs": [
+    "Pour changer une ligne d’un fichier de configuration en SSH, une douzaine de touches suffisent. Ouvrez le fichier, cherchez le réglage, appuyez sur i pour taper, Échap quand c’est fini, :wq pour enregistrer. Tout ce tableau se tape en mode normal : appuyez d’abord sur Échap en cas de doute."
+   ],
+   "code": "vim /etc/ssh/sshd_config   # ouvrir (sudoedit pour les fichiers système)\n/PasswordAuthentication    # chercher, Entrée, n pour l’occurrence suivante\ni                          # mode insertion, tapez maintenant\nÉchap                      # retour au mode normal\n:wq                        # enregistrer et quitter",
+   "table": {
+    "head": [
+     "Touches",
+     "Action"
+    ],
+    "rows": [
+     [
+      "`i` ou `a`",
+      "Insérer avant ou après le curseur"
+     ],
+     [
+      "`o` ou `O`",
+      "Nouvelle ligne en dessous ou au-dessus, en insertion"
+     ],
+     [
+      "`Esc`",
+      "Retour au mode normal"
+     ],
+     [
+      "`x`",
+      "Supprimer le caractère sous le curseur"
+     ],
+     [
+      "`dd`",
+      "Supprimer (couper) toute la ligne"
+     ],
+     [
+      "`yy` puis `p`",
+      "Copier la ligne, puis coller en dessous"
+     ],
+     [
+      "`u` ou `Ctrl-r`",
+      "Annuler ou rétablir"
+     ],
+     [
+      "`/texte` puis `n` ou `N`",
+      "Chercher vers l’avant, occurrence suivante ou précédente"
+     ],
+     [
+      "`gg` ou `G`",
+      "Aller à la première ou à la dernière ligne"
+     ],
+     [
+      "`:42`",
+      "Aller à la ligne 42"
+     ],
+     [
+      "`0` ou `$`",
+      "Début ou fin de ligne"
+     ],
+     [
+      "`:set number`",
+      "Afficher les numéros de ligne"
+     ],
+     [
+      "`:%s/ancien/nouveau/g`",
+      "Remplacer chaque ancien par nouveau dans le fichier (`/gc` demande à chaque fois)"
+     ],
+     [
+      "`v` puis `d` ou `y`",
+      "Sélectionner du texte, puis le couper ou le copier"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "nano : enregistrer et quitter",
+   "paragraphs": [
+    "nano affiche ses raccourcis en bas de l’écran. ^ signifie Ctrl et M- signifie Alt : ^X veut donc dire Ctrl+X. Si Alt ne fonctionne pas dans votre terminal, appuyez sur Échap puis sur la touche.",
+    "Pour enregistrer : Ctrl+O, vérifiez le nom du fichier en bas, appuyez sur Entrée. Ctrl+S enregistre sans rien demander, dans tous les nano depuis la version 2.9 (2017). Pour quitter : Ctrl+X. Si le fichier a changé, nano demande s’il faut enregistrer le tampon modifié : Y (ou O dans un nano en français) enregistre (confirmez le nom avec Entrée), N abandonne, Ctrl+C annule et revient au fichier."
+   ],
+   "table": {
+    "head": [
+     "Touches",
+     "Action"
+    ],
+    "rows": [
+     [
+      "`Ctrl+O`, puis Entrée",
+      "Enregistrer, avec la possibilité de changer le nom du fichier"
+     ],
+     [
+      "`Ctrl+S`",
+      "Enregistrer immédiatement"
+     ],
+     [
+      "`Ctrl+X`",
+      "Quitter. Demande oui ou non s’il reste des modifications"
+     ],
+     [
+      "`Ctrl+W`",
+      "Chercher (`Alt+W` pour l’occurrence suivante)"
+     ],
+     [
+      "`Ctrl+\\`",
+      "Chercher et remplacer"
+     ],
+     [
+      "`Ctrl+K`",
+      "Couper la ligne courante"
+     ],
+     [
+      "`Ctrl+U`",
+      "Coller"
+     ],
+     [
+      "`Alt+6`",
+      "Copier la ligne courante"
+     ],
+     [
+      "`Alt+A`",
+      "Commencer une sélection (puis déplacer le curseur, puis `Ctrl+K` ou `Alt+6`)"
+     ],
+     [
+      "`Alt+U` ou `Alt+E`",
+      "Annuler ou rétablir"
+     ],
+     [
+      "`Ctrl+_`",
+      "Aller à un numéro de ligne"
+     ],
+     [
+      "`Alt+N`",
+      "Afficher ou masquer les numéros de ligne (ou lancer `nano -l fichier`)"
+     ],
+     [
+      "`Ctrl+G`",
+      "Aide avec tous les raccourcis"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Vim ou nano : lequel utiliser ?",
+   "paragraphs": [
+    "Pour changer quelques lignes dans un fichier de configuration, nano suffit et affiche ses touches à l’écran. Vim demande plus de temps à apprendre, mais va plus vite une fois maîtrisé. vi (souvent un Vim minimal) est installé sur presque tous les systèmes Linux, nano sur la plupart des distributions accessibles aux débutants comme Ubuntu, Debian et Raspberry Pi OS. Les petites images comme Alpine ne fournissent parfois que vi."
+   ],
+   "table": {
+    "head": [
+     "",
+     "Vim ou vi",
+     "nano"
+    ],
+    "rows": [
+     [
+      "Enregistrer et quitter",
+      "Échap, `:wq`, Entrée",
+      "`Ctrl+S`, `Ctrl+X`"
+     ],
+     [
+      "Quitter sans enregistrer",
+      "Échap, `:q!`, Entrée",
+      "`Ctrl+X`, puis `N`"
+     ],
+     [
+      "Raccourcis à l’écran",
+      "Non",
+      "Oui"
+     ],
+     [
+      "Modes",
+      "Normal, insertion, visuel, commande",
+      "Aucun, vous tapez directement"
+     ],
+     [
+      "Installé par défaut",
+      "Presque partout (au moins vi)",
+      "La plupart des distributions de bureau et serveur"
+     ],
+     [
+      "Idéal pour",
+      "Édition fréquente, gros fichiers, macros",
+      "Modifications rapides"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Ne plus atterrir dans Vim : changer l’éditeur par défaut",
+   "paragraphs": [
+    "Des commandes comme git commit, crontab -e, visudo et systemctl edit ouvrent l’éditeur défini dans $VISUAL ou $EDITOR, et se rabattent souvent sur vi. Réglez votre éditeur préféré une fois pour toutes :"
+   ],
+   "code": "export EDITOR=nano          # pour cette session (à ajouter à ~/.bashrc pour le garder)\nselect-editor               # Debian/Ubuntu : choisir l’éditeur de crontab -e\nsudo update-alternatives --config editor   # Debian/Ubuntu : éditeur par défaut du système\ngit config --global core.editor nano       # seulement pour git"
+  },
+  {
+   "h2": "Modifier des fichiers système en sécurité",
+   "paragraphs": [
+    "Les fichiers de /etc appartiennent à root. Au lieu de sudo vim, utilisez sudoedit /etc/ssh/sshd_config : il copie le fichier, ouvre la copie dans votre éditeur sous votre utilisateur et la réécrit quand vous quittez. Vos propres réglages d’éditeur s’appliquent, et l’éditeur lui-même ne tourne pas en root.",
+    "Important : testez une configuration avant de redémarrer le service, car une faute de frappe peut vous enfermer dehors. sudo sshd -t vérifie la configuration du serveur SSH, sudo nginx -t celle de nginx. Gardez votre session SSH actuelle ouverte pendant que vous testez une nouvelle configuration SSH dans une deuxième. Pour le redémarrage lui-même, voyez l’[aide-mémoire systemctl](guide:systemctl-cheat-sheet)."
+   ]
+  },
+  {
+   "h2": "Vim et nano sur iPhone ou iPad",
+   "paragraphs": [
+    "Le clavier iOS n’a ni Échap, ni Ctrl, ni Alt, justement ce dont les deux éditeurs ont besoin. Une app SSH avec une barre de touches règle le problème : Échap pour Vim, Ctrl pour nano et Ctrl-[ en secours. Serverline, un client SSH pour iPhone, iPad et Mac, a une barre de touches avec Esc, Ctrl, Tab et les flèches, et prend entièrement en charge les claviers physiques.",
+    "Si vous préférez éviter tout éditeur en terminal, modifiez le fichier via SFTP : voyez [SFTP sur iPhone](guide:sftp-iphone). Serverline Pro inclut un éditeur SFTP avec coloration syntaxique pour YAML, Nginx, shell, Python et plus encore. Lancez les longues modifications, ou tout ce qui ne doit pas être interrompu, dans tmux (voir l’[aide-mémoire tmux](guide:tmux-cheat-sheet)), pour qu’une connexion coupée ne laisse pas derrière elle un fichier d’échange orphelin."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment quitter Vim ?",
+   "a": "Appuyez sur Échap, tapez :q! et appuyez sur Entrée pour quitter sans enregistrer. Pour enregistrer d’abord, tapez plutôt :wq. Si rien ne se passe, vous êtes sans doute encore en mode insertion : appuyez de nouveau sur Échap avant de taper le deux-points."
+  },
+  {
+   "q": "Comment enregistrer et quitter dans Vim ?",
+   "a": "Appuyez sur Échap, puis tapez :wq et Entrée. :x ou ZZ font la même chose, mais n’écrivent le fichier que s’il a changé. Pour enregistrer sans quitter, utilisez :w."
+  },
+  {
+   "q": "Comment quitter Vim sans enregistrer ?",
+   "a": "Appuyez sur Échap, puis tapez :q! et Entrée. Si plusieurs fichiers sont ouverts, :qa! les quitte tous et abandonne toutes les modifications. ZQ en mode normal est un raccourci pour :q!."
+  },
+  {
+   "q": "Quelle différence entre :wq et :x ?",
+   "a": ":wq écrit toujours le fichier, même si rien n’a changé, ce qui met à jour sa date de modification. :x et ZZ n’écrivent que s’il y a des modifications. Les deux quittent ensuite."
+  },
+  {
+   "q": "Pourquoi Vim affiche-t-il E37: No write since last change ?",
+   "a": "Vous avez essayé de quitter avec :q alors que le fichier a des modifications non enregistrées. Utilisez :wq pour les enregistrer ou :q! pour les abandonner."
+  },
+  {
+   "q": "Comment enregistrer dans nano ?",
+   "a": "Appuyez sur Ctrl+O puis Entrée pour confirmer le nom du fichier, ou sur Ctrl+S pour enregistrer directement. Ctrl+X quitte. S’il reste des modifications, nano demande : Y (ou O en français) enregistre, N abandonne."
+  },
+  {
+   "q": "Comment quitter nano sans enregistrer ?",
+   "a": "Appuyez sur Ctrl+X, puis sur N quand nano demande s’il faut enregistrer le tampon modifié."
+  },
+  {
+   "q": "Comment remplacer Vim par nano comme éditeur par défaut ?",
+   "a": "Ajoutez export EDITOR=nano à votre ~/.bashrc. Sur Debian et Ubuntu, select-editor règle l’éditeur de crontab -e et sudo update-alternatives --config editor change l’éditeur par défaut du système. Pour git, lancez git config --global core.editor nano."
+  },
+  {
+   "q": "Comment appuyer sur Échap dans Vim sur un iPhone ?",
+   "a": "Le clavier iOS n’a pas de touche Échap. Utilisez la touche Esc de la barre de touches de votre app SSH ou un clavier physique, ou appuyez ensemble sur Ctrl et [, que Vim traite exactement comme Échap."
+  }
+ ]
+}

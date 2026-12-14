@@ -1,0 +1,197 @@
+{
+ "source": "python-games-for-beginners",
+ "app": "python-editor",
+ "slug": "python-games-for-beginners",
+ "title": "Python初心者向けゲーム：全コード付きの6本",
+ "description": "Python初心者向けのゲームを全コード付きで紹介。数当て、じゃんけん、ハングマン、クイズ、タートルレース、スネークゲーム。コピーして動かし、改造しましょう。",
+ "h1": "Python初心者向けゲーム：全コード付きの小さなゲーム6本",
+ "intro": "Pythonでゲームを作るいちばん簡単な方法は、コンソールゲームです。randomが何かを選び、input()がプレイヤーの手を読み込み、whileループで誰かが勝つまでゲームを続けます。追加のパッケージは必要ありません。以下のゲームはすべて標準ライブラリだけを使い、最後の2つは組み込みのturtleモジュールで描画します。\n\nここでは、数当てから小さなスネークゲームまで、6つの完成したゲームを紹介します。それぞれにコード、学べること、発展させるアイデアを付けました。どれも完結したプログラムなので、.pyファイルにコピーしてそのまま実行できます。",
+ "sections": [
+  {
+   "h2": "6つのゲームの一覧",
+   "table": {
+    "head": [
+     "ゲーム",
+     "学べること",
+     "行数",
+     "必要なもの"
+    ],
+    "rows": [
+     [
+      "数当て",
+      "random、for/else、入力チェック",
+      "約20",
+      "コンソール"
+     ],
+     [
+      "じゃんけん",
+      "辞書、2つの条件を持つwhile",
+      "約25",
+      "コンソール"
+     ],
+     [
+      "ハングマン",
+      "文字列、セット、while/else",
+      "約25",
+      "コンソール"
+     ],
+     [
+      "クイズ",
+      "辞書のリスト、enumerate",
+      "約25",
+      "コンソール"
+     ],
+     [
+      "タートルレース",
+      "turtle、リストに入れたオブジェクト",
+      "約35",
+      "turtle"
+     ],
+     [
+      "スネーク",
+      "キーイベント、タイマー、ゲームループ",
+      "約70",
+      "turtleとキーボード"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "シンプルなゲームの組み立て方",
+   "paragraphs": [
+    "ここで紹介するゲームのほとんどは、同じパターンに従っています。このパターンがわかれば、自分でゲームを考えられるようになります。"
+   ],
+   "list": [
+    "準備：秘密の答えを決め、ライフや得点を初期値にする。",
+    "ループ：ゲームが終わるまで、状態を表示して次の手を尋ねる。",
+    "チェック：入力は正しい？正しくなければそう伝えて、continueする。",
+    "更新：得点、ライフ、位置を変える。",
+    "終了：ループが終わったら勝者を表示する。"
+   ]
+  },
+  {
+   "h2": "1. 難易度付きの数当てゲーム",
+   "paragraphs": [
+    "プレイヤーがレベルを選ぶと、数の範囲と予想できる回数が決まります。forの後のelseは、ループがbreakせずに終わったときだけ実行されるので、「あなたの負け」を表示するのにぴったりの場所です。無効な入力でも1回分を消費します。コード内のメッセージは英語のままです。"
+   ],
+   "list": [
+    "levels.get(level, levels[\"2\"])は、1、2、3以外の入力ならmediumを使います。",
+    "text.isdigit()で、int()がエラーになる前に入力をチェックします。"
+   ],
+   "code": "import random\n\nlevels = {\"1\": (10, 4), \"2\": (50, 6), \"3\": (100, 7)}\nprint(\"Difficulty: 1 = easy (1-10), 2 = medium (1-50), 3 = hard (1-100)\")\nlevel = input(\"Choose 1, 2 or 3: \").strip()\ntop, max_tries = levels.get(level, levels[\"2\"])\n\nsecret = random.randint(1, top)\nprint(f\"I'm thinking of a number from 1 to {top}. You have {max_tries} tries.\")\n\nfor attempt in range(1, max_tries + 1):\n    text = input(f\"Try {attempt}: \").strip()\n    if not text.isdigit():\n        print(\"Please type a whole number.\")\n        continue\n    guess = int(text)\n    if guess < secret:\n        print(\"Too low.\")\n    elif guess > secret:\n        print(\"Too high.\")\n    else:\n        print(f\"Correct! You needed {attempt} tries.\")\n        break\nelse:\n    print(f\"No tries left. The number was {secret}.\")"
+  },
+  {
+   "h2": "2. じゃんけん：3点先取",
+   "paragraphs": [
+    "辞書beatsにどの手がどの手に勝つかを入れておけば、1回の比較で6つのif文の代わりになります。コード内の手は英語（rock＝グー、paper＝パー、scissors＝チョキ）です。ループは、どちらも3点に達していない間続きます。"
+   ],
+   "code": "import random\n\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}\nshortcuts = {\"r\": \"rock\", \"p\": \"paper\", \"s\": \"scissors\"}\nyou = computer = 0\n\nprint(\"First to 3 points wins.\")\nwhile you < 3 and computer < 3:\n    choice = input(\"r = rock, p = paper, s = scissors: \").strip().lower()\n    player = shortcuts.get(choice, choice)\n    if player not in beats:\n        print(\"Please type r, p or s.\")\n        continue\n    cpu = random.choice(list(beats))\n    if player == cpu:\n        result = \"draw\"\n    elif beats[player] == cpu:\n        result = \"your point\"\n        you += 1\n    else:\n        result = \"computer's point\"\n        computer += 1\n    print(f\"{player} vs {cpu}: {result}. Score {you}:{computer}\")\n\nprint(\"You win the game!\" if you == 3 else \"The computer wins the game.\")"
+  },
+  {
+   "h2": "3. ハングマン",
+   "paragraphs": [
+    "単語は、まだ当てていない文字をアンダースコアにして表示します。試した文字はセットに記録します。while ... elseを使うと、「game over」はライフがなくなったときだけ表示され、勝ったときには表示されません。英単語を当てるゲームなので、英語の練習にもなります。"
+   ],
+   "code": "import random\n\nwords = [\"python\", \"turtle\", \"keyboard\", \"variable\", \"function\", \"rainbow\"]\nword = random.choice(words)\nguessed = set()\nlives = 6\n\nwhile lives > 0:\n    shown = \" \".join(c if c in guessed else \"_\" for c in word)\n    print(f\"\\n{shown}   lives: {lives}\")\n    if \"_\" not in shown:\n        print(\"You win! The word was\", word)\n        break\n    letter = input(\"Letter: \").strip().lower()\n    if len(letter) != 1 or not letter.isalpha():\n        print(\"Please type one letter.\")\n        continue\n    if letter in guessed:\n        print(\"You already tried that one.\")\n        continue\n    guessed.add(letter)\n    if letter not in word:\n        lives -= 1\n        print(\"Not in the word.\")\nelse:\n    print(\"Game over. The word was\", word)"
+  },
+  {
+   "h2": "4. 選択式クイズ",
+   "paragraphs": [
+    "問題は辞書のリストに入れてあるので、問題を追加するには1行足すだけです。random.shuffle()で毎回順番が変わります。問題文を日本語に書き換えれば、自分だけのクイズになります。"
+   ],
+   "code": "import random\n\nquestions = [\n    {\"q\": \"What is 7 * 8?\", \"options\": [\"54\", \"56\", \"64\"], \"answer\": \"56\"},\n    {\"q\": \"Which planet is closest to the sun?\", \"options\": [\"Venus\", \"Mercury\", \"Mars\"], \"answer\": \"Mercury\"},\n    {\"q\": \"How many bits are in a byte?\", \"options\": [\"4\", \"8\", \"16\"], \"answer\": \"8\"},\n    {\"q\": \"Which keyword defines a function in Python?\", \"options\": [\"func\", \"def\", \"function\"], \"answer\": \"def\"},\n]\nrandom.shuffle(questions)\nscore = 0\n\nfor number, item in enumerate(questions, start=1):\n    print(f\"\\nQuestion {number}: {item['q']}\")\n    for i, option in enumerate(item[\"options\"], start=1):\n        print(f\"  {i}) {option}\")\n    choice = input(\"Your answer (number): \").strip()\n    if choice.isdigit() and 1 <= int(choice) <= len(item[\"options\"]) \\\n            and item[\"options\"][int(choice) - 1] == item[\"answer\"]:\n        print(\"Correct!\")\n        score += 1\n    else:\n        print(\"Wrong. The answer is\", item[\"answer\"])\n\nprint(f\"\\nYou got {score} of {len(questions)} right.\")"
+  },
+  {
+   "h2": "5. タートルレース",
+   "paragraphs": [
+    "4匹のカメがゴールを目指して競争し、それぞれが1ラウンドごとにランダムな距離だけ進みます。スタート前に、プレイヤーはどの色が勝つかを予想します。複数のturtleオブジェクトをリストに入れ、ループで動かす方法がわかります。ほかのturtleのコマンドは[Pythonのturtleの例](guide:python-turtle-examples)で紹介しています。"
+   ],
+   "code": "import random\nimport turtle\n\ncolors = [\"red\", \"blue\", \"green\", \"orange\"]\nbet = input(\"Which turtle wins? red, blue, green or orange: \").strip().lower()\n\nscreen = turtle.Screen()\nscreen.title(\"Turtle race\")\n\nline = turtle.Turtle()\nline.hideturtle()\nline.speed(0)\nline.penup()\nline.goto(200, 130)\nline.setheading(270)\nline.pendown()\nline.forward(260)                 # finish line\n\nracers = []\nfor i, color in enumerate(colors):\n    t = turtle.Turtle(\"turtle\")\n    t.color(color)\n    t.penup()\n    t.goto(-200, 90 - i * 60)\n    racers.append(t)\n\nwinner = None\nwhile winner is None:\n    for t in racers:\n        t.forward(random.randint(1, 10))\n        if t.xcor() >= 200:\n            winner = t.pencolor()\n            break\n\nline.penup()\nline.goto(0, 160)\ntext = f\"{winner} wins!\" + (\" You were right.\" if winner == bet else \"\")\nline.write(text, align=\"center\", font=(\"Arial\", 18, \"bold\"))\nturtle.done()"
+  },
+  {
+   "h2": "6. turtleで作るスネークゲーム",
+   "paragraphs": [
+    "小さなスネークゲームです。矢印キーで操作し、赤い点を食べ、壁や自分の体にぶつからないようにします。screen.ontimer()が120ミリ秒ごとにtick()を呼び出し、これがゲームループになります。screen.tracer(0)とscreen.update()を組み合わせると、描画がなめらかになります。",
+    "注意：スネークゲームは矢印キーを使うのでキーボードが必要です。そのため、パソコンのPython向け、またはアプリがキーイベントをturtleに渡せる場合はハードウェアキーボードを付けたiPad向けに書いています。ほかの5つのゲームは、コンソールかturtleがあれば動きます。"
+   ],
+   "list": [
+    "for key in opposite:で4つの矢印キーすべてを割り当てます。lambdaのk=keyで、割り当てごとにキーの名前を保存します。",
+    "体の各部分は尻尾から前に向かって動き、それぞれが1つ前の部分の位置に移ります。",
+    "restart()は古い部分を削除せずに隠します。turtleではそのほうが簡単です。"
+   ],
+   "code": "import random\nimport turtle\n\nSTEP = 20\nscreen = turtle.Screen()\nscreen.setup(600, 600)\nscreen.bgcolor(\"black\")\nscreen.title(\"Snake\")\nscreen.tracer(0)                  # draw only when screen.update() is called\n\nhead = turtle.Turtle(\"square\")\nhead.color(\"lime\")\nhead.penup()\n\nfood = turtle.Turtle(\"circle\")\nfood.color(\"red\")\nfood.penup()\nfood.goto(0, 100)\n\npen = turtle.Turtle()\npen.hideturtle()\npen.penup()\npen.color(\"white\")\npen.goto(0, 260)\n\nbody = []\ndirection = \"stop\"\nscore = 0\nopposite = {\"Up\": \"Down\", \"Down\": \"Up\", \"Left\": \"Right\", \"Right\": \"Left\"}\n\ndef turn(new):\n    global direction\n    if opposite[new] != direction:   # no instant U-turn\n        direction = new\n\nfor key in opposite:\n    screen.onkey(lambda k=key: turn(k), key)\nscreen.listen()\n\ndef restart():\n    global direction, score\n    for part in body:\n        part.hideturtle()\n    body.clear()\n    head.goto(0, 0)\n    direction = \"stop\"\n    score = 0\n\ndef tick():\n    global score\n    # the body follows the head, from the tail forward\n    for i in range(len(body) - 1, 0, -1):\n        body[i].goto(body[i - 1].pos())\n    if body:\n        body[0].goto(head.pos())\n\n    x, y = head.pos()\n    moves = {\"Up\": (0, STEP), \"Down\": (0, -STEP), \"Left\": (-STEP, 0), \"Right\": (STEP, 0)}\n    dx, dy = moves.get(direction, (0, 0))\n    head.goto(x + dx, y + dy)\n\n    hit_wall = abs(head.xcor()) > 290 or abs(head.ycor()) > 290\n    hit_self = any(head.distance(part) < 10 for part in body)\n    if hit_wall or hit_self:\n        restart()\n\n    if head.distance(food) < STEP:\n        food.goto(random.randint(-14, 14) * STEP, random.randint(-14, 14) * STEP)\n        part = turtle.Turtle(\"square\")\n        part.color(\"green\")\n        part.penup()\n        part.goto(head.pos())\n        body.append(part)\n        score += 1\n\n    pen.clear()\n    pen.write(f\"Score: {score}\", align=\"center\", font=(\"Arial\", 16, \"normal\"))\n    screen.update()\n    screen.ontimer(tick, 120)\n\ntick()\nturtle.done()"
+  },
+  {
+   "h2": "ゲームごとの発展アイデア",
+   "table": {
+    "head": [
+     "ゲーム",
+     "追加するアイデア"
+    ],
+    "rows": [
+     [
+      "数当て",
+      "open()でベストスコアをファイルに保存する"
+     ],
+     [
+      "じゃんけん",
+      "トカゲとスポックを加える"
+     ],
+     [
+      "ハングマン",
+      "turtleで絞首台を描き、ライフを失うたびに線を1本足す"
+     ],
+     [
+      "クイズ",
+      "問題をJSONファイルから読み込む"
+     ],
+     [
+      "タートルレース",
+      "2人で予想し、何レースかの得点を記録する"
+     ],
+     [
+      "スネーク",
+      "ontimerの間隔を短くして、得点のたびに速くする"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneやiPadでゲームを遊ぶ",
+   "paragraphs": [
+    "コンソールゲームとタートルレースは、PyletがあればiPhoneやiPadで動きます。input()はターミナルのようなコンソールで次の手を尋ね、turtleはアプリの中に直接描画します。オフラインでも使えます。Pyletには数当てやじゃんけんを含む20のサンプルも入っていて、自分なりのバージョンに改造できます。",
+    "エラーで行き詰まったら、[Pythonのエラーメッセージを解説](guide:python-errors-explained)で各メッセージの意味を確認できます。ゲーム以外で練習するなら、[Python初心者向けプロジェクト](guide:python-projects-for-beginners)を試すか、[Pythonで電卓](guide:python-calculator)を作ってみましょう。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Pythonでゲームは作れますか？",
+   "a": "はい。簡単なテキストゲームなら、random、input()、ループといった標準ライブラリだけで作れます。グラフィックスは、レースやスネークのような小さなゲームなら組み込みのturtleモジュールで十分です。パソコンで大きな2Dゲームを作るなら、次のステップとしてpygameが一般的です。"
+  },
+  {
+   "q": "Pythonでいちばん簡単に作れるゲームは何ですか？",
+   "a": "数当てゲームです。random.randint()、input()、ループ、if/elif/elseがあればよく、15行ほどで書けます。次のステップには、じゃんけんやハングマンがおすすめです。"
+  },
+  {
+   "q": "Pythonでゲームを作るにはpygameが必要ですか？",
+   "a": "いいえ。ここで紹介した6つのゲームはすべて標準ライブラリだけを使っています。pygameはスプライト、サウンド、高速なグラフィックスに便利ですが、ゲームループの仕組みを学ぶだけなら必要ありません。"
+  },
+  {
+   "q": "Pythonでスネークゲームを作るには？",
+   "a": "turtleを使います。1つのturtleが頭、turtleのリストが体になり、screen.onkey()で矢印キーに反応し、screen.ontimer()で数ミリ秒ごとに全体を1歩進めます。全コードはセクション6にあります。"
+  },
+  {
+   "q": "Pythonでゲームループを止めるには？",
+   "a": "while lives > 0のようにwhileに条件を書くか、ゲームが終わったらbreakを呼びます。turtleのゲームなら、ontimer()を呼ぶのをやめるか、ウィンドウを閉じるだけです。"
+  },
+  {
+   "q": "数字の代わりに文字を入力するとゲームが止まるのはなぜですか？",
+   "a": "int()は、数値でないテキストに対してValueErrorを出します。先にtext.isdigit()で入力をチェックするか、int()をtry/exceptブロックに入れましょう。"
+  },
+  {
+   "q": "iPadでゲームをプログラミングできますか？",
+   "a": "はい。Pyletを使えば、コンソールゲームやturtleの描画をiPadやiPhoneで書いて実行でき、オフラインでも使えます。キーイベントやpygameのような追加のライブラリが必要なゲームは、パソコンのほうが向いています。"
+  }
+ ]
+}

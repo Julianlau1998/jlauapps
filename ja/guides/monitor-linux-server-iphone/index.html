@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPhoneでLinuxサーバーを監視：コマンドとアラート</title>
+<meta name="description" content="iPhoneからLinuxサーバーを監視する方法。uptime、free -h、df -h、htop、systemctl、docker statsの見方と、本当に大事なしきい値とアラート。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/monitor-linux-server-iphone/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/monitor-linux-server-iphone/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/linux-server-ueberwachen-iphone/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/monitorizar-servidor-linux-iphone/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/surveiller-serveur-linux-iphone/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/monitor-linux-server-iphone/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/monitor-linux-server-iphone/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="iPhoneでLinuxサーバーを監視：コマンドとアラート">
+<meta property="og:description" content="iPhoneからLinuxサーバーを監視する方法。uptime、free -h、df -h、htop、systemctl、docker statsの見方と、本当に大事なしきい値とアラート。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/monitor-linux-server-iphone/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-monitor-linux-server-iphone.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhoneからLinuxサーバーを監視する方法", "description": "iPhoneからLinuxサーバーを監視する方法。uptime、free -h、df -h、htop、systemctl、docker statsの見方と、本当に大事なしきい値とアラート。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/ja/guides/monitor-linux-server-iphone/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/ja/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "iPhoneからLinuxサーバーを監視する方法", "item": "https://jlauapps.com/ja/guides/monitor-linux-server-iphone/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "iPhoneからLinuxサーバーを監視するには？", "acceptedAnswer": {"@type": "Answer", "text": "SSHアプリをインストールしてサーバーに接続し、uptime、free -h、df -h、systemctl --failed、docker psを実行します。継続的に監視するなら、ウィジェットとアラートのあるアプリか、プッシュ通知を送るUptime KumaやNetdataのようなツールを使いましょう。"}}, {"@type": "Question", "name": "iOS向けのサーバー監視アプリはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。iOSのSSHクライアントの中には監視機能を備えたものがあります。たとえばServerlineには、ウィジェット、アラート、サービスのチェックがあります。Netdata、Grafana、Uptime KumaのWebダッシュボードをSafariで開き、Telegramやntfyなどのアプリでそれらの通知を受け取ることもできます。"}}, {"@type": "Question", "name": "Linuxでディスク容量を確認するには？", "acceptedAnswer": {"@type": "Answer", "text": "df -hで、ファイルシステムごとの使用量と空き容量がわかります。何が容量を使っているかを調べるには、sudo du -xh --max-depth=1 / | sort -hを実行し、いちばん大きいフォルダの中で繰り返します。空きがあるのに書き込みに失敗するなら、df -iでiノードを確認しましょう。"}}, {"@type": "Question", "name": "ロードアベレージはいくつなら良い？", "acceptedAnswer": {"@type": "Answer", "text": "nprocで調べたCPUコア数と比べます。15分の負荷がコア数より低ければ問題ありません。常に上回っているなら、プロセスが待たされています。LinuxではディスクI/Oを待つプロセスも数えるので、topでwaが高くないかも確認しましょう。"}}, {"@type": "Question", "name": "Linuxサーバーの空きメモリがとても少ないのはなぜ？", "acceptedAnswer": {"@type": "Answer", "text": "Linuxは使っていないRAMをディスクキャッシュとして使います。代わりにfree -hのavailable列を見ましょう。それがプログラムがまだ使えるメモリの量です。availableが少なく、しかも活発にスワップしているのが本当の警告サインです。"}}, {"@type": "Question", "name": "systemdのサービスが止まった理由を調べるには？", "acceptedAnswer": {"@type": "Answer", "text": "systemctl status サービス名で状態と終了コードを確認し、journalctl -u サービス名 -n 100 --no-pagerで止まる前のログを見ます。systemctl --failedで、現在失敗状態にあるすべてのユニットがわかります。"}}, {"@type": "Question", "name": "docker psのExited (137)の意味は？", "acceptedAnswer": {"@type": "Answer", "text": "コンテナがSIGKILL（128 + 9）で停止されました。多くの場合、メモリが足りなくなってカーネルのOOM killerが終了させています。docker inspect -f '{{.State.OOMKilled}}' コンテナ名で、そうだったかどうかがわかります。"}}, {"@type": "Question", "name": "ディスク使用率はどのくらいで心配すべき？", "acceptedAnswer": {"@type": "Answer", "text": "80 %で片付けを計画し、90 %で対応しましょう。ディスクが満杯になるとログ、データベース、パッケージ更新が失敗することがあり、ルートファイルシステムが満杯だとサービスが起動できなくなることもあります。"}}, {"@type": "Question", "name": "htopはtopより優れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "htopのほうが読みやすく使いやすいです。色付きのバー、スクロール、F4での絞り込み、F5でのツリー表示があります。topはどこにでも入っていて、さっと見るには十分です。どちらも同じプロセスの情報を表示します。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/monitor-linux-server-iphone/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/linux-server-ueberwachen-iphone/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/monitorizar-servidor-linux-iphone/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/surveiller-serveur-linux-iphone/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/monitor-linux-server-iphone/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Serverlineのガイド</p>
+    <h1>iPhoneからLinuxサーバーを監視する方法</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>iPhoneからLinuxサーバーを監視するには、SSHアプリで接続して6つのコマンドを実行します。負荷はuptime、メモリはfree -h、ディスク容量はdf -h、プロセスはhtop、落ちたサービスはsystemctl --failed、コンテナはdocker psです。1分もかからず、サーバーが健康かどうかがわかります。見ていないときの問題に気づくには、アラートも必要です。ウィジェットと通知のある監視アプリか、代わりにチェックしてくれるUptime KumaやNetdataのようなツールです。</p><p>このガイドでは、各コマンドと出力のどこを見るか、本当に大事なしきい値（ディスク90 %超、コア数を超える負荷、増え続けるスワップ）、ディスクを埋めているものの見つけ方、よく使われる監視ツールの比較を説明します。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a><p>ターミナル、tmux、サーバウィジェット</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">1分でできるヘルスチェック</a></li><li><a href="#uptime">uptimeとロードアベレージの意味</a></li><li><a href="#free-havailable">メモリ：free -h、availableとスワップ</a></li><li><a href="#linux-df-hdu">Linuxのディスク容量を確認する：df -hとdu</a></li><li><a href="#s5">サーバーのディスクを埋めがちなもの</a></li><li><a href="#cpu-htoptop">CPUとプロセス：htopとtop</a></li><li><a href="#systemctl-status-failedjournalctl-u">サービス：systemctl status、--failed、journalctl -u</a></li><li><a href="#docker-docker-psdocker-stats">Dockerコンテナ：docker psとdocker stats</a></li><li><a href="#s9">大事なしきい値</a></li><li><a href="#s10">ワンタップで実行できるヘルススクリプト</a></li><li><a href="#iphone">iPhoneでのアラートとウィジェット</a></li><li><a href="#uptime-kumanetdata">Uptime Kuma、Netdataなどのツールを比較</a></li><li><a href="#serverline">Serverlineで監視する</a></li></ol></details>
+    <section id="s1"><h2>1分でできるヘルスチェック</h2><p>SSHでログインし（設定は<a href="/ja/guides/ssh-on-iphone/">iPhoneとiPadからSSH</a>のガイドで説明しています）、次のコマンドを順に実行します。それぞれが1つの問いに答えます。CPUは過負荷か、メモリは足りているか、ディスクは埋まりつつあるか、何かが落ちていないか。</p><pre><code>uptime                      # 1分、5分、15分のロードアベレージ
+nproc                       # CPUコア数（負荷と比べるため）
+free -h                     # メモリとスワップ
+df -h -x tmpfs -x devtmpfs  # ファイルシステムごとのディスク容量
+systemctl --failed          # 落ちた、または起動しなかったサービス
+docker ps -a                # コンテナとその状態（Dockerを使っている場合）</code></pre><div class="table-wrap"><table><thead><tr><th>コマンド</th><th>見る場所</th><th>警告サイン</th></tr></thead><tbody><tr><td><code>uptime</code></td><td>3つのロードアベレージの数字</td><td>15分の負荷がコア数を超えている</td></tr><tr><td><code>free -h</code></td><td><code>available</code>列とSwapの行</td><td>availableが合計の10 %未満、スワップが増えている</td></tr><tr><td><code>df -h</code></td><td><code>Use%</code>列</td><td>実際のファイルシステムのどれかが90 %超</td></tr><tr><td><code>htop</code> または <code>top</code></td><td>CPUとメモリ上位のプロセス、<code>wa</code>と<code>st</code></td><td>1つのプロセスが100 %に張り付いている、iowaitが高い</td></tr><tr><td><code>systemctl --failed</code></td><td>表示されるユニットの数</td><td>何か一つでも表示される</td></tr><tr><td><code>docker ps -a</code></td><td><code>STATUS</code>列</td><td><code>Restarting</code>、または想定外の<code>Exited</code></td></tr></tbody></table></div></section><section id="uptime"><h2>uptimeとロードアベレージの意味</h2><p>uptimeは、サーバーの稼働時間と3つのロードアベレージ（直近1分、5分、15分）を表示します。負荷とは、実行中または実行待ちのプロセスの平均数です。Linuxではディスクやネットワークストレージを待っているプロセス（状態D）も数えるため、負荷が高くても必ずしもCPUが忙しいとは限りません。</p><p>この数字はコア数と並べて初めて意味を持ちます。負荷4は8コアのサーバーなら問題ありませんが、2コアのVPSなら渋滞です。負荷をnprocで割りましょう。</p><pre><code>$ uptime
+ 14:02:11 up 41 days,  3:17,  1 user,  load average: 3.84, 2.10, 1.45
+$ nproc
+2</code></pre><div class="table-wrap"><table><thead><tr><th>コアあたりの負荷</th><th>意味</th></tr></thead><tbody><tr><td>0.7未満</td><td>余裕あり</td></tr><tr><td>1.0前後</td><td>フルに使っているが、まだ追いついている</td></tr><tr><td>15分間1.0超</td><td>処理が待ち行列になり、サーバーが遅く感じる</td></tr><tr><td>負荷は高いがtopのCPUは低い</td><td>プロセスがI/Oを待っている：遅いディスク、満杯のディスク、NFS、スワップ</td></tr></tbody></table></div></section><section id="free-havailable"><h2>メモリ：free -h、availableとスワップ</h2><p>freeではなくavailable列を見ましょう。Linuxは空いているメモリをディスクキャッシュ（buff/cache）として使い、プログラムが必要になれば返します。だからfreeの値が小さいのは普通です。availableは、プログラムがスワップせずにまだ使える量です。</p><pre><code>$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       2.1Gi       214Mi        45Mi       1.8Gi       1.5Gi
+Swap:          2.0Gi       310Mi       1.7Gi
+
+# サーバーは活発にスワップしている？ si と so の列を見る
+vmstat 1 5
+
+# メモリ不足でカーネルがプロセスを強制終了した？
+journalctl -k | grep -i &quot;out of memory&quot;</code></pre><ul><li>スワップが少し使われていること自体は問題ではありません。めったに使わないページが追い出され、そのまま置かれているだけです。</li><li>問題なのは活発なスワップです。vmstatのsiとsoが毎秒ゼロ以外の値を示すなら、RAMが足りず、すべてが遅くなっています。</li><li>カーネルログのOut of memory: Killed processは、OOM killerがプロセスを終了させたという意味です。データベースやコンテナであることが多いです。RAMを増やすか、サービスを制限するか、リークを見つけましょう。</li></ul></section><section id="linux-df-hdu"><h2>Linuxのディスク容量を確認する：df -hとdu</h2><p>df -hは、マウントされた各ファイルシステムのサイズ、使用量、Use%を表示します。-x tmpfs -x devtmpfsは、一覧を散らかすだけのメモリ上のファイルシステムを隠します。dfに空きがあるのに書き込みに失敗するなら、df -iでiノードを確認しましょう。何百万もの小さなファイル（メールキュー、セッションファイル、キャッシュ）が先にiノードを使い切ることがあります。</p><p>どのディスクが満杯かわかったら、duでフォルダを探します。下のコマンドは1つのファイルシステム内にとどまり（-x）、最上位の各フォルダのサイズを一覧にして、大きいものを下に並べます。いちばん大きいフォルダの中で同じことを繰り返し、原因を突き止めましょう。</p><pre><code>df -h -x tmpfs -x devtmpfs
+df -i                                   # df -h に問題がなければiノードを
+sudo du -xh --max-depth=1 / 2&gt;/dev/null | sort -h | tail -n 15
+sudo du -xh --max-depth=1 /var | sort -h | tail -n 10</code></pre></section><section id="s5"><h2>サーバーのディスクを埋めがちなもの</h2><p>重要：docker system prune -a --volumesは、停止中のコンテナと未使用のボリュームも削除し、そこにはデータベースのデータが含まれることもあります。まずdocker system dfとdocker volume lsを確認し、理解しているものだけを削除しましょう。</p><p>ext4では、標準でディスクの約5 %がroot用に予約されています。そのため一般ユーザーにはdfが100 %と表示されてもrootはまだ少し書き込めることがあり、片付けるまでの間サーバーが動き続けられることがよくあります。</p><div class="table-wrap"><table><thead><tr><th>原因</th><th>確認</th><th>片付け</th></tr></thead><tbody><tr><td>systemdのジャーナル</td><td><code>journalctl --disk-usage</code></td><td><code>sudo journalctl --vacuum-size=500M</code></td></tr><tr><td>古いログファイル</td><td><code>sudo du -sh /var/log/*</code></td><td>logrotateを直し、古い<code>*.gz</code>を削除</td></tr><tr><td>Dockerのイメージ、ボリューム、ビルドキャッシュ</td><td><code>docker system df</code></td><td><code>docker image prune</code>、<code>docker builder prune</code></td></tr><tr><td>コンテナのログ</td><td><code>sudo du -sh /var/lib/docker/containers</code></td><td>json-fileログドライバーに<code>max-size</code>を設定</td></tr><tr><td>パッケージのキャッシュ</td><td><code>du -sh /var/cache/apt</code></td><td><code>sudo apt clean</code>（または<code>sudo dnf clean all</code>）</td></tr><tr><td>削除済みなのに開かれたままのファイル</td><td><code>sudo lsof +L1</code></td><td>それを開いているプロセスを再起動</td></tr></tbody></table></div></section><section id="cpu-htoptop"><h2>CPUとプロセス：htopとtop</h2><p>htopは、上部にCPUとメモリのバーを備えた、色付きのプロセス一覧をリアルタイムで表示します。いくつかのキーを覚えれば、スマートフォンのターミナルでも快適に使えます。入っていなければ、sudo apt install htop（Debian、Ubuntu）かsudo dnf install htop（Fedora、EPELを有効にしたRHEL）で追加できます。topは必ず入っていて、1文字のキーで操作します。</p><p>サーバーではtopのCPUの行にある2つの値が重要です。wa（iowait、CPUがディスクを待っている）とst（steal、ハイパーバイザーがVPSに要求より少ないCPUしか割り当てていない）です。安いVPSでstealが高いのは、同居する別の利用者の影響で、ソフトウェアの問題ではありません。</p><pre><code># 対話画面なしのスナップショット。小さな画面で便利
+ps aux --sort=-%cpu | head -n 8
+ps aux --sort=-%mem | head -n 8</code></pre><div class="table-wrap"><table><thead><tr><th>やりたいこと</th><th>htop</th><th>top</th></tr></thead><tbody><tr><td>CPUで並べ替え</td><td><code>P</code>（または<code>F6</code>で列を選ぶ）</td><td><code>P</code></td></tr><tr><td>メモリで並べ替え</td><td><code>M</code></td><td><code>M</code></td></tr><tr><td>コアごとに表示</td><td>上部に表示済み</td><td><code>1</code></td></tr><tr><td>絞り込み・検索</td><td><code>F4</code>で絞り込み、<code>F3</code>で検索</td><td><code>o</code>の後に例：<code>COMMAND=nginx</code></td></tr><tr><td>ツリー表示</td><td><code>F5</code></td><td><code>V</code></td></tr><tr><td>プロセスを終了</td><td><code>F9</code></td><td><code>k</code></td></tr><tr><td>終了</td><td><code>q</code> または <code>F10</code></td><td><code>q</code></td></tr></tbody></table></div></section><a class="guide-feature" href="/ja/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-ja-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-ja-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Serverlineならもっと簡単</b><small>ターミナル、tmux、サーバウィジェット</small><em>詳しく見る →</em></span></a><section id="systemctl-status-failedjournalctl-u"><h2>サービス：systemctl status、--failed、journalctl -u</h2><p>systemctl --failedは、落ちた、または起動に失敗したすべてのユニットを一覧表示します。空の一覧が理想です。個別のサービスなら、systemctl statusで、動いているか、いつからか、メインPID、メモリ使用量、最新のログ行がわかります。journalctl -uは1つのユニットのログ全体を表示します。</p><pre><code>systemctl --failed
+systemctl status nginx
+journalctl -u nginx -n 50 --no-pager     # 最新の50行
+journalctl -u nginx --since &quot;1 hour ago&quot;
+journalctl -u nginx -f                   # リアルタイムで追う、Ctrl+Cで停止
+journalctl -p err -b                     # 前回の起動以降のすべてのエラー
+sudo systemctl restart nginx</code></pre><ul><li>Active: active (running)なら正常です。Active: failedなら終了コードが表示され、たいてい数行下に理由があります。</li><li>activating (auto-restart)が繰り返されるなら、サービスがループで落ちています。理由はstatusではなくログに書かれています。</li><li>SSHのサービス名は、DebianとUbuntuではssh、Fedora、RHELなど多くのディストリビューションではsshdです。</li></ul></section><section id="docker-docker-psdocker-stats"><h2>Dockerコンテナ：docker psとdocker stats</h2><p>docker ps -aは、停止中のものも含めてすべてのコンテナを一覧表示します。大事なのはSTATUS列です。Up 3 daysなら問題なし、Restartingはクラッシュのループ、Exited (137)はSIGKILLで終了されたことを意味し、非常に多くの場合OOM killerによるものです。docker statsは、コンテナごとのCPU、メモリ、ネットワーク、ディスクI/Oを表示します。</p><pre><code>docker ps -a --format &#x27;table {{.Names}}\t{{.Status}}\t{{.Image}}&#x27;
+docker stats --no-stream            # リアルタイムではなく1回のスナップショット
+docker logs --tail 100 -f myapp     # 最新100行、その後は追い続ける
+docker inspect -f &#x27;{{.State.OOMKilled}} {{.RestartCount}}&#x27; myapp
+docker system df                    # イメージ、コンテナ、ボリュームのディスク使用量</code></pre></section><section id="s9"><h2>大事なしきい値</h2><p>小さなサーバーやVPSの出発点として妥当な値です。自分のマシンの普段の状態がわかったら調整しましょう。</p><div class="table-wrap"><table><thead><tr><th>指標</th><th>警告</th><th>危険</th><th>理由</th></tr></thead><tbody><tr><td>ディスク使用率（<code>df -h</code>）</td><td>80 %</td><td>90 %</td><td>ディスクが満杯になるとデータベース、ログ、パッケージ更新が失敗する</td></tr><tr><td>iノード（<code>df -i</code>）</td><td>80 %</td><td>90 %</td><td>空き容量があっても新しいファイルを作れない</td></tr><tr><td>コアあたりの負荷（15分）</td><td>1.0</td><td>2.0</td><td>処理が待ち行列になり、応答時間が伸びる</td></tr><tr><td>利用可能なメモリ</td><td>15 %未満</td><td>5 %未満</td><td>次はスワップかOOM killer</td></tr><tr><td>スワップの活動（<code>vmstat</code>のsi/so）</td><td>ときどき</td><td>常に</td><td>常にスワップしているとすべてが遅くなる</td></tr><tr><td>失敗したユニット</td><td>1</td><td>重要なサービス</td><td>止まったサービスは障害そのもの</td></tr><tr><td>コンテナの再起動</td><td>回数が増えている</td><td><code>Restarting</code>状態</td><td>クラッシュのループかOOMによる強制終了</td></tr></tbody></table></div></section><section id="s10"><h2>ワンタップで実行できるヘルススクリプト</h2><p>スマートフォンのキーボードで6つのコマンドを打つのは面倒です。このスクリプトを一度サーバーに保存し、chmod +x ~/health.shで実行可能にすれば、大事な数字を短い出力1つで確認できます。80 %以上のディスク、失敗したユニット、動いていないコンテナだけを表示するので、健康なサーバーなら3行だけです。</p><pre><code>#!/bin/sh
+# ~/health.sh : スマートフォンで読める、1画面分のサーバーの状態
+echo &quot;== $(hostname)  $(uptime -p)&quot;
+echo &quot;load: $(cut -d&#x27; &#x27; -f1-3 /proc/loadavg)  cores: $(nproc)&quot;
+free -h | awk &#x27;NR==2{print &quot;mem: used &quot; $3 &quot; of &quot; $2 &quot;, available &quot; $7} NR==3{print &quot;swap: used &quot; $3 &quot; of &quot; $2}&#x27;
+df -h -x tmpfs -x devtmpfs | awk &#x27;NR&gt;1 &amp;&amp; $5+0 &gt;= 80 {print &quot;disk &quot; $6 &quot;: &quot; $5 &quot; used&quot;}&#x27;
+systemctl --failed --no-legend --plain | awk &#x27;{print &quot;FAILED: &quot; $1}&#x27;
+command -v docker &gt;/dev/null &amp;&amp; docker ps -a --filter status=exited --filter status=restarting --format &#x27;container {{.Names}}: {{.Status}}&#x27;</code></pre></section><section id="iphone"><h2>iPhoneでのアラートとウィジェット</h2><p>手動のチェックが役立つのは、見ているときだけです。ディスクの満杯やサービスの停止にユーザーより先に気づくには、何かが定期的にチェックして通知してくれる必要があります。方法は3つあり、組み合わせる人も多くいます。</p><ul><li>サーバーを直接見守り、数字をホーム画面のウィジェットに表示して、問題があれば通知するiPhoneアプリ。設定が早く、追加のソフトウェアを動かす必要がありません。</li><li>サーバー上か2台目のマシンで動かすセルフホストの監視ツール。Telegram、ntfy、メールなどでプッシュ通知を送ります。</li><li>インターネットからWebサイトにpingを送る外部の死活監視サービス。訪問者とまったく同じように障害を検知しますが、ディスク、メモリ、サービスについては何もわかりません。</li></ul></section><section id="uptime-kumanetdata"><h2>Uptime Kuma、Netdataなどのツールを比較</h2><p>監視ツールは、問題の別々の部分を解決します。死活監視は「届くか？」に、メトリクスのエージェントは「なぜ遅いか？」に答えます。よく使われる選択肢を比べると次のとおりです。</p><div class="table-wrap"><table><thead><tr><th>ツール</th><th>種類</th><th>監視するもの</th><th>向いている用途</th></tr></thead><tbody><tr><td>Uptime Kuma</td><td>セルフホスト、オープンソース</td><td>HTTP、TCP、ping、DNS、キーワード、証明書</td><td>ステータスページと障害の通知</td></tr><tr><td>Netdata</td><td>各サーバーのエージェント、オープンソース</td><td>毎秒のCPU、メモリ、ディスク、サービス、コンテナ</td><td>詳細なリアルタイムのダッシュボードと組み込みのアラート</td></tr><tr><td>Prometheus + Grafana</td><td>セルフホストの構成</td><td>エクスポーターがあるものすべて（Linuxならnode_exporter）</td><td>多数のサーバー、独自のダッシュボード、長い履歴</td></tr><tr><td>ホスティング型の死活監視サービス</td><td>SaaS、無料プランが多い</td><td>外部からの到達性</td><td>訪問者にとってサイトが落ちたことを知る</td></tr><tr><td>iPhoneの監視アプリ</td><td>スマートフォンのアプリ</td><td>CPU、メモリ、ディスク、サービス、コンテナ</td><td>1台から数台のサーバー、ホーム画面でひと目で確認</td></tr></tbody></table></div></section><section id="serverline"><h2>Serverlineで監視する</h2><p><a class="app-mention" href="/ja/serverline/">Serverline</a>: SSHクライアント&amp;SFTPは、ターミナルと監視を組み合わせたiPhone、iPad、Mac向けのSSHアプリです。ターミナルではhtop、vim、tmuxがフルカラーで動き、キーバーでEsc、Ctrl、Tab、矢印キーが使えます。監視では、CPU、メモリ、ディスク、状態をホーム画面のウィジェットに表示し、systemdサービスとDockerコンテナを見守り、読み取り専用コマンドの出力を独自のメトリクスにでき、サーバーのダウン、ディスクの容量不足、サービスの停止をアラートで知らせます。過去30日間の履歴も見られます。</p><p>無料版では、サーバー3台までターミナルの全機能が使えます。ウィジェット、アラート、30日間の履歴はServerline Proの機能です。データベースも見守るなら、<a href="/ja/guides/database-monitoring-widget/">iPhoneでデータベースの指標</a>のガイドで、チェックしておきたいクエリを紹介しています。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a></h2>
+        <p>サーバをポケットに。本物のターミナル、接続が切れても続くtmux、SFTPエディタ、CPU・RAM・ディスクのウィジェット、そしてダウン時のアラート。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/serverline/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>iPhoneからLinuxサーバーを監視するには？</summary><p>SSHアプリをインストールしてサーバーに接続し、uptime、free -h、df -h、systemctl --failed、docker psを実行します。継続的に監視するなら、ウィジェットとアラートのあるアプリか、プッシュ通知を送るUptime KumaやNetdataのようなツールを使いましょう。</p></details><details><summary>iOS向けのサーバー監視アプリはありますか？</summary><p>はい。iOSのSSHクライアントの中には監視機能を備えたものがあります。たとえばServerlineには、ウィジェット、アラート、サービスのチェックがあります。Netdata、Grafana、Uptime KumaのWebダッシュボードをSafariで開き、Telegramやntfyなどのアプリでそれらの通知を受け取ることもできます。</p></details><details><summary>Linuxでディスク容量を確認するには？</summary><p>df -hで、ファイルシステムごとの使用量と空き容量がわかります。何が容量を使っているかを調べるには、sudo du -xh --max-depth=1 / | sort -hを実行し、いちばん大きいフォルダの中で繰り返します。空きがあるのに書き込みに失敗するなら、df -iでiノードを確認しましょう。</p></details><details><summary>ロードアベレージはいくつなら良い？</summary><p>nprocで調べたCPUコア数と比べます。15分の負荷がコア数より低ければ問題ありません。常に上回っているなら、プロセスが待たされています。LinuxではディスクI/Oを待つプロセスも数えるので、topでwaが高くないかも確認しましょう。</p></details><details><summary>Linuxサーバーの空きメモリがとても少ないのはなぜ？</summary><p>Linuxは使っていないRAMをディスクキャッシュとして使います。代わりにfree -hのavailable列を見ましょう。それがプログラムがまだ使えるメモリの量です。availableが少なく、しかも活発にスワップしているのが本当の警告サインです。</p></details><details><summary>systemdのサービスが止まった理由を調べるには？</summary><p>systemctl status サービス名で状態と終了コードを確認し、journalctl -u サービス名 -n 100 --no-pagerで止まる前のログを見ます。systemctl --failedで、現在失敗状態にあるすべてのユニットがわかります。</p></details><details><summary>docker psのExited (137)の意味は？</summary><p>コンテナがSIGKILL（128 + 9）で停止されました。多くの場合、メモリが足りなくなってカーネルのOOM killerが終了させています。docker inspect -f &#x27;{{.State.OOMKilled}}&#x27; コンテナ名で、そうだったかどうかがわかります。</p></details><details><summary>ディスク使用率はどのくらいで心配すべき？</summary><p>80 %で片付けを計画し、90 %で対応しましょう。ディスクが満杯になるとログ、データベース、パッケージ更新が失敗することがあり、ルートファイルシステムが満杯だとサービスが起動できなくなることもあります。</p></details><details><summary>htopはtopより優れていますか？</summary><p>htopのほうが読みやすく使いやすいです。色付きのバー、スクロール、F4での絞り込み、F5でのツリー表示があります。topはどこにでも入っていて、さっと見るには十分です。どちらも同じプロセスの情報を表示します。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/serverline/">Serverline</a>
+    <p>ターミナル、tmux、サーバウィジェット</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/docker-commands-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Dockerコマンド チートシート：コンテナ、イメージ、Compose</h3>
+  <p>Dockerコマンドのチートシート。ps、logs -f、exec、stats、run、imagesからDocker Composeのup -d、down、pull、logsまで。安全なpruneも解説。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneやiPadからSSHで接続する方法</h3>
+  <p>iPhoneやiPadからSSH接続する方法。SSHクライアントを選び、ホスト・ユーザー・ポートを入力、ホスト鍵を確認し、鍵でログインしてtmuxでセッションを維持します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/tmux-cheat-sheet/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>tmuxチートシート：セッション、ウィンドウ、ペイン、ショートカット</h3>
+  <p>tmuxの主要なコマンドとショートカットを一覧に。セッション、ウィンドウ、ペイン、コピーモード、スクロール、簡単な~/.tmux.confまで、コピーできる表で。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/database-monitoring-widget/" style="--accent:#3b82f6">
+  <span class="genre"><img src="/assets/apps/dbeditor/icon.webp" alt="" width="22" height="22" loading="lazy">DB Editor</span>
+  <h3>SQLウィジェットとアラートで、データベースの指標をiPhoneで見守る</h3>
+  <p>新規登録数、決済の失敗、遅いクエリをiPhoneで監視。1つの数値を返すSQL、ホーム画面ウィジェット、アラート、ダッシュボードの設定方法を解説します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

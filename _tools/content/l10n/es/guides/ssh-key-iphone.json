@@ -1,0 +1,272 @@
+{
+ "source": "ssh-key-iphone",
+ "app": "serverline",
+ "slug": "clave-ssh-iphone",
+ "title": "Clave SSH en el iPhone: crearla y añadirla al servidor",
+ "description": "Genera una clave SSH en iPhone o iPad (Ed25519 o Secure Enclave), añádela a authorized_keys con los permisos correctos y desactiva el acceso con contraseña.",
+ "h1": "Clave SSH en iPhone y iPad: créala, añádela a tu servidor y olvídate de las contraseñas",
+ "intro": "Para usar una clave SSH en el iPhone, genera el par de claves en tu app SSH (Ed25519 es la mejor opción por defecto), copia la clave pública y añádela a ~/.ssh/authorized_keys en el servidor, con ~/.ssh con permisos 700 y el archivo con 600. Inicia sesión una vez con la clave para confirmar que funciona y después pon PasswordAuthentication no en /etc/ssh/sshd_config para que nadie pueda volver a entrar con contraseña.\n\nLa clave privada nunca sale de tu iPhone. Al servidor solo va la clave pública, y compartirla no supone ningún riesgo. Esta guía explica qué tipo de clave elegir, qué son las claves del Secure Enclave y dónde se quedan cortas, tres formas de llevar la clave pública al servidor, los permisos exactos, cómo desactivar el acceso con contraseña sin quedarte fuera y los comandos ssh-keygen equivalentes para un Mac o un ordenador con Linux.",
+ "sections": [
+  {
+   "h2": "Cómo funcionan las claves SSH en un minuto",
+   "paragraphs": [
+    "Una clave SSH es un par: una clave privada que se queda en tu dispositivo y una clave pública que pones en cada servidor al que quieres acceder. Al conectarte, el servidor envía un desafío, tu dispositivo lo firma con la clave privada y el servidor comprueba la firma con las claves públicas que hay en ~/.ssh/authorized_keys de la cuenta en la que inicias sesión. La clave privada nunca se transmite.",
+    "Por eso las claves son mejores que las contraseñas: no hay nada que adivinar ni que robar con phishing, y una clave filtrada desde un dispositivo se puede quitar del servidor con una sola línea, sin cambiar nada más."
+   ],
+   "table": {
+    "head": [
+     "Parte",
+     "Dónde está",
+     "¿Se comparte?"
+    ],
+    "rows": [
+     [
+      "Clave privada",
+      "En tu iPhone, en el Llavero o en el Secure Enclave",
+      "Nunca"
+     ],
+     [
+      "Clave pública (`ssh-ed25519 AAAA... comentario`)",
+      "En `~/.ssh/authorized_keys` en el servidor",
+      "Sí, no es secreta"
+     ],
+     [
+      "Huella de la clave de host",
+      "En la lista de hosts conocidos de tu app",
+      "Sirve para verificar el servidor, no a ti"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Qué tipo de clave creo en el iPhone?",
+   "paragraphs": [
+    "Elige Ed25519 salvo que tengas un motivo para no hacerlo. Lleva años siendo la opción recomendada en OpenSSH: claves cortas, firmas rápidas y ninguna debilidad conocida. La acepta cualquier servidor con OpenSSH 6.5 o posterior, lo que cubre prácticamente todas las distribuciones Linux, macOS y Raspberry Pi OS que se usan hoy."
+   ],
+   "table": {
+    "head": [
+     "Tipo",
+     "La clave pública empieza por",
+     "Úsala cuando"
+    ],
+    "rows": [
+     [
+      "Ed25519",
+      "`ssh-ed25519`",
+      "Opción por defecto para cualquier servidor actual"
+     ],
+     [
+      "ECDSA P-256",
+      "`ecdsa-sha2-nistp256`",
+      "Quieres una clave del Secure Enclave o una política exige curvas NIST"
+     ],
+     [
+      "RSA 4096",
+      "`ssh-rsa` (firmada con rsa-sha2-256/512)",
+      "Servidores o dispositivos muy antiguos que no admiten otra cosa"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Claves del Secure Enclave: qué son y sus límites",
+   "paragraphs": [
+    "El Secure Enclave es un chip de seguridad independiente de tu iPhone y tu iPad. Una clave creada dentro de él puede firmar datos, pero la clave privada nunca se puede leer: ni la app, ni iOS, ni un atacante con acceso a tus copias de seguridad. Para SSH es la protección más fuerte que puede ofrecer un móvil.",
+    "Tiene contrapartidas reales, así que conócelas antes de depender de una:"
+   ],
+   "list": [
+    "Solo ECDSA P-256. El Secure Enclave admite la curva NIST P-256 y nada más, así que la clave es ecdsa-sha2-nistp256. Las claves Ed25519 y RSA no pueden vivir en el Secure Enclave.",
+    "Ligada a un dispositivo. La clave no se puede exportar, copiar ni sincronizar. Un iPhone nuevo, un restablecimiento o un móvil perdido significan una clave nueva.",
+    "Una clave por dispositivo. Si usas SSH en iPhone, iPad y Mac, cada dispositivo tiene su propia clave del Secure Enclave, y cada clave pública va a authorized_keys.",
+    "Ten otra forma de entrar. Guarda otra clave en el servidor (la de tu ordenador, por ejemplo), para que perder el móvil no te deje fuera."
+   ]
+  },
+  {
+   "h2": "Paso 1: genera la clave en tu app SSH",
+   "paragraphs": [
+    "Toda app SSH seria para iOS tiene un gestor de claves. Los pasos son casi iguales en todas: abre la sección de claves, crea una clave nueva, elige Ed25519 (o Secure Enclave), ponle un nombre como iphone-lucia y, en las claves normales, si quieres, una frase de contraseña. La app guarda la clave privada en el Llavero de iOS y te muestra la clave pública, una sola línea que puedes copiar.",
+    "En Serverline generas o importas claves Ed25519, ECDSA y RSA o creas una clave en el Secure Enclave, y las claves se quedan en el Llavero, si quieres protegidas con Face ID. La versión gratuita ya incluye las claves.",
+    "Consejo: pon el nombre del dispositivo en el comentario de la clave (la última parte de la línea de la clave pública). Cuando más adelante mires authorized_keys, sabrás qué línea borrar si pierdes un dispositivo."
+   ]
+  },
+  {
+   "h2": "Paso 2: copia la clave pública al servidor",
+   "paragraphs": [
+    "La clave pública tiene que acabar como una línea en ~/.ssh/authorized_keys, en la carpeta personal del usuario con el que inicias sesión. Elige la de estas tres formas que encaje con tu caso."
+   ]
+  },
+  {
+   "h2": "Opción A: pégala usando un acceso con contraseña que ya funciona",
+   "paragraphs": [
+    "Si aún puedes entrar con contraseña, conéctate desde el iPhone, ejecuta estos comandos y pega tu clave pública entre las comillas. Crean la carpeta si hace falta, añaden la clave sin sobrescribir las que ya existen y ponen los permisos que exige SSH."
+   ],
+   "code": "mkdir -p ~/.ssh && chmod 700 ~/.ssh\necho 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... iphone-lucia' >> ~/.ssh/authorized_keys\nchmod 600 ~/.ssh/authorized_keys"
+  },
+  {
+   "h2": "Opción B: ssh-copy-id desde un ordenador",
+   "paragraphs": [
+    "Si tienes un Mac o un equipo Linux que ya puede iniciar sesión, envíale la clave pública (AirDrop, Notas, un correo a ti mismo) y guárdala como archivo. ssh-copy-id viene con macOS y con la mayoría de las distribuciones Linux. Inicia sesión, crea ~/.ssh si hace falta, añade la clave y corrige los permisos de una vez."
+   ],
+   "code": "# guarda la línea copiada como iphone.pub y después:\nssh-copy-id -f -i iphone.pub lucia@203.0.113.10\n\n# Windows no tiene ssh-copy-id; en PowerShell:\ntype iphone.pub | ssh lucia@203.0.113.10 \"mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys\"",
+   "list": [
+    "-i indica el archivo de la clave pública. ssh-copy-id suele comprobar que a su lado hay una clave privada correspondiente; -f se salta esa comprobación, y aquí la necesitas porque la clave privada se queda en el iPhone.",
+    "Ejecuta ssh-copy-id como el usuario con el que quieres iniciar sesión, o pon ese nombre de usuario delante del destino."
+   ]
+  },
+  {
+   "h2": "Opción C: el panel de control del proveedor o cloud-init",
+   "paragraphs": [
+    "La mayoría de los proveedores de VPS (Hetzner, DigitalOcean, AWS, Linode y otros) te dejan pegar una clave pública al crear el servidor. Así se coloca en authorized_keys de root o del usuario por defecto antes del primer arranque. En una Raspberry Pi, Raspberry Pi Imager puede hacer lo mismo: consulta [SSH a una Raspberry Pi desde el iPhone](guide:raspberry-pi-ssh-iphone)."
+   ]
+  },
+  {
+   "h2": "Permisos correctos para ~/.ssh y authorized_keys",
+   "paragraphs": [
+    "OpenSSH rechaza las claves cuando los archivos son demasiado abiertos (el ajuste StrictModes, activado por defecto). Es el motivo más habitual de que una clave recién añadida se ignore y el servidor siga pidiendo contraseña."
+   ],
+   "table": {
+    "head": [
+     "Ruta",
+     "Permiso",
+     "Comando"
+    ],
+    "rows": [
+     [
+      "Carpeta personal (`~`)",
+      "Sin escritura para el grupo ni para otros",
+      "`chmod go-w ~`"
+     ],
+     [
+      "`~/.ssh`",
+      "700 (drwx------)",
+      "`chmod 700 ~/.ssh`"
+     ],
+     [
+      "`~/.ssh/authorized_keys`",
+      "600 (-rw-------)",
+      "`chmod 600 ~/.ssh/authorized_keys`"
+     ],
+     [
+      "Propietario de ambos",
+      "El usuario de inicio de sesión",
+      "`chown -R lucia:lucia ~/.ssh`"
+     ]
+    ]
+   },
+   "list": [
+    "Si creaste los archivos con sudo, puede que pertenezcan a root. Corrígelo con la línea chown.",
+    "En Fedora, RHEL y otros sistemas con SELinux, unas etiquetas incorrectas también bloquean las claves. restorecon -R ~/.ssh las restablece.",
+    "Cada clave va en su propia línea. Una clave partida en dos líneas al copiar y pegar no funciona."
+   ]
+  },
+  {
+   "h2": "Paso 3: prueba el acceso con la clave",
+   "paragraphs": [
+    "Conéctate desde el iPhone con la clave seleccionada. Si llegas a un shell sin que te pida la contraseña del servidor, la clave funciona. Si la app pide contraseña o muestra Permission denied (publickey), la clave no se ha aceptado: revisa los permisos de arriba y la guía para [solucionar Permission denied (publickey)](guide:ssh-permission-denied-publickey).",
+    "En el servidor puedes ver el motivo en directo mientras intentas conectarte:"
+   ],
+   "code": "# Debian, Ubuntu, Raspberry Pi OS\nsudo journalctl -u ssh -f\n# Fedora, RHEL, Arch\nsudo journalctl -u sshd -f"
+  },
+  {
+   "h2": "Paso 4: desactiva el acceso con contraseña",
+   "paragraphs": [
+    "Cuando el acceso con clave funcione, desactiva las contraseñas. A partir de ahí, los bots que prueban contraseñas contra el puerto 22 no tienen nada que adivinar.",
+    "Importante: mantén abierta tu sesión SSH actual mientras lo haces y prueba con una segunda conexión nueva. Si algo va mal, la sesión abierta te permite deshacer el cambio."
+   ],
+   "code": "sudo nano /etc/ssh/sshd_config\n\n# pon estas líneas (quita el # inicial si lo tienen):\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\nPermitRootLogin prohibit-password\n\n# busca ajustes que lo sobrescriban, prueba la sintaxis y reinicia\ngrep -ri passwordauthentication /etc/ssh/sshd_config.d/\nsudo sshd -t\nsudo systemctl restart ssh      # Fedora/RHEL/Arch: sshd\n\n# confirma el valor efectivo\nsudo sshd -T | grep -i passwordauthentication",
+   "list": [
+    "Los archivos de /etc/ssh/sshd_config.d/ se leen primero, y para cada ajuste gana el primer valor. En las imágenes de nube de Ubuntu, 50-cloud-init.conf suele contener PasswordAuthentication yes y anula tu cambio sin avisar. Edita también ese archivo.",
+    "KbdInteractiveAuthentication no cierra la segunda vía de contraseña. Antes de OpenSSH 8.7 se llamaba ChallengeResponseAuthentication, y el nombre antiguo sigue funcionando. Déjalo activado si inicias sesión con códigos de dos pasos (keyboard-interactive).",
+    "sshd -t no muestra nada cuando la configuración es válida. Reinicia solo cuando no diga nada."
+   ]
+  },
+  {
+   "h2": "Lo mismo con ssh-keygen en Mac o Linux",
+   "paragraphs": [
+    "Si quieres comparar lo que hace tu app del iPhone con la línea de comandos, o crear una segunda clave en tu ordenador como acceso de reserva, estos son los comandos de OpenSSH:"
+   ],
+   "code": "# nueva clave Ed25519 con comentario\nssh-keygen -t ed25519 -C \"portatil-lucia\"\n\n# ECDSA P-256 (la misma curva que el Secure Enclave)\nssh-keygen -t ecdsa -b 256 -C \"portatil-lucia\"\n\n# RSA solo para sistemas antiguos\nssh-keygen -t rsa -b 4096 -C \"portatil-lucia\"\n\n# muestra la huella de una clave\nssh-keygen -lf ~/.ssh/id_ed25519.pub\n\n# reconstruye la clave pública a partir de la privada\nssh-keygen -y -f ~/.ssh/id_ed25519\n\n# añade o cambia la frase de contraseña\nssh-keygen -p -f ~/.ssh/id_ed25519",
+   "table": {
+    "head": [
+     "Opción",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "`-t`",
+      "Tipo de clave: `ed25519`, `ecdsa`, `rsa`"
+     ],
+     [
+      "`-b`",
+      "Bits: 256/384/521 para ECDSA, 3072 o 4096 para RSA, se ignora en Ed25519"
+     ],
+     [
+      "`-C`",
+      "Comentario al final de la línea de la clave pública"
+     ],
+     [
+      "`-f`",
+      "Nombre de archivo de la clave"
+     ],
+     [
+      "`-l`",
+      "Muestra la huella"
+     ],
+     [
+      "`-y`",
+      "Muestra la clave pública de una clave privada"
+     ],
+     [
+      "`-p`",
+      "Cambia la frase de contraseña"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "O importa una clave que ya tienes",
+   "paragraphs": [
+    "También puedes pasar una clave de tu ordenador al iPhone: la mayoría de las apps SSH de iOS importan una clave privada desde el portapapeles o la app Archivos, en formato OpenSSH (-----BEGIN OPENSSH PRIVATE KEY-----), y piden la frase de contraseña si la tiene. Funciona, pero es más limpio tener una clave por dispositivo: puedes revocar uno sin tocar los demás. Las claves del Secure Enclave no se pueden importar en ningún caso, siempre se crean en el dispositivo.",
+    "Cuando la clave funcione, un [archivo ~/.ssh/config](guide:ssh-config-file) en tu ordenador y la lista de hosts de tu app te ahorran escribir usuarios y puertos. La [guía principal de SSH en el iPhone](guide:ssh-on-iphone) cubre el resto de la configuración."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo genero una clave SSH en iOS?",
+   "a": "Usa el gestor de claves de tu app SSH: crea una clave nueva, elige Ed25519 (o una clave del Secure Enclave), ponle nombre y copia la clave pública. iOS no tiene ssh-keygen; la app genera la clave y guarda la parte privada en el Llavero."
+  },
+  {
+   "q": "¿Qué tipo de clave SSH es mejor en el iPhone?",
+   "a": "Ed25519 para las claves normales. Elige una clave del Secure Enclave (ECDSA P-256) si quieres que sea imposible extraer la clave privada, asumiendo que no se puede copiar ni pasar a otro dispositivo."
+  },
+  {
+   "q": "¿Una clave del Secure Enclave puede ser Ed25519?",
+   "a": "No. El Secure Enclave solo admite la curva NIST P-256, así que las claves SSH del Secure Enclave son siempre ecdsa-sha2-nistp256. Todos los servidores OpenSSH actuales las aceptan."
+  },
+  {
+   "q": "¿Cómo añado una clave SSH a un servidor?",
+   "a": "Añade la clave pública como una línea a ~/.ssh/authorized_keys del usuario de inicio de sesión, con chmod 700 ~/.ssh y chmod 600 ~/.ssh/authorized_keys. Desde un ordenador, ssh-copy-id -i clave.pub usuario@host hace todo eso."
+  },
+  {
+   "q": "¿Por qué el servidor sigue pidiendo contraseña después de añadir la clave?",
+   "a": "Normalmente los permisos son demasiado abiertos, los archivos pertenecen a root, la clave se pegó con un salto de línea o la añadiste en la carpeta personal de otro usuario. El log del servidor (journalctl -u ssh) muestra el motivo exacto."
+  },
+  {
+   "q": "¿Es seguro enviar mi clave pública por correo o por chat?",
+   "a": "Sí. La clave pública no sirve para iniciar sesión ni para obtener la clave privada. Nunca envíes la clave privada, el bloque que empieza por BEGIN OPENSSH PRIVATE KEY."
+  },
+  {
+   "q": "¿Qué pasa si pierdo el iPhone?",
+   "a": "Borra la línea de esa clave en authorized_keys de cada servidor, desde otro dispositivo o desde la consola de tu proveedor. Por eso conviene tener en cada servidor una segunda clave de otro dispositivo."
+  },
+  {
+   "q": "¿Pongo una frase de contraseña a la clave del iPhone?",
+   "a": "En un ordenador, sí. En el iPhone la clave ya está en el Llavero, protegida por el código de tu dispositivo, y muchas apps pueden pedir además Face ID. Una frase de contraseña añade una segunda capa, pero hay que escribirla cada vez."
+  },
+  {
+   "q": "¿Tengo que reiniciar SSH después de cambiar sshd_config?",
+   "a": "Sí. Prueba con sudo sshd -t y después ejecuta sudo systemctl restart ssh (sshd en Fedora, RHEL y Arch). Las sesiones abiertas siguen activas, así que aún puedes corregir errores."
+  }
+ ]
+}

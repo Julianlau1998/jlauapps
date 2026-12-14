@@ -1,0 +1,305 @@
+{
+ "source": "ssh-on-iphone",
+ "app": "serverline",
+ "slug": "ssh-en-iphone",
+ "title": "SSH en iPhone y iPad: cómo conectarte paso a paso",
+ "description": "Cómo usar SSH desde iPhone o iPad: elige un cliente, introduce host, usuario y puerto, verifica la clave de host, entra con clave y mantén la sesión con tmux.",
+ "h1": "Cómo conectarte por SSH desde tu iPhone o iPad",
+ "intro": "Para conectarte por SSH desde un iPhone o iPad, instala una app cliente SSH, añade un servidor con su dirección, el puerto (normalmente 22), el nombre de usuario y una contraseña o clave SSH, y toca conectar. En la primera conexión la app muestra la huella de la clave de host del servidor: compárala con la del servidor y acéptala. A partir de ahí tienes un shell de Linux normal en el móvil.\n\niOS no trae Terminal, así que el trabajo lo hace la app. Esta guía explica la preparación del servidor, cada campo del formulario de conexión, la pregunta de la primera conexión, Esc y Ctrl en un teclado táctil, por qué se cortan las sesiones al cambiar de app (y cómo lo arregla tmux) y una breve lista de seguridad.",
+ "sections": [
+  {
+   "h2": "Qué necesitas antes de conectarte",
+   "list": [
+    "Un servidor con un servidor SSH en marcha: un VPS Linux, una Raspberry Pi, un NAS o un Mac.",
+    "Su dirección: un nombre de host como server.example.com o una dirección IP como 192.168.1.20.",
+    "Una cuenta de usuario en el servidor, con contraseña o clave SSH.",
+    "Un camino de red: la misma wifi para un servidor en casa, o una dirección pública, una VPN o Tailscale para acceder desde fuera.",
+    "Una app cliente SSH en el iPhone o el iPad. Nuestra [comparativa de apps SSH](guide:best-ssh-client-iphone) recoge las opciones actuales."
+   ]
+  },
+  {
+   "h2": "¿Cómo compruebo que el servidor SSH está en marcha?",
+   "paragraphs": [
+    "En Ubuntu y Debian puedes comprobar e instalar el servidor SSH así. En Fedora, RHEL y Arch el servicio se llama sshd en lugar de ssh."
+   ],
+   "code": "# ¿Está en marcha el servidor SSH?\nsudo systemctl status ssh\n\n# Instalarlo y arrancarlo (Ubuntu, Debian, Raspberry Pi OS)\nsudo apt update && sudo apt install openssh-server\nsudo systemctl enable --now ssh\n\n# Ver las direcciones IP del servidor\nhostname -I"
+  },
+  {
+   "h2": "¿Cómo me conecto a un servidor desde el iPhone?",
+   "paragraphs": [
+    "Todas las apps SSH piden los mismos pocos datos. Los nombres cambian un poco de una app a otra, pero significan lo mismo que en el comando ssh de un ordenador, donde escribirías ssh usuario@host -p puerto."
+   ],
+   "table": {
+    "head": [
+     "Campo",
+     "Qué poner",
+     "Ejemplo"
+    ],
+    "rows": [
+     [
+      "Host / Dirección",
+      "Nombre de host o dirección IP del servidor",
+      "`203.0.113.10` o `pi.local`"
+     ],
+     [
+      "Puerto",
+      "22, salvo que el servidor use otro",
+      "`22`"
+     ],
+     [
+      "Usuario",
+      "La cuenta en el servidor, no tu Apple ID",
+      "`ubuntu`, `pi`, `root`"
+     ],
+     [
+      "Contraseña",
+      "La contraseña de esa cuenta",
+      ""
+     ],
+     [
+      "Clave",
+      "Una clave privada guardada en la app; el servidor tiene la clave pública correspondiente",
+      "`id_ed25519`"
+     ]
+    ]
+   },
+   "list": [
+    "Abre la app SSH y añade un servidor nuevo (suele ser un botón +).",
+    "Introduce el host, el puerto y el usuario de la tabla.",
+    "Elige contraseña o clave. Si aún no tienes clave, empieza con la contraseña y pásate a una clave más adelante.",
+    "Guarda y toca el servidor para conectarte.",
+    "Comprueba y acepta la huella de la clave de host (siguiente apartado).",
+    "Verás un prompt como ubuntu@server:~$. Escribe un comando como uptime para probar."
+   ]
+  },
+  {
+   "h2": "¿Qué significa «The authenticity of host can’t be established»?",
+   "paragraphs": [
+    "En la primera conexión tu app aún no conoce el servidor. Te muestra la huella de la clave de host del servidor y te pregunta si confías en ella. OpenSSH en un ordenador hace la misma pregunta así:"
+   ],
+   "code": "The authenticity of host '203.0.113.10 (203.0.113.10)' can't be established.\nED25519 key fingerprint is SHA256:Xq3v...kP8.\nAre you sure you want to continue connecting (yes/no/[fingerprint])?"
+  },
+  {
+   "h2": "Cómo comprobar la huella en el servidor",
+   "paragraphs": [
+    "En tu propio servidor, un yes rápido suele bastar. Para asegurarte de que no hay nadie en medio, compara la huella de la app con la que muestra el servidor con el comando de abajo. Ejecútalo en la consola del servidor o en un ordenador que ya esté conectado.",
+    "Importante: si un servidor conocido muestra más adelante otra huella, no la aceptes a ciegas. Pasa tras una reinstalación, pero también es lo que se ve en un ataque. Nuestra guía sobre el [aviso de clave de host cambiada](guide:ssh-host-key-changed) explica qué comprobar."
+   ],
+   "code": "ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub\n# 256 SHA256:Xq3v...kP8 root@server (ED25519)"
+  },
+  {
+   "h2": "¿Contraseña o clave SSH? ¿Cuál uso?",
+   "paragraphs": [
+    "Las dos funcionan. La contraseña es más rápida para empezar; la clave es más segura y más cómoda en el móvil porque nunca la escribes."
+   ],
+   "table": {
+    "head": [
+     "",
+     "Contraseña",
+     "Clave SSH"
+    ],
+    "rows": [
+     [
+      "Configuración",
+      "Nada que hacer",
+      "Crear una clave y copiar una vez la clave pública al servidor"
+     ],
+     [
+      "Escribir en el móvil",
+      "Cada vez, salvo que la app la guarde",
+      "Nada, un toque"
+     ],
+     [
+      "Ataques de fuerza bruta",
+      "Posibles",
+      "Prácticamente imposibles"
+     ],
+     [
+      "Recomendada para",
+      "Primera prueba, red local",
+      "Todo lo que sea accesible desde internet"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Cómo añado mi clave SSH al servidor?",
+   "paragraphs": [
+    "La mayoría de las apps SSH de iOS pueden crear una clave por ti. Después añades su clave pública, una sola línea que empieza por ssh-ed25519, al archivo ~/.ssh/authorized_keys del servidor. Nuestra guía de [claves SSH en el iPhone](guide:ssh-key-iphone) muestra todos los pasos. Si después el servidor responde con «Permission denied (publickey)», consulta [esta solución](guide:ssh-permission-denied-publickey)."
+   ],
+   "code": "# En el servidor, con el usuario con el que inicias sesión:\nmkdir -p ~/.ssh && chmod 700 ~/.ssh\necho 'ssh-ed25519 AAAAC3Nza... iphone' >> ~/.ssh/authorized_keys\nchmod 600 ~/.ssh/authorized_keys"
+  },
+  {
+   "h2": "¿Cómo pulso Esc, Ctrl y Tab en el iPhone?",
+   "paragraphs": [
+    "El teclado de iOS no tiene teclas Esc, Ctrl ni Tab, así que las apps SSH añaden una barra de teclas encima del teclado. La tabla recoge las combinaciones que más vas a necesitar.",
+    "Consejo: con un teclado físico en el iPad tienes teclas Ctrl y flechas de verdad. En Ajustes > General > Teclado > Teclado físico puedes convertir Bloq Mayús en Esc, algo que ayuda mucho en vim."
+   ],
+   "table": {
+    "head": [
+     "Teclas",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "Ctrl + C",
+      "Detiene el comando en curso"
+     ],
+     [
+      "Ctrl + D",
+      "Cierra la sesión (fin de entrada)"
+     ],
+     [
+      "Ctrl + Z",
+      "Pausa un comando; `fg` lo recupera"
+     ],
+     [
+      "Ctrl + L",
+      "Limpia la pantalla"
+     ],
+     [
+      "Ctrl + R",
+      "Busca en el historial de comandos"
+     ],
+     [
+      "Tab",
+      "Completa nombres de archivos y comandos"
+     ],
+     [
+      "Esc",
+      "Sale del modo inserción en vim; después `:wq` guarda y sale"
+     ],
+     [
+      "Ctrl + X",
+      "Sale de nano"
+     ],
+     [
+      "Ctrl + B y luego D",
+      "Se desengancha de tmux"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Por qué se desconecta la sesión SSH al cambiar de app?",
+   "paragraphs": [
+    "iOS suspende las apps poco después de que salgan de la pantalla, y una app suspendida no puede mantener abierta su conexión de red. Es un límite de iOS, no de una app concreta. Cuando vuelves, la conexión ha desaparecido, y con ella cualquier comando que se estuviera ejecutando en el shell.",
+    "La solución es trabajar en el servidor dentro de tmux. tmux mantiene vivo el shell en el servidor. Tras una desconexión, vuelves a conectarte, te enganchas de nuevo y todo está donde lo dejaste, incluido un despliegue o una copia de seguridad en marcha. Nuestra [chuleta de tmux](guide:tmux-cheat-sheet) tiene todos los atajos."
+   ],
+   "code": "sudo apt install tmux        # una vez\ntmux new -A -s main          # engancharse a \"main\" o crearla\n# ... trabajas, pierdes la conexión, vuelves a conectar ...\ntmux attach -t main          # de vuelta donde estabas\ntmux ls                      # lista las sesiones"
+  },
+  {
+   "h2": "¿Necesito mosh?",
+   "paragraphs": [
+    "Mosh es una alternativa al SSH normal que usa UDP y sobrevive a los cambios de red, como pasar de la wifi a los datos móviles. Necesita mosh-server en el servidor y los puertos UDP 60000 a 61000 abiertos, y solo algunas apps de iOS lo admiten. Mosh no mantiene viva la sesión en el servidor cuando la app se cierra del todo, así que mucha gente usa tmux de todos modos.",
+    "Nota: si solo usas tmux y una app que se reconecta automáticamente, no necesitas abrir puertos adicionales."
+   ],
+   "code": "sudo apt install mosh\nsudo ufw allow 60000:61000/udp   # solo si ufw está activo"
+  },
+  {
+   "h2": "¿Cómo llego a mi servidor de casa desde fuera?",
+   "paragraphs": [
+    "En casa, la IP local funciona mientras el iPhone esté en la misma wifi. Con datos móviles, no. Lo más seguro es una VPN como WireGuard o Tailscale: el iPhone entra en la red de tu casa y sigues usando la dirección local. Redirigir el puerto 22 en el router también funciona, pero entonces el servidor queda expuesto a todo internet, así que usa solo claves y desactiva el acceso con contraseña. Para una Raspberry Pi, [esta guía](guide:raspberry-pi-ssh-iphone) recorre la configuración."
+   ]
+  },
+  {
+   "h2": "Lista de seguridad para usar SSH desde el móvil",
+   "list": [
+    "Usa una clave Ed25519 y guárdala en el almacenamiento del Llavero de la app, a ser posible protegida con Face ID.",
+    "Desactiva el acceso con contraseña en los servidores accesibles desde internet.",
+    "No inicies sesión como root. Usa un usuario normal con sudo.",
+    "Comprueba las huellas de las claves de host en la primera conexión y tómate en serio los avisos.",
+    "Mantén el servidor actualizado y plantéate usar fail2ban contra los intentos de acceso.",
+    "Si pierdes el móvil, quita su clave pública de ~/.ssh/authorized_keys en todos los servidores."
+   ]
+  },
+  {
+   "h2": "¿Cómo desactivo el acceso con contraseña?",
+   "paragraphs": [
+    "Para desactivar el acceso con contraseña, pon estas líneas en /etc/ssh/sshd_config. Mantén abierta tu sesión actual mientras pruebas un inicio de sesión nuevo. En muchas imágenes de nube, un archivo de /etc/ssh/sshd_config.d/ (por ejemplo 50-cloud-init.conf) pone PasswordAuthentication yes y tiene prioridad, así que compruébalo con sshd -T."
+   ],
+   "code": "PasswordAuthentication no\nKbdInteractiveAuthentication no\nPermitRootLogin no\n\n# prueba la configuración, comprueba el valor efectivo y recarga\nsudo sshd -t\nsudo sshd -T | grep -i passwordauthentication\nsudo systemctl reload ssh"
+  },
+  {
+   "h2": "Si la conexión falla",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Causa habitual",
+     "Qué hacer"
+    ],
+    "rows": [
+     [
+      "`Connection refused`",
+      "No hay servidor SSH en ese puerto",
+      "Arranca el servidor SSH, revisa el puerto"
+     ],
+     [
+      "`Operation timed out`",
+      "Servidor inaccesible (cortafuegos, IP incorrecta, no estás en la misma red)",
+      "Revisa la IP, el cortafuegos y tu wifi o VPN"
+     ],
+     [
+      "`Could not resolve hostname`",
+      "Errata en el nombre de host, o los nombres `.local` no se resuelven",
+      "Usa la dirección IP"
+     ],
+     [
+      "`Permission denied (publickey)`",
+      "El servidor no acepta tu clave o el acceso con contraseña está desactivado",
+      "Añade la clave pública a `authorized_keys`, revisa los permisos de los archivos"
+     ],
+     [
+      "`Host key verification failed`",
+      "La clave del servidor ha cambiado desde tu última visita",
+      "Averigua por qué cambió la clave y después borra la entrada antigua"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "Los dos errores SSH tienen su propia solución paso a paso: [Permission denied (publickey)](guide:ssh-permission-denied-publickey) y [host key verification failed](guide:ssh-host-key-changed)."
+   ]
+  },
+  {
+   "h2": "SSH en el iPhone con Serverline",
+   "paragraphs": [
+    "Serverline: Cliente SSH y SFTP es nuestra propia app SSH para iPhone, iPad y Mac. Tiene una barra de teclas con Esc, Ctrl, Tab y flechas, genera claves Ed25519, ECDSA y RSA o las guarda en el Secure Enclave, verifica las claves de host con un aviso claro cuando alguna cambia y se reconecta automáticamente cuando iOS corta la conexión. Puedes importar tu ~/.ssh/config, y funciona sin cuenta. La versión gratuita cubre hasta 3 servidores con el terminal completo, claves, inicio de sesión en dos pasos e historial; Pro añade cosas como la reanudación con tmux, SFTP y los widgets de servidor.",
+    "Siguientes pasos: edita archivos en el servidor con [SFTP en el iPhone](guide:sftp-iphone), guarda tus hosts en un [archivo de configuración SSH](guide:ssh-config-file), llega a una base de datos con un [túnel SSH](guide:ssh-tunnel-database) o vigila tu máquina con la [monitorización de servidores desde el iPhone](guide:monitor-linux-server-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Se puede usar SSH desde un iPhone?",
+   "a": "Sí. iOS no tiene terminal integrado, pero las apps cliente SSH del App Store te dan un shell completo. Introduces la dirección del servidor, el puerto, el usuario y una contraseña o clave, y te conectas."
+  },
+  {
+   "q": "¿El iPhone tiene un cliente SSH integrado?",
+   "a": "No. No hay app Terminal en iPhone ni en iPad. La app Atajos tiene una acción «Ejecutar script por SSH» para comandos sueltos, pero para una sesión interactiva necesitas una app SSH."
+  },
+  {
+   "q": "¿Cómo uso SSH en un iPad?",
+   "a": "Igual que en el iPhone: instala un cliente SSH, añade el servidor y conéctate. En el iPad, un teclado físico te da teclas Ctrl, Esc y flechas de verdad, y muchas apps muestran varias sesiones una al lado de otra."
+  },
+  {
+   "q": "¿Qué puerto usa SSH?",
+   "a": "El puerto 22 por defecto. Si tu servidor usa otro, introdúcelo en el campo de puerto de la app, igual que ssh -p 2222 en un ordenador."
+  },
+  {
+   "q": "¿Por qué se corta mi conexión SSH en segundo plano en iOS?",
+   "a": "iOS suspende las apps poco después de que las dejes, y la conexión de red se cierra. Ejecuta las tareas largas dentro de tmux en el servidor para que sigan en marcha, y vuelve a engancharte con tmux attach tras reconectar."
+  },
+  {
+   "q": "¿Es seguro usar SSH desde el móvil?",
+   "a": "Sí, si usas claves en lugar de contraseñas, compruebas la huella de la clave de host en la primera conexión, guardas las claves en el Llavero protegidas con Face ID y desactivas el acceso con contraseña en los servidores accesibles desde internet."
+  },
+  {
+   "q": "¿Cómo entro por SSH en mi Raspberry Pi desde el iPhone?",
+   "a": "Activa SSH en la Pi, averigua su IP con hostname -I y añádela en una app SSH con el usuario que creaste al configurar la Pi. El iPhone tiene que estar en la misma red; desde fuera, usa una VPN como Tailscale."
+  },
+  {
+   "q": "¿Puedo usar mosh en el iPhone?",
+   "a": "Algunas apps SSH admiten mosh. Necesita mosh-server en el servidor y los puertos UDP 60000 a 61000 abiertos. tmux con una app que se reconecta automáticamente es una alternativa que no necesita puertos adicionales."
+  }
+ ]
+}

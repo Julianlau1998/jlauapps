@@ -1,0 +1,178 @@
+{
+ "source": "line-breaks-windows-mac",
+ "app": "txt-editor",
+ "slug": "fins-de-ligne-crlf-lf-windows-mac",
+ "title": "CRLF ou LF : fins de ligne sous Windows, Mac et Linux",
+ "description": "CRLF et LF expliqués : pourquoi Windows termine les lignes par \\r\\n et Mac et Linux par \\n, comment vérifier un fichier et convertir les fins de ligne.",
+ "h1": "CRLF ou LF : les fins de ligne sous Windows, Mac et Linux",
+ "intro": "Windows termine chaque ligne d’un fichier texte par deux caractères invisibles, le retour chariot et le saut de ligne (CRLF, \\r\\n). macOS, Linux, l’iPhone et Android n’utilisent que le saut de ligne (LF, \\n). L’ancien Mac OS, avant 2001, n’utilisait que le retour chariot (CR, \\r).\n\nLa plupart des éditeurs actuels lisent les trois, donc on le remarque rarement. La différence se voit quand un script échoue avec ^M ou « bad interpreter », quand Git marque chaque ligne comme modifiée, ou quand un vieux programme affiche tout un fichier sur une seule ligne. Ce guide explique d’où vient cette différence, comment savoir quelles fins de ligne un fichier utilise et comment les convertir sur Mac, Linux et Windows, avec des commandes à copier.",
+ "sections": [
+  {
+   "h2": "CR, LF et CRLF en un tableau",
+   "table": {
+    "head": [
+     "Nom",
+     "Caractères",
+     "Échappement",
+     "Hexa",
+     "Utilisé par"
+    ],
+    "rows": [
+     [
+      "LF (line feed, saut de ligne)",
+      "1",
+      "`\\n`",
+      "`0A`",
+      "Linux, macOS (depuis Mac OS X), iOS, Android, la plupart des outils de programmation"
+     ],
+     [
+      "CRLF (retour chariot + saut de ligne)",
+      "2",
+      "`\\r\\n`",
+      "`0D 0A`",
+      "Windows, de nombreux protocoles internet comme les en-têtes HTTP et l’e-mail"
+     ],
+     [
+      "CR (carriage return, retour chariot)",
+      "1",
+      "`\\r`",
+      "`0D`",
+      "Ancien Mac OS jusqu’à la version 9, aujourd’hui presque uniquement dans de très vieux fichiers"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Pourquoi il existe plusieurs fins de ligne",
+   "paragraphs": [
+    "Les noms viennent des machines à écrire et des téléscripteurs. Le retour chariot ramenait la tête d’impression en début de ligne, le saut de ligne faisait avancer le papier d’une ligne. Les téléscripteurs avaient besoin des deux, et MS-DOS, puis Windows, ont gardé la paire. Unix a jugé qu’un seul caractère suffisait et a choisi LF, les premiers systèmes d’Apple ont choisi CR. Avec l’arrivée de Mac OS X en 2001, basé sur Unix, le Mac est passé à LF.",
+    "Les caractères eux-mêmes sont invisibles. On ne voit que leur effet, et seulement quand un programme attend une autre convention que celle du fichier."
+   ]
+  },
+  {
+   "h2": "Symptômes : à quoi on reconnaît de mauvaises fins de ligne",
+   "table": {
+    "head": [
+     "Ce que vous voyez",
+     "Cause"
+    ],
+    "rows": [
+     [
+      "Tout le fichier tient sur une ligne dans le Bloc-notes de Windows",
+      "Un fichier LF dans un Bloc-notes antérieur à la mise à jour d’octobre 2018 de Windows 10"
+     ],
+     [
+      "^M à la fin de chaque ligne dans Vim ou le terminal",
+      "Un fichier CRLF ouvert sur Mac ou Linux"
+     ],
+     [
+      "`/bin/bash^M: bad interpreter: No such file or directory`",
+      "Un script shell enregistré en CRLF"
+     ],
+     [
+      "`$'\\r': command not found` à l’exécution d’un script",
+      "Un script shell enregistré en CRLF"
+     ],
+     [
+      "Git affiche chaque ligne comme modifiée",
+      "Les fins de ligne ont été converties par un éditeur ou par les réglages de Git"
+     ],
+     [
+      "`LF will be replaced by CRLF the next time Git touches it`",
+      "core.autocrlf est activé dans Git, en général sous Windows. Un avertissement, pas une erreur"
+     ],
+     [
+      "Une ligne vide après chaque ligne",
+      "Un programme compte CR et LF comme deux retours à la ligne distincts"
+     ],
+     [
+      "Import CSV avec des caractères bizarres à la fin de la dernière colonne",
+      "Un fichier CRLF lu par un outil qui attend LF, donc \\r reste dans la dernière valeur"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Comment savoir quelles fins de ligne un fichier utilise",
+   "paragraphs": [
+    "Sur Mac ou Linux, la commande file vous le dit directement. Un fichier en LF n’a pas de mention particulière, les fichiers CRLF et CR sont signalés comme tels. cat -e affiche une fin de ligne CRLF sous la forme ^M$ à la fin de chaque ligne.",
+    "Sous Windows, le Bloc-notes indique le format dans la barre d’état en bas à droite : Windows (CRLF), Unix (LF) ou Macintosh (CR). VS Code affiche aussi CRLF ou LF dans sa barre d’état. Dans Notepad++, l’option d’affichage des symboles de fin de ligne (menu Affichage, View › Show Symbol › Show End of Line en anglais) montre les marques CR et LF. Dans un dépôt Git, git ls-files --eol liste les fins de ligne de chaque fichier."
+   ],
+   "code": "$ file notes.txt\nnotes.txt: Unicode text, UTF-8 text, with CRLF line terminators\n\n$ cat -e notes.txt\nHello^M$\nWorld^M$\n\n$ git ls-files --eol"
+  },
+  {
+   "h2": "Convertir CRLF en LF sur Mac et Linux",
+   "paragraphs": [
+    "Tout cela est fourni avec macOS, rien à installer. Nous avons testé ces commandes sur macOS. Attention à la différence avec sed : sur macOS, -i demande un argument vide (-i ''), sous Linux c’est juste -i. L’outil dos2unix fait le même travail et se trouve dans la plupart des distributions Linux ; sur Mac, vous pouvez l’installer avec Homebrew (brew install dos2unix)."
+   ],
+   "code": "# CRLF -> LF, nouveau fichier\ntr -d '\\r' < windows.txt > unix.txt\n\n# CRLF -> LF, sur place (macOS)\nsed -i '' $'s/\\r$//' notes.txt\n\n# CRLF -> LF, sur place (Linux)\nsed -i 's/\\r$//' notes.txt\n\n# CRLF -> LF, sur place (macOS et Linux)\nperl -pi -e 's/\\r\\n/\\n/g' notes.txt\n\n# LF -> CRLF, sur place\nperl -pi -e 's/\\n/\\r\\n/' notes.txt\n\n# ancien Mac CR -> LF\ntr '\\r' '\\n' < oldmac.txt > unix.txt\n\n# avec dos2unix (Linux, ou Homebrew sur Mac)\ndos2unix notes.txt\nunix2dos notes.txt"
+  },
+  {
+   "h2": "Convertir les fins de ligne sous Windows",
+   "paragraphs": [
+    "VS Code : cliquez sur CRLF ou LF dans la barre d’état en bas à droite, choisissez l’autre et enregistrez. Le réglage files.eol détermine ce qu’utilisent les nouveaux fichiers.",
+    "Notepad++ : menu Édition, conversion des fins de ligne (EOL Conversion), puis Unix (LF) ou Windows (CR LF), et enregistrez.",
+    "PowerShell : la commande ci-dessous convertit un fichier en LF. Dans Windows PowerShell 5.1, Set-Content écrit par défaut en ANSI, ce qui casse les accents et autres caractères spéciaux : l’exemple impose donc UTF-8 (5.1 ajoute alors un BOM). Dans PowerShell 7, UTF-8 sans BOM est de toute façon la valeur par défaut. Si des caractères spéciaux sont déjà abîmés, le [guide sur l’encodage](guide:fix-text-file-encoding) montre comment les réparer."
+   ],
+   "code": "# PowerShell : CRLF -> LF\n(Get-Content .\\notes.txt -Raw) -replace \"`r`n\", \"`n\" | Set-Content .\\notes.txt -NoNewline -Encoding utf8"
+  },
+  {
+   "h2": "Les fins de ligne dans Git",
+   "paragraphs": [
+    "Git peut convertir les fins de ligne quand les fichiers entrent dans le dépôt et en sortent. Le plus fiable est un fichier .gitattributes dans le dépôt, car il s’applique à tous ceux qui le clonent, quels que soient leurs réglages personnels. Avec text=auto, Git stocke les fichiers texte en LF et choisit le format de la copie de travail selon la plateforme ou selon eol. Les scripts shell doivent toujours être en LF, les fichiers batch Windows en CRLF.",
+    "Sans .gitattributes, c’est le réglage core.autocrlf de chacun qui décide : true sous Windows (LF dans le dépôt, CRLF dans la copie de travail), input sur Mac et Linux (CRLF converti en LF au commit, jamais dans l’autre sens). Après avoir ajouté un .gitattributes à un dépôt existant, git add --renormalize . corrige les fichiers commités avec les mauvaises fins de ligne."
+   ],
+   "code": "# .gitattributes\n* text=auto\n*.sh text eol=lf\n*.bat text eol=crlf\n*.cmd text eol=crlf\n*.png binary\n\n# corriger les fichiers déjà dans le dépôt\ngit add --renormalize .\ngit commit -m \"Normaliser les fins de ligne\""
+  },
+  {
+   "h2": "Quelle fin de ligne utiliser ?",
+   "list": [
+    "Code, scripts, fichiers de configuration, sites web : LF. C’est ce qu’attendent les serveurs Linux, Git et presque tous les outils.",
+    "Fichiers batch Windows (.bat, .cmd) : CRLF, certaines commandes se comportent mal avec LF.",
+    "Notes et listes en texte brut : peu importe. Le Bloc-notes actuel sous Windows, TextEdit sur Mac et les éditeurs sur iPhone affichent les deux.",
+    "Fichiers pour de très vieux programmes Windows ou certains appareils : CRLF, si la documentation du programme le demande.",
+    "CSV pour Excel : Excel lit les deux. L’encodage compte davantage que les fins de ligne."
+   ]
+  },
+  {
+   "h2": "Les fichiers texte sur iPhone et iPad",
+   "paragraphs": [
+    "L’iPhone et l’iPad utilisent LF comme le Mac, et on ne voit jamais les caractères de fin de ligne sur un écran tactile. Les fichiers CRLF venant d’un PC Windows s’ouvrent normalement dans la plupart des éditeurs. Texta, par exemple, ouvre les fichiers .txt, .csv, .log et autres fichiers texte directement depuis l’app Fichiers, iCloud Drive ou d’autres apps. Si un fichier venant d’un PC affiche des caractères bizarres à la place des accents, le problème vient de l’encodage, pas des fins de ligne : voir [corriger l’encodage d’un fichier texte](guide:fix-text-file-encoding). Pour transférer des fichiers .txt entre un PC et l’iPhone, lisez [un Bloc-notes pour iPhone](guide:notepad-for-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Quelle est la différence entre CRLF et LF ?",
+   "a": "CRLF, ce sont deux caractères, retour chariot et saut de ligne (\\r\\n) : c’est la convention de Windows. LF est un simple saut de ligne (\\n), utilisé par macOS, Linux, iOS et Android."
+  },
+  {
+   "q": "Windows utilise-t-il CRLF ou LF ?",
+   "a": "Windows utilise traditionnellement CRLF. Depuis la mise à jour d’octobre 2018 de Windows 10, le Bloc-notes lit et conserve aussi les fichiers LF, et la plupart des éditeurs Windows gèrent les deux."
+  },
+  {
+   "q": "Le Mac utilise-t-il CR ou LF ?",
+   "a": "macOS utilise LF, comme Linux. Seul l’ancien Mac OS jusqu’à la version 9, avant 2001, utilisait CR."
+  },
+  {
+   "q": "Comment convertir CRLF en LF ?",
+   "a": "Sur Mac et Linux : tr -d '\\r' < in.txt > out.txt, ou dos2unix fichier.txt s’il est installé. Sous Windows : cliquez sur CRLF dans la barre d’état de VS Code et choisissez LF, ou utilisez la conversion des fins de ligne du menu Édition de Notepad++."
+  },
+  {
+   "q": "Que signifie ^M en fin de ligne ?",
+   "a": "^M est la façon dont les terminaux et Vim affichent le caractère retour chariot. Le fichier a donc des fins de ligne Windows (CRLF). Supprimez-les avec dos2unix ou sed $'s/\\r$//'."
+  },
+  {
+   "q": "Comment corriger « /bin/bash^M: bad interpreter » ?",
+   "a": "Le script a été enregistré avec des fins de ligne CRLF. Convertissez-le en LF avec dos2unix script.sh ou sed -i 's/\\r$//' script.sh (sur macOS : sed -i '' $'s/\\r$//' script.sh), puis relancez-le."
+  },
+  {
+   "q": "Faut-il utiliser LF ou CRLF dans Git ?",
+   "a": "Stockez les fichiers en LF dans le dépôt et contrôlez-le avec un fichier .gitattributes contenant * text=auto. Marquez les scripts shell avec eol=lf et les fichiers batch Windows avec eol=crlf."
+  },
+  {
+   "q": "Comment voir si un fichier utilise CRLF ou LF ?",
+   "a": "Lancez file nom.txt sur Mac ou Linux. Sous Windows, regardez la barre d’état du Bloc-notes ou de VS Code, qui affiche CRLF ou LF."
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VPSの初期設定：Linuxサーバの最初の手順</title>
+<meta name="description" content="新しいVPSを安全な順番で初期設定。アップデート、sudoユーザー、SSH鍵、rootとパスワードログインの無効化、ufw、自動更新、タイムゾーン、スワップ。">
+<link rel="canonical" href="https://jlauapps.com/ja/guides/new-vps-setup/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/new-vps-setup/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/neuen-vps-einrichten/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/configurar-vps-nuevo/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/configurer-nouveau-vps/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/new-vps-setup/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/new-vps-setup/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="VPSの初期設定：Linuxサーバの最初の手順">
+<meta property="og:description" content="新しいVPSを安全な順番で初期設定。アップデート、sudoユーザー、SSH鍵、rootとパスワードログインの無効化、ufw、自動更新、タイムゾーン、スワップ。">
+<meta property="og:url" content="https://jlauapps.com/ja/guides/new-vps-setup/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-new-vps-setup.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "VPSの初期設定：新しいLinuxサーバで最初にやることを安全な順番で", "description": "新しいVPSを安全な順番で初期設定。アップデート、sudoユーザー、SSH鍵、rootとパスワードログインの無効化、ufw、自動更新、タイムゾーン、スワップ。", "inLanguage": "ja", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/ja/guides/new-vps-setup/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/ja/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/ja/"}, {"@type": "ListItem", "position": 2, "name": "ガイド", "item": "https://jlauapps.com/ja/guides/"}, {"@type": "ListItem", "position": 3, "name": "VPSの初期設定：新しいLinuxサーバで最初にやることを安全な順番で", "item": "https://jlauapps.com/ja/guides/new-vps-setup/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "新しいVPSで最初にやることは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "アップデートをインストールし（apt update && apt full-upgrade）、sudoを使えるユーザーを作り、そのユーザーにSSH鍵を登録してログインをテストします。rootログインとパスワードログインの無効化、ファイアウォールの有効化はそのあとです。"}}, {"@type": "Question", "name": "締め出されずに新しいLinuxサーバを守るには、どの順番で進めればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "sudoユーザーを作り、SSH鍵を登録し、rootのセッションを開いたまま2つ目のターミナルで鍵でのログインとsudoをテストします。そのあとrootログインとパスワードログインを無効にします。ファイアウォールは、ufw enable の前に ufw allow OpenSSH を実行してください。"}}, {"@type": "Question", "name": "SSHでのrootログインは無効にすべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。sudoを使える自分のユーザーで鍵ログインができるようになったら、PermitRootLogin no を設定しましょう。UbuntuとDebianのデフォルトはすでにprohibit-passwordで、rootのパスワードはブロックされますが、鍵を使えばrootでもログインできます。"}}, {"@type": "Question", "name": "PasswordAuthentication noにしたのに、パスワードでログインできるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "たいていは、/etc/ssh/sshd_config.d/ 内の50-cloud-init.confなどのファイルが先に PasswordAuthentication yes を設定していて、sshdが最初に見つけた値を使っているためです。設定は10-hardening.confのように先に並ぶファイルに書き、sudo sshd -T で確認してください。"}}, {"@type": "Question", "name": "ufwを有効にするとSSH接続が切れますか？", "acceptedAnswer": {"@type": "Answer", "text": "先にSSHを許可していれば切れません。ufw enable は既存のSSH接続が切れる可能性があると警告します。有効にする前に sudo ufw allow OpenSSH（または独自のポート）を実行し、sudo ufw status で確認してください。"}}, {"@type": "Question", "name": "新しいサーバにfail2banは必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "パスワードログインを無効にしていれば総当たり攻撃は成功しないので、fail2banは任意です。それでもログを小さく保ち、うるさいスキャナーをブロックしてくれます。鍵認証のみ、rootログインなし、自動更新のほうが重要です。"}}, {"@type": "Question", "name": "SSHのポートは変えるべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "ボットによるログの雑音は減りますが、本当の意味での安全性は上がりません。変える場合は、sshを再起動する前にufwと事業者のファイアウォールで新しいポートを許可し、テスト中は古いセッションを開いたままにしてください。"}}, {"@type": "Question", "name": "小さなVPSにはどれくらいのスワップが必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "RAMが1〜2 GBのサーバなら、1〜2 GBのスワップファイルから始めるのがよいでしょう。アップグレードやビルド中のクラッシュを防げます。既存のスワップは swapon --show で確認できます。"}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/ja/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/ja/#apps">アプリ</a>
+    <a href="/ja/guides/">ガイド</a>
+    <a class="nav-contact" href="/ja/#contact">お問い合わせ</a>
+    <details class="lang-menu"><summary aria-label="言語: 日本語"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">日本語</span></summary><ul><li><a href="/guides/new-vps-setup/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/neuen-vps-einrichten/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/configurar-vps-nuevo/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/configurer-nouveau-vps/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/new-vps-setup/" hreflang="ja" lang="ja" aria-current="true">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/ja/">JL Apps</a> › <a href="/ja/guides/">ガイド</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Serverlineのガイド</p>
+    <h1>VPSの初期設定：新しいLinuxサーバで最初にやることを安全な順番で</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">更新：2026年12月</time></p>
+    <div class="guide-intro"><p>新しいUbuntuやDebianのVPSでは、次の順番で作業します。アップデートをインストールし、sudoを使えるユーザーを作り、そのユーザーにSSH鍵を登録して2つ目のターミナルでログインをテストします。そのあとrootログインとパスワードログインを無効にし、ufwを有効にする前にファイアウォールでSSHを許可し、セキュリティ更新の自動化をオンにします。タイムゾーン、ホスト名、スワップは最後です。順番が大切です。鍵でのログインが動く前にパスワードログインを無効にしたり、SSHを許可する前にファイアウォールを有効にしたりすると、自分を締め出してしまいます。</p><p>以下の各ステップには、Ubuntu 22.04/24.04とDebian 12向けのコピーできるコマンド、うまくいったかの確認方法、Fedora/RHELとの違い（ある場合）を載せています。所要時間は20分ほどです。</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a><p>ターミナル、tmux、サーバウィジェット</p></div>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    </div>
+    <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">手順の一覧</a></li><li><a href="#s2">始める前に</a></li><li><a href="#s3">1. ログインしてアップデートをインストールする</a></li><li><a href="#2-sudo">2. sudo権限を持つユーザーを作る</a></li><li><a href="#3-ssh">3. 新しいユーザーにSSH鍵を登録する</a></li><li><a href="#s6">4. ほかを変える前に新しいログインをテストする</a></li><li><a href="#5-root">5. rootログインとパスワードログインを無効にする</a></li><li><a href="#6-ufw-ssh">6. ufwでファイアウォール：先にSSHを許可してから有効にする</a></li><li><a href="#s9">7. セキュリティ更新を自動化する</a></li><li><a href="#s10">8. タイムゾーン、ホスト名、時刻の同期</a></li><li><a href="#9-vps">9. 小さなVPSのスワップ</a></li><li><a href="#s12">任意の次のステップ</a></li><li><a href="#s13">締め出されたら：元に戻す方法</a></li><li><a href="#iphoneipadvps">iPhoneやiPadからVPSを設定する</a></li></ol></details>
+    <section id="s1"><h2>手順の一覧</h2><div class="table-wrap"><table><thead><tr><th>ステップ</th><th>主なコマンド</th><th>理由</th></tr></thead><tbody><tr><td>1. アップデート</td><td><code>apt update &amp;&amp; apt full-upgrade</code></td><td>新しいイメージはセキュリティ修正が数週間遅れていることが多い</td></tr><tr><td>2. sudoユーザー</td><td><code>adduser julia</code> + <code>usermod -aG sudo julia</code></td><td>rootを使わずに作業し、管理コマンドの記録を残す</td></tr><tr><td>3. SSH鍵</td><td><code>ssh-copy-id julia@IP</code></td><td>ステップ4の前に鍵でのログインが必要</td></tr><tr><td>4. テスト</td><td><code>ssh julia@IP</code> + <code>sudo whoami</code></td><td>rootのセッションが開いているうちに、新しいログインが動くことを確認</td></tr><tr><td>5. SSHを締める</td><td><code>PermitRootLogin no</code>、<code>PasswordAuthentication no</code></td><td>サーバへのパスワード総当たりを終わらせる</td></tr><tr><td>6. ファイアウォール</td><td><code>ufw allow OpenSSH</code>、次に<code>ufw enable</code></td><td>選んだポートだけに外から届く</td></tr><tr><td>7. 自動更新</td><td><code>dpkg-reconfigure -plow unattended-upgrades</code></td><td>セキュリティ修正が自動でインストールされる</td></tr><tr><td>8. 時刻と名前</td><td><code>timedatectl set-timezone</code>、<code>hostnamectl</code></td><td>ログとcronの時刻が読みやすくなる</td></tr><tr><td>9. スワップ</td><td><code>fallocate -l 2G /swapfile</code> ...</td><td>メモリが足りなくなっても小さなVPSが落ちない</td></tr></tbody></table></div></section><section id="s2"><h2>始める前に</h2><ul><li>サーバのIPアドレスと、事業者から渡された最初のログイン情報。たいていはパスワード付きのroot、またはアップロードしたSSH鍵でのrootです。イメージによっては（AWSなどでよくあります）、rootの代わりにsudoを使えるubuntuやadminといったユーザーが用意されています。その場合はステップ2を飛ばすか、そのユーザーを使ってください。</li><li>手元のパソコンのSSH鍵。持っていない場合は `ssh-keygen -t ed25519` で作れます。iPhoneやiPadの場合は、<a href="/ja/guides/ssh-key-iphone/">iPhoneでSSH鍵を作る</a>ガイドを参照してください。</li><li>事業者のWebコンソール（管理画面のVNCコンソールやシリアルコンソール）。SSHなしで使えるので、何かあったときに戻るための入り口になります。</li></ul></section><section id="s3"><h2>1. ログインしてアップデートをインストールする</h2><p>ログインしてパッケージリストを更新し、すべてのアップデートをインストールします。カーネルが更新されたら、まだ大事なものが動いていないうちにすぐ再起動しましょう。</p><pre><code>ssh root@203.0.113.10
+
+apt update &amp;&amp; apt full-upgrade -y
+
+# Ubuntu：このファイルがあれば再起動
+[ -f /var/run/reboot-required ] &amp;&amp; cat /var/run/reboot-required
+reboot
+
+# Fedora, RHEL, Rocky, Alma
+dnf upgrade -y</code></pre></section><section id="2-sudo"><h2>2. sudo権限を持つユーザーを作る</h2><p>普段は通常のユーザーで作業し、管理作業にはsudoを使います。adduserはパスワードを尋ねます。sudoで聞かれるパスワードなので、強いものを設定してください。例ではユーザー名をjuliaにしています。自分の名前に置き換えてください。</p><pre><code>adduser julia
+usermod -aG sudo julia        # Debian, Ubuntu
+
+# Fedora, RHEL：グループ名はwheel
+useradd -m julia &amp;&amp; passwd julia
+usermod -aG wheel julia</code></pre></section><section id="3-ssh"><h2>3. 新しいユーザーにSSH鍵を登録する</h2><p>手元のパソコンから `ssh-copy-id` を実行すると、公開鍵が新しいユーザーの ~/.ssh/authorized_keys に正しいアクセス権でコピーされます。juliaのパスワードを1回だけ聞かれます。</p><p>すでにrootが自分の鍵でログインしている場合は、代わりにサーバ上でrootのauthorized_keysを新しいユーザーにコピーしてもかまいません。`install` コマンドなら、フォルダとファイルを正しい所有者とアクセス権で一度に作れます。</p><pre><code># 手元のパソコンで
+ssh-copy-id -i ~/.ssh/id_ed25519.pub julia@203.0.113.10
+
+# またはサーバ上でrootとして：rootの鍵をjuliaにコピー
+install -d -m 700 -o julia -g julia /home/julia/.ssh
+install -m 600 -o julia -g julia /root/.ssh/authorized_keys /home/julia/.ssh/authorized_keys</code></pre></section><section id="s6"><h2>4. ほかを変える前に新しいログインをテストする</h2><p>重要：rootのセッションは開いたままにしてください。2つ目のターミナルを開き、新しいユーザーでログインします。鍵でのログインとsudoの両方が動いてから先に進みます。sshが鍵を使わずにパスワードを尋ねてくる場合は、先にそれを直しましょう。よくある原因は<a href="/ja/guides/ssh-permission-denied-publickey/">Permission denied (publickey)</a>のガイドにまとめています。</p><pre><code># 手元のパソコンの2つ目のターミナルで
+ssh julia@203.0.113.10
+sudo whoami                   # 出力が root であること</code></pre></section><section id="5-root"><h2>5. rootログインとパスワードログインを無効にする</h2><p>設定は /etc/ssh/sshd_config.d/ の下に専用のファイルを作って書きます。sshdは各設定で最初に見つけた値を使い、このフォルダのファイルはsshd_configの残りより先に、アルファベット順で読み込まれます。これはUbuntuで重要です。クラウドのイメージやインストーラーが `PasswordAuthentication yes` を含む50-cloud-init.confを作ることがあり、あとの行より優先されてしまいます。10-hardening.confという名前のファイルなら先に読まれます。</p><p>そのあと構文をチェックし、sshdが実際に使う設定を確認して、サービスを再起動します。再起動中も既存のSSHセッションは開いたままです。</p><pre><code>sudo nano /etc/ssh/sshd_config.d/10-hardening.conf
+
+# /etc/ssh/sshd_config.d/10-hardening.conf
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+
+# 構文と実際の値を確認
+sudo sshd -t
+sudo sshd -T | grep -Ei &#x27;permitrootlogin|passwordauthentication|kbdinteractive&#x27;
+
+sudo systemctl restart ssh    # FedoraとRHELではサービス名はsshd</code></pre><ul><li>新しいターミナルでもう一度テストします。`ssh julia@203.0.113.10` は引き続きログインできること。</li><li>`ssh -o PubkeyAuthentication=no julia@203.0.113.10` は Permission denied (publickey) で失敗すること。</li><li>`ssh root@203.0.113.10` は拒否されること。</li><li>鍵に加えて2要素認証も使いたい場合は、<a href="/ja/guides/ssh-two-factor-authentication/">SSHの2要素認証</a>を参照してください。</li></ul></section><a class="guide-feature" href="/ja/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-ja-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-ja-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Serverlineならもっと簡単</b><small>ターミナル、tmux、サーバウィジェット</small><em>詳しく見る →</em></span></a><section id="6-ufw-ssh"><h2>6. ufwでファイアウォール：先にSSHを許可してから有効にする</h2><p>重要：`ufw enable` の前に `ufw allow OpenSSH` を実行してください。ufwはデフォルトですべての受信接続をブロックするので、SSHのルールなしで有効にすると接続が切れます。SSHを別のポートで動かしている場合は、そのポートを許可します。</p><p>開けるのはサーバに必要なものだけにしましょう。たとえばWebサーバなら80と443です。ufwはUbuntuには最初から入っています。Debianでは先にインストールしてください。</p><pre><code>sudo apt install ufw           # Debian
+sudo ufw default deny incoming # もともとデフォルトだが明示的に設定
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH         # または: sudo ufw allow 22/tcp（独自ポートなら2222/tcp）
+sudo ufw allow 80,443/tcp      # Webサーバの場合のみ
+sudo ufw enable
+sudo ufw status verbose</code></pre><ul><li>多くの事業者は、管理画面にもクラウドのファイアウォールやセキュリティグループを用意しています。通信は両方で許可されている必要があります。SSHがつながらなくなったら、<a href="/ja/guides/ssh-connection-refused/">SSHのConnection refused</a>で説明しているように両方を確認してください。</li><li>Dockerは独自のファイアウォールルールを書き込みます。`-p` で公開したポートは、ufwで許可していなくても外から届きます。内部向けのサービスは127.0.0.1にバインドしましょう（例：`-p 127.0.0.1:5432:5432`）。</li><li>FedoraとRHELのファイアウォールはfirewalldです：`sudo firewall-cmd --permanent --add-service=ssh` と `sudo firewall-cmd --reload`。</li></ul></section><section id="s9"><h2>7. セキュリティ更新を自動化する</h2><p>unattended-upgradesは毎日セキュリティ更新をインストールします。Ubuntu Serverには最初から入っていて、Debianではインストールが必要です。dpkg-reconfigureのステップで毎日の実行がオンになります。カーネルの更新には再起動が必要です。ときどき自分で再起動するか、unattended-upgradesに夜間に再起動させましょう。</p><pre><code>sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades   # 「はい」と答える
+
+# 何もインストールせずにテスト
+sudo unattended-upgrade --dry-run --debug
+
+# 任意：夜間の自動再起動
+# /etc/apt/apt.conf.d/50unattended-upgrades に記述
+Unattended-Upgrade::Automatic-Reboot &quot;true&quot;;
+Unattended-Upgrade::Automatic-Reboot-Time &quot;04:00&quot;;</code></pre></section><section id="s10"><h2>8. タイムゾーン、ホスト名、時刻の同期</h2><p>サーバは最初UTCになっていることがよくあります。それで困らない場合も多いですが、cronジョブやログの時刻を日本時間に合わせたいなら、タイムゾーンを設定しましょう。時計が同期しているかも確認してください。時計がずれていると、TLS証明書や2要素認証のコードが使えなくなります。</p><pre><code>timedatectl                                   # 確認: System clock synchronized: yes
+sudo timedatectl set-timezone Asia/Tokyo
+timedatectl list-timezones | grep -i asia     # 自分のタイムゾーンを探す
+
+sudo hostnamectl set-hostname web1
+# そのあと /etc/hosts の127.0.1.1の行に名前を追加</code></pre></section><section id="9-vps"><h2>9. 小さなVPSのスワップ</h2><p>安いVPSの多くは、スワップなしで提供されています。RAMが1〜2 GBだと、パッケージのアップグレードやビルドでOOMキラー（out-of-memory killer）が動くことがあります。1〜2 GBのスワップファイルは、手軽な安全策です。まず、すでにスワップがあるか確認しましょう。</p><pre><code>swapon --show &amp;&amp; free -h      # swaponの出力が空ならスワップなし
+
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo &#x27;/swapfile none swap sw 0 0&#x27; | sudo tee -a /etc/fstab</code></pre><ul><li>swaponがファイルに穴（holes）があると報告した場合は（一部のファイルシステム）、fallocateの代わりに `sudo dd if=/dev/zero of=/swapfile bs=1M count=2048` で作成してください。</li></ul></section><section id="s12"><h2>任意の次のステップ</h2><ul><li>fail2ban、AllowUsersなどのセキュリティ強化設定と、手間をかけなくてよいもの：<a href="/ja/guides/secure-ssh-server/">SSHサーバを安全にする</a>。</li><li>手元のパソコンの ~/.ssh/config に項目を追加して、`ssh web1` だけで接続できるようにする：<a href="/ja/guides/ssh-config-file/">SSHのconfigファイル</a>。</li><li>CPU、RAM、ディスク、サービスの監視：<a href="/ja/guides/monitor-linux-server-iphone/">iPhoneでLinuxサーバを監視する</a>。</li><li>アップグレードなどの長い作業をtmuxで実行し、接続が切れても中断しないようにする：<a href="/ja/guides/run-command-after-logout/">ログアウト後もコマンドを実行し続ける</a>。</li></ul></section><section id="s13"><h2>締め出されたら：元に戻す方法</h2><p>事業者のWebコンソールからログインします。ローカルの画面と同じように動き、SSHもファイアウォールも通りません。そこで直前の変更を元に戻します。ファイアウォールが原因なら `sudo ufw disable`、そうでなければ /etc/ssh/sshd_config.d/ のファイルを移動してsshを再起動します。コンソールではユーザーのパスワードでログインするので、パスワードは安全な場所に保管しておきましょう。多くの事業者は、ディスクをマウントしてファイルを直せるレスキューモードも用意しています。</p></section><section id="iphoneipadvps"><h2>iPhoneやiPadからVPSを設定する</h2><p>nano用のEsc、Ctrl、矢印キーがあるSSHアプリなら、すべてのステップをスマートフォンからでも実行できます。アプリで鍵を作り、ステップ3でその公開鍵を登録し、ステップ5の前にアプリからログインをテストしましょう。</p><p>iPhone、iPad、Mac向けの<a class="app-mention" href="/ja/serverline/">Serverline</a>: SSHクライアント&amp;SFTPは、Ed25519鍵を生成でき、デバイスの外に決して出ないSecure Enclaveに保管することもできます。~/.ssh/configの読み込みにも対応しています。tmuxで実行した長いアップグレードは、iOSが接続を切っても動き続け、Serverline Proならロック画面にライブアクティビティとして表示され、終了すると終了コード付きの通知が届きます。設定が終わったら、ホーム画面のウィジェットで新しいサーバのCPU、メモリ、ディスクを確認できます。</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">この作業に使えるアプリ</p>
+        <h2><a href="/ja/serverline/">Serverline: SSHクライアント&amp;SFTP</a></h2>
+        <p>サーバをポケットに。本物のターミナル、接続が切れても続くtmux、SFTPエディタ、CPU・RAM・ディスクのウィジェット、そしてダウン時のアラート。</p>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="text-link" href="/ja/serverline/">詳しく見る →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>よくある質問</h2><div class="faq-list"><details><summary>新しいVPSで最初にやることは何ですか？</summary><p>アップデートをインストールし（apt update &amp;&amp; apt full-upgrade）、sudoを使えるユーザーを作り、そのユーザーにSSH鍵を登録してログインをテストします。rootログインとパスワードログインの無効化、ファイアウォールの有効化はそのあとです。</p></details><details><summary>締め出されずに新しいLinuxサーバを守るには、どの順番で進めればいいですか？</summary><p>sudoユーザーを作り、SSH鍵を登録し、rootのセッションを開いたまま2つ目のターミナルで鍵でのログインとsudoをテストします。そのあとrootログインとパスワードログインを無効にします。ファイアウォールは、ufw enable の前に ufw allow OpenSSH を実行してください。</p></details><details><summary>SSHでのrootログインは無効にすべきですか？</summary><p>はい。sudoを使える自分のユーザーで鍵ログインができるようになったら、PermitRootLogin no を設定しましょう。UbuntuとDebianのデフォルトはすでにprohibit-passwordで、rootのパスワードはブロックされますが、鍵を使えばrootでもログインできます。</p></details><details><summary>PasswordAuthentication noにしたのに、パスワードでログインできるのはなぜですか？</summary><p>たいていは、/etc/ssh/sshd_config.d/ 内の50-cloud-init.confなどのファイルが先に PasswordAuthentication yes を設定していて、sshdが最初に見つけた値を使っているためです。設定は10-hardening.confのように先に並ぶファイルに書き、sudo sshd -T で確認してください。</p></details><details><summary>ufwを有効にするとSSH接続が切れますか？</summary><p>先にSSHを許可していれば切れません。ufw enable は既存のSSH接続が切れる可能性があると警告します。有効にする前に sudo ufw allow OpenSSH（または独自のポート）を実行し、sudo ufw status で確認してください。</p></details><details><summary>新しいサーバにfail2banは必要ですか？</summary><p>パスワードログインを無効にしていれば総当たり攻撃は成功しないので、fail2banは任意です。それでもログを小さく保ち、うるさいスキャナーをブロックしてくれます。鍵認証のみ、rootログインなし、自動更新のほうが重要です。</p></details><details><summary>SSHのポートは変えるべきですか？</summary><p>ボットによるログの雑音は減りますが、本当の意味での安全性は上がりません。変える場合は、sshを再起動する前にufwと事業者のファイアウォールで新しいポートを許可し、テスト中は古いセッションを開いたままにしてください。</p></details><details><summary>小さなVPSにはどれくらいのスワップが必要ですか？</summary><p>RAMが1〜2 GBのサーバなら、1〜2 GBのスワップファイルから始めるのがよいでしょう。アップグレードやビルド中のクラッシュを防げます。既存のスワップは swapon --show で確認できます。</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · 更新：2026年12月</p><p>Julian Lauはドイツ・ボン在住の個人開発者です。このサイトのアプリを開発し、ガイドもすべて自分で書いています。</p><a class="text-link" href="/ja/#apps">すべてのアプリ →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/ja/serverline/">Serverline</a>
+    <p>ターミナル、tmux、サーバウィジェット</p>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <span class="fine">App Storeで無料</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>その他のガイド</h2><div class="guide-grid"><a class="guide-card" href="/ja/guides/secure-ssh-server/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHサーバを安全にする方法：セキュリティ強化チェックリスト</h3>
+  <p>SSHサーバのセキュリティ強化チェックリスト。鍵認証のみ、rootログイン禁止、AllowUsers、ufw、fail2ban、自動更新を安全な順番で設定します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-key-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする</h3>
+  <p>iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/run-command-after-logout/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>SSHが切断されてもコマンドを実行し続ける方法</h3>
+  <p>SSHからログアウトしてもコマンドを動かし続ける方法。tmux、screen、nohup、disown、systemd-runを比較し、Linuxサーバ用のコマンドを紹介します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a><a class="guide-card" href="/ja/guides/ssh-on-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>iPhoneやiPadからSSHで接続する方法</h3>
+  <p>iPhoneやiPadからSSH接続する方法。SSHクライアントを選び、ホスト・ユーザー・ポートを入力、ホスト鍵を確認し、鍵でログインしてtmuxでセッションを維持します。</p>
+  <span class="more-link">ガイドを読む →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>App Storeで無料</small></span><em>入手</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>文章とプログラミング</h3><ul><li><a href="/ja/code-editor/">コードエディタ</a></li><li><a href="/ja/python-editor/">Pylet</a></li><li><a href="/ja/dbeditor/">DB Editor</a></li><li><a href="/ja/serverline/">Serverline</a></li><li><a href="/ja/latex-editor/">Texlet</a></li><li><a href="/ja/markdown-editor/">Markdown Editor</a></li><li><a href="/ja/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>遊ぶ・学ぶ</h3><ul><li><a href="https://yarnspace.app/ja/">YarnSpace</a></li><li><a href="/ja/cardfox/">Cardfox</a></li><li><a href="/ja/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>お金とビジネス</h3><ul><li><a href="/ja/adnumbers/">AdNumbers</a></li><li><a href="/ja/connect-insights/">Connect Insights</a></li><li><a href="/ja/ranktutor/">RankTutor</a></li><li><a href="/ja/netora/">Netora</a></li><li><a href="/ja/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>健康とフィットネス</h3><ul><li><a href="/ja/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>毎日の計算ツール</h3><ul><li><a href="/ja/finance-tracker/">Finance Tracker</a></li><li><a href="/ja/gas-cost-calculator/">Gas Cost Calculator &amp; Fuel Log</a></li><li><a href="/ja/mwst-rechner/">VAT Calculator</a></li><li><a href="/ja/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/ja/guides/">ガイド</a></li><li><a href="/ja/#contact">お問い合わせ</a></li><li><a href="/imprint/">運営者情報</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="言語"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

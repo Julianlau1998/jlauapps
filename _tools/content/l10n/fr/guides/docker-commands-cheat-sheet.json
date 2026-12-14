@@ -1,0 +1,447 @@
+{
+ "source": "docker-commands-cheat-sheet",
+ "app": "serverline",
+ "slug": "aide-memoire-commandes-docker",
+ "title": "Aide-mémoire des commandes Docker (et Docker Compose)",
+ "description": "Aide-mémoire Docker : ps, logs -f, exec, stats, run, images et Docker Compose up -d, down, pull et logs. Des tableaux à copier, et un nettoyage sans risque.",
+ "h1": "Aide-mémoire Docker : conteneurs, images et Compose",
+ "intro": "Les commandes Docker du quotidien sur un serveur sont docker ps (ce qui tourne), docker logs -f nom (suivre les logs), docker exec -it nom sh (un shell dans le conteneur), docker stats (CPU et mémoire) et docker restart nom. Si vos conteneurs sont définis dans un compose.yaml, lancez docker compose up -d pour les démarrer, docker compose pull puis docker compose up -d pour les mettre à jour, et docker compose down pour les arrêter et les supprimer.\n\nCet aide-mémoire liste ces commandes et toutes celles dont vous aurez vraiment besoin, regroupées par conteneurs, logs, images, Docker Compose et nettoyage, dans des tableaux à copier. Il se termine par les commandes prune qui suppriment des données, et la façon de les utiliser sans perdre un volume dont vous aviez besoin.",
+ "sections": [
+  {
+   "h2": "Les commandes Docker à connaître d’abord",
+   "paragraphs": [
+    "La plupart du temps sur un serveur, vous regardez ce qui tourne, lisez des logs, ouvrez un shell dans un conteneur et mettez à jour une stack Compose. Ces sept lignes couvrent tout cela. Remplacez web par le nom de votre conteneur, que docker ps affiche dans la colonne NAMES. Les premiers caractères de l’ID du conteneur fonctionnent aussi."
+   ],
+   "code": "docker ps                         # conteneurs en cours d’exécution\ndocker ps -a                      # tous les conteneurs, y compris arrêtés\ndocker logs -f --tail 100 web     # suivre les 100 dernières lignes de log du conteneur web\ndocker exec -it web sh            # ouvrir un shell dans le conteneur\ndocker stats --no-stream          # CPU et mémoire par conteneur, une fois\ndocker compose up -d              # démarrer la stack du dossier contenant compose.yaml\ndocker compose pull && docker compose up -d   # mettre à jour les images et recréer les conteneurs modifiés"
+  },
+  {
+   "h2": "Commandes de conteneurs : lister, démarrer, arrêter, supprimer",
+   "table": {
+    "head": [
+     "Commande",
+     "Ce qu’elle fait"
+    ],
+    "rows": [
+     [
+      "`docker ps`",
+      "Lister les conteneurs en cours d’exécution"
+     ],
+     [
+      "`docker ps -a`",
+      "Lister tous les conteneurs, y compris arrêtés et terminés"
+     ],
+     [
+      "`docker ps --format '{{.Names}}\\t{{.Status}}'`",
+      "Seulement le nom et l’état, tient sur un écran de téléphone"
+     ],
+     [
+      "`docker start web`",
+      "Démarrer un conteneur arrêté"
+     ],
+     [
+      "`docker stop web`",
+      "L’arrêter (SIGTERM, puis SIGKILL au bout de 10 secondes)"
+     ],
+     [
+      "`docker restart web`",
+      "Arrêter et redémarrer"
+     ],
+     [
+      "`docker kill web`",
+      "Arrêter immédiatement (SIGKILL)"
+     ],
+     [
+      "`docker rm web`",
+      "Supprimer un conteneur arrêté (`-f` arrête aussi un conteneur en marche)"
+     ],
+     [
+      "`docker rename ancien nouveau`",
+      "Renommer un conteneur"
+     ],
+     [
+      "`docker inspect web`",
+      "Configuration complète en JSON : montages, réseau, variables, politique de redémarrage"
+     ],
+     [
+      "`docker port web`",
+      "Afficher les ports publiés"
+     ],
+     [
+      "`docker top web`",
+      "Processus qui tournent dans le conteneur"
+     ],
+     [
+      "`docker cp web:/etc/nginx/nginx.conf .`",
+      "Copier un fichier hors d’un conteneur (fonctionne aussi dans l’autre sens)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Logs, shell et consommation de ressources",
+   "paragraphs": [
+    "docker logs affiche ce que le processus principal écrit sur stdout et stderr. Sans option, il imprime le log entier, qui peut être énorme : ajoutez --tail. docker exec lance une commande dans un conteneur déjà en marche : -it vous donne un terminal interactif. Beaucoup de petites images n’ont pas bash, essayez donc sh si bash est introuvable."
+   ],
+   "table": {
+    "head": [
+     "Commande",
+     "Ce qu’elle fait"
+    ],
+    "rows": [
+     [
+      "`docker logs web`",
+      "Afficher le log complet"
+     ],
+     [
+      "`docker logs -f --tail 100 web`",
+      "Les 100 dernières lignes, puis suivre la nouvelle sortie (Ctrl-C pour arrêter)"
+     ],
+     [
+      "`docker logs --since 1h web`",
+      "Seulement la dernière heure (aussi `30m` ou un horodatage)"
+     ],
+     [
+      "`docker logs -t web`",
+      "Avec horodatage"
+     ],
+     [
+      "`docker logs web 2>&1 | grep -i error`",
+      "Chercher dans le log (les logs vont sur stdout et stderr)"
+     ],
+     [
+      "`docker exec -it web sh`",
+      "Shell interactif dans le conteneur (`bash` s’il est installé)"
+     ],
+     [
+      "`docker exec -u root -it web sh`",
+      "Shell en root, pour les images qui tournent sous un autre utilisateur"
+     ],
+     [
+      "`docker exec web cat /etc/os-release`",
+      "Lancer une seule commande sans shell"
+     ],
+     [
+      "`docker stats`",
+      "CPU, mémoire, réseau et E/S disque par conteneur, en direct"
+     ],
+     [
+      "`docker stats --no-stream`",
+      "Un instantané plutôt qu’une vue en direct"
+     ],
+     [
+      "`docker system df`",
+      "Espace disque utilisé par les images, conteneurs, volumes et le cache de build"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "docker run : les options vraiment utiles",
+   "paragraphs": [
+    "docker run crée et démarre un nouveau conteneur à partir d’une image. Sur un serveur, vous le voulez presque toujours en arrière-plan, avec un nom, une politique de redémarrage, des ports publiés et un volume pour les données qui doivent survivre à une mise à jour. Exemple avec nginx :"
+   ],
+   "code": "docker run -d \\\n  --name web \\\n  --restart unless-stopped \\\n  -p 8080:80 \\\n  -v /srv/web:/usr/share/nginx/html:ro \\\n  -e TZ=Europe/Paris \\\n  nginx:stable",
+   "table": {
+    "head": [
+     "Option",
+     "Signification"
+    ],
+    "rows": [
+     [
+      "`-d`",
+      "Tourner en arrière-plan (detached)"
+     ],
+     [
+      "`--name web`",
+      "Un nom fixe au lieu d’un nom aléatoire"
+     ],
+     [
+      "`--restart unless-stopped`",
+      "Redémarrer après un plantage ou un reboot, sauf si vous l’avez arrêté vous-même (`always`, `on-failure`, `no`)"
+     ],
+     [
+      "`-p 8080:80`",
+      "Port 8080 de l’hôte vers le port 80 du conteneur. `-p 127.0.0.1:8080:80` n’écoute qu’en local"
+     ],
+     [
+      "`-v /srv/web:/data`",
+      "Monter un dossier de l’hôte (bind mount). Ajoutez `:ro` pour la lecture seule"
+     ],
+     [
+      "`-v webdata:/data`",
+      "Utiliser un volume nommé géré par Docker"
+     ],
+     [
+      "`-e CLE=valeur`",
+      "Définir une variable d’environnement (`--env-file .env` pour plusieurs)"
+     ],
+     [
+      "`--rm`",
+      "Supprimer le conteneur à sa sortie, pour les commandes ponctuelles"
+     ],
+     [
+      "`-it`",
+      "Terminal interactif, par exemple `docker run --rm -it alpine sh`"
+     ],
+     [
+      "`--network monreseau`",
+      "Rejoindre un réseau défini par l’utilisateur pour que les conteneurs se joignent par leur nom"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Commandes d’images",
+   "table": {
+    "head": [
+     "Commande",
+     "Ce qu’elle fait"
+    ],
+    "rows": [
+     [
+      "`docker images`",
+      "Lister les images locales (comme `docker image ls`)"
+     ],
+     [
+      "`docker pull nginx:stable`",
+      "Télécharger ou mettre à jour une image"
+     ],
+     [
+      "`docker build -t monapp:1.0 .`",
+      "Construire une image à partir du Dockerfile du dossier courant"
+     ],
+     [
+      "`docker tag monapp:1.0 registry.example.com/monapp:1.0`",
+      "Donner un autre nom à une image, par exemple pour la pousser"
+     ],
+     [
+      "`docker push registry.example.com/monapp:1.0`",
+      "Envoyer vers un registre (après `docker login`)"
+     ],
+     [
+      "`docker rmi nginx:stable`",
+      "Supprimer une image (échoue tant qu’un conteneur l’utilise)"
+     ],
+     [
+      "`docker image prune`",
+      "Supprimer les images orphelines, celles affichées `<none>`"
+     ],
+     [
+      "`docker history monapp:1.0`",
+      "Les couches d’une image et leur taille"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Commandes Docker Compose",
+   "paragraphs": [
+    "Docker Compose démarre plusieurs conteneurs à partir d’un seul fichier, en général compose.yaml (les anciens projets utilisent docker-compose.yml, les deux fonctionnent). Lancez les commandes dans le dossier qui contient le fichier, ou indiquez-le avec -f. Les installations actuelles de Docker fournissent Compose V2 sous la forme docker compose, avec une espace. L’ancien docker-compose autonome avec un trait d’union est Compose V1, qui ne reçoit plus de mises à jour depuis 2023 : si seul celui-ci fonctionne sur votre serveur, installez le paquet docker-compose-plugin.",
+    "Ajoutez un nom de service à la fin pour n’agir que sur ce service, par exemple docker compose logs -f app ou docker compose restart db."
+   ],
+   "table": {
+    "head": [
+     "Commande",
+     "Ce qu’elle fait"
+    ],
+    "rows": [
+     [
+      "`docker compose up -d`",
+      "Créer et démarrer tous les services en arrière-plan"
+     ],
+     [
+      "`docker compose up -d --build`",
+      "Reconstruire d’abord les images depuis leur Dockerfile"
+     ],
+     [
+      "`docker compose up -d --force-recreate`",
+      "Recréer les conteneurs même si rien n’a changé"
+     ],
+     [
+      "`docker compose down`",
+      "Arrêter et supprimer les conteneurs et le réseau par défaut (les volumes restent)"
+     ],
+     [
+      "`docker compose down -v`",
+      "Supprimer aussi les volumes nommés du fichier. Cela efface des données"
+     ],
+     [
+      "`docker compose ps`",
+      "État des services de ce projet"
+     ],
+     [
+      "`docker compose logs -f --tail 100`",
+      "Suivre les logs de tous les services, ou ajouter un nom de service"
+     ],
+     [
+      "`docker compose pull`",
+      "Télécharger les images plus récentes de tous les services"
+     ],
+     [
+      "`docker compose restart app`",
+      "Redémarrer un service (n’applique pas les changements de compose.yaml)"
+     ],
+     [
+      "`docker compose stop` ou `start`",
+      "Arrêter ou démarrer sans supprimer les conteneurs"
+     ],
+     [
+      "`docker compose exec app sh`",
+      "Shell dans le conteneur d’un service en marche"
+     ],
+     [
+      "`docker compose run --rm app npm test`",
+      "Commande ponctuelle dans un nouveau conteneur de ce service"
+     ],
+     [
+      "`docker compose config`",
+      "Afficher la configuration finale avec les variables remplacées, et repérer les erreurs YAML"
+     ],
+     [
+      "`docker compose -f /srv/app/compose.yaml ps`",
+      "Utiliser un fichier situé dans un autre dossier"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Comment mettre à jour une stack Docker Compose ?",
+   "paragraphs": [
+    "Téléchargez les nouvelles images, puis relancez up -d. Compose compare les conteneurs en marche avec le fichier et les images, et ne recrée que ce qui a changé. Les conteneurs perdent tout ce qui n’est pas dans un volume ou un bind mount : c’est pour cela que les données ont leur place dans des volumes.",
+    "Important : docker compose restart ne prend en compte ni les changements de compose.yaml ni une nouvelle image. Après avoir modifié le fichier ou fait un pull, utilisez docker compose up -d."
+   ],
+   "code": "cd /srv/monapp                # dossier contenant compose.yaml\ndocker compose pull           # télécharger les images plus récentes\ndocker compose up -d          # recréer seulement les conteneurs dont l’image ou la config a changé\ndocker compose ps             # vérifier que tout est Up (healthy)\ndocker compose logs -f --tail 50\ndocker image prune            # supprimer les anciennes images, désormais orphelines"
+  },
+  {
+   "h2": "Libérer de l’espace disque : les commandes prune et ce qu’elles suppriment",
+   "paragraphs": [
+    "Docker garde les anciennes images, les conteneurs arrêtés et le cache de build jusqu’à ce que vous les supprimiez. Vérifiez d’abord avec docker system df, puis supprimez la plus petite catégorie qui règle le problème. Chaque commande prune demande confirmation, sauf si vous ajoutez -f.",
+    "Important : attention aux volumes. docker system prune ne touche pas aux volumes sans --volumes, et docker compose down -v supprime les volumes de ce projet. Depuis Docker 23, docker volume prune ne supprime par défaut que les volumes anonymes, et docker volume prune -a supprime aussi les volumes nommés inutilisés : le volume de base de données d’une stack actuellement arrêtée compte comme inutilisé. Faites une sauvegarde avant de le lancer."
+   ],
+   "code": "docker system df              # qui occupe combien d’espace\ndocker container prune        # conteneurs arrêtés\ndocker image prune            # images orphelines (<none>)\ndocker image prune -a         # toutes les images qu’aucun conteneur n’utilise\ndocker builder prune          # cache de build\ndocker system prune           # conteneurs arrêtés, réseaux inutilisés, images orphelines, cache de build",
+   "table": {
+    "head": [
+     "Commande",
+     "Supprime",
+     "Risque"
+    ],
+    "rows": [
+     [
+      "`docker image prune`",
+      "Les images sans tag (`<none>`)",
+      "Faible"
+     ],
+     [
+      "`docker image prune -a`",
+      "Toutes les images qu’aucun conteneur n’utilise",
+      "Faible, elles sont retéléchargées au besoin"
+     ],
+     [
+      "`docker container prune`",
+      "Tous les conteneurs arrêtés",
+      "Moyen, un conteneur arrêté que vous vouliez garder disparaît"
+     ],
+     [
+      "`docker system prune`",
+      "Conteneurs arrêtés, réseaux inutilisés, images orphelines, cache de build",
+      "Moyen"
+     ],
+     [
+      "`docker system prune -a --volumes`",
+      "Tout cela, toutes les images inutilisées et les volumes anonymes inutilisés",
+      "Élevé"
+     ],
+     [
+      "`docker volume prune -a`",
+      "Tous les volumes rattachés à aucun conteneur, nommés compris",
+      "Élevé, peut supprimer des bases de données"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Erreurs Docker courantes",
+   "paragraphs": [
+    "La plus fréquente sur un serveur neuf est permission denied sur /var/run/docker.sock : votre utilisateur n’a pas le droit de parler au démon Docker. Utilisez sudo, ou ajoutez votre utilisateur au groupe docker :"
+   ],
+   "code": "sudo usermod -aG docker $USER   # vous ajouter au groupe docker\n# déconnectez-vous et reconnectez-vous (ou relancez la session SSH), puis :\ndocker ps",
+   "table": {
+    "head": [
+     "Message",
+     "Signification et solution"
+    ],
+    "rows": [
+     [
+      "`permission denied while trying to connect to the Docker daemon socket`",
+      "Utilisez `sudo` ou rejoignez le groupe `docker` comme ci-dessus. Les membres de ce groupe ont de fait les droits root"
+     ],
+     [
+      "`Cannot connect to the Docker daemon. Is the docker daemon running?`",
+      "Démarrez-le avec `sudo systemctl start docker`, vérifiez avec `systemctl status docker`"
+     ],
+     [
+      "`Bind for 0.0.0.0:80 failed: port is already allocated`",
+      "Un autre conteneur ou service utilise le port. Trouvez-le avec `docker ps` ou `sudo ss -tlnp`"
+     ],
+     [
+      "`Conflict. The container name \"/web\" is already in use`",
+      "Un conteneur de ce nom existe, peut-être arrêté. `docker rm web` ou choisissez un autre nom"
+     ],
+     [
+      "`exec: \"bash\": executable file not found`",
+      "L’image n’a pas bash. Utilisez `sh`"
+     ],
+     [
+      "`docker: 'compose' is not a docker command`",
+      "Compose V2 manque. Installez `docker-compose-plugin`"
+     ],
+     [
+      "`no space left on device`",
+      "Vérifiez `docker system df` et `df -h`, puis faites le ménage comme ci-dessus"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Docker sur un serveur depuis votre iPhone",
+   "paragraphs": [
+    "Toutes ces commandes fonctionnent en SSH depuis un téléphone, et les formes courtes aident sur un petit écran : docker ps --format avec seulement le nom et l’état, docker stats --no-stream au lieu de la vue en direct, et --tail sur chaque commande logs. Lancez les longs builds ou pulls dans tmux pour qu’une connexion coupée ne les arrête pas (voir l’[aide-mémoire tmux](guide:tmux-cheat-sheet)). Pour un rapide bilan de santé de tout le serveur, voyez [surveiller un serveur Linux depuis l’iPhone](guide:monitor-linux-server-iphone). Les conteneurs qui tournent comme service systemd sont traités dans l’[aide-mémoire systemctl](guide:systemctl-cheat-sheet).",
+    "Serverline est un client SSH pour iPhone, iPad et Mac avec une barre de touches pour Ctrl, Esc et Tab : Ctrl-C pour arrêter docker logs -f fonctionne donc sans clavier physique. Avec Serverline Pro, l’app surveille aussi les conteneurs Docker et les services systemd et vous alerte quand l’un d’eux s’arrête."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Quelles sont les commandes Docker les plus importantes ?",
+   "a": "docker ps pour lister les conteneurs en marche, docker logs -f nom pour suivre les logs, docker exec -it nom sh pour obtenir un shell, docker stats pour le CPU et la mémoire, docker restart nom, docker pull image pour mettre à jour une image et docker images pour lister les images. Pour les stacks Compose : docker compose up -d, docker compose down, docker compose pull et docker compose logs -f."
+  },
+  {
+   "q": "Quelle différence entre docker compose et docker-compose ?",
+   "a": "docker compose (avec une espace) est Compose V2, un plugin de la CLI Docker et la version actuelle. docker-compose (avec un trait d’union) est l’ancien Compose V1 autonome, qui ne reçoit plus de mises à jour depuis 2023. Les commandes et les fichiers compose sont les mêmes, vous pouvez donc en général remplacer simplement le trait d’union par une espace."
+  },
+  {
+   "q": "Comment voir les logs d’un conteneur Docker ?",
+   "a": "docker logs nom les affiche, docker logs -f --tail 100 nom montre les 100 dernières lignes et continue de suivre, et docker logs --since 1h nom limite la sortie à la dernière heure. Pour une stack Compose, utilisez docker compose logs -f nomduservice."
+  },
+  {
+   "q": "Comment ouvrir un shell dans un conteneur en marche ?",
+   "a": "docker exec -it nom sh, ou bash à la place de sh si l’image l’a. Dans un projet Compose, utilisez docker compose exec service sh. Ajoutez -u root si le conteneur tourne sous un utilisateur sans privilèges et qu’il vous faut root."
+  },
+  {
+   "q": "Quelle différence entre docker compose down et stop ?",
+   "a": "stop arrête seulement les conteneurs, qui peuvent redémarrer avec docker compose start. down arrête et supprime les conteneurs et le réseau du projet. Les volumes survivent aux deux, sauf avec docker compose down -v."
+  },
+  {
+   "q": "docker system prune supprime-t-il les volumes ?",
+   "a": "Non, pas sans --volumes. Avec --volumes, il supprime aussi les volumes anonymes inutilisés. docker volume prune -a, depuis Docker 23, supprime aussi les volumes nommés inutilisés, ce qui peut inclure des données de base de données : faites d’abord une sauvegarde."
+  },
+  {
+   "q": "Comment mettre à jour un conteneur démarré avec docker compose ?",
+   "a": "Lancez docker compose pull, puis docker compose up -d dans le dossier du fichier compose. Compose ne recrée que les conteneurs dont l’image ou la configuration a changé. Supprimez ensuite les anciennes images avec docker image prune."
+  },
+  {
+   "q": "Pourquoi ai-je permission denied sur /var/run/docker.sock ?",
+   "a": "Votre utilisateur n’a pas le droit d’utiliser le démon Docker. Lancez la commande avec sudo, ou ajoutez l’utilisateur avec sudo usermod -aG docker $USER et reconnectez-vous. Les membres du groupe docker ont de fait un accès root à l’hôte."
+  }
+ ]
+}

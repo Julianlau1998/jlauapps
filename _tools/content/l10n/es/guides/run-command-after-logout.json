@@ -1,0 +1,181 @@
+{
+ "source": "run-command-after-logout",
+ "app": "serverline",
+ "slug": "mantener-proceso-tras-desconexion-ssh",
+ "title": "Mantener un proceso tras cerrar SSH: 5 formas",
+ "description": "Mantén un comando en marcha después de cerrar la sesión SSH: tmux, screen, nohup, disown y systemd-run comparados, con comandos para copiar en servidores Linux.",
+ "h1": "Cómo mantener un comando en marcha cuando se corta SSH",
+ "intro": "Arranca el comando dentro de tmux (`tmux new -s tarea`, ejecuta el comando y pulsa Ctrl-b y luego d) y seguirá ejecutándose en el servidor aunque se cierre tu conexión SSH. Más tarde te vuelves a conectar y ejecutas `tmux attach -t tarea` para ver la salida en directo. Si solo necesitas que se ejecute y escriba un log, `nohup ./script.sh > script.log 2>&1 &` también sirve, y para un comando que ya está en marcha, pulsa Ctrl-Z y escribe `bg` y `disown -h %1`.\n\nEsta guía compara todas las formas habituales (tmux, screen, nohup, disown y systemd-run), explica por qué los comandos mueren cuando se cae SSH y cubre los casos en los que incluso tmux acaba cerrado.",
+ "sections": [
+  {
+   "h2": "¿Qué método usar?",
+   "paragraphs": [
+    "Para la mayoría, la respuesta es tmux: puedes volver al comando, ver su salida y escribir en él. Los demás métodos son para scripts que solo necesitan un archivo de log, para rescatar una tarea que ya arrancaste o para tareas que debe supervisar systemd."
+   ],
+   "table": {
+    "head": [
+     "Método",
+     "Ver la salida en directo después",
+     "Para un comando ya en marcha",
+     "Sobrevive a un reinicio",
+     "Ideal para"
+    ],
+    "rows": [
+     [
+      "`tmux`",
+      "Sí, `tmux attach`",
+      "No",
+      "No",
+      "Trabajo interactivo largo: actualizaciones, compilaciones, migraciones"
+     ],
+     [
+      "`screen`",
+      "Sí, `screen -r`",
+      "No",
+      "No",
+      "Lo mismo que tmux, en servidores donde está screen"
+     ],
+     [
+      "`nohup cmd &`",
+      "No, lee el archivo de log",
+      "No",
+      "No",
+      "Scripts puntuales que escriben un log"
+     ],
+     [
+      "Ctrl-Z, `bg`, `disown -h`",
+      "No",
+      "Sí",
+      "No",
+      "Rescatar una tarea que olvidaste arrancar en tmux"
+     ],
+     [
+      "`systemd-run`",
+      "Con `journalctl -u`",
+      "No",
+      "No",
+      "Tareas con logs limpios, estado y código de salida"
+     ],
+     [
+      "Servicio de systemd o cron con `@reboot`",
+      "Con los logs",
+      "No",
+      "Sí",
+      "Cosas que tienen que estar siempre en marcha"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Por qué se para un comando cuando se corta SSH?",
+   "paragraphs": [
+    "Cuando la conexión se cierra, la parte del terminal que está en el servidor desaparece y la shell recibe SIGHUP (hang up, «colgar»). Un bash interactivo envía entonces SIGHUP a todas sus tareas, en marcha o paradas, y la acción por defecto de SIGHUP es terminar el proceso. Un programa que sobrevive a la señal puede fallar más tarde cuando intenta escribir en un terminal que ya no existe.",
+    "Así que hay dos salidas: ejecutar el comando en un terminal que no pertenezca a tu sesión SSH (tmux, screen), o desvincularlo por completo del terminal, ignorar SIGHUP y mandar su salida a un archivo (nohup, disown, systemd-run).",
+    "Nota: escribir `exit` no se comporta igual que una conexión caída. Por defecto, bash no envía SIGHUP a las tareas en segundo plano al salir normalmente (la opción huponexit está desactivada), así que una tarea arrancada con `&` a veces sobrevive a `exit` pero no a una caída del wifi. No te fíes de eso."
+   ]
+  },
+  {
+   "h2": "tmux: la forma fiable",
+   "paragraphs": [
+    "tmux mantiene en el servidor una sesión de terminal que sigue viva sin ti. Abre una sesión con nombre, ejecuta tu comando, desconéctate con Ctrl-b y luego d, y cierra la sesión. El comando sigue en marcha aunque la conexión se caiga sin aviso, porque el terminal es de tmux, no de tu sesión SSH.",
+    "Añade `; echo \"código de salida: $?\"` tras el comando y, cuando vuelvas, verás de un vistazo si ha ido bien. Todos los atajos están en nuestra [chuleta de tmux](guide:tmux-cheat-sheet)."
+   ],
+   "code": "sudo apt install tmux          # Debian, Ubuntu (dnf install tmux en Fedora/RHEL)\n\ntmux new -s upgrade            # nueva sesión llamada upgrade\nsudo apt full-upgrade; echo \"código de salida: $?\"\n# pulsa Ctrl-b y luego d para desconectarte, y cierra la sesión\n\n# más tarde, tras volver a conectarte:\ntmux ls                        # listar sesiones\ntmux attach -t upgrade         # volver a la salida en directo\n\n# arrancar un script directamente en una sesión desconectada\ntmux new -d -s backup './backup.sh > backup.log 2>&1'"
+  },
+  {
+   "h2": "screen: la alternativa clásica",
+   "paragraphs": [
+    "GNU screen hace lo mismo y sigue viniendo instalado en algunos sistemas. La tecla de prefijo es Ctrl-a en lugar de Ctrl-b."
+   ],
+   "code": "screen -S backup               # nueva sesión llamada backup\n./backup.sh\n# pulsa Ctrl-a y luego d para desconectarte\n\nscreen -ls                     # listar sesiones\nscreen -r backup               # volver a conectarte\nscreen -dmS backup ./backup.sh # arrancar directamente desconectada"
+  },
+  {
+   "h2": "nohup y &: ejecutar un comando en segundo plano con log",
+   "paragraphs": [
+    "`nohup` arranca un comando que ignora SIGHUP, y `&` lo manda a segundo plano para que recuperes el prompt. Si no rediriges tú la salida, nohup la escribe en nohup.out en el directorio actual (o en ~/nohup.out si no se puede escribir ahí) y muestra el mensaje `nohup: ignoring input and appending output to 'nohup.out'`. Ese mensaje es normal, no un error.",
+    "Redirige la salida a un archivo de log con nombre, apunta el ID del proceso y ya puedes cerrar la sesión. Más tarde no podrás volver a conectarte al proceso, pero sí seguir el log y comprobar si sigue en marcha."
+   ],
+   "code": "nohup ./backup.sh > backup.log 2>&1 &\necho $!                        # ID del proceso de la tarea\n\ntail -f backup.log             # seguir la salida (Ctrl-C para tail, no la tarea)\npgrep -af backup.sh            # ¿sigue en marcha?\nkill <PID>                     # pararla",
+   "list": [
+    "`nohup` sin `&` bloquea tu terminal hasta que termina el comando. Usa los dos.",
+    "`2>&1` manda los errores al mismo log. Sin eso te pierdes las líneas más importantes.",
+    "Un comando que espera entrada del teclado no funcionará con nohup, porque su entrada está redirigida. Usa tmux para todo lo interactivo."
+   ]
+  },
+  {
+   "h2": "¿Ya lo has arrancado? Ctrl-Z, bg y disown",
+   "paragraphs": [
+    "Arrancaste un comando largo en una sesión SSH normal y solo entonces te acordaste de tmux. Páusalo con Ctrl-Z, haz que siga en segundo plano con `bg` y dile a bash que no le envíe SIGHUP con `disown -h`. Después ya puedes cerrar la sesión.",
+    "La pega: la tarea sigue escribiendo en tu terminal. Cuando el terminal desaparece, un programa que escribe mucha salida puede fallar con un error de E/S. Funciona bien con comandos silenciosos, como un `cp` grande, `rsync -q` o una importación de base de datos, y peor con los que hablan mucho."
+   ],
+   "code": "# el comando se está ejecutando en primer plano\n# pulsa Ctrl-Z para pausarlo\nbg                             # continuar en segundo plano\njobs                           # muestra [1]+ Running ...\ndisown -h %1                   # no enviar SIGHUP a la tarea 1\n# ahora ya puedes cerrar la sesión",
+   "list": [
+    "`disown -h %1` mantiene la tarea en la lista de tareas pero la protege de SIGHUP. `disown %1` a secas la quita de la lista por completo, así que `jobs` y `fg` ya no la ven.",
+    "Para meter al final en tmux un proceso en marcha, la herramienta reptyr puede moverlo a un terminal nuevo (`sudo apt install reptyr` y luego `reptyr <PID>` dentro de tmux). En Ubuntu puede que necesites sudo para ello, porque el kernel restringe por defecto engancharse a otros procesos."
+   ]
+  },
+  {
+   "h2": "systemd-run: tareas en segundo plano con logs y códigos de salida",
+   "paragraphs": [
+    "En cualquier servidor con systemd puedes arrancar un comando como servicio temporal. Se ejecuta completamente fuera de tu sesión, su salida va al journal y `systemctl status` muestra si sigue en marcha y con qué código de salida terminó.",
+    "Sin root, usa `--user`. El gestor de servicios de tu usuario normalmente se detiene cuando termina tu última sesión, así que activa una vez el lingering con `loginctl enable-linger`; si no, la tarea se para al cerrar sesión. Tienes más sobre unidades y el journal en la [chuleta de systemctl](guide:systemctl-cheat-sheet)."
+   ],
+   "code": "# como servicio del sistema (root)\nsudo systemd-run --unit=backup /usr/local/bin/backup.sh\nsystemctl status backup\njournalctl -u backup -f\n\n# como tu propio usuario\nloginctl enable-linger\nsystemd-run --user --unit=build make -C ~/proyecto\njournalctl --user -u build -f"
+  },
+  {
+   "h2": "Cuando incluso tmux muere al cerrar sesión",
+   "paragraphs": [
+    "systemd-logind tiene un ajuste KillUserProcesses en /etc/systemd/logind.conf. Cuando está en yes, cerrar sesión termina todos los procesos de tu sesión, tmux y screen incluidos. Debian y Ubuntu vienen con `no`, pero algunas distribuciones e imágenes reforzadas lo activan.",
+    "Si tus sesiones de tmux desaparecen al cerrar sesión, revisa el ajuste. O un administrador lo vuelve a poner en `no`, o arrancas tmux fuera del ámbito de tu sesión como unidad de usuario, con el lingering activado para que el gestor de servicios de tu usuario siga en marcha."
+   ],
+   "code": "grep -i KillUserProcesses /etc/systemd/logind.conf /etc/systemd/logind.conf.d/*.conf 2>/dev/null\n\nloginctl enable-linger\nsystemd-run --scope --user tmux new -s main"
+  },
+  {
+   "h2": "Comandos que deben ejecutarse siempre o tras un reinicio",
+   "paragraphs": [
+    "Ninguno de los métodos anteriores sobrevive a un reinicio. Para un servicio que debe estar siempre en marcha, escribe una unidad de systemd con `Restart=on-failure` y actívala con `systemctl enable --now`. Para un script que debe ejecutarse con un horario o una vez al arrancar, usa cron, por ejemplo una línea `@reboot`. Nuestros [ejemplos de crontab](guide:crontab-examples) muestran las dos cosas."
+   ]
+  },
+  {
+   "h2": "Mantener comandos en marcha cuando usas SSH desde un iPhone",
+   "paragraphs": [
+    "En el móvil el problema es mayor que en un portátil: iOS pausa las apps en segundo plano, así que cambiar de app o bloquear la pantalla corta la conexión SSH en pocos instantes. Todo lo que sea largo va en tmux. Si tu conexión se cae a menudo también por otros motivos, mira [SSH broken pipe y timeouts](guide:ssh-broken-pipe).",
+    "Serverline: Cliente SSH y SFTP para iPhone, iPad y Mac se reconecta automáticamente después de que iOS corte la conexión. Con Serverline Pro retoma tu sesión de tmux por sí solo, y los comandos largos que se ejecutan en tmux, como despliegues o copias de seguridad, muestran su duración y su última salida como Actividad en directo en la pantalla bloqueada. Cuando el comando termina, recibes una notificación con su código de salida."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo mantengo un proceso en marcha tras una desconexión SSH?",
+   "a": "Ejecútalo dentro de tmux o screen: abre tmux new -s tarea, ejecuta el comando, desconéctate con Ctrl-b d y cierra la sesión. Vuelve más tarde con tmux attach -t tarea. Como alternativa, arráncalo con nohup cmd > log 2>&1 & si solo necesitas un archivo de log."
+  },
+  {
+   "q": "¿Cómo ejecuto un comando en segundo plano en Linux?",
+   "a": "Añade & al comando, por ejemplo ./script.sh &. Así recuperas el prompt, pero la tarea sigue terminando cuando se corta la conexión SSH. Para que siga tras cerrar sesión, combínalo con nohup (nohup ./script.sh > script.log 2>&1 &) o usa tmux."
+  },
+  {
+   "q": "¿Qué significa «nohup: ignoring input and appending output to 'nohup.out'»?",
+   "a": "Es un mensaje informativo, no un error. nohup te dice que la salida del comando va al archivo nohup.out del directorio actual porque no la has redirigido. Usa nohup cmd > milog.log 2>&1 & para elegir el archivo y que no aparezca el mensaje."
+  },
+  {
+   "q": "¿tmux es mejor que nohup?",
+   "a": "Para trabajo interactivo o largo, sí: con tmux puedes volver a conectarte, ver la salida en directo y escribir en el programa. nohup es más sencillo para un script que solo tiene que llegar al final y escribir un log, pero no puedes volver a él."
+  },
+  {
+   "q": "¿Cómo mantengo en marcha un comando que ya he arrancado?",
+   "a": "Pulsa Ctrl-Z para pausarlo, escribe bg para que siga en segundo plano y luego disown -h %1 para que la shell no le envíe SIGHUP al cerrar sesión. Funciona mejor con comandos que escriben poca salida, porque el terminal en el que escriben desaparece."
+  },
+  {
+   "q": "¿Cómo compruebo si mi tarea con nohup sigue en marcha?",
+   "a": "Usa pgrep -af con parte del nombre del comando, o ps -p con el ID de proceso que mostró echo $! justo después de arrancarla. tail -f sobre el archivo de log muestra su progreso."
+  },
+  {
+   "q": "¿Una sesión de tmux sobrevive a un reinicio del servidor?",
+   "a": "No. Las sesiones de tmux viven en memoria y terminan cuando el servidor se reinicia. Para lo que deba volver a ejecutarse tras un reinicio, usa un servicio de systemd o una tarea cron con @reboot."
+  },
+  {
+   "q": "¿Por qué desaparece mi sesión de tmux al cerrar sesión?",
+   "a": "Lo más probable es que systemd-logind esté configurado con KillUserProcesses=yes, que termina todos los procesos de una sesión al salir. Ponlo en no, o arranca tmux con loginctl enable-linger y systemd-run --scope --user tmux new -s main."
+  }
+ ]
+}

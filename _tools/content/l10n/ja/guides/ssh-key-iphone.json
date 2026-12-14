@@ -1,0 +1,272 @@
+{
+ "source": "ssh-key-iphone",
+ "app": "serverline",
+ "slug": "ssh-key-iphone",
+ "title": "iPhoneでSSH鍵を作成してサーバーに登録",
+ "description": "iPhoneやiPadでSSH鍵（Ed25519またはSecure Enclave）を作成し、正しい権限でauthorized_keysに追加して、パスワードログインを無効にする方法。",
+ "h1": "iPhoneとiPadでSSH鍵を作り、サーバーに登録してパスワードを無効にする",
+ "intro": "iPhoneでSSH鍵を使うには、SSHアプリの中で鍵ペアを生成し（迷ったらEd25519）、公開鍵をコピーしてサーバーの~/.ssh/authorized_keysに追記します。~/.sshの権限は700、ファイルは600にします。一度鍵でログインして動作を確かめたら、/etc/ssh/sshd_configでPasswordAuthentication noを設定し、誰もパスワードでログインできないようにします。\n\n秘密鍵がiPhoneから出ることはありません。サーバーに送るのは公開鍵だけで、これは人に見られても問題ありません。このガイドでは、選ぶべき鍵の種類、Secure Enclave鍵とは何かとその制約、公開鍵をサーバーに置く3つの方法、正確な権限、締め出されずにパスワードログインを無効にする方法、そしてMacやLinuxで同じことをするssh-keygenコマンドを説明します。",
+ "sections": [
+  {
+   "h2": "1分でわかるSSH鍵の仕組み",
+   "paragraphs": [
+    "SSH鍵はペアになっています。デバイスに残る秘密鍵と、接続したいすべてのサーバーに置く公開鍵です。接続すると、サーバーがチャレンジを送り、デバイスがそれに秘密鍵で署名し、サーバーはログイン先アカウントの~/.ssh/authorized_keysにある公開鍵で署名を検証します。秘密鍵そのものが送られることはありません。",
+    "だから鍵はパスワードより優れています。推測されるものも、フィッシングで盗まれるものもありません。あるデバイスから鍵が漏れても、ほかを変えずにサーバーから1行削除するだけで無効にできます。"
+   ],
+   "table": {
+    "head": [
+     "要素",
+     "保存場所",
+     "共有してよい？"
+    ],
+    "rows": [
+     [
+      "秘密鍵",
+      "iPhoneのキーチェーンまたはSecure Enclave",
+      "絶対にだめ"
+     ],
+     [
+      "公開鍵（`ssh-ed25519 AAAA... comment`）",
+      "サーバーの`~/.ssh/authorized_keys`",
+      "はい、秘密ではありません"
+     ],
+     [
+      "ホスト鍵のフィンガープリント",
+      "アプリの既知のホスト一覧",
+      "あなたではなくサーバーの確認に使う"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneで作るべき鍵の種類は？",
+   "paragraphs": [
+    "特別な理由がなければEd25519を選びましょう。何年も前からOpenSSHで推奨されている標準で、鍵が短く、署名が速く、既知の弱点もありません。OpenSSH 6.5以降のサーバーならどれでも受け付け、現在使われているほぼすべてのLinuxディストリビューション、macOS、Raspberry Pi OSが該当します。"
+   ],
+   "table": {
+    "head": [
+     "種類",
+     "公開鍵の先頭",
+     "使う場面"
+    ],
+    "rows": [
+     [
+      "Ed25519",
+      "`ssh-ed25519`",
+      "現在のどのサーバーでも標準の選択"
+     ],
+     [
+      "ECDSA P-256",
+      "`ecdsa-sha2-nistp256`",
+      "Secure Enclave鍵を使いたい場合、またはポリシーでNIST曲線が求められる場合"
+     ],
+     [
+      "RSA 4096",
+      "`ssh-rsa`（rsa-sha2-256/512で署名）",
+      "ほかに対応していないとても古いサーバーや機器"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Secure Enclave鍵とは？その制約",
+   "paragraphs": [
+    "Secure Enclaveは、iPhoneとiPadに入っている独立したセキュリティチップです。その中で作られた鍵はデータに署名できますが、秘密鍵そのものは決して読み出せません。アプリにも、iOSにも、バックアップにアクセスできる攻撃者にも無理です。SSHにおいて、スマートフォンが提供できるもっとも強力な保護です。",
+    "ただし実際のトレードオフもあるので、頼る前に知っておきましょう。"
+   ],
+   "list": [
+    "ECDSA P-256のみ：Secure EnclaveはNIST P-256曲線にしか対応していないため、鍵はecdsa-sha2-nistp256になります。Ed25519やRSAの鍵はSecure Enclaveに置けません。",
+    "1台のデバイスに固定：鍵は書き出しも、バックアップも、同期もできません。新しいiPhone、リセット、紛失のときは新しい鍵が必要です。",
+    "デバイスごとに1つの鍵：iPhone、iPad、MacでSSHを使うなら、それぞれに専用のSecure Enclave鍵を作り、それぞれの公開鍵をauthorized_keysに入れます。",
+    "別の入り口も残しておく：サーバーにはもう1つの鍵（たとえばパソコンの鍵）も登録しておけば、スマートフォンをなくしても締め出されません。"
+   ]
+  },
+  {
+   "h2": "ステップ1：SSHアプリで鍵を生成する",
+   "paragraphs": [
+    "iOS向けのちゃんとしたSSHアプリには、どれも鍵の管理機能があります。手順はほとんど同じです。鍵のセクションを開いて新しい鍵を作り、Ed25519（またはSecure Enclave）を選び、iphone-juliaのような名前を付け、通常の鍵なら必要に応じてパスフレーズを設定します。アプリは秘密鍵をiOSのキーチェーンに保存し、コピーできる1行の公開鍵を表示します。",
+    "Serverlineでは、Ed25519、ECDSA、RSA鍵を生成または読み込むか、Secure Enclave鍵を作成できます。鍵はキーチェーンに保存され、Face IDで保護することもできます。鍵の機能は無料版にも含まれています。",
+    "ヒント：鍵のコメント（公開鍵の行の最後の部分）にデバイス名を入れておきましょう。あとでauthorized_keysを見たとき、デバイスをなくした場合にどの行を削除すればいいかがすぐわかります。"
+   ]
+  },
+  {
+   "h2": "ステップ2：公開鍵をサーバーにコピーする",
+   "paragraphs": [
+    "公開鍵は、ログインするユーザーのホームフォルダにある~/.ssh/authorized_keysに1行として入っている必要があります。次の3つの方法から、状況に合うものを選んでください。"
+   ]
+  },
+  {
+   "h2": "方法A：今のパスワードログインで貼り付ける",
+   "paragraphs": [
+    "まだパスワードでログインできるなら、iPhoneから接続して次のコマンドを実行し、引用符の間に公開鍵を貼り付けます。必要ならフォルダを作り、既存の鍵を上書きせずに追記し、SSHが求める権限を設定します。"
+   ],
+   "code": "mkdir -p ~/.ssh && chmod 700 ~/.ssh\necho 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... iphone-julia' >> ~/.ssh/authorized_keys\nchmod 600 ~/.ssh/authorized_keys"
+  },
+  {
+   "h2": "方法B：パソコンからssh-copy-id",
+   "paragraphs": [
+    "すでにログインできるMacやLinuxマシンがあるなら、公開鍵をそこに送り（AirDrop、メモ、自分宛てのメールなど）、ファイルとして保存します。ssh-copy-idはmacOSとほとんどのLinuxディストリビューションに入っています。ログインし、必要なら~/.sshを作り、鍵を追記し、権限を一度に整えてくれます。"
+   ],
+   "code": "# コピーした行を iphone.pub として保存してから：\nssh-copy-id -f -i iphone.pub julia@203.0.113.10\n\n# Windowsにはssh-copy-idがないので、PowerShellで：\ntype iphone.pub | ssh julia@203.0.113.10 \"mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys\"",
+   "list": [
+    "-iで公開鍵のファイルを指定します。ssh-copy-idは通常、隣に対応する秘密鍵があるかを確認しますが、-fでその確認を省きます。秘密鍵はiPhoneに残っているので、ここでは-fが必要です。",
+    "ssh-copy-idは、ログインしたいユーザーとして実行するか、接続先の前にそのユーザー名を付けてください。"
+   ]
+  },
+  {
+   "h2": "方法C：事業者のコントロールパネルやcloud-init",
+   "paragraphs": [
+    "ほとんどのVPS事業者（ConoHa VPS、さくらのVPS、AWS、DigitalOceanなど）では、サーバー作成時に公開鍵を貼り付けられます。鍵は最初の起動前に、rootまたは標準ユーザーのauthorized_keysに置かれます。Raspberry Piでは、Raspberry Pi Imagerで同じことができます。[iPhoneからRaspberry PiにSSH](guide:raspberry-pi-ssh-iphone)をご覧ください。"
+   ]
+  },
+  {
+   "h2": "~/.sshとauthorized_keysの正しい権限",
+   "paragraphs": [
+    "OpenSSHは、ファイルの権限が緩すぎると鍵を拒否します（StrictModes設定、標準で有効）。追加したばかりの鍵が無視され、サーバーがまだパスワードを求めてくる、いちばん多い原因です。"
+   ],
+   "table": {
+    "head": [
+     "パス",
+     "権限",
+     "コマンド"
+    ],
+    "rows": [
+     [
+      "ホームフォルダ（`~`）",
+      "グループやその他のユーザーが書き込めないこと",
+      "`chmod go-w ~`"
+     ],
+     [
+      "`~/.ssh`",
+      "700（drwx------）",
+      "`chmod 700 ~/.ssh`"
+     ],
+     [
+      "`~/.ssh/authorized_keys`",
+      "600（-rw-------）",
+      "`chmod 600 ~/.ssh/authorized_keys`"
+     ],
+     [
+      "両方の所有者",
+      "ログインするユーザー",
+      "`chown -R julia:julia ~/.ssh`"
+     ]
+    ]
+   },
+   "list": [
+    "sudoでファイルを作った場合、所有者がrootになっていることがあります。chownの行で直しましょう。",
+    "Fedora、RHELなどSELinuxが有効なシステムでは、ラベルが間違っていても鍵がブロックされます。restorecon -R ~/.sshでリセットできます。",
+    "鍵は1つにつき1行です。コピー＆ペーストで2行に分かれた鍵は使えません。"
+   ]
+  },
+  {
+   "h2": "ステップ3：鍵でのログインを試す",
+   "paragraphs": [
+    "鍵を選んだ状態でiPhoneから接続します。サーバーのパスワードを聞かれずにシェルが表示されれば、鍵は機能しています。パスワードを求められたり、Permission denied (publickey)と表示されたりする場合は、鍵が受け付けられていません。上の権限と、[Permission denied (publickey)の解決方法](guide:ssh-permission-denied-publickey)のガイドを確認してください。",
+    "接続を試している間、サーバーで理由をリアルタイムに確認できます。"
+   ],
+   "code": "# Debian、Ubuntu、Raspberry Pi OS\nsudo journalctl -u ssh -f\n# Fedora、RHEL、Arch\nsudo journalctl -u sshd -f"
+  },
+  {
+   "h2": "ステップ4：パスワードログインを無効にする",
+   "paragraphs": [
+    "鍵でのログインができたら、パスワードを無効にします。これでポート22にパスワードを試してくるボットには、推測するものがなくなります。",
+    "重要：作業中は今のSSHセッションを開いたままにし、別の新しい接続でテストしてください。何か問題があっても、開いているセッションで変更を元に戻せます。"
+   ],
+   "code": "sudo nano /etc/ssh/sshd_config\n\n# 次の行を設定（先頭に # があれば削除）：\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\nPermitRootLogin prohibit-password\n\n# 上書き設定を確認し、構文をテストしてから再起動\ngrep -ri passwordauthentication /etc/ssh/sshd_config.d/\nsudo sshd -t\nsudo systemctl restart ssh      # Fedora/RHEL/Arch: sshd\n\n# 有効な値を確認\nsudo sshd -T | grep -i passwordauthentication",
+   "list": [
+    "/etc/ssh/sshd_config.d/内のファイルが先に読み込まれ、各設定は最初の値が優先されます。Ubuntuのクラウドイメージでは、50-cloud-init.confにPasswordAuthentication yesが入っていることが多く、あなたの変更を黙って上書きします。そのファイルも編集しましょう。",
+    "KbdInteractiveAuthentication noで、もう一つのパスワード経路も閉じます。OpenSSH 8.7より前はChallengeResponseAuthenticationという名前で、古い名前も引き続き使えます。2要素認証コード（keyboard-interactive）でログインしている場合は有効のままにしてください。",
+    "sshd -tは設定が正しければ何も表示しません。何も表示されないときだけ再起動しましょう。"
+   ]
+  },
+  {
+   "h2": "MacやLinuxのssh-keygenで同じことをする",
+   "paragraphs": [
+    "iPhoneのアプリがしていることをコマンドラインと比べたい場合や、予備の入り口としてパソコンで2つ目の鍵を作りたい場合は、次のOpenSSHコマンドを使います。"
+   ],
+   "code": "# コメント付きの新しいEd25519鍵\nssh-keygen -t ed25519 -C \"laptop-julia\"\n\n# ECDSA P-256（Secure Enclaveと同じ曲線）\nssh-keygen -t ecdsa -b 256 -C \"laptop-julia\"\n\n# RSAは古いシステム用のみ\nssh-keygen -t rsa -b 4096 -C \"laptop-julia\"\n\n# 鍵のフィンガープリントを表示\nssh-keygen -lf ~/.ssh/id_ed25519.pub\n\n# 秘密鍵から公開鍵を作り直す\nssh-keygen -y -f ~/.ssh/id_ed25519\n\n# パスフレーズを追加・変更\nssh-keygen -p -f ~/.ssh/id_ed25519",
+   "table": {
+    "head": [
+     "オプション",
+     "意味"
+    ],
+    "rows": [
+     [
+      "`-t`",
+      "鍵の種類：`ed25519`、`ecdsa`、`rsa`"
+     ],
+     [
+      "`-b`",
+      "ビット数：ECDSAは256/384/521、RSAは3072か4096、Ed25519では無視"
+     ],
+     [
+      "`-C`",
+      "公開鍵の行の最後に付くコメント"
+     ],
+     [
+      "`-f`",
+      "鍵のファイル名"
+     ],
+     [
+      "`-l`",
+      "フィンガープリントを表示"
+     ],
+     [
+      "`-y`",
+      "秘密鍵から公開鍵を出力"
+     ],
+     [
+      "`-p`",
+      "パスフレーズを変更"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "既存の鍵を読み込む方法も",
+   "paragraphs": [
+    "パソコンの鍵をiPhoneに移すこともできます。多くのiOS向けSSHアプリは、クリップボードや「ファイル」アプリからOpenSSH形式（-----BEGIN OPENSSH PRIVATE KEY-----）の秘密鍵を読み込み、パスフレーズがあれば入力を求めます。これでも使えますが、デバイスごとに別の鍵を使うほうがすっきりします。1台だけ無効にしても、ほかに影響しないからです。Secure Enclave鍵は読み込むことができず、必ずデバイス上で作成されます。",
+    "鍵が使えるようになったら、パソコンの[~/.ssh/configファイル](guide:ssh-config-file)とアプリのホスト一覧で、ユーザー名やポートの入力を省けます。そのほかの設定は[iPhoneでSSHのメインガイド](guide:ssh-on-iphone)で説明しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iOSでSSH鍵を生成するには？",
+   "a": "SSHアプリの鍵管理機能を使います。新しい鍵を作り、Ed25519（またはSecure Enclave鍵）を選び、名前を付けて公開鍵をコピーします。iOS自体にはssh-keygenがなく、アプリが鍵を生成して秘密鍵をキーチェーンに保存します。"
+  },
+  {
+   "q": "iPhoneでいちばんおすすめのSSH鍵の種類は？",
+   "a": "通常の鍵ならEd25519です。秘密鍵を絶対に取り出せないようにしたいならSecure Enclave鍵（ECDSA P-256）を選びましょう。ただしバックアップやほかのデバイスへの移動はできません。"
+  },
+  {
+   "q": "Secure Enclave鍵をEd25519にできますか？",
+   "a": "いいえ。Secure EnclaveはNIST P-256曲線にしか対応していないため、Secure EnclaveのSSH鍵は常にecdsa-sha2-nistp256です。現在のOpenSSHサーバーならどれでも受け付けます。"
+  },
+  {
+   "q": "SSH鍵をサーバーに追加するには？",
+   "a": "ログインするユーザーの~/.ssh/authorized_keysに公開鍵を1行として追記し、chmod 700 ~/.sshとchmod 600 ~/.ssh/authorized_keysを実行します。パソコンからなら、ssh-copy-id -i key.pub user@hostがすべてやってくれます。"
+  },
+  {
+   "q": "鍵を追加したのにサーバーがまだパスワードを求めるのはなぜ？",
+   "a": "多くの場合、権限が緩すぎる、ファイルの所有者がroot、鍵が改行入りで貼り付けられた、別のユーザーのホームフォルダに追加した、のいずれかです。サーバーのログ（journalctl -u ssh）に正確な理由が表示されます。"
+  },
+  {
+   "q": "公開鍵をメールやチャットで送っても安全ですか？",
+   "a": "はい。公開鍵ではログインできず、秘密鍵を割り出すこともできません。秘密鍵、つまりBEGIN OPENSSH PRIVATE KEYで始まるブロックは絶対に送らないでください。"
+  },
+  {
+   "q": "iPhoneをなくしたらどうなりますか？",
+   "a": "別のデバイスや事業者のコンソールを使って、すべてのサーバーのauthorized_keysからその鍵の行を削除します。だからこそ、各サーバーに別のデバイスの鍵をもう1つ登録しておくと安心です。"
+  },
+  {
+   "q": "iPhoneの鍵にパスフレーズを設定すべき？",
+   "a": "パソコンなら設定しましょう。iPhoneでは鍵はすでにデバイスのパスコードで守られたキーチェーンにあり、多くのアプリはさらにFace IDを要求できます。パスフレーズは2つ目の保護になりますが、使うたびに入力が必要です。"
+  },
+  {
+   "q": "sshd_configを変えたらSSHの再起動が必要？",
+   "a": "はい。sudo sshd -tでテストしてから、sudo systemctl restart ssh（Fedora、RHEL、Archではsshd）を実行します。既存のセッションは開いたままなので、間違いがあっても直せます。"
+  }
+ ]
+}

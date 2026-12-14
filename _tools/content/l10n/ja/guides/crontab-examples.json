@@ -1,0 +1,414 @@
+{
+ "source": "crontab-examples",
+ "app": "serverline",
+ "slug": "crontab-examples",
+ "title": "crontabの書き方と例：5分ごと・毎日・@reboot",
+ "description": "cronの書式をコピーできるcrontab例で解説。5分ごと、毎時、毎日、平日、@reboot、ログ出力、PATHの落とし穴、systemdタイマーまで。",
+ "h1": "crontabの書き方と設定例：cronの書式をわかりやすく解説",
+ "intro": "cronジョブを5分ごとに実行するには、crontab -eでcrontabを開き、*/5 * * * * に続けてコマンドを書きます。例：*/5 * * * * /home/anna/bin/check.sh。crontabの各行は、5つの時刻フィールド（分、時、日、月、曜日）とコマンドでできています。*は「すべて」、*/5は「5ごと」を意味し、cronはサーバのタイムゾーンで1分に1回リストを確認します。\n\nこのページでは、書式を1つの表にまとめ、すぐにコピーできるcrontabの例、@rebootや@dailyなどの特殊文字列、出力をログに残す方法、そしてシェルでは動くのにcronでは動かない理由を説明します。最後に、現代的な代替手段としてsystemdタイマーを紹介します。",
+ "sections": [
+  {
+   "h2": "cronの書式：5つのフィールド",
+   "paragraphs": [
+    "ユーザーのcrontabの1行は、スペースで区切った5つの時刻フィールドと、その後のコマンドです。現在の「分」がすべてのフィールドに一致したときにジョブが実行されます。制限しないフィールドには*を書きます。"
+   ],
+   "code": "# ┌───────────── 分        (0-59)\n# │ ┌─────────── 時        (0-23)\n# │ │ ┌───────── 日        (1-31)\n# │ │ │ ┌─────── 月        (1-12 または jan-dec)\n# │ │ │ │ ┌───── 曜日      (0-7 または sun-sat、0と7 = 日曜)\n# │ │ │ │ │\n  * * * * *  実行するコマンド\n\n# 例：5分ごと\n*/5 * * * * /home/anna/bin/check.sh",
+   "table": {
+    "head": [
+     "フィールド",
+     "指定できる値",
+     "例",
+     "例の意味"
+    ],
+    "rows": [
+     [
+      "分",
+      "0-59",
+      "`30`",
+      "30分に"
+     ],
+     [
+      "時",
+      "0-23",
+      "`2`",
+      "午前2時に（24時間表記）"
+     ],
+     [
+      "日",
+      "1-31",
+      "`1`",
+      "1日に"
+     ],
+     [
+      "月",
+      "1-12 または `jan`-`dec`",
+      "`*`",
+      "毎月"
+     ],
+     [
+      "曜日",
+      "0-7 または `sun`-`sat`",
+      "`1-5`",
+      "月曜から金曜"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "特殊文字：*、カンマ、ハイフン、スラッシュ",
+   "paragraphs": [
+    "ほとんどのスケジュールは4つの文字で表せます。0-30/10や1,15のように、1つのフィールドで組み合わせることもできます。",
+    "注意：「日」と「曜日」の両方を指定すると、cronは両方が一致したときではなく、どちらか一方が一致したときにジョブを実行します。0 9 1 * 1は毎月1日に加えて、毎週月曜にも実行されます。"
+   ],
+   "table": {
+    "head": [
+     "文字",
+     "意味",
+     "例",
+     "結果"
+    ],
+    "rows": [
+     [
+      "`*`",
+      "すべての値",
+      "`* * * * *`",
+      "毎分"
+     ],
+     [
+      "`,`",
+      "列挙",
+      "`0 8,12,18 * * *`",
+      "8:00、12:00、18:00"
+     ],
+     [
+      "`-`",
+      "範囲",
+      "`0 9-17 * * *`",
+      "9:00から17:00まで毎時"
+     ],
+     [
+      "`/`",
+      "間隔",
+      "`*/15 * * * *`",
+      "15分ごと（0、15、30、45分）"
+     ],
+     [
+      "`-` と `/`",
+      "範囲内の間隔",
+      "`2-59/5 * * * *`",
+      "2分ずらして5分ごと（2、7、12分…）"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "コピーして使えるcrontabの例",
+   "paragraphs": [
+    "/path/to/script.shを自分のコマンドに置き換えてください。時刻はすべてサーバのタイムゾーンです（timedatectlやdateで確認できます）。"
+   ],
+   "table": {
+    "head": [
+     "スケジュール",
+     "crontabの行"
+    ],
+    "rows": [
+     [
+      "毎分",
+      "`* * * * * /path/to/script.sh`"
+     ],
+     [
+      "5分ごと",
+      "`*/5 * * * * /path/to/script.sh`"
+     ],
+     [
+      "10分ごと",
+      "`*/10 * * * * /path/to/script.sh`"
+     ],
+     [
+      "15分ごと",
+      "`*/15 * * * * /path/to/script.sh`"
+     ],
+     [
+      "30分ごと",
+      "`*/30 * * * * /path/to/script.sh`"
+     ],
+     [
+      "毎時0分",
+      "`0 * * * * /path/to/script.sh`"
+     ],
+     [
+      "2時間ごと",
+      "`0 */2 * * * /path/to/script.sh`"
+     ],
+     [
+      "6時間ごと",
+      "`0 */6 * * * /path/to/script.sh`"
+     ],
+     [
+      "毎日0時",
+      "`0 0 * * * /path/to/script.sh`"
+     ],
+     [
+      "毎日3:30",
+      "`30 3 * * * /path/to/script.sh`"
+     ],
+     [
+      "1日2回、8:00と20:00",
+      "`0 8,20 * * * /path/to/script.sh`"
+     ],
+     [
+      "平日の9:00",
+      "`0 9 * * 1-5 /path/to/script.sh`"
+     ],
+     [
+      "勤務時間中に5分ごと",
+      "`*/5 9-17 * * 1-5 /path/to/script.sh`"
+     ],
+     [
+      "毎週日曜の4:00",
+      "`0 4 * * 0 /path/to/script.sh`"
+     ],
+     [
+      "毎週月曜の7:15",
+      "`15 7 * * mon /path/to/script.sh`"
+     ],
+     [
+      "毎月1日の6:00",
+      "`0 6 1 * * /path/to/script.sh`"
+     ],
+     [
+      "毎月1日と15日",
+      "`0 0 1,15 * * /path/to/script.sh`"
+     ],
+     [
+      "四半期ごと（1月、4月、7月、10月）",
+      "`0 0 1 */3 * /path/to/script.sh`"
+     ],
+     [
+      "年1回、1月1日",
+      "`0 0 1 1 * /path/to/script.sh`"
+     ],
+     [
+      "起動のたびに1回",
+      "`@reboot /path/to/script.sh`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "特殊文字列：@reboot、@daily、@hourly",
+   "paragraphs": [
+    "5つのフィールドの代わりに、次の省略形を書くこともできます。Debian、Ubuntu、Fedora、RHEL、macOSのcronで使えます。",
+    "@rebootはcronデーモンの起動時、つまり通常は起動後に1回実行されます。その時点ではネットワークやマウントするディスクがまだ準備できていないことがあるので、短いsleepを入れる（@reboot sleep 30 && /path/to/script.sh）か、ほかのサービスに依存する処理にはsystemdサービスを使いましょう。"
+   ],
+   "table": {
+    "head": [
+     "文字列",
+     "同じ意味",
+     "実行タイミング"
+    ],
+    "rows": [
+     [
+      "`@reboot`",
+      "なし",
+      "cron起動時に1回"
+     ],
+     [
+      "`@hourly`",
+      "`0 * * * *`",
+      "毎時0分"
+     ],
+     [
+      "`@daily` / `@midnight`",
+      "`0 0 * * *`",
+      "毎日0時"
+     ],
+     [
+      "`@weekly`",
+      "`0 0 * * 0`",
+      "日曜の0時"
+     ],
+     [
+      "`@monthly`",
+      "`0 0 1 * *`",
+      "毎月1日の0時"
+     ],
+     [
+      "`@yearly` / `@annually`",
+      "`0 0 1 1 *`",
+      "1月1日の0時"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "cronジョブの作成・一覧表示・削除",
+   "paragraphs": [
+    "crontabはユーザーごとにあります。/var/spool/cron以下のファイルを直接編集してはいけません。crontab -eなら書式をチェックしてからファイルを登録してくれます。EDITORやVISUALを設定していなければ、開くエディタはviです。抜け出せなくなったら[Vimの終了方法](guide:how-to-exit-vim)のガイドが役立ちます。また、最終行に改行がないcrontabを受け付けないバージョンもあるので、ファイルの最後は空行にしておきましょう。",
+    "注意：crontab -rは確認なしでcrontab全体を削除します。しかもキーボードではrがeのすぐ隣にあります。crontab -l > crontab.bakでバックアップを取っておくか、対応しているバージョンなら、削除前に確認してくれるcrontab -i -rを使いましょう。"
+   ],
+   "code": "crontab -e                  # crontabを編集（エディタが開く）\nEDITOR=nano crontab -e      # 同じく、viの代わりにnanoで\ncrontab -l                  # cronジョブを一覧表示\ncrontab -l > crontab.bak    # 大きな変更の前にバックアップ\ncrontab crontab.bak         # 復元（crontab全体を置き換え）\nsudo crontab -u deploy -l   # 別ユーザーのcrontabを表示\nsudo crontab -e             # rootのcrontab"
+  },
+  {
+   "h2": "システムのcrontab、/etc/cron.d、cron.daily",
+   "paragraphs": [
+    "システム全体のジョブは/etc/crontabか/etc/cron.d/内のファイルに書きます。これらには、時刻とコマンドの間にユーザー名のフィールドが1つ追加されます。/etc/cron.hourly、cron.daily、cron.weekly、cron.monthlyのフォルダはもっと簡単で、実行可能なスクリプトを置くだけでrun-partsが決まった間隔で実行します。",
+    "DebianとUbuntuでは、run-partsはドットを含むファイル名を無視します。そのため/etc/cron.dailyに置いたbackup.shは実行されません。名前はbackupにしましょう。/etc/cron.d内のファイル名にもドットは使えません。"
+   ],
+   "code": "# /etc/crontab と /etc/cron.d/*：時刻の後にユーザーのフィールド\n*/5 * * * *  deploy  /home/deploy/bin/check.sh\n\n# 次のフォルダに置いたスクリプトはrun-partsで実行される\n/etc/cron.hourly/  /etc/cron.daily/  /etc/cron.weekly/  /etc/cron.monthly/"
+  },
+  {
+   "h2": "cronの出力をログに残し、実行を確認する",
+   "paragraphs": [
+    "cronは出力をどこにも表示しません。メールシステムがインストールされていれば出力をユーザーにメールで送りますが、なければ消えてしまいます。何が起きたかわかるように、出力とエラーをファイルにリダイレクトしましょう。2>&1はエラーも同じファイルに送ります。これがないと、失われるのはまさにエラーメッセージです。",
+    "cronデーモンは、起動したジョブをすべてログに記録します。ジョブがログに出ているのに何も起きていないなら、問題はスケジュールではなくコマンドにあります。"
+   ],
+   "code": "# 出力とエラーをログファイルに追記\n*/5 * * * * /home/anna/bin/check.sh >> /home/anna/check.log 2>&1\n\n# 出力をすべて捨てる（メールもログもなし）\n0 3 * * * /home/anna/bin/backup.sh > /dev/null 2>&1\n\n# またはcrontab全体でcronのメールをオフ（先頭に書く）\nMAILTO=\"\"\n\n# cronはジョブを起動した？ Debian、Ubuntu：\ngrep CRON /var/log/syslog\njournalctl -u cron --since today\n# Fedora、RHEL、Rocky、Alma（サービス名はcrond）：\nsudo tail /var/log/cron\njournalctl -u crond --since today"
+  },
+  {
+   "h2": "シェルでは動くのにcronでは動かない理由",
+   "paragraphs": [
+    "cronは最小限の環境でジョブを起動します。シェルは/bin/sh、HOMEはホームディレクトリ、PATHは短く、たいていは/usr/bin:/binだけです。.bashrcや.profileは読み込まれません。「cronジョブが動かない」問題のほとんどはこれが原因です。"
+   ],
+   "code": "# crontabの先頭でPATHとSHELLを設定\nSHELL=/bin/bash\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n\n# 絶対パスを使い、作業ディレクトリには自分でcdする\n*/10 * * * * cd /srv/app && /usr/bin/python3 sync.py >> /srv/app/sync.log 2>&1\n\n# crontabでは % を \\% とエスケープする\n0 2 * * * tar czf /backup/www-$(date +\\%F).tar.gz /var/www\n\n# cronと同じ最小限の環境でジョブをテスト\nenv -i HOME=\"$HOME\" SHELL=/bin/sh PATH=/usr/bin:/bin /bin/sh -c '/home/anna/bin/check.sh'",
+   "table": {
+    "head": [
+     "症状",
+     "原因",
+     "対処"
+    ],
+    "rows": [
+     [
+      "ログに `command not found`",
+      "プログラムが/usr/local/binや/snap/binにあり、cronのPATHに含まれない",
+      "絶対パスで書くか、先頭で `PATH=` を設定"
+     ],
+     [
+      "bashでは動くがcronで失敗",
+      "cronは/bin/shを使うため、bashの構文が通らない",
+      "`SHELL=/bin/bash` またはスクリプトに `#!/bin/bash`"
+     ],
+     [
+      "ファイルが違う場所にできる",
+      "作業ディレクトリがホームディレクトリ",
+      "コマンドの前に `cd /dir &&`"
+     ],
+     [
+      "コマンドが%で途切れる",
+      "cronは `%` を改行に変換する",
+      "`\\%` と書く（例：`date +\\%F`）"
+     ],
+     [
+      "`Permission denied`",
+      "スクリプトに実行権限がない",
+      "`chmod +x script.sh` または `bash script.sh` で呼ぶ"
+     ],
+     [
+      "APIキーなどの変数がない",
+      ".bashrcや.profileが読み込まれない",
+      "スクリプト内で設定するか、ファイルをsourceする"
+     ],
+     [
+      "実行時刻がずれる",
+      "サーバのタイムゾーンがUTC",
+      "`timedatectl` で確認し、時刻を換算する"
+     ],
+     [
+      "最後のジョブがない、crontabが拒否される",
+      "crontabの末尾に改行がない",
+      "ファイルの最後を空行にする"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "多重実行を防ぐ方法とその他のテクニック",
+   "paragraphs": [
+    "5分ごとのジョブがときどき7分かかると、2つが同時に動いてしまいます。flock -nはロックファイルを取得し、ロックがまだ保持されていればその回をスキップします。cronは1分未満の間隔を指定できず、「月末日」もありませんが、どちらも簡単な組み合わせで実現できます。"
+   ],
+   "code": "# 前回の実行がまだ終わっていなければ今回はスキップ\n*/5 * * * * /usr/bin/flock -n /tmp/sync.lock /srv/app/sync.sh\n\n# 30秒ごとに実行（cron自体は1分未満にできない）\n* * * * * /home/anna/bin/ping.sh\n* * * * * sleep 30; /home/anna/bin/ping.sh\n\n# 月末日（Linuxと同じGNU date）\n55 23 28-31 * * [ \"$(date -d tomorrow +\\%d)\" = \"01\" ] && /home/anna/bin/report.sh"
+  },
+  {
+   "h2": "代替手段：systemdタイマー",
+   "paragraphs": [
+    "最近のLinuxディストリビューションでは、systemdタイマーでcronと同じことができ、さらにいくつかの利点があります。出力は自動でjournalに残り、Persistent=trueを付ければサーバが止まっていた間に逃した実行を後から取り戻し、ジョブが同時に2回動くこともありません。その代わり、1行ではなく小さなファイルが2つ必要です。",
+    "OnCalendar=*:0/5は5分ごとを意味し、hourlyやdailyのような単語も使えます。systemd-analyze calendarで、式が次にいつ実行されるか確認できます。systemctlとjournalctlのコマンドは[systemctlチートシート](guide:systemctl-cheat-sheet)にまとめています。"
+   ],
+   "code": "# /etc/systemd/system/backup.service\n[Unit]\nDescription=Nightly backup\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/backup.sh\n\n# /etc/systemd/system/backup.timer\n[Unit]\nDescription=Run backup.service every night at 03:00\n\n[Timer]\nOnCalendar=*-*-* 03:00:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n\n# 有効化して確認\nsudo systemctl daemon-reload\nsudo systemctl enable --now backup.timer\nsystemctl list-timers\njournalctl -u backup.service\nsystemd-analyze calendar '*:0/5'    # 式をテスト：5分ごと",
+   "table": {
+    "head": [
+     "",
+     "cron",
+     "systemdタイマー"
+    ],
+    "rows": [
+     [
+      "設定",
+      "1行",
+      "serviceファイルとtimerファイル"
+     ],
+     [
+      "出力とログ",
+      "自分でリダイレクト",
+      "自動でjournalに記録"
+     ],
+     [
+      "逃した実行（サーバ停止中）",
+      "スキップ（anacronがなければ）",
+      "`Persistent=true` で後から実行"
+     ],
+     [
+      "多重実行",
+      "`flock` を使う",
+      "同時に2回動くことはない"
+     ],
+     [
+      "使える環境",
+      "Linux、macOS、BSD",
+      "systemdのあるLinux"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneやiPadからcronジョブを編集する",
+   "paragraphs": [
+    "cronジョブの確認や修正に必要なのはターミナルだけです。SSHで接続してcrontab -lを実行し、変更が必要ならEDITOR=nano crontab -eを使います。Serverline: SSHクライアント&SFTPなら、iPhone、iPad、Macで本物のターミナルが使え、CtrlやEscのキーバーもあるので、nanoやvimもパソコンと同じように操作できます。接続の設定方法は[iPhoneでSSHを使う](guide:ssh-on-iphone)ガイドで説明しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "cronジョブを5分ごとに実行するには？",
+   "a": "crontab -eを実行し、*/5 * * * * /path/to/script.shという行を追加します。毎時0分、5分、10分…に実行されます。cronのPATHはとても短いので、絶対パスを使いましょう。"
+  },
+  {
+   "q": "cronの書式は？",
+   "a": "5つの時刻フィールドとコマンドです。分（0-59）、時（0-23）、日（1-31）、月（1-12）、曜日（0-7、0と7は日曜）。*はすべての値、カンマは列挙、ハイフンは範囲、/nは間隔を表します。"
+  },
+  {
+   "q": "crontabの * * * * * はどういう意味？",
+   "a": "毎日、毎時、毎分という意味です。cronで指定できるもっとも短い間隔です。"
+  },
+  {
+   "q": "cronで30秒ごとにジョブを実行できますか？",
+   "a": "直接はできません。最小単位は1分です。コマンドだけの行と、先頭にsleep 30;を付けた行の2行を書くか、秒単位まで指定できるsystemdタイマーを使いましょう。"
+  },
+  {
+   "q": "cronジョブが動かないのはなぜ？",
+   "a": "まずcronのログを確認します（grep CRON /var/log/syslog または journalctl -u cron）。ジョブが起動しているなら、原因はたいてい最小限の環境です。PATHの不足、bashではなく/bin/sh、相対パス、エスケープしていない%など。出力を >> file.log 2>&1 でリダイレクトすれば、エラーが見えます。"
+  },
+  {
+   "q": "crontabファイルはどこに保存されていますか？",
+   "a": "ユーザーのcrontabは、DebianとUbuntuでは/var/spool/cron/crontabs/、FedoraとRHELでは/var/spool/cron/にあります。直接編集せず、crontab -eを使ってください。システムのジョブは/etc/crontabと/etc/cron.d/にあります。"
+  },
+  {
+   "q": "cronはどのタイムゾーンを使いますか？",
+   "a": "サーバのシステムのタイムゾーンです。クラウドサーバの多くはUTCで動いているため、0 9 * * * はUTCの9:00、つまり日本時間の18:00に実行されます。timedatectlで確認して時刻を換算するか、sudo timedatectl set-timezone Asia/Tokyoでタイムゾーンを変更しましょう。"
+  },
+  {
+   "q": "cronからメールが送られないようにするには？",
+   "a": "crontabの先頭にMAILTO=\"\"と書くか、各ジョブの出力をファイルか、> /dev/null 2>&1で/dev/nullにリダイレクトします。"
+  }
+ ]
+}

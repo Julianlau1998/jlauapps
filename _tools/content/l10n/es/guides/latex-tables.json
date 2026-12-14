@@ -1,0 +1,232 @@
+{
+ "source": "latex-tables",
+ "app": "latex-editor",
+ "slug": "tablas-latex",
+ "title": "Tablas en LaTeX: tabular, booktabs y multirow con código",
+ "description": "Cómo hacer una tabla en LaTeX: tabular y tipos de columna, líneas con booktabs, celdas combinadas con multicolumn y multirow, ancho completo y errores.",
+ "h1": "Cómo hacer una tabla en LaTeX",
+ "intro": "Para hacer una tabla en LaTeX, usa el entorno tabular: la especificación de columnas, como {lcr}, pone una letra por columna (izquierda, centrada, derecha), & separa las celdas y \\\\ termina una fila. Mete el tabular dentro de un entorno table para darle un título y un número.\n\nEsta página muestra lo que necesitas para documentos reales, cada parte con código para copiar: tipos de columna, líneas, el estilo booktabs que usan la mayoría de revistas y tesis, celdas combinadas, tablas que ocupan todo el ancho de la página, espaciado, alineación de números y los errores más frecuentes.\n\ntabular, \\hline y \\multicolumn forman parte del núcleo de LaTeX. booktabs, multirow, tabularx, array y siunitx son paquetes estándar incluidos en TeX Live, MiKTeX y Overleaf; cárgalos en el preámbulo con \\usepackage.",
+ "sections": [
+  {
+   "h2": "Respuesta rápida: una tabla completa para copiar",
+   "paragraphs": [
+    "Este documento compila tal cual. El entorno table convierte la tabla en un flotante con número y título, \\centering la centra y tabular contiene el contenido. {lrr} significa tres columnas: la primera alineada a la izquierda y las otras dos a la derecha, lo que va bien para números.",
+    "\\label tiene que ir después de \\caption; si no, \\ref apunta al número equivocado. En las tablas el título suele ir encima del contenido; en las figuras, debajo."
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{booktabs}\n\n\\begin{document}\n\n\\begin{table}[htbp]\n  \\centering\n  \\caption{Resultados del examen}\n  \\label{tab:resultados}\n  \\begin{tabular}{lrr}\n    \\toprule\n    Nombre & Puntos & Nota \\\\\n    \\midrule\n    Ana    & 87     & 8    \\\\\n    Bruno  & 94     & 9    \\\\\n    Clara  & 72     & 7    \\\\\n    \\bottomrule\n  \\end{tabular}\n\\end{table}\n\nComo muestra la tabla~\\ref{tab:resultados}, ...\n\n\\end{document}"
+  },
+  {
+   "h2": "Tipos de columna",
+   "paragraphs": [
+    "La especificación de columnas lleva una entrada por columna. El número de entradas tiene que coincidir con las celdas de cada fila: más celdas que columnas da el error «Extra alignment tab has been changed to \\cr»."
+   ],
+   "table": {
+    "head": [
+     "Especificador",
+     "Resultado",
+     "Paquete"
+    ],
+    "rows": [
+     [
+      "`l`",
+      "alineada a la izquierda, tan ancha como la entrada más larga",
+      "núcleo de LaTeX"
+     ],
+     [
+      "`c`",
+      "centrada",
+      "núcleo de LaTeX"
+     ],
+     [
+      "`r`",
+      "alineada a la derecha, buena para números",
+      "núcleo de LaTeX"
+     ],
+     [
+      "`p{3cm}`",
+      "ancho fijo, el texto salta de línea, alineada arriba",
+      "núcleo de LaTeX"
+     ],
+     [
+      "`m{3cm}`",
+      "ancho fijo, centrada en vertical",
+      "array"
+     ],
+     [
+      "`b{3cm}`",
+      "ancho fijo, alineada abajo",
+      "array"
+     ],
+     [
+      "`X`",
+      "ocupa el ancho restante (dentro de tabularx)",
+      "tabularx"
+     ],
+     [
+      "`S`",
+      "alinea números por la coma decimal",
+      "siunitx"
+     ],
+     [
+      "`|`",
+      "línea vertical entre columnas",
+      "núcleo de LaTeX"
+     ],
+     [
+      "`*{4}{c}`",
+      "abreviatura de `cccc`",
+      "núcleo de LaTeX"
+     ],
+     [
+      "`>{\\centering\\arraybackslash}p{2cm}`",
+      "texto centrado en una columna de ancho fijo",
+      "array"
+     ],
+     [
+      "`@{}`",
+      "quita el espacio del borde de la tabla",
+      "núcleo de LaTeX"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Líneas: \\hline, \\cline y líneas verticales",
+   "paragraphs": [
+    "\\hline dibuja una línea a lo ancho de toda la tabla, \\cline{2-3} solo bajo las columnas 2 a 3. Las dos van justo después del \\\\ de la fila anterior. Las líneas verticales salen de | en la especificación de columnas.",
+    "Una cuadrícula completa es fácil, pero cuesta leerla. La mayoría de las guías de estilo, incluida la documentación de booktabs, recomiendan prescindir de las líneas verticales y usar solo unas pocas horizontales, como en la siguiente sección."
+   ],
+   "code": "% cuadrícula con líneas (núcleo de LaTeX)\n\\begin{tabular}{|l|c|r|}\n  \\hline\n  izquierda & centrada & derecha \\\\\n  \\hline\n  a         & b        & c       \\\\\n  \\hline\n\\end{tabular}\n\n% solo algunas columnas: \\cline{desde-hasta}\n\\begin{tabular}{lcc}\n  \\hline\n  & 2024 & 2025 \\\\\n  \\cline{2-3}\n  Ventas & 120 & 140 \\\\\n  \\hline\n\\end{tabular}"
+  },
+  {
+   "h2": "Tablas profesionales con booktabs",
+   "paragraphs": [
+    "booktabs te da tres líneas con el grosor y el espaciado adecuados: \\toprule arriba, \\midrule bajo la cabecera y \\bottomrule al final. \\cmidrule(lr){2-3} dibuja una línea corta bajo las columnas 2 a 3; (lr) la recorta un poco por ambos lados para que las líneas vecinas no se toquen. \\addlinespace añade un pequeño hueco entre grupos de filas.",
+    "Consejo: las líneas de booktabs no se unen con las verticales y dejan pequeños huecos donde se cruzan. Usa booktabs sin | en la especificación de columnas."
+   ],
+   "code": "% preámbulo: \\usepackage{booktabs}\n\\begin{tabular}{lcc}\n  \\toprule\n           & \\multicolumn{2}{c}{Año} \\\\\n  \\cmidrule(lr){2-3}\n  Producto & 2024 & 2025 \\\\\n  \\midrule\n  Manzanas & 120  & 140  \\\\\n  Peras    & 80   & 95   \\\\\n  \\addlinespace\n  Total    & 200  & 235  \\\\\n  \\bottomrule\n\\end{tabular}"
+  },
+  {
+   "h2": "Combinar celdas: \\multicolumn y \\multirow",
+   "paragraphs": [
+    "\\multicolumn{2}{c}{texto} combina dos celdas de una fila en una, centrada. Forma parte del núcleo de LaTeX y también sirve para cambiar la alineación de una sola celda: \\multicolumn{1}{c}{Nombre} centra una celda de cabecera en una columna l.",
+    "\\multirow{2}{*}{texto}, del paquete multirow, ocupa dos filas. * significa ancho natural. Deja vacías las celdas de debajo, solo con el &. En una columna p o X puedes escribir = en lugar de * para que el texto salte de línea al ancho de la columna."
+   ],
+   "code": "% preámbulo: \\usepackage{booktabs} \\usepackage{multirow}\n\\begin{tabular}{llr}\n  \\toprule\n  Grupo & Nombre & Puntos \\\\\n  \\midrule\n  \\multirow{2}{*}{A} & Ana   & 87 \\\\\n                     & Bruno & 94 \\\\\n  \\midrule\n  \\multirow{2}{*}{B} & Clara & 72 \\\\\n                     & David & 65 \\\\\n  \\midrule\n  \\multicolumn{2}{l}{Media} & 79,5 \\\\\n  \\bottomrule\n\\end{tabular}"
+  },
+  {
+   "h2": "Tablas que ocupan todo el ancho de la página",
+   "paragraphs": [
+    "tabularx recibe el ancho total como primer argumento y reparte el espacio restante entre las columnas X, que hacen saltar de línea el texto largo. \\textwidth es el ancho del bloque de texto. Dentro de listas o de diseños a dos columnas, usa \\linewidth.",
+    "Para una sola columna de ancho fijo basta con p{3cm}. Para centrar o alinear a la derecha el texto de esa columna, carga array y pon delante >{\\centering\\arraybackslash} o >{\\raggedleft\\arraybackslash}. \\arraybackslash recupera \\\\ como final de fila."
+   ],
+   "code": "% preámbulo: \\usepackage{tabularx} \\usepackage{booktabs}\n\\begin{tabularx}{\\textwidth}{lX}\n  \\toprule\n  Término  & Explicación \\\\\n  \\midrule\n  Flotante & Una tabla o figura que LaTeX coloca donde mejor encaja,\n             no necesariamente donde aparece en el código. \\\\\n  Título   & El título de una tabla o figura, numerado automáticamente. \\\\\n  \\bottomrule\n\\end{tabularx}\n\n% anchos fijos con p{...}, centrado con el paquete array\n% preámbulo: \\usepackage{array}\n\\begin{tabular}{p{3cm}>{\\centering\\arraybackslash}p{2cm}}\n  texto largo que salta de línea dentro de la columna & centrado \\\\\n\\end{tabular}"
+  },
+  {
+   "h2": "Altura de fila, espacio entre columnas y alineación decimal",
+   "paragraphs": [
+    "\\arraystretch escala la altura de todas las filas y \\tabcolsep fija el espacio a cada lado de una columna (6pt por defecto). Ponlos dentro del entorno table para que solo cambie esa tabla, o en el preámbulo para todo el documento.",
+    "La columna S de siunitx alinea los números por el separador decimal. table-format=3.2 reserva tres cifras antes del separador y dos después. Pon entre llaves las celdas de texto, como la cabecera, para que siunitx no las lea como números. En el código puedes escribir los decimales con punto; con \\sisetup{output-decimal-marker={,}} en el preámbulo, siunitx los muestra con coma, como es habitual en España."
+   ],
+   "code": "% solo para esta tabla: dentro del entorno table\n\\renewcommand{\\arraystretch}{1.3} % filas 1,3 veces más altas\n\\setlength{\\tabcolsep}{4pt}       % por defecto 6pt a cada lado de una columna\n\n% alineación decimal con siunitx\n% preámbulo: \\usepackage{siunitx}\n\\begin{tabular}{lS[table-format=3.2]}\n  \\toprule\n  Artículo  & {Precio (€)} \\\\\n  \\midrule\n  Bolígrafo & 1.50   \\\\\n  Libro     & 24.90  \\\\\n  Escritorio & 149.00 \\\\\n  \\bottomrule\n\\end{tabular}"
+  },
+  {
+   "h2": "Posición: por qué se mueve la tabla",
+   "paragraphs": [
+    "Un entorno table es un flotante: LaTeX lo mueve adonde quepa sin dejar un hueco grande. El argumento opcional sugiere dónde: h aquí, t arriba de una página, b abajo, p en una página aparte para flotantes, ! relaja los límites internos. [htbp] lo permite todo y suele ser lo que mejor funciona.",
+    "Si la tabla tiene que aparecer justo en ese punto, carga el paquete float y usa [H]. Ojo: [h] solo suele ser demasiado estricto, y LaTeX responde con el aviso «`h' float specifier changed to `ht'». Un tabular sin entorno table no flota, pero tampoco lleva título.",
+    "Las tablas de más de una página necesitan el paquete longtable, que las reparte entre páginas y repite la cabecera. Con las figuras pasa lo mismo: consulta [insertar imágenes en LaTeX](guide:latex-insert-image)."
+   ]
+  },
+  {
+   "h2": "Errores habituales y cómo solucionarlos",
+   "table": {
+    "head": [
+     "Mensaje de error",
+     "Causa",
+     "Solución"
+    ],
+    "rows": [
+     [
+      "Extra alignment tab has been changed to \\cr",
+      "una fila tiene más & de los que permite la especificación de columnas",
+      "añade una letra de columna o quita un `&`"
+     ],
+     [
+      "Misplaced \\noalign",
+      "`\\hline` o `\\midrule` no va justo después de `\\\\`",
+      "termina la fila anterior con `\\\\`"
+     ],
+     [
+      "Undefined control sequence (\\toprule)",
+      "booktabs no está cargado",
+      "añade `\\usepackage{booktabs}`"
+     ],
+     [
+      "Undefined control sequence (\\multirow)",
+      "multirow no está cargado",
+      "añade `\\usepackage{multirow}`"
+     ],
+     [
+      "Illegal pream-token (m): `c' used",
+      "`m{…}` o `b{…}` sin el paquete array",
+      "añade `\\usepackage{array}`"
+     ],
+     [
+      "Misplaced alignment tab character &",
+      "un `&` en texto normal",
+      "escribe `\\&`"
+     ],
+     [
+      "Overfull \\hbox",
+      "la tabla es más ancha que el texto",
+      "usa tabularx, columnas `p{…}` o un `\\tabcolsep` más pequeño"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "Los caracteres especiales en las celdas necesitan una barra invertida: \\%, \\$, \\#, \\_ y \\&. Si no, LaTeX los lee como comandos y se detiene con un error más adelante."
+   ]
+  },
+  {
+   "h2": "Escribir tablas en el iPhone y el iPad",
+   "paragraphs": [
+    "Las tablas son la parte de LaTeX donde un & o un \\\\ que falta duele más. En Texlet, Intro tras \\begin{tabular} añade el \\end{tabular} correspondiente, los bloques encima del teclado insertan entornos y la vista previa en directo compone las tablas de documentos completos mientras escribes, así que una celda que falta se ve al momento. Tienes más sobre la configuración en [LaTeX en el iPad y el iPhone](guide:latex-on-ipad) y, para cuadrículas de números dentro de fórmulas, la [guía de matrices en LaTeX](guide:latex-matrix)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo se crea una tabla en LaTeX?",
+   "a": "Usa \\begin{tabular}{lcr} … \\end{tabular}. Cada letra es una columna (l izquierda, c centrada, r derecha), & separa las celdas y \\\\ termina una fila. Rodéalo con \\begin{table} … \\end{table} y \\caption para tener un título numerado."
+  },
+  {
+   "q": "¿Cómo combino celdas en una tabla de LaTeX?",
+   "a": "En horizontal con \\multicolumn{2}{c}{texto}, que viene integrado en LaTeX. En vertical con \\multirow{2}{*}{texto} del paquete multirow; deja vacías las celdas de debajo."
+  },
+  {
+   "q": "¿Cómo ajusto una tabla de LaTeX al ancho de la página?",
+   "a": "Carga tabularx y escribe \\begin{tabularx}{\\textwidth}{lX}. Las columnas X ocupan el ancho restante y hacen saltar de línea el texto largo. Reducirla con \\resizebox también funciona, pero cambia el tamaño de letra, así que úsalo solo como último recurso."
+  },
+  {
+   "q": "¿El título de una tabla va encima o debajo?",
+   "a": "La mayoría de las guías de estilo ponen el título de las tablas encima y el de las figuras debajo. LaTeX permite las dos cosas; basta con poner \\caption antes o después del tabular, y \\label después de \\caption."
+  },
+  {
+   "q": "¿Cómo quito las líneas verticales o hago que una tabla de LaTeX parezca profesional?",
+   "a": "Quita | de la especificación de columnas y usa \\toprule, \\midrule y \\bottomrule de booktabs en lugar de \\hline. Es el estilo de la mayoría de libros y revistas."
+  },
+  {
+   "q": "¿Cómo hago más altas las filas de una tabla en LaTeX?",
+   "a": "Pon \\renewcommand{\\arraystretch}{1.5} antes del tabular, dentro del entorno table. Para añadir espacio tras una sola fila, escribe \\\\[4pt] al final de esa fila."
+  },
+  {
+   "q": "¿Cómo hago que el texto salte de línea en una celda de LaTeX?",
+   "a": "Usa una columna de ancho fijo como p{4cm}, o una columna X en tabularx. Las columnas de tipo l, c y r nunca saltan de línea."
+  },
+  {
+   "q": "¿Por qué mi tabla aparece en otra página?",
+   "a": "table es un flotante, así que LaTeX la mueve al siguiente sitio donde quepa. Usa [htbp] para permitir más posiciones, o [H] del paquete float para fijarla exactamente en ese punto."
+  }
+ ]
+}

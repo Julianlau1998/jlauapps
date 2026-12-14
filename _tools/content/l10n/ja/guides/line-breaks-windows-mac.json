@@ -1,0 +1,178 @@
+{
+ "source": "line-breaks-windows-mac",
+ "app": "txt-editor",
+ "slug": "line-breaks-windows-mac",
+ "title": "改行コードCRLFとLFの違い：Windows・Mac・Linux",
+ "description": "改行コードCRLFとLFの違いを解説。Windowsが\\r\\n、MacとLinuxが\\nを使う理由、ファイルの改行コードの確認方法と変換方法をコマンド付きで紹介します。",
+ "h1": "改行コードCRLFとLFの違い：Windows、Mac、Linuxの改行",
+ "intro": "Windowsでは、テキストファイルの各行の終わりに、目に見えない2つの文字、キャリッジリターンとラインフィード（CRLF、\\r\\n）が入ります。macOS、Linux、iPhone、Androidはラインフィードだけ（LF、\\n）を使います。2001年より前の旧Mac OSは、キャリッジリターンだけ（CR、\\r）でした。\n\n最近のエディタはたいてい3つとも読めるので、ふだんは気づきません。違いが表に出るのは、スクリプトが^Mや「bad interpreter」で止まったとき、Gitがすべての行を変更扱いにしたとき、古いプログラムがファイル全体を1行で表示したときです。このガイドでは、違いが生まれた理由、ファイルの改行コードの確認方法、Mac、Linux、Windowsでの変換方法を、コピーして使えるコマンド付きで説明します。",
+ "sections": [
+  {
+   "h2": "CR、LF、CRLFの一覧",
+   "table": {
+    "head": [
+     "名前",
+     "文字数",
+     "エスケープ",
+     "16進数",
+     "使われている場所"
+    ],
+    "rows": [
+     [
+      "LF（ラインフィード）",
+      "1",
+      "`\\n`",
+      "`0A`",
+      "Linux、macOS（Mac OS X以降）、iOS、Android、ほとんどの開発ツール"
+     ],
+     [
+      "CRLF（キャリッジリターン＋ラインフィード）",
+      "2",
+      "`\\r\\n`",
+      "`0D 0A`",
+      "Windows、HTTPヘッダーやメールなど多くのインターネットプロトコル"
+     ],
+     [
+      "CR（キャリッジリターン）",
+      "1",
+      "`\\r`",
+      "`0D`",
+      "バージョン9までの旧Mac OS。今ではほぼとても古いファイルだけ"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "改行コードが複数ある理由",
+   "paragraphs": [
+    "名前はタイプライターとテレタイプに由来します。キャリッジリターンは印字ヘッドを行の先頭に戻し、ラインフィードは紙を1行送りました。テレタイプには両方が必要で、MS-DOS、そしてWindowsもこの組み合わせを引き継ぎました。Unixは1文字で十分と考えてLFを選び、Appleの初期のシステムはCRを選びました。Unixをベースにした Mac OS Xが2001年に登場して、MacもLFに切り替わりました。",
+    "改行コードの文字そのものは見えません。見えるのはその影響だけで、それもファイルとは違う方式をプログラムが期待している場合に限られます。"
+   ]
+  },
+  {
+   "h2": "症状：改行コードが合わないとどうなる？",
+   "table": {
+    "head": [
+     "見えること",
+     "原因"
+    ],
+    "rows": [
+     [
+      "Windowsのメモ帳でファイル全体が1行になる",
+      "Windows 10 October 2018 Updateより前のメモ帳でLFのファイルを開いた"
+     ],
+     [
+      "Vimやターミナルで各行の最後に^Mが付く",
+      "CRLFのファイルをMacやLinuxで開いた"
+     ],
+     [
+      "`/bin/bash^M: bad interpreter: No such file or directory`",
+      "シェルスクリプトがCRLFで保存されている"
+     ],
+     [
+      "スクリプトの実行時に`$'\\r': command not found`",
+      "シェルスクリプトがCRLFで保存されている"
+     ],
+     [
+      "Gitがすべての行を変更扱いにする",
+      "エディタかGitの設定で改行コードが変換された"
+     ],
+     [
+      "`LF will be replaced by CRLF the next time Git touches it`",
+      "Gitのcore.autocrlfがオン（たいていWindows）。エラーではなく警告"
+     ],
+     [
+      "1行ごとに空行が入る",
+      "プログラムがCRとLFを別々の改行として数えている"
+     ],
+     [
+      "CSVを読み込むと最後の列の末尾に変な文字が付く",
+      "LFを想定したツールがCRLFのファイルを読み、\\rが最後の値に残った"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ファイルの改行コードを確認する方法",
+   "paragraphs": [
+    "MacやLinuxでは、fileコマンドで直接わかります。LFのファイルには何も表示されず、CRLFやCRのファイルにはその旨が表示されます。cat -eを使うと、CRLFの改行は各行の最後に^M$として表示されます。",
+    "Windowsでは、メモ帳の右下のステータスバーに形式が表示されます：Windows (CRLF)、Unix (LF)、Macintosh (CR)。VS Codeもステータスバーに CRLF か LF を表示します。Notepad++では「表示」›「記号を表示」›「改行を表示」でCRとLFの記号が表示されます。Gitリポジトリなら、git ls-files --eolですべてのファイルの改行コードを一覧できます。"
+   ],
+   "code": "$ file notes.txt\nnotes.txt: Unicode text, UTF-8 text, with CRLF line terminators\n\n$ cat -e notes.txt\nHello^M$\nWorld^M$\n\n$ git ls-files --eol"
+  },
+  {
+   "h2": "MacとLinuxでCRLFをLFに変換する",
+   "paragraphs": [
+    "どれもmacOSに最初から入っていて、インストールは不要です。macOSで動作を確認済みです。sedの違いに注意してください。macOSでは-iに空の引数が必要（-i ''）ですが、Linuxでは-iだけです。dos2unixというツールでも同じことができ、ほとんどのLinuxディストリビューションに入っています。MacではHomebrewでインストールできます（brew install dos2unix）。"
+   ],
+   "code": "# CRLF -> LF、新しいファイルに\ntr -d '\\r' < windows.txt > unix.txt\n\n# CRLF -> LF、上書き（macOS）\nsed -i '' $'s/\\r$//' notes.txt\n\n# CRLF -> LF、上書き（Linux）\nsed -i 's/\\r$//' notes.txt\n\n# CRLF -> LF、上書き（macOSとLinux）\nperl -pi -e 's/\\r\\n/\\n/g' notes.txt\n\n# LF -> CRLF、上書き\nperl -pi -e 's/\\n/\\r\\n/' notes.txt\n\n# 旧MacのCR -> LF\ntr '\\r' '\\n' < oldmac.txt > unix.txt\n\n# dos2unixを使う（Linux、またはMacのHomebrew）\ndos2unix notes.txt\nunix2dos notes.txt"
+  },
+  {
+   "h2": "Windowsで改行コードを変換する",
+   "paragraphs": [
+    "VS Code：右下のステータスバーでCRLFかLFをクリックし、もう一方を選んで保存します。新しいファイルにどちらを使うかは、files.eolの設定で決まります。",
+    "Notepad++：「編集」›「改行コード」（EOL Conversion）›「Unix (LF)」または「Windows (CR LF)」を選び、保存します。",
+    "PowerShell：下のコマンドでファイルをLFに変換します。Windows PowerShell 5.1のSet-Contentは標準でANSI（日本語版WindowsではShift_JIS）で書き込むため、絵文字など一部の文字が壊れることがあります。そこで例ではUTF-8を明示しています（5.1ではBOMが付きます）。PowerShell 7では、もともとBOMなしのUTF-8が標準です。すでに文字化けしている場合は、[文字化けのガイド](guide:fix-text-file-encoding)で直し方を説明しています。"
+   ],
+   "code": "# PowerShell: CRLF -> LF\n(Get-Content .\\notes.txt -Raw) -replace \"`r`n\", \"`n\" | Set-Content .\\notes.txt -NoNewline -Encoding utf8"
+  },
+  {
+   "h2": "Gitでの改行コード",
+   "paragraphs": [
+    "Gitは、ファイルをリポジトリに入れるときと取り出すときに改行コードを変換できます。いちばん確実なのは、リポジトリに.gitattributesファイルを置くことです。個人の設定に関係なく、クローンした全員に適用されるからです。text=autoにすると、Gitはテキストファイルを LF で保存し、作業コピーの形式はプラットフォームかeolの指定で決めます。シェルスクリプトは常にLF、Windowsのバッチファイルは CRLF にしましょう。",
+    ".gitattributesがない場合は、各自のcore.autocrlfの設定で決まります。Windowsではtrue（リポジトリはLF、作業コピーはCRLF）、MacとLinuxではinput（コミット時にCRLFをLFに変換し、逆変換はしない）です。既存のリポジトリに.gitattributesを追加したら、git add --renormalize . で、間違った改行コードでコミットされたファイルを直せます。"
+   ],
+   "code": "# .gitattributes\n* text=auto\n*.sh text eol=lf\n*.bat text eol=crlf\n*.cmd text eol=crlf\n*.png binary\n\n# リポジトリにあるファイルを直す\ngit add --renormalize .\ngit commit -m \"Normalize line endings\""
+  },
+  {
+   "h2": "どの改行コードを使えばいい？",
+   "list": [
+    "コード、スクリプト、設定ファイル、Webサイト：LF。Linuxサーバー、Git、ほぼすべてのツールがLFを想定しています。",
+    "Windowsのバッチファイル（.bat、.cmd）：CRLF。LFだと誤動作するコマンドがあります。",
+    "プレーンテキストのメモやリスト：どちらでもOK。Windowsの最新のメモ帳、Macのテキストエディット、iPhoneのエディタはどちらも表示できます。",
+    "とても古いWindowsのプログラムや特定の機器向けのファイル：プログラムの説明書で指定されていればCRLF。",
+    "Excel用のCSV：Excelはどちらも読めます。改行コードより文字コードのほうが重要です。"
+   ]
+  },
+  {
+   "h2": "iPhoneとiPadのテキストファイル",
+   "paragraphs": [
+    "iPhoneとiPadはMacと同じLFを使い、タッチ画面で改行コードの文字が見えることはありません。WindowsパソコンのCRLFのファイルも、ほとんどのエディタでふつうに開けます。たとえばTextaは、.txt、.csv、.logなどのテキストファイルを「ファイル」App、iCloud Drive、ほかのアプリから直接開けます。パソコンのファイルで日本語が文字化けしていたら、原因は改行コードではなく文字コードです。[テキストファイルの文字化けを直す方法](guide:fix-text-file-encoding)をご覧ください。パソコンとiPhoneの間で.txtファイルをやり取りする方法は、[iPhoneのメモ帳](guide:notepad-for-iphone)で説明しています。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "CRLFとLFの違いは何ですか？",
+   "a": "CRLFはキャリッジリターンとラインフィードの2文字（\\r\\n）で、Windowsの方式です。LFはラインフィード1文字（\\n）で、macOS、Linux、iOS、Androidが使います。"
+  },
+  {
+   "q": "WindowsはCRLFとLFのどちらを使いますか？",
+   "a": "Windowsは昔からCRLFです。Windows 10のOctober 2018 Update以降は、メモ帳もLFのファイルを読み、LFのまま保存できます。Windowsのエディタのほとんどはどちらも扱えます。"
+  },
+  {
+   "q": "MacはCRとLFのどちらを使いますか？",
+   "a": "現在のmacOSはLinuxと同じLFです。CRを使っていたのは、2001年より前のバージョン9までの旧Mac OSだけです。"
+  },
+  {
+   "q": "CRLFをLFに変換するには？",
+   "a": "MacとLinuxでは、tr -d '\\r' < in.txt > out.txt、またはインストール済みならdos2unix file.txtです。Windowsでは、VS CodeのステータスバーでCRLFをクリックしてLFを選ぶか、Notepad++の「編集」›「改行コード」を使います。"
+  },
+  {
+   "q": "行末の^Mは何ですか？",
+   "a": "^Mは、ターミナルやVimでのキャリッジリターン文字の表示です。ファイルがWindows（CRLF）の改行コードだという意味です。dos2unixかsed $'s/\\r$//'で取り除けます。"
+  },
+  {
+   "q": "「/bin/bash^M: bad interpreter」を直すには？",
+   "a": "スクリプトがCRLFの改行コードで保存されています。dos2unix script.shかsed -i 's/\\r$//' script.sh（macOSではsed -i '' $'s/\\r$//' script.sh）でLFに変換し、もう一度実行します。"
+  },
+  {
+   "q": "GitではLFとCRLFのどちらを使うべき？",
+   "a": "リポジトリにはLFで保存し、* text=autoと書いた.gitattributesファイルで管理しましょう。シェルスクリプトはeol=lf、Windowsのバッチファイルはeol=crlfに指定します。"
+  },
+  {
+   "q": "ファイルがCRLFかLFかを確認するには？",
+   "a": "MacやLinuxではfile name.txtを実行します。Windowsでは、メモ帳かVS Codeのステータスバーに CRLF か LF が表示されます。"
+  }
+ ]
+}

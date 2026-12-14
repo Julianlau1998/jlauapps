@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sécuriser un serveur SSH : checklist et fail2ban</title>
+<meta name="description" content="Sécuriser SSH : connexion par clé seule, pas de root, AllowUsers, pare-feu ufw, fail2ban, mises à jour automatiques et vérification sshd -t, dans un ordre sûr.">
+<link rel="canonical" href="https://jlauapps.com/fr/guides/securiser-serveur-ssh/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/secure-ssh-server/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/ssh-server-absichern/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/proteger-servidor-ssh/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/securiser-serveur-ssh/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/secure-ssh-server/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/secure-ssh-server/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Sécuriser un serveur SSH : checklist et fail2ban">
+<meta property="og:description" content="Sécuriser SSH : connexion par clé seule, pas de root, AllowUsers, pare-feu ufw, fail2ban, mises à jour automatiques et vérification sshd -t, dans un ordre sûr.">
+<meta property="og:url" content="https://jlauapps.com/fr/guides/securiser-serveur-ssh/">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-secure-ssh-server.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6845231191">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Comment sécuriser un serveur SSH : la checklist de durcissement", "description": "Sécuriser SSH : connexion par clé seule, pas de root, AllowUsers, pare-feu ufw, fail2ban, mises à jour automatiques et vérification sshd -t, dans un ordre sûr.", "inLanguage": "fr", "datePublished": "2026-11-09", "dateModified": "2026-12-13", "mainEntityOfPage": "https://jlauapps.com/fr/guides/securiser-serveur-ssh/", "image": "https://jlauapps.com/assets/apps/serverline/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Serverline", "url": "https://jlauapps.com/fr/serverline/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://jlauapps.com/fr/guides/"}, {"@type": "ListItem", "position": 3, "name": "Comment sécuriser un serveur SSH : la checklist de durcissement", "item": "https://jlauapps.com/fr/guides/securiser-serveur-ssh/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment sécuriser mon serveur SSH ?", "acceptedAnswer": {"@type": "Answer", "text": "N’autorisez que la connexion par clé (PasswordAuthentication no), désactivez la connexion root (PermitRootLogin no), limitez les utilisateurs avec AllowUsers, n’autorisez que le port SSH dans un pare-feu, lancez fail2ban et activez les mises à jour de sécurité automatiques. Vérifiez chaque changement avec sudo sshd -t et gardez une deuxième session ouverte pendant vos tests."}}, {"@type": "Question", "name": "Qu’est-ce que le durcissement SSH ?", "acceptedAnswer": {"@type": "Answer", "text": "Durcir SSH, c’est modifier les réglages par défaut du serveur SSH pour que moins d’attaques puissent réussir : pas de mots de passe, pas de connexion root, moins d’utilisateurs et de fonctions autorisés, plus un pare-feu, fail2ban et des mises à jour autour."}}, {"@type": "Question", "name": "Ai-je encore besoin de fail2ban si la connexion par mot de passe est désactivée ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce n’est plus indispensable, car les bots ne peuvent pas deviner une clé. fail2ban garde quand même les logs lisibles, bloque tôt les scanners et protège les autres services que vous ajouterez plus tard. Sur un petit serveur, il ne coûte presque rien."}}, {"@type": "Question", "name": "Pourquoi fail2ban ne démarre-t-il pas le jail sshd sur Debian 12 ?", "acceptedAnswer": {"@type": "Answer", "text": "Debian 12 et suivantes écrivent les logs SSH dans le journal systemd et n’ont pas de /var/log/auth.log sauf si rsyslog est installé. Mettez backend = systemd dans la section [sshd] de /etc/fail2ban/jail.local et redémarrez fail2ban."}}, {"@type": "Question", "name": "J’ai réglé PasswordAuthentication no mais les mots de passe fonctionnent encore. Pourquoi ?", "acceptedAnswer": {"@type": "Answer", "text": "Un autre fichier le règle avant. sshd utilise la première valeur qu’il lit, et les fichiers de /etc/ssh/sshd_config.d/ comme 50-cloud-init.conf passent avant le reste du fichier principal. Lancez sudo sshd -T | grep passwordauthentication et placez votre réglage dans un fichier comme 00-hardening.conf."}}, {"@type": "Question", "name": "Faut-il changer le port SSH 22 ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est facultatif. Un autre port signifie moins de lignes de bots dans le log, mais aucune vraie protection. La connexion par clé seule compte bien davantage. Si vous le changez, autorisez d’abord le nouveau port dans tous les pare-feux et testez avant de fermer votre session."}}, {"@type": "Question", "name": "Redémarrer sshd coupe-t-il ma session SSH actuelle ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Recharger ou redémarrer le service SSH garde les sessions existantes ouvertes, seules les nouvelles connexions utilisent les nouveaux réglages. C’est pourquoi vous testez avec une deuxième connexion pendant que la première reste ouverte."}}, {"@type": "Question", "name": "Comment débannir ma propre IP dans fail2ban ?", "acceptedAnswer": {"@type": "Answer", "text": "Connectez-vous depuis un autre réseau ou via la console de votre hébergeur et lancez sudo fail2ban-client set sshd unbanip VOTRE_IP. Ajoutez votre IP à ignoreip dans jail.local pour que cela ne se reproduise pas."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#22c55e">
+<header class="topbar">
+  <a class="brand" href="/fr/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/fr/#apps">Apps</a>
+    <a href="/fr/guides/">Guides</a>
+    <a class="nav-contact" href="/fr/#contact">Contact</a>
+    <details class="lang-menu"><summary aria-label="Langue: Français"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Français</span></summary><ul><li><a href="/guides/secure-ssh-server/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/ssh-server-absichern/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/proteger-servidor-ssh/" hreflang="es" lang="es">Español</a></li><li><a href="/fr/guides/securiser-serveur-ssh/" hreflang="fr" lang="fr" aria-current="true">Français</a></li><li><a href="/ja/guides/secure-ssh-server/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/fr/">JL Apps</a> › <a href="/fr/guides/">Guides</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guides pour Serverline</p>
+    <h1>Comment sécuriser un serveur SSH : la checklist de durcissement</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-13">Mis à jour : décembre 2026</time></p>
+    <div class="guide-intro"><p>Pour sécuriser un serveur SSH, n’autorisez que la connexion par clé (PasswordAuthentication no), interdisez la connexion root (PermitRootLogin no), limitez SSH aux utilisateurs qui en ont besoin (AllowUsers), n’ouvrez que le port SSH dans un pare-feu comme ufw, bannissez les échecs de connexion répétés avec fail2ban, et installez automatiquement les mises à jour de sécurité. Ces six étapes arrêtent presque toutes les attaques réelles contre SSH. Le reste n’est que réglage fin.</p><p>Cette checklist parcourt chaque étape dans un ordre sûr, avec les réglages exacts de sshd_config et les commandes pour les vérifier. La règle la plus importante vient en premier : gardez une deuxième session ouverte et lancez sshd -t avant chaque rechargement, pour qu’une faute de frappe ne vous enferme jamais hors de votre propre serveur. À la fin, vous trouverez un fichier de durcissement complet à copier, et une courte liste de conseils populaires dont vous pouvez vous passer.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="56" height="56">
+      <div><p class="kicker">L’app qu’il vous faut</p><a class="name" href="/fr/serverline/">Serverline: Client SSH et SFTP</a><p>Terminal, tmux et widgets</p></div>
+      <a class="store-badge" href="https://apps.apple.com/fr/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-fr-fr.svg" width="171" height="54" alt="Télécharger dans l’App Store"></a>
+    </div>
+    <details class="toc" open><summary>Sur cette page</summary><ol><li><a href="#la-checklist-de-durcissement-ssh-en-un-coup-dil">La checklist de durcissement SSH en un coup d’œil</a></li><li><a href="#avant-de-toucher-a-quoi-que-ce-soit-comment-ne-pas-senfermer">Avant de toucher à quoi que ce soit : comment ne pas s’enfermer dehors</a></li><li><a href="#ou-placer-vos-reglages-sshd-config-d-et-la-premiere-valeur-g">Où placer vos réglages : sshd_config.d et « la première valeur gagne »</a></li><li><a href="#etape-1-nautoriser-que-la-connexion-par-cle-ssh">Étape 1 : n’autoriser que la connexion par clé SSH</a></li><li><a href="#etape-2-desactiver-la-connexion-root-en-ssh">Étape 2 : désactiver la connexion root en SSH</a></li><li><a href="#etape-3-nautoriser-que-les-utilisateurs-qui-ont-besoin-de-ss">Étape 3 : n’autoriser que les utilisateurs qui ont besoin de SSH</a></li><li><a href="#etape-4-reduire-la-surface-dattaque">Étape 4 : réduire la surface d’attaque</a></li><li><a href="#appliquer-et-verifier-sshd-t-sshd-t-et-reload">Appliquer et vérifier : sshd -t, sshd -T et reload</a></li><li><a href="#etape-5-pare-feu-avec-ufw">Étape 5 : pare-feu avec ufw</a></li><li><a href="#etape-6-fail2ban-pour-ssh">Étape 6 : fail2ban pour SSH</a></li><li><a href="#les-commandes-fail2ban-dont-vous-aurez-besoin">Les commandes fail2ban dont vous aurez besoin</a></li><li><a href="#etape-7-installer-automatiquement-les-mises-a-jour-de-securi">Étape 7 : installer automatiquement les mises à jour de sécurité</a></li><li><a href="#etape-8-facultative-authentification-a-deux-facteurs">Étape 8 (facultative) : authentification à deux facteurs</a></li><li><a href="#verifier-le-resultat-logs-et-ssh-audit">Vérifier le résultat : logs et ssh-audit</a></li><li><a href="#ce-dont-vous-pouvez-vous-passer">Ce dont vous pouvez vous passer</a></li><li><a href="#le-fichier-de-durcissement-complet-a-copier">Le fichier de durcissement complet à copier</a></li><li><a href="#gerer-un-serveur-durci-depuis-liphone-lipad-ou-le-mac">Gérer un serveur durci depuis l’iPhone, l’iPad ou le Mac</a></li></ol></details>
+    <section id="la-checklist-de-durcissement-ssh-en-un-coup-dil"><h2>La checklist de durcissement SSH en un coup d’œil</h2><div class="table-wrap"><table><thead><tr><th>Étape</th><th>Réglage ou commande</th><th>Ce que cela bloque</th></tr></thead><tbody><tr><td>1. Clés seulement</td><td><code>PasswordAuthentication no</code></td><td>La devinette de mots de passe, les mots de passe réutilisés ou fuités</td></tr><tr><td>2. Pas de connexion root</td><td><code>PermitRootLogin no</code></td><td>Les attaques sur le seul nom d’utilisateur que tout serveur possède</td></tr><tr><td>3. Liste blanche</td><td><code>AllowUsers deploy</code></td><td>Les connexions via des comptes oubliés ou de service</td></tr><tr><td>4. Moins de surface d’attaque</td><td><code>MaxAuthTries 3</code>, <code>X11Forwarding no</code></td><td>Les longues sessions de devinette, les fonctions inutilisées</td></tr><tr><td>5. Pare-feu</td><td><code>ufw allow OpenSSH</code>, <code>ufw enable</code></td><td>L’accès à tous les autres ports</td></tr><tr><td>6. fail2ban</td><td><code>[sshd] enabled = true</code></td><td>Le bruit dans les logs et les tentatives répétées d’une même IP</td></tr><tr><td>7. Mises à jour</td><td><code>unattended-upgrades</code></td><td>Les failles connues d’OpenSSH et du système</td></tr><tr><td>8. Facultatif : 2FA</td><td><code>AuthenticationMethods publickey,keyboard-interactive</code></td><td>Une clé volée seule ne suffit plus</td></tr></tbody></table></div></section><section id="avant-de-toucher-a-quoi-que-ce-soit-comment-ne-pas-senfermer"><h2>Avant de toucher à quoi que ce soit : comment ne pas s’enfermer dehors</h2><p>Chaque erreur dans sshd_config peut vous coûter l’accès au serveur. Quatre habitudes rendent le durcissement sûr : gardez la session actuelle ouverte et ouvrez-en une deuxième en secours, vérifiez le fichier avec sshd -t après chaque changement, appliquez-le avec reload plutôt qu’un redémarrage, et testez avec une nouvelle connexion avant de fermer les anciennes. Un reload ou un restart de sshd ne met pas fin aux sessions déjà ouvertes : votre session de secours reste utilisable même si les nouveaux réglages sont faux.</p><p class="callout warn"><strong>Important</strong>trouvez avant de commencer comment joindre votre serveur sans SSH. Presque tous les hébergeurs ont une console web ou un système de secours (KVM ou mode rescue chez OVHcloud, console chez Scaleway, Hetzner et DigitalOcean, EC2 Serial Console chez AWS, Console Connection chez Oracle Cloud). Pour un Raspberry Pi ou un serveur à la maison, c’est un clavier et un écran.</p><pre><code># 1. gardez cette session ouverte, ouvrez-en une DEUXIÈME et restez-y connecté aussi
+# 2. après chaque changement : vérifier la syntaxe
+sudo sshd -t &amp;&amp; echo OK
+# 3. appliquer sans couper les sessions existantes
+sudo systemctl reload ssh      # Debian, Ubuntu
+sudo systemctl reload sshd     # Fedora, RHEL, Rocky, Alma, Arch
+# 4. tester avec une NOUVELLE connexion avant de fermer les anciennes
+ssh deploy@203.0.113.10</code></pre></section><section id="ou-placer-vos-reglages-sshd-config-d-et-la-premiere-valeur-g"><h2>Où placer vos réglages : sshd_config.d et « la première valeur gagne »</h2><p>Sur Debian, Ubuntu, Fedora et RHEL, /etc/ssh/sshd_config commence par Include /etc/ssh/sshd_config.d/*.conf. Pour la plupart des options, sshd utilise la première valeur qu’il lit : un fichier de sshd_config.d l’emporte donc sur tout ce qui se trouve plus bas dans le fichier principal. C’est pourquoi modifier PasswordAuthentication dans le fichier principal reste parfois sans effet : les images cloud fournissent souvent /etc/ssh/sshd_config.d/50-cloud-init.conf avec PasswordAuthentication yes.</p><p>La méthode propre est un fichier à vous qui passe avant tous les autres dans l’ordre alphabétique, par exemple 00-hardening.conf. Il est lu en premier, survit aux mises à jour de paquets et regroupe vos changements au même endroit. sshd -T montre quelle valeur l’emporte réellement.</p><pre><code># quels fichiers complémentaires existent, et que règlent-ils ?
+ls /etc/ssh/sshd_config.d/
+grep -r . /etc/ssh/sshd_config.d/
+
+# la ligne Include est-elle en haut du fichier principal ?
+grep -n Include /etc/ssh/sshd_config
+
+# créer votre propre fichier, lu en premier
+sudo nano /etc/ssh/sshd_config.d/00-hardening.conf</code></pre></section><section id="etape-1-nautoriser-que-la-connexion-par-cle-ssh"><h2>Étape 1 : n’autoriser que la connexion par clé SSH</h2><p>Les mots de passe peuvent être devinés, réutilisés ou fuiter. Une clé SSH ne se devine pas : désactiver la connexion par mot de passe supprime la cible principale des bots qui scannent Internet toute la journée. Assurez-vous d’abord que votre connexion par clé fonctionne : connectez-vous avec la clé dans une nouvelle fenêtre, et seulement ensuite désactivez les mots de passe. Si la connexion par clé échoue, notre guide sur <a href="/fr/guides/ssh-permission-denied-publickey/">Permission denied (publickey)</a> passe toutes les causes en revue.</p><p>KbdInteractiveAuthentication no compte aussi : avec UsePAM yes, keyboard-interactive peut demander le mot de passe via PAM, ce qui serait une deuxième façon de se connecter par mot de passe. Ne le laissez activé que si vous ajoutez la connexion à deux facteurs (étape 8).</p><pre><code># /etc/ssh/sshd_config.d/00-hardening.conf
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no</code></pre></section><section id="etape-2-desactiver-la-connexion-root-en-ssh"><h2>Étape 2 : désactiver la connexion root en SSH</h2><p>Chaque serveur Linux a un utilisateur nommé root, les bots l’essaient donc en premier. Connectez-vous avec un utilisateur normal et utilisez sudo à la place. La valeur par défaut d’OpenSSH est PermitRootLogin prohibit-password, qui autorise encore root avec une clé. PermitRootLogin no ferme aussi cette porte, et chaque action d’administration apparaît ensuite dans le log avec un nom d’utilisateur personnel.</p><p>Chez beaucoup d’hébergeurs de VPS, vous n’avez d’abord que root. Créez votre propre utilisateur avant de changer le réglage, copiez-lui la clé et testez la connexion et sudo dans une deuxième fenêtre.</p><pre><code># sur le serveur, en root : créer un utilisateur avec les droits sudo
+adduser deploy
+usermod -aG sudo deploy        # Debian, Ubuntu
+# usermod -aG wheel deploy     # Fedora, RHEL, Rocky, Alma
+
+# donner au nouvel utilisateur la même clé SSH que root
+mkdir -p /home/deploy/.ssh
+cp /root/.ssh/authorized_keys /home/deploy/.ssh/
+chown -R deploy:deploy /home/deploy/.ssh
+chmod 700 /home/deploy/.ssh
+chmod 600 /home/deploy/.ssh/authorized_keys
+
+# tester dans une nouvelle fenêtre : connexion et sudo doivent marcher
+ssh deploy@203.0.113.10
+sudo whoami                    # affiche : root</code></pre></section><section id="etape-3-nautoriser-que-les-utilisateurs-qui-ont-besoin-de-ss"><h2>Étape 3 : n’autoriser que les utilisateurs qui ont besoin de SSH</h2><p>AllowUsers transforme SSH en liste blanche : seuls les utilisateurs listés peuvent se connecter, tous les autres sont refusés même avec une clé valide. Cela vous protège des comptes de service ou des anciens utilisateurs oubliés. Un motif comme user@198.51.100.0/24 n’autorise un utilisateur que depuis un réseau. AllowGroups fonctionne de la même façon avec des noms de groupe et simplifie les choses quand plusieurs admins partagent un serveur.</p><p class="callout warn"><strong>Important</strong>mettez votre propre utilisateur dans la liste. Si vous réglez AllowUsers en vous oubliant, la prochaine connexion échoue. Gardez la session de secours ouverte jusqu’à ce que vous ayez testé une nouvelle connexion.</p><pre><code># seuls ces utilisateurs peuvent se connecter en SSH
+AllowUsers deploy anna
+
+# deploy seulement depuis le réseau du bureau, anna de partout
+AllowUsers deploy@198.51.100.0/24 anna
+
+# ou par groupe : ajoutez des utilisateurs avec  sudo usermod -aG sshusers anna
+AllowGroups sshusers</code></pre></section><section id="etape-4-reduire-la-surface-dattaque"><h2>Étape 4 : réduire la surface d’attaque</h2><p>Ces réglages sont de petits gains. Désactivez ce que vous n’utilisez pas et gardez le reste : si vous utilisez des tunnels SSH pour des bases de données ou des interfaces web, laissez AllowTcpForwarding activé.</p><div class="table-wrap"><table><thead><tr><th>Option</th><th>Par défaut</th><th>Recommandé</th><th>Remarque</th></tr></thead><tbody><tr><td><code>MaxAuthTries</code></td><td>6</td><td>3</td><td>Trop bas, cela donne « Too many authentication failures » si votre agent contient beaucoup de clés</td></tr><tr><td><code>LoginGraceTime</code></td><td>120</td><td>30</td><td>Secondes pour terminer la connexion</td></tr><tr><td><code>X11Forwarding</code></td><td>no (Debian/Ubuntu mettent yes)</td><td>no</td><td>Utile seulement pour des apps graphiques via SSH</td></tr><tr><td><code>AllowAgentForwarding</code></td><td>yes</td><td>no</td><td>Sauf si vous utilisez ssh -A exprès</td></tr><tr><td><code>AllowTcpForwarding</code></td><td>yes</td><td>no, ou garder</td><td>Nécessaire pour les tunnels SSH et la redirection de port</td></tr><tr><td><code>PermitEmptyPasswords</code></td><td>no</td><td>no</td><td>Ne jamais changer</td></tr><tr><td><code>DisableForwarding</code></td><td>no</td><td>yes pour les utilisateurs restreints</td><td>Désactive toutes les redirections d’un coup</td></tr></tbody></table></div></section><section id="appliquer-et-verifier-sshd-t-sshd-t-et-reload"><h2>Appliquer et vérifier : sshd -t, sshd -T et reload</h2><p>sshd -t ne vérifie que la syntaxe. sshd -T affiche la configuration effective, après tous les fichiers Include et les valeurs par défaut : c’est la seule réponse fiable à la question « la connexion par mot de passe est-elle vraiment désactivée ? ». Rechargez ensuite et testez depuis l’extérieur : une tentative par mot de passe doit se terminer par Permission denied (publickey).</p><pre><code># 1. vérification de la syntaxe (aucune sortie = tout va bien)
+sudo sshd -t
+
+# 2. les réglages que sshd utilise vraiment, après tous les fichiers Include
+sudo sshd -T | grep -iE &#x27;^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|pubkeyauthentication|allowusers|allowgroups|maxauthtries|x11forwarding)&#x27;
+
+# 3. appliquer
+sudo systemctl reload ssh      # Debian, Ubuntu (sshd sur les autres distributions)
+
+# 4. depuis votre ordinateur : la connexion par mot de passe doit être refusée
+ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password deploy@203.0.113.10
+# attendu : deploy@203.0.113.10: Permission denied (publickey).</code></pre></section><a class="guide-feature" href="/fr/serverline/" style="--accent:#22c55e"><span class="gf-phone"><picture><source srcset="/assets/apps/serverline/card-en-home.webp" type="image/webp"><img src="/assets/apps/serverline/card-en-home.jpg" alt="Serverline" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/serverline/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Le faire avec Serverline</b><small>Terminal, tmux et widgets</small><em>En savoir plus →</em></span></a><section id="etape-5-pare-feu-avec-ufw"><h2>Étape 5 : pare-feu avec ufw</h2><p>Un pare-feu garantit que seuls les ports voulus sont joignables. Sur Debian et Ubuntu, ufw est l’option la plus simple. Autorisez d’abord SSH, puis seulement activez le pare-feu : ufw vous avertit quand vous l’activez via SSH, car une règle manquante vous couperait l’accès.</p><p>ufw limit bloque une IP qui ouvre 6 connexions ou plus en 30 secondes. C’est une alternative légère à fail2ban, mais elle vous touche aussi si vous ouvrez beaucoup de sessions rapidement, par exemple avec des scripts.</p><p>À noter : les serveurs cloud ont souvent un deuxième pare-feu dans le panneau de l’hébergeur (groupes de sécurité AWS, Hetzner Cloud Firewall, pare-feu réseau OVHcloud, listes de sécurité Oracle). Les deux doivent autoriser le port 22. Si SSH ne marche plus après un changement de pare-feu, notre guide sur <a href="/fr/guides/ssh-connection-refused-port-22/">Connection refused et les timeouts</a> vous aide.</p><pre><code>sudo apt install ufw
+sudo ufw app list              # affiche le profil &quot;OpenSSH&quot;
+
+# autoriser SSH AVANT d’activer le pare-feu
+sudo ufw allow OpenSSH         # ou : sudo ufw allow 22/tcp
+# facultatif à la place : bloquer les IP avec 6+ connexions en 30 secondes
+# sudo ufw limit OpenSSH
+
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw enable
+sudo ufw status verbose</code></pre></section><section id="etape-6-fail2ban-pour-ssh"><h2>Étape 6 : fail2ban pour SSH</h2><p>fail2ban lit le log SSH et bloque les adresses IP qui échouent trop souvent, par défaut pendant 10 minutes après 5 échecs en 10 minutes. Avec la connexion par clé seule, les bots ne peuvent de toute façon pas entrer, mais fail2ban garde le log lisible et ralentit ceux qui insistent. Placez vos réglages dans /etc/fail2ban/jail.local, jamais dans jail.conf.</p><p>Debian 12 et les versions suivantes n’écrivent pas /var/log/auth.log par défaut : le jail sshd refuse alors de démarrer avec « Have not found any log file for sshd jail ». backend = systemd fait lire le journal systemd à fail2ban. Ajoutez votre propre IP à ignoreip pour que quelques fautes de frappe ne vous enferment pas dehors.</p><pre><code>sudo apt install fail2ban
+
+# /etc/fail2ban/jail.local  (ne modifiez jamais jail.conf, les mises à jour l’écrasent)
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+# les récidivistes sont bannis plus longtemps
+bantime.increment = true
+bantime.maxtime   = 1w
+# ne jamais vous bannir vous-même (IP de la maison ou du bureau)
+ignoreip = 127.0.0.1/8 ::1 198.51.100.7
+
+[sshd]
+enabled = true
+# Debian 12 et suivantes écrivent dans le journal, pas dans /var/log/auth.log
+backend = systemd</code></pre></section><section id="les-commandes-fail2ban-dont-vous-aurez-besoin"><h2>Les commandes fail2ban dont vous aurez besoin</h2><pre><code>sudo systemctl enable --now fail2ban
+sudo systemctl restart fail2ban          # après avoir modifié jail.local
+
+sudo fail2ban-client status sshd         # tentatives échouées et IP bannies
+sudo fail2ban-client set sshd unbanip 198.51.100.7
+sudo journalctl -u fail2ban -n 50        # erreurs au démarrage</code></pre></section><section id="etape-7-installer-automatiquement-les-mises-a-jour-de-securi"><h2>Étape 7 : installer automatiquement les mises à jour de sécurité</h2><p>La plupart des intrusions exploitent des failles connues qui ont déjà un correctif. unattended-upgrades installe les mises à jour de sécurité chaque jour. Ubuntu Server l’a activé par défaut, sur Debian vous l’activez en deux commandes. Certaines mises à jour (noyau, OpenSSL) ne prennent effet qu’après un redémarrage : vérifiez de temps en temps si l’une d’elles est en attente.</p><pre><code># Debian (Ubuntu Server l’a déjà installé et activé)
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+
+# vérifier qu’il tourne
+systemctl status unattended-upgrades
+sudo unattended-upgrade --dry-run --debug | tail
+
+# Ubuntu : le serveur doit-il redémarrer après les mises à jour ?
+ls /var/run/reboot-required 2&gt;/dev/null &amp;&amp; echo &quot;redémarrage nécessaire&quot;</code></pre></section><section id="etape-8-facultative-authentification-a-deux-facteurs"><h2>Étape 8 (facultative) : authentification à deux facteurs</h2><p>Avec AuthenticationMethods publickey,keyboard-interactive, sshd demande après la clé un code à usage unique issu d’une app d’authentification. Un ordinateur volé ou une clé copiée ne suffit alors plus. Cela vaut la peine pour les serveurs accessibles à plusieurs personnes ou qui contiennent des données sensibles. Comment la mettre en place sans vous enfermer dehors : voyez notre guide sur <a href="/fr/guides/authentification-deux-facteurs-ssh/">l’authentification à deux facteurs pour SSH</a>.</p></section><section id="verifier-le-resultat-logs-et-ssh-audit"><h2>Vérifier le résultat : logs et ssh-audit</h2><p>Le log montre si les bots échouent désormais au bon endroit : avec la connexion par clé seule, vous voyez des lignes comme Connection closed by authenticating user ou Invalid user, mais plus d’échecs de mot de passe. ssh-audit (paquet ssh-audit sur Debian et Ubuntu) vérifie le serveur depuis l’extérieur et liste les algorithmes faibles, s’il y en a. Les versions actuelles d’OpenSSH utilisent des valeurs par défaut sûres, vous ne trouverez donc en général rien à corriger.</p><pre><code># connexions échouées aujourd’hui (l’unité est &quot;ssh&quot; sur Debian/Ubuntu, &quot;sshd&quot; ailleurs)
+sudo journalctl -u ssh --since today | grep -iE &#x27;failed|invalid user&#x27;
+
+# connexions réussies
+sudo journalctl -u ssh --since today | grep Accepted
+
+# auditer les algorithmes et réglages du serveur depuis votre ordinateur
+ssh-audit 203.0.113.10</code></pre></section><section id="ce-dont-vous-pouvez-vous-passer"><h2>Ce dont vous pouvez vous passer</h2><ul><li>Changer le port SSH : cela réduit le bruit dans les logs, mais ce n’est pas une protection, les scanners de ports le trouvent en quelques secondes. Si vous le faites, ouvrez d’abord le nouveau port dans tous les pare-feux. Sur Ubuntu 22.10 et suivantes, sshd démarre via ssh.socket : un nouveau Port demande aussi sudo systemctl daemon-reload et sudo systemctl restart ssh.socket.</li><li>Vos propres listes Ciphers, MACs et KexAlgorithms : les valeurs par défaut d’OpenSSH sont modernes. Les listes copiées d’anciens articles de blog retirent souvent de bons algorithmes ou cassent d’anciens clients.</li><li>Le port knocking et le blocage de pays entiers : beaucoup d’efforts, et avec la connexion par clé seule, cela n’apporte presque rien.</li><li>Des bannissements très longs ou permanents : les bots changent d’IP sans arrêt. Une heure avec bantime.increment suffit.</li><li>OpenSSH 9.8 et suivants (Debian 13, Fedora récent) intègrent PerSourcePenalties et ralentissent les adresses qui échouent sans cesse. fail2ban reste utile en plus, mais moins urgent.</li></ul></section><section id="le-fichier-de-durcissement-complet-a-copier"><h2>Le fichier de durcissement complet à copier</h2><p>Adaptez AllowUsers à vos noms d’utilisateur, enregistrez le fichier, lancez sudo sshd -t, rechargez et testez dans une nouvelle fenêtre pendant que l’ancienne session reste ouverte.</p><pre><code># /etc/ssh/sshd_config.d/00-hardening.conf
+# Vérifier avec : sudo sshd -t &amp;&amp; sudo sshd -T
+
+# Connexion : clés seulement, pas de root
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+
+# Qui peut se connecter
+AllowUsers deploy anna
+
+# Moins de chances pour la devinette et les connexions qui traînent
+MaxAuthTries 3
+LoginGraceTime 30
+
+# Désactiver ce que vous n’utilisez pas
+X11Forwarding no
+AllowAgentForwarding no
+# AllowTcpForwarding no      # seulement si vous n’utilisez jamais de tunnels SSH</code></pre></section><section id="gerer-un-serveur-durci-depuis-liphone-lipad-ou-le-mac"><h2>Gérer un serveur durci depuis l’iPhone, l’iPad ou le Mac</h2><p>La connexion par clé seule et la 2FA fonctionnent tout aussi bien sur un téléphone. <a class="app-mention" href="/fr/serverline/">Serverline</a>: Client SSH et SFTP pour iPhone, iPad et Mac peut générer des clés Ed25519, ECDSA et RSA ou garder une clé dans la Secure Enclave, d’où elle ne peut jamais sortir. La connexion à deux facteurs (keyboard-interactive) fait partie de la version gratuite, et l’app vous avertit clairement quand la clé d’hôte d’un serveur change. Notre guide sur <a href="/fr/guides/cle-ssh-iphone/">les clés SSH sur iPhone</a> montre comment ajouter la clé à un serveur avant de désactiver les mots de passe.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/serverline/icon.webp" alt="Serverline app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">L’app qu’il vous faut</p>
+        <h2><a href="/fr/serverline/">Serverline: Client SSH et SFTP</a></h2>
+        <p>Vos serveurs dans la poche : un vrai terminal, tmux qui résiste aux coupures, un éditeur SFTP, des widgets CPU, RAM et disque, et des alertes en cas de panne.</p>
+        <a class="store-badge" href="https://apps.apple.com/fr/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-fr-fr.svg" width="171" height="54" alt="Télécharger dans l’App Store"></a>
+        <a class="text-link" href="/fr/serverline/">En savoir plus →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Questions fréquentes</h2><div class="faq-list"><details><summary>Comment sécuriser mon serveur SSH ?</summary><p>N’autorisez que la connexion par clé (PasswordAuthentication no), désactivez la connexion root (PermitRootLogin no), limitez les utilisateurs avec AllowUsers, n’autorisez que le port SSH dans un pare-feu, lancez fail2ban et activez les mises à jour de sécurité automatiques. Vérifiez chaque changement avec sudo sshd -t et gardez une deuxième session ouverte pendant vos tests.</p></details><details><summary>Qu’est-ce que le durcissement SSH ?</summary><p>Durcir SSH, c’est modifier les réglages par défaut du serveur SSH pour que moins d’attaques puissent réussir : pas de mots de passe, pas de connexion root, moins d’utilisateurs et de fonctions autorisés, plus un pare-feu, fail2ban et des mises à jour autour.</p></details><details><summary>Ai-je encore besoin de fail2ban si la connexion par mot de passe est désactivée ?</summary><p>Ce n’est plus indispensable, car les bots ne peuvent pas deviner une clé. fail2ban garde quand même les logs lisibles, bloque tôt les scanners et protège les autres services que vous ajouterez plus tard. Sur un petit serveur, il ne coûte presque rien.</p></details><details><summary>Pourquoi fail2ban ne démarre-t-il pas le jail sshd sur Debian 12 ?</summary><p>Debian 12 et suivantes écrivent les logs SSH dans le journal systemd et n’ont pas de /var/log/auth.log sauf si rsyslog est installé. Mettez backend = systemd dans la section [sshd] de /etc/fail2ban/jail.local et redémarrez fail2ban.</p></details><details><summary>J’ai réglé PasswordAuthentication no mais les mots de passe fonctionnent encore. Pourquoi ?</summary><p>Un autre fichier le règle avant. sshd utilise la première valeur qu’il lit, et les fichiers de /etc/ssh/sshd_config.d/ comme 50-cloud-init.conf passent avant le reste du fichier principal. Lancez sudo sshd -T | grep passwordauthentication et placez votre réglage dans un fichier comme 00-hardening.conf.</p></details><details><summary>Faut-il changer le port SSH 22 ?</summary><p>C’est facultatif. Un autre port signifie moins de lignes de bots dans le log, mais aucune vraie protection. La connexion par clé seule compte bien davantage. Si vous le changez, autorisez d’abord le nouveau port dans tous les pare-feux et testez avant de fermer votre session.</p></details><details><summary>Redémarrer sshd coupe-t-il ma session SSH actuelle ?</summary><p>Non. Recharger ou redémarrer le service SSH garde les sessions existantes ouvertes, seules les nouvelles connexions utilisent les nouveaux réglages. C’est pourquoi vous testez avec une deuxième connexion pendant que la première reste ouverte.</p></details><details><summary>Comment débannir ma propre IP dans fail2ban ?</summary><p>Connectez-vous depuis un autre réseau ou via la console de votre hébergeur et lancez sudo fail2ban-client set sshd unbanip VOTRE_IP. Ajoutez votre IP à ignoreip dans jail.local pour que cela ne se reproduise pas.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Mis à jour : décembre 2026</p><p>Julian Lau est un développeur indépendant basé à Bonn, en Allemagne. Il crée les apps de ce site et écrit lui-même ces guides.</p><a class="text-link" href="/fr/#apps">Toutes les apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Serverline">
+    <img src="/assets/apps/serverline/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/fr/serverline/">Serverline</a>
+    <p>Terminal, tmux et widgets</p>
+    <a class="store-badge" href="https://apps.apple.com/fr/app/id6845231191" rel="noopener"><img src="/assets/badges/badge-fr-fr.svg" width="171" height="54" alt="Télécharger dans l’App Store"></a>
+    <span class="fine">Gratuit sur l’App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Autres guides</h2><div class="guide-grid"><a class="guide-card" href="/fr/guides/authentification-deux-facteurs-ssh/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Authentification à deux facteurs pour SSH avec Google Authenticator (TOTP)</h3>
+  <p>Activer la 2FA pour SSH avec Google Authenticator : libpam-google-authenticator, PAM, AuthenticationMethods publickey,keyboard-interactive, tests et secours.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/ssh-permission-denied-publickey/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Corriger l’erreur SSH « Permission denied (publickey) »</h3>
+  <p>Corriger « Permission denied (publickey) » en SSH : mauvais utilisateur, clé absente d’authorized_keys, droits des fichiers, mauvaise clé, ssh -v, sshd_config.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/cle-ssh-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Clé SSH sur iPhone et iPad : la créer, l’ajouter au serveur, désactiver les mots de passe</h3>
+  <p>Générer une clé SSH sur iPhone ou iPad (Ed25519 ou Secure Enclave), l’ajouter à authorized_keys avec les bons droits, puis couper les mots de passe.</p>
+  <span class="more-link">Lire le guide →</span>
+</a><a class="guide-card" href="/fr/guides/ssh-sur-iphone/" style="--accent:#22c55e">
+  <span class="genre"><img src="/assets/apps/serverline/icon.webp" alt="" width="22" height="22" loading="lazy">Serverline</span>
+  <h3>Se connecter en SSH depuis votre iPhone ou iPad</h3>
+  <p>Se connecter en SSH depuis l’iPhone ou l’iPad : choisir un client, saisir hôte, utilisateur et port, vérifier la clé d’hôte, utiliser une clé et tmux.</p>
+  <span class="more-link">Lire le guide →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/fr/app/id6845231191" rel="noopener">
+  <img src="/assets/apps/serverline/icon.webp" alt="" width="40" height="40"><span><b>Serverline</b><small>Gratuit sur l’App Store</small></span><em>Obtenir</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Écrire et coder</h3><ul><li><a href="/fr/code-editor/">Code Editor</a></li><li><a href="/fr/python-editor/">Pylet</a></li><li><a href="/fr/dbeditor/">DB Editor</a></li><li><a href="/fr/serverline/">Serverline</a></li><li><a href="/fr/latex-editor/">Texlet</a></li><li><a href="/fr/markdown-editor/">Markdown Editor &amp; Visionneuse</a></li><li><a href="/fr/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jouer et apprendre</h3><ul><li><a href="https://yarnspace.app/fr/">YarnSpace</a></li><li><a href="/fr/cardfox/">Cardfox</a></li><li><a href="/fr/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Argent et business</h3><ul><li><a href="/fr/adnumbers/">AdNumbers</a></li><li><a href="/fr/connect-insights/">Connect Insights</a></li><li><a href="/fr/ranktutor/">RankTutor</a></li><li><a href="/fr/netora/">Netora</a></li><li><a href="/fr/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Santé et forme</h3><ul><li><a href="/fr/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculateurs du quotidien</h3><ul><li><a href="/fr/finance-tracker/">Finance Tracker</a></li><li><a href="/fr/gas-cost-calculator/">Calcul Coût Carburant &amp; Trajet</a></li><li><a href="/fr/mwst-rechner/">Calcul TVA</a></li><li><a href="/fr/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/fr/guides/">Guides</a></li><li><a href="/fr/#contact">Contact</a></li><li><a href="/imprint/">Mentions légales</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Langue"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

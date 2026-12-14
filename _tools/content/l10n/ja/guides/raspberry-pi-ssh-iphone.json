@@ -1,0 +1,292 @@
+{
+ "source": "raspberry-pi-ssh-iphone",
+ "app": "serverline",
+ "slug": "raspberry-pi-ssh-iphone",
+ "title": "iPhoneからRaspberry PiにSSH接続する方法",
+ "description": "iPhoneやiPadからRaspberry PiにSSH接続。SSHの有効化、PiのIPやraspberrypi.localの確認、鍵の使用、外出先から安全に接続する方法まで。",
+ "h1": "iPhoneとiPadからRaspberry PiにSSH接続：手順を順番に",
+ "intro": "iPhoneからRaspberry PiにSSHで接続するには、PiでSSHを有効にし（いちばん簡単なのは初回起動前のRaspberry Pi Imager）、hostname -Iでアドレスを調べるかraspberrypi.localを使い、作成したユーザー名でSSHアプリから接続します。標準のpiユーザーはもうないので、Imagerか初回起動時に作ったアカウントでログインします。\n\nそのためにはiPhoneがPiと同じWi-Fiにつながっている必要があります。このガイドでは、SSHを有効にする3つの方法、PiのIPの調べ方、iPhoneからの初回接続、鍵への切り替え、ポート22を開けずに自宅の外から安全にPiに届く方法、温度と状態を確認するコマンドを紹介します。",
+ "sections": [
+  {
+   "h2": "必要なもの",
+   "list": [
+    "SDカードかSSDにRaspberry Pi OS（LiteまたはDesktop）が入ったRaspberry Pi。",
+    "初回接続時に、PiとiPhoneまたはiPadが同じネットワークにあること。",
+    "iPhoneのSSHアプリ。選択肢は[iPhoneでSSHの概要](guide:ssh-on-iphone)で説明しています。",
+    "Raspberry Pi OSのインストール時に設定したユーザー名とパスワード（または鍵）。"
+   ]
+  },
+  {
+   "h2": "ステップ1：Raspberry PiでSSHを有効にする",
+   "paragraphs": [
+    "インストールしたばかりのRaspberry Pi OSでは、SSHは無効です。状況に合う方法を選びましょう。"
+   ],
+   "table": {
+    "head": [
+     "方法",
+     "使う場面",
+     "やり方"
+    ],
+    "rows": [
+     [
+      "Raspberry Pi Imager",
+      "初回起動前、画面は不要",
+      "OSのカスタマイズでホスト名、ユーザー名とパスワード、Wi-Fiを設定し、SSHを有効に（パスワードまたは公開鍵）"
+     ],
+     [
+      "raspi-config",
+      "キーボードと画面、またはターミナルがある",
+      "`sudo raspi-config`で Interface Options > SSH > Yes"
+     ],
+     [
+      "デスクトップの設定",
+      "デスクトップ版のRaspberry Pi OS",
+      "Control Centre > Interfaces > SSHをオン"
+     ],
+     [
+      "空の`ssh`ファイル",
+      "SDカードは書き込み済み、Piは未起動",
+      "ブートパーティション（`bootfs`）に`ssh`という名前の空ファイル（拡張子なし）を作る"
+     ],
+     [
+      "systemctl",
+      "すでにPiにログインしている",
+      "`sudo systemctl enable --now ssh`"
+     ]
+    ]
+   },
+   "list": [
+    "画面なしで使うPiにはImagerがいちばんです。ユーザー、Wi-Fi、SSHを一度に設定でき、公開鍵もすぐにPiに置けるので、ネットワーク越しにパスワードを使う必要がありません。",
+    "sshファイルはSSHを有効にするだけで、ユーザーは作りません。Imagerで設定していない新しいイメージでは、初回起動時にアカウントを作る必要があります。"
+   ]
+  },
+  {
+   "h2": "2022年から標準のpiユーザーはない",
+   "paragraphs": [
+    "古い解説記事には、ユーザーpi、パスワードraspberryでログインすると書かれています。これは2022年4月のRaspberry Pi OSのリリースで廃止されました。標準の認証情報は狙われやすいため、標準アカウントはもうありません。ユーザー名とパスワードはImagerか初回起動時の設定で自分で決め、その名前をSSHで使います。",
+    "補足：新しくインストールした環境でssh pi@raspberrypi.localがPermission deniedで失敗するなら、間違っているのはほぼ確実にパスワードではなくユーザー名です。"
+   ]
+  },
+  {
+   "h2": "ステップ2：Raspberry PiのIPアドレスを調べる",
+   "paragraphs": [
+    "名前とIPアドレスのどちらでも接続できます。まずは名前を試しましょう。何も調べずに済みます。"
+   ],
+   "table": {
+    "head": [
+     "方法",
+     "やること"
+    ],
+    "rows": [
+     [
+      "mDNS名",
+      "ホストに`raspberrypi.local`を使う。Imagerで別のホスト名を設定したなら`ホスト名.local`"
+     ],
+     [
+      "Pi上で",
+      "`hostname -I`でIPアドレスを表示。例：`192.168.1.42`"
+     ],
+     [
+      "ルーター",
+      "ルーターの管理画面（Buffaloなら192.168.11.1など）を開き、接続中の機器の一覧を見る"
+     ],
+     [
+      "パソコンから",
+      "`ping raspberrypi.local`の出力にIPが表示される"
+     ],
+     [
+      "ネットワークスキャナアプリ",
+      "iPhoneでローカルネットワークをスキャンし、Raspberry Piの機器を探す"
+     ]
+    ]
+   },
+   "list": [
+    "iOSはBonjourで.localの名前を解決するので、ほとんどのiPhoneアプリでraspberrypi.localをそのままホストとして使えます。",
+    "ルーターでPiに固定アドレスを割り当てましょう（DHCPの予約）。再起動してもIPが変わらず、保存した接続がそのまま使えます。"
+   ]
+  },
+  {
+   "h2": "ステップ3：iPhoneから接続する",
+   "paragraphs": [
+    "SSHアプリで、次の値で新しいサーバーを追加します。"
+   ],
+   "table": {
+    "head": [
+     "項目",
+     "値"
+    ],
+    "rows": [
+     [
+      "ホスト",
+      "`raspberrypi.local`またはIP。例：`192.168.1.42`"
+     ],
+     [
+      "ポート",
+      "`22`"
+     ],
+     [
+      "ユーザー",
+      "作成したユーザー名。例：`julia`"
+     ],
+     [
+      "認証",
+      "パスワード、または公開鍵をPiに置いた鍵"
+     ]
+    ]
+   },
+   "code": "# MacやLinuxのターミナルなら同じことを\nssh julia@raspberrypi.local",
+   "list": [
+    "初回接続時に、Piのホスト鍵のフィンガープリントが表示されます。承認すると保存され、変わったときには警告されます。Piを再インストールすると鍵は変わるので、その場合の警告は想定どおりです。",
+    "何も起こらない、またはno route to hostと表示される場合は、iOSがアプリにローカルネットワークへのアクセスを許可しているか確認しましょう：「設定」>「プライバシーとセキュリティ」>「ローカルネットワーク」。"
+   ]
+  },
+  {
+   "h2": "ステップ4：SSH鍵に切り替える",
+   "paragraphs": [
+    "鍵はパスワードより安全で、何も入力しないのでスマートフォンでは速く接続できます。iPhoneのアプリでEd25519鍵を作り、公開鍵をコピーしてPiに追加します。"
+   ],
+   "code": "mkdir -p ~/.ssh && chmod 700 ~/.ssh\necho 'ssh-ed25519 AAAAC3Nz... iphone' >> ~/.ssh/authorized_keys\nchmod 600 ~/.ssh/authorized_keys",
+   "list": [
+    "Imagerでセットアップするなら、SSHの公開鍵認証の欄にiPhoneの公開鍵を貼り付けられます。そうすれば初回起動の前から鍵がPiに入っています。",
+    "鍵が使えるようになったら、パスワードログインを無効にしましょう。Secure Enclave鍵やsshd_configの設定行を含む詳しい手順は[iPhoneでSSH鍵](guide:ssh-key-iphone)にあります。"
+   ]
+  },
+  {
+   "h2": "自宅の外からRaspberry Piにアクセスする",
+   "paragraphs": [
+    "raspberrypi.localや192.168.x.xが使えるのは自宅の中だけです。モバイルデータ通信や別のWi-FiからPiに届くには、ルーターでポート22を転送するのではなくVPNを使いましょう。開いたSSHポートは数分のうちにボットにスキャンされますが、VPNならPiはインターネットから見えないままです。"
+   ],
+   "table": {
+    "head": [
+     "方法",
+     "仕組み",
+     "向いている用途"
+    ],
+    "rows": [
+     [
+      "Tailscale",
+      "PiとiPhoneにインストールし、同じアカウントでサインイン。Piに固定の100.x.y.zアドレスと名前が付き、どこからでもSSHできる",
+      "いちばん手軽、CGNATの内側でも動く、個人利用は無料"
+     ],
+     [
+      "ルーターのWireGuard",
+      "WireGuard VPNを搭載したルーター（ASUSの現行モデルなど）なら、iPhoneのWireGuardアプリで自宅に接続",
+      "第三者のアカウント不要、自宅ネットワーク全体に届く"
+     ],
+     [
+      "PiでWireGuard",
+      "Pi自身がVPNサーバーになる。UDPポートを1つ転送する必要あり",
+      "すべてを自分で管理、設定の手間は多め"
+     ],
+     [
+      "Raspberry Pi Connect",
+      "Raspberry Pi公式のサービスで、ブラウザからリモートシェル",
+      "ネットワークの設定なしでたまにアクセス"
+     ],
+     [
+      "ポート22の転送",
+      "ルーターがSSHをPiに転送",
+      "避けるべき。どうしても使うなら鍵のみ、標準以外のポートで"
+     ]
+    ]
+   },
+   "code": "# PiにTailscaleを導入\ncurl -fsSL https://tailscale.com/install.sh | sh\nsudo tailscale up\ntailscale ip -4      # iPhoneから使うアドレス",
+   "list": [
+    "TailscaleとルーターのWireGuardは、プロバイダからグローバルIPv4アドレスがもらえない場合（CGNAT）でも使えます。日本では、IPv6 IPoE（v6プラスなど）でIPv4アドレスを共有している光回線でよくある状況です。Pi上に自分で立てるWireGuardサーバーには、外から届くアドレスが必要です。"
+   ]
+  },
+  {
+   "h2": "Raspberry Piを監視する：温度と状態",
+   "paragraphs": [
+    "接続したら、次のコマンドでPiが健康かどうかがわかります。vcgencmdはRaspberry Pi OSに含まれています。"
+   ],
+   "code": "vcgencmd measure_temp          # temp=48.2'C\nvcgencmd get_throttled         # throttled=0x0 なら問題なし\nuptime                         # 稼働時間と負荷\nfree -h                        # メモリ\ndf -h /                        # SDカードやSSDの空き容量\nwatch -n 2 vcgencmd measure_temp   # 温度をリアルタイム表示、Ctrl-cで停止\nsudo apt update && sudo apt full-upgrade   # アップデート",
+   "table": {
+    "head": [
+     "`get_throttled`のビット",
+     "意味"
+    ],
+    "rows": [
+     [
+      "`0x1`",
+      "現在、電圧不足（電源が弱い）"
+     ],
+     [
+      "`0x2`",
+      "現在、CPU周波数が制限されている"
+     ],
+     [
+      "`0x4`",
+      "現在、スロットリング中"
+     ],
+     [
+      "`0x8`",
+      "現在、ソフト温度制限が有効"
+     ],
+     [
+      "`0x10000`",
+      "起動後に電圧不足が発生した"
+     ],
+     [
+      "`0x20000`",
+      "起動後に周波数の制限が発生した"
+     ],
+     [
+      "`0x40000`",
+      "起動後にスロットリングが発生した"
+     ],
+     [
+      "`0x80000`",
+      "起動後にソフト温度制限が発生した"
+     ]
+    ]
+   },
+   "list": [
+    "値はこれらのビットの合計です。たとえば0x50000は、起動後に電圧不足とスロットリングの両方が起きたという意味です。より良い電源を用意しましょう。",
+    "Pi 4とPi 5は約80 °Cでスロットリングを始めます。それ以下なら問題ありません。負荷時にたびたび70 °C台になるなら、ヒートシンク、ファン、通気性の良いケースを検討しましょう。",
+    "サービス、Dockerコンテナ、ディスク使用量については、[iPhoneからLinuxサーバーを監視](guide:monitor-linux-server-iphone)をご覧ください。"
+   ]
+  },
+  {
+   "h2": "ServerlineでRaspberry Piを",
+   "paragraphs": [
+    "Serverlineは、Raspberry Piやホームラボを念頭に作ったiPhone、iPad、Mac向けのSSHクライアントです。名前かIPでPiを追加し、Ed25519鍵かSecure Enclave鍵を生成すれば、htop、nano、tmuxがパソコンと同じように動くフルカラーのターミナルで作業できます。無料版では、サーバー3台までターミナルの全機能と鍵が使えます。",
+    "Serverline Proでは、CPU、メモリ、ディスク、状態を表示するウィジェットとしてPiをホーム画面に置き、vcgencmd measure_tempのような読み取り専用コマンドで独自のメトリクスを追加し、Piがダウンしたりディスクがいっぱいになったりしたときにアラートを受け取れます。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "iPhoneからRaspberry PiにSSH接続するには？",
+   "a": "PiでSSHを有効にし、iPhoneを同じWi-Fiにつなぎ、SSHアプリをインストールして、ホストraspberrypi.local（またはPiのIP）、ポート22、作成したユーザー名でサーバーを追加します。初回接続時にホスト鍵を承認します。"
+  },
+  {
+   "q": "Raspberry PiのSSHの標準ユーザーとパスワードは？",
+   "a": "現在のRaspberry Pi OSにはありません。2022年4月以降、ユーザーはRaspberry Pi Imagerか初回起動時に作成します。ユーザーpi、パスワードraspberryが残っているのはとても古いイメージだけです。"
+  },
+  {
+   "q": "画面なしでRaspberry PiのSSHを有効にするには？",
+   "a": "カードに書き込む前に、Raspberry Pi ImagerのカスタマイズでSSHを有効にしてユーザーを設定します。書き込み済みのカードなら、ブートパーティションにsshという空のファイルを置けばSSHが有効になりますが、ユーザーアカウントは別に必要です。"
+  },
+  {
+   "q": "Raspberry PiのIPアドレスを調べるには？",
+   "a": "Piでhostname -Iを実行するか、ルーターの機器一覧を確認します。IPを使わずにraspberrypi.local（またはホスト名.local）に接続する方法もあります。"
+  },
+  {
+   "q": "raspberrypi.localが使えないのはなぜ？",
+   "a": "ホスト名が違う（Imagerで変えたかもしれません）、機器が別のネットワークやVLANにある、またはiOSでアプリにローカルネットワークの許可がない、のいずれかです。IPアドレスを直接使えば、名前解決の問題は除外できます。"
+  },
+  {
+   "q": "モバイルデータ通信でiPhoneからRaspberry Piを操作できますか？",
+   "a": "はい、VPN経由でできます。PiとiPhoneにTailscaleを入れるのがいちばん手軽で、ルーターのWireGuard VPNも使えます。Piへのポート22の転送は避けましょう。"
+  },
+  {
+   "q": "SSHでRaspberry Piの温度を確認するには？",
+   "a": "vcgencmd measure_tempを実行します。リアルタイムで見るならwatch -n 2 vcgencmd measure_tempです。vcgencmd get_throttledで、スロットリングや電圧不足があったかがわかります。"
+  },
+  {
+   "q": "ポート22でConnection refusedと出るのはなぜ？",
+   "a": "Piには届いていますが、SSHが動いていません。Pi本体でsudo raspi-configかsudo systemctl enable --now sshを実行して有効にしましょう。"
+  }
+ ]
+}

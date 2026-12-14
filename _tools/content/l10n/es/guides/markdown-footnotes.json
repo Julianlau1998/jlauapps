@@ -1,0 +1,159 @@
+{
+ "source": "markdown-footnotes",
+ "app": "markdown-editor",
+ "slug": "notas-al-pie-markdown",
+ "title": "Notas al pie en Markdown: sintaxis y dónde funcionan",
+ "description": "Cómo añadir una nota al pie en Markdown con [^1], qué apps la admiten (GitHub, Obsidian, Pandoc, no CommonMark), notas en línea y alternativas sin soporte.",
+ "h1": "Notas al pie en Markdown",
+ "intro": "Una nota al pie en Markdown tiene dos partes: una marca como [^1] en el texto y una línea que empieza por [^1]: en cualquier parte del documento con el contenido de la nota. El renderizador numera las marcas, las convierte en enlaces en superíndice y reúne todas las notas al final de la página.\n\nLas notas al pie no forman parte del CommonMark estándar. Son una extensión que admiten GitHub, GitLab, Obsidian, Pandoc y muchos generadores de sitios, mientras que otros muestran [^1] como texto normal. Abajo tienes la sintaxis con ejemplos para copiar, una tabla de compatibilidad, notas en línea y de varios párrafos, y alternativas para los sitios que no las admiten.",
+ "sections": [
+  {
+   "h2": "Sintaxis de las notas al pie",
+   "paragraphs": [
+    "Pon la marca justo después de la palabra o frase a la que se refiere, sin espacio delante. La definición empieza al principio de una línea con la misma etiqueta, dos puntos y un espacio. Puede ir en cualquier sitio: justo debajo del párrafo o todas las definiciones al final. Las notas renderizadas siempre aparecen abajo, numeradas en el orden en que aparecen las marcas en el texto, con un enlace de vuelta al punto del texto."
+   ],
+   "code": "Markdown se publicó en 2004.[^1] Hoy la mayoría de las apps siguen CommonMark.[^spec]\n\n[^1]: Creado por John Gruber, con la ayuda de Aaron Swartz.\n[^spec]: Consulta https://spec.commonmark.org para ver la especificación completa."
+  },
+  {
+   "h2": "¿Dónde funcionan las notas al pie de Markdown?",
+   "paragraphs": [
+    "La compatibilidad depende por completo del renderizador. Pruébalo con el ejemplo corto de arriba antes de escribir un documento largo lleno de notas."
+   ],
+   "table": {
+    "head": [
+     "Dónde",
+     "Notas al pie [^1]",
+     "Notas en línea ^[...]"
+    ],
+    "rows": [
+     [
+      "CommonMark (especificación)",
+      "No",
+      "No"
+     ],
+     [
+      "GitHub: archivos .md, issues, pull requests",
+      "Sí (no en las wikis)",
+      "No"
+     ],
+     [
+      "Obsidian",
+      "Sí",
+      "Sí, en la vista de lectura"
+     ],
+     [
+      "Pandoc",
+      "Sí",
+      "Sí"
+     ],
+     [
+      "Hugo (Goldmark), Jekyll (kramdown)",
+      "Sí",
+      "No"
+     ],
+     [
+      "Vista previa integrada de VS Code",
+      "No, solo con una extensión",
+      "No"
+     ],
+     [
+      "Python-Markdown",
+      "Con la extensión footnotes",
+      "No"
+     ],
+     [
+      "markdown-it",
+      "Con el plugin markdown-it-footnote",
+      "Sí, con ese plugin"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Etiquetas con nombre en lugar de números",
+   "paragraphs": [
+    "La etiqueta no tiene por qué ser un número. [^fuente] o [^nota-2024] ayudan a no perderse en un texto largo. Los lectores siguen viendo números, asignados por orden de aparición, así que nunca tienes que renumerar nada cuando añades una nota en medio. Las etiquetas no pueden contener espacios."
+   ],
+   "code": "El estudio encontró un efecto claro.[^miller]\n\n[^miller]: Miller et al., 2023, página 14."
+  },
+  {
+   "h2": "Notas al pie con varios párrafos o código",
+   "paragraphs": [
+    "Para que una nota continúe en varios párrafos, sangra las líneas siguientes. Pandoc y GitHub esperan cuatro espacios; la ayuda de Obsidian muestra dos. Las listas y los bloques de código dentro de una nota se sangran igual."
+   ],
+   "code": "Esta afirmación necesita contexto.[^larga]\n\n[^larga]: El primer párrafo de la nota.\n\n    Un segundo párrafo, con una sangría de cuatro espacios.\n\n    ```bash\n    echo \"código dentro de una nota al pie\"\n    ```"
+  },
+  {
+   "h2": "Notas al pie en línea",
+   "paragraphs": [
+    "Pandoc y Obsidian también aceptan la nota directamente en el texto: ^[Texto de la nota]. El acento circunflejo va fuera de los corchetes. Es rápido para notas cortas, pero no funciona en GitHub, donde se queda visible como texto. En Obsidian, las notas en línea se muestran en la vista de lectura, no en Live Preview."
+   ],
+   "code": "El texto plano dura décadas.^[A diferencia de muchos formatos de notas propietarios.]"
+  },
+  {
+   "h2": "Alternativas cuando no hay notas al pie",
+   "paragraphs": [
+    "Si tu renderizador muestra [^1] como texto, puedes montar las notas a mano. La opción 1 usa superíndice y anclas de HTML, y funciona en cualquier sitio donde se permita HTML. La opción 2 no necesita HTML: notas numeradas entre corchetes y una lista al final. Para fuentes en la web, a menudo basta con un enlace normal; mira [enlaces e imágenes en Markdown](guide:markdown-links-images)."
+   ],
+   "code": "<!-- Opción 1: HTML -->\nMarkdown se publicó en 2004.<sup><a href=\"#nota-1\">1</a></sup>\n\n<a name=\"nota-1\"></a>1. Creado por John Gruber.\n\n<!-- Opción 2: texto plano -->\nMarkdown se publicó en 2004. [1]\n\n---\n[1] Creado por John Gruber."
+  },
+  {
+   "h2": "¿Por qué no se ve mi nota al pie?",
+   "list": [
+    "El renderizador no admite notas al pie (mira la tabla). Entonces [^1] se queda como texto.",
+    "Faltan los dos puntos tras la etiqueta en la definición: [^1] Texto en lugar de [^1]: Texto.",
+    "La marca y la definición usan etiquetas distintas, por ejemplo [^1] y [^01].",
+    "La definición está sangrada o dentro de un elemento de lista o una cita, así que no se reconoce al principio de una línea.",
+    "Hay un espacio entre el circunflejo y la etiqueta: [^ 1] no funciona.",
+    "Una definición a la que nada hace referencia suele desaparecer del resultado."
+   ]
+  },
+  {
+   "h2": "Notas al pie, citas bibliográficas y PDF",
+   "paragraphs": [
+    "Para trabajos académicos, Pandoc va más allá de las notas al pie: puede dar formato a citas como [@miller2023] a partir de un archivo de bibliografía en cualquier estilo de citación. Si solo necesitas unas pocas fuentes, las notas al pie normales bastan.",
+    "Cuando exportas un archivo Markdown a PDF, las notas acaban al final del documento en las exportaciones basadas en HTML, y al pie de cada página solo con herramientas de composición como Pandoc con LaTeX. Cómo convertir un archivo Markdown en PDF desde el móvil se explica en [Markdown a PDF en el iPhone](guide:markdown-to-pdf-iphone)."
+   ]
+  },
+  {
+   "h2": "Escribir notas al pie en iPhone y iPad",
+   "paragraphs": [
+    "La sintaxis de las notas al pie es texto plano, así que puedes escribirla en cualquier editor, también en Markdown Editor en iPhone y iPad. El archivo sigue siendo un .md normal en la app Archivos, y las notas se muestran allí donde lo abra uno de los renderizadores marcados con «Sí» arriba, por ejemplo después de subirlo a GitHub o abrirlo en Obsidian. El circunflejo ^ está en la capa de símbolos del teclado de iOS, tras 123 y #+=."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo añado una nota al pie en Markdown?",
+   "a": "Escribe [^1] justo después de la palabra en el texto y [^1]: Texto de la nota en una línea propia en cualquier parte del documento. Los renderizadores compatibles convierten la marca en un número en superíndice y ponen la nota al final."
+  },
+  {
+   "q": "¿GitHub admite notas al pie en Markdown?",
+   "a": "Sí. GitHub muestra notas al pie en archivos .md, issues, pull requests y comentarios. No funcionan en las wikis de GitHub."
+  },
+  {
+   "q": "¿Las notas al pie son parte del Markdown estándar?",
+   "a": "No. Ni el Markdown original ni CommonMark tienen notas al pie. Son una extensión que admiten GitHub, GitLab, Obsidian, Pandoc, Hugo, Jekyll y muchos otros."
+  },
+  {
+   "q": "¿Cómo escribo una nota al pie en línea?",
+   "a": "En Pandoc y Obsidian puedes escribir ^[Texto de la nota] directamente en la frase. GitHub no admite esta forma."
+  },
+  {
+   "q": "¿Las etiquetas de las notas pueden ser palabras en lugar de números?",
+   "a": "Sí. [^fuente] funciona igual que [^1]. Los lectores siguen viendo números consecutivos en el orden en que aparecen las marcas."
+  },
+  {
+   "q": "¿Dónde pongo las definiciones de las notas al pie?",
+   "a": "En cualquier parte del documento, siempre que cada una empiece al principio de una línea. Siempre se muestran al final, así que mucha gente las pone justo debajo del párrafo o todas al final."
+  },
+  {
+   "q": "¿Por qué mi nota al pie aparece como [^1] en texto?",
+   "a": "La app no admite notas al pie o la definición está mal: revisa los dos puntos tras la etiqueta, que las etiquetas coincidan y que la definición no esté sangrada."
+  },
+  {
+   "q": "¿Cómo hago una nota al pie con varios párrafos?",
+   "a": "Sangra los párrafos siguientes de la definición, cuatro espacios para Pandoc y GitHub. Las listas y los bloques de código dentro de la nota se sangran igual."
+  }
+ ]
+}

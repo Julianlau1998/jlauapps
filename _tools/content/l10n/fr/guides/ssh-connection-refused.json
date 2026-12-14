@@ -1,0 +1,250 @@
+{
+ "source": "ssh-connection-refused",
+ "app": "serverline",
+ "slug": "ssh-connection-refused-port-22",
+ "title": "SSH Connection refused sur le port 22 : comment corriger",
+ "description": "Corriger « ssh: connect to host port 22: Connection refused » et « Connection timed out » : sshd arrêté, mauvais port, ufw, pare-feu cloud, ban fail2ban.",
+ "h1": "SSH « Connection refused » et « Connection timed out » : comment les corriger",
+ "intro": "« ssh: connect to host example.com port 22: Connection refused » signifie que votre ordinateur a bien atteint l’hôte, mais que rien n’a accepté la connexion sur ce port. Soit le serveur SSH n’est pas installé ou ne tourne pas, soit il écoute sur un autre port, soit un pare-feu vous rejette activement (les bannissements fail2ban ressemblent souvent à cela). « Connection timed out » signifie que vous n’avez reçu aucune réponse : mauvaise adresse IP, serveur éteint, ou un pare-feu ou un groupe de sécurité cloud qui jette les paquets sans rien dire.\n\nLes deux messages mènent à des endroits différents. Ce guide commence donc par un test rapide qui les distingue, puis passe chaque cause en revue avec les commandes pour la vérifier et la corriger : le service SSH, le port, ufw et firewalld, les pare-feux cloud, fail2ban, et les réseaux domestiques avec un Raspberry Pi ou un Mac.",
+ "sections": [
+  {
+   "h2": "Refused, timed out, no route : ce que veut dire chaque message",
+   "table": {
+    "head": [
+     "Message",
+     "Ce qui s’est passé",
+     "À vérifier d’abord"
+    ],
+    "rows": [
+     [
+      "`Connection refused`",
+      "L’hôte a répondu, mais a rejeté la connexion sur ce port",
+      "sshd tourne-t-il ? Le bon port ? fail2ban, pare-feu en REJECT"
+     ],
+     [
+      "`Connection timed out` (macOS : `Operation timed out`)",
+      "Aucune réponse",
+      "Adresse IP, serveur allumé ? Groupe de sécurité cloud, pare-feu en DROP"
+     ],
+     [
+      "`No route to host`",
+      "Le réseau indique que l’hôte est injoignable",
+      "Hôte éteint, mauvais sous-réseau, pare-feu qui rejette par ICMP"
+     ],
+     [
+      "`Could not resolve hostname`",
+      "La résolution DNS a échoué",
+      "Faute de frappe dans le nom d’hôte, DNS, `HostName` dans ~/.ssh/config"
+     ],
+     [
+      "`kex_exchange_identification: Connection closed by remote host`",
+      "La connexion TCP a abouti, mais le serveur l’a fermée avant le début de SSH",
+      "Trop de connexions simultanées (MaxStartups), TCP wrappers, autre chose sur ce port"
+     ],
+     [
+      "`Permission denied (publickey)`",
+      "La connexion marche, l’authentification a été refusée",
+      "Utilisateur et clé ; voir le guide dédié"
+     ]
+    ]
+   },
+   "paragraphs": [
+    "Lisez d’abord le texte exact : chaque message pointe vers une cause différente. Si la connexion elle-même fonctionne et que seule l’authentification échoue, voyez plutôt [Permission denied (publickey)](guide:ssh-permission-denied-publickey)."
+   ]
+  },
+  {
+   "h2": "Étape 1 : tester le port depuis votre ordinateur",
+   "paragraphs": [
+    "nc (netcat) vérifie si un port TCP répond, sans SSH au milieu. Il est intégré à macOS et à la plupart des systèmes Linux. Le résultat vous dit quelle moitié de ce guide vous concerne."
+   ],
+   "code": "# depuis votre ordinateur : le port est-il ouvert ?\nnc -vz -w 5 203.0.113.10 22\n#   succeeded / open        -> port joignable, regardez SSH lui-même\n#   Connection refused      -> l’hôte répond, rien n’écoute ou un pare-feu rejette\n#   timed out (pas de réponse) -> mauvaise IP, hôte éteint ou pare-feu qui jette les paquets\n\n# SSH sur un autre port\nssh -p 2222 deploy@203.0.113.10\n\n# détails de la tentative de connexion\nssh -v deploy@203.0.113.10"
+  },
+  {
+   "h2": "Étape 2 : le serveur SSH est-il installé et en marche ?",
+   "paragraphs": [
+    "Sur un serveur neuf, c’est la cause la plus fréquente de Connection refused. Beaucoup d’installations de bureau d’Ubuntu et Debian n’incluent pas openssh-server, et Raspberry Pi OS est livré avec SSH désactivé. Il vous faut un autre accès pour ces commandes : la console web de votre hébergeur, ou un clavier et un écran.",
+    "Si le service refuse de démarrer, la raison est presque toujours une faute de frappe dans /etc/ssh/sshd_config ou dans un fichier sous /etc/ssh/sshd_config.d/. sshd -t affiche la ligne fautive."
+   ],
+   "code": "# Debian, Ubuntu (le service s’appelle ssh)\nsudo systemctl status ssh\nsudo apt install openssh-server        # s’il n’est pas installé\nsudo systemctl enable --now ssh\n\n# Fedora, RHEL, Rocky, Alma (le service s’appelle sshd)\nsudo systemctl status sshd\nsudo dnf install openssh-server\nsudo systemctl enable --now sshd\n\n# le service ne démarre pas ? tester la config et lire le log\nsudo sshd -t\nsudo journalctl -u ssh -n 30 --no-pager   # ou -u sshd"
+  },
+  {
+   "h2": "Étape 3 : SSH écoute-t-il sur le port que vous utilisez ?",
+   "paragraphs": [
+    "Si quelqu’un a changé le port, le port 22 refuse et il vous faut ssh -p avec le nouveau port (ou Port dans votre [~/.ssh/config](guide:ssh-config-file)). Vérifiez aussi ListenAddress : un sshd lié seulement à 127.0.0.1 ou à une IP privée refuse les connexions venues de l’extérieur.",
+    "Ubuntu 22.10 et suivantes démarrent SSH via ssh.socket. Un nouveau Port dans sshd_config ne prend effet qu’après systemctl daemon-reload et un redémarrage de ssh.socket. Redémarrer seulement ssh.service laisse l’ancien port en place, ce qui ressemble souvent à une connexion refusée sur le nouveau port."
+   ],
+   "code": "# sur quel port et quelle adresse sshd écoute-t-il ?\nsudo ss -tlnp | grep -E 'sshd|systemd'\nsudo sshd -T | grep -E '^(port|listenaddress) '\n\n# Ubuntu 22.10 et suivantes utilisent l’activation par socket (ssh.socket).\n# Après avoir changé Port dans sshd_config :\nsudo systemctl daemon-reload\nsudo systemctl restart ssh.socket"
+  },
+  {
+   "h2": "Étape 4 : le pare-feu du serveur",
+   "paragraphs": [
+    "Une règle de pare-feu en REJECT produit Connection refused, une règle en DROP (la politique par défaut d’ufw pour le trafic entrant) produit un timeout. Autorisez SSH avant d’activer un pare-feu, et autorisez le nouveau port avant de le changer.",
+    "Important : lancez ufw allow OpenSSH avant ufw enable. Activer ufw via SSH sans cette règle vous enferme dehors dès que les règles se chargent."
+   ],
+   "code": "# ufw (Ubuntu, Debian)\nsudo ufw status verbose\nsudo ufw allow OpenSSH          # port 22\nsudo ufw allow 2222/tcp         # si SSH tourne sur un autre port\n\n# firewalld (Fedora, RHEL, Rocky, Alma)\nsudo firewall-cmd --list-all\nsudo firewall-cmd --permanent --add-service=ssh\nsudo firewall-cmd --permanent --add-port=2222/tcp\nsudo firewall-cmd --reload\n\n# règles iptables / nftables brutes\nsudo iptables -L INPUT -n --line-numbers\nsudo nft list ruleset"
+  },
+  {
+   "h2": "Étape 5 : pare-feux cloud et groupes de sécurité",
+   "paragraphs": [
+    "Les hébergeurs cloud filtrent le trafic avant qu’il n’atteigne votre serveur. Si nc tombe en timeout alors que le serveur tourne, vérifiez le pare-feu de l’hébergeur dans la console web. Ces règles jettent en général les paquets : vous obtenez donc Connection timed out, pas refused."
+   ],
+   "table": {
+    "head": [
+     "Hébergeur",
+     "Où autoriser TCP 22"
+    ],
+    "rows": [
+     [
+      "OVHcloud",
+      "Network Firewall de l’IP (VPS, serveurs dédiés) ou groupes de sécurité (Public Cloud), s’ils sont activés"
+     ],
+     [
+      "Scaleway",
+      "Groupe de sécurité de l’instance"
+     ],
+     [
+      "AWS EC2",
+      "Groupe de sécurité de l’instance, règle entrante SSH (TCP 22) depuis votre IP"
+     ],
+     [
+      "Google Cloud",
+      "Règle de pare-feu VPC pour TCP 22 (le réseau default a `default-allow-ssh`)"
+     ],
+     [
+      "Azure",
+      "Groupe de sécurité réseau (NSG) de la VM ou du sous-réseau"
+     ],
+     [
+      "Oracle Cloud",
+      "Liste de sécurité ou groupe de sécurité réseau du sous-réseau, plus le pare-feu interne de l’image"
+     ],
+     [
+      "Hetzner Cloud",
+      "Cloud Firewall rattaché au serveur, si vous en avez créé un"
+     ],
+     [
+      "DigitalOcean",
+      "Cloud Firewall rattaché au Droplet, si vous en avez créé un"
+     ]
+    ]
+   },
+   "list": [
+    "Si vous avez limité SSH à « Mon IP », la règle casse dès que votre adresse IP de la maison ou du mobile change.",
+    "Une IP publique qui change après l’arrêt puis le redémarrage d’une instance est un autre classique : vérifiez l’adresse actuelle dans la console."
+   ]
+  },
+  {
+   "h2": "Étape 6 : banni par fail2ban",
+   "paragraphs": [
+    "Si SSH marchait il y a une minute et refuse maintenant, ou s’il marche depuis les données mobiles de votre téléphone mais pas depuis la maison, fail2ban a probablement banni votre IP après plusieurs échecs de connexion. Avec les réglages habituels, c’est 5 échecs en 10 minutes et un bannissement de 10 minutes. Selon l’action de bannissement, une adresse bannie voit Connection refused ou un timeout.",
+    "Attendez la fin du bannissement, ou débannissez-vous depuis une autre IP ou la console web. Ajoutez votre IP fixe à ignoreip si vous en avez une."
+   ],
+   "code": "# sur le serveur (via la console web ou depuis une autre IP)\nsudo fail2ban-client status sshd\nsudo fail2ban-client set sshd unbanip 198.51.100.7\n\n# ne plus jamais bannir votre propre adresse : /etc/fail2ban/jail.local\n[DEFAULT]\nignoreip = 127.0.0.1/8 ::1 198.51.100.7"
+  },
+  {
+   "h2": "Réseau domestique : Raspberry Pi, Mac et redirection de port",
+   "list": [
+    "Raspberry Pi OS : SSH est désactivé par défaut. Activez-le dans Raspberry Pi Imager avant de flasher la carte, ou sur le Pi avec sudo raspi-config sous Interface Options.",
+    "Mac : activez Session à distance dans Réglages Système › Général › Partage. Tant que ce n’est pas fait, le port 22 refuse.",
+    "L’IP locale a changé : les box distribuent de nouvelles adresses. Vérifiez l’IP actuelle dans l’interface de la box, ou attribuez une adresse fixe à l’appareil (bail DHCP statique).",
+    "Depuis l’extérieur : une adresse 192.168.x.x ne fonctionne qu’à l’intérieur de votre réseau. Pour la joindre depuis les données mobiles, il faut un VPN comme WireGuard ou Tailscale, ou une redirection de port dans la box. Beaucoup de connexions internet utilisent du CGNAT (IPv4 partagée), où la redirection de port est tout simplement impossible."
+   ],
+   "paragraphs": [
+    "Les appareils à la maison ajoutent quelques causes qui leur sont propres. Notre guide pour [se connecter en SSH à un Raspberry Pi depuis l’iPhone](guide:raspberry-pi-ssh-iphone) détaille la configuration du Pi pas à pas."
+   ]
+  },
+  {
+   "h2": "Connection refused depuis l’iPhone ou l’iPad",
+   "paragraphs": [
+    "Les causes sont les mêmes que sur un ordinateur, plus deux propres au téléphone. D’abord, une app iOS a besoin d’une autorisation pour joindre les appareils de votre réseau local. Si vous l’avez refusée, les connexions vers les adresses 192.168.x.x échouent ; réactivez l’app sous Réglages › Confidentialité et sécurité › Réseau local. Ensuite, en données mobiles, une adresse privée de votre réseau domestique est injoignable, comme expliqué plus haut.",
+    "Serverline: Client SSH et SFTP vous permet de régler le port pour chaque serveur et d’importer votre ~/.ssh/config existant : un port non standard ou un nom d’hôte est donc repris. Notre guide [SSH sur iPhone](guide:ssh-on-iphone) explique la première connexion."
+   ]
+  },
+  {
+   "h2": "La checklist dans l’ordre",
+   "table": {
+    "head": [
+     "#",
+     "Vérification",
+     "Commande ou endroit"
+    ],
+    "rows": [
+     [
+      "1",
+      "Bonne IP ou bon nom d’hôte ?",
+      "`ping hôte`, console de l’hébergeur"
+     ],
+     [
+      "2",
+      "Le port répond-il ?",
+      "`nc -vz -w 5 hôte 22`"
+     ],
+     [
+      "3",
+      "sshd tourne-t-il ?",
+      "`systemctl status ssh` ou `sshd`"
+     ],
+     [
+      "4",
+      "Config valide ?",
+      "`sudo sshd -t`"
+     ],
+     [
+      "5",
+      "Écoute sur ce port et cette adresse ?",
+      "`sudo ss -tlnp`, `sshd -T`"
+     ],
+     [
+      "6",
+      "Le pare-feu du serveur l’autorise ?",
+      "`ufw status`, `firewall-cmd --list-all`"
+     ],
+     [
+      "7",
+      "Le pare-feu cloud l’autorise ?",
+      "Groupe de sécurité, NSG, Cloud Firewall"
+     ],
+     [
+      "8",
+      "IP bannie ?",
+      "`fail2ban-client status sshd`"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "Que signifie « ssh: connect to host port 22: Connection refused » ?",
+   "a": "L’hôte est joignable, mais rien n’a accepté de connexion sur le port 22. Le serveur SSH ne tourne pas ou n’est pas installé, il écoute sur un autre port, ou un pare-feu ou fail2ban rejette votre IP."
+  },
+  {
+   "q": "Comment corriger « Connection refused » sur le port 22 ?",
+   "a": "Testez le port avec nc -vz hôte 22. Ensuite, via la console web de l’hébergeur, vérifiez systemctl status ssh (ou sshd), installez openssh-server si besoin, lancez sshd -t pour les erreurs de config, vérifiez le port avec ss -tlnp, et autorisez SSH dans ufw ou firewalld."
+  },
+  {
+   "q": "Quelle différence entre Connection refused et Connection timed out ?",
+   "a": "Refused signifie que l’hôte a activement dit non : la machine est allumée et le problème se trouve dessus (service, port, règle REJECT). Timed out signifie qu’aucune réponse n’est revenue : mauvaise IP, serveur éteint, ou un pare-feu ou groupe de sécurité cloud qui jette les paquets."
+  },
+  {
+   "q": "Pourquoi SSH affiche-t-il « Connection timed out » ?",
+   "a": "Vos paquets n’ont jamais reçu de réponse. Vérifiez que l’adresse IP est à jour, que le serveur tourne et que le port 22 est autorisé dans le pare-feu de l’hébergeur (groupes de sécurité OVHcloud, Scaleway ou AWS, NSG Azure, Cloud Firewall Hetzner ou DigitalOcean) et dans ufw sur le serveur."
+  },
+  {
+   "q": "SSH marchait avant et affiche maintenant Connection refused. Pourquoi ?",
+   "a": "Le plus souvent, fail2ban a banni votre IP après des échecs de connexion, sshd n’a pas redémarré après un changement de config ou une mise à jour, ou le port a été changé. Essayez depuis un autre réseau, puis vérifiez sudo fail2ban-client status sshd et sudo sshd -t depuis la console web."
+  },
+  {
+   "q": "Comment se connecter en SSH sur un autre port ?",
+   "a": "Utilisez ssh -p 2222 utilisateur@hôte, ou ajoutez Port 2222 sous l’hôte dans ~/.ssh/config. Pour scp, l’option est un -P majuscule."
+  },
+  {
+   "q": "Comment activer SSH sur Ubuntu ?",
+   "a": "Installez et démarrez le serveur avec sudo apt install openssh-server et sudo systemctl enable --now ssh. Si ufw est actif, lancez sudo ufw allow OpenSSH. Vérifiez avec systemctl status ssh."
+  },
+  {
+   "q": "Pourquoi ai-je Connection refused sur mon Raspberry Pi ?",
+   "a": "SSH est désactivé par défaut sur Raspberry Pi OS. Activez-le dans Raspberry Pi Imager au moment de flasher la carte, ou avec sudo raspi-config sous Interface Options. Vérifiez aussi que vous utilisez l’adresse IP actuelle du Pi."
+  }
+ ]
+}

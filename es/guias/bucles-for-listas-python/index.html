@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bucle for y listas en Python: explicación con ejemplos</title>
+<meta name="description" content="Bucles for y listas en Python para principiantes: for, while, range(), enumerate, métodos de listas, listas por comprensión y 8 ejercicios resueltos.">
+<link rel="canonical" href="https://jlauapps.com/es/guias/bucles-for-listas-python/">
+<link rel="alternate" hreflang="en" href="https://jlauapps.com/guides/python-loops-and-lists/">
+<link rel="alternate" hreflang="de" href="https://jlauapps.com/de/ratgeber/python-schleifen-listen/">
+<link rel="alternate" hreflang="es" href="https://jlauapps.com/es/guias/bucles-for-listas-python/">
+<link rel="alternate" hreflang="fr" href="https://jlauapps.com/fr/guides/boucle-for-listes-python/">
+<link rel="alternate" hreflang="ja" href="https://jlauapps.com/ja/guides/python-loops-and-lists/">
+<link rel="alternate" hreflang="x-default" href="https://jlauapps.com/guides/python-loops-and-lists/">
+<meta name="theme-color" content="#0b0a16">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JL Apps">
+<meta property="og:title" content="Bucle for y listas en Python: explicación con ejemplos">
+<meta property="og:description" content="Bucles for y listas en Python para principiantes: for, while, range(), enumerate, métodos de listas, listas por comprensión y 8 ejercicios resueltos.">
+<meta property="og:url" content="https://jlauapps.com/es/guias/bucles-for-listas-python/">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://jlauapps.com/assets/og/en-python-loops-and-lists.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="apple-itunes-app" content="app-id=6450125642">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Bucles for y listas en Python: explicación con ejemplos y ejercicios", "description": "Bucles for y listas en Python para principiantes: for, while, range(), enumerate, métodos de listas, listas por comprensión y 8 ejercicios resueltos.", "inLanguage": "es", "datePublished": "2026-11-09", "dateModified": "2026-12-14", "mainEntityOfPage": "https://jlauapps.com/es/guias/bucles-for-listas-python/", "image": "https://jlauapps.com/assets/apps/python-editor/icon-512.png", "author": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/", "sameAs": ["https://apps.apple.com/developer/julian-lau/id1603050262", "https://github.com/Julianlau1998", "https://yarnspace.app/", "https://ranktutor.app/"]}, "publisher": {"@type": "Person", "name": "Julian Lau", "url": "https://jlauapps.com/"}, "about": {"@type": "SoftwareApplication", "name": "Pylet", "url": "https://jlauapps.com/es/python-editor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "JL Apps", "item": "https://jlauapps.com/es/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://jlauapps.com/es/guias/"}, {"@type": "ListItem", "position": 3, "name": "Bucles for y listas en Python: explicación con ejemplos y ejercicios", "item": "https://jlauapps.com/es/guias/bucles-for-listas-python/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se escribe un bucle for en Python?", "acceptedAnswer": {"@type": "Answer", "text": "Escribe for, un nombre de variable, in y lo que quieres recorrer, y después dos puntos: for n in [1, 2, 3]:. Sangra con 4 espacios las líneas que se deben repetir. Para repetir algo 10 veces, usa for i in range(10):."}}, {"@type": "Question", "name": "¿Cómo recorro una lista con el índice?", "acceptedAnswer": {"@type": "Answer", "text": "Usa enumerate(): for i, item in enumerate(my_list): te da la posición y el elemento. Añade start=1 si quieres contar desde 1."}}, {"@type": "Question", "name": "¿Por qué range(1, 10) se para en el 9?", "acceptedAnswer": {"@type": "Answer", "text": "El valor final de range() nunca se incluye. range(1, 10) da del 1 al 9; escribe range(1, 11) para obtener del 1 al 10."}}, {"@type": "Question", "name": "¿Cómo añado un elemento a una lista en Python?", "acceptedAnswer": {"@type": "Answer", "text": "append(x) añade un elemento al final, insert(i, x) lo coloca en la posición i y extend(other_list) añade varios elementos de una vez."}}, {"@type": "Question", "name": "¿Qué diferencia hay entre sort() y sorted()?", "acceptedAnswer": {"@type": "Answer", "text": "my_list.sort() ordena la propia lista y devuelve None. sorted(my_list) devuelve una lista nueva ordenada y deja la original sin cambios."}}, {"@type": "Question", "name": "¿Qué es una lista por comprensión?", "acceptedAnswer": {"@type": "Answer", "text": "Una forma corta de crear una lista a partir de un bucle: [n * 2 for n in numbers if n > 0]. Hace lo mismo que un bucle for con append(), en una sola línea."}}, {"@type": "Question", "name": "¿Cómo detengo un bucle while?", "acceptedAnswer": {"@type": "Answer", "text": "Haz que la condición sea falsa o usa break dentro del bucle. Si un programa se queda colgado en un bucle infinito, detenlo y comprueba que la variable del bucle cambia de verdad."}}, {"@type": "Question", "name": "¿Cómo recorro una lista al revés?", "acceptedAnswer": {"@type": "Answer", "text": "Usa reversed(): for x in reversed(my_list):. Con números, range(10, 0, -1) cuenta del 10 al 1."}}]}</script>
+</head>
+<body class="guide-page" style="--accent:#4f8cff">
+<header class="topbar">
+  <a class="brand" href="/es/" aria-label="JL Apps"><img src="/assets/logo.svg" alt="" width="34" height="34"><span>JL Apps</span></a>
+  <nav>
+    <a href="/es/#apps">Apps</a>
+    <a href="/es/guias/">Guías</a>
+    <a class="nav-contact" href="/es/#contact">Contacto</a>
+    <details class="lang-menu"><summary aria-label="Idioma: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="/guides/python-loops-and-lists/" hreflang="en" lang="en">English</a></li><li><a href="/de/ratgeber/python-schleifen-listen/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/es/guias/bucles-for-listas-python/" hreflang="es" lang="es" aria-current="true">Español</a></li><li><a href="/fr/guides/boucle-for-listes-python/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/guides/python-loops-and-lists/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+  </nav>
+</header>
+<main class="guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/es/">JL Apps</a> › <a href="/es/guias/">Guías</a></nav>
+  <div class="guide-layout">
+  <article>
+    <p class="kicker">Guías sobre Pylet</p>
+    <h1>Bucles for y listas en Python: explicación con ejemplos y ejercicios</h1>
+    <p class="byline">Julian Lau · <time datetime="2026-12-14">Actualizado: diciembre 2026</time></p>
+    <div class="guide-intro"><p>Un bucle for en Python repite un bloque una vez por cada elemento de una lista, una cadena o un range(): for name in names: ejecuta las líneas con sangría dando a name el valor de cada elemento, uno tras otro. Una lista es una colección ordenada y modificable que se escribe entre corchetes, como [3, 1, 2]. Bucles y listas van juntos, porque la mayoría de los bucles recorren una lista.</p><p>Esta guía explica for y while, range(), break y continue, enumerate() y zip(), los métodos de listas que necesitas, el slicing y las listas por comprensión. Termina con ocho ejercicios típicos de clase con su solución. Todos los ejemplos funcionan en Python 3.</p></div>
+    <div class="guide-app-inline">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Pylet app icon" width="56" height="56">
+      <div><p class="kicker">La app para esto</p><a class="name" href="/es/python-editor/">Pylet: Python Editor &amp; IDE</a><p>Código offline, Jupyter e IA</p></div>
+      <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    </div>
+    <details class="toc" open><summary>En esta página</summary><ol><li><a href="#como-funciona-un-bucle-for">Cómo funciona un bucle for</a></li><li><a href="#contar-con-range">Contar con range()</a></li><li><a href="#el-bucle-while">El bucle while</a></li><li><a href="#for-o-while">¿for o while?</a></li><li><a href="#break-continue-y-else">break, continue y else</a></li><li><a href="#enumerate-y-zip">enumerate() y zip()</a></li><li><a href="#listas-en-python-crear-leer-y-cambiar">Listas en Python: crear, leer y cambiar</a></li><li><a href="#metodos-de-listas">Métodos de listas</a></li><li><a href="#listas-por-comprension">Listas por comprensión</a></li><li><a href="#listas-anidadas-y-bucles-anidados">Listas anidadas y bucles anidados</a></li><li><a href="#errores-habituales-con-bucles-y-listas">Errores habituales con bucles y listas</a></li><li><a href="#ejercicio-1-suma-y-media">Ejercicio 1: suma y media</a></li><li><a href="#ejercicio-2-encontrar-el-numero-mayor">Ejercicio 2: encontrar el número mayor</a></li><li><a href="#ejercicio-3-contar-los-numeros-pares">Ejercicio 3: contar los números pares</a></li><li><a href="#ejercicio-4-dar-la-vuelta-a-una-palabra">Ejercicio 4: dar la vuelta a una palabra</a></li><li><a href="#ejercicio-5-tabla-de-multiplicar">Ejercicio 5: tabla de multiplicar</a></li><li><a href="#ejercicio-6-fizzbuzz">Ejercicio 6: FizzBuzz</a></li><li><a href="#ejercicio-7-eliminar-duplicados">Ejercicio 7: eliminar duplicados</a></li><li><a href="#ejercicio-8-numeros-primos-con-for-y-else">Ejercicio 8: números primos con for y else</a></li><li><a href="#practica-en-el-iphone-o-el-ipad">Practica en el iPhone o el iPad</a></li></ol></details>
+    <section id="como-funciona-un-bucle-for"><h2>Cómo funciona un bucle for</h2><p>La línea del for termina en dos puntos. Todo lo que va debajo con sangría es el cuerpo del bucle y se ejecuta una vez por elemento. La primera línea que ya no tiene sangría se ejecuta cuando el bucle ha terminado.</p><pre><code>names = [&quot;Ada&quot;, &quot;Linus&quot;, &quot;Grace&quot;]
+
+for name in names:
+    print(&quot;Hola&quot;, name)
+
+for letter in &quot;abc&quot;:
+    print(letter)
+
+print(&quot;listo&quot;)   # sin sangría: se ejecuta una vez, después del bucle</code></pre></section><section id="contar-con-range"><h2>Contar con range()</h2><p>range() genera números enteros sobre la marcha. El valor final nunca se incluye, así que range(1, 11) da del 1 al 10. Un tercer número fija el paso, y un paso negativo cuenta hacia atrás.</p><pre><code>for i in range(5):          # 0 1 2 3 4
+    print(i, end=&quot; &quot;)
+print()
+
+for i in range(1, 11):      # del 1 al 10
+    print(i, end=&quot; &quot;)
+print()
+
+for i in range(0, 21, 5):   # 0 5 10 15 20
+    print(i, end=&quot; &quot;)
+print()
+
+for i in range(10, 0, -1):  # cuenta atrás del 10 al 1
+    print(i, end=&quot; &quot;)
+print()</code></pre><div class="table-wrap"><table><thead><tr><th>Llamada</th><th>Genera</th><th>Sirve para</th></tr></thead><tbody><tr><td><code>range(5)</code></td><td>0, 1, 2, 3, 4</td><td>repetir 5 veces</td></tr><tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5</td><td>contar desde 1; el final no se incluye</td></tr><tr><td><code>range(0, 10, 2)</code></td><td>0, 2, 4, 6, 8</td><td>uno de cada dos números</td></tr><tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td><td>contar hacia atrás</td></tr><tr><td><code>range(len(lst))</code></td><td>de 0 a <code>len(lst) - 1</code></td><td>los índices de una lista</td></tr></tbody></table></div></section><section id="el-bucle-while"><h2>El bucle while</h2><p>while repite mientras su condición sea verdadera. Úsalo cuando no sepas de antemano cuántas vueltas necesitas, por ejemplo cuando preguntas hasta que la entrada sea válida. Asegúrate de que algo dentro del bucle cambie la condición; si no, no termina nunca.</p><pre><code>total = 0
+n = 1
+while total &lt; 100:
+    total += n
+    n += 1
+print(f&quot;Sumando del 1 al {n - 1} se pasa de 100: total {total}&quot;)
+
+# preguntar hasta que la entrada sea válida
+while True:
+    answer = input(&quot;Escribe sí o no: &quot;).strip().lower()
+    if answer in (&quot;sí&quot;, &quot;no&quot;):
+        break
+    print(&quot;Escribe sí o no, por favor.&quot;)
+print(&quot;Has dicho&quot;, answer)</code></pre></section><section id="for-o-while"><h2>¿for o while?</h2><div class="table-wrap"><table><thead><tr><th></th><th>for</th><th>while</th></tr></thead><tbody><tr><td>Repite</td><td>una vez por elemento o número</td><td>mientras una condición sea verdadera</td></tr><tr><td>¿Sabes cuántas vueltas?</td><td>sí, o tienes una lista</td><td>no, depende de la entrada o de un resultado</td></tr><tr><td>Uso típico</td><td>recorrer una lista, contar con range()</td><td>menús, comprobar entradas, juegos</td></tr><tr><td>Riesgo</td><td>casi ninguno</td><td>bucle infinito si la condición nunca pasa a ser falsa</td></tr></tbody></table></div></section><section id="break-continue-y-else"><h2>break, continue y else</h2><p>break sale del bucle en el acto. continue se salta el resto de la vuelta actual. Un bucle también puede tener un bloque else, que solo se ejecuta si el bucle terminó sin break. Es muy práctico para búsquedas.</p><pre><code>numbers = [4, 7, 12, 15, 20]
+
+for n in numbers:
+    if n % 2 == 1:
+        continue            # salta los impares
+    if n &gt; 15:
+        break               # para del todo
+    print(n)                # 4, 12
+
+for n in numbers:
+    if n &gt; 100:
+        print(&quot;he encontrado uno grande&quot;)
+        break
+else:
+    print(&quot;ningún número pasa de 100&quot;)   # se ejecuta si no hubo break</code></pre></section><section id="enumerate-y-zip"><h2>enumerate() y zip()</h2><p>Si además del elemento necesitas su posición, usa enumerate() en lugar de range(len(...)). zip() recorre dos listas a la vez y se detiene en la más corta.</p><pre><code>fruits = [&quot;manzana&quot;, &quot;plátano&quot;, &quot;cereza&quot;]
+prices = [0.5, 0.25, 3.0]
+
+for i, fruit in enumerate(fruits, start=1):
+    print(f&quot;{i}. {fruit}&quot;)
+
+for fruit, price in zip(fruits, prices):
+    print(f&quot;{fruit}: {price:.2f} €&quot;)
+
+for i in range(len(fruits)):      # funciona, pero enumerate es más claro
+    print(i, fruits[i])</code></pre></section><section id="listas-en-python-crear-leer-y-cambiar"><h2>Listas en Python: crear, leer y cambiar</h2><p>Las listas pueden contener cualquier valor, incluso de tipos mezclados. Los índices empiezan en 0, y -1 es el último elemento. Leer un índice que no existe lanza un IndexError.</p><pre><code>grades = [7, 9, 5, 7]
+empty = []
+mixed = [&quot;texto&quot;, 42, 3.5, True]
+
+print(grades[0])      # primer elemento: 7
+print(grades[-1])     # último elemento: 7
+print(grades[1:3])    # elementos 1 y 2: [9, 5]
+print(grades[::-1])   # copia invertida: [7, 5, 9, 7]
+
+grades[0] = 8         # cambiar un elemento
+grades.append(10)     # añadir al final
+print(grades, len(grades))
+print(9 in grades)    # True</code></pre><div class="table-wrap"><table><thead><tr><th>Slice (s = [10, 20, 30, 40, 50])</th><th>Resultado</th></tr></thead><tbody><tr><td><code>s[0]</code></td><td>10</td></tr><tr><td><code>s[-1]</code></td><td>50</td></tr><tr><td><code>s[1:3]</code></td><td>[20, 30]</td></tr><tr><td><code>s[:2]</code></td><td>[10, 20]</td></tr><tr><td><code>s[2:]</code></td><td>[30, 40, 50]</td></tr><tr><td><code>s[::2]</code></td><td>[10, 30, 50]</td></tr><tr><td><code>s[::-1]</code></td><td>[50, 40, 30, 20, 10]</td></tr></tbody></table></div></section><section id="metodos-de-listas"><h2>Métodos de listas</h2><p>Métodos como append() y sort() cambian la propia lista y devuelven None. Funciones como sorted() dejan la lista como está y devuelven una nueva.</p><div class="table-wrap"><table><thead><tr><th>Método</th><th>Qué hace</th><th>Ejemplo (lst = [3, 1, 2])</th></tr></thead><tbody><tr><td><code>append(x)</code></td><td>añade al final</td><td><code>lst.append(4)</code> da [3, 1, 2, 4]</td></tr><tr><td><code>insert(i, x)</code></td><td>inserta en la posición i</td><td><code>lst.insert(0, 9)</code> da [9, 3, 1, 2]</td></tr><tr><td><code>extend(other)</code></td><td>añade varios elementos</td><td><code>lst.extend([7, 8])</code></td></tr><tr><td><code>remove(x)</code></td><td>elimina el primer x</td><td><code>lst.remove(1)</code> da [3, 2]</td></tr><tr><td><code>pop()</code>, <code>pop(i)</code></td><td>elimina y devuelve</td><td><code>lst.pop()</code> devuelve 2</td></tr><tr><td><code>sort()</code></td><td>ordena la propia lista</td><td><code>lst.sort()</code> da [1, 2, 3]</td></tr><tr><td><code>sorted(lst)</code></td><td>nueva lista ordenada</td><td><code>sorted(lst, reverse=True)</code></td></tr><tr><td><code>reverse()</code></td><td>invierte la propia lista</td><td><code>lst.reverse()</code> da [2, 1, 3]</td></tr><tr><td><code>index(x)</code></td><td>posición de x</td><td><code>lst.index(1)</code> devuelve 1</td></tr><tr><td><code>count(x)</code></td><td>cuántas veces aparece x</td><td><code>lst.count(3)</code> devuelve 1</td></tr><tr><td><code>len(lst)</code></td><td>número de elementos</td><td><code>len(lst)</code> devuelve 3</td></tr><tr><td><code>sum()</code>, <code>min()</code>, <code>max()</code></td><td>total, menor, mayor</td><td><code>sum(lst)</code> devuelve 6</td></tr></tbody></table></div></section><section id="listas-por-comprension"><h2>Listas por comprensión</h2><p>Una lista por comprensión (list comprehension) crea una lista nueva en una línea: [expresión for elemento in lista if condición]. Hace exactamente lo mismo que el bucle que tiene debajo. Úsala para transformaciones y filtros cortos; para algo más largo, un bucle normal se lee mejor.</p><pre><code>numbers = [3, 8, 1, 6, 5]
+
+squares = [n * n for n in numbers]
+evens = [n for n in numbers if n % 2 == 0]
+labels = [&quot;par&quot; if n % 2 == 0 else &quot;impar&quot; for n in numbers]
+
+print(squares)   # [9, 64, 1, 36, 25]
+print(evens)     # [8, 6]
+print(labels)
+
+# lo mismo que la primera línea, escrito como bucle normal
+squares = []
+for n in numbers:
+    squares.append(n * n)</code></pre></section><section id="listas-anidadas-y-bucles-anidados"><h2>Listas anidadas y bucles anidados</h2><p>Una lista de listas funciona como una tabla: el primer índice elige la fila y el segundo la columna. Para crear una cuadrícula, usa una comprensión. [[0] * 3] * 3 crea tres referencias a la misma fila, así que al cambiar una celda cambian todas las filas.</p><pre><code>grid = [
+    [1, 2, 3],
+    [4, 5, 6],
+]
+print(grid[1][0])            # fila 1, columna 0: 4
+
+for row in grid:
+    for value in row:
+        print(value, end=&quot; &quot;)
+    print()
+
+# crear una cuadrícula de 3 x 3 con ceros: hazlo así
+board = [[0] * 3 for _ in range(3)]
+board[0][0] = 1
+print(board)                 # solo cambia la primera fila</code></pre></section><a class="guide-feature" href="/es/python-editor/" style="--accent:#4f8cff"><span class="gf-phone"><picture><source srcset="/assets/apps/python-editor/card-es-editor.webp" type="image/webp"><img src="/assets/apps/python-editor/card-es-editor.jpg" alt="Pylet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/python-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Hazlo con Pylet</b><small>Código offline, Jupyter e IA</small><em>Más información →</em></span></a><section id="errores-habituales-con-bucles-y-listas"><h2>Errores habituales con bucles y listas</h2><p>Estos tres causan la mayoría de las sorpresas. Para los mensajes de error en sí, consulta <a href="/es/guias/errores-python-explicados/">los mensajes de error de Python explicados</a>.</p><pre><code># 1. Copia frente a segundo nombre
+a = [1, 2, 3]
+b = a            # b es la MISMA lista
+b.append(4)
+print(a)         # [1, 2, 3, 4]
+c = a.copy()     # una copia de verdad
+c.append(5)
+print(a)         # sigue siendo [1, 2, 3, 4]
+
+# 2. sort() devuelve None
+nums = [3, 1, 2]
+result = nums.sort()
+print(result, nums)          # None [1, 2, 3]
+
+# 3. Borrar elementos mientras recorres: recorre una copia o crea una lista nueva
+nums = [1, 2, 2, 3]
+nums = [n for n in nums if n != 2]
+print(nums)                  # [1, 3]</code></pre><ul><li>IndexError: list index out of range suele indicar que te has pasado en uno. range(len(lst)) ya se detiene en el último índice válido.</li><li>Olvidar los dos puntos después de for o while da un SyntaxError; si falta la sangría, un IndentationError.</li><li>Un bucle while infinito significa que la condición nunca pasa a ser falsa. Comprueba que la variable de la condición cambia dentro del bucle.</li></ul></section><section id="ejercicio-1-suma-y-media"><h2>Ejercicio 1: suma y media</h2><p>Suma todos los números de una lista sin usar sum() y luego muestra la media.</p><pre><code>numbers = [4, 8, 15, 16, 23, 42]
+total = 0
+for n in numbers:
+    total += n
+print(&quot;Suma:&quot;, total)            # 108
+print(&quot;Media:&quot;, total / len(numbers))</code></pre></section><section id="ejercicio-2-encontrar-el-numero-mayor"><h2>Ejercicio 2: encontrar el número mayor</h2><p>Encuentra el número mayor sin max(). Empieza con el primer elemento y sustitúyelo cada vez que encuentres uno más grande.</p><pre><code>numbers = [4, 8, 15, 16, 23, 42]
+largest = numbers[0]
+for n in numbers:
+    if n &gt; largest:
+        largest = n
+print(&quot;Mayor:&quot;, largest)        # 42</code></pre></section><section id="ejercicio-3-contar-los-numeros-pares"><h2>Ejercicio 3: contar los números pares</h2><p>Cuenta cuántos números de la lista son pares. Un número es par cuando n % 2 == 0.</p><pre><code>numbers = [4, 8, 15, 16, 23, 42]
+count = 0
+for n in numbers:
+    if n % 2 == 0:
+        count += 1
+print(count, &quot;números pares&quot;)   # 4 números pares</code></pre></section><section id="ejercicio-4-dar-la-vuelta-a-una-palabra"><h2>Ejercicio 4: dar la vuelta a una palabra</h2><p>Invierte una cadena con un bucle. (La forma corta es word[::-1].)</p><pre><code>word = &quot;Python&quot;
+result = &quot;&quot;
+for letter in word:
+    result = letter + result
+print(result)                   # nohtyP</code></pre></section><section id="ejercicio-5-tabla-de-multiplicar"><h2>Ejercicio 5: tabla de multiplicar</h2><p>Muestra la tabla del 7. Los formatos :2 y :3 alinean los números.</p><pre><code>n = 7
+for i in range(1, 11):
+    print(f&quot;{i:2} x {n} = {i * n:3}&quot;)</code></pre></section><section id="ejercicio-6-fizzbuzz"><h2>Ejercicio 6: FizzBuzz</h2><p>Muestra del 1 al 20, pero Fizz en los múltiplos de 3, Buzz en los múltiplos de 5 y FizzBuzz en los de ambos. Comprueba primero el 15; si no, gana Fizz.</p><pre><code>for i in range(1, 21):
+    if i % 15 == 0:
+        print(&quot;FizzBuzz&quot;)
+    elif i % 3 == 0:
+        print(&quot;Fizz&quot;)
+    elif i % 5 == 0:
+        print(&quot;Buzz&quot;)
+    else:
+        print(i)</code></pre></section><section id="ejercicio-7-eliminar-duplicados"><h2>Ejercicio 7: eliminar duplicados</h2><p>Crea una lista nueva que contenga cada valor una sola vez y mantenga el orden. (list(dict.fromkeys(items)) hace lo mismo en una línea.)</p><pre><code>items = [3, 1, 3, 2, 1, 4]
+unique = []
+for x in items:
+    if x not in unique:
+        unique.append(x)
+print(unique)                   # [3, 1, 2, 4], se mantiene el orden</code></pre></section><section id="ejercicio-8-numeros-primos-con-for-y-else"><h2>Ejercicio 8: números primos con for y else</h2><p>Encuentra todos los primos menores que 50. El bucle interior prueba divisores hasta la raíz cuadrada; su bloque else solo se ejecuta si no se encontró ningún divisor.</p><pre><code>primes = []
+for n in range(2, 50):
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            break
+    else:
+        primes.append(n)
+print(primes)</code></pre></section><section id="practica-en-el-iphone-o-el-ipad"><h2>Practica en el iPhone o el iPad</h2><p>Los bucles se entienden mejor cuando cambias un número y vuelves a ejecutar el código. <a class="app-mention" href="/es/python-editor/">Pylet</a> ejecuta Python 3 en iPhone y iPad sin conexión, y su barra sobre el teclado tiene Tab y bloques como for e if. Las líneas se sangran solas después de los dos puntos. Para programas más grandes con bucles y listas, prueba estos <a href="/es/guias/proyectos-python-principiantes/">proyectos de Python para principiantes</a>, y ten abierta la <a href="/es/guias/chuleta-python/">chuleta de Python</a> para la sintaxis.</p></section>
+    <aside class="guide-app">
+      <img src="/assets/apps/python-editor/icon.webp" alt="Pylet app icon" width="72" height="72" loading="lazy">
+      <div>
+        <p class="kicker">La app para esto</p>
+        <h2><a href="/es/python-editor/">Pylet: Python Editor &amp; IDE</a></h2>
+        <p>Nuevo: Pylet AI explica errores y corrige tu código, además de Git y GitHub. Python 3 sin conexión con numpy, matplotlib, turtle y Jupyter.</p>
+        <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+        <a class="text-link" href="/es/python-editor/">Más información →</a>
+      </div>
+    </aside>
+    <section class="faq"><h2>Preguntas frecuentes</h2><div class="faq-list"><details><summary>¿Cómo se escribe un bucle for en Python?</summary><p>Escribe for, un nombre de variable, in y lo que quieres recorrer, y después dos puntos: for n in [1, 2, 3]:. Sangra con 4 espacios las líneas que se deben repetir. Para repetir algo 10 veces, usa for i in range(10):.</p></details><details><summary>¿Cómo recorro una lista con el índice?</summary><p>Usa enumerate(): for i, item in enumerate(my_list): te da la posición y el elemento. Añade start=1 si quieres contar desde 1.</p></details><details><summary>¿Por qué range(1, 10) se para en el 9?</summary><p>El valor final de range() nunca se incluye. range(1, 10) da del 1 al 9; escribe range(1, 11) para obtener del 1 al 10.</p></details><details><summary>¿Cómo añado un elemento a una lista en Python?</summary><p>append(x) añade un elemento al final, insert(i, x) lo coloca en la posición i y extend(other_list) añade varios elementos de una vez.</p></details><details><summary>¿Qué diferencia hay entre sort() y sorted()?</summary><p>my_list.sort() ordena la propia lista y devuelve None. sorted(my_list) devuelve una lista nueva ordenada y deja la original sin cambios.</p></details><details><summary>¿Qué es una lista por comprensión?</summary><p>Una forma corta de crear una lista a partir de un bucle: [n * 2 for n in numbers if n &gt; 0]. Hace lo mismo que un bucle for con append(), en una sola línea.</p></details><details><summary>¿Cómo detengo un bucle while?</summary><p>Haz que la condición sea falsa o usa break dentro del bucle. Si un programa se queda colgado en un bucle infinito, detenlo y comprueba que la variable del bucle cambia de verdad.</p></details><details><summary>¿Cómo recorro una lista al revés?</summary><p>Usa reversed(): for x in reversed(my_list):. Con números, range(10, 0, -1) cuenta del 10 al 1.</p></details></div></section>
+    <aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><div><p><strong>Julian Lau</strong> · Actualizado: diciembre 2026</p><p>Julian Lau es un desarrollador independiente de Bonn (Alemania). Crea las apps de esta web y escribe él mismo estas guías.</p><a class="text-link" href="/es/#apps">Todas las apps →</a></div></aside>
+  </article>
+  <aside class="guide-side" aria-label="Pylet">
+    <img src="/assets/apps/python-editor/icon.webp" alt="" width="64" height="64">
+    <a class="name" href="/es/python-editor/">Pylet</a>
+    <p>Código offline, Jupyter e IA</p>
+    <a class="store-badge" href="https://apps.apple.com/es/app/id6450125642" rel="noopener"><img src="/assets/badges/badge-es-es.svg" width="162" height="54" alt="Descárgalo en el App Store"></a>
+    <span class="fine">Gratis en el App Store</span>
+  </aside>
+  </div>
+  <section class="guides-block"><h2>Más guías</h2><div class="guide-grid"><a class="guide-card" href="/es/guias/chuleta-python/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Chuleta de Python: la sintaxis básica en una sola página</h3>
+  <p>Chuleta de Python para principiantes: variables, strings, listas, diccionarios, if, bucles, funciones, archivos y errores en tablas, con ejemplos para copiar.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/funciones-python/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Funciones en Python explicadas: def, return, argumentos y lambda</h3>
+  <p>Las funciones en Python explicadas con ejemplos: def, parámetros, return, valores por defecto, *args y **kwargs, ámbito, docstrings, lambda y ejercicios.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/proyectos-python-principiantes/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Proyectos de Python para principiantes: 8 programas pequeños con el código completo</h3>
+  <p>8 proyectos de Python para principiantes con el código completo: adivina el número, piedra, papel o tijera, calculadora, quiz, generador de contraseñas y más.</p>
+  <span class="more-link">Leer la guía →</span>
+</a><a class="guide-card" href="/es/guias/ejecutar-python-iphone/" style="--accent:#4f8cff">
+  <span class="genre"><img src="/assets/apps/python-editor/icon.webp" alt="" width="22" height="22" loading="lazy">Pylet</span>
+  <h3>Cómo ejecutar Python en iPhone y iPad (sin conexión)</h3>
+  <p>Ejecuta Python en iPhone y iPad: una app con su propio Python 3, un script y un toque para ejecutarlo. Gratis, sin conexión, con input(), numpy y matplotlib.</p>
+  <span class="more-link">Leer la guía →</span>
+</a></div></section>
+</main>
+<a class="guide-bar" href="https://apps.apple.com/es/app/id6450125642" rel="noopener">
+  <img src="/assets/apps/python-editor/icon.webp" alt="" width="40" height="40"><span><b>Pylet</b><small>Gratis en el App Store</small></span><em>Obtener</em>
+</a>
+<footer class="footer">
+  <div class="foot-cols"><div class="foot-col"><h3>Escribir y programar</h3><ul><li><a href="/es/code-editor/">Code Editor</a></li><li><a href="/es/python-editor/">Pylet</a></li><li><a href="/es/dbeditor/">DB Editor</a></li><li><a href="/es/serverline/">Serverline</a></li><li><a href="/es/latex-editor/">Texlet</a></li><li><a href="/es/markdown-editor/">Markdown Editor y Visor</a></li><li><a href="/es/txt-editor/">Texta</a></li></ul></div><div class="foot-col"><h3>Jugar y aprender</h3><ul><li><a href="https://yarnspace.app/es/">YarnSpace</a></li><li><a href="/es/cardfox/">Cardfox</a></li><li><a href="/es/howlnight/">HowlNight</a></li></ul></div><div class="foot-col"><h3>Dinero y negocios</h3><ul><li><a href="/es/adnumbers/">AdNumbers</a></li><li><a href="/es/connect-insights/">Connect Insights</a></li><li><a href="/es/ranktutor/">RankTutor</a></li><li><a href="/es/netora/">Netora</a></li><li><a href="/es/etf-calculator/">Owlvest</a></li></ul></div><div class="foot-col"><h3>Salud y fitness</h3><ul><li><a href="/es/levano/">Levano</a></li></ul></div><div class="foot-col"><h3>Calculadoras para el día a día</h3><ul><li><a href="/es/finance-tracker/">Finance Tracker</a></li><li><a href="/es/gas-cost-calculator/">Coste Gasolina y Consumo</a></li><li><a href="/es/mwst-rechner/">Calculadora IVA</a></li><li><a href="/es/paypal-fee-calculator/">Fee Calculator For Paypal Fees</a></li></ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="/es/guias/">Guías</a></li><li><a href="/es/#contact">Contacto</a></li><li><a href="/imprint/">Aviso legal</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© 2026 Julian Lau · <a href="mailto:jlauapps@gmail.com">jlauapps@gmail.com</a></span></div>
+    <nav class="foot-langs" aria-label="Idioma"><a href="/" hreflang="en" lang="en">English</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a></nav>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

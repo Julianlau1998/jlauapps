@@ -1,0 +1,265 @@
+{
+ "source": "latex-insert-image",
+ "app": "latex-editor",
+ "slug": "latex-insert-image",
+ "title": "LaTeXで画像を挿入する：includegraphics",
+ "description": "LaTeXで画像を挿入する方法。graphicxと\\includegraphics、サイズと配置、キャプション、subcaptionで画像を横に並べる方法、よくあるエラーまで解説します。",
+ "h1": "LaTeXで画像（図）を挿入する方法",
+ "intro": "LaTeXで画像を挿入するには、\\usepackage{graphicx}でgraphicxパッケージを読み込み、画像を入れたい場所に\\includegraphics[width=0.8\\textwidth]{ファイル名}と書きます。figure環境の中に入れて\\captionと\\labelを付ければ、番号付きのキャプションが付き、本文から参照できます。\n\nこのページでは、その次につまずきやすい点を扱います。使えるファイル形式、画像ファイルの置き場所、サイズとトリミングのオプション、図が別のページに移動してしまう理由、subcaptionで画像を横に並べる方法、画像の周りに本文を回り込ませる方法、そしてよく出るエラーメッセージです。\n\ngraphicx、subcaption、float、wrapfigは、TeX Live、MiKTeX、Overleafに含まれる標準のパッケージです。Overleafでは先に画像をプロジェクトにアップロードします。パソコンでは、画像ファイルを.texファイルと同じフォルダか、\\graphicspathで指定したフォルダに置きます。",
+ "sections": [
+  {
+   "h2": "すぐ使えるキャプション付きの図",
+   "paragraphs": [
+    "この文書は、diagram.pdf、diagram.png、diagram.jpgのいずれかが.texファイルと同じ場所にあればコンパイルできます。拡張子は省略できます。LaTeXが対応している形式を順に探します。\\centeringで画像を中央に揃えます。\\labelは必ず\\captionの後に書いてください。そうしないと\\refが正しい番号を表示しません。",
+    "図ではキャプションを画像の下に、表では上に置くのが一般的です。"
+   ],
+   "code": "\\documentclass{article}\n\\usepackage{graphicx}\n\n\\begin{document}\n\n\\begin{figure}[htbp]\n  \\centering\n  \\includegraphics[width=0.8\\textwidth]{diagram}\n  \\caption{Results of the survey}\n  \\label{fig:survey}\n\\end{figure}\n\nFigure~\\ref{fig:survey} shows ...\n\n\\end{document}"
+  },
+  {
+   "h2": "使える画像形式は？",
+   "paragraphs": [
+    "使える形式は、文書をコンパイルするプログラム（エンジン）によって決まります。多くのエディタやOverleafは、デフォルトでpdfLaTeXを使います。図やグラフにはPDFを使いましょう。ベクター画像なので、どれだけ拡大してもくっきりしています。写真やスクリーンショットにはPNGかJPGを使います。日本語の文書でよく使うupLaTeXもDVIを出力しますが、\\usepackage[dvipdfmx]{graphicx}とdvipdfmxを組み合わせれば、PDF、PNG、JPGを読み込めます。"
+   ],
+   "table": {
+    "head": [
+     "エンジン",
+     "形式",
+     "補足"
+    ],
+    "rows": [
+     [
+      "pdfLaTeX、LuaLaTeX",
+      "PDF、PNG、JPG",
+      "現在のTeX LiveとMiKTeXでは、EPSは自動でPDFに変換される"
+     ],
+     [
+      "XeLaTeX",
+      "PDF、PNG、JPG、EPS",
+      ""
+     ],
+     [
+      "latex（DVI出力、ドライバー指定なし）",
+      "EPS",
+      "現在はあまり使われない"
+     ],
+     [
+      "すべてのエンジン",
+      "SVG",
+      "直接は不可：PDFに変換するか、Inkscapeをインストールしてsvgパッケージを使う"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "画像をフォルダにまとめる：\\graphicspath",
+   "paragraphs": [
+    "画像が多いときはサブフォルダにまとめましょう。プリアンブルの\\graphicspathで、LaTeXが探す場所を指定します。波括弧が二重になること、フォルダ名の最後にスラッシュを付けることに注意してください。複数のフォルダは続けて書きます：\\graphicspath{{images/}{plots/}}。",
+    "ヒント：画像のファイル名には、スペース、日本語などの全角文字、余分なピリオドを使わないようにしましょう。survey-results-2025.pngのような名前ならどこでも動きますが、スペースを含む名前は環境によってトラブルの原因になります。"
+   ],
+   "code": "% プロジェクトフォルダ\n% thesis.tex\n% images/diagram.pdf\n% images/photo.jpg\n\n% プリアンブル：images/の中も探す\n\\graphicspath{{images/}}\n\n% 本文：フォルダ名も拡張子も不要\n\\includegraphics[width=\\linewidth]{photo}"
+  },
+  {
+   "h2": "サイズ、回転、トリミング",
+   "paragraphs": [
+    "widthかheightのどちらか一方だけを指定すれば、画像の縦横比は保たれます。0.8\\textwidthのような相対的なサイズは、ページのレイアウトが変わっても合わせて変わるので、固定のセンチメートルより便利です。オプションは角括弧の中でカンマで区切ります。"
+   ],
+   "table": {
+    "head": [
+     "オプション",
+     "効果"
+    ],
+    "rows": [
+     [
+      "`width=0.8\\textwidth`",
+      "本文の幅の80%、高さは比率に合わせて変わる"
+     ],
+     [
+      "`width=\\linewidth`",
+      "現在の行の幅いっぱい。段組やminipageの中でも使える"
+     ],
+     [
+      "`height=5cm`",
+      "高さを固定、幅は比率に合わせて変わる"
+     ],
+     [
+      "`width=6cm,height=4cm,keepaspectratio`",
+      "6 × 4 cmの範囲で、ゆがませずにできるだけ大きく"
+     ],
+     [
+      "`scale=0.5`",
+      "元のサイズの半分"
+     ],
+     [
+      "`angle=90`",
+      "反時計回りに90度回転"
+     ],
+     [
+      "`trim=1cm 0 1cm 2cm,clip`",
+      "左、下、右、上の順に切り取る"
+     ],
+     [
+      "`page=3`",
+      "複数ページのPDFの3ページ目"
+     ],
+     [
+      "`draft`",
+      "ファイル名入りの枠だけを表示し、コンパイルが速くなる"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "配置：画像が別の場所に移動してしまう理由",
+   "paragraphs": [
+    "figureはフロートです。LaTeXは大きな空白ができないよう、収まる場所に図を移動します。それが次のページになることもあります。\\begin{figure}の後のオプション引数で、置いてよい位置を指定します。[htbp]を使い、「下の画像」と書く代わりに\\refで図を参照しましょう。",
+    "本文中のその位置にどうしても置きたいなら、floatパッケージを読み込んで\\begin{figure}[H]と書きます。figure環境を使わない画像もその場にとどまりますが、キャプションも番号も付きません。表も同じようにフロートします。[LaTeXの表](guide:latex-tables)を参考にしてください。"
+   ],
+   "table": {
+    "head": [
+     "指定子",
+     "意味"
+    ],
+    "rows": [
+     [
+      "`h`",
+      "ここ：収まれば本文のこの位置"
+     ],
+     [
+      "`t`",
+      "ページの上"
+     ],
+     [
+      "`b`",
+      "ページの下"
+     ],
+     [
+      "`p`",
+      "フロートだけを集めた別のページ"
+     ],
+     [
+      "`!`",
+      "LaTeX内部の制限の一部を無視する"
+     ],
+     [
+      "`H`",
+      "ちょうどここ、フロートしない（floatパッケージ）"
+     ],
+     [
+      "`htbp`",
+      "すべての位置を許可。いちばん確実な指定"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "subcaptionで2枚の画像を横に並べる",
+   "paragraphs": [
+    "subcaptionパッケージを使うと、それぞれの画像に(a)、(b)のキャプションを付け、全体に共通のキャプションも付けられます。subfigureごとに幅を指定します。0.48\\textwidthを2つと\\hfillで1行が埋まります。[b]でsubfigureを下端で揃えると、画像の高さが違ってもキャプションが同じ行に並びます。",
+    "注意：古いパッケージのsubfigureやsubfigも同じことができますが、subcaptionとは一緒に使えません。どれか1つだけを使い、新しい文書ではsubcaptionを選びましょう。"
+   ],
+   "code": "% プリアンブル： \\usepackage{graphicx} \\usepackage{subcaption}\n\\begin{figure}[htbp]\n  \\centering\n  \\begin{subfigure}[b]{0.48\\textwidth}\n    \\centering\n    \\includegraphics[width=\\textwidth]{before}\n    \\caption{Before}\n    \\label{fig:before}\n  \\end{subfigure}\n  \\hfill\n  \\begin{subfigure}[b]{0.48\\textwidth}\n    \\centering\n    \\includegraphics[width=\\textwidth]{after}\n    \\caption{After}\n    \\label{fig:after}\n  \\end{subfigure}\n  \\caption{Comparison before and after}\n  \\label{fig:comparison}\n\\end{figure}\n\nFigure~\\ref{fig:after} refers to the right picture, (b)."
+  },
+  {
+   "h2": "キャプションを分けずに横に並べる",
+   "paragraphs": [
+    "2枚の画像にキャプションが1つでよければ、1つのfigureに2つの\\includegraphicsを入れ、間に\\hfillを置きます。幅の合計は行の幅より小さくしてください。そうしないと2枚目の画像が次の行に回ります。"
+   ],
+   "code": "\\begin{figure}[htbp]\n  \\centering\n  \\includegraphics[width=0.45\\textwidth]{left}\n  \\hfill\n  \\includegraphics[width=0.45\\textwidth]{right}\n  \\caption{Two pictures with one caption}\n\\end{figure}"
+  },
+  {
+   "h2": "画像の周りに本文を回り込ませる",
+   "paragraphs": [
+    "wrapfigを使うと、段落の文章を画像の周りに回り込ませられます。{r}か{l}で左右を、2つ目の引数で確保する幅を指定します。wrapfigureは段落の直前に置き、リストや節見出しの直前には置かないでください。そうしないと、空白が違う場所にできることがあります。"
+   ],
+   "code": "% プリアンブル： \\usepackage{wrapfig}\n\\begin{wrapfigure}{r}{0.4\\textwidth}\n  \\centering\n  \\includegraphics[width=0.38\\textwidth]{logo}\n  \\caption{The logo}\n\\end{wrapfigure}\nThe text of this paragraph flows around the picture on the right ..."
+  },
+  {
+   "h2": "よくあるエラーと対処法",
+   "table": {
+    "head": [
+     "エラーメッセージ",
+     "原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "File `diagram' not found",
+      "名前やフォルダが違う、または大文字と小文字の打ち間違い",
+      "パスと`\\graphicspath`を確認。LinuxとOverleafでは大文字と小文字が区別される"
+     ],
+     [
+      "Undefined control sequence (\\includegraphics)",
+      "graphicxを読み込んでいない",
+      "`\\usepackage{graphicx}`を追加"
+     ],
+     [
+      "Unknown graphics extension: .svg",
+      "エンジンがこの形式を読めない",
+      "PDFかPNGに変換"
+     ],
+     [
+      "Cannot determine size of graphic (no BoundingBox)",
+      "PNGやJPGをlatexでDVIにコンパイルしている",
+      "pdfLaTeXでコンパイルする。upLaTeXなら`\\usepackage[dvipdfmx]{graphicx}`"
+     ],
+     [
+      "Not in outer par mode",
+      "minipage、表のセル、別のフロートの中にfigureがある",
+      "そこではfigureなしで画像を使うか、subcaptionを使う"
+     ],
+     [
+      "Too many unprocessed floats",
+      "LaTeXが配置できない図が続いている",
+      "`[htbp]`を許可するか、`\\clearpage`で吐き出す"
+     ],
+     [
+      "`h' float specifier changed to `ht'",
+      "`[h]`だけを指定し、収まらなかった",
+      "`[htbp]`か`[H]`を使う"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "キャプション、相互参照、図目次",
+   "paragraphs": [
+    "\\captionは図に自動で番号を付け、\\listoffiguresに追加します。\\listoffiguresは、すべての図とページ番号の一覧（図目次）を出力します。一覧に短い項目を載せたいときは角括弧で指定します：\\caption[アンケート]{学生200人へのアンケート結果}。",
+    "外出先で.texファイルを編集するなら、TexletでiCloud Driveや他のアプリの.texファイルを開き、その場で編集できます。キャプションや文章を直すのに便利です。画像入りの版は、[iPadとiPhoneでLaTeXを書く方法](guide:latex-on-ipad)で説明しているように、パソコンかOverleafでコンパイルしてください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "LaTeXで画像を挿入するには？",
+   "a": "プリアンブルに\\usepackage{graphicx}を追加し、本文に\\includegraphics[width=0.8\\textwidth]{ファイル名}と書きます。キャプションを付けるなら、\\caption{…}と一緒に\\begin{figure} … \\end{figure}で囲みます。"
+  },
+  {
+   "q": "LaTeXで画像のサイズを変えるには？",
+   "a": "オプションでwidthかheightを指定します。たとえば\\includegraphics[width=0.5\\textwidth]{photo}や[height=4cm]です。どちらか一方だけを指定すれば縦横比が保たれます。"
+  },
+  {
+   "q": "画像を書いた場所にそのまま固定するには？",
+   "a": "floatパッケージを読み込んで\\begin{figure}[H]を使います。使わない場合は[htbp]でLaTeXが近くに図を配置し、たいていはそのほうがきれいに見えます。"
+  },
+  {
+   "q": "LaTeXで2枚の画像を横に並べるには？",
+   "a": "subcaptionを読み込み、幅0.48\\textwidthのsubfigure環境を2つ、\\hfillで区切って1つのfigureに入れます。共通のキャプションが1つでよければ、2つの\\includegraphicsの間に\\hfillを置くだけで十分です。"
+  },
+  {
+   "q": "LaTeXでSVG画像は使えますか？",
+   "a": "\\includegraphicsでは直接使えません。InkscapeなどでSVGをPDFに変換するか、svgパッケージを使います。svgパッケージにはInkscapeのインストールとshell escapeの有効化が必要です。"
+  },
+  {
+   "q": "画像がFile not foundになるのはなぜですか？",
+   "a": "LaTeXが探す場所、つまり.texファイルと同じ場所か\\graphicspathで指定したフォルダにファイルがありません。大文字と小文字、フォルダ名、Overleafならファイルがアップロードされているかを確認してください。"
+  },
+  {
+   "q": "LaTeXで画像を中央に揃えるには？",
+   "a": "figure環境の中で、\\includegraphicsの前に\\centeringと書きます。figureの外では\\begin{center} … \\end{center}を使います。"
+  },
+  {
+   "q": "LaTeXで画像をトリミングするには？",
+   "a": "trimとclipを使います。\\includegraphics[trim=1cm 0 1cm 2cm,clip]{photo}なら、左を1 cm、下を0、右を1 cm、上を2 cm切り取ります。"
+  }
+ ]
+}

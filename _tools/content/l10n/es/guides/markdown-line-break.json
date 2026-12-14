@@ -1,0 +1,198 @@
+{
+ "source": "markdown-line-break",
+ "app": "markdown-editor",
+ "slug": "salto-de-linea-markdown",
+ "title": "Salto de línea en Markdown: dos espacios, barra o <br>",
+ "description": "Cómo hacer un salto de línea en Markdown: dos espacios al final, barra invertida o <br>. Además, líneas en blanco, párrafos nuevos y GitHub frente a Obsidian.",
+ "h1": "Salto de línea en Markdown: cómo empezar una línea nueva",
+ "intro": "Para forzar un salto de línea en Markdown, termina la línea con dos espacios o con una barra invertida (\\), o escribe <br> donde quieras el salto. Pulsar Intro una vez no basta en el Markdown estándar: el renderizador une las dos líneas con un espacio. Una línea en blanco, en cambio, empieza un párrafo nuevo.\n\nQue un solo Intro baste o no depende de dónde se muestre el texto. Los comentarios de GitHub y Obsidian (con su ajuste por defecto) lo convierten en un salto; un README.md en GitHub y la mayoría de los generadores de sitios, no. Esta guía muestra cada método con ejemplos para copiar, las diferencias entre renderizadores en una tabla y soluciones para los puntos conflictivos habituales: listas, tablas, citas, líneas vacías extra y editores que borran los espacios finales.",
+ "sections": [
+  {
+   "h2": "Tres formas de hacer un salto de línea",
+   "paragraphs": [
+    "Las tres dan el mismo resultado: un <br> de HTML dentro del párrafo. La barra invertida es la opción más robusta en CommonMark y GitHub Flavored Markdown (GFM) porque se ve. Los dos espacios finales son el método más antiguo y funcionan en casi todos los renderizadores, pero son invisibles y se pierden con facilidad. En el ejemplo de abajo, el último bloque lleva dos espacios después de «Las rosas son rojas,» que no se ven."
+   ],
+   "code": "Las rosas son rojas,\\\nlas violetas, azules.\n\nLas rosas son rojas,<br>\nlas violetas, azules.\n\nLas rosas son rojas,  \nlas violetas, azules.",
+   "table": {
+    "head": [
+     "Método",
+     "Cómo se escribe",
+     "Ventaja",
+     "Cuidado"
+    ],
+    "rows": [
+     [
+      "Barra invertida",
+      "`línea\\` al final de la línea",
+      "Visible, forma parte de CommonMark y GFM",
+      "Los renderizadores antiguos basados en el Markdown.pl original muestran una \\ literal"
+     ],
+     [
+      "Dos espacios",
+      "dos espacios al final de la línea",
+      "Funciona casi en todas partes, Markdown original",
+      "Invisible; muchos editores y hooks de Git eliminan los espacios finales"
+     ],
+     [
+      "Etiqueta HTML",
+      "`<br>` o `<br />`",
+      "Funciona también dentro de celdas de tabla",
+      "Solo donde el renderizador deja pasar HTML"
+     ],
+     [
+      "Línea en blanco",
+      "una línea vacía entre dos líneas",
+      "Funciona siempre",
+      "Empieza un párrafo nuevo con espacio extra, no es un salto de línea"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "¿Salto de línea o párrafo nuevo?",
+   "paragraphs": [
+    "Un salto de línea mantiene el texto en el mismo párrafo y solo empieza una línea nueva, como en una dirección o en los versos de un poema. Una línea en blanco cierra el párrafo y abre otro, que la mayoría de los diseños muestran con espacio extra encima. Usa un párrafo para una idea nueva y un salto de línea solo donde las líneas van juntas.",
+    "Esto es lo que hace con ello un renderizador CommonMark:"
+   ],
+   "code": "Juana Pérez\\\nCalle Mayor 1\\\n28013 Madrid\n\nUn párrafo nuevo.\n\n<!-- Resultado HTML -->\n<p>Juana Pérez<br />\nCalle Mayor 1<br />\n28013 Madrid</p>\n<p>Un párrafo nuevo.</p>"
+  },
+  {
+   "h2": "¿Por qué un Intro no crea una línea nueva?",
+   "paragraphs": [
+    "Markdown se diseñó para leerse bien como texto plano, incluido el texto cortado a mano a unos 70 caracteres, como en los correos. Por eso un único final de línea dentro de un párrafo es un «salto de línea suave»: la especificación CommonMark lo convierte en un final de línea en el HTML y el navegador lo muestra como un espacio. Solo un salto de línea duro (barra invertida o dos espacios) se convierte en una línea nueva visible.",
+    "La ventaja: puedes escribir una frase por línea en tu archivo fuente. Los diffs de Git se quedan pequeños y el lector sigue viendo párrafos normales."
+   ]
+  },
+  {
+   "h2": "GitHub, Obsidian, CommonMark: quién hace qué",
+   "paragraphs": [
+    "Algunas apps se saltan la regla a propósito y muestran cada Intro como una línea nueva. Es cómodo mientras escribes, pero el mismo texto se ve distinto en cuanto acaba en otro sitio. Si un archivo tiene que verse bien en todas partes, usa una barra invertida o una línea en blanco."
+   ],
+   "table": {
+    "head": [
+     "Dónde",
+     "Un Intro",
+     "Dos espacios / barra invertida",
+     "`<br>`"
+    ],
+    "rows": [
+     [
+      "Especificación CommonMark",
+      "Espacio",
+      "Salto de línea",
+      "Salto de línea"
+     ],
+     [
+      "GitHub: README y otros archivos .md",
+      "Espacio",
+      "Salto de línea",
+      "Salto de línea"
+     ],
+     [
+      "GitHub: issues, pull requests, comentarios, discussions",
+      "Salto de línea",
+      "Salto de línea",
+      "Salto de línea"
+     ],
+     [
+      "Obsidian, ajuste por defecto",
+      "Salto de línea en la vista de lectura",
+      "Salto de línea",
+      "Salto de línea"
+     ],
+     [
+      "Obsidian con Strict line breaks activado",
+      "Espacio",
+      "Salto de línea",
+      "Salto de línea"
+     ],
+     [
+      "Vista previa de Markdown de VS Code",
+      "Espacio (ajuste `markdown.preview.breaks`)",
+      "Salto de línea",
+      "Salto de línea"
+     ],
+     [
+      "Pandoc",
+      "Espacio",
+      "Salto de línea",
+      "Salto de línea en la salida HTML"
+     ],
+     [
+      "Hugo (Goldmark, por defecto)",
+      "Espacio",
+      "Salto de línea",
+      "Solo si se permite HTML no seguro (unsafe)"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Saltos de línea en listas, citas y tablas",
+   "paragraphs": [
+    "En un elemento de lista, termina la línea con una barra invertida y sangra la siguiente para que se alinee con el texto del elemento. Sin la sangría, algunos renderizadores cierran la lista. En una cita, cada línea conserva su signo >. Las filas de una tabla tienen que quedarse en una sola línea del código fuente, así que la única forma de partir una línea dentro de una celda es <br>, que GitHub admite. Más sobre esto en la [guía de tablas en Markdown](guide:markdown-tables)."
+   ],
+   "code": "- Recoger el paquete\\\n  Correos cierra a las 20:30\n- Comprar sellos\n\n> Primera línea de la cita\\\n> segunda línea de la cita\n\n| Nombre      | Dirección                 |\n| ----------- | ------------------------- |\n| Juana Pérez | Calle Mayor 1<br>Madrid   |"
+  },
+  {
+   "h2": "Líneas vacías extra y más espacio",
+   "paragraphs": [
+    "Varias líneas en blanco seguidas cuentan como una, así que no puedes añadir espacio vertical pulsando Intro más veces. Hay dos trucos habituales. Una línea que solo contiene <br> añade una línea vacía en los renderizadores que permiten HTML, GitHub incluido. Una línea que solo contiene &nbsp; (un espacio de no separación) crea un párrafo vacío, lo que también funciona en la mayoría de los renderizadores. Los dos son apaños: si necesitas espacio de verdad, una línea horizontal (---) o un título nuevo suele ser la opción más limpia."
+   ],
+   "code": "Primer párrafo.\n\n<br>\n\nSegundo párrafo, con una línea vacía extra encima.\n\n&nbsp;\n\nTercer párrafo, con un párrafo vacío encima."
+  },
+  {
+   "h2": "¿Por qué no funciona mi salto de línea?",
+   "list": [
+    "Tu editor borró los dos espacios finales al guardar. VS Code (files.trimTrailingWhitespace), EditorConfig (trim_trailing_whitespace) y muchos formateadores lo hacen. Pásate a la barra invertida o desactiva la opción para los archivos .md.",
+    "Ves una barra invertida literal: el renderizador sigue el Markdown original y no conoce los saltos con barra. Usa dos espacios o <br>.",
+    "El salto está al final de un párrafo. Un salto de línea duro justo al final de un bloque se ignora; usa una línea en blanco o <br> en una línea propia.",
+    "Ves el texto <br>: el sitio filtra el HTML por seguridad. Usa una barra invertida o dos espacios.",
+    "Solo hay un espacio antes del final de línea. Hacen falta al menos dos.",
+    "Se veía bien en Obsidian o en un comentario de GitHub, pero no en el README: esos sitios muestran cada Intro como salto, un archivo .md en GitHub no. Añade barras invertidas o líneas en blanco.",
+    "Un título no puede contener un salto de línea en Markdown. Acorta el título o escribe la segunda parte como párrafo normal debajo."
+   ]
+  },
+  {
+   "h2": "Saltos de línea en iPhone y iPad",
+   "paragraphs": [
+    "Los dos espacios finales fallan con especial facilidad en un teclado táctil, porque iOS puede convertir un doble espacio en un punto si está activado el atajo con «.» (Ajustes › General › Teclado). La barra invertida es más segura: está en la capa de símbolos, tras 123 y #+=.",
+    "En Markdown Editor puedes comprobar el resultado al momento: un toque en el ojo muestra la vista previa, y en el iPad el texto y la vista previa en directo están uno al lado del otro, así que ves enseguida si sale el salto de línea. El documento sigue siendo un archivo .md normal en la app Archivos. Tienes más consejos para escribir en el móvil en [Markdown en iPhone y iPad](guide:markdown-on-iphone), y el resto de la sintaxis en la [chuleta de Markdown](guide:markdown-cheat-sheet)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo hago un salto de línea en Markdown?",
+   "a": "Termina la línea con una barra invertida (\\) o con dos espacios y pulsa Intro. También puedes escribir <br> al final de la línea. Una línea en blanco empieza un párrafo nuevo en lugar de un salto de línea."
+  },
+  {
+   "q": "¿Por qué no funciona mi salto de línea en Markdown?",
+   "a": "Normalmente tu editor ha borrado los espacios finales, solo había un espacio o el renderizador filtra el HTML y <br> no funciona. Una barra invertida al final de la línea es la solución más fiable en CommonMark y GitHub."
+  },
+  {
+   "q": "¿Qué diferencia hay entre dos espacios y una barra invertida?",
+   "a": "En el resultado, ninguna: los dos crean un <br>. Los dos espacios son invisibles y se eliminan con facilidad. La barra invertida se ve, pero algunos renderizadores antiguos que siguen el Markdown original no la admiten."
+  },
+  {
+   "q": "¿Funciona <br> en Markdown?",
+   "a": "Sí, en la mayoría de los sitios, porque Markdown permite HTML en línea. GitHub, Obsidian y VS Code lo muestran. Algunas webs y sistemas de comentarios eliminan el HTML, y entonces no ves nada o ves el texto literal."
+  },
+  {
+   "q": "¿Cómo añado una línea vacía en Markdown?",
+   "a": "Varias líneas en blanco se reducen a una. Pon <br> o &nbsp; en una línea propia, con líneas en blanco alrededor, para tener una línea vacía extra en los renderizadores que lo permiten."
+  },
+  {
+   "q": "¿Por qué GitHub muestra mis saltos de línea en los comentarios pero no en el README?",
+   "a": "En issues, pull requests, comentarios y discussions, GitHub convierte cada Intro en un salto de línea. En los archivos .md de un repositorio sigue el estándar: usa ahí una barra invertida, dos espacios o una línea en blanco."
+  },
+  {
+   "q": "¿Cómo desactivo los saltos de línea automáticos en Obsidian?",
+   "a": "Activa Strict line breaks (saltos de línea estrictos) en Ajustes › Editor. Obsidian seguirá entonces el Markdown estándar en la vista de lectura, y un solo Intro se convertirá en un espacio."
+  },
+  {
+   "q": "¿Cómo hago un salto de línea dentro de una celda de tabla en Markdown?",
+   "a": "Escribe <br> donde deba empezar la línea nueva. No puedes pulsar Intro dentro de una celda, porque cada fila de la tabla tiene que quedarse en una sola línea."
+  }
+ ]
+}

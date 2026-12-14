@@ -1,0 +1,413 @@
+{
+ "source": "systemctl-cheat-sheet",
+ "app": "serverline",
+ "slug": "chuleta-systemctl-journalctl",
+ "title": "Chuleta de systemctl y journalctl (con ejemplos)",
+ "description": "Comandos de systemctl y journalctl: status, restart, enable --now, --failed, daemon-reload, journalctl -u -f --since y cómo crear tu propio servicio de systemd.",
+ "h1": "Chuleta de systemctl y journalctl",
+ "intro": "Para reiniciar un servicio en un servidor Linux con systemd, ejecuta sudo systemctl restart nombre, por ejemplo sudo systemctl restart nginx. Comprueba el resultado con systemctl status nginx, haz que un servicio arranque con el sistema con sudo systemctl enable --now nginx, lista todo lo que ha fallado con systemctl --failed y lee el log de un servicio con journalctl -u nginx -f. Funciona en Ubuntu, Debian, Raspberry Pi OS, Fedora, RHEL y cualquier otra distribución que use systemd.\n\nEsta chuleta reúne los comandos de systemctl y journalctl que necesitas a diario, explica cómo leer la salida de status y te guía para crear tu propio servicio de systemd con cinco líneas de comandos, además de los mensajes de error que te encontrarás por el camino.",
+ "sections": [
+  {
+   "h2": "Los comandos de systemctl que necesitas primero",
+   "paragraphs": [
+    "Los comandos que cambian algo necesitan sudo. status, --failed y journalctl para tus propios servicios también funcionan sin él, pero puede que veas menos líneas de log. El sufijo .service es opcional: nginx y nginx.service son lo mismo."
+   ],
+   "code": "sudo systemctl status nginx          # ¿está en marcha? últimas líneas del log\nsudo systemctl restart nginx         # parar y arrancar\nsudo systemctl reload nginx          # recargar la configuración sin parar (si lo admite)\nsudo systemctl enable --now nginx    # arrancar ahora y en cada arranque del sistema\nsystemctl --failed                   # todas las unidades que han fallado\nsudo journalctl -u nginx -f          # seguir el log de un servicio\nsudo journalctl -u nginx --since \"1 hour ago\"\nsudo systemctl daemon-reload         # tras editar un archivo de unidad"
+  },
+  {
+   "h2": "Arrancar, parar, reiniciar y recargar un servicio",
+   "table": {
+    "head": [
+     "Comando",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`systemctl start nginx`",
+      "Arranca ahora (no al iniciar el sistema)"
+     ],
+     [
+      "`systemctl stop nginx`",
+      "Para ahora"
+     ],
+     [
+      "`systemctl restart nginx`",
+      "Para y arranca. Lo arranca si estaba parado"
+     ],
+     [
+      "`systemctl reload nginx`",
+      "Pide al servicio que vuelva a leer su configuración sin parar. Solo si la unidad lo admite"
+     ],
+     [
+      "`systemctl reload-or-restart nginx`",
+      "Recarga si se puede; si no, reinicia"
+     ],
+     [
+      "`systemctl try-restart nginx`",
+      "Reinicia solo si ya está en marcha"
+     ],
+     [
+      "`systemctl kill nginx`",
+      "Envía SIGTERM a todos los procesos del servicio (`-s SIGKILL` para matarlos a la fuerza)"
+     ],
+     [
+      "`systemctl reset-failed`",
+      "Borra el estado failed, por ejemplo después de arreglar la causa"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Activar al arrancar, desactivar y enmascarar",
+   "paragraphs": [
+    "start y enable son independientes. start ejecuta el servicio ahora; enable solo hace que arranque en el próximo inicio del sistema. enable --now hace las dos cosas, y disable --now, lo contrario."
+   ],
+   "table": {
+    "head": [
+     "Comando",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`systemctl enable nginx`",
+      "Arrancar con el sistema (a partir del próximo inicio)"
+     ],
+     [
+      "`systemctl enable --now nginx`",
+      "Arrancar con el sistema y arrancar ya"
+     ],
+     [
+      "`systemctl disable nginx`",
+      "No arrancar con el sistema (sigue en marcha hasta que se pare)"
+     ],
+     [
+      "`systemctl disable --now nginx`",
+      "No arrancar con el sistema y parar ya"
+     ],
+     [
+      "`systemctl mask nginx`",
+      "Bloquearlo por completo; incluso los arranques manuales fallan"
+     ],
+     [
+      "`systemctl unmask nginx`",
+      "Deshacer mask"
+     ],
+     [
+      "`systemctl is-enabled nginx`",
+      "Muestra `enabled`, `disabled`, `masked` o `static`"
+     ],
+     [
+      "`systemctl is-active nginx`",
+      "Muestra `active`, `inactive` o `failed`; práctico en scripts"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Listar servicios y encontrar los que han fallado",
+   "table": {
+    "head": [
+     "Comando",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`systemctl --failed`",
+      "Todas las unidades en estado failed"
+     ],
+     [
+      "`systemctl list-units --type=service`",
+      "Todos los servicios cargados y su estado"
+     ],
+     [
+      "`systemctl list-units --type=service --state=running`",
+      "Solo los servicios en marcha"
+     ],
+     [
+      "`systemctl list-unit-files --type=service --state=enabled`",
+      "Los servicios que arrancan con el sistema"
+     ],
+     [
+      "`systemctl list-timers`",
+      "Timers de systemd y cuándo se ejecutan la próxima vez"
+     ],
+     [
+      "`systemctl cat nginx`",
+      "Muestra el archivo de unidad, incluidos los drop-ins"
+     ],
+     [
+      "`systemctl show nginx -p MainPID,ActiveState`",
+      "Propiedades sueltas de una unidad"
+     ],
+     [
+      "`systemctl list-dependencies nginx`",
+      "Lo que necesita la unidad"
+     ],
+     [
+      "`systemctl reboot` / `systemctl poweroff`",
+      "Reiniciar o apagar la máquina"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Cómo leer systemctl status",
+   "paragraphs": [
+    "systemctl status muestra si se encontró el archivo de unidad, si arranca con el sistema, si se está ejecutando ahora mismo, sus procesos y memoria, y las últimas líneas del log. Añade -l para ver las líneas largas completas y --no-pager para imprimir sin paginador."
+   ],
+   "code": "$ systemctl status nginx\n● nginx.service - A high performance web server and a reverse proxy server\n     Loaded: loaded (/lib/systemd/system/nginx.service; enabled; preset: enabled)\n     Active: active (running) since Sat 2026-12-12 09:14:03 UTC; 1 day 4h ago\n   Main PID: 812 (nginx)\n      Tasks: 3 (limit: 2307)\n     Memory: 6.1M\n        CPU: 1.204s\n     CGroup: /system.slice/nginx.service\n             ├─812 \"nginx: master process /usr/sbin/nginx -g daemon on; master_process on;\"\n             └─813 \"nginx: worker process\"",
+   "table": {
+    "head": [
+     "Campo",
+     "Qué te dice"
+    ],
+    "rows": [
+     [
+      "`Loaded: ... enabled`",
+      "Arranca con el sistema. `disabled` significa que no. `not-found` indica una errata o que falta el paquete"
+     ],
+     [
+      "`Active: active (running)`",
+      "Funciona con normalidad"
+     ],
+     [
+      "`Active: active (exited)`",
+      "Una tarea puntual que terminó bien. Normal en algunas unidades"
+     ],
+     [
+      "`Active: inactive (dead)`",
+      "Parado, no caído"
+     ],
+     [
+      "`Active: failed (Result: exit-code)`",
+      "El proceso terminó con un error. Lee el log de debajo o `journalctl -u`"
+     ],
+     [
+      "`Active: activating (auto-restart)`",
+      "Se ha caído y systemd está a punto de reiniciarlo. A menudo es un bucle de caídas"
+     ],
+     [
+      "`Main PID`",
+      "ID del proceso principal"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "journalctl: leer los logs de los servicios",
+   "paragraphs": [
+    "journalctl lee el journal de systemd, que recoge la salida de todos los servicios más los mensajes del kernel y del sistema. -u filtra por unidad, -f sigue las líneas nuevas como tail -f, -n limita el número de líneas y --since y --until filtran por tiempo. Sin sudo solo ves los logs de tu propio usuario, salvo que estés en el grupo adm o systemd-journal."
+   ],
+   "table": {
+    "head": [
+     "Comando",
+     "Qué hace"
+    ],
+    "rows": [
+     [
+      "`journalctl -u nginx`",
+      "Todos los logs de un servicio, del más antiguo al más nuevo, en un paginador"
+     ],
+     [
+      "`journalctl -u nginx -f`",
+      "Sigue las líneas nuevas en directo (Ctrl-C para parar)"
+     ],
+     [
+      "`journalctl -u nginx -n 50 --no-pager`",
+      "Últimas 50 líneas, impresas directamente"
+     ],
+     [
+      "`journalctl -u nginx --since \"1 hour ago\"`",
+      "La última hora. También `today`, `yesterday`, `\"10 min ago\"`"
+     ],
+     [
+      "`journalctl --since \"2026-12-13 08:00\" --until \"2026-12-13 09:00\"`",
+      "Una franja horaria"
+     ],
+     [
+      "`journalctl -u nginx -u php8.2-fpm`",
+      "Varias unidades juntas"
+     ],
+     [
+      "`journalctl -xeu nginx`",
+      "Salta al final con explicaciones, como sugieren los mensajes de arranque fallido"
+     ],
+     [
+      "`journalctl -p err -b`",
+      "Solo errores (y peores) desde el último arranque"
+     ],
+     [
+      "`journalctl -b -1`",
+      "Logs del arranque anterior (necesita un journal persistente)"
+     ],
+     [
+      "`journalctl -k`",
+      "Mensajes del kernel, como `dmesg`"
+     ],
+     [
+      "`journalctl -u nginx -o cat`",
+      "Solo el texto del mensaje, sin fecha ni host"
+     ],
+     [
+      "`journalctl --disk-usage`",
+      "Cuánto espacio ocupa el journal"
+     ],
+     [
+      "`journalctl --vacuum-time=2weeks`",
+      "Borra los logs archivados de más de dos semanas (`--vacuum-size=500M` por tamaño)"
+     ]
+    ]
+   },
+   "list": [
+    "En el paginador, G salta al final, / busca y q sale. -e empieza directamente por el final.",
+    "Si journalctl --list-boots muestra un solo arranque, los logs se pierden en cada reinicio. Crea la carpeta con sudo mkdir -p /var/log/journal y ejecuta sudo systemctl restart systemd-journald para conservarlos."
+   ]
+  },
+  {
+   "h2": "Cómo crear un servicio de systemd",
+   "paragraphs": [
+    "Para ejecutar tu propio programa como servicio que arranque con el sistema y se reinicie tras una caída, crea en /etc/systemd/system/ un archivo de unidad terminado en .service. Este ejecuta una app de Python con el usuario miapp:"
+   ],
+   "code": "[Unit]\nDescription=Mi app\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=simple\nUser=miapp\nWorkingDirectory=/opt/miapp\nExecStart=/opt/miapp/venv/bin/python /opt/miapp/app.py\nRestart=on-failure\nRestartSec=5\nEnvironment=PORT=8000\n\n[Install]\nWantedBy=multi-user.target",
+   "table": {
+    "head": [
+     "Línea",
+     "Significado"
+    ],
+    "rows": [
+     [
+      "`After=` / `Wants=network-online.target`",
+      "Arrancar cuando la red ya está lista"
+     ],
+     [
+      "`Type=simple`",
+      "ExecStart es el proceso principal y se queda en primer plano (el valor por defecto)"
+     ],
+     [
+      "`User=`",
+      "Ejecutar con este usuario en lugar de root"
+     ],
+     [
+      "`ExecStart=`",
+      "El comando, con ruta absoluta. Sin funciones de shell como `&&` o `>`; usa `/bin/sh -c '...'` si las necesitas"
+     ],
+     [
+      "`Restart=on-failure`",
+      "Reiniciar tras una caída o una salida con error. `always` reinicia tras cualquier salida"
+     ],
+     [
+      "`RestartSec=5`",
+      "Esperar 5 segundos antes de reiniciar"
+     ],
+     [
+      "`Environment=` / `EnvironmentFile=`",
+      "Variables de entorno, una a una o desde un archivo"
+     ],
+     [
+      "`WantedBy=multi-user.target`",
+      "Dónde se engancha enable: el arranque normal"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Activar el nuevo servicio",
+   "paragraphs": [
+    "Después de crear o cambiar un archivo de unidad, ejecuta daemon-reload para que systemd lo vuelva a leer. Luego activa y arranca el servicio y revisa el log. systemd-analyze verify /etc/systemd/system/miapp.service avisa de erratas en el archivo."
+   ],
+   "code": "sudo nano /etc/systemd/system/miapp.service   # pega la unidad de arriba\nsudo systemctl daemon-reload                    # que systemd lea el archivo nuevo\nsudo systemctl enable --now miapp               # arrancar ahora y con el sistema\nsystemctl status miapp\njournalctl -u miapp -f",
+   "list": [
+    "¿El programa no se queda en primer plano? Muchos demonios se van a segundo plano por defecto. Arráncalos con su opción de primer plano (a menudo -f o --foreground), o usa Type=forking.",
+    "¿Tu programa necesita una variable de la shell o tu ~/.bashrc? Los servicios no lo leen. Pon lo que necesites en Environment= o EnvironmentFile=.",
+    "¿Necesitas que se ejecute con un horario en lugar de permanentemente? Usa un timer o cron; mira los [ejemplos de crontab](guide:crontab-examples)."
+   ]
+  },
+  {
+   "h2": "Cambiar un servicio existente con systemctl edit",
+   "paragraphs": [
+    "No edites archivos en /lib/systemd/system ni en /usr/lib/systemd/system: una actualización del paquete los sobrescribe. systemctl edit crea un archivo drop-in que solo contiene tus cambios y sobrevive a las actualizaciones. Para sustituir ExecStart, añade primero una línea ExecStart= vacía y luego la nueva, porque si no ExecStart puede aparecer varias veces."
+   ],
+   "code": "sudo systemctl edit nginx\n# abre /etc/systemd/system/nginx.service.d/override.conf; añade por ejemplo:\n[Service]\nRestart=always\nRestartSec=3\n# guarda y cierra: systemctl edit recarga systemd por sí solo\nsudo systemctl restart nginx\nsystemctl cat nginx      # muestra el archivo original más tu drop-in"
+  },
+  {
+   "h2": "Errores habituales de systemctl",
+   "table": {
+    "head": [
+     "Mensaje",
+     "Qué significa y cómo arreglarlo"
+    ],
+    "rows": [
+     [
+      "`Unit nginx.service not found`",
+      "Errata o no está instalado. Búscalo con `systemctl list-unit-files | grep -i nombre`"
+     ],
+     [
+      "`Interactive authentication required`",
+      "El comando necesita root. Pon `sudo` delante"
+     ],
+     [
+      "`Job for nginx.service failed because the control process exited with error code`",
+      "El servicio no arrancó. Lee `journalctl -xeu nginx`. Para nginx, `nginx -t` prueba la configuración"
+     ],
+     [
+      "`Warning: The unit file ... changed on disk. Run 'systemctl daemon-reload'`",
+      "Has editado el archivo. Ejecuta `sudo systemctl daemon-reload` y luego reinicia"
+     ],
+     [
+      "`Start request repeated too quickly`",
+      "Se cayó varias veces seguidas y systemd se rindió. Arregla la causa, luego `systemctl reset-failed nombre` y vuelve a arrancarlo"
+     ],
+     [
+      "`status=203/EXEC`",
+      "ExecStart apunta a un archivo que no existe o no es ejecutable. Revisa la ruta y `chmod +x`"
+     ],
+     [
+      "`status=217/USER`",
+      "El usuario de `User=` no existe"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Los servicios de tu servidor desde el iPhone",
+   "paragraphs": [
+    "Estos comandos son lo bastante cortos para escribirlos en el móvil, y journalctl -u nombre -n 30 --no-pager te da un log que cabe en la pantalla. Combínalos con los [comandos de Docker](guide:docker-commands-cheat-sheet) si tus servicios se ejecutan en contenedores, y con la revisión de un minuto de [vigilar un servidor Linux desde el iPhone](guide:monitor-linux-server-iphone). Para escribir un archivo de unidad por SSH necesitas un editor de terminal: [cómo salir de Vim, y lo básico de nano](guide:how-to-exit-vim) cubre los dos.",
+    "Serverline es un cliente SSH para iPhone, iPad y Mac con historial de comandos por servidor, así que las líneas de systemctl restart y journalctl que ya usaste están a un toque. Serverline Pro puede vigilar servicios de systemd y contenedores Docker y avisarte cuando un servicio se para."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo reinicio un servicio con systemctl?",
+   "a": "sudo systemctl restart nombre, por ejemplo sudo systemctl restart nginx. Compruébalo después con systemctl status nginx. Si el servicio lo admite, sudo systemctl reload nginx vuelve a leer la configuración sin interrumpir las conexiones."
+  },
+  {
+   "q": "¿Qué diferencia hay entre systemctl start y enable?",
+   "a": "start ejecuta el servicio ahora, pero no tras un reinicio. enable hace que arranque con el sistema, pero no lo arranca ahora. sudo systemctl enable --now nombre hace las dos cosas a la vez."
+  },
+  {
+   "q": "¿Cómo veo los logs de un servicio de systemd?",
+   "a": "journalctl -u nombre muestra todos los logs de ese servicio, journalctl -u nombre -f sigue las líneas nuevas, journalctl -u nombre -n 50 muestra las últimas 50 líneas y journalctl -u nombre --since \"1 hour ago\" limita por tiempo. Usa sudo para ver todas las entradas."
+  },
+  {
+   "q": "¿Cómo listo todos los servicios que han fallado?",
+   "a": "systemctl --failed lista todas las unidades en estado failed. Revisa cada una con systemctl status nombre y journalctl -u nombre. Tras arreglar la causa, systemctl reset-failed limpia la lista."
+  },
+  {
+   "q": "¿Cuándo necesito systemctl daemon-reload?",
+   "a": "Después de crear, editar o borrar a mano un archivo de unidad, para que systemd vuelva a leer los archivos. No reinicia ningún servicio: ejecuta después systemctl restart nombre. systemctl edit hace la recarga por ti."
+  },
+  {
+   "q": "¿Cómo creo un servicio de systemd?",
+   "a": "Crea /etc/systemd/system/nombre.service con las secciones [Unit], [Service] e [Install], donde ExecStart es la ruta absoluta a tu programa y WantedBy=multi-user.target. Luego ejecuta sudo systemctl daemon-reload y sudo systemctl enable --now nombre."
+  },
+  {
+   "q": "¿Qué diferencia hay entre restart y reload?",
+   "a": "restart para el servicio y lo vuelve a arrancar, lo que lo interrumpe un momento. reload pide al servicio en marcha que vuelva a leer su configuración y solo funciona si la unidad define ExecReload, como hacen nginx y Apache. reload-or-restart elige reload cuando se puede."
+  },
+  {
+   "q": "¿Cómo limito el espacio en disco que usa journald?",
+   "a": "journalctl --disk-usage muestra el tamaño actual. sudo journalctl --vacuum-size=500M o --vacuum-time=2weeks borra una vez los logs archivados más antiguos. Para un límite permanente, pon SystemMaxUse=500M en /etc/systemd/journald.conf y reinicia systemd-journald."
+  }
+ ]
+}

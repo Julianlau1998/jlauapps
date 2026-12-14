@@ -1,0 +1,178 @@
+{
+ "source": "journal-in-text-files",
+ "app": "txt-editor",
+ "slug": "journal-intime-fichiers-texte",
+ "title": "Journal intime en texte brut : tenir un journal en .txt",
+ "description": "Tenir un journal intime en fichiers texte : noms comme 2026-12-14.txt, modèles à copier, recherche, confidentialité sans compte cloud et sauvegardes.",
+ "h1": "Journal en texte brut : tenir un journal intime dans des fichiers .txt",
+ "intro": "Un journal en texte brut, c’est un journal intime tenu dans de simples fichiers texte, en général un par jour nommé d’après la date, comme 2026-12-14.txt. Pas besoin d’app spéciale ni de compte : les fichiers s’ouvrent dans n’importe quel éditeur, sur n’importe quel appareil, et seront encore lisibles dans 30 ans. Vous gardez la main sur la confidentialité : les fichiers stockés sur votre téléphone y restent, sauf si vous les synchronisez ou les sauvegardez.\n\nCe guide montre comment nommer les fichiers pour qu’ils se trient tout seuls, s’il vaut mieux un fichier par jour ou par mois, des modèles à copier, comment retrouver d’anciennes entrées, comment garder le journal privé sans service cloud et comment le sauvegarder pour ne rien perdre.",
+ "sections": [
+  {
+   "h2": "Pourquoi tenir un journal dans des fichiers texte ?",
+   "list": [
+    "Il dure : le .txt est lisible depuis des décennies et ne dépend ni d’une entreprise ni d’un abonnement.",
+    "Aucune dépendance : copiez le dossier et vous emportez tout. Pas besoin de fonction d’export.",
+    "Privé par défaut : pas de compte, pas de serveur, sauf si vous choisissez de synchroniser.",
+    "Rapide : ouvrir un fichier vide va plus vite que n’importe quelle app de journal avec ses questions et ses humeurs.",
+    "Cherchable partout : chaque éditeur, Spotlight sur Mac et la ligne de commande savent fouiller dans des fichiers texte."
+   ]
+  },
+  {
+   "h2": "Un fichier par jour, par mois ou par an ?",
+   "paragraphs": [
+    "Il n’y a pas de mauvais choix, mais chacun a ses compromis. La plupart des gens qui écrivent tous les jours s’en sortent bien avec un fichier par jour dans un dossier par année. Si vous n’écrivez que quelques lignes de temps en temps, un fichier par mois garde les choses en ordre."
+   ],
+   "table": {
+    "head": [
+     "Méthode",
+     "Exemple de nom",
+     "Idéal pour",
+     "Inconvénient"
+    ],
+    "rows": [
+     [
+      "Un fichier par jour",
+      "`2026-12-14.txt`",
+      "Écriture quotidienne, retrouver une date facilement",
+      "Beaucoup de fichiers, environ 365 par an"
+     ],
+     [
+      "Un fichier par mois",
+      "`2026-12.txt`",
+      "Entrées courtes, quelques-unes par semaine",
+      "Fichiers longs, il faut défiler jusqu’au bon jour"
+     ],
+     [
+      "Un fichier par an",
+      "`2026.txt`",
+      "Une ou deux lignes par jour",
+      "Fichier très long, moins pratique sur un téléphone"
+     ],
+     [
+      "Un fichier par sujet ou événement",
+      "`2026-12-14 Voyage à Lisbonne.txt`",
+      "Carnets de voyage, événements particuliers",
+      "Se mélange aux entrées quotidiennes, sauf dans un dossier à part"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Des noms de fichiers qui se trient par date",
+   "paragraphs": [
+    "Écrivez la date dans l’ordre année, mois, jour, avec des zéros : 2026-12-14. Cet ordre (ISO 8601) se trie correctement par ordre alphabétique : en triant par nom dans l’app Fichiers, le Finder ou n’importe quel éditeur, vos entrées apparaissent dans l’ordre chronologique. Des formats comme 14-12-2026 trient d’abord par jour et mélangent les années.",
+    "Ajoutez un mot-clé court après la date si vous voulez, ça aide en faisant défiler. Évitez les deux-points et les barres obliques dans les noms de fichiers : ils sont interdits sur Mac et Windows. C’est pour ça que 14/12/2026 ne marche pas. Pour une heure, écrivez 0830 au lieu de 08:30."
+   ],
+   "code": "Journal/\n  2025/\n    2025-12-30.txt\n    2025-12-31 Réveillon.txt\n  2026/\n    2026-01-01.txt\n    2026-01-02.txt\n    2026-12-14 Voyage à Lisbonne.txt"
+  },
+  {
+   "h2": "Modèles à copier",
+   "paragraphs": [
+    "Un modèle abaisse le seuil les jours où vous ne savez pas quoi écrire. Gardez-le dans un fichier à part, copiez-le et remplissez les blancs. Court vaut mieux que complet : un modèle qu’on remplit en deux minutes est un modèle qu’on utilise."
+   ],
+   "code": "Lundi 14 décembre 2026\n\nHumeur : 7/10\nSommeil : 6,5 h\n\nCe qui s'est passé :\n\n\nCe qui s'est bien passé :\n- \n\nCe que j'ai appris :\n- \n\nDemain :\n- \n\n#travail #famille\n\n----------------------------------------\nBILAN DE LA SEMAINE, semaine 50\n\nMeilleur moment de la semaine :\nCe qui m'a pris de l'énergie :\nCe que je veux changer la semaine prochaine :"
+  },
+  {
+   "h2": "Tags et recherche : retrouver d’anciennes entrées",
+   "paragraphs": [
+    "Le texte brut n’a pas de système de tags, mais une convention simple fait aussi bien l’affaire : écrivez des #tags à la fin d’une entrée (#santé, #voyage) et des @prénoms pour les personnes. Une recherche sur #voyage liste alors toutes les entrées de voyage, et @anna tous les jours passés avec Anna.",
+    "Sur iPhone, un éditeur de texte avec une recherche dans tous les documents trouve un mot dans tout le dossier du journal d’un coup. Sur Mac, Spotlight trouve les mots à l’intérieur des fichiers texte, et le Terminal peut lister toutes les entrées qui contiennent un mot :"
+   ],
+   "code": "# toutes les entrées qui mentionnent Lisbonne\ngrep -ril \"lisbonne\" ~/Journal\n\n# toutes les lignes avec le tag #santé, avec le nom du fichier\ngrep -r \"#santé\" ~/Journal"
+  },
+  {
+   "h2": "Une app de journal sans cloud : la confidentialité",
+   "paragraphs": [
+    "Des fichiers texte sur votre iPhone sont aussi privés que l’endroit où vous les rangez. Les fichiers sous Sur mon iPhone restent sur l’appareil et ne sont pas synchronisés. Votre iPhone chiffre son stockage dès que vous définissez un code, donc un code solide protège aussi le journal. Texta ne demande aucun compte, et ses notes se trouvent sous Sur mon iPhone › Texta txt Editor ; avec Texta Pro, vous pouvez en plus verrouiller l’app et garder un dossier privé derrière Face ID.",
+    "Important : si la sauvegarde iCloud est activée, elle inclut les données des apps, et donc vos fichiers de journal. C’est bien pour la sécurité, mais une copie se trouve alors sur les serveurs d’Apple. Si vous ne le voulez pas, sauvegardez plutôt sur un Mac ou un PC : dans le Finder (sous Windows, l’app Appareils Apple ou iTunes), choisissez Chiffrer la sauvegarde locale, ce qui protège la sauvegarde par un mot de passe."
+   ],
+   "table": {
+    "head": [
+     "Où sont les fichiers",
+     "Quittent l’appareil ?",
+     "Remarque"
+    ],
+    "rows": [
+     [
+      "Sur mon iPhone",
+      "Non, seulement dans une sauvegarde",
+      "Le plus privé, mais perdu avec le téléphone s’il n’y a pas de sauvegarde"
+     ],
+     [
+      "iCloud Drive",
+      "Oui, synchronisés sur les serveurs d’Apple",
+      "Sur tous vos appareils, protégés par votre compte Apple"
+     ],
+     [
+      "Dropbox, Google Drive, OneDrive",
+      "Oui, synchronisés chez le fournisseur",
+      "Les règles de confidentialité du fournisseur s’appliquent"
+     ],
+     [
+      "Clé USB ou disque externe",
+      "Seulement quand vous copiez",
+      "Bien comme sauvegarde supplémentaire, à ranger en lieu sûr"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Sauvegardes : ne pas perdre des années d’écriture",
+   "paragraphs": [
+    "Les fichiers texte sont minuscules, donc les sauvegarder ne coûte rien. Dix ans de journal tiennent sur n’importe quelle clé USB. Gardez au moins une copie ailleurs que sur votre téléphone."
+   ],
+   "list": [
+    "Une fois par mois, maintenez le doigt sur le dossier du journal dans l’app Fichiers, choisissez Compresser et enregistrez le .zip ailleurs : une clé USB branchée à l’iPhone, votre Mac ou un dossier cloud de votre choix.",
+    "Sauvegardez l’iPhone sur un Mac ou un PC avec l’option Chiffrer la sauvegarde locale activée.",
+    "Sur Mac, Time Machine inclut automatiquement le dossier du journal s’il se trouve sur le Mac.",
+    "Testez une sauvegarde de temps en temps : ouvrez un ancien fichier depuis la copie et vérifiez qu’il se lit correctement."
+   ]
+  },
+  {
+   "h2": "Conseils pour garder l’habitude",
+   "list": [
+    "Écrivez au même moment chaque jour, par exemple avec le premier café ou avant de dormir.",
+    "Autorisez-vous des entrées courtes. Trois lignes valent mieux que rien.",
+    "Épinglez le fichier du jour ou le modèle pour l’avoir à un toucher.",
+    "Ne retouchez pas les anciennes entrées. Un journal est honnête parce qu’il montre comment vous voyiez les choses à ce moment-là.",
+    "Relisez la même date un an plus tôt. Avec des noms de fichiers datés, il suffit de chercher 2025-12-14."
+   ]
+  },
+  {
+   "h2": "Tout installer sur iPhone en deux minutes",
+   "paragraphs": [
+    "Dans Texta, créez un dossier Journal et donnez-lui sa propre couleur et sa propre icône. Créez un nouveau document pour aujourd’hui, nommez-le avec la date et épinglez le modèle en haut pour le copier rapidement. Triez le dossier par nom et vos entrées sont dans l’ordre chronologique. Tout s’enregistre pendant la saisie, et le nombre de mots montre combien vous avez écrit. Pourquoi le texte brut convient si bien aux notes en général, c’est expliqué dans [notes en texte brut](guide:plain-text-notes), et comment créer un fichier .txt pas à pas dans [créer un fichier .txt sur iPhone](guide:create-txt-file-on-iphone)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Qu’est-ce qu’un journal en texte brut ?",
+   "a": "Un journal intime tenu dans de simples fichiers .txt plutôt que dans une app de journal, en général un fichier par jour nommé d’après la date. Les fichiers s’ouvrent dans n’importe quel éditeur, sur n’importe quel appareil."
+  },
+  {
+   "q": "Comment nommer les fichiers de mon journal ?",
+   "a": "Utilisez année-mois-jour avec des zéros, par exemple 2026-12-14.txt. Les fichiers se trient alors automatiquement par date quand vous triez par nom."
+  },
+  {
+   "q": "Un fichier par jour ou un seul gros fichier ?",
+   "a": "Un fichier par jour est le plus simple à chercher et à trier si vous écrivez tous les jours. Un fichier par mois ou par an convient aux entrées courtes. Un dossier par année garde les deux méthodes en ordre."
+  },
+  {
+   "q": "Existe-t-il une app de journal pour iPhone sans cloud ?",
+   "a": "Oui. Un éditeur de texte qui enregistre les fichiers sous Sur mon iPhone, comme Texta, garde votre journal sur l’appareil, sans compte. Notez qu’une sauvegarde iCloud inclurait quand même les fichiers."
+  },
+  {
+   "q": "Comment garder mon journal texte privé ?",
+   "a": "Stockez-le sous Sur mon iPhone, utilisez un code solide et sauvegardez sur un Mac ou un PC avec Chiffrer la sauvegarde locale si vous ne voulez pas de copie dans iCloud. Certains éditeurs proposent aussi un verrouillage de l’app avec Face ID."
+  },
+  {
+   "q": "Comment faire une recherche dans mon journal ?",
+   "a": "Utilisez la recherche de votre éditeur dans tous les documents, ajoutez des #tags aux entrées et, sur Mac, utilisez Spotlight ou grep -ril \"mot\" ~/Journal dans le Terminal."
+  },
+  {
+   "q": "Comment sauvegarder un journal en texte brut ?",
+   "a": "Compressez le dossier du journal dans l’app Fichiers et enregistrez le .zip sur une clé USB, un ordinateur ou un dossier cloud. Recommencez chaque mois et gardez au moins une copie hors du téléphone."
+  }
+ ]
+}

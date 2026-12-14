@@ -1,0 +1,357 @@
+{
+ "source": "sftp-iphone",
+ "app": "serverline",
+ "slug": "sftp-iphone",
+ "title": "iPhone・iPadでSFTP：ファイル転送と編集",
+ "description": "iPhone・iPadでSFTPを使う方法。「ファイル」アプリで接続できない理由、使えるSFTPクライアント、root所有の設定ファイルの安全な編集、chmod、sftpコマンド。",
+ "h1": "iPhoneとiPadでSFTP：サーバーのファイルを転送・編集する",
+ "intro": "iPhoneやiPadでSFTPを使うにはアプリが必要です。標準の「ファイル」アプリはSMBのファイルサーバーには接続できますが、SFTPには接続できません。SFTPクライアント、またはSFTPを内蔵したSSHアプリなら、ポート22のSSHと同じユーザー、パスワード、鍵でログインし、フォルダの閲覧、ファイルのアップロードとダウンロード、設定ファイルの編集をサーバー上で直接行えます。サーバーに追加でインストールするものはありません。SSHが使えれば、SFTPもほぼ必ず使えます。\n\nこのガイドでは、SFTPとFTP、FTPS、SCPの違い、iOSでの選択肢、サーバーを壊さずに設定ファイルを編集する方法、/etcのファイルの保存が「Permission denied」で失敗する理由と回避策、さらにchmodの表と比較用のsftpコマンドを説明します。",
+ "sections": [
+  {
+   "h2": "SFTPとは？",
+   "paragraphs": [
+    "SFTP（SSH File Transfer Protocol）は、SSHのファイル転送の部分です。暗号化されたSSH接続の中で、通常はポート22で動き、ターミナルと同じアカウント、パスワード、SSH鍵を使います。名前に反して、SSHでトンネルしたFTPではありません。OpenSSHサーバーがサブシステムとして提供する独立したプロトコルです。",
+    "だからLinuxサーバー、VPS、Raspberry Piでは標準の選択肢です。2つ目のサーバーも、ファイアウォールの追加ポートも要らず、パスワードが平文で送られることもありません。"
+   ],
+   "table": {
+    "head": [
+     "プロトコル",
+     "ポート",
+     "暗号化",
+     "知っておきたいこと"
+    ],
+    "rows": [
+     [
+      "SFTP",
+      "22（SSH）",
+      "あり、SSH経由",
+      "閲覧、アップロード、ダウンロード、名前の変更、chmod。SSHと同じログインと鍵。"
+     ],
+     [
+      "FTP",
+      "21とデータ用ポート",
+      "なし",
+      "ユーザー名、パスワード、ファイルが平文で流れる。インターネット越しでは避ける。"
+     ],
+     [
+      "FTPS",
+      "21（explicit）または990（implicit）",
+      "あり、TLS経由",
+      "TLS付きのFTP。vsftpdなどのFTPサーバーと証明書が必要。"
+     ],
+     [
+      "SCP",
+      "22（SSH）",
+      "あり、SSH経由",
+      "ファイルのコピーのみで閲覧はできない。OpenSSH 9.0以降、`scp`コマンドは内部でSFTPプロトコルを使用。"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneの「ファイル」アプリはSFTPに対応している？",
+   "paragraphs": [
+    "いいえ。「ファイル」アプリでは「ブラウズ」画面のその他ボタンから「サーバへ接続」を選べますが、接続できるのはSMB共有（smb://）、つまりWindowsの共有、NAS、ファイル共有を有効にしたMacで使われるプロトコルです。sftp://のアドレスを入力しても使えません。今のところAppleは「ファイル」アプリにSFTPを追加していません。",
+    "そのためiOSでSFTPを使ってサーバーにアクセスする方法は3つです。"
+   ],
+   "table": {
+    "head": [
+     "方法",
+     "SFTP",
+     "向いている用途"
+    ],
+    "rows": [
+     [
+      "「ファイル」アプリの「サーバへ接続」",
+      "非対応（SMBのみ）",
+      "家庭内ネットワークのNASやWindows・Macの共有"
+     ],
+     [
+      "「ファイル」アプリと連携するSFTPアプリ",
+      "対応",
+      "ほかのアプリから「ファイル」経由でサーバーのファイルを開く（例：Secure ShellFish）"
+     ],
+     [
+      "SFTP内蔵のSSHアプリ",
+      "対応",
+      "同じサーバーのターミナルとファイルブラウザを1か所で（例：Serverline、Termius）"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "iPhoneやiPadからSFTPで接続する方法",
+   "paragraphs": [
+    "接続情報はSSHで使うものとまったく同じです。すでにターミナルからログインできているなら、保存済みのサーバーをそのまま使えます。"
+   ],
+   "list": [
+    "ホスト：サーバーのIPアドレスかドメイン名。例：203.0.113.10、vps.example.com。",
+    "ポート：サーバーのSSHが別のポートで動いていなければ22。",
+    "ユーザー：Linuxのユーザー。例：deploy、pi。rootは避けましょう（後述）。",
+    "認証：パスワードよりSSH鍵のほうが安全です。スマートフォンで鍵を作る方法は[iPhoneでSSH鍵](guide:ssh-key-iphone)にあります。",
+    "初回接続時、アプリはサーバーのホスト鍵のフィンガープリントを表示します。信頼する前に、サーバーで下のコマンドを実行した結果と比べましょう。"
+   ],
+   "code": "# サーバーで実行してホスト鍵のフィンガープリントを表示\nssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub"
+  },
+  {
+   "h2": "SFTPで設定ファイルを安全に編集する",
+   "paragraphs": [
+    "nginx.conf、docker-compose.yml、.envファイルをスマートフォンで編集するのは手軽ですが、たった一つのタイプミスで動いているサービスを止めてしまうのも簡単です。3つの習慣で防げます。バックアップを作る、再読み込みの前に構文をチェックする、SSH自体を変更するときはターミナルのセッションを開いたままにする、です。"
+   ],
+   "list": [
+    "まずファイルを日付入りの名前でコピーし、数秒で元に戻せるようにします。",
+    "編集して保存します。",
+    "サービス自身の設定テストを実行し、成功したときだけ再読み込みします。",
+    "/etc/ssh/sshd_configを編集するときは、今のSSHセッションを開いたままにし、閉じる前に新しいログインを試します。"
+   ],
+   "code": "sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.$(date +%F).bak\n# 編集後、テストが成功したときだけ再読み込み\nsudo nginx -t && sudo systemctl reload nginx\n\n# 問題があれば元に戻す\nsudo cp /etc/nginx/nginx.conf.2026-12-13.bak /etc/nginx/nginx.conf",
+   "table": {
+    "head": [
+     "サービス",
+     "テストコマンド"
+    ],
+    "rows": [
+     [
+      "Nginx",
+      "`sudo nginx -t`"
+     ],
+     [
+      "Apache",
+      "`sudo apachectl configtest`"
+     ],
+     [
+      "OpenSSHサーバー",
+      "`sudo sshd -t`"
+     ],
+     [
+      "Caddy",
+      "`caddy validate --config /etc/caddy/Caddyfile`"
+     ],
+     [
+      "Docker Compose",
+      "`docker compose config`"
+     ],
+     [
+      "sudoers",
+      "`sudo visudo -c`"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "保存が「Permission denied」で失敗する理由と対処法",
+   "paragraphs": [
+    "SFTPは、ログインしたユーザーの権限で動きます。SFTPの中ではsudoが使えないので、/etc内のファイルのようにrootが所有するファイルは、読めても書き込めません。エディタでnginx.confは問題なく開けるのに、保存すると「Permission denied」になります。これはアプリの不具合ではなく、どのSFTPクライアントでも同じです。",
+    "回避策を、すっきりしたものから順に紹介します。"
+   ],
+   "list": [
+    "システムファイルはターミナルでsudoを使って編集します：`sudoedit /etc/nginx/nginx.conf`または`sudo nano /etc/nginx/nginx.conf`。sudoeditは自分のユーザーとして一時コピーを編集させ、rootとして書き戻します。",
+    "SFTPでホームフォルダのコピーを編集し、sudoで所定の場所に移します：`sudo install -m 644 -o root -g root ~/nginx.conf /etc/nginx/nginx.conf`。installは所有者と権限も同時に設定します。",
+    "Webサイトやアプリのフォルダなど、頻繁に変更するファイルは、一度だけ自分のユーザーに所有権かグループの書き込み権限を与えます：`sudo chown -R deploy:www-data /var/www/site`と`sudo chmod -R g+w /var/www/site`。/etcには行わないでください。",
+    "SFTPサーバーのコマンドを指定できるデスクトップのクライアントなら、sudo経由で起動できます。例：`sftp -s \"sudo /usr/lib/openssh/sftp-server\" deploy@server`。パスワードなしのsudoが必要で、パスはディストリビューションによって異なり（FedoraとRHELでは/usr/libexec/openssh/sftp-server）、ほとんどのモバイルアプリでは指定できません。",
+    "SFTPでrootとしてログインするのは技術的には可能ですが、安全のための層が一つなくなります。多くのサーバーはrootのログインを鍵でのみ許可するか、まったく許可しておらず、それが良い標準設定です。"
+   ]
+  },
+  {
+   "h2": "chmodの基本：ファイルの権限を解説",
+   "paragraphs": [
+    "すべてのファイルには、所有者、グループ、その他のユーザーの3つに対する権限があります。それぞれに読み取り（r = 4）、書き込み（w = 2）、実行（x = 1）があります。グループごとに数字を足すと、chmodの3桁になります。6は読み取り＋書き込み、5は読み取り＋実行、7はすべてです。フォルダでは、xはフォルダに入れることを意味します。",
+    "ほとんどのSFTPアプリでは、ファイル情報から権限を変更できます。ターミナルでは次のとおりです。"
+   ],
+   "table": {
+    "head": [
+     "モード",
+     "ls -lの表示",
+     "意味",
+     "主な用途"
+    ],
+    "rows": [
+     [
+      "`644`",
+      "`-rw-r--r--`",
+      "所有者が書き込み、全員が読み取り",
+      "設定ファイル、HTML、画像"
+     ],
+     [
+      "`600`",
+      "`-rw-------`",
+      "所有者だけが読み書き",
+      "SSHの秘密鍵、.envファイル、~/.ssh/authorized_keys"
+     ],
+     [
+      "`640`",
+      "`-rw-r-----`",
+      "所有者が書き込み、グループが読み取り",
+      "サービスのグループが読む必要のある秘密情報"
+     ],
+     [
+      "`755`",
+      "`-rwxr-xr-x`",
+      "所有者が書き込み、全員が読み取りと実行",
+      "フォルダ、スクリプト"
+     ],
+     [
+      "`700`",
+      "`drwx------`",
+      "所有者のみ",
+      "~/.sshフォルダ"
+     ],
+     [
+      "`775`",
+      "`drwxrwxr-x`",
+      "所有者とグループが書き込み",
+      "共有のプロジェクトフォルダ"
+     ]
+    ]
+   },
+   "code": "chmod 644 index.html\nchmod 600 ~/.ssh/authorized_keys\nchmod 700 ~/.ssh\n# フォルダは755、ファイルは644を一度に（大文字のXはフォルダだけに実行権限）\nchmod -R u=rwX,go=rX /var/www/site\nls -l /var/www/site"
+  },
+  {
+   "h2": "コマンドラインのsftp：早見表",
+   "paragraphs": [
+    "Mac、Linux、Windowsのパソコンにはsftpコマンドが入っています。SFTPアプリはタップで同じことをしているので、コマンドを知っておくと役立ちます。l で始まるコマンド（lcd、lls、lpwd）は自分のパソコンに、それ以外はサーバーに対して働きます。",
+    "補足：大文字のPに注意。`sftp -P 2222`でポートを指定しますが、`ssh`では`-p`です。"
+   ],
+   "code": "sftp deploy@203.0.113.10\nsftp -P 2222 -i ~/.ssh/id_ed25519 deploy@vps.example.com",
+   "table": {
+    "head": [
+     "コマンド",
+     "働き"
+    ],
+    "rows": [
+     [
+      "`ls` / `lls`",
+      "サーバー / 手元のファイル一覧"
+     ],
+     [
+      "`cd /var/www` / `lcd ~/Downloads`",
+      "サーバー / 手元でフォルダを移動"
+     ],
+     [
+      "`pwd` / `lpwd`",
+      "サーバー / 手元の現在のフォルダを表示"
+     ],
+     [
+      "`get app.log`",
+      "ファイルをダウンロード"
+     ],
+     [
+      "`get -r logs`",
+      "フォルダを再帰的にダウンロード"
+     ],
+     [
+      "`put backup.tar.gz`",
+      "ファイルをアップロード"
+     ],
+     [
+      "`put -r site`",
+      "フォルダを再帰的にアップロード"
+     ],
+     [
+      "`reget` / `reput`",
+      "中断したダウンロード / アップロードを再開"
+     ],
+     [
+      "`mkdir`、`rm`、`rmdir`、`rename`",
+      "サーバー上で作成、削除、名前の変更"
+     ],
+     [
+      "`chmod 644 file`",
+      "サーバー上で権限を変更"
+     ],
+     [
+      "`!command`",
+      "手元のパソコンでコマンドを実行"
+     ],
+     [
+      "`exit` または `bye`",
+      "セッションを閉じる"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "よくあるSFTPのエラー",
+   "table": {
+    "head": [
+     "メッセージ",
+     "原因",
+     "対処法"
+    ],
+    "rows": [
+     [
+      "Permission denied（保存時）",
+      "ファイルの所有者がrootかほかのユーザー",
+      "上の回避策のいずれかを使う"
+     ],
+     [
+      "Permission denied (publickey)",
+      "サーバーが鍵を受け付けない",
+      "Permission denied (publickey)を参照"
+     ],
+     [
+      "subsystem request failed on channel 0",
+      "sshd_configでSFTPが無効",
+      "`Subsystem sftp internal-sftp`（またはsftp-serverのパス）を追加してsshdを再読み込み"
+     ],
+     [
+      "Received message too long",
+      "シェルの起動ファイル（.bashrc）がログイン時に文字を出力している",
+      "対話シェルのときだけ出力するか、echoを削除"
+     ],
+     [
+      "Connection refused",
+      "ポートが違う、またはSSHが動いていない",
+      "ポートと`sudo systemctl status ssh`を確認"
+     ],
+     [
+      "Host key verification failed",
+      "サーバーのホスト鍵が変わった",
+      "ホスト鍵が変わった場合を参照"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "ServerlineのSFTP",
+   "paragraphs": [
+    "Serverlineは、SFTPを内蔵したiPhone、iPad、Mac向けのSSHクライアントです。ターミナル用に保存したサーバーが、そのままファイルブラウザにもなります。フォルダの閲覧、ファイルのアップロードとダウンロード、権限の変更、設定ファイルの編集をサーバー上で直接行え、YAML、Nginx、シェル、Pythonなどのシンタックスハイライトに対応しています。ほかのアプリのファイルは共有シートから直接サーバーへ送れ、sudoコマンド用のターミナルもワンタップで開けます。",
+    "SFTPとエディタはServerline Proの機能です。無料版では、サーバー3台までターミナルの全機能、鍵、2要素認証ログインが使えます。スマートフォンでのSSHが初めてなら、[iPhoneとiPadでSSH](guide:ssh-on-iphone)から始めましょう。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "アプリなしでiPhoneでSFTPを使えますか？",
+   "a": "いいえ。「ファイル」アプリの「サーバへ接続」はSMBサーバーにしか接続できません。SFTPにはSFTPクライアントかSFTP対応のSSHアプリが必要で、その中にはサーバーを「ファイル」アプリの場所として追加できるものもあります。"
+  },
+  {
+   "q": "iPadの「ファイル」アプリはSFTPに対応していますか？",
+   "a": "いいえ。iPadOSの「ファイル」アプリはiPhoneと同じで、「サーバへ接続」はSMB共有にしか使えません。iPadではSplit Viewでアプリ間でファイルをドラッグできるので、SFTPアプリが特に便利です。"
+  },
+  {
+   "q": "SFTPは何番ポートを使いますか？",
+   "a": "SSHのポートで、標準は22です。サーバーのSSHが別のポートで動いていれば、SFTPもそのポートを使います。ファイアウォールでSFTP用に別のポートを開ける必要はありません。"
+  },
+  {
+   "q": "SFTPはFTPSやFTP over SSHと同じですか？",
+   "a": "いいえ。SFTPはSSHのファイルプロトコルで、SSHのログインと鍵を使います。FTPSは従来のFTPをTLSで暗号化したもので、専用のFTPサーバーが必要です。普通のFTPは暗号化されません。"
+  },
+  {
+   "q": "iPhoneからサーバーのファイルを編集するには？",
+   "a": "SFTPアプリかエディタ付きのSSHアプリで接続し、ファイルを開いて編集し、保存します。先にバックアップを作り、再読み込みの前にsudo nginx -tのようなサービスの設定テストを実行しましょう。"
+  },
+  {
+   "q": "SFTPで保存するとPermission deniedになるのはなぜ？",
+   "a": "SFTPはログインしたユーザーとして動き、sudoを使えません。/etcのファイルはrootの所有です。ターミナルでsudoeditを使って編集するか、ホームフォルダにコピーを保存してsudo installで移しましょう。"
+  },
+  {
+   "q": "SFTPのためにサーバーに何かインストールする必要はありますか？",
+   "a": "通常はありません。Ubuntu、Debian、Raspberry Pi OSなど多くのディストリビューションでは、OpenSSHにSFTPが有効な状態で含まれています。「subsystem request failed」と出る場合は、sshd_configのSubsystem sftpの行がありません。"
+  },
+  {
+   "q": "SFTPとSCP、どちらを使うべき？",
+   "a": "閲覧や編集にはSFTPを。ターミナルでさっと1回コピーするだけならscpで十分です。現在のOpenSSHでは、scpもいずれにせよSFTPプロトコルで動いています。"
+  }
+ ]
+}

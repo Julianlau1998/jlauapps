@@ -1,0 +1,292 @@
+{
+ "source": "raspberry-pi-ssh-iphone",
+ "app": "serverline",
+ "slug": "raspberry-pi-ssh-iphone",
+ "title": "SSH Raspberry Pi depuis l’iPhone : config, IP, clés, accès",
+ "description": "Se connecter en SSH à un Raspberry Pi depuis l’iPhone ou l’iPad : activer SSH, trouver l’IP ou raspberrypi.local, utiliser des clés, y accéder de l’extérieur.",
+ "h1": "SSH vers un Raspberry Pi depuis l’iPhone et l’iPad : étape par étape",
+ "intro": "Pour vous connecter en SSH à un Raspberry Pi depuis votre iPhone, activez SSH sur le Pi (le plus simple : dans Raspberry Pi Imager, avant le premier démarrage), trouvez son adresse avec hostname -I ou utilisez raspberrypi.local, puis connectez-vous depuis une app SSH avec le nom d’utilisateur que vous avez créé. Il n’y a plus d’utilisateur pi par défaut : vous vous connectez avec le compte créé dans Imager ou au premier démarrage.\n\nPour cela, l’iPhone doit être sur le même Wi-Fi que le Pi. Ce guide montre les trois façons d’activer SSH, comment trouver l’IP du Pi, la première connexion depuis l’iPhone, le passage aux clés, l’accès sûr au Pi depuis l’extérieur de votre réseau domestique sans ouvrir le port 22, et les commandes pour vérifier la température et l’état de santé.",
+ "sections": [
+  {
+   "h2": "Ce qu’il vous faut",
+   "list": [
+    "Un Raspberry Pi avec Raspberry Pi OS (Lite ou Desktop) sur la carte SD ou le SSD.",
+    "Le Pi et votre iPhone ou iPad sur le même réseau pour la première connexion.",
+    "Une app SSH sur l’iPhone. Le [guide SSH sur iPhone](guide:ssh-on-iphone) présente les options.",
+    "Le nom d’utilisateur et le mot de passe (ou la clé) définis à l’installation de Raspberry Pi OS."
+   ]
+  },
+  {
+   "h2": "Étape 1 : activer SSH sur le Raspberry Pi",
+   "paragraphs": [
+    "SSH est désactivé sur un Raspberry Pi OS tout neuf. Choisissez la méthode adaptée à votre situation :"
+   ],
+   "table": {
+    "head": [
+     "Méthode",
+     "Quand",
+     "Comment"
+    ],
+    "rows": [
+     [
+      "Raspberry Pi Imager",
+      "Avant le premier démarrage, sans écran",
+      "À l’étape de personnalisation de l’OS : définir nom d’hôte, nom d’utilisateur et mot de passe, Wi-Fi, et activer SSH (mot de passe ou clé publique)"
+     ],
+     [
+      "raspi-config",
+      "Vous avez clavier et écran, ou un terminal",
+      "`sudo raspi-config` puis Interface Options > SSH > Yes"
+     ],
+     [
+      "Réglages du bureau",
+      "Raspberry Pi OS avec bureau",
+      "Control Centre > Interfaces > SSH activé"
+     ],
+     [
+      "Fichier `ssh` vide",
+      "Carte SD déjà écrite, Pi pas encore démarré",
+      "Créer un fichier vide nommé `ssh` (sans extension) dans la partition de démarrage (`bootfs`)"
+     ],
+     [
+      "systemctl",
+      "Déjà connecté sur le Pi",
+      "`sudo systemctl enable --now ssh`"
+     ]
+    ]
+   },
+   "list": [
+    "Imager est la meilleure voie pour un Pi sans écran : il configure utilisateur, Wi-Fi et SSH en une fois, et peut placer directement votre clé publique sur le Pi, si bien qu’aucun mot de passe ne circule jamais sur le réseau.",
+    "Le fichier ssh active seulement SSH. Il ne crée pas d’utilisateur. Sur une image neuve sans réglages Imager, il faut encore créer le compte au premier démarrage."
+   ]
+  },
+  {
+   "h2": "Plus d’utilisateur pi par défaut depuis 2022",
+   "paragraphs": [
+    "Les anciens tutoriels disent de se connecter en pi avec le mot de passe raspberry. C’est fini depuis la version de Raspberry Pi OS d’avril 2022 : il n’y a plus de compte par défaut, car des identifiants par défaut sont une cible facile. Vous choisissez le nom d’utilisateur et le mot de passe dans Imager ou lors de la configuration au premier démarrage, et c’est ce nom que vous utilisez pour SSH.",
+    "Remarque : si ssh pi@raspberrypi.local échoue avec Permission denied sur une nouvelle installation, c’est presque à coup sûr le nom d’utilisateur qui est faux, pas le mot de passe."
+   ]
+  },
+  {
+   "h2": "Étape 2 : trouver l’adresse IP du Raspberry Pi",
+   "paragraphs": [
+    "Vous pouvez vous connecter par nom ou par adresse IP. Essayez d’abord le nom, cela vous évite de chercher quoi que ce soit."
+   ],
+   "table": {
+    "head": [
+     "Méthode",
+     "Que faire"
+    ],
+    "rows": [
+     [
+      "Nom mDNS",
+      "Utiliser `raspberrypi.local` comme hôte, ou `votrenom.local` si vous avez défini un autre nom d’hôte dans Imager"
+     ],
+     [
+      "Sur le Pi",
+      "`hostname -I` affiche ses adresses IP, p. ex. `192.168.1.42`"
+     ],
+     [
+      "Box internet",
+      "Ouvrir l’interface web de votre box (Freebox, Livebox, Bbox, box SFR) et regarder la liste des appareils connectés"
+     ],
+     [
+      "Depuis un ordinateur",
+      "`ping raspberrypi.local` affiche l’IP dans la sortie"
+     ],
+     [
+      "App de scan réseau",
+      "Scanner le réseau local sur votre iPhone et chercher un appareil Raspberry Pi"
+     ]
+    ]
+   },
+   "list": [
+    "iOS résout les noms .local via Bonjour : raspberrypi.local fonctionne donc directement comme hôte dans la plupart des apps iPhone.",
+    "Donnez au Pi une adresse fixe dans votre box (bail DHCP statique). L’IP ne change alors plus après un redémarrage et votre connexion enregistrée continue de fonctionner."
+   ]
+  },
+  {
+   "h2": "Étape 3 : se connecter depuis l’iPhone",
+   "paragraphs": [
+    "Dans votre app SSH, ajoutez un nouveau serveur avec ces valeurs :"
+   ],
+   "table": {
+    "head": [
+     "Champ",
+     "Valeur"
+    ],
+    "rows": [
+     [
+      "Hôte",
+      "`raspberrypi.local` ou l’IP, p. ex. `192.168.1.42`"
+     ],
+     [
+      "Port",
+      "`22`"
+     ],
+     [
+      "Utilisateur",
+      "Le nom d’utilisateur créé, p. ex. `julia`"
+     ],
+     [
+      "Authentification",
+      "Mot de passe, ou la clé dont vous avez mis la partie publique sur le Pi"
+     ]
+    ]
+   },
+   "code": "# la même chose depuis un terminal Mac ou Linux\nssh julia@raspberrypi.local",
+   "list": [
+    "À la première connexion, vous voyez l’empreinte de la clé d’hôte du Pi. Acceptez-la : elle est enregistrée, et vous serez averti si elle change un jour. Après une réinstallation du Pi, la clé change effectivement, et l’avertissement est normal.",
+    "Si rien ne se passe ou si l’app signale no route to host, vérifiez qu’iOS a autorisé l’app à accéder à votre réseau local : Réglages > Confidentialité et sécurité > Réseau local."
+   ]
+  },
+  {
+   "h2": "Étape 4 : passer à une clé SSH",
+   "paragraphs": [
+    "Une clé est plus sûre qu’un mot de passe et plus rapide sur un téléphone, car vous ne tapez jamais rien. Créez une clé Ed25519 dans votre app iPhone, copiez la clé publique et ajoutez-la sur le Pi :"
+   ],
+   "code": "mkdir -p ~/.ssh && chmod 700 ~/.ssh\necho 'ssh-ed25519 AAAAC3Nz... iphone' >> ~/.ssh/authorized_keys\nchmod 600 ~/.ssh/authorized_keys",
+   "list": [
+    "Si vous configurez le Pi avec Imager, vous pouvez y coller la clé publique de l’iPhone sous SSH avec authentification par clé publique. Elle est alors sur le Pi avant le premier démarrage.",
+    "Une fois la clé fonctionnelle, désactivez la connexion par mot de passe. Le pas-à-pas complet, avec les clés Secure Enclave et les lignes de sshd_config, se trouve dans [Clé SSH sur iPhone](guide:ssh-key-iphone)."
+   ]
+  },
+  {
+   "h2": "Accéder à votre Raspberry Pi depuis l’extérieur",
+   "paragraphs": [
+    "raspberrypi.local et 192.168.x.x ne fonctionnent qu’à la maison. Pour joindre le Pi en données mobiles ou depuis un autre Wi-Fi, utilisez un VPN plutôt que de rediriger le port 22 sur votre box. Un port SSH ouvert est scanné par des robots en quelques minutes, alors qu’un VPN garde le Pi invisible depuis Internet."
+   ],
+   "table": {
+    "head": [
+     "Option",
+     "Fonctionnement",
+     "Idéal pour"
+    ],
+    "rows": [
+     [
+      "Tailscale",
+      "À installer sur le Pi et l’iPhone, connexion au même compte ; le Pi reçoit une adresse fixe 100.x.y.z et un nom joignable en SSH de partout",
+      "Mise en place la plus rapide, fonctionne derrière un CGNAT, gratuit pour un usage personnel"
+     ],
+     [
+      "WireGuard sur la box",
+      "Plusieurs box, dont la Freebox, proposent un serveur VPN WireGuard ; l’iPhone se connecte à la maison avec l’app WireGuard",
+      "Pas de compte tiers, tout le réseau domestique accessible"
+     ],
+     [
+      "WireGuard sur le Pi",
+      "Le Pi fait lui-même tourner le serveur VPN ; il faut rediriger un port UDP",
+      "Contrôle total, plus de configuration"
+     ],
+     [
+      "Raspberry Pi Connect",
+      "Service officiel de Raspberry Pi avec un shell distant dans le navigateur",
+      "Accès ponctuel sans aucune configuration réseau"
+     ],
+     [
+      "Redirection du port 22",
+      "La box redirige SSH vers le Pi",
+      "À éviter ; si vous y êtes obligé, uniquement des clés et un port non standard"
+     ]
+    ]
+   },
+   "code": "# Tailscale sur le Pi\ncurl -fsSL https://tailscale.com/install.sh | sh\nsudo tailscale up\ntailscale ip -4      # l'adresse à utiliser depuis l'iPhone",
+   "list": [
+    "Tailscale et WireGuard sur la box fonctionnent même si votre opérateur ne vous donne pas d’adresse IPv4 publique dédiée (CGNAT ou IP partagée), un cas fréquent avec certaines offres fibre et les box 4G/5G. Un serveur WireGuard auto-hébergé sur le Pi demande une adresse joignable."
+   ]
+  },
+  {
+   "h2": "Surveiller le Raspberry Pi : température et état",
+   "paragraphs": [
+    "Une fois connecté, ces commandes vous disent si le Pi va bien. vcgencmd fait partie de Raspberry Pi OS."
+   ],
+   "code": "vcgencmd measure_temp          # temp=48.2'C\nvcgencmd get_throttled         # throttled=0x0 : tout va bien\nuptime                         # durée de fonctionnement et charge\nfree -h                        # mémoire\ndf -h /                        # espace libre sur la carte SD ou le SSD\nwatch -n 2 vcgencmd measure_temp   # température en direct, Ctrl-c pour arrêter\nsudo apt update && sudo apt full-upgrade   # mises à jour",
+   "table": {
+    "head": [
+     "Bit de `get_throttled`",
+     "Signification"
+    ],
+    "rows": [
+     [
+      "`0x1`",
+      "Sous-tension en ce moment (alimentation trop faible)"
+     ],
+     [
+      "`0x2`",
+      "Fréquence CPU plafonnée en ce moment"
+     ],
+     [
+      "`0x4`",
+      "Bridé en ce moment"
+     ],
+     [
+      "`0x8`",
+      "Limite de température douce active en ce moment"
+     ],
+     [
+      "`0x10000`",
+      "Une sous-tension a eu lieu depuis le démarrage"
+     ],
+     [
+      "`0x20000`",
+      "Un plafonnement de fréquence a eu lieu depuis le démarrage"
+     ],
+     [
+      "`0x40000`",
+      "Un bridage a eu lieu depuis le démarrage"
+     ],
+     [
+      "`0x80000`",
+      "La limite de température douce a été atteinte depuis le démarrage"
+     ]
+    ]
+   },
+   "list": [
+    "La valeur est une somme de ces bits. 0x50000, par exemple, signifie qu’une sous-tension et un bridage ont eu lieu depuis le démarrage : prenez une meilleure alimentation.",
+    "Les Pi 4 et Pi 5 commencent à brider vers 80 °C. En dessous, tout va bien ; des relevés réguliers autour de 70 °C en charge appellent un dissipateur, un ventilateur ou un boîtier bien ventilé.",
+    "Pour les services, les conteneurs Docker et l’occupation disque, voir [surveiller un serveur Linux depuis l’iPhone](guide:monitor-linux-server-iphone)."
+   ]
+  },
+  {
+   "h2": "Votre Raspberry Pi dans Serverline",
+   "paragraphs": [
+    "Serverline est un client SSH pour iPhone, iPad et Mac pensé pour les Raspberry Pi et les homelabs. Vous ajoutez le Pi par nom ou par IP, générez une clé Ed25519 ou une clé Secure Enclave, et travaillez dans un terminal en couleurs complètes où htop, nano et tmux se comportent comme sur un ordinateur. La version gratuite couvre jusqu’à 3 serveurs avec le terminal complet et les clés.",
+    "Avec Serverline Pro, vous pouvez placer le Pi sur votre écran d’accueil sous forme de widget avec CPU, mémoire, disque et état, ajouter vos propres métriques à partir de commandes en lecture seule comme vcgencmd measure_temp, et recevoir une alerte si le Pi tombe ou si le disque se remplit."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment me connecter en SSH à un Raspberry Pi depuis mon iPhone ?",
+   "a": "Activez SSH sur le Pi, connectez l’iPhone au même Wi-Fi, installez une app SSH et ajoutez un serveur avec l’hôte raspberrypi.local (ou l’IP du Pi), le port 22 et le nom d’utilisateur que vous avez créé. Acceptez la clé d’hôte à la première connexion."
+  },
+  {
+   "q": "Quels sont l’utilisateur et le mot de passe SSH par défaut du Raspberry Pi ?",
+   "a": "Il n’y en a pas sur le Raspberry Pi OS actuel. Depuis avril 2022, vous créez l’utilisateur dans Raspberry Pi Imager ou au premier démarrage. Seules de très anciennes images ont encore pi avec le mot de passe raspberry."
+  },
+  {
+   "q": "Comment activer SSH sur un Raspberry Pi sans écran ?",
+   "a": "Activez SSH et définissez un utilisateur dans la personnalisation de Raspberry Pi Imager avant d’écrire la carte. Sur une carte déjà écrite, un fichier vide nommé ssh dans la partition de démarrage active SSH, mais il vous faut toujours un compte utilisateur."
+  },
+  {
+   "q": "Comment trouver l’adresse IP de mon Raspberry Pi ?",
+   "a": "Lancez hostname -I sur le Pi, regardez la liste des appareils dans votre box, ou passez-vous de l’IP et connectez-vous à raspberrypi.local (ou votrenomdhote.local)."
+  },
+  {
+   "q": "Pourquoi raspberrypi.local ne fonctionne-t-il pas ?",
+   "a": "Soit le nom d’hôte est différent (vous l’avez peut-être changé dans Imager), soit les appareils sont sur des réseaux ou VLAN différents, soit votre app n’a pas l’autorisation Réseau local sur iOS. Utiliser directement l’adresse IP écarte les problèmes de résolution de nom."
+  },
+  {
+   "q": "Puis-je piloter mon Raspberry Pi depuis mon iPhone en données mobiles ?",
+   "a": "Oui, via un VPN. Tailscale sur le Pi et l’iPhone est le plus rapide ; un VPN WireGuard sur votre box fonctionne aussi. Évitez de rediriger le port 22 vers le Pi."
+  },
+  {
+   "q": "Comment vérifier la température du Raspberry Pi en SSH ?",
+   "a": "Lancez vcgencmd measure_temp. Pour un affichage en direct, watch -n 2 vcgencmd measure_temp. vcgencmd get_throttled indique si le Pi a été bridé ou a subi une sous-tension."
+  },
+  {
+   "q": "Connection refused sur le port 22 : qu’est-ce que cela veut dire ?",
+   "a": "Le Pi est joignable mais SSH ne tourne pas. Activez-le avec sudo raspi-config ou sudo systemctl enable --now ssh sur le Pi lui-même."
+  }
+ ]
+}

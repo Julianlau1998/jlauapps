@@ -1,0 +1,255 @@
+{
+ "source": "app-store-conversion-rate",
+ "app": "connect-insights",
+ "slug": "taux-de-conversion-app-store",
+ "title": "Taux de conversion App Store : formule, repères, conseils",
+ "description": "Ce que signifie le taux de conversion dans App Store Connect, comment Apple le calcule, ce qu’est une bonne valeur et comment l’améliorer étape par étape.",
+ "h1": "Taux de conversion App Store : comment il est calculé et comment l’augmenter",
+ "intro": "Le taux de conversion App Store dans App Store Connect correspond à vos téléchargements totaux divisés par vos impressions uniques. Les téléchargements totaux sont les premiers téléchargements plus les retéléchargements (une précommande compte une fois, au moment où elle est passée), et les impressions uniques sont le nombre d’appareils qui ont vu votre app sur l’App Store. 50 téléchargements pour 1 000 impressions uniques donnent donc un taux de conversion de 5 %.\n\nIl n’existe pas une seule bonne valeur, car le taux dépend de votre catégorie, de votre prix et de la provenance de vos visiteurs. Les comparaisons utiles sont votre propre taux dans le temps, par source de trafic, et les repères du groupe de pairs d’Apple dans App Analytics. Ce guide montre la formule, un exemple chiffré, comment lire le chiffre et ce qui le fait vraiment bouger.",
+ "sections": [
+  {
+   "h2": "Comment Apple calcule le taux de conversion",
+   "paragraphs": [
+    "Apple définit le taux de conversion comme les téléchargements totaux et les précommandes divisés par les impressions uniques par appareil. En clair :"
+   ],
+   "code": "Taux de conversion = Téléchargements totaux ÷ Impressions (appareils uniques) × 100\n\nTéléchargements totaux = Premiers téléchargements + Retéléchargements\n(une précommande compte une fois, au moment où elle est passée, pas à nouveau au téléchargement)",
+   "list": [
+    "Une impression est comptée quand votre app est visible plus d’une seconde dans les onglets Aujourd’hui, Jeux, Apps ou Recherche. Les vues de la page produit comptent aussi comme impressions.",
+    "Les impressions uniques comptent chaque appareil une fois sur la période étudiée : une personne qui voit votre app cinq fois compte une fois.",
+    "Les retéléchargements sont comptés quand quelqu’un touche à nouveau le bouton de téléchargement. Les mises à jour automatiques, restaurations d’appareil ou d’iCloud et téléchargements automatiques sur les autres appareils du même compte ne sont pas des téléchargements.",
+    "Les indicateurs App Store apparaissent dès que votre app compte au moins cinq premiers téléchargements ou précommandes, et App Analytics n’inclut pas watchOS."
+   ]
+  },
+  {
+   "h2": "Taux de conversion et taux de conversion de la page produit",
+   "paragraphs": [
+    "On confond souvent deux taux. Le taux de conversion principal part de l’impression : il inclut donc tous ceux qui ont seulement fait défiler votre icône dans les résultats de recherche. Le taux de la page produit commence plus tard, avec les personnes qui ont déjà ouvert votre page. La section Pages produit d’App Analytics affiche la conversion de votre page produit par défaut et de vos pages produit personnalisées.",
+    "Le troisième taux du tableau n’est pas un indicateur Apple, mais il se calcule facilement et montre si votre icône, votre nom et vos premières captures d’écran éveillent la curiosité. Plus de détails sur l’entonnoir dans [impressions et vues de la page produit](guide:impressions-vs-product-page-views)."
+   ],
+   "table": {
+    "head": [
+     "Taux",
+     "Formule",
+     "Ce qu’il vous dit"
+    ],
+    "rows": [
+     [
+      "Taux de conversion",
+      "Téléchargements totaux ÷ impressions uniques",
+      "À quel point toute votre présence sur l’App Store transforme la visibilité en téléchargements"
+     ],
+     [
+      "Conversion de la page produit",
+      "Téléchargements depuis la page produit ÷ vues uniques de la page produit",
+      "À quel point votre page produit convainc ceux qui l’ont ouverte"
+     ],
+     [
+      "Taux de clic (votre propre calcul)",
+      "Vues uniques de la page produit ÷ impressions uniques",
+      "À quelle fréquence l’icône, le nom et les captures dans les résultats ou les listes donnent envie de toucher"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Un exemple chiffré par source de trafic",
+   "paragraphs": [
+    "Les chiffres ci-dessous sont inventés pour illustrer le calcul. Le taux global est une moyenne de sources très différentes : c’est pourquoi il peut bouger alors que rien n’a changé sur votre page produit."
+   ],
+   "table": {
+    "head": [
+     "Source",
+     "Impressions uniques",
+     "Téléchargements totaux",
+     "Taux de conversion"
+    ],
+    "rows": [
+     [
+      "Recherche App Store",
+      "20 000",
+      "1 400",
+      "7,0 %"
+     ],
+     [
+      "Navigation App Store",
+      "15 000",
+      "300",
+      "2,0 %"
+     ],
+     [
+      "Référent web",
+      "800",
+      "160",
+      "20,0 %"
+     ],
+     [
+      "Référent app",
+      "1 200",
+      "180",
+      "15,0 %"
+     ],
+     [
+      "Total",
+      "37 000",
+      "2 040",
+      "5,5 %"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Pourquoi plus de téléchargements peut faire baisser le taux de conversion",
+   "paragraphs": [
+    "Imaginons que votre app soit mise en avant et que les impressions de navigation doublent à 30 000, avec 600 téléchargements depuis la navigation au lieu de 300. Vous êtes alors à 2 340 téléchargements pour 52 000 impressions uniques, soit un taux de conversion de 4,5 %. Le taux a perdu un point entier, et pourtant vous avez gagné 300 téléchargements.",
+    "Important : lisez toujours le taux de conversion à côté des impressions et des téléchargements, et ventilez-le par type de source avant de changer quoi que ce soit. Un taux global en baisse n’est une mauvaise nouvelle que si le taux de la même source, dans le même pays, a baissé lui aussi."
+   ]
+  },
+  {
+   "h2": "Qu’est-ce qu’un bon taux de conversion sur l’App Store ?",
+   "paragraphs": [
+    "Il n’existe pas un chiffre valable pour toutes les apps. Les moyennes publiées varient beaucoup selon les sources, les années et les catégories, et mélangent des apps au trafic très différent. Des taux allant de quelques pour cent à bien plus de 10 % peuvent tous être normaux, selon votre trafic.",
+    "Le meilleur étalon se trouve dans App Store Connect lui-même : les repères du groupe de pairs dans App Analytics comparent votre taux de conversion à celui d’apps de la même catégorie et du même modèle économique, sous forme de 25e, 50e et 75e centiles. Apple protège chaque app grâce à la confidentialité différentielle et n’affiche un groupe de pairs que s’il contient assez d’apps. Vous pouvez aussi changer le groupe de volume de téléchargements pour vous comparer à des apps de taille similaire."
+   ],
+   "table": {
+    "head": [
+     "Convertit en général mieux",
+     "Convertit en général moins bien"
+    ],
+    "rows": [
+     [
+      "Les personnes qui cherchent le nom de votre app",
+      "Les recherches larges où votre app est une parmi d’autres"
+     ],
+     [
+      "Les liens depuis votre site web ou une autre app",
+      "Le trafic de navigation depuis les listes, les classements et l’onglet Aujourd’hui"
+     ],
+     [
+      "Les apps gratuites à l’usage clair et précis",
+      "Les apps payantes, où le prix est un frein"
+     ],
+     [
+      "Une page produit avec beaucoup de bonnes notes",
+      "Une nouvelle app avec peu ou pas de notes"
+     ],
+     [
+      "Une fiche dans la langue du visiteur",
+      "Une fiche uniquement en anglais dans un pays non anglophone"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Où le trouver dans App Store Connect",
+   "list": [
+    "Ouvrez App Store Connect, choisissez votre app et ouvrez Analyses.",
+    "La section Acquisition affiche les impressions uniques, les vues de la page produit, les téléchargements totaux et le taux de conversion pour la période choisie.",
+    "Sources ventile vues et téléchargements par type de source, par exemple recherche App Store, navigation App Store, référent web et référent app.",
+    "Pages produit montre les performances de votre page produit par défaut et de vos pages produit personnalisées, conversion comprise.",
+    "Filtrez par territoire et par appareil pour comparer ce qui est comparable. Les repères du groupe de pairs placent votre taux à côté d’apps similaires."
+   ]
+  },
+  {
+   "h2": "Pourquoi votre taux de conversion a changé",
+   "table": {
+    "head": [
+     "Ce que vous voyez",
+     "Cause probable",
+     "À vérifier"
+    ],
+    "rows": [
+     [
+      "Les impressions bondissent, le taux baisse",
+      "Mise en avant, meilleure place dans les classements ou positionnement sur un terme large",
+      "Ventiler par type de source : navigation ou recherche ?"
+     ],
+     [
+      "Le taux baisse, impressions stables",
+      "Nouvelles captures, icône, prix ou série de mauvais avis",
+      "Votre dernière modification de fiche et les notes récentes"
+     ],
+     [
+      "Le taux monte, les impressions baissent",
+      "Vous avez perdu des positions sur des termes larges, en gardant les recherches de marque",
+      "Classements par mot clé et impressions de recherche"
+     ],
+     [
+      "Changement dans un seul pays",
+      "Localisation, concurrent local ou palier de prix",
+      "Filtrer par territoire"
+     ],
+     [
+      "Pic soudain du taux",
+      "Un lien depuis un site, une newsletter ou une autre app",
+      "Sources référent web et référent app"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Comment améliorer votre taux de conversion App Store",
+   "paragraphs": [
+    "La plupart des téléchargements se font sans que personne ne lise votre description. Les gens décident sur l’icône, le nom, le sous-titre, les premières captures d’écran et la note, souvent directement dans les résultats de recherche. Travaillez d’abord sur ces éléments."
+   ],
+   "list": [
+    "Icône : simple, lisible en petit, bien distincte des apps voisines dans les résultats de recherche.",
+    "Premières captures d’écran : montrez le bénéfice principal dans les deux ou trois premières, avec une courte légende chacune. Dans les résultats de recherche, c’est tout ce que beaucoup de gens voient.",
+    "Sous-titre : dites ce que fait l’app avec les mots que les gens recherchent. Les mêmes mots aident votre classement, voir [mots clés App Store](guide:aso-keywords).",
+    "Notes : la moyenne et le nombre de notes s’affichent dans les résultats de recherche. Sollicitez les utilisateurs satisfaits au bon moment, comme expliqué dans [obtenir plus de notes sur l’App Store](guide:get-more-app-store-ratings).",
+    "Réponses aux avis : une [réponse à un avis négatif](guide:reply-to-app-store-reviews) calme et utile rassure ceux qui lisent votre page.",
+    "Pertinence : se classer sur des recherches qui ne correspondent pas à votre app apporte des impressions qui ne convertissent jamais. Abandonnez les mots clés qui génèrent des impressions mais aucun téléchargement.",
+    "Localisation : une fiche dans la langue du visiteur, avec des captures montrant du texte localisé, convertit en général mieux que l’anglais partout.",
+    "Pages produit personnalisées : envoyez les personnes venant d’une campagne, d’un site ou d’un thème précis vers une page dont les captures correspondent à ce qu’elles cherchent.",
+    "Texte promotionnel : vous pouvez le modifier à tout moment sans nouvelle version, idéal pour les messages saisonniers et les nouveautés."
+   ]
+  },
+  {
+   "h2": "Tester des changements sans se tromper soi-même",
+   "paragraphs": [
+    "L’optimisation de la page produit dans App Store Connect teste jusqu’à trois variantes de votre icône, de vos captures d’écran et de votre aperçu vidéo face à votre page produit d’origine, pendant 90 jours au maximum, un test à la fois. Les visiteurs sont répartis entre les versions : saisonnalité et mises en avant les affectent donc toutes de la même façon. Les icônes alternatives doivent être incluses dans le binaire de votre app. Les variantes avec de nouvelles captures ou aperçus doivent être approuvées par l’App Review, mais ne demandent pas de nouvelle version de l’app.",
+    "Le nom, le sous-titre et les mots clés ne peuvent pas être testés ainsi. Pour eux, changez une seule chose par version et comparez la même source et le même pays sur au moins une semaine avant et après.",
+    "Astuce : notez la date de chaque modification de fiche. Sans cela, vous aurez oublié trois semaines plus tard pourquoi le taux a bougé."
+   ]
+  },
+  {
+   "h2": "Suivre la conversion avec Connect Insights",
+   "paragraphs": [
+    "Connect Insights affiche les impressions, les vues de la page produit, la conversion et la provenance de vos téléchargements sur iPhone, iPad, Mac et Apple Watch, à côté des téléchargements et des produits. Des repères de version et des notes apparaissent dans chaque graphique, et les modifications de fiche affichent classements et téléchargements issus de la recherche avant et après : vous voyez quelle modification a fait bouger les chiffres. Les statistiques App Store font partie de Connect Insights Pro. L’app utilise votre propre clé API App Store Connect, qui reste dans le trousseau de votre appareil."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Comment est calculé le taux de conversion App Store ?",
+   "a": "Apple divise les téléchargements totaux (premiers téléchargements plus retéléchargements) et les précommandes par les impressions uniques par appareil. 50 téléchargements pour 1 000 impressions uniques font 5 %."
+  },
+  {
+   "q": "Qu’est-ce qu’un bon taux de conversion sur l’App Store ?",
+   "a": "Cela dépend de la catégorie, du prix et de la source de trafic : il n’y a pas de chiffre universel. Comparez votre taux dans le temps, par source, et avec les repères du groupe de pairs dans App Analytics, qui montrent les 25e, 50e et 75e centiles d’apps similaires."
+  },
+  {
+   "q": "Le taux de conversion inclut-il les retéléchargements ?",
+   "a": "Oui. Apple utilise les téléchargements totaux, c’est-à-dire premiers téléchargements plus retéléchargements. Les mises à jour, restaurations et téléchargements automatiques sur d’autres appareils ne sont pas comptés."
+  },
+  {
+   "q": "Pourquoi mon taux de conversion baisse-t-il alors que les téléchargements augmentent ?",
+   "a": "En général parce que vous avez reçu plus d’impressions peu qualifiées, par exemple via la navigation après une mise en avant ou via un classement sur une recherche large. Elles convertissent moins bien, ce qui fait baisser la moyenne. Ventilez le taux par type de source pour voir si quelque chose s’est vraiment dégradé."
+  },
+  {
+   "q": "Quelle différence entre taux de conversion et taux de conversion de la page produit ?",
+   "a": "Le taux de conversion part des impressions uniques, y compris les personnes qui n’ont vu votre icône que dans une liste. La conversion de la page produit ne regarde que les personnes qui ont ouvert votre page produit, et combien d’entre elles ont téléchargé."
+  },
+  {
+   "q": "Pourquoi n’y a-t-il pas de taux de conversion pour mon app dans App Store Connect ?",
+   "a": "Les indicateurs App Store n’apparaissent qu’à partir de cinq premiers téléchargements ou précommandes. App Analytics n’inclut pas non plus watchOS."
+  },
+  {
+   "q": "Combien de temps attendre avant de juger une modification de fiche ?",
+   "a": "Au moins une semaine, en comparant la même source et le même pays avant et après. Les tests d’optimisation de la page produit peuvent durer jusqu’à 90 jours et répartissent les visiteurs en même temps, ce qui donne des résultats plus fiables."
+  },
+  {
+   "q": "Les notes influencent-elles le taux de conversion App Store ?",
+   "a": "Oui, en pratique. La moyenne des étoiles et le nombre de notes s’affichent dans les résultats de recherche et sur la page produit, et c’est l’une des premières choses que les gens regardent avant de télécharger."
+  }
+ ]
+}
