@@ -42,7 +42,7 @@ APPS = [
          shots=f"{DOCS}/StoreScreenshots Markdown Editor/iPhone 6.9",
          feature_screens={0: "editor", 2: "markdown"},
          category="ProductivityApplication", genre={"en": "Writing", "de": "Schreiben"}),
-    dict(slug="txt-editor", id=6447488397, accent="#14b8a6", group="create",
+    dict(slug="txt-editor", id=6447488397, play="app.txt_editor_jl.com", accent="#14b8a6", group="create",
          texts=f"{DOCS}/StoreScreenshots txt Editor/App Store Texte.md",
          shots=f"{DOCS}/StoreScreenshots txt Editor/iPhone 6.9",
          feature_screens={0: "editor", 1: "home"},

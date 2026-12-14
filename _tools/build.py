@@ -58,6 +58,7 @@ UI = {
         hero_text="Fast, focused apps for iPhone, iPad and Mac for playing, learning, writing, coding and your money. No accounts, no clutter.",
         see_apps="See all apps", contact="Contact", apps="Apps",
         download="Download on the App Store", free="Free · In-app purchases",
+        download_play="Get it on Google Play", free_play="Free on Google Play",
         more_apps="More apps", privacy="Privacy Policy", imprint="Imprint",
         visit_site="Visit website", learn_more="Learn more",
         contact_title="Get in touch",
@@ -91,6 +92,7 @@ UI = {
         hero_text="Schnelle, durchdachte Apps für iPhone, iPad und Mac zum Spielen, Lernen, Schreiben, Programmieren und für dein Geld. Ohne Konto, ohne Ballast.",
         see_apps="Alle Apps ansehen", contact="Kontakt", apps="Apps",
         download="Laden im App Store", free="Gratis · In-App-Käufe",
+        download_play="Jetzt bei Google Play", free_play="Gratis bei Google Play",
         more_apps="Weitere Apps", privacy="Datenschutz", imprint="Impressum",
         visit_site="Zur Website", learn_more="Mehr erfahren",
         contact_title="Kontakt",
@@ -669,6 +671,34 @@ def store_url(app, lang):
     return f"https://apps.apple.com/{l10n.STORE_CC[lang]}/app/id{app['id']}"
 
 
+def play_url(app, lang):
+    """Google Play listing, for apps that are on Android too (`play` = package name)."""
+    return f"https://play.google.com/store/apps/details?id={app['play']}&hl={lang}" if app.get("play") else None
+
+
+def play_attrs(app, lang, t):
+    """For links that site.js points at Google Play on Android phones."""
+    return f' data-play="{play_url(app, lang)}" data-play-note="{e(t["free_play"])}"' if app.get("play") else ""
+
+
+def store_badges(app, lang, t, both=True):
+    """The App Store badge, and Google Play's beside it for apps on Android. With both=False (narrow spots)
+    only Apple's, which site.js swaps for Google Play's on Android phones."""
+    apple = f'<a class="store-badge" href="{store_url(app, lang)}" rel="noopener"'
+    if not app.get("play"):
+        return f'{apple}>{store_badge(lang, t["download"])}</a>'
+    if both:
+        return (f'{apple}>{store_badge(lang, t["download"])}</a>'
+                f'<a class="store-badge play" href="{play_url(app, lang)}" rel="noopener">{play_badge(lang, t["download_play"])}</a>')
+    return (f'{apple}{play_attrs(app, lang, t)} data-play-src="/assets/badges/play-{lang}.webp" '
+            f'data-play-alt="{e(t["download_play"])}">{store_badge(lang, t["download"])}</a>')
+
+
+def play_badge(lang, label):
+    """Google's official "Get it on Google Play" badge (trimmed of its transparent margin), as tall as Apple's."""
+    return f'<img src="/assets/badges/play-{lang}.webp" width="182" height="54" alt="{label}">'
+
+
 def card_peek(url):
     """The top of the app's first screen in an iPhone, rising out of a band in the app's color."""
     if not url:
@@ -952,7 +982,7 @@ def app_page(app, lang, data):
     name = texts["name"]
     short = short_name(name)
     intro, sections = app_sections(app, lang, texts)
-    plats = platforms(d["texts"]["en"]["description"], lang)
+    plats = platforms(d["texts"]["en"]["description"], lang) + (["Android"] if app.get("play") else [])
     # Name and subtitle, like in the App Store – short enough for search results (~60 characters).
     title = f"{name} – {texts['subtitle']}"
     if len(title) > 60:
@@ -965,14 +995,15 @@ def app_page(app, lang, data):
     ld = {
         "@context": "https://schema.org", "@type": "SoftwareApplication", "name": short,
         "alternateName": [name, app["former"]] if app.get("former") else name, "description": description, "applicationCategory": app["category"],
-        "operatingSystem": ", ".join({"iPhone": "iOS", "iPad": "iPadOS", "Mac": "macOS", "Apple Watch": "watchOS"}[p] for p in plats),
+        "operatingSystem": ", ".join({"iPhone": "iOS", "iPad": "iPadOS", "Mac": "macOS", "Apple Watch": "watchOS", "Android": "Android"}[p] for p in plats),
         "url": f"{SITE}{path_for(lang, app['slug'])}", "downloadUrl": store_url(app, lang),
         "image": f"{SITE}/assets/apps/{app['slug']}/icon-512.png", "screenshot": [f"{SITE}{u}" for u in d["shots"][lang]],
         "inLanguage": lang, "author": {"@type": "Person", "name": "Julian Lau", "url": SITE + "/", "sameAs": SAME_AS},
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": l10n.CURRENCY[lang]},
     }
-    if app.get("website"):
-        ld["sameAs"] = [app["website"]]
+    same = [u for u in (app.get("website"), play_url(app, "en")) if u]
+    if same:
+        ld["sameAs"] = same
     if rating(app, lang):
         ld["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": rating(app, lang)[0],
                                  "ratingCount": rating(app, lang)[1], "bestRating": 5, "worstRating": 1}
@@ -1101,7 +1132,7 @@ def app_page(app, lang, data):
       <p class="lead strong">{e(texts["subtitle"])}</p>
       {intro_html}
       <div class="actions">
-        <a class="store-badge" href="{store_url(app, lang)}" rel="noopener">{store_badge(lang, t["download"])}</a>
+        {store_badges(app, lang, t)}
         {f'<a class="text-link" href="{app["website"]}{f"{lang}/" if lang in app.get("website_langs", ("de",)) else ""}">{t["visit_site"]} ↗</a>' if app.get("website") else ""}
         {stars_html(app, lang)}
       </div>
@@ -1124,7 +1155,7 @@ def app_page(app, lang, data):
     <img src="{d["icon"]}" alt="" width="72" height="72" loading="lazy">
     <h2>{e(t["get_app"].format(name=short))}</h2>
     <p>{e(texts["promo"] or texts["subtitle"])}</p>
-    <a class="store-badge" href="{store_url(app, lang)}" rel="noopener">{store_badge(lang, t["download"])}</a>
+    <div class="badges">{store_badges(app, lang, t)}</div>
     <p class="fine">{t["free"]}</p>
   </section>
 
@@ -1136,7 +1167,7 @@ def app_page(app, lang, data):
   <section class="group more"><h2>{t["more_apps"]}</h2><div class="grid">{others}</div>
     <p class="more-all"><a class="more-link" href="{path_for(lang)}#apps">{t["apps"]} →</a></p></section>
 </main>
-<a class="guide-bar app-bar" href="{store_url(app, lang)}" rel="noopener" aria-hidden="true" tabindex="-1">
+<a class="guide-bar app-bar" href="{store_url(app, lang)}" rel="noopener" aria-hidden="true" tabindex="-1"{play_attrs(app, lang, t)}>
   <img src="{d["icon"]}" alt="" width="40" height="40"><span><b>{e(short)}</b><small>{t["free_store"]}</small></span><em>{t["get_short"]}</em>
 </a>
 {footer(lang, privacy)}"""
@@ -1428,7 +1459,7 @@ def guide_page(guide, lang, data):
     intro = "".join(f"<p>{text(p)}</p>" for p in g["intro"].split("\n\n") if p.strip())
     # Not in the store yet: the button leads to the app's own page instead.
     badge = (f'<a class="button" href="{app_url}">{t["coming_soon"]}</a>' if upcoming else
-             f'<a class="store-badge" href="{store_url(app, lang)}" rel="noopener">{store_badge(lang, t["download"])}</a>')
+             store_badges(app, lang, t, both=False))
     # Right below the intro: the app, so readers see it before the long part.
     top_card = f"""<div class="guide-app-inline">
       <img src="{d["icon"]}" alt="{e(short)} app icon" width="56" height="56">
@@ -1539,7 +1570,7 @@ def guide_page(guide, lang, data):
   </div>
   <section class="guides-block"><h2>{t["more_guides"]}</h2><div class="guide-grid">{others}</div></section>
 </main>
-<a class="guide-bar" href="{bar_url}"{"" if upcoming else ' rel="noopener"'}>
+<a class="guide-bar" href="{bar_url}"{"" if upcoming else ' rel="noopener"' + play_attrs(app, lang, t)}>
   <img src="{d["icon"]}" alt="" width="40" height="40"><span><b>{e(short)}</b><small>{bar_note}</small></span><em>{bar_action}</em>
 </a>
 {footer(lang)}"""
@@ -1702,6 +1733,8 @@ def llms_txt(data):
             t = data[app["slug"]]["texts"]["en"]
             line = f"- [{short_name(t['name'])}]({SITE}{path_for('en', app['slug'])}): {t['subtitle']}."
             line += f" App Store: https://apps.apple.com/app/id{app['id']}"
+            if app.get("play"):
+                line += f" Google Play: https://play.google.com/store/apps/details?id={app['play']}"
             out.append(line)
         out.append("")
     out += ["## Guides", ""]

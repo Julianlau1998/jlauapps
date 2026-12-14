@@ -116,3 +116,15 @@
     io.observe(el);
   });
 })();
+
+// Apps that are on Google Play too: on Android phones, single store links and the download bars lead there
+// (app pages show both badges anyway).
+(() => {
+  if (!/Android/i.test(navigator.userAgent)) return;
+  for (const a of document.querySelectorAll("a[data-play]")) {
+    a.href = a.dataset.play;
+    const img = a.querySelector("img"), note = a.querySelector("small");
+    if (a.dataset.playSrc && img) { img.src = a.dataset.playSrc; img.alt = a.dataset.playAlt; img.width = 182; }
+    if (note) note.textContent = a.dataset.playNote;
+  }
+})();

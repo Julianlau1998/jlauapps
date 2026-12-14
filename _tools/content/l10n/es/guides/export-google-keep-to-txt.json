@@ -1,0 +1,152 @@
+{
+ "source": "export-google-keep-to-txt",
+ "app": "txt-editor",
+ "slug": "exportar-google-keep-a-txt",
+ "title": "Exportar Google Keep a .txt: Takeout, Documentos y Enviar",
+ "description": "Google Keep no exporta a .txt. Saca tus notas como texto con Enviar, Copiar a Documentos de Google o Google Takeout (HTML y JSON). Pasos en Android y web.",
+ "h1": "Cómo exportar las notas de Google Keep como archivos de texto",
+ "intro": "Google Keep no puede guardar una nota como archivo .txt. Para una nota, lo más rápido en Android es Enviar › Enviar a través de otras aplicaciones, que pasa el texto a un editor de texto como Texta, que lo guarda como archivo .txt. Para todas las notas a la vez, Google Takeout descarga un archivo ZIP con un archivo HTML y otro JSON por nota, que puedes convertir en archivos .txt.\n\nHay una tercera vía intermedia: Enviar › Copiar a Documentos de Google y luego descargar el documento como texto sin formato. Más abajo tienes los pasos de cada método, qué acaba en los archivos y qué se pierde por el camino.",
+ "sections": [
+  {
+   "h2": "Todos los métodos de un vistazo",
+   "table": {
+    "head": [
+     "Método",
+     "Notas a la vez",
+     "Resultado",
+     "Ideal para"
+    ],
+    "rows": [
+     [
+      "Enviar a través de otras aplicaciones",
+      "Una",
+      "Texto en otra app, `.txt` si esa app lo guarda así",
+      "Pocas notas, lo más rápido"
+     ],
+     [
+      "Copiar a Documentos de Google y descargar como texto sin formato",
+      "Una",
+      "Un documento de Google y luego un archivo `.txt`",
+      "Una nota que también quieres en Documentos"
+     ],
+     [
+      "Copiar y pegar",
+      "Una",
+      "Lo que guarde la app de destino",
+      "Partes de una nota"
+     ],
+     [
+      "Google Takeout",
+      "Todas",
+      "ZIP con `.html` y `.json` por nota, más los adjuntos",
+      "Copias de seguridad y llevártelo todo"
+     ]
+    ]
+   }
+  },
+  {
+   "h2": "Método 1: enviar una nota a un editor de texto (Android)",
+   "paragraphs": [
+    "La ayuda de Google describe estos pasos para la app de Keep en Android:"
+   ],
+   "list": [
+    "1. Abre Google Keep y toca la nota.",
+    "2. Toca Acción (los tres puntos) abajo a la derecha.",
+    "3. Toca Enviar y luego Enviar a través de otras aplicaciones.",
+    "4. Elige Texta en el menú para compartir. El texto de la nota se convierte en un documento nuevo que Texta guarda como archivo .txt. Cualquier otro editor de texto que acepte texto compartido funciona igual.",
+    "El título y el texto llegan como texto plano. Las listas de comprobación llegan como líneas, y las imágenes no se incluyen."
+   ]
+  },
+  {
+   "h2": "Método 2: copiar a Documentos de Google y descargar como .txt",
+   "paragraphs": [
+    "Así obtienes un archivo .txt de verdad sin apps de terceros, con un documento de Google como copia aparte."
+   ],
+   "list": [
+    "1. En Keep, abre la nota, toca Acción (tres puntos), Enviar y luego Copiar a Documentos de Google. En la web, abre la nota, haz clic en Más y luego en Copiar a Documentos de Google.",
+    "2. Abre el documento nuevo. En la web aparece un enlace abajo a la izquierda; si no, búscalo en Documentos de Google o en Drive.",
+    "3. En un ordenador, abre el documento en docs.google.com y elige Archivo › Descargar › Texto sin formato (.txt).",
+    "4. En la app de Documentos en Android, el menú de tres puntos tiene Compartir y exportar › Guardar como, que guarda una copia en otro formato. Google incluye el .txt entre los formatos de exportación de la app desde 2016; si tu versión no lo ofrece, usa el navegador como arriba.",
+    "Ojo: la copia va en un solo sentido. Los cambios en el documento no vuelven a Keep, y las listas de comprobación pasan a ser listas con viñetas."
+   ]
+  },
+  {
+   "h2": "Método 3: exportar todas las notas con Google Takeout",
+   "paragraphs": [
+    "Takeout es la forma oficial de Google para descargar todos tus datos de Keep. Google recomienda hacerlo en un ordenador, pero también funciona en el navegador del móvil."
+   ],
+   "list": [
+    "1. Ve a takeout.google.com e inicia sesión.",
+    "2. Desmarca todos los productos y marca solo Keep.",
+    "3. Haz clic en Siguiente paso. Elige un método de entrega (Enviar enlace de descarga por correo electrónico es lo más sencillo), exportar una vez, el tipo de archivo .zip y un tamaño.",
+    "4. Haz clic en Crear exportación. El enlace suele llegar el mismo día, aunque a veces tarda más.",
+    "5. Descarga el archivo. Caduca a los 7 días aproximadamente y se puede descargar 5 veces.",
+    "Cuentas del trabajo o del centro educativo: tu administrador puede desactivar Takeout, y puede que algunos datos no estén disponibles."
+   ]
+  },
+  {
+   "h2": "Qué hay dentro del archivo de Takeout",
+   "paragraphs": [
+    "Descomprime el archivo (Files de Google y Mis archivos de Samsung pueden hacerlo en el móvil) y abre la carpeta Takeout › Keep. Según Google, la exportación incluye el texto de las notas y los elementos de las listas, adjuntos como imágenes, dibujos y grabaciones de voz, el color de la nota, si está fijada o archivada, los colaboradores y tu lista de etiquetas. Las notas que borraste no se incluyen.",
+    "Por cada nota hay un archivo .html, que puedes abrir en un navegador para leerla, y un archivo .json con el mismo contenido como datos estructurados. Las imágenes van en archivos aparte junto a ellos. El archivo también contiene archive_browser.html, que describe el contenido.",
+    "Consejo: un archivo .json también es texto plano. Abre uno en un editor de texto para ver exactamente qué campos usa tu exportación antes de convertir nada."
+   ]
+  },
+  {
+   "h2": "Convertir los archivos de Takeout en archivos .txt",
+   "paragraphs": [
+    "Con decenas de notas, un pequeño script en el ordenador es más rápido que copiar. Este script de Python 3 lee el archivo .json de cada nota y escribe un archivo .txt por nota. Ejecútalo en la carpeta que contiene Takeout. Usa los campos de las exportaciones actuales de Keep (title, textContent, listContent); si tu exportación es distinta, ajusta los nombres."
+   ],
+   "code": "import json, pathlib, re\n\nsrc = pathlib.Path(\"Takeout/Keep\")\nout = pathlib.Path(\"keep-txt\")\nout.mkdir(exist_ok=True)\n\nfor f in src.glob(\"*.json\"):\n    note = json.loads(f.read_text(encoding=\"utf-8\"))\n    if \"textContent\" not in note and \"listContent\" not in note:\n        continue  # not a note\n    if note.get(\"isTrashed\"):\n        continue\n    lines = [note.get(\"title\", \"\"), \"\"]\n    if \"listContent\" in note:\n        for item in note[\"listContent\"]:\n            box = \"[x] \" if item.get(\"isChecked\") else \"[ ] \"\n            lines.append(box + item.get(\"text\", \"\"))\n    else:\n        lines.append(note.get(\"textContent\", \"\"))\n    name = re.sub(r'[\\\\/:*?\"<>|]', \"_\", f.stem) + \".txt\"\n    (out / name).write_text(\"\\n\".join(lines).strip() + \"\\n\", encoding=\"utf-8\")"
+  },
+  {
+   "h2": "Qué se pierde en texto plano",
+   "list": [
+    "Las imágenes, los dibujos y las grabaciones de voz no caben en un archivo .txt. Con Takeout llegan como archivos aparte.",
+    "Las etiquetas, los colores, los recordatorios y el estado de fijada no forman parte del texto. Takeout los guarda en los archivos .json.",
+    "Las listas de comprobación pasan a ser líneas normales (o listas con viñetas en Documentos de Google). El script de arriba las marca con [ ] y [x].",
+    "El texto en sí, incluidos los saltos de línea, los emojis y las tildes, se mantiene intacto siempre que los archivos se guarden en UTF-8."
+   ]
+  },
+  {
+   "h2": "Guarda tus notas como archivos de texto a partir de ahora",
+   "paragraphs": [
+    "Para abrir los archivos convertidos en el móvil, toca un archivo .txt en Files de Google o en Mis archivos de Samsung y elige un editor de texto. Texta lo edita donde está; o crea documentos nuevos en Texta y pega el texto. Cada documento de Texta es un archivo .txt (o .md) de verdad desde la primera letra, guardado automáticamente, con carpetas, fijados y búsqueda en todo, y Compartir envía el archivo a Drive o a un ordenador. No hace falta cuenta. ¿No sabes qué app usar? Compara los [editores de texto para Android](guide:best-text-editor-apps-android). ¿Vienes de un Galaxy? Mira [cómo exportar Samsung Notes a .txt](guide:export-samsung-notes-to-txt), y si un archivo muestra caracteres raros, [arregla la codificación del texto](guide:fix-text-file-encoding)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "¿Google Keep puede exportar notas como .txt?",
+   "a": "No directamente. Envía una nota a un editor de texto (Enviar › Enviar a través de otras aplicaciones), cópiala a Documentos de Google y descárgala como Texto sin formato (.txt), o exporta todo con Google Takeout y convierte los archivos."
+  },
+  {
+   "q": "¿Cómo exporto todas las notas de Google Keep a la vez?",
+   "a": "Con Google Takeout: en takeout.google.com, desmarca todo, marca Keep, haz clic en Siguiente paso y en Crear exportación. Recibes un archivo ZIP con un archivo HTML y otro JSON por nota."
+  },
+  {
+   "q": "¿Qué formato usa Google Takeout para Keep?",
+   "a": "Un archivo .html (para leer en el navegador) y un archivo .json (datos estructurados) por nota, más las imágenes y otros adjuntos como archivos aparte, todo en un archivo .zip o .tgz."
+  },
+  {
+   "q": "¿Cómo guardo una nota de Google Keep como archivo de texto en Android?",
+   "a": "Abre la nota, toca Acción (tres puntos) › Enviar › Enviar a través de otras aplicaciones y elige un editor de texto como Texta, que la guarda como archivo .txt."
+  },
+  {
+   "q": "¿Se exportan las imágenes y las etiquetas?",
+   "a": "Con Takeout, sí: las imágenes, los dibujos y las grabaciones llegan como archivos aparte, y las etiquetas, los colores y el estado de fijada o archivada están en los archivos .json. En un archivo .txt solo queda el texto."
+  },
+  {
+   "q": "¿Copiar a Documentos de Google mantiene la nota sincronizada?",
+   "a": "No. Hace una copia puntual. Los cambios posteriores en Keep o en el documento no afectan al otro."
+  },
+  {
+   "q": "¿Por qué no puedo usar Google Takeout con mi cuenta del trabajo?",
+   "a": "Los administradores de cuentas del trabajo o de centros educativos pueden desactivar o limitar Takeout. Para notas sueltas, usa Enviar o Copiar a Documentos de Google, o pregunta a tu administrador."
+  },
+  {
+   "q": "¿Puedo abrir en el móvil las exportaciones de Google Keep?",
+   "a": "Sí. Descomprime el archivo en Files de Google o en Mis archivos de Samsung. Los archivos .html se abren en un navegador; los .json y los .txt convertidos, en un editor de texto."
+  }
+ ]
+}

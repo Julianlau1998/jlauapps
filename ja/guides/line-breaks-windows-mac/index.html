@@ -54,7 +54,7 @@
     <div class="guide-app-inline">
       <img src="/assets/apps/txt-editor/icon.webp" alt="Texta app icon" width="56" height="56">
       <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/txt-editor/">Texta: txt Editor - テキストエディタ</a><p>メモ帳・ノート・日記・リスト</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+      <a class="store-badge" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener" data-play="https://play.google.com/store/apps/details?id=app.txt_editor_jl.com&hl=ja" data-play-note="Google Playで無料" data-play-src="/assets/badges/play-ja.webp" data-play-alt="Google Play で手に入れよう"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     </div>
     <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#crlfcrlf">CR、LF、CRLFの一覧</a></li><li><a href="#s2">改行コードが複数ある理由</a></li><li><a href="#s3">症状：改行コードが合わないとどうなる？</a></li><li><a href="#s4">ファイルの改行コードを確認する方法</a></li><li><a href="#maclinuxcrlflf">MacとLinuxでCRLFをLFに変換する</a></li><li><a href="#windows">Windowsで改行コードを変換する</a></li><li><a href="#git">Gitでの改行コード</a></li><li><a href="#s8">どの改行コードを使えばいい？</a></li><li><a href="#iphoneipad">iPhoneとiPadのテキストファイル</a></li></ol></details>
     <section id="crlfcrlf"><h2>CR、LF、CRLFの一覧</h2><div class="table-wrap"><table><thead><tr><th>名前</th><th>文字数</th><th>エスケープ</th><th>16進数</th><th>使われている場所</th></tr></thead><tbody><tr><td>LF（ラインフィード）</td><td>1</td><td><code>\n</code></td><td><code>0A</code></td><td>Linux、macOS（Mac OS X以降）、iOS、Android、ほとんどの開発ツール</td></tr><tr><td>CRLF（キャリッジリターン＋ラインフィード）</td><td>2</td><td><code>\r\n</code></td><td><code>0D 0A</code></td><td>Windows、HTTPヘッダーやメールなど多くのインターネットプロトコル</td></tr><tr><td>CR（キャリッジリターン）</td><td>1</td><td><code>\r</code></td><td><code>0D</code></td><td>バージョン9までの旧Mac OS。今ではほぼとても古いファイルだけ</td></tr></tbody></table></div></section><section id="s2"><h2>改行コードが複数ある理由</h2><p>名前はタイプライターとテレタイプに由来します。キャリッジリターンは印字ヘッドを行の先頭に戻し、ラインフィードは紙を1行送りました。テレタイプには両方が必要で、MS-DOS、そしてWindowsもこの組み合わせを引き継ぎました。Unixは1文字で十分と考えてLFを選び、Appleの初期のシステムはCRを選びました。Unixをベースにした Mac OS Xが2001年に登場して、MacもLFに切り替わりました。</p><p>改行コードの文字そのものは見えません。見えるのはその影響だけで、それもファイルとは違う方式をプログラムが期待している場合に限られます。</p></section><section id="s3"><h2>症状：改行コードが合わないとどうなる？</h2><div class="table-wrap"><table><thead><tr><th>見えること</th><th>原因</th></tr></thead><tbody><tr><td>Windowsのメモ帳でファイル全体が1行になる</td><td>Windows 10 October 2018 Updateより前のメモ帳でLFのファイルを開いた</td></tr><tr><td>Vimやターミナルで各行の最後に^Mが付く</td><td>CRLFのファイルをMacやLinuxで開いた</td></tr><tr><td><code>/bin/bash^M: bad interpreter: No such file or directory</code></td><td>シェルスクリプトがCRLFで保存されている</td></tr><tr><td>スクリプトの実行時に<code>$&#x27;\r&#x27;: command not found</code></td><td>シェルスクリプトがCRLFで保存されている</td></tr><tr><td>Gitがすべての行を変更扱いにする</td><td>エディタかGitの設定で改行コードが変換された</td></tr><tr><td><code>LF will be replaced by CRLF the next time Git touches it</code></td><td>Gitのcore.autocrlfがオン（たいていWindows）。エラーではなく警告</td></tr><tr><td>1行ごとに空行が入る</td><td>プログラムがCRとLFを別々の改行として数えている</td></tr><tr><td>CSVを読み込むと最後の列の末尾に変な文字が付く</td><td>LFを想定したツールがCRLFのファイルを読み、\rが最後の値に残った</td></tr></tbody></table></div></section><section id="s4"><h2>ファイルの改行コードを確認する方法</h2><p>MacやLinuxでは、fileコマンドで直接わかります。LFのファイルには何も表示されず、CRLFやCRのファイルにはその旨が表示されます。cat -eを使うと、CRLFの改行は各行の最後に^M$として表示されます。</p><p>Windowsでは、メモ帳の右下のステータスバーに形式が表示されます：Windows (CRLF)、Unix (LF)、Macintosh (CR)。VS Codeもステータスバーに CRLF か LF を表示します。Notepad++では「表示」›「記号を表示」›「改行を表示」でCRとLFの記号が表示されます。Gitリポジトリなら、git ls-files --eolですべてのファイルの改行コードを一覧できます。</p><pre><code>$ file notes.txt
@@ -94,14 +94,14 @@ unix2dos notes.txt</code></pre></section><section id="windows"><h2>Windowsで改
 
 # リポジトリにあるファイルを直す
 git add --renormalize .
-git commit -m &quot;Normalize line endings&quot;</code></pre></section><section id="s8"><h2>どの改行コードを使えばいい？</h2><ul><li>コード、スクリプト、設定ファイル、Webサイト：LF。Linuxサーバー、Git、ほぼすべてのツールがLFを想定しています。</li><li>Windowsのバッチファイル（.bat、.cmd）：CRLF。LFだと誤動作するコマンドがあります。</li><li>プレーンテキストのメモやリスト：どちらでもOK。Windowsの最新のメモ帳、Macのテキストエディット、iPhoneのエディタはどちらも表示できます。</li><li>とても古いWindowsのプログラムや特定の機器向けのファイル：プログラムの説明書で指定されていればCRLF。</li><li>Excel用のCSV：Excelはどちらも読めます。改行コードより文字コードのほうが重要です。</li></ul></section><section id="iphoneipad"><h2>iPhoneとiPadのテキストファイル</h2><p>iPhoneとiPadはMacと同じLFを使い、タッチ画面で改行コードの文字が見えることはありません。WindowsパソコンのCRLFのファイルも、ほとんどのエディタでふつうに開けます。たとえば<a class="app-mention" href="/ja/txt-editor/">Texta</a>は、.txt、.csv、.logなどのテキストファイルを「ファイル」App、iCloud Drive、ほかのアプリから直接開けます。パソコンのファイルで日本語が文字化けしていたら、原因は改行コードではなく文字コードです。<a href="/ja/guides/fix-text-file-encoding/">テキストファイルの文字化けを直す方法</a>をご覧ください。パソコンとiPhoneの間で.txtファイルをやり取りする方法は、<a href="/ja/guides/notepad-for-iphone/">iPhoneのメモ帳</a>で説明しています。</p></section>
+git commit -m &quot;Normalize line endings&quot;</code></pre></section><section id="s8"><h2>どの改行コードを使えばいい？</h2><ul><li>コード、スクリプト、設定ファイル、Webサイト：LF。Linuxサーバー、Git、ほぼすべてのツールがLFを想定しています。</li><li>Windowsのバッチファイル（.bat、.cmd）：CRLF。LFだと誤動作するコマンドがあります。</li><li>プレーンテキストのメモやリスト：どちらでもOK。Windowsの最新のメモ帳、Macのテキストエディット、iPhoneのエディタはどちらも表示できます。</li><li>とても古いWindowsのプログラムや特定の機器向けのファイル：プログラムの説明書で指定されていればCRLF。</li><li>Excel用のCSV：Excelはどちらも読めます。改行コードより文字コードのほうが重要です。</li></ul></section><section id="iphoneipad"><h2>iPhoneとiPadのテキストファイル</h2><p>iPhoneとiPadはMacと同じLFを使い、タッチ画面で改行コードの文字が見えることはありません。WindowsパソコンのCRLFのファイルも、ほとんどのエディタでふつうに開けます。たとえば<a class="app-mention" href="/ja/txt-editor/">Texta</a>は、.txt、.csv、.logなどのテキストファイルを「ファイル」App、iCloud Drive、ほかのアプリから直接開けます。AndroidスマホもLFを使い、Android版のTextaはこうしたファイルをファイル管理アプリやGoogleドライブから「アプリで開く」で開けます。パソコンのファイルで日本語が文字化けしていたら、原因は改行コードではなく文字コードです。<a href="/ja/guides/fix-text-file-encoding/">テキストファイルの文字化けを直す方法</a>をご覧ください。パソコンとiPhoneの間で.txtファイルをやり取りする方法は、<a href="/ja/guides/notepad-for-iphone/">iPhoneのメモ帳</a>で説明しています。</p></section>
     <aside class="guide-app">
       <img src="/assets/apps/txt-editor/icon.webp" alt="Texta app icon" width="72" height="72" loading="lazy">
       <div>
         <p class="kicker">この作業に使えるアプリ</p>
         <h2><a href="/ja/txt-editor/">Texta: txt Editor - テキストエディタ</a></h2>
         <p>すぐに書ける：シンプルな.txtファイル、色付きフォルダ、ピン留め、検索。ProならiCloud同期、Markdownプレビュー、デザイン、ウィジェット、Face IDも。</p>
-        <a class="store-badge" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+        <a class="store-badge" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener" data-play="https://play.google.com/store/apps/details?id=app.txt_editor_jl.com&hl=ja" data-play-note="Google Playで無料" data-play-src="/assets/badges/play-ja.webp" data-play-alt="Google Play で手に入れよう"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
         <a class="text-link" href="/ja/txt-editor/">詳しく見る →</a>
       </div>
     </aside>
@@ -112,7 +112,7 @@ git commit -m &quot;Normalize line endings&quot;</code></pre></section><section 
     <img src="/assets/apps/txt-editor/icon.webp" alt="" width="64" height="64">
     <a class="name" href="/ja/txt-editor/">Texta</a>
     <p>メモ帳・ノート・日記・リスト</p>
-    <a class="store-badge" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
+    <a class="store-badge" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener" data-play="https://play.google.com/store/apps/details?id=app.txt_editor_jl.com&hl=ja" data-play-note="Google Playで無料" data-play-src="/assets/badges/play-ja.webp" data-play-alt="Google Play で手に入れよう"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
     <span class="fine">App Storeで無料</span>
   </aside>
   </div>
@@ -138,7 +138,7 @@ git commit -m &quot;Normalize line endings&quot;</code></pre></section><section 
   <span class="more-link">ガイドを読む →</span>
 </a></div></section>
 </main>
-<a class="guide-bar" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener">
+<a class="guide-bar" href="https://apps.apple.com/jp/app/id6447488397" rel="noopener" data-play="https://play.google.com/store/apps/details?id=app.txt_editor_jl.com&hl=ja" data-play-note="Google Playで無料">
   <img src="/assets/apps/txt-editor/icon.webp" alt="" width="40" height="40"><span><b>Texta</b><small>App Storeで無料</small></span><em>入手</em>
 </a>
 <footer class="footer">
