@@ -1150,8 +1150,13 @@ def device_stage(app, lang, plats, short, t):
         pic = picture(mac, f'alt="{e(short)} on a Mac" loading="lazy" width="{mac_w}" height="{mac_h}"')
         parts += f'<div class="mac"><div class="screen"><div class="wallpaper">{pic}</div></div><div class="base"></div></div>'
     if ipad:
-        pic = picture(ipad, f'alt="{e(short)} on iPad" loading="lazy" width="1400" height="1050"')
-        parts += f'<div class="ipad">{pic}</div>'
+        out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", os.path.join(ROOT, ipad.lstrip("/"))],
+                             capture_output=True, text=True).stdout
+        w, h = (int(x) for x in re.findall(r"pixel(?:Width|Height): (\d+)", out))
+        tall = h > w
+        size = 'width="1050" height="1400"' if tall else 'width="1400" height="1050"'
+        pic = picture(ipad, f'alt="{e(short)} on iPad" loading="lazy" {size}')
+        parts += f'<div class="ipad{" tall" if tall else ""}">{pic}</div>'
     if phone:
         parts += iphone(phone, f'alt="{e(short)} on iPhone" loading="lazy" width="600" height="1304"')
     return (f'<section class="devices-section"><h2>{e(t["also_on"].format(devices=devices))}</h2>'

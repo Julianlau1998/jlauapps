@@ -1149,3 +1149,9 @@ picture { display: contents; }
 @media (max-width: 700px) {
   .guide td:first-child { white-space: normal; min-width: 7.5em; }
 }
+/* Portrait iPad captures (Texta, Markdown Editor): about as tall as a landscape iPad, not twice as tall */
+.ipad.tall { border-radius: 4.75% / 3.6%; }
+.ipad.tall img { border-radius: 2% / 1.5%; }
+.device-stage .ipad.tall { width: 30%; }
+.device-stage.no-mac .ipad.tall { width: 42%; margin: 0 auto 0 18%; }
+.device-stage.no-mac:has(.ipad.tall) .iphone { right: 18%; }
