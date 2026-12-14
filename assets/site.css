@@ -766,7 +766,7 @@ picture { display: contents; }
 }
 
 /* iPad and Mac next to the iPhone (the stage from yarnspace.app). */
-.devices-section { padding: 72px 0 8px; text-align: center; }
+.devices-section { padding: 28px 0 8px; text-align: center; }
 .device-stage { position: relative; width: min(1040px, 100%); margin: 36px auto 0; padding-bottom: 4%; container-type: inline-size; text-align: left; }
 .device-stage .mac { width: 80%; margin: 0 auto; }
 .device-stage .ipad { position: absolute; left: 0; bottom: 0; width: 40%; z-index: 1; }
@@ -785,10 +785,25 @@ picture { display: contents; }
 .device-stage.no-mac .ipad { position: relative; left: auto; width: 74%; margin: 0 auto 0 6%; }
 .device-stage.no-mac .iphone { right: 4%; width: 21%; }
 .ipad {
-  display: flow-root; background: #0b0b0e; border-radius: 3.6% / 4.75%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), inset 0 0 0 1.5px #3b3b43, 0 24px 60px rgba(0, 0, 0, .5);
+  /* iPad Pro: an even black bezel, a thin aluminium band, rounded display corners and the front camera in the bezel.
+     The body is drawn by ::before so its sizes can follow the iPad's own width (cqw). */
+  position: relative; container-type: inline-size; display: flow-root;
 }
-.ipad img { display: block; width: 95.7%; height: auto; margin: 2.15%; border-radius: 1.5% / 2%; }
+.ipad::before {
+  content: ""; position: absolute; inset: 0; border-radius: 3.7cqw; background: #050506;
+  box-shadow:
+    inset 0 0 0 0.12cqw #26262b,
+    0 0 0 0.28cqw #3a3a40,
+    0 0 0 0.42cqw #a7a7ae,
+    0 0 0 0.52cqw #55555c,
+    0 3cqw 7cqw rgba(0, 0, 0, .55);
+}
+.ipad img { position: relative; display: block; width: 95.6%; height: auto; margin: 2.2%; border-radius: 1.4cqw; }
+.ipad::after {
+  content: ""; position: absolute; top: 1.1cqw; left: 50%; width: 0.6cqw; height: 0.6cqw; transform: translate(-50%, -50%);
+  border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2c3550, #0b0d14 60%);
+  box-shadow: 0 0 0 0.12cqw #15151a;
+}
 .mac { position: relative; container-type: inline-size; }
 .mac .screen {
   position: relative; background: #0a0a0c; padding: 1.4cqw 1.4cqw 1.75cqw;
@@ -869,7 +884,7 @@ picture { display: contents; }
   .app-card .peek { height: 138px; }
   .stats li { padding: 7px 12px; }
   .stats strong { font-size: 1.05rem; }
-  .devices-section { padding-top: 48px; }
+  .devices-section { padding-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .showcase .iphone, .phone.devices .iphone { animation: none; translate: none; }
@@ -1150,8 +1165,11 @@ picture { display: contents; }
   .guide td:first-child { white-space: normal; min-width: 7.5em; }
 }
 /* Portrait iPad captures (Texta, Markdown Editor): about as tall as a landscape iPad, not twice as tall */
-.ipad.tall { border-radius: 4.75% / 3.6%; }
-.ipad.tall img { border-radius: 2% / 1.5%; }
+.ipad.tall::before { border-radius: 4.8cqw; }
+.ipad.tall img { width: 94.2%; margin: 2.9%; border-radius: 1.9cqw; }
+.ipad.tall::after { top: 50%; left: 1.45cqw; width: 0.8cqw; height: 0.8cqw; }
 .device-stage .ipad.tall { width: 30%; }
-.device-stage.no-mac .ipad.tall { width: 42%; margin: 0 auto 0 18%; }
-.device-stage.no-mac:has(.ipad.tall) .iphone { right: 18%; }
+/* Whole portrait iPad, sized so it fits the screen height, with the iPhone slightly in front of its lower right corner */
+.device-stage.no-mac:has(.ipad.tall) { width: min(1000px, 100%, 105vh); margin-top: 24px; }
+.device-stage.no-mac .ipad.tall { width: 56%; margin: 0 0 0 9%; }
+.device-stage.no-mac:has(.ipad.tall) .iphone { right: 9%; width: 29%; bottom: -3%; }

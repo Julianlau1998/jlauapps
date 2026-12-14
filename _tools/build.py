@@ -477,9 +477,26 @@ def raw_screen(app, lang, kind, screen, width, prefix):
                 subprocess.run(["cwebp", "-quiet", "-q", "82", "-alpha_q", "90", dst, "-o", webp], check=True, capture_output=True)
             return url
         url = f"/assets/apps/{app['slug']}/{prefix}-{code}-{screen}.jpg"
+        if kind == "duo":
+            src = without_duo_rail(src)
         resize(src, os.path.join(ROOT, url.lstrip("/")), width)
         return url
     return None
+
+
+def without_duo_rail(src):
+    """The foldable iPhone shows the clock and the app's buttons in a rail at the right edge; an iPad has neither.
+    Cuts the rail off (the right tenth), which also brings the picture close to an iPad's 4:3."""
+    dst = os.path.join("/tmp", "jl-duo-" + re.sub(r"\W+", "-", src) + ".png")
+    if os.path.exists(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+        return dst
+    out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", src], capture_output=True, text=True).stdout
+    w, h = (int(x) for x in re.findall(r"pixel(?:Width|Height): (\d+)", out))
+    webp = dst[:-4] + ".webp"
+    subprocess.run(["cwebp", "-quiet", "-lossless", "-crop", "0", "0", str(round(w * 0.897)), str(h), src, "-o", webp], check=True, capture_output=True)
+    subprocess.run(["dwebp", "-quiet", webp, "-o", dst], check=True, capture_output=True)
+    os.remove(webp)
+    return dst
 
 
 def raw_names(app, kind):
@@ -1137,6 +1154,14 @@ def device_stage(app, lang, plats, short, t):
             return None
         names = [n for n in raw_names(app, kind) if "paywall" not in n]
         name = "home" if "home" in names else (first if first in names else (names[0] if names else None))
+        raw_dir = os.path.join(os.path.dirname(app["shots"]), "raw")
+        if kind == "ipad" and name and any(os.path.exists(os.path.join(raw_dir, f"{c}-duo-{name}.png")) for c in (lang, "en")):
+            # Apps whose iPad captures are portrait have a landscape capture from the foldable iPhone (about iPad Air 11" in landscape)
+            raw = os.path.join(raw_dir, f"en-ipad-{name}.png")
+            out = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", raw], capture_output=True, text=True).stdout
+            w, h = (int(x) for x in re.findall(r"pixel(?:Width|Height): (\d+)", out))
+            if h > w:
+                return raw_screen(app, lang, "duo", name, 1000, "ipad-duo")
         return raw_screen(app, lang, kind, name, 1000 if kind == "ipad" else 1400, kind) if name else None
     ipad, mac = pick("ipad"), pick("mac")
     phone = raw_screen(app, lang, "iphone", first, 760, "card") if first else None
