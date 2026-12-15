@@ -74,7 +74,8 @@ APPS = [
          shots=f"{DOCS}/StoreScreenshots RankTutor/iPhone 6.9",
          feature_screens={0: "check", 1: "searchconsole", 2: "aianswers", 3: "tools"},
          category="BusinessApplication", genre={"en": "SEO", "de": "SEO"}),
-    dict(slug="netora", id=6830900949, accent="#2f6fe0", group="money",
+    dict(slug="netora", id=6830900949, noindex=True,  # not in the App Store yet: page stays out of Google
+         accent="#2f6fe0", group="money",
          texts=f"{DOCS}/StoreScreenshots Netora/App Store Texte.md",
          shots=f"{DOCS}/StoreScreenshots Netora/iPhone 6.9",
          feature_screens={0: "calculator", 2: "breakdown", 3: "profiles", 4: "comparison"},

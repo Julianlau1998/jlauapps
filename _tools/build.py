@@ -811,6 +811,10 @@ def write(path, content):
 
 CF_BEACON = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "c20e4cd057364c408907c0a02df6b323"}\'></script>'
 
+def noindex_if(flag, head_html):
+    """Pages Google should not list (an app that is not in the App Store yet)."""
+    return head_html.replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"', 1) if flag else head_html
+
 def page(lang, head_html, body, accent="#8b5cf6", body_class=""):
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -1175,8 +1179,8 @@ def app_page(app, lang, data):
 </a>
 {footer(lang, privacy)}"""
     write(path_for(lang, app["slug"]),
-          page(lang, head(lang, title, description, path_for(lang, app["slug"]), alternates, extra=extra,
-                          image=app_og(app, lang, d, screens) or (shots[0] if shots else None), keywords=texts["keywords"]),
+          page(lang, noindex_if(app.get("noindex"), head(lang, title, description, path_for(lang, app["slug"]), alternates, extra=extra,
+                          image=app_og(app, lang, d, screens) or (shots[0] if shots else None), keywords=texts["keywords"])),
                body, accent=app["accent"], body_class="app"))
 
 
@@ -1688,10 +1692,14 @@ def not_found(data):
 def sitemap():
     today = datetime.date.today().isoformat()
     urls = [path_for(lang) for lang in LANGS] + ["/imprint/", "/de/impressum/"] + [guide_path(lang) for lang in LANGS]
+    guide_dates = {}  # guides report their own content date, not the file date a template change bumps
     for guide in GUIDES:
-        urls += [guide_path(lang, guide["slug"][lang]) for lang in LANGS if lang in guide["slug"]]
+        paths = [guide_path(lang, guide["slug"][lang]) for lang in LANGS if lang in guide["slug"]]
+        urls += paths
+        guide_dates.update({p: guide.get("modified", GUIDES_PUBLISHED) for p in paths})
     for app in APPS:
-        urls += [path_for(lang, app["slug"]) for lang in LANGS]
+        if not app.get("noindex"):
+            urls += [path_for(lang, app["slug"]) for lang in LANGS]
         if os.path.exists(os.path.join(ROOT, app["slug"], "privacy", "index.html")):
             urls.append(f"/{app['slug']}/privacy/")
     for app in UPCOMING:  # their hand-written pages
@@ -1703,6 +1711,8 @@ def sitemap():
         if p not in urls and os.path.exists(os.path.join(ROOT, extra, "privacy", "index.html")):
             urls.append(p)
     def lastmod(url):
+        if url in guide_dates:
+            return guide_dates[url]
         page_file = os.path.join(ROOT, url.strip("/"), "index.html")
         if not os.path.exists(page_file):
             return today
