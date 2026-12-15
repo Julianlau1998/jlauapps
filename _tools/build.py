@@ -809,6 +809,8 @@ def write(path, content):
         f.write(content)
 
 
+CF_BEACON = '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "c20e4cd057364c408907c0a02df6b323"}\'></script>'
+
 def page(lang, head_html, body, accent="#8b5cf6", body_class=""):
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -816,6 +818,7 @@ def page(lang, head_html, body, accent="#8b5cf6", body_class=""):
 <body class="{body_class}" style="--accent:{accent}">
 {body}
 <script src="/assets/js/site.js" defer></script>
+{CF_BEACON}
 </body>
 </html>
 """
@@ -1620,7 +1623,7 @@ IMPRINT = {
             ("Consumer dispute resolution", "I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."),
             ("Responsible for the content", "Responsible for the content of this website according to § 18 (2) MStV: Julian Lau, address as above."),
             ("About JL Apps", "JL Apps is the name under which I, Julian Lau, develop and publish apps for iPhone, iPad and Mac: party games, a vocabulary trainer, code, Python, LaTeX and Markdown editors, SEO, finance and App Store tools. I write the apps, this website and its guides myself. Questions, feedback and bug reports are welcome by email or through the contact form on the home page."),
-            ("Privacy", "Every app has its own privacy policy, linked on its page and in the App Store. It explains what data the app processes, for example when it shows ads through Google AdMob or syncs through iCloud. This website sets no tracking cookies. Messages from the contact form go through a Cloudflare Worker and are delivered by email through Resend; they are not stored."),
+            ("Privacy", "Every app has its own privacy policy, linked on its page and in the App Store. It explains what data the app processes, for example when it shows ads through Google AdMob or syncs through iCloud. This website sets no cookies. To count visits it uses Cloudflare Web Analytics, which works without cookies and without storing IP addresses; it only records anonymous figures such as page views, referrers and countries. Messages from the contact form go through a Cloudflare Worker and are delivered by email through Resend; they are not stored."),
             ("Liability for content", "The content of this website was written with great care. I cannot, however, guarantee that it is correct, complete and up to date. The guides explain topics such as taxes or SEO in general terms and are no substitute for individual advice. As a service provider I am responsible for my own content on these pages under the general laws."),
             ("Liability for links", "This website links to external websites, such as the App Store, whose content I have no control over. The respective provider or operator is always responsible for the content of linked pages. If I become aware of any legal violations, I will remove such links immediately."),
             ("Copyright", "The texts, images, screenshots and graphics on this website are subject to German copyright law. Copying, editing or distributing them beyond the limits of copyright law requires written permission. Apple, iPhone, iPad, Mac and App Store are trademarks of Apple Inc.; Google is a trademark of Google LLC."),
@@ -1633,7 +1636,7 @@ IMPRINT = {
             ("Verbraucherstreitbeilegung", "Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."),
             ("Verantwortlich für den Inhalt", "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Julian Lau, Anschrift wie oben."),
             ("Über JL Apps", "Unter dem Namen JL Apps entwickle und veröffentliche ich, Julian Lau, Apps für iPhone, iPad und Mac: Partyspiele, einen Vokabeltrainer, Editoren für Code, Python, LaTeX und Markdown sowie Werkzeuge für SEO, Finanzen und den App Store. Die Apps, diese Website und die Ratgeber schreibe ich selbst. Fragen, Feedback und Fehlermeldungen sind per E-Mail oder über das Kontaktformular auf der Startseite jederzeit willkommen."),
-            ("Datenschutz", "Jede App hat eine eigene Datenschutzerklärung, verlinkt auf ihrer Seite und im App Store. Dort steht, welche Daten die App verarbeitet, etwa wenn sie Werbung über Google AdMob zeigt oder über iCloud synchronisiert. Diese Website setzt keine Tracking-Cookies. Nachrichten aus dem Kontaktformular laufen über einen Cloudflare Worker und werden über Resend per E-Mail zugestellt; sie werden nicht gespeichert."),
+            ("Datenschutz", "Jede App hat eine eigene Datenschutzerklärung, verlinkt auf ihrer Seite und im App Store. Dort steht, welche Daten die App verarbeitet, etwa wenn sie Werbung über Google AdMob zeigt oder über iCloud synchronisiert. Diese Website setzt keine Cookies. Um Besuche zu zählen, nutzt sie Cloudflare Web Analytics. Das funktioniert ohne Cookies und ohne Speicherung von IP-Adressen; erfasst werden nur anonyme Zahlen wie Seitenaufrufe, Herkunftsseiten und Länder. Nachrichten aus dem Kontaktformular laufen über einen Cloudflare Worker und werden über Resend per E-Mail zugestellt; sie werden nicht gespeichert."),
             ("Haftung für Inhalte", "Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität kann ich jedoch keine Gewähr übernehmen. Die Ratgeber erklären Themen wie Steuern oder SEO allgemein und ersetzen keine individuelle Beratung. Als Diensteanbieter bin ich für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich."),
             ("Haftung für Links", "Diese Website enthält Links zu externen Websites, etwa zum App Store, auf deren Inhalte ich keinen Einfluss habe. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich. Werden mir Rechtsverletzungen bekannt, entferne ich solche Links umgehend."),
             ("Urheberrecht", "Die Texte, Bilder, Screenshots und Grafiken auf dieser Website unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und Verbreitung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung. Apple, iPhone, iPad, Mac und App Store sind Marken der Apple Inc., Google ist eine Marke der Google LLC."),
@@ -1812,6 +1815,7 @@ def restyle_privacy():
         head = re.sub(r"<style>.*?</style>\s*", "", doc[:head_end], flags=re.S)
         if "/assets/site.css" not in head:
             head += '<link rel="stylesheet" href="/assets/site.css">\n<script src="/assets/js/site.js" defer></script>\n'
+            head += CF_BEACON + '\n'
         new = (f'{head}</head>\n<body class="privacy-page" style="--accent:#8b5cf6">\n{header("de", [])}\n'
                f'<main class="legal privacy">{PRIVACY_START}{body}{PRIVACY_END}</main>\n{footer("de")}\n</body>\n</html>\n')
         if new != doc:
