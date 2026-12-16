@@ -1487,9 +1487,14 @@ def guide_page(guide, lang, data):
         middle_strip = (f'<a class="guide-strip" href="{app_url}"><img src="{d["icon"]}" alt="" width="32" height="32" loading="lazy">'
                         f'<span>{e(t["try_in"].format(name=short))}</span><b>{t["learn_more"]} →</b></a>')
 
+    # "light_promo": the app shows only in the box after the article, the side panel and the bar,
+    # not also above and halfway through it, so the guide reads as an answer, not an ad.
+    light = guide.get("light_promo", False)
+    if light:
+        top_card = ""
     sections, ids = "", []
     for index, section in enumerate(g["sections"]):
-        if index == len(g["sections"]) // 2:
+        if index == len(g["sections"]) // 2 and not light:
             sections += middle_strip
         body = "".join(paragraph(text(p)) for p in section.get("paragraphs", []))
         if section.get("code"):
@@ -1501,6 +1506,16 @@ def guide_page(guide, lang, data):
             body += ('<div class="table-wrap"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in table["head"])
                      + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{cell(c)}</td>" for c in row) + "</tr>" for row in table["rows"])
                      + "</tbody></table></div>")
+        if section.get("figure"):
+            # A real capture of the app at this step (raw store capture in this language, else English).
+            fig = section["figure"]
+            width = 1100 if fig["kind"] == "ipad" else 760
+            url = None if upcoming else raw_screen(app, lang, fig["kind"], fig["screen"], width, f"step-{fig['kind']}")
+            if url:
+                size = 'width="1100" height="825"' if fig["kind"] == "ipad" else 'width="350" height="760"'
+                attrs = f'alt="{e(fig["caption"])}" {size} loading="lazy"'
+                body += (f'<figure class="guide-shot shot-{fig["kind"]}">{picture(url, attrs)}'
+                         f'<figcaption>{e(fig["caption"])}</figcaption></figure>')
         sid = anchor(section["h2"])
         sid = sid if len(sid) >= 3 and sid not in ids else f"s{index + 1}"
         ids.append(sid)
