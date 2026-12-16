@@ -51,11 +51,7 @@
     <h1>LaTeXで複数行の数式を揃える方法</h1>
     <p class="byline">Julian Lau · <time datetime="2026-12-08">更新：2026年12月</time></p>
     <div class="guide-intro"><p>LaTeXで数式を揃えるには、amsmathを読み込んでalign環境を使います。揃えたい記号（ふつうは=）の直前に&amp;を置き、最後以外の各行を\\で終えます。alignはすべての行に番号を付け、align*は番号を付けず、alignedは既存の数式の中に揃えたブロックを作ります。iPhoneとiPadの<a class="app-mention" href="/ja/latex-editor/">Texlet</a>では、ライブプレビューが入力中に揃え方を表示するので、&amp;の位置の間違いにもすぐ気づけます。</p><p>このガイドの環境は、ほぼすべてamsmathパッケージのものです。LaTeX本体に含まれるのはequationと古いeqnarrayだけで、eqnarrayは間隔に問題があるので忘れてかまいません。文書全体を書くときは、プリアンブルに\usepackage{amsmath}を追加します。</p><p>行列と連立方程式は<a href="/ja/guides/latex-matrix/">行列のガイド</a>で解説しています。このガイドでは揃え方そのものを掘り下げます。番号付けと参照、1行に複数の揃え位置、各ステップ横の注釈、長い数式、そしてよくあるエラーメッセージです。</p></div>
-    <div class="guide-app-inline">
-      <img src="/assets/apps/latex-editor/icon.webp" alt="Texlet app icon" width="56" height="56">
-      <div><p class="kicker">この作業に使えるアプリ</p><a class="name" href="/ja/latex-editor/">Texlet: LaTeX 数式エディタ</a><p>数式と方程式をきれいに組版</p></div>
-      <a class="store-badge" href="https://apps.apple.com/jp/app/id1621591035" rel="noopener"><img src="/assets/badges/badge-ja-jp.svg" width="147" height="54" alt="App Storeからダウンロード"></a>
-    </div>
+    
     <details class="toc" open><summary>このページの内容</summary><ol><li><a href="#s1">どの環境を何に使う？</a></li><li><a href="#s2">&amp;と\\の働き</a></li><li><a href="#label-eqref">番号付け、\label、\eqref</a></li><li><a href="#s4">複数の列と各ステップ横の注釈</a></li><li><a href="#aligned">aligned：別の数式の中の揃えたブロック</a></li><li><a href="#gathermultlinesplit">gather、multline、split</a></li><li><a href="#cases">casesで場合分け</a></li><li><a href="#intertext">\intertextで揃えた行の間に文章を入れる</a></li><li><a href="#s9">よくあるエラーと直し方</a></li><li><a href="#ipad">最小限の文書と、iPadで試す方法</a></li></ol></details>
     <section id="s1"><h2>どの環境を何に使う？</h2><p>これらはすべて別行立ての数式環境です（aligned、gathered、casesは除きます。これらは数式の中に入れて使います）。align*やgather*のような星付きの形は、番号なしで同じように動きます。</p><div class="table-wrap"><table><thead><tr><th>環境</th><th>役割</th><th>番号</th><th>amsmathが必要</th></tr></thead><tbody><tr><td><code>equation</code></td><td>1つの数式を1行で</td><td>あり（equation*はなし）</td><td>不要（equation*は必要）</td></tr><tr><td><code>align</code></td><td>複数行を&amp;で揃える</td><td>各行</td><td>必要</td></tr><tr><td><code>align*</code></td><td>alignと同じ</td><td>なし</td><td>必要</td></tr><tr><td><code>aligned</code></td><td>equationや\[ … \]の中の揃えたブロック</td><td>ブロックに1つ</td><td>必要</td></tr><tr><td><code>gather</code></td><td>複数行をそれぞれ中央に、揃えなし</td><td>各行</td><td>必要</td></tr><tr><td><code>multline</code></td><td>1つの長い数式を複数行に</td><td>1つ</td><td>必要</td></tr><tr><td><code>split</code></td><td>equationの中で行を揃える</td><td>1つ</td><td>必要</td></tr><tr><td><code>alignat</code></td><td>余分な間隔なしの複数列</td><td>各行</td><td>必要</td></tr><tr><td><code>cases</code></td><td>左波括弧による場合分け</td><td>外側の環境による</td><td>必要</td></tr></tbody></table></div></section><section id="s2"><h2>&amp;と\\の働き</h2><p>仕事をするのは2つの文字だけです。\\で行を終え、&amp;で縦に揃える位置を示します。&amp;は=の後ではなく直前に置きましょう。そうするとamsmathが等号の前後に正しい間隔を入れてくれます。</p><p>計算の続きの行は、ふつう左辺を空にして&amp;=から始めます。最後の行の後には\\を付けないでください。番号付きの空行や余分なスペースができることがあります。</p><pre><code>\begin{align}
   (a + b)^2 &amp;= (a + b)(a + b) \\
@@ -66,7 +62,7 @@
   p &amp;= mv \nonumber \\
   F &amp;= ma \tag{*}
 \end{align}
-\eqref{eq:energy} が示すように、…</code></pre></section><section id="s4"><h2>複数の列と各ステップ横の注釈</h2><p>alignでは1行に複数の揃え位置を置けます。&amp;は交互に働きます。1つ目で揃え、2つ目で新しい列の組を始め、3つ目でまた揃えます。こうして2つの数式を横に並べられます。</p><p>&amp;&amp;と2つ重ねると、続くテキストが右側の独立した列に送られます。式変形の各ステップの横に「展開」のような短い注釈を入れるのに便利です。言葉は\text{…}で囲めば普通の間隔のままです。alignが列の間に入れる余分な間隔が要らないなら、\begin{alignat}{2}を使います。数字は列の組の数です。</p><pre><code>\begin{align}
+\eqref{eq:energy} が示すように、…</code></pre><figure class="guide-shot shot-iphone"><picture><source srcset="/assets/apps/latex-editor/step-iphone-ja-preview.webp" type="image/webp"><img src="/assets/apps/latex-editor/step-iphone-ja-preview.jpg" alt="iPhoneで表示したLaTeX。別行立ての数式で、最初の式には自動で番号(1)が付いています。" width="350" height="760" loading="lazy"></picture><figcaption>iPhoneで表示したLaTeX。別行立ての数式で、最初の式には自動で番号(1)が付いています。</figcaption></figure></section><section id="s4"><h2>複数の列と各ステップ横の注釈</h2><p>alignでは1行に複数の揃え位置を置けます。&amp;は交互に働きます。1つ目で揃え、2つ目で新しい列の組を始め、3つ目でまた揃えます。こうして2つの数式を横に並べられます。</p><p>&amp;&amp;と2つ重ねると、続くテキストが右側の独立した列に送られます。式変形の各ステップの横に「展開」のような短い注釈を入れるのに便利です。言葉は\text{…}で囲めば普通の間隔のままです。alignが列の間に入れる余分な間隔が要らないなら、\begin{alignat}{2}を使います。数字は列の組の数です。</p><pre><code>\begin{align}
   x &amp;= 2y + 1 &amp; y &amp;= 3z    \\
   u &amp;= v - 4  &amp; w &amp;= 5t + 2
 \end{align}
@@ -80,7 +76,7 @@
         3x &amp;= 9  \\
          x &amp;= 3
   \end{aligned}
-\end{equation}</code></pre></section><a class="guide-feature" href="/ja/latex-editor/" style="--accent:#f43f6b"><span class="gf-phone"><picture><source srcset="/assets/apps/latex-editor/card-ja-home.webp" type="image/webp"><img src="/assets/apps/latex-editor/card-ja-home.jpg" alt="Texlet" width="350" height="760" loading="lazy"></picture></span><span class="gf-text"><img src="/assets/apps/latex-editor/icon.webp" alt="" width="44" height="44" loading="lazy"><b>Texletならもっと簡単</b><small>数式と方程式をきれいに組版</small><em>詳しく見る →</em></span></a><section id="gathermultlinesplit"><h2>gather、multline、split</h2><p>gatherは各行を揃えずに中央に置きます。互いに関係のない数式を並べるときに使います。multlineは1つの長い数式を改行します。最初の行は左寄せ、最後の行は右寄せで、番号は1つです。splitはequationの中で使い、1つの数式の各行を1つの番号のもとで揃えます。</p><p>綴りに注意しましょう。multlineには「i」がありません。「Environment multiline undefined」はいちばん多いタイプミスの1つです。</p><pre><code>\begin{gather}
+\end{equation}</code></pre></section><section id="gathermultlinesplit"><h2>gather、multline、split</h2><p>gatherは各行を揃えずに中央に置きます。互いに関係のない数式を並べるときに使います。multlineは1つの長い数式を改行します。最初の行は左寄せ、最後の行は右寄せで、番号は1つです。splitはequationの中で使い、1つの数式の各行を1つの番号のもとで揃えます。</p><p>綴りに注意しましょう。multlineには「i」がありません。「Environment multiline undefined」はいちばん多いタイプミスの1つです。</p><pre><code>\begin{gather}
   a^2 + b^2 = c^2 \\
   e^{i\pi} + 1 = 0
 \end{gather}
