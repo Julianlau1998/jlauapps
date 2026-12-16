@@ -82,7 +82,7 @@ UI = {
         guide_app="The app for this", screenshot="screenshot",
         guide_label="Guide", try_in="Do it with {name}", get_short="Get", free_store="Free on the App Store",
         coming_soon="Coming soon to the App Store", mail_subject="new message", pro_details="More about Pro", search_guides="Search guides", no_guides="No guide matches your search.", toc="On this page", popular="Popular apps", group_text={"create": "Editors for code, Python, LaTeX, Markdown and plain text, on iPhone, iPad and Mac.", "play": "Party games for game night, vocabulary flashcards and a companion for knitting and crochet.", "money": "App Store numbers, website SEO, net worth and ETF savings plans at a glance.", "health": "Plan your workouts, log every set and see your progress.", "everyday": "Quick calculators for your budget, fuel costs, VAT and PayPal fees."}, rating="Rated {value} out of 5 on the App Store", in_store="on the App Store", send_error="That didn't work. Please write to {email} directly.", updated="Updated {date}",
-        author_bio="Julian Lau is an independent developer from Bonn, Germany. He builds the apps on this site and writes these guides himself.", all_apps="All apps",
+        author_bio="Julian Lau is an independent developer from Bonn, Germany, and builds the apps on this site. Every guide is checked against the apps themselves and official sources.", all_apps="All apps",
     ),
     "de": dict(
         site_title="JL Apps – Apps für iPhone, iPad & Mac von Julian Lau",
@@ -116,7 +116,7 @@ UI = {
         guide_app="Die passende App", screenshot="Screenshot",
         guide_label="Ratgeber", try_in="Mit {name} geht's einfacher", get_short="Laden", free_store="Gratis im App Store",
         coming_soon="Bald im App Store", mail_subject="neue Nachricht", pro_details="Mehr zu Pro", search_guides="Ratgeber durchsuchen", no_guides="Kein Ratgeber passt zu deiner Suche.", toc="Auf dieser Seite", popular="Beliebte Apps", group_text={"create": "Editoren für Code, Python, LaTeX, Markdown und Text, auf iPhone, iPad und Mac.", "play": "Partyspiele für den Spieleabend, Vokabelkarten und ein Begleiter fürs Stricken und Häkeln.", "money": "App-Store-Zahlen, Website-SEO, Vermögen und ETF-Sparpläne im Blick.", "health": "Training planen, jeden Satz eintragen und den Fortschritt sehen.", "everyday": "Schnelle Rechner für Haushaltsbuch, Spritkosten, Mehrwertsteuer und PayPal-Gebühren."}, rating="Mit {value} von 5 Sternen im App Store bewertet", in_store="im App Store", send_error="Das hat leider nicht geklappt. Schreib mir gern direkt an {email}.", updated="Stand: {date}",
-        author_bio="Julian Lau ist unabhängiger Entwickler aus Bonn. Er baut die Apps auf dieser Seite und schreibt diese Ratgeber selbst.", all_apps="Alle Apps",
+        author_bio="Julian Lau ist unabhängiger Entwickler aus Bonn und baut die Apps auf dieser Seite. Jeder Ratgeber wird an den Apps selbst und an offiziellen Quellen geprüft.", all_apps="Alle Apps",
     ),
 }
 
@@ -658,7 +658,7 @@ def footer(lang, privacy_path=None):
     langs = "".join(f'<a href="{path_for(code)}" hreflang="{code}" lang="{code}">{l10n.NAMES[code]}</a>' for code in LANGS)
     return f"""<footer class="footer">
   <div class="foot-cols">{cols}
-    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="{guide_path(lang)}">{t["guides"]}</a></li><li><a href="{path_for(lang)}#contact">{t["contact"]}</a></li><li><a href="{imprint}">{t["imprint"]}</a></li>{f"<li>{privacy}</li>" if privacy else ""}</ul></div>
+    <div class="foot-col"><h3>JL Apps</h3><ul><li><a href="{guide_path(lang)}">{t["guides"]}</a></li><li><a href="{path_for(lang)}#contact">{t["contact"]}</a></li><li><a href="{about_path(lang)}">{ABOUT[lang]["nav"]}</a></li><li><a href="{imprint}">{t["imprint"]}</a></li>{f"<li>{privacy}</li>" if privacy else ""}</ul></div>
   </div>
   <div class="foot-bottom">
     <div class="foot-brand"><img src="/assets/logo.svg" alt="" width="28" height="28" loading="lazy"><span>© {year} Julian Lau · <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span></div>
@@ -1005,7 +1005,7 @@ def app_page(app, lang, data):
         "operatingSystem": ", ".join({"iPhone": "iOS", "iPad": "iPadOS", "Mac": "macOS", "Apple Watch": "watchOS", "Android": "Android"}[p] for p in plats),
         "url": f"{SITE}{path_for(lang, app['slug'])}", "downloadUrl": store_url(app, lang),
         "image": f"{SITE}/assets/apps/{app['slug']}/icon-512.png", "screenshot": [f"{SITE}{u}" for u in d["shots"][lang]],
-        "inLanguage": lang, "author": {"@type": "Person", "name": "Julian Lau", "url": SITE + "/", "sameAs": SAME_AS},
+        "inLanguage": lang, "author": {**PERSON_LD, "url": f"{SITE}{about_path(lang)}"},
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": l10n.CURRENCY[lang]},
     }
     same = [u for u in (app.get("website"), play_url(app, "en")) if u]
@@ -1431,6 +1431,17 @@ def paragraph(html_text):
     return f'<p class="callout {kind}"><strong>{m.group(1)}</strong>{html_text[m.end():]}</p>'
 
 
+def guide_published(guide, lang):
+    """The day this language version first went live (from git history), else the English one."""
+    dates = guide.get("published", {})
+    return dates.get(lang) or dates.get("en") or GUIDES_PUBLISHED
+
+
+def guide_modified(guide, lang):
+    """The last real content change, never before the page existed."""
+    return max(guide.get("modified", ""), guide_published(guide, lang))
+
+
 def guide_page(guide, lang, data):
     t = UI[lang]
     g = guide[lang]
@@ -1526,9 +1537,9 @@ def guide_page(guide, lang, data):
         toc = (f'<details class="toc" open><summary>{t["toc"]}</summary><ol>'
                + "".join(f'<li><a href="#{sid}">{e(sec["h2"])}</a></li>' for sid, sec in zip(ids, g["sections"]))
                + "</ol></details>")
-    updated = month_year(guide.get("modified", GUIDES_PUBLISHED), lang)
+    updated = month_year(guide_modified(guide, lang), lang)
     author = (f'<aside class="author"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy">'
-              f'<div><p><strong>Julian Lau</strong> · {e(t["updated"].format(date=updated))}</p><p>{e(t["author_bio"])}</p>'
+              f'<div><p><strong><a href="{about_path(lang)}" rel="author">Julian Lau</a></strong> · {e(t["updated"].format(date=updated))}</p><p>{e(t["author_bio"])}</p>'
               f'<a class="text-link" href="{path_for(lang)}#apps">{t["all_apps"]} →</a></div></aside>')
     # Same app first, then others, four in all.
     # A guide can name its closest ones ("related": English slugs) to come first.
@@ -1540,9 +1551,9 @@ def guide_page(guide, lang, data):
 
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": g["h1"], "description": g["description"],
-         "inLanguage": lang, "datePublished": GUIDES_PUBLISHED, "dateModified": guide.get("modified", GUIDES_PUBLISHED),
+         "inLanguage": lang, "datePublished": guide_published(guide, lang), "dateModified": guide_modified(guide, lang),
          "mainEntityOfPage": f"{SITE}{path}", "image": f"{SITE}{large_icon(app)}",
-         "author": {"@type": "Person", "name": "Julian Lau", "url": SITE + "/", "sameAs": SAME_AS},
+         "author": {**PERSON_LD, "url": f"{SITE}{about_path(lang)}"},
          "publisher": {"@type": "Person", "name": "Julian Lau", "url": SITE + "/"},
          "about": {"@type": "SoftwareApplication", "name": short, "url": f"{SITE}{path_for(lang, app['slug'])}"}},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -1564,7 +1575,7 @@ def guide_page(guide, lang, data):
   <article>
     <p class="kicker">{e(t["guides_for"].format(name=short))}</p>
     <h1>{e(g["h1"])}</h1>
-    <p class="byline">Julian Lau · <time datetime="{guide.get("modified", GUIDES_PUBLISHED)}">{e(t["updated"].format(date=updated))}</time></p>
+    <p class="byline"><a href="{about_path(lang)}" rel="author">Julian Lau</a> · <time datetime="{guide_modified(guide, lang)}">{e(t["updated"].format(date=updated))}</time></p>
     <div class="guide-intro">{intro}</div>
     {top_card}
     {toc}
@@ -1663,6 +1674,163 @@ IMPRINT = {
 }
 
 
+
+# "About me": the person behind the apps and the guides (the author link of every guide points here).
+ABOUT_SLUG = {"en": "about", "de": "ueber-mich", "es": "sobre-mi", "fr": "a-propos", "ja": "about"}
+PLAY_DEVELOPER_URL = "https://play.google.com/store/apps/dev?id=7241866750836063639"
+PLAY_DOWNLOADS = 135000  # sum of the lower bounds Google Play shows per app (checked 2026-12-16)
+ABOUT = {
+    "en": dict(
+        title="About Julian Lau – independent app developer from Bonn",
+        description="Julian Lau builds apps for iPhone, iPad, Mac and Android since 2020. Who he is, how the apps and guides are made, and how to reach him.",
+        nav="About me", kicker="Independent app developer · Bonn, Germany",
+        intro="Hi, I’m Julian. Since 2020 I’ve been building small, focused apps that do one job well: editors for code, Python, LaTeX and plain text, calculators for money and everyday life, and games for groups. I develop every app myself, with no company behind it.",
+        stats=("apps", "first app", "downloads on Google Play", "accounts needed"),
+        build_h="What I build", build_p="Most of my apps work offline, and none of them asks you to create an account. They run on iPhone, iPad and Mac, and several are on Android too.",
+        guides_h="How the guides are made",
+        guides=["Each guide is about a real problem that people solve with one of my apps.",
+                "It is checked against the apps themselves and against official sources, such as tax authorities, PayPal’s fee pages or Apple’s documentation.",
+                "Every guide shows when it was last updated.",
+                "Found a mistake? Write to me and I’ll correct it."],
+        elsewhere="Find me elsewhere", contact_h="Get in touch",
+        contact="Questions about an app, an idea or a mistake in a guide: I read every message myself.",
+        mail="Send an email", form="Contact form",
+    ),
+    "de": dict(
+        title="Über Julian Lau – unabhängiger App-Entwickler aus Bonn",
+        description="Julian Lau entwickelt seit 2020 Apps für iPhone, iPad, Mac und Android. Wer er ist, wie Apps und Ratgeber entstehen und wie du ihn erreichst.",
+        nav="Über mich", kicker="Unabhängiger App-Entwickler · Bonn",
+        intro="Hi, ich bin Julian. Seit 2020 baue ich kleine, fokussierte Apps, die eine Aufgabe gut erledigen: Editoren für Code, Python, LaTeX und reinen Text, Rechner rund ums Geld und den Alltag sowie Spiele für Gruppen. Jede App entwickle ich selbst, ohne Firma dahinter.",
+        stats=("Apps", "erste App", "Downloads bei Google Play", "Konten nötig"),
+        build_h="Was ich baue", build_p="Die meisten meiner Apps funktionieren offline, und keine verlangt ein Konto. Sie laufen auf iPhone, iPad und Mac, mehrere auch auf Android.",
+        guides_h="Wie die Ratgeber entstehen",
+        guides=["Jeder Ratgeber behandelt ein echtes Problem, das Leute mit einer meiner Apps lösen.",
+                "Er wird an den Apps selbst und an offiziellen Quellen geprüft, etwa an Angaben von Steuerbehörden, den Gebührenseiten von PayPal oder der Dokumentation von Apple.",
+                "Bei jedem Ratgeber steht, wann er zuletzt aktualisiert wurde.",
+                "Fehler entdeckt? Schreib mir, dann korrigiere ich ihn."],
+        elsewhere="Hier findest du mich außerdem", contact_h="Schreib mir",
+        contact="Fragen zu einer App, eine Idee oder ein Fehler in einem Ratgeber: Ich lese jede Nachricht selbst.",
+        mail="E-Mail schreiben", form="Kontaktformular",
+    ),
+    "es": dict(
+        title="Sobre Julian Lau – desarrollador de apps independiente de Bonn",
+        description="Julian Lau crea apps para iPhone, iPad, Mac y Android desde 2020. Quién es, cómo se hacen las apps y las guías, y cómo contactar con él.",
+        nav="Sobre mí", kicker="Desarrollador de apps independiente · Bonn (Alemania)",
+        intro="Hola, soy Julian. Desde 2020 creo apps pequeñas y centradas que hacen bien una tarea: editores de código, Python, LaTeX y texto plano, calculadoras para el dinero y el día a día, y juegos para grupos. Desarrollo cada app yo mismo, sin ninguna empresa detrás.",
+        stats=("apps", "primera app", "descargas en Google Play", "cuentas necesarias"),
+        build_h="Qué hago", build_p="La mayoría de mis apps funciona sin conexión y ninguna te pide crear una cuenta. Funcionan en iPhone, iPad y Mac, y varias también en Android.",
+        guides_h="Cómo se hacen las guías",
+        guides=["Cada guía trata un problema real que la gente resuelve con una de mis apps.",
+                "Se comprueba con las propias apps y con fuentes oficiales, como las autoridades fiscales, las páginas de comisiones de PayPal o la documentación de Apple.",
+                "Cada guía indica cuándo se actualizó por última vez.",
+                "¿Has visto un error? Escríbeme y lo corrijo."],
+        elsewhere="Dónde más encontrarme", contact_h="Escríbeme",
+        contact="Preguntas sobre una app, una idea o un error en una guía: leo cada mensaje yo mismo.",
+        mail="Enviar un correo", form="Formulario de contacto",
+    ),
+    "fr": dict(
+        title="À propos de Julian Lau – développeur d’apps indépendant à Bonn",
+        description="Julian Lau crée des apps pour iPhone, iPad, Mac et Android depuis 2020. Qui il est, comment naissent les apps et les guides, et comment le joindre.",
+        nav="À propos", kicker="Développeur d’apps indépendant · Bonn, Allemagne",
+        intro="Bonjour, je suis Julian. Depuis 2020, je crée des apps simples et ciblées qui font bien une chose : des éditeurs pour le code, Python, LaTeX et le texte brut, des calculatrices pour l’argent et le quotidien, et des jeux de groupe. Je développe chaque app moi-même, sans entreprise derrière.",
+        stats=("apps", "première app", "téléchargements sur Google Play", "compte requis"),
+        build_h="Ce que je crée", build_p="La plupart de mes apps fonctionnent hors ligne et aucune ne vous demande de créer un compte. Elles tournent sur iPhone, iPad et Mac, et plusieurs aussi sur Android.",
+        guides_h="Comment les guides sont faits",
+        guides=["Chaque guide traite d’un vrai problème que l’on résout avec l’une de mes apps.",
+                "Il est vérifié sur les apps elles-mêmes et auprès de sources officielles, comme les administrations fiscales, les pages de frais de PayPal ou la documentation d’Apple.",
+                "Chaque guide indique la date de sa dernière mise à jour.",
+                "Une erreur ? Écrivez-moi et je la corrige."],
+        elsewhere="Où me trouver ailleurs", contact_h="Écrivez-moi",
+        contact="Une question sur une app, une idée ou une erreur dans un guide : je lis chaque message moi-même.",
+        mail="Envoyer un e-mail", form="Formulaire de contact",
+    ),
+    "ja": dict(
+        title="Julian Lauについて｜ドイツ・ボンの個人アプリ開発者",
+        description="Julian Lauは2020年からiPhone、iPad、Mac、Android向けのアプリを開発しています。プロフィール、アプリとガイドの作り方、連絡先。",
+        nav="運営者について", kicker="個人アプリ開発者・ドイツ ボン",
+        intro="こんにちは、Julianです。2020年から、ひとつの仕事をきちんとこなす小さなアプリを作っています。コード、Python、LaTeX、テキストのエディタ、お金や日常のための計算アプリ、グループで遊ぶゲーム。どのアプリも、会社ではなく私個人が開発しています。",
+        stats=("アプリ", "最初のアプリ", "Google Playのダウンロード", "必要なアカウント"),
+        build_h="作っているもの", build_p="ほとんどのアプリはオフラインで動き、アカウント登録を求めるものはありません。iPhone、iPad、Macで使え、いくつかはAndroidにも対応しています。",
+        guides_h="ガイドの作り方",
+        guides=["どのガイドも、私のアプリで解決できる実際の困りごとを扱っています。",
+                "アプリそのものと、税務当局、PayPalの手数料ページ、Appleのドキュメントなどの公式情報で確認しています。",
+                "各ガイドには最終更新日を載せています。",
+                "間違いを見つけたら、ご連絡ください。修正します。"],
+        elsewhere="ほかの場所", contact_h="お問い合わせ",
+        contact="アプリへの質問、アイデア、ガイドの間違いなど、メッセージはすべて私が読んでいます。",
+        mail="メールを送る", form="お問い合わせフォーム",
+    ),
+}
+ABOUT_LINKS = [("App Store", lambda lang: DEVELOPER_URL), ("Google Play", lambda lang: PLAY_DEVELOPER_URL),
+               ("GitHub", lambda lang: "https://github.com/Julianlau1998"),
+               ("YarnSpace", lambda lang: "https://yarnspace.app/" + ("" if lang == "en" else f"{lang}/")),
+               ("RankTutor", lambda lang: "https://ranktutor.app/" + ("" if lang == "en" else f"{lang}/"))]
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+
+
+def about_path(lang):
+    return path_for(lang, ABOUT_SLUG[lang])
+
+
+def about(lang, data):
+    t = UI[lang]
+    a = ABOUT[lang]
+    path = about_path(lang)
+    alternates = lang_alternates({code: about_path(code) for code in LANGS})
+    sep = {"de": ".", "es": ".", "fr": " "}.get(lang, ",")
+    numbers = (len(APPS) + len(EXTERNAL), 2020, f"{PLAY_DOWNLOADS:,}".replace(",", sep) + "+", 0)
+    stats = "".join(f"<li><strong>{n}</strong><span>{e(label)}</span></li>" for n, label in zip(numbers, a["stats"]))
+    icons = "".join(f'<a href="{path_for(lang, app["slug"])}" title="{e(short_name(data[app["slug"]]["texts"][lang]["name"]))}">'
+                    f'<img src="{data[app["slug"]]["icon"]}" alt="{e(short_name(data[app["slug"]]["texts"][lang]["name"]))}" width="64" height="64" loading="lazy"></a>'
+                    for app in APPS)
+    checks = "".join(f"<li>{CHECK}<span>{e(x)}</span></li>" for x in a["guides"])
+    links = "".join(f'<a class="chip-link" href="{url(lang)}" rel="me noopener">{e(name)} ↗</a>' for name, url in ABOUT_LINKS)
+    imprint = "/de/impressum/" if lang == "de" else "/imprint/"
+    body = f"""{header(lang, alternates)}
+<main class="about">
+  <section class="about-hero">
+    <div class="about-avatar"><img src="/assets/logo.svg" alt="" width="72" height="72"></div>
+    <p class="kicker">{e(a["kicker"])}</p>
+    <h1>Julian Lau</h1>
+    <p class="lead">{e(a["intro"])}</p>
+    <ul class="stats">{stats}</ul>
+    <div class="actions"><a class="button" href="{path_for(lang)}#apps">{t["all_apps"]}</a><a class="button ghost" href="#contact">{e(a["contact_h"])}</a></div>
+  </section>
+  <section class="about-block">
+    <h2>{e(a["build_h"])}</h2>
+    <p>{e(a["build_p"])}</p>
+    <div class="about-icons">{icons}</div>
+  </section>
+  <section class="about-grid">
+    <div class="about-card">
+      <h2>{e(a["guides_h"])}</h2>
+      <ul class="checks">{checks}</ul>
+      <a class="text-link" href="{guide_path(lang)}">{t["guides"]} →</a>
+    </div>
+    <div class="about-card">
+      <h2>{e(a["elsewhere"])}</h2>
+      <div class="chip-links">{links}</div>
+    </div>
+  </section>
+  <section class="about-card about-contact" id="contact">
+    <h2>{e(a["contact_h"])}</h2>
+    <p>{e(a["contact"])}</p>
+    <div class="actions"><a class="button" href="mailto:{CONTACT_EMAIL}">{e(a["mail"])}</a><a class="button ghost" href="{path_for(lang)}#contact">{e(a["form"])}</a></div>
+    <p class="fine">{CONTACT_EMAIL} · <a href="{imprint}">{t["imprint"]}</a></p>
+  </section>
+</main>
+{footer(lang)}"""
+    ld = {"@context": "https://schema.org", "@type": "ProfilePage", "name": a["title"], "url": f"{SITE}{path}", "inLanguage": lang,
+          "mainEntity": PERSON_LD}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+    write(path, page(lang, head(lang, a["title"], a["description"], path, alternates, extra=extra), body, body_class="about-page"))
+
+
+PERSON_LD = {"@type": "Person", "name": "Julian Lau", "url": f"{SITE}/about/", "jobTitle": "App developer",
+             "address": {"@type": "PostalAddress", "addressLocality": "Bonn", "addressCountry": "DE"},
+             "sameAs": SAME_AS + [PLAY_DEVELOPER_URL]}
+
+
 def imprint(lang):
     t = UI[lang]
     i = IMPRINT[lang]
@@ -1706,12 +1874,12 @@ def not_found(data):
 
 def sitemap():
     today = datetime.date.today().isoformat()
-    urls = [path_for(lang) for lang in LANGS] + ["/imprint/", "/de/impressum/"] + [guide_path(lang) for lang in LANGS]
+    urls = [path_for(lang) for lang in LANGS] + ["/imprint/", "/de/impressum/"] + [guide_path(lang) for lang in LANGS] + [about_path(lang) for lang in LANGS]
     guide_dates = {}  # guides report their own content date, not the file date a template change bumps
     for guide in GUIDES:
-        paths = [guide_path(lang, guide["slug"][lang]) for lang in LANGS if lang in guide["slug"]]
-        urls += paths
-        guide_dates.update({p: guide.get("modified", GUIDES_PUBLISHED) for p in paths})
+        paths = {lang: guide_path(lang, guide["slug"][lang]) for lang in LANGS if lang in guide["slug"]}
+        urls += paths.values()
+        guide_dates.update({p: guide_modified(guide, lang) for lang, p in paths.items()})
     for app in APPS:
         if not app.get("noindex"):
             urls += [path_for(lang, app["slug"]) for lang in LANGS]
@@ -1873,6 +2041,7 @@ def main():
             app_page(app, lang, data)
         if lang in ("en", "de"):
             imprint(lang)
+        about(lang, data)
         guides_index(lang, data)
         for guide in guides_in(lang):
             guide_page(guide, lang, data)
